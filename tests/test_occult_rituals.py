@@ -422,6 +422,17 @@ class TestOccultRituals(BaseTest):
     with mock.patch.object(Rituals, '__ritual_parts__', None):
       self.assertEqual(Rituals.getPartsOf('ritual_a'), ('QtCore',))
 
+  def test_the_ritual_file_of_a_ritual(self) -> None:
+    """The ritual file beside the sigil file listing a ritual, the sigil
+    files read when first asked; one listed by none raises."""
+    a = self._ritual('QtCore', 'q_a', dict(ritual_a=['nothing']))
+    self.assertEqual(Rituals.getRitualFileOf('QtCore', 'ritual_a'), a)
+    self.assertEqual(Rituals.getRitualFileOf('QtCore', 'ritual_a'), a)
+    with self.assertRaises(LookupError) as caught:
+      Rituals.getRitualFileOf('QtCore', 'ritual_gone')
+    self.assertIn("QtCore list no ritual named 'ritual_gone'",
+                  str(caught.exception))
+
   def test_a_part_with_no_folder(self) -> None:
     """Asking for the sigils of a part with no folder raises."""
     self._ritual('QtCore', 'q_a', {})

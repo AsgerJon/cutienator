@@ -12,11 +12,11 @@ from typing import TYPE_CHECKING
 from worktoy.utilities import maybe
 from worktoy.waitaminute import MissingVariable, TypeException
 
-from ..occult import Summon, Rituals, SharedObject, System
+from ..occult import Linux, Summon, Rituals, SharedObject, System
 from . import Trial, Verdict
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Dict, Optional, Tuple
+  from typing import Dict, FrozenSet, Optional, Tuple
 
   Run = Tuple[Optional[int], str, str]
 
@@ -412,7 +412,13 @@ class Judge:
     for '-shared': the same standard, '-DQT_NO_DEBUG', so that Qt's
     classes have the members of Qt's library, and what 'System' adds on
     the system Python runs on, so that the program opens the Qt it was
-    compiled against.
+    compiled against. After the Qt shared objects come the libraries
+    outside Qt they call into, by full path, as 'System' finds them
+    ('readOutsideLibraries'): a linker looking only in its own folders,
+    as that of a conda environment, finds no 'libzstd.so.1' for Qt's
+    QtCore of Linux by itself. On Linux the linker of a program checks
+    what those libraries need in turn, as glib needs pcre2, so their
+    folders are told it too ('-Wl,-rpath-link').
 
     Raises
     ------
@@ -423,19 +429,28 @@ class Judge:
     RuntimeError
       'clang++' refused the C++ half; its own message is included.
     """
-    sharedObjects = []
+    system = System.getHere()
+    sharedObjects, outside = [], []
     for className in trial.getClassNames():
       sharedObject = self.getQtSharedObject(className)
       if sharedObject not in sharedObjects:
         sharedObjects.append(sharedObject)
-    system = System.getHere()
+        for path in system.readOutsideLibraries(sharedObject):
+          if path not in outside:
+            outside.append(path)
     qtFolder = Summon.getQtSharedObjectFolder()
+    folders = []
+    if isinstance(system, Linux):
+      for path in outside:
+        folder = '-Wl,-rpath-link,%s' % os.path.dirname(path)
+        if folder not in folders:
+          folders.append(folder)
     command = (
         'clang++', Summon._getStandardFlag('c++17'), '-O2', '-DQT_NO_DEBUG',
         *system.getCompilerFlags(qtFolder),
-        *system.getLinkerFlags(qtFolder),
+        *system.getLinkerFlags(qtFolder), *folders,
         '-I%s' % Summon.getQtHeaderFolder(),
-        cppFile, '-o', programFile, *sharedObjects,
+        cppFile, '-o', programFile, *sharedObjects, *outside,
     )
     try:
       done = subprocess.run(command, capture_output=True, text=True)
@@ -448,6 +463,44 @@ class Judge:
       %s"""
       info = infoSpec % (trial.getName(), done.stderr.strip())
       raise RuntimeError(info)
+
+  @staticmethod
+  def _readObjectRituals(objectFile: str) -> FrozenSet[str]:
+    """
+    Gives the rituals an object file defines, as 'nm' lists them: the
+    names beginning with 'ritual_', where Apple's systems put one more
+    '_' before each.
+
+    Raises
+    ------
+
+    FileNotFoundError
+      The object file is not there, or 'nm' is not installed.
+
+    RuntimeError
+      'nm' could not read the object file; its own message is included.
+    """
+    if not os.path.isfile(objectFile):
+      infoSpec = """There is no object file at '%s': the ritual file of
+      it has not been compiled here."""
+      raise FileNotFoundError(' '.join((infoSpec % objectFile).split()))
+    command = ('nm', '--defined-only', '-P', objectFile)
+    try:
+      done = subprocess.run(command, capture_output=True, text=True)
+    except FileNotFoundError as fileNotFoundError:
+      infoSpec = """The program 'nm' is needed and is not installed."""
+      raise FileNotFoundError(infoSpec) from fileNotFoundError
+    if done.returncode:
+      infoSpec = """'nm' could not read '%s'. It said: %s"""
+      raise RuntimeError(infoSpec % (objectFile, done.stderr.strip()))
+    found = set()
+    for line in done.stdout.splitlines():
+      name = line.split(' ', 1)[0]
+      if name.startswith('_ritual_'):
+        name = name[1:]
+      if name.startswith('ritual_'):
+        found.add(name)
+    return frozenset(found)
 
   def _runHalf(self, *command: str) -> Run:
     """
@@ -490,11 +543,20 @@ class Judge:
     Checks that cutienator's own shared objects are built correctly,
     and gives each fault found, in words.
 
-    For each part 'Rituals.summon' builds one for, it compares two
-    lists that must be the same: the rituals 'Rituals' lists for
-    Python, and the functions the shared object offers. It
-    runs no ritual. Whether every function of a Qt header has a ritual
-    is not checked yet; that needs the header to be read by program.
+    For each part 'Rituals.summon' builds one for, it compares the
+    rituals 'Rituals' lists for Python with the functions the shared
+    object offers. It runs no ritual. Whether every function of a Qt
+    header has a ritual is not checked yet; that needs the header to be
+    read by program.
+
+    The sigil files list the rituals of every system, and a ritual file
+    holds those of one system between Qt's own '#if' lines, which the
+    compiler of another system leaves out. So a ritual listed and not
+    offered is a fault only where this machine compiled it: where the
+    object file of its ritual file defines it, and 'Rituals.getLeftOut'
+    does not say 'summon' left it out. One of a ritual file this system
+    does not compile, as one of Objective-C++ off Apple's systems, was
+    not compiled.
 
     Returns
     -------
@@ -506,17 +568,36 @@ class Judge:
     ------
 
     FileNotFoundError
-      The shared object has not been built, or 'nm' is not installed.
+      The shared object has not been built, or an object file of a
+      ritual file it lacks a ritual of is not there, or 'nm' is not
+      installed.
     """
     faults = []
     for partName in Rituals.getBuiltParts():
       listed = {*Rituals.getSigils(partName)}
       sharedObject = SharedObject(Rituals.getTargetFile(partName))
       offered = {symbol.mangled for symbol in sharedObject.functions()}
+      leftOut = Rituals.getLeftOut(partName)
+      compiledFiles = {*Rituals.getPartCompiledFiles(partName)}
+      summon = Summon()
+      summon.setTargetFile(Rituals.getTargetFile(partName))
+      compiled = dict()  # type: Dict[str, FrozenSet[str]]
       for name in sorted(listed - offered):
-        infoSpec = """The ritual '%s' is listed for %s in 'Rituals', but
-        no ritual file of it defines it."""
-        faults.append(' '.join((infoSpec % (name, partName)).split()))
+        if name in leftOut:
+          continue
+        ritualFile = Rituals.getRitualFileOf(partName, name)
+        if ritualFile not in compiledFiles:
+          continue
+        if ritualFile not in compiled:
+          compiled[ritualFile] = self._readObjectRituals(
+              summon.getObjectFile(ritualFile))
+        if name not in compiled[ritualFile]:
+          continue
+        infoSpec = """The ritual '%s' is listed for %s in 'Rituals' and
+        compiled here into '%s', but the shared object does not offer
+        it, and 'summon' did not say it left it out."""
+        info = infoSpec % (name, partName, summon.getObjectFile(ritualFile))
+        faults.append(' '.join(info.split()))
       for name in sorted(offered - listed):
         infoSpec = """The shared object of %s offers '%s', but 'Rituals'
         does not list it for %s, so Python cannot call it."""

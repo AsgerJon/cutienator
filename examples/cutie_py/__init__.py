@@ -91,6 +91,20 @@ What it does
   environment.yml written from them, and what they list installed; the
   language model shown the packages and their names, see
   'DependencyFinder'.
+- The style of the house, the group House Style of the inspections and
+  its profile, see 'HouseStyle': the future import, one class to a file,
+  no em-dash, the section banners, private names of two words or more,
+  docstrings on one line where they fit, 'Optional' and 'Union' for
+  'X | Y'; Alt+Enter fixes them, moves a class to a file of its own
+  ('ClassMover'), arranges a class under its banners and writes a
+  docstring from a signature ('HouseStyleFixes'); Code > Rewrap
+  Docstring.
+- Tests, the panel Tests: run by the project's own Python with pytest,
+  or unittest where it has none ('TestAgent'), all, those that failed,
+  those chosen, or the one at the cursor, Ctrl+Shift+F10; a triangle in
+  the gutter at each test runs it and shows how it last went; coverage,
+  of the branches by coverage.py where installed, else of the lines,
+  as bars in the gutter and a table by file ('TestResults').
 - Git, Ctrl+K: the files changed, checked and committed with a message
   or amending the last commit, rolled back, their diffs; the log; the
   branch against the one it follows, fetched, pulled and pushed in the
@@ -212,6 +226,12 @@ from ._git_panel import GitPanel
 from ._environment_index import EnvironmentIndex
 from ._dependency_finder import DependencyFinder
 from ._dependency_dialog import DependencyDialog
+from ._house_style import HouseStyle
+from ._house_style_fixes import HouseStyleFixes
+from ._class_mover import ClassMover
+from ._test_results import TestResults
+from ._test_finder import TestFinder
+from ._test_panel import TestPanel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -237,7 +257,9 @@ __all__ = [
     'ProjectKind', 'ProjectFile', 'ProjectTemplates', 'EnvironmentManager',
     'ProjectFilesModel', 'ProjectDialog', 'GitFileState', 'GitCommit',
     'GitRepository', 'GitHost', 'GitPanel', 'EnvironmentIndex',
-    'DependencyFinder', 'DependencyDialog',
+    'DependencyFinder', 'DependencyDialog', 'HouseStyle',
+    'HouseStyleFixes', 'ClassMover', 'TestResults', 'TestFinder',
+    'TestPanel',
     'main',
 ]
 

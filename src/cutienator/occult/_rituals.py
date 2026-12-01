@@ -905,6 +905,27 @@ class Rituals:
     return cls.__ritual_parts__.get(ritualName, ())
 
   @classmethod
+  def getRitualFileOf(cls, partName: str, ritualName: str) -> str:
+    """
+    Gives the ritual file of one part that holds a ritual: the file
+    beside the sigil file listing it, as '.../QtCoreRituals/q_object.cpp'
+    for 'ritual_ZNK7QObject6parentEv' of 'QtCore'.
+
+    Raises
+    ------
+
+    LookupError
+      The sigil files of that part list no such ritual.
+    """
+    if cls.__ritual_files__ is None:
+      cls._createSigils()
+    ritualFile = cls.__ritual_files__.get((partName, ritualName))
+    if ritualFile is None:
+      infoSpec = """The sigil files of %s list no ritual named '%s'."""
+      raise LookupError(infoSpec % (partName, ritualName))
+    return ritualFile
+
+  @classmethod
   def getRitualNames(cls) -> Tuple[str, ...]:
     """Gives the name of every ritual the sigil files list, once each,
     part by part in alphabetical order."""

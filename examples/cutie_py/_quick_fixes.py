@@ -11,6 +11,7 @@ import tokenize
 from typing import TYPE_CHECKING
 
 from ._code_formatter import CodeFormatter
+from ._house_style_fixes import HouseStyleFixes
 from ._import_cleaner import ImportCleaner
 from ._text_units import TextUnits
 
@@ -55,7 +56,9 @@ class QuickFixes:
     put above it and its first parameter taken away;
     unnecessaryBackslash: the backslash taken away;
     singleQuotedDocstring: the docstring in triple double quotes, where
-    it holds none.
+    it holds none;
+  - the inspections of the group 'House Style', and a missing
+    docstring: see 'HouseStyleFixes'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +209,8 @@ class QuickFixes:
     finder = finders.get(key)
     if finder is not None:
       fixes += finder(text, tree, lines, problem)
+    fixes += HouseStyleFixes.findFixes(text, tree, problem,
+                                       settings.get('maxLineLength'))
     if key.startswith(cls.LAYOUT):
       fixes.append(('Reformat File', lambda: CodeFormatter(
           settings).reformat(text)))

@@ -520,6 +520,18 @@ class PythonChecker:
           self._addName(node, key, "Method '%s' may be 'static'"
                         % node.name)
 
+  @classmethod
+  def _walkOwn(cls, function: ast.AST) -> List[ast.AST]:
+    """Gives the nodes of a function, not those of the functions,
+    classes and lambdas inside it, whose 'self' is another."""
+    found, waiting = [], list(ast.iter_child_nodes(function))
+    while waiting:
+      node = waiting.pop()
+      found.append(node)
+      if not isinstance(node, (*cls.FUNCTIONS, ast.ClassDef, ast.Lambda)):
+        waiting += list(ast.iter_child_nodes(node))
+    return found
+
   def _checkOutsideInit(self) -> None:
     """attributeOutsideInit: an attribute of an instance given its first
     value outside '__init__' and the class body."""
@@ -553,7 +565,7 @@ class PythonChecker:
                                                 'classmethod'}):
           continue
         first = (method.args.posonlyargs + method.args.args)[0].arg
-        for node in ast.walk(method):
+        for node in self._walkOwn(method):
           if isinstance(node, ast.Attribute) and isinstance(
               node.ctx, ast.Store) and isinstance(node.value, ast.Name) and (
               node.value.id == first) and node.attr not in declared:

@@ -13,6 +13,7 @@ import warnings
 from typing import TYPE_CHECKING
 
 from ._inspections import Inspections
+from ._house_style import HouseStyle
 from ._outline_entry import OutlineEntry
 from ._pep8_checker import Pep8Checker
 from ._problem import Problem
@@ -44,8 +45,9 @@ class CodeAnalysis:
   placeholders, a mutable default argument, code after a 'return', a
   name that hides a built-in, and every warning Python itself gives
   when it compiles the file; and the rules of PEP 8, see 'Pep8Checker',
-  each shown with its code, as 'E302 Expected 2 blank lines, found 1'.
-  A problem a comment silences, '# noinspection' or '# noqa', is left
+  each shown with its code, as 'E302 Expected 2 blank lines, found 1';
+  and the style of the house, see 'HouseStyle', to the width of Code
+  Style. A problem a comment silences, '# noinspection' or '# noqa', is left
   out; see 'Suppressions'.
   """
 
@@ -113,6 +115,11 @@ class CodeAnalysis:
     analysis._study(tree)
     for line, column, length, key, message in PythonChecker.check(
         text, tree, analysis.isOn, analysis.getOption):
+      analysis._addProblem(line, column, length, analysis.getSeverity(key),
+                           message, key)
+    width = 79 if settings is None else settings.get('maxLineLength')
+    for line, column, length, key, message in HouseStyle.check(
+        text, tree, analysis.isOn, width):
       analysis._addProblem(line, column, length, analysis.getSeverity(key),
                            message, key)
     if settings is not None:

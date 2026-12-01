@@ -38,6 +38,7 @@ from ._scheme_pack import SchemePack
 from ._ai_memory import AiMemory
 from ._history_library import HistoryLibrary
 from ._breadcrumbs import Breadcrumbs
+from ._class_mover import ClassMover
 from ._code_analysis import CodeAnalysis
 from ._code_formatter import CodeFormatter
 from ._code_editor import CodeEditor
@@ -57,6 +58,7 @@ from ._git_changes import GitChanges
 from ._git_host import GitHost
 from ._git_panel import GitPanel
 from ._git_repository import GitRepository
+from ._house_style_fixes import HouseStyleFixes
 from ._ide_settings import IdeSettings
 from ._ide_icons import IdeIcons
 from ._import_cleaner import ImportCleaner
@@ -84,6 +86,7 @@ from ._session import Session
 from ._settings_dialog import SettingsDialog
 from ._structure_panel import StructurePanel
 from ._suppressions import Suppressions
+from ._test_panel import TestPanel
 from ._text_units import TextUnits
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -93,6 +96,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from cutienator.QtCore import QPoint, QTimerEvent
 
   from ._problem import Problem
+  from ._test_results import TestResults
 
   Keys = Union[str, QKeySequence.StandardKey, None]
 
@@ -201,6 +205,11 @@ class IdeWindow(QMainWindow):
   __inspection_panel__ = None
   __run_panel__ = None
   __console_panel__ = None
+  #  The panel Tests, the last outcome of each test by its id, and the
+  #  results of the last run that measured coverage.
+  __test_panel__ = None
+  __test_outcomes__ = None
+  __coverage_results__ = None
   __window_picker__ = None
   __window_docks__ = None
   __window_commands__ = None
@@ -555,6 +564,10 @@ class IdeWindow(QMainWindow):
     """Gives the panel of runs."""
     return self.__run_panel__
 
+  def getTestPanel(self) -> TestPanel:
+    """Gives the panel of the tests."""
+    return self.__test_panel__
+
   def getConsolePanel(self) -> RunPanel:
     """Gives the console."""
     return self.__console_panel__
@@ -798,6 +811,11 @@ class IdeWindow(QMainWindow):
     run = RunPanel(False)
     run.setAgainAction(self.runAgain)
     run.setOpenAction(self.openAt)
+    tests = TestPanel()
+    tests.setRunAction(self.runTests)
+    tests.setOpenAction(self.openAt)
+    tests.setResultsAction(self._showTestResults)
+    self.__test_panel__ = tests
     console = RunPanel(True)
     console.setAgainAction(self.restartConsole)
     console.setOpenAction(self.openAt)
@@ -822,6 +840,7 @@ class IdeWindow(QMainWindow):
                                ('Structure', structure, left),
                                ('Git', git, left),
                                ('Run', run, bottom),
+                               ('Tests', tests, bottom),
                                ('Debug', debug, bottom),
                                ('Console', console, bottom),
                                ('Find', finder, bottom),
@@ -831,7 +850,8 @@ class IdeWindow(QMainWindow):
     docks = self.__window_docks__
     self.tabifyDockWidget(docks['Project'], docks['Structure'])
     self.tabifyDockWidget(docks['Project'], docks['Git'])
-    for name in ('Debug', 'Console', 'Find', 'Problems', 'Inspection'):
+    for name in ('Tests', 'Debug', 'Console', 'Find', 'Problems',
+                 'Inspection'):
       self.tabifyDockWidget(docks['Run'], docks[name])
     for name, dock in docks.items():
       if name not in self.SHOWN_PANELS:
@@ -1117,6 +1137,7 @@ class IdeWindow(QMainWindow):
     add(menu, 'Remove &Unused Imports', 'Ctrl+Alt+O',
         self.removeUnusedImports)
     add(menu, 'Reformat C&ode', 'Ctrl+Alt+L', self.reformatCode)
+    add(menu, 'Rewrap &Docstring', None, self.rewrapDocstring)
     add(menu, 'Show Context &Actions', 'Alt+Return',
         self.showContextActions)
     add(menu, '&Inspect Code...', None, self.inspectCode)
@@ -1163,6 +1184,16 @@ class IdeWindow(QMainWindow):
         self.pickRunConfig)
     add(menu, 'Edit Con&figurations...', None, self.editRunConfigs)
     add(menu, '&Stop', 'Ctrl+F2', self.stopRun)
+    menu.addSeparator()
+    add(menu, 'Run &Test at Cursor', 'Ctrl+Shift+F10',
+        self.runTestAtCursor)
+    add(menu, 'Run Test at Cursor With Co&verage', None,
+        lambda: self.runTestAtCursor(True))
+    add(menu, 'Run All T&ests', None, lambda: self.runTests([]))
+    add(menu, 'Run All Tests &With Coverage', None,
+        lambda: self.runTests([], True))
+    add(menu, 'Rerun &Failed Tests', None, self.rerunFailedTests)
+    add(menu, 'Clear Covera&ge', None, self.clearCoverage)
     menu.addSeparator()
     add(menu, '&Debug File', 'Shift+F9', self.debugFile)
     add(menu, 'Res&ume', 'F9', self.__debug_panel__.resume)
@@ -1349,6 +1380,23 @@ class IdeWindow(QMainWindow):
           line - 1 for line in kept['bookmarks'].get(path, ()))
       editor.setBreakpointLines(kept['breakpoints'].get(path, ()))
     editor.setBreakpointAction(self._noteBreakpoints)
+    self._giveTests(editor)
+
+  def _giveTests(self, editor: CodeEditor) -> None:
+    """Tells an editor the root its tests are named from, their last
+    outcomes, how to run one, and the coverage of its file by the last
+    run that measured it."""
+    index = self.__window_index__
+    editor.setTestRoot(index.getRoot() if index is not None else None)
+    editor.setTestOutcomes(self.__test_outcomes__ or {})
+    editor.setRunTestAction(lambda identity, coverage: self.runTests(
+        [identity], coverage))
+    results, path = self.__coverage_results__, editor.getPath()
+    if results is not None and path is not None and not (
+        editor.isModified()):
+      editor.setCoverage(
+          results.findCoverageMarks(path),
+          lambda line, path=path: results.describeLine(path, line))
 
   def _escape(self) -> None:
     """Escape in the editor closes the find bar."""
@@ -3191,6 +3239,10 @@ class IdeWindow(QMainWindow):
         fixes.append(Row('Rename...', key, ('F', 'green'),
                          lambda problem=problem: self._renameAt(
                              editor, problem)))
+      if key == 'oneClassPerFile' and editor.getPath():
+        fixes.append(Row('Move the Class to a File of Its Own', key,
+                         ('F', 'green'), lambda problem=problem: (
+                             self._moveClass(editor, problem))))
       if key == 'unusedImport':
         fixes.append(Row('Remove All Unused Imports', key, ('F', 'green'),
                          self.removeUnusedImports))
@@ -3247,6 +3299,48 @@ class IdeWindow(QMainWindow):
     editor.replaceText(text)
     editor.poll()
     self.say('%s: done.' % title)
+
+  def _moveClass(self, editor: CodeEditor, problem: Problem) -> None:
+    """Moves the class of a problem to a file of its own beside the file
+    of the editor, opens the new file, and leaves the editor's file with
+    what stays, as one step to undo."""
+    path = editor.getPath()
+    line = editor.toPlainText().split('\n')[problem.getLine() - 1]
+    name = line[problem.getColumn():problem.getColumn() + (
+        problem.getLength())]
+    try:
+      left, newPath, written = ClassMover.move(
+          editor.toPlainText(), path, name,
+          self.getSettings().get('maxLineLength'))
+    except ValueError as refusal:
+      self.say(str(refusal))
+      return
+    with open(newPath, 'w', encoding='utf-8') as file:
+      file.write(written)
+    editor.replaceText(left)
+    editor.poll()
+    self.openFile(newPath)
+    self.say("'%s' moved to '%s'; Ctrl+Alt+O takes out the imports the "
+             'file no longer needs.' % (name, os.path.basename(newPath)))
+
+  def rewrapDocstring(self) -> None:
+    """Rewraps the docstring at the cursor to the width of Code Style,
+    as one step to undo."""
+    editor = self.getCurrent()
+    if editor is None or not editor.isPython():
+      return
+    line, _ = editor.getCursorPlace()
+    text = HouseStyleFixes.rewrapDocstring(
+        editor.toPlainText(), line, self.getSettings().get('maxLineLength'))
+    if text is None:
+      self.say('No docstring in triple double quotes at the cursor.')
+      return
+    if text == editor.toPlainText():
+      self.say('The docstring is wrapped already.')
+      return
+    editor.replaceText(text)
+    editor.poll()
+    self.say('Rewrapped the docstring.')
 
   def _renameAt(self, editor: CodeEditor, problem: Problem) -> None:
     """Puts the cursor on the name of a problem and asks for its new
@@ -3463,6 +3557,80 @@ class IdeWindow(QMainWindow):
       return
     self.__last_run__ = path
     self.__last_config__ = None
+
+  def runTests(self, ids: List[str], coverage: bool = False) -> None:
+    """Saves the files changed and runs the tests the ids name, all
+    where none, with the Python and the environment of the project, in
+    the panel Tests; measuring coverage where asked."""
+    for editor in self.__window_tabs__.getEditors():
+      if editor.getPath() is not None and editor.isModified() and (
+          not self.saveEditor(editor, False)):
+        return
+    root = self.getFolder()
+    roots = [root, os.path.join(root, 'src')]
+    sources = self.findSources()
+    if sources:
+      roots.insert(1, sources)
+    self._showPanel('Tests')
+    try:
+      self.__test_panel__.start(self.findPython(), root, ids, coverage,
+                                self._createRunEnvironment(roots))
+    except OSError as refusal:
+      self._warn('Tests', str(refusal))
+      return
+    self.say('Running %s%s.' % (
+        'all the tests' if not ids else ids[0] if len(ids) == 1 else
+        '%d tests' % len(ids), ' measuring coverage' if coverage else ''))
+
+  def runTestAtCursor(self, coverage: bool = False) -> None:
+    """Runs the test the cursor is in, or the tests of the file where
+    it is in none; says so where the file has none."""
+    editor = self.getCurrent()
+    if editor is None:
+      return
+    line, _ = editor.getCursorPlace()
+    around = editor.findTestAround(line - 1)
+    if around is not None:
+      editor.runTest(around, coverage)
+      return
+    marks = editor.getTestMarks()
+    if not marks:
+      self.say('No tests in this file: their files are named test_*.py '
+               'or *_test.py.')
+      return
+    relative = marks[min(marks)][0].split('::')[0]
+    self.runTests([relative], coverage)
+
+  def rerunFailedTests(self) -> None:
+    """Runs again the tests that failed or raised last time."""
+    results = self.__test_panel__.getResults()
+    if results is None or not results.getFailedIds():
+      self.say('No test failed last time.')
+      return
+    self.runTests(results.getFailedIds())
+
+  def clearCoverage(self) -> None:
+    """Takes the marks of coverage away from the editors."""
+    self.__coverage_results__ = None
+    for editor in self.__window_tabs__.getEditors():
+      editor.setCoverage({})
+    self.say('Coverage cleared.')
+
+  def _showTestResults(self, results: TestResults) -> None:
+    """Gives the editors what a run told: the outcomes of the tests,
+    and, at the end of a run that measured it, the coverage."""
+    outcomes = dict(self.__test_outcomes__ or {})
+    outcomes.update(results.getOutcomesById())
+    self.__test_outcomes__ = outcomes
+    if results.isDone() and results.hasCoverage():
+      self.__coverage_results__ = results
+    for editor in self.__window_tabs__.getEditors():
+      self._giveTests(editor)
+    if results.isDone():
+      counts = results.getCounts()
+      bad = counts['failed'] + counts['error']
+      self.say('Tests: %d passed%s.' % (counts['passed'], ', %d failed'
+                                        % bad if bad else ''))
 
   def runAgain(self) -> None:
     """Runs again what ran last, the file or the run configuration,

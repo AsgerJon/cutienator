@@ -1047,7 +1047,12 @@ class SettingsDialog(QDialog):
     line = QLineEdit()
     line.setPlaceholderText('Name of a profile')
     buttons = {text: Button(text) for text in (
-        'Copy', 'Rename', 'Delete', 'Export...', 'Import...')}
+        'Copy', 'Rename', 'Delete', 'Export...', 'Import...',
+        'House Style')}
+    buttons['House Style'].setToolTip(
+        'Makes the profile House Style, the style of the house on, and '
+        'sets Code Style to an indent of 2 and lines of 77.')
+    buttons['House Style'].setAction(self.addHouseStyle)
     buttons['Copy'].setAction(self._copyProfile)
     buttons['Rename'].setAction(self._renameProfile)
     buttons['Delete'].setAction(self._deleteProfile)
@@ -1397,6 +1402,21 @@ class SettingsDialog(QDialog):
     self._fillProfileNames()
     self._showInspections()
     self._tellProfile("'%s' is made from '%s'." % (name, old))
+
+  def addHouseStyle(self) -> None:
+    """Makes the profile House Style anew, see 'Inspections.HOUSE', and
+    chooses it; and sets Code Style to the house's: an indent of 2 and
+    lines of 77."""
+    name = Inspections.HOUSE
+    self.__inspection_profiles__[name] = copy.deepcopy(
+        Inspections.HOUSE_PROFILE)
+    self.__inspection_profile__ = name
+    self._fillProfileNames()
+    self._showInspections()
+    self.__dialog_fields__['indentSize'].setValue(2)
+    self.__dialog_fields__['maxLineLength'].setValue(77)
+    self._tellProfile("'%s' is made and chosen; Code Style is set to an "
+                      'indent of 2 and lines of 77.' % name)
 
   def _renameProfile(self) -> None:
     """Names the profile chosen as typed; not 'Default'."""

@@ -17,7 +17,8 @@ from worktoy.waitaminute import MissingVariable, TypeException
 from worktoy.work_test import BaseTest
 
 import cutienator
-from cutienator.occult import Rituals, Summon, System
+from cutienator.occult import Linux, MacOS, Rituals, Summon, System
+from cutienator.occult import Windows
 from cutienator.trial import Judge, Trial, Verdict
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -84,6 +85,15 @@ class TestTrialJudge(BaseTest):
       patcher = mock.patch.object(Summon, name, return_value=value)
       patcher.start()
       self.addCleanup(patcher.stop)
+    #  The made-up shared objects cannot be opened to read what they
+    #  need outside Qt: none, unless a test says, on every system.
+    for kind in (Linux, MacOS, Windows):
+      patcher = mock.patch.object(kind, 'readOutsideLibraries',
+                                  return_value=())
+      started = patcher.start()
+      self.addCleanup(patcher.stop)
+      if kind is Linux:
+        self.outside = started
     self.headers, self.shared = headers, shared
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,6 +297,32 @@ class TestTrialJudge(BaseTest):
     self.assertIn('-I%s' % self.headers, command)
     self.assertEqual(command[-4:], ('in.cpp', '-o', 'out', self.core))
 
+  def test_the_libraries_outside_qt(self) -> None:
+    """After the Qt shared objects, what each needs outside Qt, by full
+    path, each once; on Linux the folder of each told once to the
+    linker, for what those need in turn; elsewhere not."""
+    gui = os.path.join(self.shared, 'gui')
+    places = {'QObject': self.core, 'QTimer': gui}
+    self.outside.return_value = ('/lib/libzstd.so.1', '/lib/libglib.so')
+    with mock.patch.object(Judge, 'getQtSharedObject',
+                           side_effect=places.get):
+      with mock.patch.object(System, 'getHere', return_value=Linux()):
+        with mock.patch(_RUN, return_value=_Done(0)) as run:
+          Judge()._compile(self._trial(), 'in.cpp', 'out')
+      command = run.call_args[0][0]
+      self.assertEqual(command[-7:], (
+          'in.cpp', '-o', 'out', self.core, gui, '/lib/libzstd.so.1',
+          '/lib/libglib.so'))
+      self.assertEqual(command.count('-Wl,-rpath-link,/lib'), 1)
+      self.assertEqual([c[0][0] for c in self.outside.call_args_list],
+                       [self.core, gui])
+      with mock.patch.object(System, 'getHere', return_value=Windows()):
+        with mock.patch.object(Windows, 'readOutsideLibraries',
+                               return_value=('/lib/libzstd.so.1',)):
+          with mock.patch(_RUN, return_value=_Done(0)) as run:
+            Judge()._compile(self._trial(), 'in.cpp', 'out')
+      self.assertNotIn('-Wl,-rpath-link,/lib', run.call_args[0][0])
+
   def test_a_cpp_half_that_does_not_compile(self) -> None:
     """What 'clang++' said is told; no 'clang++' at all is told too."""
     refused = _Done(1, err='  no member named parent  ')
@@ -330,29 +366,73 @@ class TestTrialJudge(BaseTest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def test_the_ritual_faults(self) -> None:
-    """A ritual listed and not offered, and one offered and not listed,
-    each a sentence; none when the two agree."""
+    """A ritual listed, compiled here and not offered, and one offered
+    and not listed, each a sentence; one left out, one of a file this
+    system does not compile, and one its object file lacks are none;
+    each object file read once; none when the two agree."""
     shared = mock.MagicMock()
     shared.return_value.functions.return_value = [
-        _Symbol('ritual_b'), _Symbol('ritual_c')]
+        _Symbol('ritual_a'), _Symbol('ritual_z')]
+    kept = '/r/QtFakeRituals/q_kept.cpp'
+    target = os.path.join(self.folder, 'up.so')
+    made = os.path.join(self.folder, 'demons', 'QtFakeDemons', 'q_kept.o')
+    files = {'ritual_b': kept, 'ritual_c': '/r/QtFakeRituals/q_mac.mm',
+             'ritual_d': kept, 'ritual_e': kept}
     for name, value in (
         ('getBuiltParts', ('QtFake',)),
-        ('getSigils', {'ritual_a': 1, 'ritual_b': 2}),
-        ('getTargetFile', '/made/up.so'),
+        ('getSigils', dict.fromkeys(
+            ('ritual_a', 'ritual_b', 'ritual_c', 'ritual_d', 'ritual_e'),
+            1)),
+        ('getTargetFile', target),
+        ('getLeftOut', {'ritual_b': ('f', 'refused')}),
+        ('getPartCompiledFiles', (kept,)),
     ):
       patcher = mock.patch.object(Rituals, name, return_value=value)
       patcher.start()
       self.addCleanup(patcher.stop)
+    patcher = mock.patch.object(
+        Rituals, 'getRitualFileOf', side_effect=lambda p, n: files[n])
+    patcher.start()
+    self.addCleanup(patcher.stop)
     with mock.patch('cutienator.trial._judge.SharedObject', shared):
-      faults = Judge().findRitualFaults()
-      shared.assert_called_once_with('/made/up.so')
-      self.assertEqual(len(faults), 2)
-      self.assertIn("The ritual 'ritual_a' is listed for QtFake",
-                    faults[0])
-      self.assertIn("of QtFake offers 'ritual_c'", faults[1])
-      shared.return_value.functions.return_value = [
-          _Symbol('ritual_a'), _Symbol('ritual_b')]
-      self.assertEqual(Judge().findRitualFaults(), ())
+      with mock.patch.object(Judge, '_readObjectRituals',
+                             return_value=frozenset({'ritual_d'})) as read:
+        faults = Judge().findRitualFaults()
+        shared.assert_called_once_with(target)
+        read.assert_called_once_with(made)
+        self.assertEqual(len(faults), 2)
+        self.assertIn("The ritual 'ritual_d' is listed for QtFake",
+                      faults[0])
+        self.assertIn("compiled here into '%s'" % made, faults[0])
+        self.assertIn("of QtFake offers 'ritual_z'", faults[1])
+        shared.return_value.functions.return_value = [
+            _Symbol('ritual_a'), _Symbol('ritual_d')]
+        self.assertEqual(Judge().findRitualFaults(), ())
+
+  def test_the_rituals_of_an_object_file(self) -> None:
+    """The names 'nm' lists that begin with 'ritual_', one more '_'
+    before them taken off; no object file, no 'nm' and a refusal
+    raise."""
+    path = os.path.join(self.folder, 'q_a.o')
+    open(path, 'w').close()
+    listed = ('ritual_a T 0 0\n_ritual_b T 10 0\nother T 20 0\n'
+              '_other W 30 0\n')
+    with mock.patch(_RUN, return_value=_Done(0, out=listed)) as run:
+      found = Judge._readObjectRituals(path)
+    self.assertEqual(found, frozenset({'ritual_a', 'ritual_b'}))
+    self.assertEqual(run.call_args[0][0],
+                     ('nm', '--defined-only', '-P', path))
+    with self.assertRaises(FileNotFoundError) as caught:
+      Judge._readObjectRituals(os.path.join(self.folder, 'gone.o'))
+    self.assertIn('has not been compiled here', str(caught.exception))
+    with mock.patch(_RUN, side_effect=FileNotFoundError):
+      with self.assertRaises(FileNotFoundError) as caught:
+        Judge._readObjectRituals(path)
+    self.assertIn("'nm' is needed", str(caught.exception))
+    with mock.patch(_RUN, return_value=_Done(1, err=' bad file ')):
+      with self.assertRaises(RuntimeError) as caught:
+        Judge._readObjectRituals(path)
+    self.assertIn("It said: bad file", str(caught.exception))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  HEARING  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

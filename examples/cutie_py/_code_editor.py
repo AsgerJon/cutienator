@@ -21,7 +21,8 @@ from cutienator.QtCore import QEvent, QPointF, QRect, QRectF, Qt
 from cutienator.QtGui import QColor, QFontMetricsF, QKeyEvent, QKeySequence
 from cutienator.QtGui import QPainter, QPainterPath, QPalette, QPen
 from cutienator.QtGui import QGuiApplication, QTextCursor
-from cutienator.QtWidgets import QFrame, QPlainTextEdit, QToolTip, QWidget
+from cutienator.QtWidgets import QFrame, QMenu, QPlainTextEdit, QToolTip
+from cutienator.QtWidgets import QWidget
 
 from ..cute_kit import Row, RowList
 from ._bracket_matcher import BracketMatcher
@@ -39,6 +40,7 @@ from ._problem import Problem
 from ._python_highlighter import PythonHighlighter
 from ._python_lexer import PythonLexer
 from ._selection_steps import SelectionSteps
+from ._test_finder import TestFinder
 from ._text_units import TextUnits
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -263,6 +265,24 @@ class CodeEditor(QPlainTextEdit):
   __execution_line__ = None
   __editor_changes__ = None
   __change_marks__ = None
+  #  The tests of the file and the run of one, see 'getTestMarks': the
+  #  root of the project, the last outcome of each test by its id, the
+  #  marks found and what they were found of, and the function asked to
+  #  run a test.
+  __test_root__ = None
+  __test_outcomes__ = None
+  __test_marks__ = None
+  __test_key__ = None
+  __run_test_action__ = None
+  #  Python keeps the menu of a test, or Qt's calls of its actions would
+  #  find them gone.
+  __test_menu__ = None
+  #  The coverage of the file by the last run that measured it, by line
+  #  from 1, the function saying it of a line, and the revision of the
+  #  text it was told of: an edit since hides it.
+  __coverage_marks__ = None
+  __coverage_words__ = None
+  __coverage_revision__ = None
   __editor_settings__ = None
   #  The editors showing this editor's document, itself among them, one
   #  list they share; see 'createTwin'.
@@ -385,6 +405,43 @@ class CodeEditor(QPlainTextEdit):
   def getChangeMarks(self) -> Dict[int, str]:
     """Gives the mark of each line changed since git's last commit."""
     return self.__change_marks__ or {}
+
+  def getTestMarks(self) -> Dict[int, Tuple[str, str, Optional[str]]]:
+    """Gives the tests of the file, see 'TestFinder', by their line
+    from 0: each its id, its title, and its outcome when it last ran, or
+    None; found again when the text, the file or the root changed."""
+    key = (self.document().revision(), self.getPath(), self.__test_root__)
+    if key != self.__test_key__:
+      found = {}
+      path = self.getPath()
+      if path is not None and self.isPython():
+        for line, identity, title in TestFinder.findTests(
+            self.toPlainText(), path, self.__test_root__):
+          found[line - 1] = (identity, title)
+      self.__test_marks__, self.__test_key__ = found, key
+    outcomes = self.__test_outcomes__ or {}
+    return {line: (identity, title, outcomes.get(identity))
+            for line, (identity, title) in self.__test_marks__.items()}
+
+  def hasTests(self) -> bool:
+    """Tells whether the file has tests to mark in the gutter."""
+    return bool(self.getTestMarks())
+
+  def getCoverageMarks(self) -> Dict[int, str]:
+    """Gives the coverage of each line, from 0, by the last run that
+    measured it: 'covered', 'missed' or 'partial'; none once the text
+    was edited since."""
+    if self.__coverage_revision__ != self.document().revision():
+      return {}
+    return {line - 1: mark
+            for line, mark in (self.__coverage_marks__ or {}).items()}
+
+  def describeCoverage(self, line: int) -> str:
+    """Says how the last run covered a line, from 0, or nothing."""
+    if line not in self.getCoverageMarks() or (
+        self.__coverage_words__ is None):
+      return ''
+    return self.__coverage_words__(line + 1)
 
   def getGutter(self) -> LineGutter:
     """Gives the strip of line numbers."""
@@ -1969,6 +2026,81 @@ class CodeEditor(QPlainTextEdit):
                          QTextCursor.MoveMode.KeepAnchor)
       cursor.insertText('' if lines is None else '\n'.join(lines))
     cursor.endEditBlock()
+
+  def setTestRoot(self, root: Optional[str]) -> None:
+    """Sets the root of the project the ids of the tests are given
+    from."""
+    self.__test_root__ = root
+    self._placeGutter()
+    self.getGutter().update()
+
+  def setTestOutcomes(self, outcomes: Dict[str, str]) -> None:
+    """Sets the last outcome of each test, by its id."""
+    self.__test_outcomes__ = dict(outcomes)
+    self._placeGutter()
+    self.getGutter().update()
+
+  def setRunTestAction(self, action: Callable[[str, bool], None]) -> None:
+    """Sets the function asked to run a test by its id, with coverage
+    or not."""
+    self.__run_test_action__ = action
+
+  def setCoverage(self, marks: Dict[int, str],
+                  words: Optional[Callable[[int], str]] = None) -> None:
+    """Sets the coverage of the lines, from 1, of the text as it is,
+    and the function saying it of a line; none clears it."""
+    self.__coverage_marks__ = dict(marks)
+    self.__coverage_words__ = words
+    self.__coverage_revision__ = self.document().revision()
+    self.getGutter().update()
+
+  def runTest(self, line: int, coverage: bool = False) -> bool:
+    """Asks to run the test marked at a line, from 0; tells whether
+    there is one."""
+    marks = self.getTestMarks()
+    if line not in marks or self.__run_test_action__ is None:
+      return False
+    self.__run_test_action__(marks[line][0], coverage)
+    return True
+
+  def findTestAround(self, line: int) -> Optional[int]:
+    """Gives the line, from 0, of the test a line is in: the nearest
+    marked at or above it, indented no deeper; None where none is."""
+    marks = self.getTestMarks()
+    document = self.document()
+    for number in sorted((mark for mark in marks if mark <= line),
+                         reverse=True):
+      text = document.findBlockByNumber(number).text()
+      indent = len(text) - len(text.lstrip())
+      inside = True
+      for between in range(number + 1, line + 1):
+        row = document.findBlockByNumber(between).text()
+        if row.strip() and len(row) - len(row.lstrip()) <= indent:
+          inside = False
+          break
+      if inside:
+        return number
+    return None
+
+  def showTestMenu(self, line: int, point: QPoint) -> None:
+    """Shows what can be done with the test marked at a line, from 0:
+    run it, run it measuring coverage, or set a breakpoint there."""
+    marks = self.getTestMarks()
+    if line not in marks:
+      return
+    _, title, outcome = marks[line]
+    menu = QMenu(self)
+    menu.addAction("Run '%s'" % title).triggered.connect(
+        lambda *_: self.runTest(line))
+    menu.addAction("Run '%s' With Coverage" % title).triggered.connect(
+        lambda *_: self.runTest(line, True))
+    menu.addSeparator()
+    menu.addAction('Toggle Breakpoint').triggered.connect(
+        lambda *_: self.toggleBreakpoint(line))
+    if outcome:
+      menu.setToolTip('Last run: %s' % outcome)
+    self.__test_menu__ = menu
+    menu.popup(point)
 
   def toggleBreakpoint(self, line: int) -> bool:
     """Sets a breakpoint at a line, from 0, or takes it away; tells

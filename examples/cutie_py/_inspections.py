@@ -64,7 +64,7 @@ class Inspections:
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Class Variables
-  GROUPS = ('Python', 'PEP 8', 'PEP 8 Naming')
+  GROUPS = ('Python', 'PEP 8', 'PEP 8 Naming', 'House Style')
   SEVERITIES = ('error', 'warning', 'weak', 'info')
   NAMES = {'error': 'Error', 'warning': 'Warning', 'weak': 'Weak Warning',
            'info': 'No Highlighting'}
@@ -406,7 +406,48 @@ class Inspections:
       ('N806', 'PEP 8 Naming', 'A variable in a function not lowercase',
        'myValue = 1 in a function instead of my_value = 1. Off by '
        'default.', 'weak', False),
+      ('futureAnnotations', 'House Style',
+       "No 'from __future__ import annotations'",
+       'A file with code that does not begin with the future import of '
+       'annotations, which lets every hint be written as Python 3.7 '
+       'reads it. Off by default; on in the profile House Style.',
+       'weak', False),
+      ('oneClassPerFile', 'House Style', 'More than one class in a file',
+       'A class of a file beside its first: the house keeps one class to '
+       'a file. Alt+Enter moves it to a file of its own. Off by '
+       'default.', 'weak', False),
+      ('emDash', 'House Style', 'An em-dash',
+       'The long dash, in code, a comment or a text, which the house '
+       'never writes. Off by default.', 'weak', False),
+      ('sectionBanners', 'House Style', 'A class without section banners',
+       "A class with no section banner in it, as '#  GETTERS  # # #'; "
+       'Alt+Enter arranges its members under the banners of the house. '
+       'Off by default.', 'weak', False),
+      ('singleWordDunder', 'House Style',
+       'A private name of one word in double underscores',
+       "'__value__' as a name of a class or of its instances, which "
+       "Python gives no meaning: the house names them in two or more "
+       "words, as '__value_kept__'. Off by default.", 'weak', False),
+      ('oneLineDocstring', 'House Style',
+       'A docstring over several lines that fits on one',
+       'A docstring of one paragraph whose words fit on one line of the '
+       'width of Code Style, with its indentation and quotes. Off by '
+       'default.', 'weak', False),
+      ('unionOperator', 'House Style', "'X | Y' in a hint",
+       "A hint as 'int | None', which Python 3.7 cannot read even with "
+       "the future import where it is evaluated: 'Optional[int]', and "
+       "'Union[X, Y]'. Off by default.", 'weak', False),
   )
+  #  The profile House Style: the inspections of the group House Style
+  #  on, and the type hints of every parameter and return asked for.
+  HOUSE = 'House Style'
+  HOUSE_PROFILE = {
+      'futureAnnotations': {'on': True}, 'oneClassPerFile': {'on': True},
+      'emDash': {'on': True}, 'sectionBanners': {'on': True},
+      'singleWordDunder': {'on': True}, 'oneLineDocstring': {'on': True},
+      'unionOperator': {'on': True}, 'missingTypeHint': {'on': True},
+      'missingDocstring': {'on': True},
+  }
 
   #  Fallback Variables
 

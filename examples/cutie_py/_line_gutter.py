@@ -8,13 +8,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from cutienator.QtCore import QPointF, QRectF, QSize, Qt
-from cutienator.QtGui import QBrush, QPainter, QPainterPath
-from cutienator.QtWidgets import QWidget
+from cutienator.QtGui import QBrush, QPainter, QPainterPath, QPen
+from cutienator.QtWidgets import QToolTip, QWidget
 
+from ..cute_kit import Theme
 from ._code_style import CodeStyle
 from ._fold_ranges import FoldRanges
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from cutienator.QtGui import QMouseEvent, QPaintEvent, QWheelEvent
 
   from ._code_editor import CodeEditor
@@ -25,15 +28,22 @@ class LineGutter(QWidget):
   The strip at the left of a 'CodeEditor', from the left: a mark of
   the color of the worst problem on a line; a red dot at each
   breakpoint, a yellow arrow at the line the debugger stopped at, and a
-  ribbon at each bookmark; the number of each line shown, the line of
-  the cursor brighter; a bar at each line changed since git's last
-  commit, green when added, blue when changed, and a gray wedge where
-  lines were taken out; and an arrow at each line that folds, down when
-  open and right when folded.
+  ribbon at each bookmark; in a file of tests, a triangle at each test,
+  green, red where it failed last, orange where it raised, gray where it
+  was skipped, hollow before it ran; the number of each line shown, the
+  line of the cursor brighter; a thin bar at each line the last run of
+  the tests measured, green where it ran, red where it never did,
+  orange where a branch of it was never taken; a bar at each line
+  changed since git's last commit, green when added, blue when changed,
+  and a gray wedge where lines were taken out; and an arrow at each line
+  that folds, down when open and right when folded.
 
-  A click left of the numbers sets a breakpoint, or takes it away; on a
-  mark of a change, shows the lines as the commit has them; on an
-  arrow, folds or unfolds; on a number, selects the line. The editor
+  A click left of the numbers sets a breakpoint, or takes it away; on
+  the triangle of a test, shows what can be done with it, see
+  'CodeEditor.showTestMenu'; on a mark of a change, shows the lines as
+  the commit has them; on an arrow, folds or unfolds; on a number,
+  selects the line. Resting on a triangle or a bar of the coverage says
+  what it means. The editor
   draws it again when it scrolls or changes, from 'scrollContentsBy'
   and its own 'poll'; Qt would tell by the signal 'updateRequest'.
   """
@@ -48,8 +58,15 @@ class LineGutter(QWidget):
 
   #  Class Variables
   MARKS = 20
+  TESTS = 14
+  COVER = 5
   CHANGE = 6
   FOLD = 14
+  #  The color of the theme of each outcome of a test, and of each mark
+  #  of coverage.
+  OUTCOME_COLORS = {'passed': 'green', 'failed': 'red', 'error': 'orange',
+                    'skipped': 'muted'}
+  COVER_COLORS = {'covered': 'green', 'missed': 'red', 'partial': 'orange'}
 
   #  Fallback Variables
 
@@ -71,18 +88,27 @@ class LineGutter(QWidget):
   def getWidthNeeded(self) -> int:
     """Gives how wide the strip must be for the numbers of the lines."""
     digits = max(3, len(str(self.getEditor().blockCount())))
-    return int(self.MARKS + digits * CodeStyle.getAdvance() + 6
-               + self.CHANGE + self.FOLD)
+    return int(self.MARKS + self._getTestsWidth() + digits * (
+        CodeStyle.getAdvance()) + 6 + self.COVER + self.CHANGE + self.FOLD)
+
+  def _getTestsWidth(self) -> int:
+    """Gives how wide the column of the tests is: none in a file with no
+    tests."""
+    return self.TESTS if self.getEditor().hasTests() else 0
 
   def _findArea(self, across: float) -> str:
     """Gives the part of the strip at a distance from its left:
-    'marks', 'numbers', 'change' or 'fold'."""
+    'marks', 'tests', 'numbers', 'cover', 'change' or 'fold'."""
     if across < self.MARKS:
       return 'marks'
+    if across < self.MARKS + self._getTestsWidth():
+      return 'tests'
     if across >= self.width() - self.FOLD - 4:
       return 'fold'
     if across >= self.width() - self.FOLD - self.CHANGE - 4:
       return 'change'
+    if across >= self.width() - self.FOLD - self.CHANGE - self.COVER - 4:
+      return 'cover'
     return 'numbers'
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,6 +132,7 @@ class LineGutter(QWidget):
     super().__init__(editor)
     self.__gutter_editor__ = editor
     self.setCursor(Qt.CursorShape.ArrowCursor)
+    self.setMouseTracking(True)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,6 +187,44 @@ class LineGutter(QWidget):
       path.closeSubpath()
       painter.fillPath(path, QBrush(CodeStyle.getColor('execution mark')))
 
+  def _drawTest(self, painter: QPainter, top: float, height: float,
+                outcome: Optional[str]) -> None:
+    """Draws the triangle of a test: filled in the color of its last
+    outcome, hollow and green before it ran."""
+    left, middle = self.MARKS + 2, top + height / 2
+    size = min(5.0, height / 2 - 1)
+    path = QPainterPath()
+    path.moveTo(QPointF(left, middle - size))
+    path.lineTo(QPointF(left + 1.6 * size, middle))
+    path.lineTo(QPointF(left, middle + size))
+    path.closeSubpath()
+    color = Theme.getColor(self.OUTCOME_COLORS.get(outcome or '',
+                                                   'green'))
+    if outcome:
+      painter.fillPath(path, QBrush(color))
+    else:
+      pen = QPen(color)
+      pen.setWidthF(1.4)
+      painter.setPen(pen)
+      painter.setBrush(Qt.BrushStyle.NoBrush)
+      painter.drawPath(path)
+
+  def _drawCover(self, painter: QPainter, top: float, height: float,
+                 mark: str) -> None:
+    """Draws the bar of the coverage of a line."""
+    left = self.width() - self.FOLD - self.CHANGE - self.COVER - 2
+    painter.fillRect(QRectF(left, top, 3, height), Theme.getColor(
+        self.COVER_COLORS[mark], 200))
+
+  def _findLine(self, down: float) -> Optional[int]:
+    """Gives the line, from 0, at a height of the strip, or None."""
+    editor = self.getEditor()
+    height = editor.getLineHeight()
+    for _, top, number, _ in editor.findVisibleLines():
+      if top <= down < top + height:
+        return number
+    return None
+
   def _drawChange(self, painter: QPainter, top: float, height: float,
                   kind: str) -> None:
     """Draws the mark of a change on a line: a bar for a line added or
@@ -208,15 +273,22 @@ class LineGutter(QWidget):
     bookmarks = set(editor.getBookmarks().getLines())
     here = editor.getExecutionLine()
     changes = editor.getChangeMarks()
+    tests = editor.getTestMarks()
+    covers = editor.getCoverageMarks()
     height = editor.getLineHeight()
-    right = self.width() - self.FOLD - self.CHANGE - 6
+    left = self.MARKS + self._getTestsWidth()
+    right = self.width() - self.FOLD - self.CHANGE - self.COVER - 6
     flags = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
     dim, bright = (CodeStyle.getColor('number area'),
                    CodeStyle.getColor('current number'))
     for block, top, number, text in editor.findVisibleLines():
       painter.setPen(bright if number == current else dim)
-      painter.drawText(QRectF(self.MARKS, top, right - self.MARKS, height),
+      painter.drawText(QRectF(left, top, right - left, height),
                        flags, str(number + 1))
+      if number in tests:
+        self._drawTest(painter, top, height, tests[number][2])
+      if number in covers:
+        self._drawCover(painter, top, height, covers[number])
       severity = marks.get(number + 1)
       if severity is not None:
         painter.fillRect(QRectF(1, top + 2, 3, height - 4),
@@ -234,7 +306,7 @@ class LineGutter(QWidget):
       painter.fillRect(QRectF(0, top, self.width(), height),
                        CodeStyle.getColor('gutter'))
       painter.setPen(bright if number == current else dim)
-      painter.drawText(QRectF(self.MARKS, top, right - self.MARKS, height),
+      painter.drawText(QRectF(left, top, right - left, height),
                        flags, str(number + 1))
     if sticky:
       painter.setPen(CodeStyle.getColor('fold'))
@@ -255,6 +327,8 @@ class LineGutter(QWidget):
         continue
       if area == 'marks':
         editor.toggleBreakpoint(number)
+      elif area == 'tests' and number in editor.getTestMarks():
+        editor.showTestMenu(number, event.globalPosition().toPoint())
       elif area == 'fold' and FoldRanges.isFoldable(block):
         editor.toggleFold(block)
       elif area == 'change' and number in editor.getChangeMarks():
@@ -262,6 +336,26 @@ class LineGutter(QWidget):
       else:
         editor.selectLine(number)
       return
+
+  def mouseMoveEvent(self, event: QMouseEvent) -> None:
+    """Says what the triangle of a test or the bar of the coverage
+    under the mouse means."""
+    editor = self.getEditor()
+    point = event.position()
+    number = self._findLine(point.y())
+    area = self._findArea(point.x())
+    words = ''
+    if number is not None and area == 'tests':
+      mark = editor.getTestMarks().get(number)
+      if mark is not None:
+        words = "Run '%s'%s" % (mark[1], '; last run: %s' % mark[2]
+                                if mark[2] else '')
+    elif number is not None and area == 'cover':
+      words = editor.describeCoverage(number)
+    if words:
+      QToolTip.showText(event.globalPosition().toPoint(), words, self)
+    else:
+      QToolTip.hideText()
 
   def wheelEvent(self, event: QWheelEvent) -> None:
     """Scrolls the editor."""
