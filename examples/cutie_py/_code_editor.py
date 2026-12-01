@@ -32,6 +32,7 @@ from ._completion_source import CompletionSource
 from ._edit_actions import EditActions
 from ._fold_ranges import FoldRanges
 from ._line_regions import LineRegions
+from ._live_templates import LiveTemplates
 from ._git_changes import GitChanges
 from ._ide_settings import IdeSettings
 from ._line_gutter import LineGutter
@@ -40,6 +41,7 @@ from ._problem import Problem
 from ._python_highlighter import PythonHighlighter
 from ._python_lexer import PythonLexer
 from ._selection_steps import SelectionSteps
+from ._template_session import TemplateSession
 from ._test_finder import TestFinder
 from ._text_units import TextUnits
 
@@ -55,6 +57,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   Line = Tuple[QTextBlock, float, int, str]
   Edit = Tuple[int, int, Optional[List[str]]]
+  Settings = Dict[int, Dict[str, str]]
 
 
 class CodeEditor(QPlainTextEdit):
@@ -78,10 +81,14 @@ class CodeEditor(QPlainTextEdit):
   model offers: Tab takes all of it, Esc drops it, and the keys of
   'setSuggestionKeys' take its next word or the rest of its line, the
   rest staying offered; while it shows, those keys go before a command
-  of the menus that has them too.
+  of the menus that has them too. Tab after the word of a live template
+  makes it into the template, and Tab, or Return, then goes from one of
+  its fields to the next, Shift+Tab back, Esc leaving them; see
+  'LiveTemplates'.
 
   The editor keeps the breakpoints and the bookmarks of its lines, as
-  'LineMarks', so they stay with their lines as the text is edited; the
+  'LineMarks', so they stay with their lines as the text is edited, a
+  breakpoint with its condition and its message to log, if any; the
   line the debugger stopped at, drawn across the editor; and the
   changes since git's last commit, as 'GitChanges', which the window
   finds again as typing pauses.
@@ -216,6 +223,12 @@ class CodeEditor(QPlainTextEdit):
   __editor_highlighter__ = None
   __editor_analysis__ = None
   __editor_environment__ = None
+  #  What gives the folders the imports of the file are found in.
+  __roots_action__ = None
+  #  What gives the live templates in use, by word, and the fields of the
+  #  one being filled in; see 'LiveTemplates' and 'TemplateSession'.
+  __template_source__ = None
+  __template_session__ = None
   __parsed_analysis__ = None
   __problem_lines__ = None
   __find_spans__ = None
@@ -260,6 +273,7 @@ class CodeEditor(QPlainTextEdit):
   __blocks_key__ = None
   __zoom_action__ = None
   __breakpoint_action__ = None
+  __breakpoint_edit_action__ = None
   __editor_breakpoints__ = None
   __editor_bookmarks__ = None
   __execution_line__ = None
@@ -702,6 +716,65 @@ class CodeEditor(QPlainTextEdit):
     completion offers, see 'CompletionSource'."""
     self.__editor_environment__ = environment
 
+  def setRootsAction(self, action: Callable[[], List[str]]) -> None:
+    """Sets what gives the folders the imports of the file are found
+    in, which the completion follows; see 'WorktoyReader'."""
+    self.__roots_action__ = action
+
+  def setTemplateSource(self, source: Callable[[], Dict[str, str]]
+                        ) -> None:
+    """Sets what gives the live templates in use, their bodies by
+    word, which Tab after the word expands; see 'LiveTemplates'."""
+    self.__template_source__ = source
+
+  def getTemplateSession(self) -> Optional[TemplateSession]:
+    """Gives the fields of the template being filled in, or None."""
+    return self.__template_session__
+
+  def expandTemplate(self) -> bool:
+    """Makes the word before the cursor, where it is the word of a live
+    template, into the template, its first field selected, and tells
+    whether it did; in a file of Python, with nothing selected."""
+    cursor = self.textCursor()
+    if cursor.hasSelection() or self.__template_source__ is None or (
+        not self.isPython()):
+      return False
+    block = cursor.block()
+    line = block.text()
+    column = TextUnits.fromUnits(line, cursor.positionInBlock())
+    word = LiveTemplates.findWord(line[:column], line[column:])
+    if word is None:
+      return False
+    body = self.__template_source__().get(word)
+    if not body:
+      return False
+    indent = line[:len(line) - len(line.lstrip())]
+    try:
+      made, stops, end = LiveTemplates.expand(body, indent,
+                                              self.__indent_unit__)
+    except ValueError:
+      return False
+    start = block.position() + TextUnits.toUnits(line,
+                                                 column - len(word))
+    cursor.beginEditBlock()
+    cursor.setPosition(start)
+    cursor.setPosition(block.position() + TextUnits.toUnits(line, column),
+                       QTextCursor.MoveMode.KeepAnchor)
+    cursor.insertText(made)
+    cursor.endEditBlock()
+    session = TemplateSession(
+        self.document(), [(name, start + TextUnits.toUnits(made, first),
+                           start + TextUnits.toUnits(made, last))
+                          for name, first, last in stops],
+        start + TextUnits.toUnits(made, end))
+    if session.isEmpty():
+      session.finish(self)
+      self.__template_session__ = None
+    else:
+      session.select(self)
+      self.__template_session__ = session
+    return True
+
   def getEnvironment(self) -> Optional[EnvironmentIndex]:
     """Gives what the environment of the project can import, or None."""
     return self.__editor_environment__
@@ -1126,7 +1199,8 @@ class CodeEditor(QPlainTextEdit):
     block = self.textCursor().block()
     self.__completion_all__ = CompletionSource.complete(
         analysis, self.toPlainText(), owner, line,
-        self.__editor_environment__, text[:start])
+        self.__editor_environment__, text[:start], self.__editor_path__,
+        () if self.__roots_action__ is None else self.__roots_action__())
     self.__completion_start__ = block.position() + TextUnits.toUnits(
         text, start)
     self._updateCompletion()
@@ -1215,13 +1289,17 @@ class CodeEditor(QPlainTextEdit):
 
   def _handleCompletionKey(self, event: QKeyEvent) -> bool:
     """Takes the keys that move in the names offered and choose one,
-    and tells whether it took the key."""
+    and tells whether it took the key; Tab after the word of a live
+    template makes the template instead."""
     key, Key = event.key(), Qt.Key
     listed = self._getCompletionList()
     steps = {Key.Key_Up.value: -1, Key.Key_Down.value: 1,
              Key.Key_PageUp.value: -9, Key.Key_PageDown.value: 9}
     if key in steps:
       listed.moveCurrent(steps[key])
+      return True
+    if key == Key.Key_Tab.value and self.expandTemplate():
+      self._hideCompletion()
       return True
     if key in (Key.Key_Return.value, Key.Key_Enter.value, Key.Key_Tab.value):
       self._acceptCompletion()
@@ -1311,6 +1389,21 @@ class CodeEditor(QPlainTextEdit):
       if key == Key.Key_Escape.value:
         self.clearSuggestion()
         return
+    session = self.__template_session__
+    if session is not None and not (ctrl or alt):
+      if key in (Key.Key_Tab.value, Key.Key_Return.value,
+                 Key.Key_Enter.value) and not shift:
+        if not session.step(self, 1):
+          self.__template_session__ = None
+        self._afterType('')
+        return
+      if key == Key.Key_Backtab.value:
+        session.step(self, -1)
+        return
+      if key == Key.Key_Escape.value:
+        session.leave()
+        self.__template_session__ = None
+        return
     if key == Key.Key_Space.value and ctrl:
       self._showCompletion(True)
       return
@@ -1323,6 +1416,9 @@ class CodeEditor(QPlainTextEdit):
       if shift:
         self.moveCursor(QTextCursor.MoveOperation.EndOfBlock)
       EditActions.newline(self, unit, python)
+      self._afterType('')
+      return
+    if key == Key.Key_Tab.value and not ctrl and self.expandTemplate():
       self._afterType('')
       return
     if key == Key.Key_Tab.value and not ctrl:
@@ -1354,8 +1450,10 @@ class CodeEditor(QPlainTextEdit):
 
   def mousePressEvent(self, event: QMouseEvent) -> None:
     """Unfolds at a box of a fold; with Ctrl, goes to where the name
-    clicked is defined; else places the cursor."""
+    clicked is defined; else places the cursor. A template being filled
+    in is left as it is."""
     self._hideCompletion()
+    self.__template_session__ = None
     point = event.position()
     for top, bottom, line in self.__sticky_rows__ or ():
       if top <= point.y() < bottom:
@@ -2112,13 +2210,79 @@ class CodeEditor(QPlainTextEdit):
       self.__breakpoint_action__(self)
     return now
 
-  def setBreakpointLines(self, lines: List[int]) -> None:
-    """Sets the breakpoints at lines from 1, and no others."""
-    self.__editor_breakpoints__.setLines(line - 1 for line in lines)
+  def setBreakpointLines(self, lines: List[int],
+                         settings: Optional[Settings] = None) -> None:
+    """Sets the breakpoints at lines from 1, and no others, with the
+    condition and the message to log of those that have them, by their
+    lines from 1; see 'getBreakpointSettings'."""
+    marks = self.__editor_breakpoints__
+    marks.setLines(line - 1 for line in lines)
+    for line, setting in (settings or {}).items():
+      kept = self._cleanSetting(setting)
+      if kept and marks.hasLine(int(line) - 1):
+        marks.setData(int(line) - 1, kept)
     self.getGutter().update()
     self._shareFile()
     if self.__breakpoint_action__ is not None:
       self.__breakpoint_action__(self)
+
+  @staticmethod
+  def _cleanSetting(setting: Optional[Dict[str, str]]
+                    ) -> Optional[Dict[str, str]]:
+    """Gives the condition and the message to log of a breakpoint, only
+    those not empty, or None where neither is."""
+    kept = {key: str(value).strip() for key, value in (
+        setting or {}).items() if key in ('condition', 'log') and str(
+        value).strip()}
+    return kept or None
+
+  def getBreakpointSettings(self) -> Settings:
+    """Gives the condition, 'condition', and the message to log,
+    'log', of each breakpoint that has either, by its line from 1: a
+    breakpoint with a condition stops only where it holds; one with a
+    message writes it, its braces filled in as an f-string's, and does
+    not stop."""
+    return {line + 1: dict(data) for line, data in (
+        self.__editor_breakpoints__.getDataByLine().items())}
+
+  def editBreakpoint(self, line: int, condition: str, log: str) -> None:
+    """Sets a breakpoint at a line, from 0, where none is, with a
+    condition and a message to log, either '' for none."""
+    marks = self.__editor_breakpoints__
+    if not marks.hasLine(line) and not marks.addLine(line):
+      return
+    marks.setData(line, self._cleanSetting({'condition': condition,
+                                            'log': log}))
+    self.getGutter().update()
+    self._shareFile()
+    if self.__breakpoint_action__ is not None:
+      self.__breakpoint_action__(self)
+
+  def describeBreakpoint(self, line: int) -> str:
+    """Says what the breakpoint at a line, from 0, does, for its tip;
+    '' where none is."""
+    marks = self.__editor_breakpoints__
+    if not marks.hasLine(line):
+      return ''
+    setting = marks.getData(line) or {}
+    words = ['Breakpoint']
+    if setting.get('condition'):
+      words.append('when %s' % setting['condition'])
+    if setting.get('log'):
+      words.append('logs %r and goes on' % setting['log'])
+    return ', '.join(words) + '. Right-click edits it.'
+
+  def setBreakpointEditAction(self, action: Callable[[Any, int], None]
+                              ) -> None:
+    """Sets what edits the breakpoint at a line, from 0, given the
+    editor and the line, as a right click on the gutter asks."""
+    self.__breakpoint_edit_action__ = action
+
+  def askBreakpoint(self, line: int) -> None:
+    """Asks for the condition and the message of the breakpoint at a
+    line, from 0, by the function set for it."""
+    if self.__breakpoint_edit_action__ is not None:
+      self.__breakpoint_edit_action__(self, line)
 
   def toggleBookmark(self, line: int) -> bool:
     """Sets a bookmark at a line, from 0, or takes it away; tells whether

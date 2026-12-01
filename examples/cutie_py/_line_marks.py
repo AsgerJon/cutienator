@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 from cutienator.QtGui import QTextCursor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Iterable, List
+  from typing import Any, Dict, Iterable, List
 
   from cutienator.QtGui import QTextDocument
 
@@ -24,6 +24,9 @@ class LineMarks:
   between them is taken out, become one.
 
   The lines are counted from 0, as the blocks of the document are.
+
+  A mark may hold data, as the condition of a breakpoint, which stays
+  with its line as the mark does; see 'setData'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -41,6 +44,8 @@ class LineMarks:
   #  Private Variables
   __marks_document__ = None
   __marks_cursors__ = None
+  #  The data of each mark that has any, by the id of its cursor.
+  __marks_data__ = None
 
   #  Public Variables
 
@@ -57,6 +62,7 @@ class LineMarks:
     for cursor in self.__marks_cursors__:
       line = cursor.blockNumber()
       if line in seen:
+        self.__marks_data__.pop(id(cursor), None)
         continue
       seen.add(line)
       kept.append(cursor)
@@ -75,6 +81,7 @@ class LineMarks:
     """Marks the lines given, from 0, and no others; lines past the end
     are left out."""
     self.__marks_cursors__ = []
+    self.__marks_data__ = {}
     for line in lines:
       self.addLine(line)
 
@@ -98,6 +105,7 @@ class LineMarks:
     """No lines marked yet in a document."""
     self.__marks_document__ = document
     self.__marks_cursors__ = []
+    self.__marks_data__ = {}
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,8 +140,13 @@ class LineMarks:
 
   def removeLine(self, line: int) -> None:
     """Takes the mark off a line, from 0."""
-    self.__marks_cursors__ = [cursor for cursor in self.__marks_cursors__
-                              if cursor.blockNumber() != line]
+    kept = []
+    for cursor in self.__marks_cursors__:
+      if cursor.blockNumber() == line:
+        self.__marks_data__.pop(id(cursor), None)
+      else:
+        kept.append(cursor)
+    self.__marks_cursors__ = kept
 
   def toggleLine(self, line: int) -> bool:
     """Marks a line, from 0, or takes its mark off; tells whether it is
@@ -146,3 +159,33 @@ class LineMarks:
   def clear(self) -> None:
     """Takes every mark off."""
     self.__marks_cursors__ = []
+    self.__marks_data__ = {}
+
+  def getData(self, line: int) -> Any:
+    """Gives the data of the mark of a line, from 0, or None where the
+    line has no mark or its mark no data."""
+    self.getLines()
+    for cursor in self.__marks_cursors__:
+      if cursor.blockNumber() == line:
+        return self.__marks_data__.get(id(cursor))
+    return None
+
+  def setData(self, line: int, data: Any) -> bool:
+    """Gives the mark of a line, from 0, data, None for none; tells
+    whether the line has a mark."""
+    self.getLines()
+    for cursor in self.__marks_cursors__:
+      if cursor.blockNumber() == line:
+        if data is None:
+          self.__marks_data__.pop(id(cursor), None)
+        else:
+          self.__marks_data__[id(cursor)] = data
+        return True
+    return False
+
+  def getDataByLine(self) -> Dict[int, Any]:
+    """Gives the data of each mark that has any, by its line, from 0."""
+    self.getLines()
+    return {cursor.blockNumber(): self.__marks_data__[id(cursor)]
+            for cursor in self.__marks_cursors__
+            if id(cursor) in self.__marks_data__}

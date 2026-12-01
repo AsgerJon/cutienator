@@ -281,6 +281,30 @@ class GitRepository:
       return path
     return os.path.relpath(path, self.__repository_top__)
 
+  def readStage(self, path: str, stage: int) -> Optional[str]:
+    """Gives a file as a stage of a merge in conflict has it, 1 the
+    base, 2 ours, 3 theirs, or None where that stage has no such file,
+    as where one side added it."""
+    relative = os.path.relpath(os.path.abspath(path), self.getTop())
+    try:
+      return self.run('show', ':%d:%s' % (stage, relative.replace(
+          os.sep, '/')))
+    except OSError:
+      return None
+
+  def readConflicts(self) -> List[str]:
+    """
+    Gives the full paths of the files a merge left in conflict.
+
+    Raises
+    ------
+
+    OSError
+      git refuses.
+    """
+    return [os.path.join(self.getTop(), state.getPath())
+            for state in self.readStatus() if state.isConflict()]
+
   def stage(self, paths: Sequence[str]) -> None:
     """Puts files as they are into the index, new and deleted ones too."""
     if paths:

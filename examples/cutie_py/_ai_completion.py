@@ -188,6 +188,10 @@ class AiCompletion:
     """Gives the address of the API, as 'http://127.0.0.1:1234/v1'."""
     return self.__ai_server__
 
+  def getKey(self) -> str:
+    """Gives the key the server asks for, '' for none."""
+    return self.__ai_key__
+
   def getModel(self) -> Optional[str]:
     """Gives the model asked, or None while none is found."""
     return self.__ai_model__

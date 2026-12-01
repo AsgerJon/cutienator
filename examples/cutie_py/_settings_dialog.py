@@ -28,6 +28,7 @@ from ._code_style import CodeStyle
 from ._color_scheme import ColorScheme
 from ._fuzzy_match import FuzzyMatch
 from ._inspections import Inspections
+from ._live_templates import LiveTemplates
 from ._ide_settings import IdeSettings
 from ._managed_pins import ManagedPins
 from ._python_highlighter import PythonHighlighter
@@ -136,6 +137,12 @@ class SettingsDialog(QDialog):
   #  The mark of profiles exported under CutiePy's former name, Cute IDE,
   #  still taken.
   FORMER_PROFILE_MARK = 'cuteIdeInspectionProfile'
+  TEMPLATES_HELP = ("In a body, $NAME$ is a field to fill in, Tab going "
+                    'on to the next; a field written twice is filled in '
+                    'both places. $END$ is where the cursor ends, $$ a '
+                    'dollar. A tab at the start of a line is a step of '
+                    'indentation. Tab after the word, in a file of '
+                    'Python, makes the template.')
   KEYMAP_HELP = ('Choose a command, click the box and press its keys. '
                  'Keys another command has are taken from it. A command '
                  'whose keys you changed is marked blue. The keys of a '
@@ -164,6 +171,14 @@ class SettingsDialog(QDialog):
   __timer_id__ = None
   #  The keys of the commands changed, and those CutiePy gives them.
   __dialog_keymap__ = None
+  #  The user's live templates as the page Live Templates holds them,
+  #  and its widgets: the words, the word and the body, the note.
+  __dialog_templates__ = None
+  __template_list__ = None
+  __template_word__ = None
+  __template_body__ = None
+  __template_note__ = None
+  __template_buttons__ = None
   __default_keys__ = None
   __keymap_search__ = None
   __keymap_list__ = None
@@ -368,6 +383,7 @@ class SettingsDialog(QDialog):
     values = {name: self._readValue(name)
               for name in self.__dialog_fields__}
     values['keymap'] = dict(self.__dialog_keymap__)
+    values['liveTemplates'] = dict(self.__dialog_templates__)
     profiles = copy.deepcopy(self.__inspection_profiles__)
     if not profiles.get(Inspections.DEFAULT, True):
       profiles.pop(Inspections.DEFAULT)
@@ -399,6 +415,8 @@ class SettingsDialog(QDialog):
         widget.setPlainText(value)
     self.__dialog_keymap__ = settings.get('keymap')
     self._refreshKeymap(True)
+    self.__dialog_templates__ = settings.get('liveTemplates')
+    self._refreshTemplates()
     profiles = settings.get('inspectionProfiles')
     profiles.setdefault(Inspections.DEFAULT, {})
     self.__inspection_profiles__ = profiles
@@ -506,8 +524,10 @@ class SettingsDialog(QDialog):
     tabs.addTab(self._buildScheme(), 'Color Scheme')
     tabs.addTab(self._buildActions(), 'Actions on Save')
     tabs.addTab(self._buildSystem(), 'System')
+    tabs.addTab(self._buildRemote(), 'Remote')
     tabs.addTab(self._buildAi(), 'AI Completion')
     tabs.addTab(self._buildInspections(), 'Inspections')
+    tabs.addTab(self._buildTemplates(), 'Live Templates')
     tabs.addTab(self._buildKeymap(), 'Keymap')
     reset, accept, cancel = (Button('Reset to Defaults'), Button('OK'),
                              Button('Cancel'))
@@ -660,6 +680,39 @@ class SettingsDialog(QDialog):
                    'choose a project, rather than the last project')
     self._addNote(form, 'Files not saved yet, which have no name, are '
                   'left for you to save.')
+    return page
+
+  def _buildRemote(self) -> QWidget:
+    """Makes the page of the runs on a remote machine, see
+    'RemoteRun'."""
+    page = QWidget()
+    form = QFormLayout(page)
+    self._addNote(form, 'Run File on Remote Machine copies the project '
+                  'there by rsync and runs the file there by ssh, its '
+                  'output here. It needs sh, ssh and rsync here, and '
+                  'gcloud for an instance of Google Cloud.')
+    for name, label, shown in (
+        ('gcloudInstance', 'Instance of Google Cloud:',
+         'None: the machine below'),
+        ('gcloudZone', 'Its zone:', "The zone of gcloud's settings"),
+        ('remoteHost', 'Machine:', 'user@host, or the user of the instance'),
+        ('remoteSsh', 'Options of ssh:', '-i ~/.ssh/key -p 2222'),
+        ('remoteFolder', 'Copy the project into:', 'cutiepy-runs'),
+        ('remotePython', 'Python there:', 'python3'),
+        ('remoteExclude', 'Leave out:', '.git __pycache__'),
+        ('remoteKeepAlive', 'Every minute there run:',
+         'touch /run/deadhand')):
+      line = QLineEdit()
+      line.setPlaceholderText(shown)
+      self.__dialog_fields__[name] = line
+      form.addRow(label, line)
+    self._addCheck(form, 'gcloudStart', 'Start the instance where it is '
+                   'stopped')
+    self._addCheck(form, 'gcloudStop', 'Stop the instance after each run')
+    self._addNote(form, 'Only the project is copied, under its own name; '
+                  'what is gone here is deleted there. The program there '
+                  'writes its errors with its output, and stops when Stop '
+                  'is pressed here.')
     return page
 
   def _buildAi(self) -> QWidget:
@@ -1530,6 +1583,138 @@ class SettingsDialog(QDialog):
       self.importProfile(path)
     except (OSError, ValueError) as refusal:
       self._tellProfile(str(refusal))
+
+  def _buildTemplates(self) -> QWidget:
+    """Makes the page of the live templates: the words at the left, the
+    word chosen and its body at the right."""
+    page = QWidget()
+    words = RowList()
+    words.setEmptyText('No templates.')
+    words.setCurrentAction(lambda row: self._showTemplate(row.getPayload()))
+    word = QLineEdit()
+    word.setPlaceholderText('The word Tab makes into the template')
+    body = QPlainTextEdit()
+    body.setFont(CodeStyle.getFont())
+    body.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
+    keep, remove, restore = (Button('Keep Template'), Button('Remove'),
+                             Button("Restore CutiePy's"))
+    keep.setAction(self.keepTemplate)
+    remove.setAction(self.removeTemplate)
+    restore.setAction(self.restoreTemplate)
+    buttons = QHBoxLayout()
+    for button in (keep, remove, restore):
+      buttons.addWidget(button)
+    buttons.addStretch(1)
+    note = QLabel('')
+    note.setWordWrap(True)
+    guide = QLabel(self.TEMPLATES_HELP)
+    guide.setWordWrap(True)
+    guide.setStyleSheet('color: #8a8a92;')
+    right = QWidget()
+    column = QVBoxLayout(right)
+    column.setContentsMargins(0, 0, 0, 0)
+    column.addWidget(QLabel('Word:'))
+    column.addWidget(word)
+    column.addWidget(QLabel('Body:'))
+    column.addWidget(body, 1)
+    column.addLayout(buttons)
+    column.addWidget(note)
+    column.addWidget(guide)
+    splitter = QSplitter(Qt.Orientation.Horizontal)
+    splitter.addWidget(words)
+    splitter.addWidget(right)
+    splitter.setStretchFactor(1, 2)
+    rows = QVBoxLayout(page)
+    rows.addWidget(splitter)
+    self.__template_list__, self.__template_word__ = words, word
+    self.__template_body__, self.__template_note__ = body, note
+    self.__template_buttons__ = [keep, remove, restore]
+    return page
+
+  def _refreshTemplates(self, chosen: Optional[str] = None) -> None:
+    """Lists the words of the templates, CutiePy's and the user's, each
+    with what it is, the word chosen current, else the first."""
+    own = self.__dialog_templates__
+    rows = []
+    for word in sorted(set(LiveTemplates.BUILT_IN) | set(own)):
+      if word in own and not own[word]:
+        detail = "CutiePy's, removed"
+      elif word in own and word in LiveTemplates.BUILT_IN:
+        detail = "CutiePy's, changed"
+      elif word in own:
+        detail = 'yours'
+      else:
+        detail = LiveTemplates.describe(word)
+      rows.append(Row(word, detail, payload=word))
+    listed = self.__template_list__
+    listed.setRows(rows)
+    names = [row.getPayload() for row in rows]
+    if rows:
+      listed.setCurrentIndex(names.index(chosen) if chosen in names else 0)
+
+  def _showTemplate(self, word: str) -> None:
+    """Shows a template: its word and its body, CutiePy's where the
+    user removed it."""
+    own = self.__dialog_templates__
+    body = own.get(word) or LiveTemplates.BUILT_IN.get(word, ('', ''))[1]
+    self.__template_word__.setText(word)
+    self.__template_body__.setPlainText(body)
+
+  def getTemplates(self) -> Dict[str, str]:
+    """Gives the user's live templates as the page holds them."""
+    return dict(self.__dialog_templates__)
+
+  def getTemplateNote(self) -> str:
+    """Gives what the page of the templates says."""
+    return self.__template_note__.text()
+
+  def keepTemplate(self) -> None:
+    """Keeps the word and the body written as a template of the user,
+    where the word is a name and the body's fields are sound; one the
+    same as CutiePy's is CutiePy's again."""
+    word = self.__template_word__.text().strip()
+    body = self.__template_body__.toPlainText()
+    if not word.isidentifier():
+      self.__template_note__.setText("'%s' is no word Tab can follow: a "
+                                     'word is a name.' % word)
+      return
+    if not body:
+      self.__template_note__.setText('The body is empty; Remove takes a '
+                                     'template away.')
+      return
+    try:
+      LiveTemplates.expand(body, '', '  ')
+    except ValueError as refusal:
+      self.__template_note__.setText(str(refusal))
+      return
+    if body == LiveTemplates.BUILT_IN.get(word, ('', None))[1]:
+      self.__dialog_templates__.pop(word, None)
+    else:
+      self.__dialog_templates__[word] = body
+    self.__template_note__.setText("'%s' kept." % word)
+    self._refreshTemplates(word)
+
+  def removeTemplate(self) -> None:
+    """Takes the template of the word written away: the user's, or
+    one of CutiePy's, which Restore brings back."""
+    word = self.__template_word__.text().strip()
+    if word in LiveTemplates.BUILT_IN:
+      self.__dialog_templates__[word] = ''
+    else:
+      self.__dialog_templates__.pop(word, None)
+    self.__template_note__.setText("'%s' removed." % word)
+    self._refreshTemplates(word)
+
+  def restoreTemplate(self) -> None:
+    """Brings CutiePy's template of the word written back."""
+    word = self.__template_word__.text().strip()
+    if word not in LiveTemplates.BUILT_IN:
+      self.__template_note__.setText("CutiePy has no template '%s'." % word)
+      return
+    self.__dialog_templates__.pop(word, None)
+    self.__template_note__.setText("CutiePy's '%s' is back." % word)
+    self._refreshTemplates(word)
+    self._showTemplate(word)
 
   def _buildKeymap(self) -> QWidget:
     """Makes the page of the keys of the commands."""

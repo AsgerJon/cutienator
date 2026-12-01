@@ -105,6 +105,27 @@ What it does
   the gutter at each test runs it and shows how it last went; coverage,
   of the branches by coverage.py where installed, else of the lines,
   as bars in the gutter and a table by file ('TestResults').
+- More of PyCharm: Surround With, Ctrl+Alt+T ('CodeSurrounder'); Inline
+  Variable, Ctrl+Alt+N ('VariableInliner'); live templates, a word and
+  Tab, as 'main' or 'iter', their fields walked by Tab, the user's own
+  on the page Live Templates of the settings ('LiveTemplates');
+  Parameter Info, Ctrl+P ('CallFinder'); Type Hierarchy, Ctrl+H, and
+  Call Hierarchy, Ctrl+Alt+H ('HierarchyFinder'); Replace in Files,
+  Ctrl+Shift+R ('FileReplacer'), Find in Files reading the files open
+  as typed; Profile File, the slowest functions of a run under Python's
+  profiler ('ProfileAgent', 'ProfileResults').
+- Run File on Remote Machine, Ctrl+Alt+F10: the project copied by
+  rsync to a machine of the settings, page Remote, and the file run
+  there by ssh, its output in the panel Run and Stop stopping it there;
+  the machine may be an instance of Google Cloud, started first where
+  it is stopped, and stopped after the run where asked ('RemoteRun').
+- Rituals, in a checkout of cutienator: the mouse on the name of a
+  ritual shows the function of Qt it calls, its sigil and how it stands
+  on Linux, macOS on Apple silicon and on Intel, and Windows by the
+  newest scrolls of the four horsemen ('ScrollReader'); Ctrl+B goes
+  between a cute method and its ritual; Go to Ritual, Ctrl+Alt+B, Go to
+  Sigil, Ctrl+Alt+G, and Ritual Status, Ctrl+Alt+Shift+R, take the
+  rituals of the method at the cursor ('RitualFinder', 'RitualDialog').
 - Git, Ctrl+K: the files changed, checked and committed with a message
   or amending the last commit, rolled back, their diffs; the log; the
   branch against the one it follows, fetched, pulled and pushed in the
@@ -232,6 +253,35 @@ from ._class_mover import ClassMover
 from ._test_results import TestResults
 from ._test_finder import TestFinder
 from ._test_panel import TestPanel
+from ._ritual_finder import RitualFinder
+from ._scroll_reader import ScrollReader
+from ._remote_run import RemoteRun
+from ._code_surrounder import CodeSurrounder
+from ._variable_inliner import VariableInliner
+from ._live_templates import LiveTemplates
+from ._template_session import TemplateSession
+from ._call_finder import CallFinder
+from ._hierarchy_finder import HierarchyFinder
+from ._hierarchy_dialog import HierarchyDialog
+from ._file_replacer import FileReplacer
+from ._profile_agent import ProfileAgent
+from ._profile_results import ProfileResults
+from ._profile_dialog import ProfileDialog
+from ._ritual_facts import RitualFacts
+from ._ritual_dialog import RitualDialog
+from ._worktoy_reader import WorktoyReader
+from ._breakpoint_dialog import BreakpointDialog
+from ._project_rename import ProjectRename
+from ._rename_dialog import RenameDialog
+from ._code_extractor import CodeExtractor
+from ._terminal_screen import TerminalScreen
+from ._terminal_session import TerminalSession
+from ._terminal_panel import TerminalPanel
+from ._ai_chat import AiChat
+from ._ai_chat_panel import AiChatPanel
+from ._three_way_merge import ThreeWayMerge
+from ._merge_dialog import MergeDialog
+from ._signature_changer import SignatureChanger
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -259,7 +309,14 @@ __all__ = [
     'GitRepository', 'GitHost', 'GitPanel', 'EnvironmentIndex',
     'DependencyFinder', 'DependencyDialog', 'HouseStyle',
     'HouseStyleFixes', 'ClassMover', 'TestResults', 'TestFinder',
-    'TestPanel',
+    'TestPanel', 'RitualFinder', 'ScrollReader', 'RitualFacts',
+    'RitualDialog', 'WorktoyReader', 'BreakpointDialog', 'ProjectRename',
+    'RenameDialog', 'CodeExtractor', 'TerminalScreen', 'TerminalSession',
+    'TerminalPanel', 'AiChat', 'AiChatPanel', 'ThreeWayMerge', 'MergeDialog',
+    'SignatureChanger', 'RemoteRun', 'CodeSurrounder', 'VariableInliner',
+    'LiveTemplates', 'TemplateSession', 'CallFinder',
+    'HierarchyFinder', 'HierarchyDialog', 'FileReplacer',
+    'ProfileAgent', 'ProfileResults', 'ProfileDialog',
     'main',
 ]
 

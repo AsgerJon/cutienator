@@ -22,9 +22,11 @@ class Session:
   in the folder of settings of the user, 'cutie_py/session.json': the
   folder open, the files open in it and where the cursor was in each,
   the file shown, the folders and the files opened before, the size of
-  the font, the breakpoints and bookmarks of each file, and the
-  settings, an 'IdeSettings'. A file that is not one CutiePy wrote
-  raises, so nothing of the user's is written over.
+  the font, the breakpoints and bookmarks of each file, the condition
+  and the message to log of each breakpoint that has them, the
+  expressions the debugger watches, and the settings, an
+  'IdeSettings'. A file that is not one CutiePy wrote raises, so
+  nothing of the user's is written over.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -80,6 +82,8 @@ class Session:
         record.get('breakpoints', {}))
     session.__session_bookmarks__ = cls._readLines(
         record.get('bookmarks', {}))
+    session.setBreakpointSettings(record.get('breakpointSettings', {}))
+    session.setWatches(record.get('watches', ()))
     try:
       session.__session_settings__ = IdeSettings.fromRecord(
           record.get('settings', {}))
@@ -131,6 +135,8 @@ class Session:
   __font_size__ = None
   __session_breakpoints__ = None
   __session_bookmarks__ = None
+  __breakpoint_settings__ = None
+  __session_watches__ = None
   __run_configs__ = None
   __session_settings__ = None
 
@@ -195,6 +201,17 @@ class Session:
   def getRunConfigs(self) -> List[RunConfig]:
     """Gives the run configurations kept, in their order."""
     return list(self.__run_configs__ or ())
+
+  def getBreakpointSettings(self) -> Dict[str, Dict[int, Dict[str, str]]]:
+    """Gives the condition and the message to log of each breakpoint
+    that has them, by file and line from 1; see
+    'CodeEditor.getBreakpointSettings'."""
+    return {path: {line: dict(setting) for line, setting in lines.items()}
+            for path, lines in (self.__breakpoint_settings__ or {}).items()}
+
+  def getWatches(self) -> List[str]:
+    """Gives the expressions the debugger watches, in order."""
+    return list(self.__session_watches__ or ())
 
   def getBookmarks(self) -> Dict[str, List[int]]:
     """Gives the lines of the bookmarks of each file, from 1."""
@@ -289,6 +306,24 @@ class Session:
     """Sets the settings the user chose."""
     self.__session_settings__ = settings
 
+  def setBreakpointSettings(self, settings: Dict[str, Dict[Any, Any]]
+                            ) -> None:
+    """Sets the condition and the message to log of the breakpoints, by
+    file and line from 1; those empty are left out."""
+    kept = {}
+    for path, lines in dict(settings).items():
+      for line, setting in dict(lines).items():
+        clean = {key: str(value) for key, value in dict(setting).items()
+                 if key in ('condition', 'log') and str(value).strip()}
+        if clean:
+          kept.setdefault(str(path), {})[int(line)] = clean
+    self.__breakpoint_settings__ = kept
+
+  def setWatches(self, watches: List[str]) -> None:
+    """Sets the expressions the debugger watches, in order."""
+    self.__session_watches__ = [str(text) for text in watches if str(
+        text).strip()]
+
   def setBookmarks(self, marks: Dict[str, List[int]]) -> None:
     """Sets the lines of the bookmarks of each file, from 1."""
     self.__session_bookmarks__ = self._readLines(marks)
@@ -365,6 +400,10 @@ class Session:
         'fontSize': self.getFontSize(),
         'breakpoints': self.getBreakpoints(),
         'bookmarks': self.getBookmarks(),
+        'breakpointSettings': {path: {str(line): setting for line, setting
+                                      in lines.items()} for path, lines in
+                               self.getBreakpointSettings().items()},
+        'watches': self.getWatches(),
         'settings': self.getSettings().toRecord(),
         'runConfigs': [config.toRecord() for config in self.getRunConfigs()],
     }

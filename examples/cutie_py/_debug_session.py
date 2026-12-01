@@ -14,7 +14,7 @@ from cutienator.QtNetwork import QHostAddress, QTcpServer
 from ._script_runner import ScriptRunner
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, Dict, List, Optional
+  from typing import Any, Callable, Dict, List, Optional, Sequence
 
   from cutienator.QtCore import QTimerEvent
 
@@ -58,6 +58,8 @@ class DebugSession(QObject):
   #  Class Variables
   TICK = 30
   BREAKS = 'CUTE_IDE_BREAKS'
+  SETTINGS = 'CUTE_IDE_BREAK_SETTINGS'
+  WATCHES = 'CUTE_IDE_WATCHES'
 
   #  Fallback Variables
 
@@ -210,13 +212,16 @@ class DebugSession(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def start(self, program: str, arguments: List[str], folder: str,
-            environment: Dict[str, str],
-            breaks: Dict[str, List[int]]) -> None:
+            environment: Dict[str, str], breaks: Dict[str, List[int]],
+            settings: Optional[Dict[str, Dict[int, Dict[str, str]]]] = None,
+            watches: Sequence[str] = ()) -> None:
     """
     Runs a program under the agent: Python, the arguments that name the
     program, a file or '-m' and a module, and its own, in a folder, with
-    an environment and the breakpoints of each file, its lines from 1.
-    A program running under the debugger is stopped first.
+    an environment and the breakpoints of each file, its lines from 1,
+    the condition and the message to log of those that have them, by
+    file and line, and the expressions watched. A program running under
+    the debugger is stopped first.
 
     Raises
     ------
@@ -231,6 +236,10 @@ class DebugSession(QObject):
     self.__session_server__ = server
     environment = dict(environment)
     environment[self.BREAKS] = json.dumps(breaks)
+    environment[self.SETTINGS] = json.dumps({
+        path: {str(line): setting for line, setting in lines.items()}
+        for path, lines in (settings or {}).items()})
+    environment[self.WATCHES] = json.dumps(list(watches))
     agent = ['-u', self.getAgentPath(), str(server.serverPort())]
     try:
       self.__session_runner__.start(program, agent + list(arguments),
@@ -248,11 +257,22 @@ class DebugSession(QObject):
       return
     self.__session_socket__.write(line)
 
-  def sendBreaks(self, path: str, lines: List[int]) -> None:
-    """Tells the agent the breakpoints of a file, its lines from 1, while
-    a program runs."""
+  def sendBreaks(self, path: str, lines: List[int],
+                 settings: Optional[Dict[int, Dict[str, str]]] = None
+                 ) -> None:
+    """Tells the agent the breakpoints of a file, its lines from 1, and
+    the condition and the message of those that have them, while a
+    program runs."""
     if self.isRunning():
-      self.send({'do': 'breaks', 'file': path, 'lines': list(lines)})
+      self.send({'do': 'breaks', 'file': path, 'lines': list(lines),
+                 'settings': {str(line): setting for line, setting in (
+                     settings or {}).items()}})
+
+  def sendWatches(self, watches: Sequence[str]) -> None:
+    """Tells the agent the expressions watched, while a program
+    runs."""
+    if self.isRunning():
+      self.send({'do': 'watches', 'texts': list(watches)})
 
   def write(self, text: str) -> None:
     """Gives the program text to read, as typed."""

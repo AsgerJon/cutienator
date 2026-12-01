@@ -33,18 +33,28 @@ class DebugAgent(bdb.Bdb):
   a socket, one JSON object a line each way.
 
   The agent tells, as 'event': 'stopped', with the reason, the frames,
-  innermost first, each its function, file and line, and the variables
-  of the innermost; 'running' when it goes on; 'frame' with the
-  variables of a frame asked for; 'value' with what an expression gave;
-  'exception' with the text of an exception the program did not catch,
-  and stops there to be looked at.
+  innermost first, each its function, file and line, the variables of
+  the innermost and what each watch gives there; 'running' when it goes
+  on; 'frame' with the variables and the watches of a frame asked for;
+  'value' with what an expression gave; 'exception' with the text of an
+  exception the program did not catch, and stops there to be looked
+  at.
 
   The IDE tells, as 'do': 'continue', 'next', 'step', 'return' (out of
   the function) and 'quit'; 'frame' and 'evaluate', each with the index
-  of a frame; 'breaks', the breakpoints of a file, and 'pause', both
-  taken at once, while the program runs, by a thread reading the
-  socket. A pause sets the trace of every frame of the program, so it
-  stops at the next line even in a loop no breakpoint was in.
+  of a frame; 'breaks', the breakpoints of a file, with the condition
+  and the message of those that have them, 'watches', the expressions
+  watched, and 'pause', taken at once, while the program runs, by a
+  thread reading the socket. A pause sets the trace of every frame of
+  the program, so it stops at the next line even in a loop no
+  breakpoint was in.
+
+  A breakpoint with a condition stops only where the condition holds,
+  as 'bdb' decides; one whose condition raises stops, as in 'pdb'. A
+  breakpoint with a message to log does not stop: the message is
+  written to the output of the program, in its order with the rest, its
+  braces filled in as an f-string's in the frame, and the program goes
+  on.
 
   The program runs with its own path of imports, as if Python ran it:
   the folder of the file first, or the folder Python runs in for a
@@ -71,6 +81,8 @@ class DebugAgent(bdb.Bdb):
   #  Class Variables
   SHOWN = 300
   BREAKS = 'CUTE_IDE_BREAKS'
+  SETTINGS = 'CUTE_IDE_BREAK_SETTINGS'
+  WATCHES = 'CUTE_IDE_WATCHES'
 
   #  Fallback Variables
 
@@ -88,6 +100,10 @@ class DebugAgent(bdb.Bdb):
   __agent_paused__ = False
   __main_thread__ = None
   __own_files__ = None
+  #  The message of each breakpoint that logs, by its file and line, and
+  #  the expressions watched.
+  __break_logs__ = None
+  __agent_watches__ = None
 
   #  Public Variables
 
@@ -131,13 +147,25 @@ class DebugAgent(bdb.Bdb):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def setBreaks(self, path: str, lines: List[int]) -> None:
+  def setBreaks(self, path: str, lines: List[int],
+                settings: Optional[Dict[str, Any]] = None) -> None:
     """Sets the breakpoints of a file, the lines from 1, in the place of
-    those it had."""
+    those it had, with the condition and the message to log of those
+    that have them, by their lines."""
     path = self.canonic(path)
     self.clear_all_file_breaks(path)
+    for key in [key for key in self.__break_logs__ if key[0] == path]:
+      del self.__break_logs__[key]
     for line in lines:
-      self.set_break(path, int(line))
+      setting = (settings or {}).get(str(line)) or (settings or {}).get(
+          int(line)) or {}
+      self.set_break(path, int(line), cond=setting.get('condition') or None)
+      if setting.get('log'):
+        self.__break_logs__[(path, int(line))] = setting['log']
+
+  def setWatches(self, texts: List[str]) -> None:
+    """Sets the expressions watched."""
+    self.__agent_watches__ = [str(text) for text in texts]
 
   def _goOn(self) -> None:
     """Runs on to the next breakpoint, the trace kept, so breakpoints set
@@ -166,6 +194,8 @@ class DebugAgent(bdb.Bdb):
     self.__agent_lock__ = threading.Lock()
     self.__agent_commands__ = queue.Queue()
     self.__main_thread__ = threading.get_ident()
+    self.__break_logs__ = {}
+    self.__agent_watches__ = []
     self.__own_files__ = {self.canonic(name) for name in (
         __file__, bdb.__file__, runpy.__file__, threading.__file__)}
     reader = threading.Thread(target=self._read, daemon=True)
@@ -195,7 +225,10 @@ class DebugAgent(bdb.Bdb):
           continue
         record = json.loads(line)
         if record.get('do') == 'breaks':
-          self.setBreaks(record['file'], record['lines'])
+          self.setBreaks(record['file'], record['lines'],
+                         record.get('settings'))
+        elif record.get('do') == 'watches':
+          self.setWatches(record.get('texts', []))
         elif record.get('do') == 'pause':
           self._pause()
         else:
@@ -223,14 +256,16 @@ class DebugAgent(bdb.Bdb):
         'event': 'stopped', 'reason': reason, 'text': text,
         'frames': [[f.f_code.co_name, self.canonic(f.f_code.co_filename),
                     f.f_lineno] for f in frames],
-        'variables': self._describeFrame(0)})
+        'variables': self._describeFrame(0),
+        'watches': self._watch(0)})
     while True:
       record = self.__agent_commands__.get()
       do = record.get('do')
       if do == 'frame':
         index = int(record.get('index', 0))
         self.send({'event': 'frame', 'index': index,
-                   'variables': self._describeFrame(index)})
+                   'variables': self._describeFrame(index),
+                   'watches': self._watch(index)})
         continue
       if do == 'evaluate':
         self._evaluate(record.get('text', ''), int(record.get('index', 0)))
@@ -252,6 +287,35 @@ class DebugAgent(bdb.Bdb):
     else:
       self._goOn()
     self.send({'event': 'running'})
+
+  def _watch(self, index: int) -> List[List[str]]:
+    """Gives what each expression watched gives in a frame, or what it
+    raised."""
+    frames = self.__agent_frames__ or []
+    if not 0 <= index < len(frames):
+      return []
+    frame, found = frames[index], []
+    for text in list(self.__agent_watches__):
+      try:
+        value = self.describeValue(eval(text, frame.f_globals,
+                                        frame.f_locals))
+      except Exception as refusal:
+        value = '%s: %s' % (type(refusal).__name__, refusal)
+      found.append([text, value])
+    return found
+
+  @staticmethod
+  def _log(frame: FrameType, message: str) -> None:
+    """Writes the message of a breakpoint that logs to the output of
+    the program, its braces filled in as an f-string's in a frame, or
+    with why they could not be."""
+    try:
+      text = str(eval('f' + repr(message), frame.f_globals,
+                      frame.f_locals))
+    except Exception as refusal:
+      text = '%s (%s: %s)' % (message, type(refusal).__name__, refusal)
+    sys.stdout.write(text + '\n')
+    sys.stdout.flush()
 
   def _evaluate(self, text: str, index: int) -> None:
     """Runs a line of Python in a frame stopped in, and tells what it
@@ -303,6 +367,12 @@ class DebugAgent(bdb.Bdb):
       reason = 'step'
     else:
       reason = 'breakpoint'
+      message = self.__break_logs__.get((self.canonic(
+          frame.f_code.co_filename), frame.f_lineno))
+      if message is not None:
+        self._log(frame, message)
+        self._goOn()
+        return
     self._interact(frame, reason)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,8 +434,10 @@ def main(arguments: List[str]) -> int:
   connection.settimeout(None)
   agent = DebugAgent(connection)
   breaks = json.loads(os.environ.pop(DebugAgent.BREAKS, '{}'))
+  settings = json.loads(os.environ.pop(DebugAgent.SETTINGS, '{}'))
   for file, lines in breaks.items():
-    agent.setBreaks(file, lines)
+    agent.setBreaks(file, lines, settings.get(file))
+  agent.setWatches(json.loads(os.environ.pop(DebugAgent.WATCHES, '[]')))
   return agent.runProgram(module, path, rest)
 
 

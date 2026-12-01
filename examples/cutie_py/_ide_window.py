@@ -8,7 +8,9 @@ import difflib
 import html
 import keyword
 import os
+import subprocess
 import sys
+import tempfile
 import textwrap
 import time
 import tokenize
@@ -30,18 +32,24 @@ from ._dependency_dialog import DependencyDialog
 from ._dependency_finder import DependencyFinder
 from ._environment_index import EnvironmentIndex
 from ._environment_manager import EnvironmentManager
+from ._ai_chat_panel import AiChatPanel
 from ._ai_completion import AiCompletion
 from ._ai_runtime import AiRuntime
 from ._art_distributor import ArtDistributor
 from ._managed_pins import ManagedPins
+from ._merge_dialog import MergeDialog
 from ._scheme_pack import SchemePack
 from ._ai_memory import AiMemory
 from ._history_library import HistoryLibrary
 from ._breadcrumbs import Breadcrumbs
+from ._call_finder import CallFinder
+from ._breakpoint_dialog import BreakpointDialog
 from ._class_mover import ClassMover
 from ._code_analysis import CodeAnalysis
 from ._code_formatter import CodeFormatter
 from ._code_editor import CodeEditor
+from ._code_extractor import CodeExtractor
+from ._code_surrounder import CodeSurrounder
 from ._code_style import CodeStyle
 from ._color_scheme import ColorScheme
 from ._copyright_notice import CopyrightNotice
@@ -51,6 +59,7 @@ from ._doc_finder import DocFinder
 from ._edit_actions import EditActions
 from ._editor_tabs import EditorTabs
 from ._find_bar import FindBar
+from ._file_replacer import FileReplacer
 from ._file_search import FileSearch
 from ._find_panel import FindPanel
 from ._fuzzy_match import FuzzyMatch
@@ -59,35 +68,50 @@ from ._git_host import GitHost
 from ._git_panel import GitPanel
 from ._git_repository import GitRepository
 from ._house_style_fixes import HouseStyleFixes
+from ._hierarchy_dialog import HierarchyDialog
+from ._hierarchy_finder import HierarchyFinder
 from ._ide_settings import IdeSettings
 from ._ide_icons import IdeIcons
 from ._import_cleaner import ImportCleaner
 from ._import_finder import ImportFinder
+from ._signature_changer import SignatureChanger
 from ._signature_finder import SignatureFinder
 from ._inspection_panel import InspectionPanel
 from ._inspections import Inspections
+from ._live_templates import LiveTemplates
 from ._local_history import LocalHistory
 from ._local_history_dialog import LocalHistoryDialog
 from ._name_search import NameSearch
 from ._navigation_history import NavigationHistory
 from ._problems_panel import ProblemsPanel
+from ._profile_dialog import ProfileDialog
+from ._profile_results import ProfileResults
 from ._project_dialog import ProjectDialog
 from ._project_templates import ProjectTemplates
 from ._project_file import ProjectFile
 from ._project_index import ProjectIndex
+from ._project_rename import ProjectRename
 from ._project_tree import ProjectTree
 from ._quick_fixes import QuickFixes
 from ._quick_picker import QuickPicker
+from ._remote_run import RemoteRun
+from ._rename_dialog import RenameDialog
+from ._ritual_dialog import RitualDialog
+from ._ritual_facts import RitualFacts
+from ._ritual_finder import RitualFinder
 from ._run_config import RunConfig
 from ._run_config_dialog import RunConfigDialog
 from ._run_panel import RunPanel
 from ._save_actions import SaveActions
+from ._scroll_reader import ScrollReader
 from ._session import Session
 from ._settings_dialog import SettingsDialog
 from ._structure_panel import StructurePanel
 from ._suppressions import Suppressions
+from ._terminal_panel import TerminalPanel
 from ._test_panel import TestPanel
 from ._text_units import TextUnits
+from ._variable_inliner import VariableInliner
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional, Tuple, Union
@@ -96,16 +120,20 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from cutienator.QtCore import QPoint, QTimerEvent
 
   from ._problem import Problem
+  from ._text_search import TextSearch
   from ._test_results import TestResults
 
   Keys = Union[str, QKeySequence.StandardKey, None]
+  Settings = Dict[str, str]
 
 
 class IdeWindow(QMainWindow):
   """
   The window of CutiePy: the editors in the middle, under their tabs
   and the find bar, over the breadcrumbs of the cursor; at the left the
-  panels Project and Structure; at the bottom Run, Debug, Console, Find
+  panels Project and Structure, at the right AI Chat, a conversation
+  with the language model about the code; at the bottom Run, Debug,
+  Console, Terminal, a shell of the user's in the folder open, Find
   and Problems; the menus, and a status bar of the branch of git, the
   line and column of the cursor, the indentation, the problems, and how
   far the index of the folder is.
@@ -113,7 +141,11 @@ class IdeWindow(QMainWindow):
   The breakpoints and bookmarks of the files open are kept by their
   editors, those of the files closed by the window, and all of them in
   the session. A file run under the debugger, Shift+F9, stops at its
-  breakpoints, and the window shows the line in its editor.
+  breakpoints, and the window shows the line in its editor. A
+  breakpoint may have a condition, and a message it logs instead of
+  stopping, Run > Edit Breakpoint, Ctrl+Shift+F8, or a right click on
+  it; the expressions watched show at every stop, Run > Add to Watches
+  watching the selection or the name at the cursor.
 
   The settings, an 'IdeSettings' kept in the session and set in File >
   Settings, Ctrl+Alt+S, are the style of code every editor follows, the
@@ -126,6 +158,15 @@ class IdeWindow(QMainWindow):
   Alt+Enter, Show Context Actions as PyCharm names it, offers for a
   problem at the cursor the comments that suppress it, turning its
   inspection off, and its settings; see 'findContextActions'.
+
+  In a checkout of cutienator, the rituals: the mouse resting on the
+  name of a ritual shows the function of Qt it calls, its sigil, and
+  how it stands on each system by the newest scrolls of the four
+  horsemen; Ctrl+B on it goes from a cute class to the ritual file and
+  from the ritual file to the cute method. Navigate > Go to Ritual,
+  Ctrl+Alt+B, and Go to Sigil, Ctrl+Alt+G, take the rituals of the
+  method around the cursor; Ritual Status, Ctrl+Alt+Shift+R, shows them
+  all; see 'RitualFinder', 'ScrollReader' and 'RitualDialog'.
 
   cutienator has no signals yet, so the window asks on a timer, every
   'TICK' milliseconds: whether the text of the editor shown changed,
@@ -165,8 +206,8 @@ class IdeWindow(QMainWindow):
   SUGGESTION_COMMANDS = ('Accept Suggested Word', 'Accept Suggested Line')
   #  The panels shown when the session has no layout of its own yet.
   SHOWN_PANELS = ('Project', 'Run')
-  PANELS = ('Project', 'Structure', 'Run', 'Debug', 'Console', 'Find',
-            'Problems', 'Inspection')
+  PANELS = ('Project', 'Structure', 'Run', 'Debug', 'Console', 'Terminal',
+            'Find', 'Problems', 'Inspection', 'AI Chat')
 
   #  Fallback Variables
 
@@ -205,11 +246,18 @@ class IdeWindow(QMainWindow):
   __inspection_panel__ = None
   __run_panel__ = None
   __console_panel__ = None
+  __terminal_panel__ = None
+  __chat_panel__ = None
   #  The panel Tests, the last outcome of each test by its id, and the
   #  results of the last run that measured coverage.
   __test_panel__ = None
   __test_outcomes__ = None
   __coverage_results__ = None
+  #  The rituals of the project, the scrolls read, by the folder each
+  #  was read from, and the dialog of rituals, once shown.
+  __ritual_finder__ = None
+  __ritual_scrolls__ = None
+  __ritual_dialog__ = None
   __window_picker__ = None
   __window_docks__ = None
   __window_commands__ = None
@@ -235,6 +283,19 @@ class IdeWindow(QMainWindow):
   __disk_checked__ = 0.0
   __last_run__ = None
   __last_config__ = None
+  #  Whether what ran last ran on the remote machine, and the command
+  #  that stops its instance once the run ends, see 'RemoteRun'.
+  __last_remote__ = False
+  #  The rich text Parameter Info showed last.
+  __parameter_info__ = None
+  #  The window of Type Hierarchy and Call Hierarchy.
+  __hierarchy_dialog__ = None
+  #  The file the profiler writes to while a run under it goes, and its
+  #  title; the window of what it measured.
+  __profile_output__ = None
+  __profile_title__ = None
+  __profile_dialog__ = None
+  __remote_stop__ = None
   __asked_paths__ = None
   __recent_menu__ = None
   __recent_commands__ = None
@@ -568,6 +629,14 @@ class IdeWindow(QMainWindow):
     """Gives the panel of the tests."""
     return self.__test_panel__
 
+  def getChatPanel(self) -> AiChatPanel:
+    """Gives the panel AI Chat."""
+    return self.__chat_panel__
+
+  def getTerminalPanel(self) -> TerminalPanel:
+    """Gives the terminal."""
+    return self.__terminal_panel__
+
   def getConsolePanel(self) -> RunPanel:
     """Gives the console."""
     return self.__console_panel__
@@ -575,6 +644,35 @@ class IdeWindow(QMainWindow):
   def getDebugPanel(self) -> DebugPanel:
     """Gives the panel of the debugger."""
     return self.__debug_panel__
+
+  def getRituals(self) -> Optional[RitualFinder]:
+    """Gives the rituals of the folder open, see 'RitualFinder', or None
+    where it is no checkout of cutienator."""
+    root = None if self.__window_index__ is None else (
+        self.__window_index__.getRoot())
+    folder = RitualFinder.findRitualFolder(root)
+    if folder is None:
+      return None
+    held = self.__ritual_finder__
+    if held is None or held.getRitualFolder() != os.path.abspath(folder):
+      self.__ritual_finder__ = RitualFinder(folder)
+    return self.__ritual_finder__
+
+  def getScrolls(self, again: bool = False) -> Optional[ScrollReader]:
+    """Gives the scrolls of the four horsemen, see 'ScrollReader': from
+    the folder of the setting 'scrollsFolder', else the newest in the
+    folder open; None where none are. They are read once, and again
+    when asked."""
+    folder = self.getSettings().get('scrollsFolder') or (
+        ScrollReader.findScrollFolder(None if self.__window_index__ is None
+                                      else self.__window_index__.getRoot()))
+    if not folder or not os.path.isdir(folder):
+      return None
+    held = self.__ritual_scrolls__
+    if again or held is None or held.getFolder() != os.path.abspath(
+        folder):
+      self.__ritual_scrolls__ = ScrollReader(folder)
+    return self.__ritual_scrolls__
 
   def getSettings(self) -> IdeSettings:
     """Gives the settings the user chose."""
@@ -598,6 +696,22 @@ class IdeWindow(QMainWindow):
       else:
         marks.pop(path, None)
     return marks
+
+  def collectBreakpointSettings(self) -> Dict[str, Dict[int, Settings]]:
+    """Gives the condition and the message to log of each breakpoint
+    that has them, by file and line from 1: of the files open as their
+    editors have them now."""
+    settings = dict(self.__kept_marks__['settings'])
+    for editor in self.__window_tabs__.getEditors():
+      path = editor.getPath()
+      if path is None:
+        continue
+      found = editor.getBreakpointSettings()
+      if found:
+        settings[path] = found
+      else:
+        settings.pop(path, None)
+    return settings
 
   @staticmethod
   def _readMarks(editor: CodeEditor, kind: str) -> List[int]:
@@ -654,7 +768,8 @@ class IdeWindow(QMainWindow):
     """Sets what is remembered between runs."""
     self.__window_session__ = session
     self.__kept_marks__ = {'breakpoints': session.getBreakpoints(),
-                           'bookmarks': session.getBookmarks()}
+                           'bookmarks': session.getBookmarks(),
+                           'settings': session.getBreakpointSettings()}
     CodeStyle.setFontSize(session.getFontSize())
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -683,7 +798,8 @@ class IdeWindow(QMainWindow):
     told."""
     path = editor.getPath()
     if path is not None:
-      self.__debug_panel__.sendBreaks(path, editor.getBreakpointLines())
+      self.__debug_panel__.sendBreaks(path, editor.getBreakpointLines(),
+                                      editor.getBreakpointSettings())
 
   def _noteClosed(self, editor: CodeEditor) -> None:
     """An editor closes: the window keeps its marks."""
@@ -696,6 +812,11 @@ class IdeWindow(QMainWindow):
         self.__kept_marks__[kind][path] = lines
       else:
         self.__kept_marks__[kind].pop(path, None)
+    settings = editor.getBreakpointSettings()
+    if settings:
+      self.__kept_marks__['settings'][path] = settings
+    else:
+      self.__kept_marks__['settings'].pop(path, None)
     if self.__debug_editor__ in editor.getFamily():
       self.__debug_editor__ = None
 
@@ -801,6 +922,8 @@ class IdeWindow(QMainWindow):
     finder.setFilesSource(lambda: self.getIndex().getFiles())
     finder.setRelativeSource(lambda path: self.getIndex().getRelative(path))
     finder.setOpenAction(self.openAt)
+    finder.setReplaceAction(self._replaceInFiles)
+    finder.setTextsSource(self._findOpenTexts)
     inspector = InspectionPanel()
     inspector.setRelativeSource(lambda path: self.getIndex().getRelative(
         path))
@@ -810,6 +933,7 @@ class IdeWindow(QMainWindow):
     self.__inspection_panel__ = inspector
     run = RunPanel(False)
     run.setAgainAction(self.runAgain)
+    run.setFinishAction(self._noteRunFinish)
     run.setOpenAction(self.openAt)
     tests = TestPanel()
     tests.setRunAction(self.runTests)
@@ -830,12 +954,23 @@ class IdeWindow(QMainWindow):
     debug.setPlaceAction(self.openAt)
     debug.setStopAction(self._showStop)
     debug.setAgainAction(self.debugAgain)
+    if self.__window_session__ is not None:
+      debug.setWatches(self.getSession().getWatches())
     self.__debug_panel__ = debug
     self.__project_tree__, self.__structure_panel__ = tree, structure
     self.__problems_panel__, self.__find_panel__ = problems, finder
     self.__run_panel__, self.__console_panel__ = run, console
+    terminal = TerminalPanel()
+    terminal.setStartAction(self.restartTerminal)
+    self.__terminal_panel__ = terminal
+    chat = AiChatPanel()
+    chat.setServerAction(self._findChatServer)
+    chat.setContextAction(self._findChatContext)
+    chat.setInsertAction(self._insertCode)
+    self.__chat_panel__ = chat
     left, bottom = (Qt.DockWidgetArea.LeftDockWidgetArea,
                     Qt.DockWidgetArea.BottomDockWidgetArea)
+    right = Qt.DockWidgetArea.RightDockWidgetArea
     for name, widget, area in (('Project', tree, left),
                                ('Structure', structure, left),
                                ('Git', git, left),
@@ -843,6 +978,8 @@ class IdeWindow(QMainWindow):
                                ('Tests', tests, bottom),
                                ('Debug', debug, bottom),
                                ('Console', console, bottom),
+                               ('Terminal', terminal, bottom),
+                               ('AI Chat', chat, right),
                                ('Find', finder, bottom),
                                ('Problems', problems, bottom),
                                ('Inspection', inspector, bottom)):
@@ -850,8 +987,8 @@ class IdeWindow(QMainWindow):
     docks = self.__window_docks__
     self.tabifyDockWidget(docks['Project'], docks['Structure'])
     self.tabifyDockWidget(docks['Project'], docks['Git'])
-    for name in ('Tests', 'Debug', 'Console', 'Find', 'Problems',
-                 'Inspection'):
+    for name in ('Tests', 'Debug', 'Console', 'Terminal', 'Find',
+                 'Problems', 'Inspection'):
       self.tabifyDockWidget(docks['Run'], docks[name])
     for name, dock in docks.items():
       if name not in self.SHOWN_PANELS:
@@ -1108,6 +1245,7 @@ class IdeWindow(QMainWindow):
     add(menu, 'Find &Next', 'F3', self.__find_bar__.findNext)
     add(menu, 'Find Pre&vious', 'Shift+F3', self.__find_bar__.findPrevious)
     add(menu, 'Find in F&iles...', 'Ctrl+Shift+F', self.findInFiles)
+    add(menu, 'Replace in Fi&les...', 'Ctrl+Shift+R', self.replaceInFiles)
     add(menu, 'Find TO&DO', None, self.findTodos)
     menu.addSeparator()
     add(menu, 'Co&mment Lines', 'Ctrl+/', edit(EditActions.toggleComment))
@@ -1132,7 +1270,14 @@ class IdeWindow(QMainWindow):
       command.setShortcutContext(Qt.ShortcutContext.WidgetShortcut)
     menu = self._addMenu('&Code')
     add(menu, '&Rename...', 'Shift+F6', self.renameName)
+    add(menu, 'Extract &Variable...', 'Ctrl+Alt+V', self.extractVariable)
+    add(menu, 'Extract &Method...', 'Ctrl+Alt+M', self.extractMethod)
+    add(menu, 'Change Si&gnature...', 'Ctrl+F6', self.changeSignature)
+    add(menu, '&Inline Variable', 'Ctrl+Alt+N', self.inlineVariable)
+    add(menu, 'Surround &With...', 'Ctrl+Alt+T', self.surroundWith)
+    add(menu, 'Ask AI About the Selection', None, self.askAboutSelection)
     add(menu, 'Find &Usages', 'Alt+F7', self.findUsages)
+    add(menu, 'Parameter In&fo', 'Ctrl+P', self.showParameterInfo)
     add(menu, 'Quick &Documentation', 'F1', self.quickDocumentation)
     add(menu, 'Remove &Unused Imports', 'Ctrl+Alt+O',
         self.removeUnusedImports)
@@ -1163,6 +1308,8 @@ class IdeWindow(QMainWindow):
     menu = self._addMenu('&Navigate')
     add(menu, 'Go to &File...', 'Ctrl+Shift+N', self.goToFile)
     add(menu, 'Go to &Symbol...', 'Ctrl+Alt+Shift+N', self.goToSymbol)
+    add(menu, '&Type Hierarchy', 'Ctrl+H', self.showTypeHierarchy)
+    add(menu, 'C&all Hierarchy', 'Ctrl+Alt+H', self.showCallHierarchy)
     add(menu, 'Go to &Line...', 'Ctrl+G', self.goToLine)
     add(menu, 'Go to &Definition', 'Ctrl+B', self.goToDefinition)
     add(menu, '&Recent Files...', 'Ctrl+E', self.showRecentFiles)
@@ -1177,9 +1324,17 @@ class IdeWindow(QMainWindow):
     menu.addSeparator()
     add(menu, 'Toggle Book&mark', 'F11', self.toggleBookmark)
     add(menu, 'Show Boo&kmarks...', 'Shift+F11', self.showBookmarks)
+    menu.addSeparator()
+    add(menu, 'Go to R&itual', 'Ctrl+Alt+B', self.goToRitual)
+    add(menu, 'Go to Si&gil', 'Ctrl+Alt+G', self.goToSigil)
+    add(menu, 'Ritual S&tatus...', 'Ctrl+Alt+Shift+R',
+        self.showRitualStatus)
     menu = self._addMenu('&Run')
     add(menu, '&Run File', 'Shift+F10', self.runFile)
     add(menu, 'Run &Again', 'Ctrl+F5', self.runAgain)
+    add(menu, 'Run File on Re&mote Machine', 'Ctrl+Alt+F10',
+        self.runFileRemote)
+    add(menu, 'Pro&file File', None, self.profileFile)
     add(menu, 'Run &Configuration...', 'Alt+Shift+F10',
         self.pickRunConfig)
     add(menu, 'Edit Con&figurations...', None, self.editRunConfigs)
@@ -1202,7 +1357,9 @@ class IdeWindow(QMainWindow):
     add(menu, 'Step &Into', 'F7', self.__debug_panel__.stepInto)
     add(menu, 'Step Ou&t', 'Shift+F8', self.__debug_panel__.stepOut)
     add(menu, 'Toggle &Breakpoint', 'Ctrl+F8', self.toggleBreakpoint)
+    add(menu, 'Edit Breakpoi&nt...', 'Ctrl+Shift+F8', self.editBreakpoint)
     add(menu, 'Clear All Breakpoints', None, self.clearBreakpoints)
+    add(menu, 'Add to &Watches', None, self.addWatch)
     menu.addSeparator()
     add(menu, 'Run Selection in &Console', 'Alt+Shift+E', self.runSelection)
     add(menu, 'Restart C&onsole', None, self.restartConsole)
@@ -1216,6 +1373,7 @@ class IdeWindow(QMainWindow):
     add(menu, '&Switch Branch...', None, self.switchBranch)
     add(menu, '&Delete Branch...', None, self.deleteBranch)
     add(menu, 'Show &Log', None, self.showLog)
+    add(menu, 'Resolve &Conflicts...', None, self.resolveConflicts)
     menu.addSeparator()
     add(menu, 'Create Git &Repository', None, self.createRepository)
     add(menu, '&Add Remote...', None, self.addRemote)
@@ -1236,6 +1394,10 @@ class IdeWindow(QMainWindow):
           lambda name=name: self.togglePanel(name))
     add(menu, 'I&nspection Panel', None,
         lambda: self.togglePanel('Inspection'))
+    add(menu, '&Terminal Panel', 'Alt+F12',
+        lambda: self.togglePanel('Terminal'))
+    add(menu, 'AI &Chat Panel', 'Alt+Shift+C',
+        lambda: self.togglePanel('AI Chat'))
     menu.addSeparator()
     add(menu, '&Bigger Font', 'Ctrl+Alt+=', lambda: self.zoom(1))
     add(menu, '&Smaller Font', 'Ctrl+Alt+-', lambda: self.zoom(-1))
@@ -1370,6 +1532,9 @@ class IdeWindow(QMainWindow):
     self._giveSuggestionKeys(editor)
     editor.setZoomAction(self.zoom)
     editor.setEnvironment(self.__environment_index__)
+    editor.setRootsAction(lambda: self._findImportRoots(editor))
+    editor.setTemplateSource(lambda: LiveTemplates.collect(
+        self.getSettings().get('liveTemplates')))
     editor.applySettings(self.getSettings())
     editor.applyStyle()
     editor.applyColors()
@@ -1378,8 +1543,10 @@ class IdeWindow(QMainWindow):
       kept = self.__kept_marks__
       editor.getBookmarks().setLines(
           line - 1 for line in kept['bookmarks'].get(path, ()))
-      editor.setBreakpointLines(kept['breakpoints'].get(path, ()))
+      editor.setBreakpointLines(kept['breakpoints'].get(path, ()),
+                                kept['settings'].get(path))
     editor.setBreakpointAction(self._noteBreakpoints)
+    editor.setBreakpointEditAction(self._askBreakpoint)
     self._giveTests(editor)
 
   def _giveTests(self, editor: CodeEditor) -> None:
@@ -1526,6 +1693,12 @@ class IdeWindow(QMainWindow):
     if found is None:
       self.say('No name at the cursor.')
       return
+    ritual = self._findRitualAt(editor, position)
+    if ritual is not None and self.getRituals() is not None:
+      path = editor.getPath() or ''
+      self._goToRitualName(ritual, RitualFinder.guessPart(path), (
+          'cute' if path.endswith(('.cpp', '.mm')) else 'ritual'))
+      return
     word = found[2]
     analysis = editor.getParsedAnalysis() or editor.getAnalysis()
     block = editor.document().findBlock(position)
@@ -1566,6 +1739,13 @@ class IdeWindow(QMainWindow):
       return [self.getFolder()]
     return self._planRun(here)[2]
 
+  def _findImportRoots(self, editor: CodeEditor) -> List[str]:
+    """Gives the folders the imports of an editor's file are found in,
+    none before a folder is open."""
+    if self.__window_index__ is None:
+      return []
+    return self._getRoots(editor)
+
   def _findImportedPlace(self, editor: CodeEditor, word: str
                          ) -> Optional[Tuple[str, int]]:
     """Gives the file and line that define a name an import of an
@@ -1597,7 +1777,22 @@ class IdeWindow(QMainWindow):
     found = editor.getWordAt(position)
     if found is None:
       return None
-    word = found[2]
+    ritual = self._findRitualAt(editor, position)
+    if ritual is not None and self.getRituals() is not None:
+      return RitualFacts.writeTip(RitualFacts.collect(
+          self.getRituals(), self.getScrolls(), ritual,
+          RitualFinder.guessPart(editor.getPath())), ritual)
+    described, place = self._findDescribed(editor, found[2])
+    if described is None:
+      return None
+    return SignatureFinder.describeHtml(described, place)
+
+  def _findDescribed(self, editor: CodeEditor, word: str
+                     ) -> Tuple[Optional[Dict[str, Any]], str]:
+    """Gives what 'SignatureFinder' tells of the class or function of
+    a name, from an import of an editor's file, a definition in it, the
+    builtins or the files of the folder, and where it is; None and ''
+    for a name not found."""
     analysis = editor.getParsedAnalysis() or editor.getAnalysis()
     index = self.__window_index__
     described, place = None, ''
@@ -1626,9 +1821,126 @@ class IdeWindow(QMainWindow):
         if described is not None:
           place = '%s:%d' % (index.getRelative(symbol[2]), symbol[3])
           break
+    return described, place
+
+  def showParameterInfo(self) -> None:
+    """Shows, in a tip over the call the cursor is inside, what its
+    function accepts, the parameter of the argument at the cursor bold;
+    see 'CallFinder'."""
+    editor = self.getCurrent()
+    if editor is None or not editor.isPython():
+      return
+    text = editor.toPlainText()
+    place = TextUnits.fromUnits(text, editor.textCursor().position())
+    call = CallFinder.findCall(text, place)
+    if call is None:
+      self.say('The cursor is in no call.')
+      return
+    name, index, word, opened = call
+    described, _ = self._findDescribed(editor, name)
     if described is None:
-      return None
-    return SignatureFinder.describeHtml(described, place)
+      #  A method of a class of the file, which the definitions of the
+      #  file at its top do not hold; the line being written, a call not
+      #  closed yet, read as 'pass', so the rest parses.
+      lines = text.split('\n')
+      number = text.count('\n', 0, place)
+      line = lines[number]
+      lines[number] = line[:len(line) - len(line.lstrip())] + 'pass'
+      described = SignatureFinder.describe(editor.getPath() or '', name,
+                                           None, '\n'.join(lines))
+    signatures = [] if described is None else described['signatures']
+    if described is not None and not signatures and '(' in (
+        described['head']):
+      signatures = [described['head']]
+    if not signatures:
+      self.say("What '%s' accepts is not found." % name)
+      return
+    shown = CallFinder.writeHtml(signatures, index, word)
+    cursor = editor.textCursor()
+    cursor.setPosition(TextUnits.toUnits(text, opened))
+    point = editor.viewport().mapToGlobal(editor.cursorRect(
+        cursor).bottomLeft())
+    self.__parameter_info__ = shown
+    QToolTip.showText(point, shown, editor)
+
+  def getHierarchyDialog(self) -> HierarchyDialog:
+    """Gives the window of the hierarchies, made once."""
+    if self.__hierarchy_dialog__ is None:
+      dialog = HierarchyDialog(self)
+      dialog.setOpenAction(lambda path, line: self.openAt(path, line))
+      self.__hierarchy_dialog__ = dialog
+    return self.__hierarchy_dialog__
+
+  def _readProjectTexts(self, editor: CodeEditor) -> Dict[str, str]:
+    """Gives the texts of the files of Python of the folder, an
+    editor's as it has it, for the hierarchies."""
+    texts = self._readTexts('')
+    if editor.getPath() is not None and editor.isPython():
+      texts[os.path.abspath(editor.getPath())] = editor.toPlainText()
+    return texts
+
+  def _findHierarchyName(self, editor: CodeEditor, names: List[str],
+                         classes: bool) -> Optional[str]:
+    """Gives the name at the cursor where it is one of the names
+    given, else the class, or function, the cursor is in."""
+    found = editor.getWordAt(editor.textCursor().position())
+    if found is not None and found[2] in names:
+      return found[2]
+    return HierarchyFinder.findEnclosing(
+        editor.toPlainText(), editor.textCursor().blockNumber() + 1,
+        classes)
+
+  def showTypeHierarchy(self) -> None:
+    """Shows the parents and the children of the class at the cursor,
+    or the class it is in; see 'HierarchyFinder'."""
+    editor = self.getCurrent()
+    if editor is None or not editor.isPython():
+      return
+    texts = self._readProjectTexts(editor)
+    names = [one[0] for one in HierarchyFinder.readClasses(texts)]
+    name = self._findHierarchyName(editor, names, True)
+    if name is None:
+      self.say('The cursor is on no class, nor in one.')
+      return
+    here = None if editor.getPath() is None else os.path.abspath(
+        editor.getPath())
+    try:
+      rows = HierarchyFinder.writeTypeRows(texts, name, here)
+    except ValueError as refusal:
+      self.say(str(refusal))
+      return
+    dialog = self.getHierarchyDialog()
+    dialog.showRows('Type Hierarchy', "The hierarchy of the class '%s'" %
+                    name, rows)
+    dialog.show()
+    dialog.raise_()
+
+  def showCallHierarchy(self) -> None:
+    """Shows who calls the function at the cursor, or the function it
+    is in, and who calls those; see 'HierarchyFinder'."""
+    editor = self.getCurrent()
+    if editor is None or not editor.isPython():
+      return
+    texts = self._readProjectTexts(editor)
+    analysis = editor.getParsedAnalysis() or editor.getAnalysis()
+    names = [] if analysis is None else list(analysis.getNames())
+    found = editor.getWordAt(editor.textCursor().position())
+    word = None if found is None else found[2]
+    if word is not None and HierarchyFinder.findCallers(texts, word):
+      names.append(word)
+    name = self._findHierarchyName(editor, names, False)
+    if name is None:
+      self.say('The cursor is on no function, nor in one.')
+      return
+    dialog = self.getHierarchyDialog()
+    dialog.showRows('Call Hierarchy', "Who calls '%s'" % name,
+                    HierarchyFinder.writeCallRows(texts, name))
+    dialog.show()
+    dialog.raise_()
+
+  def getParameterInfo(self) -> Optional[str]:
+    """Gives the rich text Parameter Info showed last, or None."""
+    return self.__parameter_info__
 
   def _showPath(self, path: str) -> str:
     """Gives a path from the folder open, or as it is when outside it."""
@@ -1844,6 +2156,8 @@ class IdeWindow(QMainWindow):
       session.setLayout(self._readLayout())
     session.setFontSize(CodeStyle.getFontSize())
     session.setBreakpoints(self.collectMarks('breakpoints'))
+    session.setBreakpointSettings(self.collectBreakpointSettings())
+    session.setWatches(self.__debug_panel__.getWatches())
     session.setBookmarks(self.collectMarks('bookmarks'))
     try:
       session.save()
@@ -2334,6 +2648,8 @@ class IdeWindow(QMainWindow):
     self.__run_panel__.stop()
     self.__debug_panel__.stop()
     self.__console_panel__.stop()
+    self.__terminal_panel__.stop()
+    self.__chat_panel__.stop()
     if self.__ai_runtime__ is not None:
       self.__ai_runtime__.cancelDownload()
       self.__ai_runtime__.stop()
@@ -2623,6 +2939,68 @@ class IdeWindow(QMainWindow):
       self.say('The folder is in no repository of git: Git > Create Git '
                'Repository makes one.')
     return repository
+
+  def resolveConflicts(self) -> None:
+    """Resolves the conflicts a merge of git left: the file in conflict,
+    or one chosen of them, in a 'MergeDialog'."""
+    repository = self._findRepository()
+    if repository is None:
+      return
+    try:
+      conflicts = repository.readConflicts()
+    except OSError as refusal:
+      self._warn('Resolve Conflicts', str(refusal))
+      return
+    if not conflicts:
+      self.say('No file is in conflict.')
+    elif len(conflicts) == 1:
+      self._resolveFile(repository, conflicts[0])
+    else:
+      rows = [Row(os.path.basename(path), self._showPath(path),
+                  ('U', 'red'), path) for path in conflicts]
+      self.__window_picker__.showPicker(
+          'Files in conflict', lambda text: [
+              row for row in rows if text.lower() in row.getDetail()
+              .lower()], lambda row: self._resolveFile(
+              repository, row.getPayload()))
+
+  def _resolveFile(self, repository: GitRepository, path: str) -> None:
+    """Shows the conflicts of one file to resolve, and writes what is
+    accepted."""
+    versions = [repository.readStage(path, stage) or '' for stage in (
+        1, 2, 3)]
+    dialog = MergeDialog(self._showPath(path), *versions, parent=self)
+    if dialog.exec():
+      self.applyMerge(repository, path, dialog.getResult())
+
+  def applyMerge(self, repository: GitRepository, path: str,
+                 text: str) -> None:
+    """Writes the result of resolving a file, through its editor where
+    it is open, and stages it, the conflict resolved, unless markers of
+    a conflict are still in it."""
+    editor = self.__window_tabs__.findEditor(path)
+    try:
+      if editor is not None:
+        editor.replaceText(text)
+        if not self.saveEditor(editor, False):
+          return
+      else:
+        with open(path, 'w', encoding='utf-8') as file:
+          file.write(text)
+    except OSError as refusal:
+      self._warn('Resolve Conflicts', str(refusal))
+      return
+    if '<<<<<<< ' in text or '>>>>>>> ' in text:
+      self.say('%s is written; markers of a conflict are still in it, so '
+               'it is not staged.' % os.path.basename(path))
+      return
+    try:
+      repository.stage([path])
+    except OSError as refusal:
+      self._warn('Resolve Conflicts', str(refusal))
+      return
+    self._refreshGit()
+    self.say('%s is resolved and staged.' % os.path.basename(path))
 
   def _refreshGit(self) -> None:
     """Reads the repository anew for the panel Git and the colors of the
@@ -3135,9 +3513,11 @@ class IdeWindow(QMainWindow):
     if self.getCurrent() is not None:
       self.__find_bar__.openBar(replace)
 
-  def findInFiles(self) -> None:
-    """Shows Find in Files, with the text selected to find."""
+  def findInFiles(self, replacing: bool = False) -> None:
+    """Shows Find in Files, with the text selected to find; with the
+    field of what to put in its place too, for Replace in Files."""
     finder = self.__find_panel__
+    finder.setReplaceMode(replacing)
     editor = self.getCurrent()
     self._showPanel('Find')
     if editor is not None:
@@ -3147,6 +3527,50 @@ class IdeWindow(QMainWindow):
         finder.start()
     finder.focusQuery()
 
+  def replaceInFiles(self) -> None:
+    """Shows Replace in Files: Find in Files with the field of what to
+    put in place of each place found."""
+    self.findInFiles(True)
+
+  def _replaceInFiles(self, search: TextSearch, replacement: str,
+                      paths: List[str]) -> None:
+    """Replaces each place a search finds in the files it found in:
+    in the editors of the files open, as one step to undo each; in the
+    files closed, on the disk, a version kept in the local history
+    first. Then searches again, to show what is left."""
+    try:
+      FileReplacer.checkReplacement(search, replacement)
+    except ValueError as refusal:
+      self._warn('Replace in Files', str(refusal))
+      return
+    total, files = 0, 0
+    for path in paths:
+      editor = self.__window_tabs__.findEditor(path)
+      try:
+        if editor is not None:
+          text, count = FileReplacer.replaceText(
+              editor.toPlainText(), search, replacement)
+          if count:
+            editor.replaceText(text)
+            editor.poll()
+        else:
+          with open(path, encoding='utf-8') as file:
+            old = file.read()
+          text, count = FileReplacer.replaceText(old, search, replacement)
+          if count:
+            self.getLocalHistory().record(path, old, 'disk')
+            with open(path, 'w', encoding='utf-8') as file:
+              file.write(text)
+      except (OSError, UnicodeDecodeError) as refusal:
+        self._warn('Replace in Files', 'Nothing was replaced in %s: %s' % (
+            path, refusal))
+        continue
+      if count:
+        total, files = total + count, files + 1
+    self.say('Replaced %d place%s in %d file%s.' % (
+        total, '' if total == 1 else 's', files, '' if files == 1 else 's'))
+    self.__find_panel__.start()
+
   def findTodos(self) -> None:
     """Finds the TODO and FIXME notes of every file."""
     finder = self.__find_panel__
@@ -3155,8 +3579,9 @@ class IdeWindow(QMainWindow):
     finder.start()
 
   def renameName(self) -> None:
-    """Asks for a new name of the name at the cursor, and gives it to
-    every place of the name in the file."""
+    """Renames the name at the cursor: in the file alone where no other
+    file of the folder has it, asking for the new name; else across the
+    folder, showing every place first, see 'RenameDialog'."""
     editor = self.getCurrent()
     if editor is None or not editor.isPython():
       return
@@ -3165,6 +3590,15 @@ class IdeWindow(QMainWindow):
       self.say('No name at the cursor to rename.')
       return
     old = found[2]
+    places = self.findRenamePlaces(editor, old)
+    if editor.getPath() is not None and any(
+        place['path'] != editor.getPath() for place in places):
+      dialog = RenameDialog(old, places, self.getFolder(), self)
+      dialog.setPlaceAction(lambda path, line, column: self.openAt(
+          path, line, column, len(old)))
+      if dialog.exec():
+        self.applyRename(old, dialog.getNewName(), dialog.getChosen())
+      return
     new, ok = QInputDialog.getText(self, 'Rename', "New name of '%s':" % old,
                                    text=old)
     new = new.strip()
@@ -3180,6 +3614,265 @@ class IdeWindow(QMainWindow):
       return
     editor.poll()
     self.say("Renamed '%s' to '%s' in %d places." % (old, new, count))
+
+  def _readTexts(self, name: str) -> Dict[str, str]:
+    """Gives the texts of the files of Python of the folder that hold a
+    word, those open as their editors have them, the others as on the
+    disk."""
+    texts, opened = {}, {}
+    for editor in self.__window_tabs__.getEditors():
+      if editor.getPath() is not None and editor.isPython():
+        opened[os.path.abspath(editor.getPath())] = editor.toPlainText()
+    files = [] if self.__window_index__ is None else [
+        path for path in self.getIndex().getFiles() if path.endswith('.py')]
+    for path in set(files) | set(opened):
+      path = os.path.abspath(path)
+      if path in opened:
+        text = opened[path]
+      else:
+        try:
+          with open(path, encoding='utf-8') as file:
+            text = file.read()
+        except (OSError, UnicodeDecodeError):
+          continue
+      if name in text:
+        texts[path] = text
+    return texts
+
+  def findRenamePlaces(self, editor: CodeEditor, old: str
+                       ) -> List[Dict[str, Any]]:
+    """Gives every place of a name in the files of Python of the folder,
+    with whether a rename from an editor's file should change it; see
+    'ProjectRename'."""
+    texts = self._readTexts(old)
+    here = os.path.abspath(editor.getPath()) if editor.getPath() else ''
+    texts[here] = editor.toPlainText()
+    return ProjectRename.findPlaces(texts, old, here)
+
+  def applyRename(self, old: str, new: str,
+                  places: List[Dict[str, Any]]) -> None:
+    """Gives the places chosen of a name the new name: in the editors of
+    the files open, as one step to undo each; in the files closed, on
+    the disk, a version kept in the local history first."""
+    if not new.isidentifier() or keyword.iskeyword(new):
+      self._warn('Rename', "'%s' is not a name in Python." % new)
+      return
+    byPath = {}
+    for place in places:
+      byPath.setdefault(place['path'], []).append(place)
+    changed = 0
+    for path, chosen in byPath.items():
+      editor = self.__window_tabs__.findEditor(path)
+      try:
+        if editor is not None:
+          text = ProjectRename.applyPlaces(editor.toPlainText(), chosen,
+                                           old, new)
+          editor.replaceText(text)
+          editor.poll()
+        else:
+          with open(path, encoding='utf-8') as file:
+            text = file.read()
+          self.getLocalHistory().record(path, text, 'disk')
+          text = ProjectRename.applyPlaces(text, chosen, old, new)
+          with open(path, 'w', encoding='utf-8') as file:
+            file.write(text)
+      except (OSError, ValueError) as refusal:
+        self._warn('Rename', "'%s' was not renamed in %s: %s" % (
+            old, path, refusal))
+        continue
+      changed += len(chosen)
+    self.say("Renamed '%s' to '%s' in %d places of %d files." % (
+        old, new, changed, len(byPath)))
+
+  def changeSignature(self, spec: Optional[str] = None) -> None:
+    """Changes the parameters of the function at the cursor as written,
+    asked for when not given, and its calls in the folder to match; see
+    'SignatureChanger'."""
+    editor = self.getCurrent()
+    if editor is None or not editor.isPython() or editor.getPath() is None:
+      return
+    line = editor.textCursor().blockNumber() + 1
+    try:
+      function = SignatureChanger.readFunction(editor.toPlainText(), line)
+    except ValueError as refusal:
+      self.say(str(refusal))
+      return
+    if spec is None:
+      spec, ok = QInputDialog.getText(
+          self, 'Change Signature', "Parameters of '%s', 'old as new' to "
+          'rename:' % function['name'], text=SignatureChanger
+          .writeParameters(None, function['parameters']))
+      if not ok:
+        return
+    here = os.path.abspath(editor.getPath())
+    texts = self._readTexts(function['name'])
+    texts[here] = editor.toPlainText()
+    try:
+      changed, count, left = SignatureChanger.change(texts, here, line,
+                                                     spec)
+    except ValueError as refusal:
+      self._warn('Change Signature', str(refusal))
+      return
+    for path, text in changed.items():
+      target = self.__window_tabs__.findEditor(path)
+      try:
+        if target is not None:
+          target.replaceText(text)
+          target.poll()
+          continue
+        with open(path, encoding='utf-8') as file:
+          self.getLocalHistory().record(path, file.read(), 'disk')
+        with open(path, 'w', encoding='utf-8') as file:
+          file.write(text)
+      except OSError as refusal:
+        self._warn('Change Signature', '%s was not changed: %s' % (
+            path, refusal))
+    words = "Changed '%s' and %d calls." % (function['name'], count)
+    if left:
+      words += ' Left as they are: %s.' % ', '.join(
+          '%s:%s' % (self._showPath(one.rsplit(':', 1)[0]),
+                     one.rsplit(':', 1)[1]) for one in left)
+    self.say(words)
+
+  def _askName(self, title: str, text: str) -> Optional[str]:
+    """Asks for a name, or gives None."""
+    name, ok = QInputDialog.getText(self, title, text)
+    return name.strip() if ok and name.strip() else None
+
+  def extractVariable(self, name: Optional[str] = None) -> None:
+    """Takes the expression selected out into a variable of a name,
+    asked for when not given, bound on the line before; see
+    'CodeExtractor'."""
+    editor = self.getCurrent()
+    if editor is None or not editor.isPython():
+      return
+    cursor = editor.textCursor()
+    if not cursor.hasSelection():
+      self.say('Select the expression to take out into a variable.')
+      return
+    if name is None:
+      name = self._askName('Extract Variable', 'Name of the variable:')
+      if name is None:
+        return
+    text = editor.toPlainText()
+    start = TextUnits.fromUnits(text, cursor.selectionStart())
+    end = TextUnits.fromUnits(text, cursor.selectionEnd())
+    try:
+      changed, place = CodeExtractor.extractVariable(text, start, end, name)
+    except ValueError as refusal:
+      self.say(str(refusal))
+      return
+    editor.replaceText(changed)
+    cursor = editor.textCursor()
+    cursor.setPosition(TextUnits.toUnits(changed, place))
+    editor.setTextCursor(cursor)
+    editor.poll()
+    self.say("Took the expression out into '%s'." % name)
+
+  def extractMethod(self, name: Optional[str] = None) -> None:
+    """Takes the lines selected out into a function of a name, asked for
+    when not given; see 'CodeExtractor'."""
+    editor = self.getCurrent()
+    if editor is None or not editor.isPython():
+      return
+    cursor = editor.textCursor()
+    if not cursor.hasSelection():
+      self.say('Select the lines to take out into a method.')
+      return
+    document = editor.document()
+    first = document.findBlock(cursor.selectionStart()).blockNumber() + 1
+    block = document.findBlock(cursor.selectionEnd())
+    last = block.blockNumber() + 1
+    if cursor.selectionEnd() == block.position() and last > first:
+      last -= 1
+    if name is None:
+      name = self._askName('Extract Method', 'Name of the method:')
+      if name is None:
+        return
+    try:
+      changed, called = CodeExtractor.extractMethod(
+          editor.toPlainText(), first, last, name,
+          self.getSettings().getIndentUnit())
+    except ValueError as refusal:
+      self.say(str(refusal))
+      return
+    editor.replaceText(changed)
+    editor.goTo(first, len(called) - len(called.lstrip()))
+    editor.poll()
+    self.say("Took lines %d to %d out into '%s'." % (first, last, name))
+
+  def surroundWith(self, key: Optional[str] = None) -> None:
+    """Puts the lines selected, or the line of the cursor, inside a
+    statement, or the expression selected inside a call, of the shape of
+    a key, chosen in a picker where none is given; see
+    'CodeSurrounder'."""
+    editor = self.getCurrent()
+    if editor is None or not editor.isPython():
+      return
+    cursor = editor.textCursor()
+    text = editor.toPlainText()
+    start = TextUnits.fromUnits(text, cursor.selectionStart())
+    end = TextUnits.fromUnits(text, cursor.selectionEnd())
+    lineStart = text.rfind('\n', 0, start) + 1
+    lineEnd = text.find('\n', end)
+    lineEnd = len(text) if lineEnd < 0 else lineEnd
+    lines = start == end or '\n' in text[start:end].rstrip('\n') or (
+        text[lineStart:lineEnd].strip() == text[start:end].strip())
+    if key is None:
+      rows = [Row(label, payload=shape) for shape, label in
+              CodeSurrounder.findLabels(lines)]
+
+      def provide(typed: str) -> List[Row]:
+        return [row for row in rows
+                if typed.lower() in row.getText().lower()]
+
+      self.__window_picker__.showPicker(
+          'Surround With', provide,
+          lambda row: self.surroundWith(row.getPayload()))
+      return
+    try:
+      if lines:
+        document = editor.document()
+        first = document.findBlock(
+            cursor.selectionStart()).blockNumber() + 1
+        block = document.findBlock(cursor.selectionEnd())
+        last = block.blockNumber() + 1
+        if cursor.hasSelection() and last > first and (
+            cursor.selectionEnd() == block.position()):
+          last -= 1
+        changed, (line, column, after) = CodeSurrounder.surroundLines(
+            text, first, last, key, self.getSettings().getIndentUnit())
+      else:
+        changed, (begin, finish) = CodeSurrounder.surroundExpression(
+            text, start, end, key)
+        line = changed.count('\n', 0, begin) + 1
+        column = begin - (changed.rfind('\n', 0, begin) + 1)
+        after = column + finish - begin
+    except ValueError as refusal:
+      self.say(str(refusal))
+      return
+    editor.replaceText(changed)
+    editor.goTo(line, column, after - column, False)
+    editor.poll()
+
+  def inlineVariable(self) -> None:
+    """Puts the value of the variable at the cursor in place of each
+    use of it, and takes its assignment away; see 'VariableInliner'."""
+    editor = self.getCurrent()
+    if editor is None or not editor.isPython():
+      return
+    line, column = editor.getCursorPlace()
+    try:
+      changed, count, name = VariableInliner.inline(
+          editor.toPlainText(), line, column - 1)
+    except ValueError as refusal:
+      self.say(str(refusal))
+      return
+    editor.replaceText(changed)
+    editor.goTo(min(line, changed.count('\n') + 1), 0, 0, False)
+    editor.poll()
+    self.say("Put the value of '%s' in place of %d use%s." % (
+        name, count, '' if count == 1 else 's'))
 
   def removeUnusedImports(self) -> None:
     """Takes the imports never used out of the file shown."""
@@ -3389,6 +4082,13 @@ class IdeWindow(QMainWindow):
     editor = self.__window_tabs__.findEditor(path)
     return None if editor is None else editor.toPlainText()
 
+  def _findOpenTexts(self) -> Dict[str, str]:
+    """Gives the texts of the files open in editors, as typed, by their
+    paths."""
+    return {editor.getPath(): editor.toPlainText()
+            for editor in self.__window_tabs__.getEditors()
+            if editor.getPath() is not None}
+
   def startInspection(self, title: str, files: List[str]) -> None:
     """Inspects files in the panel Inspection, and shows it."""
     self.__inspection_panel__.start(title, files)
@@ -3526,6 +4226,158 @@ class IdeWindow(QMainWindow):
     if place is not None:
       self._goToPlace(place)
 
+  def _findRitualAt(self, editor: CodeEditor, position: int
+                    ) -> Optional[str]:
+    """Gives the name of the ritual at a position of an editor, whole
+    where the code of Python splits it over lines, or None."""
+    found = editor.getWordAt(position)
+    if found is None or not RitualFinder.isRitualName(found[2]):
+      return None
+    if not editor.isPython():
+      return found[2]
+    block = editor.document().findBlock(position)
+    column = TextUnits.fromUnits(block.text(), position - block.position())
+    return RitualFinder.findNameAt(editor.toPlainText(),
+                                   block.blockNumber() + 1, column, found[2])
+
+  def _findRitualsHere(self, editor: CodeEditor) -> List[str]:
+    """Gives the rituals at the cursor of an editor: the one under it,
+    else in the code of Python those the method around it calls, else
+    in a ritual file or a sigil file the one it lies in."""
+    position = editor.textCursor().position()
+    ritual = self._findRitualAt(editor, position)
+    if ritual is not None:
+      return [ritual]
+    line = editor.textCursor().blockNumber() + 1
+    if editor.isPython():
+      return RitualFinder.findNamesIn(editor.toPlainText(), line)
+    ritual = RitualFinder.findNameAbove(editor.toPlainText(), line)
+    return [] if ritual is None else [ritual]
+
+  def _goToRitualName(self, ritual: str, part: Optional[str],
+                      kind: str) -> None:
+    """Goes to a ritual: to where its ritual file defines it, 'ritual',
+    where its sigil file lists it, 'sigil', or to the cute method that
+    calls it, 'cute'; a picker where there are several."""
+    finder = self.getRituals()
+    found = RitualFacts.collect(finder, None, ritual, part)
+    if not found:
+      self.say("No sigil file lists '%s'." % ritual)
+      return
+    places = []
+    for facts in found:
+      if kind == 'sigil':
+        places.append((facts['sigilFile'], facts['sigilLine'], 0,
+                       facts['part']))
+      elif kind == 'ritual' and facts['line'] is not None:
+        places.append((facts['ritualFile'], facts['line'],
+                       facts['column'], facts['part']))
+      elif kind == 'cute':
+        for path, line, where in finder.findUses(ritual, [facts['part']]):
+          places.append((path, line, 0, where or facts['part']))
+    if not places:
+      self.say("'%s' is %s." % (ritual, {
+          'ritual': 'defined in no ritual file',
+          'cute': 'called by no cute class'}.get(kind, 'listed nowhere')))
+    elif len(places) == 1:
+      self.openAt(*places[0][:3])
+    else:
+      rows = [Row(where, '%s:%d' % (os.path.basename(path), line),
+                  ('R', 'green'), (path, line, column))
+              for path, line, column, where in places]
+      self.__window_picker__.showPicker(
+          'Places of %s' % ritual,
+          lambda text: [row for row in rows if text.lower() in (
+              row.getText() + ' ' + row.getDetail()).lower()],
+          lambda row: self.openAt(*row.getPayload()))
+
+  def _goToRituals(self, kind: str) -> None:
+    """Goes to the ritual, or the sigil, of the rituals at the cursor;
+    a picker of them where there are several."""
+    editor = self.getCurrent()
+    if editor is None:
+      return
+    if self.getRituals() is None:
+      self.say('The folder open is no checkout of cutienator: no ritual '
+               'folder is in it.')
+      return
+    rituals = self._findRitualsHere(editor)
+    part = RitualFinder.guessPart(editor.getPath())
+    if not rituals:
+      self.say('No ritual at the cursor, nor in the method around it.')
+    elif len(rituals) == 1:
+      self._goToRitualName(rituals[0], part, kind)
+    else:
+      found = []
+      for ritual in rituals:
+        found.extend(RitualFacts.collect(self.getRituals(),
+                                         self.getScrolls(), ritual, part))
+      rows = [Row(facts['signature'] or facts['name'],
+                  RitualFacts.writeMarks(facts),
+                  RitualDialog.findBadge(facts), facts['name'])
+              for facts in found]
+      self.__window_picker__.showPicker(
+          'Rituals of the method', lambda text: [
+              row for row in rows if text.lower() in (
+                  row.getText() + ' ' + row.getPayload()).lower()],
+          lambda row: self._goToRitualName(row.getPayload(), part, kind))
+
+  def goToRitual(self) -> None:
+    """Goes to where the ritual file defines the ritual at the cursor,
+    or one of those the method around it calls."""
+    self._goToRituals('ritual')
+
+  def goToSigil(self) -> None:
+    """Goes to where the sigil file lists the ritual at the cursor, or
+    one of those the method around it calls."""
+    self._goToRituals('sigil')
+
+  def chooseScrolls(self) -> Optional[ScrollReader]:
+    """Asks for the folder of the scrolls of the four horsemen, their zip
+    files or the folders they were unpacked into, keeps it in the
+    settings, and gives them read; None where none was chosen."""
+    start = self.getSettings().get('scrollsFolder') or (
+        '' if self.__window_index__ is None else self.getFolder())
+    folder = QFileDialog.getExistingDirectory(self, 'Scrolls', start)
+    if not folder:
+      return None
+    self.setSettings(self.getSettings().replace(scrollsFolder=folder))
+    scrolls = self.getScrolls(True)
+    if scrolls is None or not scrolls.getSystems():
+      self.say("No scroll of the four horsemen is in '%s'." % folder)
+    return scrolls
+
+  def showRitualStatus(self) -> None:
+    """Shows the rituals at the cursor, or those the method around it
+    calls, and how each stands on each system; see 'RitualDialog'."""
+    editor = self.getCurrent()
+    finder = self.getRituals()
+    if editor is None or finder is None:
+      self.say('The folder open is no checkout of cutienator: no ritual '
+               'folder is in it.')
+      return
+    rituals = self._findRitualsHere(editor)
+    if not rituals:
+      self.say('No ritual at the cursor, nor in the method around it.')
+      return
+    dialog = self.__ritual_dialog__
+    if dialog is None:
+      dialog = RitualDialog(self)
+      dialog.setOpenAction(lambda path, line, column: self.openAt(
+          path, line, column))
+      dialog.setScrollsAction(self.chooseScrolls)
+      self.__ritual_dialog__ = dialog
+    dialog.setFinder(finder)
+    dialog.setScrolls(self.getScrolls(True))
+    title = os.path.basename(editor.getPath() or editor.getTitle())
+    line = editor.textCursor().blockNumber() + 1
+    dialog.showRituals(rituals, RitualFinder.guessPart(editor.getPath()),
+                       '%d ritual%s at %s:%d' % (
+                           len(rituals), '' if len(rituals) == 1 else 's',
+                           title, line))
+    dialog.show()
+    dialog.raise_()
+
   def selectInProject(self) -> None:
     """Shows the file of the editor shown in the tree of files."""
     editor = self.getCurrent()
@@ -3557,6 +4409,119 @@ class IdeWindow(QMainWindow):
       return
     self.__last_run__ = path
     self.__last_config__ = None
+    self.__last_remote__ = False
+
+  def runFileRemote(self) -> None:
+    """Saves the file shown and runs it on the remote machine of the
+    settings; see 'RemoteRun'."""
+    editor = self.getCurrent()
+    if editor is None:
+      return
+    if (editor.isModified() or editor.getPath() is None) and (
+        not self.saveEditor(editor, False)):
+      return
+    self._runRemote(editor.getPath())
+
+  def _runRemote(self, path: str) -> None:
+    """Runs a file of Python on the remote machine, in the panel Run,
+    as Run File runs it here."""
+    arguments, folder, roots, title = self._planRun(path)
+    settings = self.getSettings()
+    project = self.getFolder()
+    try:
+      RemoteRun.checkTools(settings)
+      script = RemoteRun.writeScript(settings, project, arguments, folder,
+                                     roots, title)
+    except (OSError, ValueError) as refusal:
+      self._warn('Run on Remote Machine', str(refusal))
+      return
+    where = RemoteRun.describe(settings)
+    self._showPanel('Run')
+    try:
+      self.__run_panel__.run(
+          'sh', ['-c', script, 'cutiepy-remote'], project,
+          dict(os.environ), '%s on %s' % (title, where),
+          'Running %s on %s' % (title, where))
+    except OSError as refusal:
+      self._warn('Run on Remote Machine', str(refusal))
+      return
+    self.__remote_stop__ = RemoteRun.writeStop(settings)
+    self.__last_run__ = path
+    self.__last_config__ = None
+    self.__last_remote__ = True
+
+  def profileFile(self) -> None:
+    """Saves the file shown and runs it under Python's profiler, as Run
+    File runs it, in the panel Run; once it ends, shows what the
+    profiler measured; see 'ProfileAgent'."""
+    editor = self.getCurrent()
+    if editor is None:
+      return
+    if (editor.isModified() or editor.getPath() is None) and (
+        not self.saveEditor(editor, False)):
+      return
+    arguments, folder, roots, title = self._planRun(editor.getPath())
+    handle, out = tempfile.mkstemp(prefix='cutiepy_profile_',
+                                   suffix='.json')
+    os.close(handle)
+    agent = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         '_profile_agent.py')
+    self._showPanel('Run')
+    try:
+      self.__run_panel__.run(
+          self.findPython(), ['-u', agent, out] + arguments[1:], folder,
+          self._createRunEnvironment(roots), 'Profile %s' % title,
+          'Profiling %s' % title)
+    except OSError as refusal:
+      os.remove(out)
+      self._warn('Profile', str(refusal))
+      return
+    self.__profile_output__, self.__profile_title__ = out, title
+    self.__remote_stop__ = None
+
+  def getProfileDialog(self) -> ProfileDialog:
+    """Gives the window of what the profiler measured, made once."""
+    if self.__profile_dialog__ is None:
+      dialog = ProfileDialog(self)
+      dialog.setOpenAction(lambda path, line: self.openAt(path, line))
+      self.__profile_dialog__ = dialog
+    return self.__profile_dialog__
+
+  def _showProfile(self) -> None:
+    """Shows what the profiler measured of the run that ended, and
+    deletes the file it wrote."""
+    out, self.__profile_output__ = self.__profile_output__, None
+    try:
+      results = ProfileResults.load(out)
+    except ValueError as refusal:
+      self.say(str(refusal))
+      return
+    finally:
+      if os.path.exists(out):
+        os.remove(out)
+    dialog = self.getProfileDialog()
+    dialog.showResults(self.__profile_title__, results, self.getFolder())
+    dialog.show()
+    dialog.raise_()
+
+  def _noteRunFinish(self, code: int, crashed: bool) -> None:
+    """Shows what the profiler measured where the run was under it;
+    stops the instance of a run on the remote machine once the run
+    ends, where the settings ask it, without waiting for it."""
+    if self.__profile_output__ is not None:
+      self._showProfile()
+    command, self.__remote_stop__ = self.__remote_stop__, None
+    if command is None:
+      return
+    try:
+      subprocess.Popen(command, stdin=subprocess.DEVNULL,
+                       stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL)
+    except OSError as refusal:
+      self._warn('Run on Remote Machine', 'The instance was not stopped: '
+                 '%s' % refusal)
+      return
+    self.say('Stopping the instance %s.' % command[4])
 
   def runTests(self, ids: List[str], coverage: bool = False) -> None:
     """Saves the files changed and runs the tests the ids name, all
@@ -3648,6 +4613,9 @@ class IdeWindow(QMainWindow):
     if editor is not None and editor.isModified():
       if not self.saveEditor(editor, False):
         return
+    if self.__last_remote__:
+      self._runRemote(path)
+      return
     self._runPath(path)
 
   def runConfig(self, config: RunConfig) -> None:
@@ -3684,6 +4652,7 @@ class IdeWindow(QMainWindow):
       return
     self.__last_run__ = script
     self.__last_config__ = config.getName()
+    self.__last_remote__ = False
 
   def pickRunConfig(self) -> None:
     """Shows the picker of the run configurations, and runs the one
@@ -3727,6 +4696,61 @@ class IdeWindow(QMainWindow):
     """Stops the program run, and the program debugged."""
     self.__run_panel__.stop()
     self.__debug_panel__.stop()
+
+  def _findChatServer(self) -> Optional[Tuple[str, str, str]]:
+    """Gives the server of the language model the completion found,
+    its model and its key, or None while none is ready."""
+    ai = self.getAi()
+    if not ai.isReady():
+      return None
+    return ai.getServer(), ai.getModel(), ai.getKey()
+
+  def _findChatContext(self) -> Tuple[str, str, str]:
+    """Gives the path of the file shown, its text and the text
+    selected, for the panel AI Chat."""
+    editor = self.getCurrent()
+    if editor is None:
+      return '', '', ''
+    path = editor.getPath()
+    shown = self._showPath(path) if path else editor.getTitle()
+    return shown, editor.toPlainText(), editor.getSelectedText()
+
+  def _insertCode(self, code: str) -> None:
+    """Puts code at the cursor of the editor shown, in the place of the
+    selection, as one step to undo."""
+    editor = self.getCurrent()
+    if editor is None:
+      self.say('No editor to put the code in.')
+      return
+    editor.insertPlainText(code)
+    editor.setFocus()
+    self.say('Put the code of the answer at the cursor.')
+
+  def askAboutSelection(self) -> None:
+    """Shows the panel AI Chat to ask about the text selected, shown to
+    the model."""
+    self._showPanel('AI Chat')
+    self.__chat_panel__.setShowSelection(True)
+    self.__chat_panel__.getInput().setFocus()
+
+  def restartTerminal(self) -> None:
+    """Starts a shell in the terminal, in the folder open, with the
+    environment of a run, the folder of the project's Python first on
+    the path, so 'python' is the project's."""
+    folder = os.getcwd() if self.__window_index__ is None else (
+        self.getFolder())
+    environment = self._createRunEnvironment([folder])
+    python = os.path.dirname(self.findPython())
+    environment['PATH'] = os.pathsep.join(
+        [python] + [one for one in environment.get('PATH', '').split(
+            os.pathsep) if one and one != python])
+    self._showPanel('Terminal')
+    try:
+      self.__terminal_panel__.start(folder, environment)
+    except OSError as refusal:
+      self._warn('Terminal', str(refusal))
+      return
+    self.__terminal_panel__.setFocus()
 
   def restartConsole(self) -> None:
     """Starts Python's prompt in the console, again if it runs."""
@@ -3772,6 +4796,8 @@ class IdeWindow(QMainWindow):
     self._showPanel(name)
     if name == 'Console' and not self.__console_started__:
       self.restartConsole()
+    if name == 'Terminal' and not self.__terminal_panel__.isRunning():
+      self.restartTerminal()
     if name in ('Run', 'Debug', 'Console'):
       widget.getInput().setFocus()
     elif name == 'Find':
@@ -3790,6 +4816,8 @@ class IdeWindow(QMainWindow):
       panel.getOutput().applyStyle()
       panel.getInput().setFont(CodeStyle.getFont())
     self.__debug_panel__.applyStyle()
+    self.__terminal_panel__.applyStyle()
+    self.__chat_panel__.applyStyle()
     self.getSession().setFontSize(CodeStyle.getFontSize())
     self.say('Font of code: %.1f points' % CodeStyle.getFontSize())
 
@@ -3821,7 +4849,8 @@ class IdeWindow(QMainWindow):
     try:
       self.__debug_panel__.debug(self.findPython(), arguments, folder,
                                  self._createRunEnvironment(roots),
-                                 self.collectMarks('breakpoints'), title)
+                                 self.collectMarks('breakpoints'), title,
+                                 self.collectBreakpointSettings())
     except OSError as refusal:
       self._warn('Debug', str(refusal))
       return
@@ -3848,12 +4877,60 @@ class IdeWindow(QMainWindow):
       self.say('Breakpoint %s at line %d.' % ('set' if now else 'taken away',
                                                line + 1))
 
+  def editBreakpoint(self) -> None:
+    """Asks for the condition and the message of the breakpoint at the
+    line of the cursor, setting one there where none is."""
+    editor = self.getCurrent()
+    if editor is not None:
+      self._askBreakpoint(editor, editor.textCursor().blockNumber())
+
+  def _askBreakpoint(self, editor: CodeEditor, line: int) -> None:
+    """Asks for the condition and the message of the breakpoint at a
+    line of an editor, from 0; see 'BreakpointDialog'."""
+    dialog = BreakpointDialog('%s, line %d' % (editor.getTitle(), line + 1),
+                              self)
+    dialog.setSetting(editor.getBreakpointSettings().get(line + 1))
+    if dialog.exec():
+      self.applyBreakpointDialog(editor, line, dialog)
+
+  def applyBreakpointDialog(self, editor: CodeEditor, line: int,
+                            dialog: BreakpointDialog) -> None:
+    """Does what a dialog of a breakpoint accepted says: the breakpoint
+    at a line, from 0, taken away, or set with its condition and
+    message."""
+    if dialog.isRemoved():
+      if editor.getBreakpoints().hasLine(line):
+        editor.toggleBreakpoint(line)
+      self.say('Breakpoint taken away at line %d.' % (line + 1))
+      return
+    editor.editBreakpoint(line, dialog.getCondition(), dialog.getLog())
+    self.say(editor.describeBreakpoint(line).replace(
+        ' Right-click edits it.', ''))
+
+  def addWatch(self) -> None:
+    """Watches the text selected, or the name at the cursor, in the
+    debugger; see 'DebugPanel'."""
+    editor = self.getCurrent()
+    if editor is None:
+      return
+    text = editor.getSelectedText().strip()
+    if not text or '\n' in text:
+      found = editor.getWordAt(editor.textCursor().position())
+      text = '' if found is None else found[2]
+    if not text:
+      self.say('Nothing to watch: select an expression, or put the cursor '
+               'on a name.')
+      return
+    self.__debug_panel__.addWatch(text)
+    self.say("Watching '%s'." % text)
+
   def clearBreakpoints(self) -> None:
     """Takes every breakpoint away, of the files open and closed."""
     debug = self.__debug_panel__
     for path in self.__kept_marks__['breakpoints']:
       debug.sendBreaks(path, [])
     self.__kept_marks__['breakpoints'] = {}
+    self.__kept_marks__['settings'] = {}
     for editor in self.__window_tabs__.getEditors():
       if editor.getBreakpointLines():
         editor.setBreakpointLines([])

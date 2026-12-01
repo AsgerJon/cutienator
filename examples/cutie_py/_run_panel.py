@@ -52,6 +52,7 @@ class RunPanel(QWidget):
   __panel_title__ = None
   __panel_strip__ = None
   __again_action__ = None
+  __finish_action__ = None
   __panel_history__ = None
   __history_index__ = 0
   __console_mode__ = False
@@ -88,6 +89,11 @@ class RunPanel(QWidget):
     """Sets the function the button that runs again calls."""
     self.__again_action__ = action
 
+  def setFinishAction(self, action: Callable[[int, bool], None]) -> None:
+    """Sets the function told the end of each run, its exit code and
+    whether it crashed or was stopped."""
+    self.__finish_action__ = action
+
   def setOpenAction(self, action: Callable[[str, int], None]) -> None:
     """Sets the function given the file and line of a link clicked."""
     self.__panel_output__.setOpenAction(action)
@@ -114,6 +120,8 @@ class RunPanel(QWidget):
     self.__panel_output__.append(line, 'system')
     title = self.__panel_title__.text().replace('Running', 'Ran')
     self.__panel_title__.setText(title)
+    if self.__finish_action__ is not None:
+      self.__finish_action__(code, crashed)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,10 +213,11 @@ class RunPanel(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def run(self, program: str, arguments: List[str], folder: str,
-          environment: Dict[str, str], title: str) -> None:
+          environment: Dict[str, str], title: str,
+          shown: Optional[str] = None) -> None:
     """
     Runs a program, its title shown, what it writes shown under the
-    runs before.
+    runs before, after the command, or the line given in its place.
 
     Raises
     ------
@@ -217,7 +226,8 @@ class RunPanel(QWidget):
       The program did not start.
     """
     self.__panel_title__.setText('Running %s' % title)
-    shown = ' '.join([program] + list(arguments))
+    if shown is None:
+      shown = ' '.join([program] + list(arguments))
     self.__panel_output__.append('%s\n' % shown, 'system')
     self.__panel_runner__.start(program, arguments, folder, environment)
 

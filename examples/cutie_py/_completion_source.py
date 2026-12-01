@@ -12,9 +12,10 @@ from typing import TYPE_CHECKING
 
 from ._fuzzy_match import FuzzyMatch
 from ._python_lexer import PythonLexer
+from ._worktoy_reader import WorktoyReader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, List, Optional, Tuple
+  from typing import Any, List, Optional, Sequence, Tuple
 
   from ._code_analysis import CodeAnalysis
   from ._environment_index import EnvironmentIndex
@@ -28,7 +29,13 @@ class CompletionSource:
   kind and a detail, as the arguments of a function:
 
   - After 'self.' or 'cls.': the methods and attributes of the class
-    around the cursor, those 'self' is given too.
+    around the cursor, those 'self' is given too, and its bases'; the
+    boxes and fields of worktoy with their declarations.
+  - After a box of worktoy, 'self.center.': the members of the type it
+    holds, wherever the imports find it; after an enumeration of
+    worktoy, its members, and after a member, what members have; after
+    a field in its class, '@radius.', its decorators. See
+    'WorktoyReader'.
   - After the name of a module imported, or of a class in one: its
     members, read from the module itself. Only modules already imported
     by CutiePy and modules of Python's own library are opened for this,
@@ -100,11 +107,13 @@ class CompletionSource:
   def complete(cls, analysis: Optional[CodeAnalysis], text: str,
                owner: Optional[str], line: int,
                environment: Optional[EnvironmentIndex] = None,
-               before: str = '') -> List[Candidate]:
+               before: str = '', path: Optional[str] = None,
+               roots: Sequence[str] = ()) -> List[Candidate]:
     """Gives every candidate for a word after a dotted name, or after
     nothing, at a line of a text, from what is known of the text and of
     the environment of the project; 'before' is the line before the word
-    being typed."""
+    being typed; the path of the file and the folders its imports are
+    found in let 'WorktoyReader' follow them."""
     ready = environment is not None and environment.isReady()
     if ready:
       imported = cls._findImportWords(before, owner, environment)
@@ -112,6 +121,9 @@ class CompletionSource:
         return imported
     if owner is None:
       return cls._findPlain(analysis, text)
+    worktoy = WorktoyReader.findCandidates(text, path, line, owner, roots)
+    if worktoy is not None:
+      return worktoy
     if owner in ('self', 'cls') and analysis is not None:
       named = analysis.getClassAt(line)
       if named is not None:

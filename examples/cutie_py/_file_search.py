@@ -12,7 +12,7 @@ from ._search_hit import SearchHit
 from ._text_search import TextSearch
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import List
+  from typing import Dict, List, Optional
 
 
 class FileSearch:
@@ -21,7 +21,8 @@ class FileSearch:
   until a time is up, so the window stays quick while a big folder is
   searched. Files that hold a zero byte in their first bytes are taken
   for binary and left out, as are files larger than 'LARGEST'. It stops
-  at 'LIMIT' places, and says so.
+  at 'LIMIT' places, and says so. A file given a text, as an editor has
+  it before it is saved, is searched in that text, not on the disk.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -44,6 +45,7 @@ class FileSearch:
   __search_hits__ = None
   __search_next__ = 0
   __search_matched__ = None
+  __search_texts__ = None
 
   #  Public Variables
 
@@ -99,8 +101,10 @@ class FileSearch:
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def __init__(self, files: List[str], search: TextSearch) -> None:
-    """A search for a 'TextSearch' through files, by their paths.
+  def __init__(self, files: List[str], search: TextSearch,
+               texts: Optional[Dict[str, str]] = None) -> None:
+    """A search for a 'TextSearch' through files, by their paths, those
+    given texts searched in them.
 
     Raises
     ------
@@ -113,6 +117,7 @@ class FileSearch:
     self.__search_spec__ = search
     self.__search_hits__ = []
     self.__search_matched__ = set()
+    self.__search_texts__ = dict(texts or {})
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,16 +150,18 @@ class FileSearch:
 
   def _searchFile(self, path: str) -> None:
     """Searches one file."""
-    try:
-      if os.path.getsize(path) > self.LARGEST:
+    text = self.__search_texts__.get(path)
+    if text is None:
+      try:
+        if os.path.getsize(path) > self.LARGEST:
+          return
+        with open(path, 'rb') as file:
+          data = file.read()
+      except OSError:
         return
-      with open(path, 'rb') as file:
-        data = file.read()
-    except OSError:
-      return
-    if b'\0' in data[:8192]:
-      return
-    text = data.decode('utf-8', 'replace')
+      if b'\0' in data[:8192]:
+        return
+      text = data.decode('utf-8', 'replace')
     spans = self.__search_spec__.findAll(text, self.LIMIT)
     if not spans:
       return

@@ -88,6 +88,28 @@ class IdeSettings:
   the names they offer, before the suggestions kept: in full for a big
   model, a few names of each for a small one; see 'DependencyFinder'.
 
+  The rituals: 'scrollsFolder', the folder of the scrolls of the four
+  horsemen the states of the rituals are read from, '' for the newest in
+  the project; see 'ScrollReader'.
+
+  Run on a remote machine, see 'RemoteRun': 'remoteHost', the machine as
+  ssh takes it, 'user@host', or with 'gcloudInstance' the user alone,
+  '' for the one ssh picks; 'remoteSsh', more options of ssh, as typed
+  after 'ssh'; 'remoteFolder', the folder there the project is copied
+  into, under its own name, from home unless it begins with '/';
+  'remotePython', the Python there, a path from home where it begins
+  with '~/'; 'remoteExclude', the patterns of rsync of what is not
+  copied, split as a shell splits words; 'remoteKeepAlive', a command
+  run there before the copy and every minute while the program runs,
+  '' for none. 'gcloudInstance', an instance of Google Cloud as the
+  machine, '' for none, in 'gcloudZone', '' for the zone of gcloud's own
+  settings; 'gcloudStart', the instance started where it is stopped;
+  'gcloudStop', stopped after each run.
+
+  The live templates: 'liveTemplates', the user's, their bodies by
+  word, before those of CutiePy, a body '' taking one of CutiePy's
+  away; see 'LiveTemplates'.
+
   The keymap: 'keymap', the keys of the commands of the menus the user
   changed, by the text of the command without '&', as 'Save All', each
   in Qt's portable text, as 'Ctrl+Alt+Shift+S', or '' for no keys; a
@@ -252,6 +274,19 @@ class IdeSettings:
       'hoverDocs': (True,),
       'startWindow': (True,),
       'hoverDelay': (1000, 100, 5000),
+      'scrollsFolder': ('',),
+      'remoteHost': ('',),
+      'remoteSsh': ('',),
+      'remoteFolder': ('cutiepy-runs',),
+      'remotePython': ('python3',),
+      'remoteExclude': ('.git __pycache__ *.pyc .venv .conda .idea '
+                        '.mypy_cache .pytest_cache',),
+      'remoteKeepAlive': ('',),
+      'gcloudInstance': ('',),
+      'gcloudZone': ('',),
+      'gcloudStart': (True,),
+      'gcloudStop': (False,),
+      'liveTemplates': ({},),
   }
 
   #  Fallback Variables

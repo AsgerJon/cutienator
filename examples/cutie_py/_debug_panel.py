@@ -21,6 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Dict, List, Optional
 
   Place = Callable[[str, int], None]
+  Settings = Dict[str, Dict[int, Dict[str, str]]]
 
 
 class DebugPanel(QWidget):
@@ -30,7 +31,13 @@ class DebugPanel(QWidget):
   them the frames where it stopped, innermost first, the variables of
   the frame chosen, and what the program writes; at the bottom a field
   that, while the program is stopped, evaluates a line of Python in the
-  frame chosen, and while it runs, sends the program a line to read.
+  frame chosen, and while it runs, sends the program a line to read;
+  Shift+Return there watches the line instead.
+
+  The watches are expressions shown above the variables of the frame
+  chosen, each with what it gives there, at every stop; choosing one
+  takes it out, back into the field to change. What a breakpoint that
+  logs writes is in the output of the program, in its order.
 
   A frame chosen shows its variables and its place, by the function of
   places; the window shows where the program stopped, told by the
@@ -63,6 +70,8 @@ class DebugPanel(QWidget):
   __stop_action__ = None
   __again_action__ = None
   __panel_title_text__ = ''
+  __panel_watches__ = None
+  __watches_action__ = None
 
   #  Public Variables
 
@@ -124,6 +133,26 @@ class DebugPanel(QWidget):
     """Sets the function the button that runs again calls."""
     self.__again_action__ = action
 
+  def getWatches(self) -> List[str]:
+    """Gives the expressions watched, in order."""
+    return list(self.__panel_watches__ or ())
+
+  def setWatches(self, watches: List[str]) -> None:
+    """Sets the expressions watched, tells the program running, and
+    shows them anew where it is stopped."""
+    self.__panel_watches__ = [str(text) for text in watches if str(
+        text).strip()]
+    session = self.__panel_session__
+    session.sendWatches(self.__panel_watches__)
+    if self.isStopped():
+      session.send({'do': 'frame', 'index': self.__frame_index__})
+    if self.__watches_action__ is not None:
+      self.__watches_action__(self.getWatches())
+
+  def setWatchesAction(self, action: Callable[[List[str]], None]) -> None:
+    """Sets the function told the watches after they change."""
+    self.__watches_action__ = action
+
   def _setTitle(self, text: str) -> None:
     """Shows how the program goes."""
     self.__panel_title__.setText(text)
@@ -146,7 +175,9 @@ class DebugPanel(QWidget):
       self._tellStop(None, 0)
     elif event == 'frame':
       self.__frame_index__ = int(record.get('index', 0))
-      self._showVariables(record.get('variables', ()))
+      self._showVariables(record.get('variables', ()),
+                          record.get('watches', ()))
+
     elif event == 'value':
       self.__panel_output__.append('%s = %s\n' % (
           record.get('text', ''), record.get('value', '')), 'echo')
@@ -205,6 +236,7 @@ class DebugPanel(QWidget):
     frames.setChooseAction(self._chooseFrame)
     frames.setSingleClick(True)
     variables.setEmptyText('No variables.')
+    variables.setChooseAction(self._chooseVariable)
     output = OutputView()
     splitter = QSplitter(Qt.Orientation.Horizontal)
     for index, (widget, stretch) in enumerate(((frames, 2), (variables, 3),
@@ -215,6 +247,8 @@ class DebugPanel(QWidget):
     field.setFont(output.font())
     field.setKeyAction(Qt.Key.Key_Return, self.sendInput)
     field.setKeyAction(Qt.Key.Key_Enter, self.sendInput)
+    field.setKeyAction(Qt.Key.Key_Return, self._watchInput, True)
+    field.setKeyAction(Qt.Key.Key_Enter, self._watchInput, True)
     head = QHBoxLayout()
     head.setContentsMargins(4, 2, 4, 2)
     head.addWidget(strip)
@@ -228,6 +262,7 @@ class DebugPanel(QWidget):
     self.__panel_session__, self.__panel_title__ = session, title
     self.__panel_frames__, self.__panel_variables__ = frames, variables
     self.__panel_output__, self.__panel_input__ = output, field
+    self.__panel_watches__ = []
     self._noteInputMode()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,7 +287,8 @@ class DebugPanel(QWidget):
     self.__panel_frames__.setRows(rows)
     self.__panel_frames__.setCurrentIndex(0, False)
     self.__frame_index__ = 0
-    self._showVariables(record.get('variables', ()))
+    self._showVariables(record.get('variables', ()),
+                        record.get('watches', ()))
     reason = self.REASONS.get(record.get('reason'), 'stopped')
     where = '' if not frames else ' in %s, line %d' % (
         os.path.basename(frames[0][1]), frames[0][2])
@@ -263,12 +299,39 @@ class DebugPanel(QWidget):
     if frames:
       self._tellStop(frames[0][1], frames[0][2])
 
-  def _showVariables(self, variables: List[List[str]]) -> None:
-    """Shows the variables of a frame: each its name and value, and its
-    type."""
-    rows = [Row('%s = %s' % (name, value), kind, ('v', 'yellow'), name)
-            for name, kind, value in variables]
+  def _showVariables(self, variables: List[List[str]],
+                     watches: List[List[str]] = ()) -> None:
+    """Shows the watches of a frame, each what it gives, and its
+    variables: each its name and value, and its type."""
+    rows = [Row('%s = %s' % (text, value), 'watch', ('w', 'cyan'), (
+        'watch', text)) for text, value in watches]
+    rows.extend(Row('%s = %s' % (name, value), kind, ('v', 'yellow'), (
+        'variable', name)) for name, kind, value in variables)
     self.__panel_variables__.setRows(rows)
+
+  def _chooseVariable(self, row: Row) -> None:
+    """A watch chosen is taken out, its text put in the field."""
+    kind, text = row.getPayload()
+    if kind != 'watch':
+      return
+    self.setWatches([one for one in self.getWatches() if one != text])
+    self.__panel_input__.setText(text)
+    self.__panel_input__.syncText()
+    self.__panel_input__.setFocus()
+
+  def addWatch(self, text: str) -> None:
+    """Watches an expression, once."""
+    text = text.strip()
+    if text and text not in self.getWatches():
+      self.setWatches(self.getWatches() + [text])
+
+  def _watchInput(self) -> None:
+    """Shift+Return in the field: its line is watched."""
+    field = self.__panel_input__
+    text = field.text()
+    field.setText('')
+    field.syncText()
+    self.addWatch(text)
 
   def _chooseFrame(self, row: Row) -> None:
     """Shows the variables and the place of a frame chosen."""
@@ -310,10 +373,11 @@ class DebugPanel(QWidget):
 
   def debug(self, program: str, arguments: List[str], folder: str,
             environment: Dict[str, str], breaks: Dict[str, List[int]],
-            title: str) -> None:
+            title: str, settings: Optional[Settings] = None) -> None:
     """
     Runs a program under the debugger, its title shown, what it writes
-    shown under the runs before; see 'DebugSession.start'.
+    shown under the runs before, stopping at the breakpoints as their
+    settings say, the watches given it; see 'DebugSession.start'.
 
     Raises
     ------
@@ -326,13 +390,16 @@ class DebugPanel(QWidget):
     shown = ' '.join([program] + list(arguments))
     self.__panel_output__.append('Debugging %s\n' % shown, 'system')
     self.__panel_session__.start(program, arguments, folder, environment,
-                                 breaks)
+                                 breaks, settings, self.getWatches())
     self._noteInputMode()
 
-  def sendBreaks(self, path: str, lines: List[int]) -> None:
+  def sendBreaks(self, path: str, lines: List[int],
+                 settings: Optional[Dict[int, Dict[str, str]]] = None
+                 ) -> None:
     """Tells the program running the breakpoints of a file, its lines
-    from 1."""
-    self.__panel_session__.sendBreaks(path, lines)
+    from 1, with the condition and the message of those that have
+    them."""
+    self.__panel_session__.sendBreaks(path, lines, settings)
 
   def sendInput(self) -> None:
     """Evaluates the line typed in the frame chosen, while the program

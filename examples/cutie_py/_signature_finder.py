@@ -203,9 +203,12 @@ class SignatureFinder:
       parts.append('*%s' % arguments.vararg.arg)
     elif arguments.kwonlyargs:
       parts.append('*')
-    for argument in arguments.kwonlyargs:
+    for argument, default in zip(arguments.kwonlyargs,
+                                 arguments.kw_defaults):
       parts.append(argument.arg + ('' if argument.annotation is None else (
-          ': %s' % DocFinder.formatNode(argument.annotation))))
+          ': %s' % DocFinder.formatNode(argument.annotation))) + (
+          '' if default is None else ' = %s' % DocFinder.formatNode(
+              default)))
     if arguments.kwarg is not None:
       parts.append('**%s' % arguments.kwarg.arg)
     return ['%s(%s)%s' % (shown, ', '.join(parts), returns)]
