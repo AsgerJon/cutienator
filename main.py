@@ -30,8 +30,9 @@ from worktoy.desc import Field
 from bin.dev_tooling.yolo_dev import runTests, runTest, yolo
 from examples.cute_paint import main as launchCutePaint
 from examples.cute_video import main as launchCuteVideo
-from examples.cute_ide import main as launchCuteIde
-from examples.cute_ide import IdeWindow, Session
+from examples.cutie_py import main as launchCutiePy
+from examples.cutie_py import FormerName, IdeWindow, Session
+from examples.cutie_py import WaylandSession
 from examples.cute_kit import Theme
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -150,13 +151,13 @@ def tester03() -> int:
 
 def tester04() -> int:
   """
-  Launches Cute IDE, the third example program of cutienator in
-  'examples/cute_ide': an editor of Python with the tools of an IDE. It
+  Launches CutiePy, the third example program of cutienator in
+  'examples/cutie_py': an editor of Python with the tools of an IDE. It
   begins with its start window, the projects opened before to choose
   from and New Project; the folder 'examples' is among them once opened.
   The run ends when its last window is closed.
   """
-  return launchCuteIde()
+  return launchCutiePy()
 
 
 def tester05() -> int:
@@ -207,7 +208,7 @@ def tester05() -> int:
 
 def tester06() -> int:
   """
-  Launches Cute IDE on the folder 'examples' with code offered by a
+  Launches CutiePy on the folder 'examples' with code offered by a
   language model on this machine: LM Studio's server, at its address
   'http://127.0.0.1:1234/v1', serving a model of code, as
   qwen2.5-coder-1.5b. The completion is turned on, should the session
@@ -218,13 +219,17 @@ def tester06() -> int:
   The run ends when the window is closed.
   """
   here = os.path.dirname(os.path.abspath(__file__))
-  app = QApplication(sys.argv)
+  FormerName.moveFolders()
+  wayland = WaylandSession()
+  app = QApplication(wayland.getArguments(sys.argv))
+  wayland.keepId(app)
   Theme.apply(app)
   window = IdeWindow()
   window.setSession(Session.load())
   window.build()
   window.restoreSession(os.path.join(here, 'examples'))
   window.setSettings(window.getSettings().replace(aiComplete=True))
+  WaylandSession.nameWindow(window, 'project')
   window.show()
   return QApplication.exec()
 

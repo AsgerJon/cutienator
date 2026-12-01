@@ -1,0 +1,272 @@
+"""LineGutter is the strip at the left of an editor of CutiePy: the
+breakpoints and bookmarks, the numbers of the lines, the marks of
+problems and of changes, the arrows that fold."""
+#  Apache-2.0 license
+#  Copyright (c) 2026 Asger Jon Vistisen
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from cutienator.QtCore import QPointF, QRectF, QSize, Qt
+from cutienator.QtGui import QBrush, QPainter, QPainterPath
+from cutienator.QtWidgets import QWidget
+
+from ._code_style import CodeStyle
+from ._fold_ranges import FoldRanges
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from cutienator.QtGui import QMouseEvent, QPaintEvent, QWheelEvent
+
+  from ._code_editor import CodeEditor
+
+
+class LineGutter(QWidget):
+  """
+  The strip at the left of a 'CodeEditor', from the left: a mark of
+  the color of the worst problem on a line; a red dot at each
+  breakpoint, a yellow arrow at the line the debugger stopped at, and a
+  ribbon at each bookmark; the number of each line shown, the line of
+  the cursor brighter; a bar at each line changed since git's last
+  commit, green when added, blue when changed, and a gray wedge where
+  lines were taken out; and an arrow at each line that folds, down when
+  open and right when folded.
+
+  A click left of the numbers sets a breakpoint, or takes it away; on a
+  mark of a change, shows the lines as the commit has them; on an
+  arrow, folds or unfolds; on a number, selects the line. The editor
+  draws it again when it scrolls or changes, from 'scrollContentsBy'
+  and its own 'poll'; Qt would tell by the signal 'updateRequest'.
+  """
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Class Variables
+  MARKS = 20
+  CHANGE = 6
+  FOLD = 14
+
+  #  Fallback Variables
+
+  #  Private Variables
+  __gutter_editor__ = None
+
+  #  Public Variables
+
+  #  Virtual Variables
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def getEditor(self) -> CodeEditor:
+    """Gives the editor."""
+    return self.__gutter_editor__
+
+  def getWidthNeeded(self) -> int:
+    """Gives how wide the strip must be for the numbers of the lines."""
+    digits = max(3, len(str(self.getEditor().blockCount())))
+    return int(self.MARKS + digits * CodeStyle.getAdvance() + 6
+               + self.CHANGE + self.FOLD)
+
+  def _findArea(self, across: float) -> str:
+    """Gives the part of the strip at a distance from its left:
+    'marks', 'numbers', 'change' or 'fold'."""
+    if across < self.MARKS:
+      return 'marks'
+    if across >= self.width() - self.FOLD - 4:
+      return 'fold'
+    if across >= self.width() - self.FOLD - self.CHANGE - 4:
+      return 'change'
+    return 'numbers'
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __init__(self, editor: CodeEditor) -> None:
+    """The strip of an editor, a child of it."""
+    super().__init__(editor)
+    self.__gutter_editor__ = editor
+    self.setCursor(Qt.CursorShape.ArrowCursor)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _drawArrow(self, painter: QPainter, top: float, height: float,
+                 folded: bool) -> None:
+    """Draws the arrow of a line that folds."""
+    middle = self.width() - self.FOLD / 2 - 2
+    down = top + height / 2
+    path = QPainterPath()
+    if folded:
+      path.moveTo(QPointF(middle - 2.5, down - 4.5))
+      path.lineTo(QPointF(middle + 3, down))
+      path.lineTo(QPointF(middle - 2.5, down + 4.5))
+    else:
+      path.moveTo(QPointF(middle - 4.5, down - 2.5))
+      path.lineTo(QPointF(middle + 4.5, down - 2.5))
+      path.lineTo(QPointF(middle, down + 3))
+    path.closeSubpath()
+    painter.fillPath(path, QBrush(CodeStyle.getColor('fold')))
+
+  def _drawMarks(self, painter: QPainter, top: float, height: float,
+                 breakpoint: bool, bookmark: bool, here: bool) -> None:
+    """Draws the marks left of the number of a line: its breakpoint, its
+    bookmark, and the arrow of the debugger stopped at it."""
+    middle = top + height / 2
+    if bookmark:
+      path = QPainterPath()
+      path.moveTo(QPointF(self.MARKS - 6, top + 2))
+      path.lineTo(QPointF(self.MARKS - 1, top + 2))
+      path.lineTo(QPointF(self.MARKS - 1, top + height - 2))
+      path.lineTo(QPointF(self.MARKS - 3.5, top + height - 5))
+      path.lineTo(QPointF(self.MARKS - 6, top + height - 2))
+      path.closeSubpath()
+      painter.fillPath(path, QBrush(CodeStyle.getColor('bookmark')))
+    if breakpoint:
+      radius = min(5.0, height / 2 - 1)
+      painter.setPen(Qt.PenStyle.NoPen)
+      painter.setBrush(QBrush(CodeStyle.getColor('breakpoint')))
+      painter.drawEllipse(QRectF(10 - radius, middle - radius, 2 * radius,
+                                 2 * radius))
+    if here:
+      path = QPainterPath()
+      path.moveTo(QPointF(4, middle - 3))
+      path.lineTo(QPointF(10, middle - 3))
+      path.lineTo(QPointF(10, middle - 6))
+      path.lineTo(QPointF(16, middle))
+      path.lineTo(QPointF(10, middle + 6))
+      path.lineTo(QPointF(10, middle + 3))
+      path.lineTo(QPointF(4, middle + 3))
+      path.closeSubpath()
+      painter.fillPath(path, QBrush(CodeStyle.getColor('execution mark')))
+
+  def _drawChange(self, painter: QPainter, top: float, height: float,
+                  kind: str) -> None:
+    """Draws the mark of a change on a line: a bar for a line added or
+    changed, a wedge at its top for lines taken out before it."""
+    left = self.width() - self.FOLD - self.CHANGE - 2
+    color = CodeStyle.getColor(kind)
+    if kind != 'deleted':
+      painter.fillRect(QRectF(left, top, 3, height), color)
+      return
+    path = QPainterPath()
+    path.moveTo(QPointF(left, top - 4))
+    path.lineTo(QPointF(left + 5, top))
+    path.lineTo(QPointF(left, top + 4))
+    path.closeSubpath()
+    painter.fillPath(path, color)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def sizeHint(self) -> QSize:
+    """As wide as the numbers need."""
+    return QSize(self.getWidthNeeded(), 0)
+
+  def paintEvent(self, event: QPaintEvent) -> None:
+    """Draws the numbers, the marks and the arrows of the lines seen, and
+    over them the numbers of the lines the editor keeps at its top; see
+    'CodeEditor.findStickyLines'."""
+    editor = self.getEditor()
+    painter = QPainter(self)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    painter.fillRect(QRectF(0, 0, self.width(), self.height()),
+                     CodeStyle.getColor('gutter'))
+    painter.setFont(CodeStyle.getFont())
+    current = editor.textCursor().blockNumber()
+    marks = editor.getProblemMarks()
+    breakpoints = set(editor.getBreakpoints().getLines())
+    bookmarks = set(editor.getBookmarks().getLines())
+    here = editor.getExecutionLine()
+    changes = editor.getChangeMarks()
+    height = editor.getLineHeight()
+    right = self.width() - self.FOLD - self.CHANGE - 6
+    flags = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
+    dim, bright = (CodeStyle.getColor('number area'),
+                   CodeStyle.getColor('current number'))
+    for block, top, number, text in editor.findVisibleLines():
+      painter.setPen(bright if number == current else dim)
+      painter.drawText(QRectF(self.MARKS, top, right - self.MARKS, height),
+                       flags, str(number + 1))
+      severity = marks.get(number + 1)
+      if severity is not None:
+        painter.fillRect(QRectF(1, top + 2, 3, height - 4),
+                         CodeStyle.getColor(severity))
+      if number in breakpoints or number in bookmarks or number == here:
+        self._drawMarks(painter, top, height, number in breakpoints,
+                        number in bookmarks, number == here)
+      if number in changes:
+        self._drawChange(painter, top, height, changes[number])
+      if text.strip() and FoldRanges.isFoldable(block):
+        self._drawArrow(painter, top, height, FoldRanges.isFolded(block))
+    sticky = editor.findStickyLines()
+    for row, number in enumerate(sticky):
+      top = row * height
+      painter.fillRect(QRectF(0, top, self.width(), height),
+                       CodeStyle.getColor('gutter'))
+      painter.setPen(bright if number == current else dim)
+      painter.drawText(QRectF(self.MARKS, top, right - self.MARKS, height),
+                       flags, str(number + 1))
+    if sticky:
+      painter.setPen(CodeStyle.getColor('fold'))
+      line = len(sticky) * height - 0.5
+      painter.drawLine(QPointF(0, line), QPointF(self.width(), line))
+    painter.end()
+
+  def mousePressEvent(self, event: QMouseEvent) -> None:
+    """Sets or takes away a breakpoint left of the numbers; shows a
+    change at its mark; folds or unfolds at an arrow; selects the line
+    at a number."""
+    editor = self.getEditor()
+    point = event.position()
+    height = editor.getLineHeight()
+    area = self._findArea(point.x())
+    for block, top, number, text in editor.findVisibleLines():
+      if not top <= point.y() < top + height:
+        continue
+      if area == 'marks':
+        editor.toggleBreakpoint(number)
+      elif area == 'fold' and FoldRanges.isFoldable(block):
+        editor.toggleFold(block)
+      elif area == 'change' and number in editor.getChangeMarks():
+        editor.showChange(number, event.globalPosition().toPoint())
+      else:
+        editor.selectLine(number)
+      return
+
+  def wheelEvent(self, event: QWheelEvent) -> None:
+    """Scrolls the editor."""
+    self.getEditor().wheelEvent(event)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

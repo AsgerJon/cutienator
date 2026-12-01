@@ -1,0 +1,92 @@
+{
+  "name": "Aurora",
+  "author": "CutiePy",
+  "description": "Each docstring is a window onto northern lights over snowy hills and a frozen lake; the class bodies lie on faint snow.",
+  "placeholder": true,
+  "pools": {
+    "skies": [
+      "art/aurora_1.png",
+      "art/aurora_2.png",
+      "art/aurora_3.png",
+      "art/aurora_4.png",
+      "art/aurora_5.png",
+      "art/aurora_6.png"
+    ]
+  },
+  "regions": {
+    "docstring": {
+      "window": "skies",
+      "opacity": 0.3
+    },
+    "classBody": {
+      "image": "art/snow_tile.png",
+      "opacity": 0.06,
+      "mode": "tile"
+    },
+    "decorator": {
+      "color": "#2d2b44"
+    },
+    "comment": {
+      "color": "#233340"
+    }
+  },
+  "fonts": [
+    "GeistMono Nerd Font Mono",
+    "Geist Mono",
+    "Cascadia Mono",
+    "JetBrains Mono",
+    "Fira Code",
+    "DejaVu Sans Mono",
+    "Liberation Mono",
+    "Consolas",
+    "Menlo"
+  ],
+  "colors": {
+    "keyword": "#7ef0b0 bold",
+    "constant": "#f5c6ff",
+    "builtin": "#8fd3ff",
+    "self": "#b9c6e8 italic",
+    "string": "#9ee8e8",
+    "comment": "#6a7a92 italic",
+    "number": "#ffd38f",
+    "decorator": "#c79bff italic",
+    "definition": "#ffffff bold",
+    "magic": "#a0b8ff",
+    "text": "#dfe8f2",
+    "background": "#101822",
+    "selection": "#2a3a58",
+    "selected text": "#f2f7ff",
+    "current line": "#172230",
+    "gutter": "#0d141c",
+    "number area": "#4e5f76",
+    "current number": "#cfe0f0",
+    "margin": "#223044",
+    "guide": "#1c2838",
+    "occurrence": "#253652",
+    "match": "#7ef0b0",
+    "current match": "#ffd38f",
+    "bracket": "#7ef0b0",
+    "fold": "#6a7a92",
+    "class background": "#142231",
+    "def background": "#131f2c",
+    "decorator background": "none",
+    "docstring background": "none",
+    "comment background": "none",
+    "import background": "#121c27",
+    "code background": "none",
+    "error": "#ff7a8a",
+    "warning": "#ffd38f",
+    "weak": "#76879e",
+    "output": "#dfe8f2",
+    "system": "#76879e italic",
+    "echo": "#7ef0b0",
+    "link": "#8fd3ff",
+    "breakpoint": "#ff6b7d",
+    "execution": "#1f3550",
+    "execution mark": "#ffd38f",
+    "bookmark": "#c79bff",
+    "added": "#7ef0b0",
+    "changed": "#8fb3ff",
+    "deleted": "#76879e"
+  }
+}

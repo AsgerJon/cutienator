@@ -29,6 +29,8 @@ jobs:
       # the one its MinGW Qt is built with: see the step 'Put the gcc
       # of MinGW in PATH'.
       - name: Install Qt 6.12.0
+        # A download of Qt that hangs fails here, not the runner.
+        timeout-minutes: 20
         uses: jurplel/install-qt-action@v4.5.0
         with:
           version: '6.12.0'

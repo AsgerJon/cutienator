@@ -1,0 +1,87 @@
+{
+  "name": "Canopy",
+  "author": "CutiePy",
+  "description": "A rainforest seen from below and within: light breaks through layered leaves, vines hang in the mist and fireflies drift over the ferns, one picture of it behind each docstring.",
+  "placeholder": true,
+  "base": "Cute Dark",
+  "colors": {
+    "keyword": "#e68fb6 bold",
+    "constant": "#f2b75f italic",
+    "builtin": "#6fd8c4",
+    "self": "#d9aa7c italic",
+    "string": "#a8e46c",
+    "comment": "#6e9078 italic",
+    "number": "#80c9f0",
+    "decorator": "#e8d86c italic",
+    "definition": "#5ee6a2 bold",
+    "magic": "#bfb0f2",
+    "text": "#d8e8d6",
+    "background": "#121e18",
+    "selection": "#2c5a44",
+    "selected text": "#f0faee",
+    "current line": "#192a21",
+    "gutter": "#0e1813",
+    "number area": "#5a7c68",
+    "current number": "#c2e4c6",
+    "margin": "#234034",
+    "guide": "#213428",
+    "occurrence": "#2e5a46",
+    "match": "#d8d25a",
+    "current match": "#f0a53c",
+    "bracket": "#92e46c",
+    "fold": "#709c80",
+    "class background": "#1a3225",
+    "def background": "#16291f",
+    "decorator background": "#232e18",
+    "docstring background": "#162a22",
+    "comment background": "#15241c",
+    "import background": "#172b2b",
+    "code background": "none",
+    "error": "#f46e6e",
+    "warning": "#eac850",
+    "weak": "#93ab9c",
+    "output": "#d0e2cf",
+    "system": "#92b09e italic",
+    "echo": "#6fd8c4",
+    "link": "#80c9f0",
+    "breakpoint": "#ee6a62",
+    "execution": "#27505c",
+    "execution mark": "#f2d462",
+    "bookmark": "#5fd4c4",
+    "added": "#72c868",
+    "changed": "#62a8e0",
+    "deleted": "#a0b0a6"
+  },
+  "pools": {
+    "forest": [
+      "art/canopy_1.png",
+      "art/canopy_2.png",
+      "art/canopy_3.png",
+      "art/canopy_4.png",
+      "art/canopy_5.png",
+      "art/canopy_6.png"
+    ]
+  },
+  "regions": {
+    "docstring": {
+      "window": "forest",
+      "opacity": 0.25
+    },
+    "classBody": {
+      "image": "art/dapple.png",
+      "opacity": 0.07,
+      "mode": "tile"
+    }
+  },
+  "fonts": [
+    "FiraCode Nerd Font Mono",
+    "Fira Code",
+    "Cascadia Mono",
+    "JetBrains Mono",
+    "Fira Code",
+    "DejaVu Sans Mono",
+    "Liberation Mono",
+    "Consolas",
+    "Menlo"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "name": "Dune",
+  "author": "CutiePy",
+  "description": "Warm ochre, terracotta and indigo on a dark sand ground; each docstring is a window into a desert at dusk or by night, with long shadows, ripples and a low sun or moon.",
+  "placeholder": true,
+  "base": "Cute Dark",
+  "colors": {
+    "keyword": "#e8805c bold",
+    "constant": "#f0b24a bold",
+    "builtin": "#b3a0f2",
+    "self": "#dcaaa2 italic",
+    "string": "#b9c47e",
+    "comment": "#9a8672 italic",
+    "number": "#86bcd8",
+    "decorator": "#e2c46a italic",
+    "definition": "#f4c98a bold",
+    "magic": "#dc9eb2",
+    "text": "#eadcc8",
+    "background": "#221915",
+    "selection": "#5b4034",
+    "selected text": "#f8ecda",
+    "current line": "#2c211c",
+    "gutter": "#1c1512",
+    "number area": "#85705f",
+    "current number": "#e4cfb2",
+    "margin": "#3b2d26",
+    "guide": "#33271f",
+    "occurrence": "#4c3a3a",
+    "match": "#d9a441",
+    "current match": "#ec7a34",
+    "bracket": "#f0b24a",
+    "fold": "#927c69",
+    "class background": "#2d211b",
+    "def background": "#291f19",
+    "decorator background": "#2b2020",
+    "docstring background": "#271d22",
+    "comment background": "#261d19",
+    "import background": "#251c1c",
+    "code background": "none",
+    "error": "#f2705c",
+    "warning": "#eaaf48",
+    "weak": "#a89684",
+    "output": "#e0d4c2",
+    "system": "#a8957f italic",
+    "echo": "#ea9a68",
+    "link": "#96aef2",
+    "breakpoint": "#e04a3c",
+    "execution": "#3a3352",
+    "execution mark": "#f2c462",
+    "bookmark": "#96aef2",
+    "added": "#94b462",
+    "changed": "#7396d8",
+    "deleted": "#ae9c8c"
+  },
+  "pools": {
+    "desert": [
+      "art/desert_1.png",
+      "art/desert_2.png",
+      "art/desert_3.png",
+      "art/desert_4.png",
+      "art/desert_5.png",
+      "art/desert_6.png"
+    ]
+  },
+  "regions": {
+    "docstring": {
+      "window": "desert",
+      "opacity": 0.3
+    },
+    "defBody": {
+      "image": "art/ripples.png",
+      "opacity": 0.07,
+      "mode": "tile"
+    }
+  },
+  "fonts": [
+    "CommitMono Nerd Font Mono",
+    "Commit Mono",
+    "Cascadia Mono",
+    "JetBrains Mono",
+    "Fira Code",
+    "DejaVu Sans Mono",
+    "Liberation Mono",
+    "Consolas",
+    "Menlo"
+  ]
+}

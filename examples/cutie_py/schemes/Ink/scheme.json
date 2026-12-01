@@ -1,0 +1,89 @@
+{
+  "name": "Ink",
+  "author": "CutiePy",
+  "description": "Ink-wash landscapes on warm rice paper behind the docstrings, in grey ink with one seal-red accent.",
+  "placeholder": true,
+  "base": "Cute Light",
+  "colors": {
+    "keyword": "#17191e bold",
+    "constant": "#9b2a1f italic",
+    "builtin": "#3a3e47",
+    "self": "#5a5e68 italic",
+    "string": "#554e3d",
+    "comment": "#767063 italic",
+    "number": "#363d4a",
+    "decorator": "#9b2a1f italic",
+    "definition": "#9b2a1f bold",
+    "magic": "#4a4e58 bold italic",
+    "text": "#24262b",
+    "background": "#f7f2e6",
+    "selection": "#d6cdb8",
+    "selected text": "#17191e",
+    "current line": "#eee7d4",
+    "gutter": "#efe9d8",
+    "number area": "#9c9686",
+    "current number": "#3a3d44",
+    "margin": "#dcd4c0",
+    "guide": "#e6dfcc",
+    "occurrence": "#e4dac4",
+    "match": "#e6d8a6",
+    "current match": "#e3b4a4",
+    "bracket": "#c4b99e",
+    "fold": "#9c9686",
+    "class background": "#eee6d1",
+    "def background": "#f1ead8",
+    "decorator background": "#f0e3d4",
+    "docstring background": "#f3eddb",
+    "comment background": "#f1ecdb",
+    "import background": "#eee9d9",
+    "code background": "none",
+    "error": "#b3261b",
+    "warning": "#7d5f22",
+    "weak": "#6e685b",
+    "output": "#2a2c32",
+    "system": "#6e685b italic",
+    "echo": "#17191e bold",
+    "link": "#9b2a1f",
+    "breakpoint": "#a82e22",
+    "execution": "#d9d9d2",
+    "execution mark": "#9b2a1f",
+    "bookmark": "#4b5a76",
+    "added": "#5d7260",
+    "changed": "#58688a",
+    "deleted": "#a82e22"
+  },
+  "pools": {
+    "washes": [
+      "art/ink_1.png",
+      "art/ink_2.png",
+      "art/ink_3.png",
+      "art/ink_4.png",
+      "art/ink_5.png",
+      "art/ink_6.png"
+    ]
+  },
+  "regions": {
+    "docstring": {
+      "window": "washes",
+      "opacity": 0.22
+    },
+    "classBody": {
+      "image": "art/paper.png",
+      "opacity": 0.07,
+      "mode": "tile"
+    }
+  },
+  "fonts": [
+    "iMWritingMono Nerd Font Mono",
+    "iA Writer Mono S",
+    "BlexMono Nerd Font Mono",
+    "IBM Plex Mono",
+    "Cascadia Mono",
+    "JetBrains Mono",
+    "Fira Code",
+    "DejaVu Sans Mono",
+    "Liberation Mono",
+    "Consolas",
+    "Menlo"
+  ]
+}

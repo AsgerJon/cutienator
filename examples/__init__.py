@@ -5,11 +5,11 @@ on the machine:
 
   PYTHONPATH=src python -m examples.cute_paint
   PYTHONPATH=src python -m examples.cute_video
-  PYTHONPATH=src python -m examples.cute_ide [FOLDER]
+  PYTHONPATH=src python -m examples.cutie_py [FOLDER]
 
 - 'cute_paint': a painting program with layers, tools and filters.
 - 'cute_video': a video editor with a timeline.
-- 'cute_ide': an editor of Python with the tools of an IDE: analysis
+- 'cutie_py': an editor of Python with the tools of an IDE: analysis
   as you type, navigation, find in files, runs, a debugger, git's
   changes, a style of code with reformat, and actions on save.
 - 'cute_kit': what all three are built of, which works without

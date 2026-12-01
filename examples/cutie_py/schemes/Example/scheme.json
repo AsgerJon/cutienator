@@ -1,0 +1,55 @@
+{
+  "name": "Example",
+  "author": "CutiePy",
+  "description": "An example for artists: every picture says in words where it goes and how it behaves. Open a file with a class, functions, docstrings, comments and imports to see them all; README.txt in its folder explains scheme.json line by line.",
+  "base": "Cute Dark",
+  "colors": {
+    "keyword": "#ff9e64 bold",
+    "string": "#a6e3a1",
+    "comment": "#9aa0b4 italic"
+  },
+  "fonts": [
+    "JetBrains Mono",
+    "DejaVu Sans Mono",
+    "Cascadia Mono",
+    "Fira Code",
+    "Liberation Mono",
+    "Consolas",
+    "Menlo"
+  ],
+  "pools": {
+    "windows": [
+      "art/window_1.png",
+      "art/window_2.png"
+    ],
+    "bodies": [
+      "art/body.png"
+    ]
+  },
+  "regions": {
+    "docstring": {
+      "window": "windows",
+      "opacity": 0.35
+    },
+    "defBody": {
+      "window": "bodies",
+      "opacity": 0.25
+    },
+    "classBody": {
+      "image": "art/tile.png",
+      "opacity": 0.12,
+      "mode": "tile"
+    },
+    "import": {
+      "image": "art/fixed.png",
+      "opacity": 0.25,
+      "mode": "fixed"
+    },
+    "comment": {
+      "color": "#2b3040"
+    },
+    "decorator": {
+      "color": "#3a2f3a"
+    }
+  }
+}
