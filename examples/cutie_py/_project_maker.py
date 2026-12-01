@@ -11,6 +11,10 @@ import subprocess
 import sys
 from typing import TYPE_CHECKING
 
+from ._project_file import ProjectFile
+from ._project_kind import ProjectKind
+from ._project_templates import ProjectTemplates
+
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import List, Optional, Sequence
 
@@ -19,14 +23,19 @@ class ProjectMaker:
   """
   A new project is a folder of a name in a folder where projects are
   kept. 'findProblem' tells what is wrong with a name and a place, in
-  plain words, or None; 'make' makes the folder, with, as asked:
-
-  - 'main.py', a first script that greets, see 'MAIN';
+  plain words, or None; 'make' makes the folder, of a kind, see
+  'ProjectKind', with its project file, see 'ProjectFile', and, as
+  asked:
+  - the files and folders of roles, each from its first text, see
+    'ProjectTemplates'; the license always, as every project needs one,
+    under the license chosen;
+  - 'main.py', a first script that greets, see 'MAIN', for Python;
   - '.gitignore' and a repository of git, by 'git init', where git is
     installed;
   - a virtual environment of Python in '.venv', by 'python -m venv',
-    which takes some seconds.
-
+    which takes some seconds; an environment of conda takes minutes,
+    and is made in the panel Run once the project is open, see
+    'EnvironmentManager'.
   'findPlace' gives where to make projects by default: the folder the
   last project opened is in, else the home folder.
   """
@@ -73,10 +82,16 @@ class ProjectMaker:
 
   @classmethod
   def make(cls, name: str, place: str, main: bool = True,
-           git: bool = False, venv: bool = False) -> List[str]:
+           git: bool = False, venv: bool = False, kind: str = 'python',
+           license: str = 'MIT', holder: str = '',
+           roles: Sequence[str] = ('readme', 'gitignore'),
+           manager: Optional[str] = None) -> List[str]:
     """
-    Makes the folder of a project, and in it what is asked; gives what
-    was made, in plain words.
+    Makes the folder of a project of a kind, and in it what is asked:
+    the files and folders of the roles of the keys given, the license
+    always, under a license by its name of SPDX and a holder; gives what
+    was made, in plain words. The environment is made by 'manager',
+    'venv' where 'venv' asks for one made now, else 'conda'.
 
     Raises
     ------
@@ -85,22 +100,36 @@ class ProjectMaker:
       The name or the place will not do, see 'findProblem'.
     OSError
       The folder or a file cannot be written, or git or Python refused.
+    KeyError
+      There is no kind of the name, or no text of the license.
     """
     problem = cls.findProblem(name, place)
     if problem is not None:
       raise ValueError(problem)
+    #  An unknown kind or license is refused before anything is made.
+    ProjectKind.getLabel(kind)
+    ProjectTemplates.readLicense(license, holder or 'the holder')
     target = os.path.join(os.path.abspath(place), name)
     os.makedirs(target, exist_ok=True)
     made = ['the folder %s' % target]
-    if main:
+    project = ProjectFile(target)
+    project.setKind(kind)
+    project.setManager(manager or ('venv' if venv else 'conda'))
+    keys = [role.getKey() for role in project.getRoles()]
+    wanted = ['license'] + [key for key in roles if key in keys]
+    if git and 'gitignore' in keys:
+      wanted.append('gitignore')
+    for key in dict.fromkeys(wanted):
+      path = project.findRolePath(key)
+      if ProjectTemplates.makeFile(path, key, name, license, holder):
+        made.append(os.path.relpath(path, target))
+    project.save()
+    if main and kind == 'python':
       with open(os.path.join(target, 'main.py'), 'w',
                 encoding='utf-8') as file:
         file.write(cls.MAIN % name)
       made.append('main.py')
     if git:
-      with open(os.path.join(target, '.gitignore'), 'w',
-                encoding='utf-8') as file:
-        file.write(cls.IGNORED)
       cls._run(['git', 'init', '-q'], target, 'git init')
       made.append('a git repository')
     if venv:
@@ -147,7 +176,6 @@ def main() -> None:
 if __name__ == '__main__':
   main()
 '''
-  IGNORED = '__pycache__/\n*.pyc\n.venv/\n'
 
   #  Fallback Variables
 

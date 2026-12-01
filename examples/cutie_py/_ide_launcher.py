@@ -61,6 +61,7 @@ class IdeLauncher:
     if self.__start_window__ is None:
       window = StartWindow()
       window.setOpenAction(self.openProject)
+      window.setSetupAction(self._setUpEnvironment)
       WaylandSession.nameWindow(window, 'start')
       self.__start_window__ = window
     return self.__start_window__
@@ -133,6 +134,12 @@ class IdeLauncher:
     self.__ide_window__ = window
     if self.__start_window__ is not None:
       self.__start_window__.hide()
+
+  def _setUpEnvironment(self) -> None:
+    """Makes the environment of the project open, see
+    'IdeWindow.setUpEnvironment'."""
+    if self.__ide_window__ is not None:
+      self.__ide_window__.setUpEnvironment()
 
   def closeProject(self, showStart: bool = True) -> bool:
     """Closes the window of the project, asking first of what is not

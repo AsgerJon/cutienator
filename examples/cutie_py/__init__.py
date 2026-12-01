@@ -75,6 +75,31 @@ What it does
   and the file as it was before CutiePy first wrote it; each shown
   with what differs from the editor now, and put back as one step to
   undo.
+- A folder open as a project of a kind, Python or other: its files and
+  folders marked for their roles (the license, which every project
+  needs, the readme, the guide for contributors, what git ignores; for
+  Python the sources, the tests, pyproject.toml, environment.yml and
+  requirements.txt), made from their first texts, kept in
+  .cutiepy/project.json; its environment of Python made by conda or
+  mamba from conda-forge, or by venv, or a Python of the user's own,
+  which its runs use; see 'ProjectFile' and 'EnvironmentManager'.
+- What the environment of the project can import, scanned by its own
+  Python without running the packages, see 'EnvironmentIndex': the
+  imports Alt+Enter offers and the names completion offers after a
+  package and in its imports. File > Dependencies: the packages the
+  code imports, installed or not, listed or not, requirements.txt and
+  environment.yml written from them, and what they list installed; the
+  language model shown the packages and their names, see
+  'DependencyFinder'.
+- Git, Ctrl+K: the files changed, checked and committed with a message
+  or amending the last commit, rolled back, their diffs; the log; the
+  branch against the one it follows, fetched, pulled and pushed in the
+  panel Run; branches made, switched and deleted; remotes added; a
+  repository made or cloned; the changed files colored in the tree. The
+  page of the branch on GitHub, GitLab, Bitbucket or another host, a
+  pull request asked for, a repository made on GitHub, by GitHub's gh
+  where it is installed, else in the browser; see 'GitRepository' and
+  'GitHost'.
 - The files open, the folder, the breakpoints, the bookmarks and the
   settings remembered from one run to the next; the panels and the
   windows too, where they were and how large, on Wayland by the
@@ -172,6 +197,21 @@ from ._ide_launcher import IdeLauncher
 from ._wayland_session import WaylandSession
 from ._panel_dock import PanelDock
 from ._former_name import FormerName
+from ._project_role import ProjectRole
+from ._project_kind import ProjectKind
+from ._project_file import ProjectFile
+from ._project_templates import ProjectTemplates
+from ._environment_manager import EnvironmentManager
+from ._project_files_model import ProjectFilesModel
+from ._project_dialog import ProjectDialog
+from ._git_file_state import GitFileState
+from ._git_commit import GitCommit
+from ._git_repository import GitRepository
+from ._git_host import GitHost
+from ._git_panel import GitPanel
+from ._environment_index import EnvironmentIndex
+from ._dependency_finder import DependencyFinder
+from ._dependency_dialog import DependencyDialog
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -193,7 +233,11 @@ __all__ = [
     'DiffDialog',
     'LocalHistoryDialog', 'RunConfig', 'RunConfigDialog', 'IdeWindow',
     'ProjectMaker', 'NewProjectDialog', 'StartWindow', 'IdeLauncher',
-    'WaylandSession', 'PanelDock', 'FormerName',
+    'WaylandSession', 'PanelDock', 'FormerName', 'ProjectRole',
+    'ProjectKind', 'ProjectFile', 'ProjectTemplates', 'EnvironmentManager',
+    'ProjectFilesModel', 'ProjectDialog', 'GitFileState', 'GitCommit',
+    'GitRepository', 'GitHost', 'GitPanel', 'EnvironmentIndex',
+    'DependencyFinder', 'DependencyDialog',
     'main',
 ]
 

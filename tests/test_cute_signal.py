@@ -536,3 +536,20 @@ class TestCuteSignal(BaseTest):
     MetaCute._buildAgain([(self.QObject, Space())], ('destroyed',))
     self.assertIs(self.QObject.__dict__['destroyed'], signal)
     self.assertIs(signal.getEmitFunction(), old)
+
+  def test_pointer_to_value_class(self) -> None:
+    """A signal handing an object by its address, as the item of a model,
+    gives the cute object standing for it, not a copy."""
+    from cutienator.QtGui import QStandardItem, QStandardItemModel
+    model = QStandardItemModel()
+    item = QStandardItem('a')
+    model.appendRow(item)
+    got = []
+    model.itemChanged.connect(got.append)
+    item.setText('b')
+    self.assertEqual(len(got), 1)
+    self.assertIs(got[0], item)
+    meta = model.metaObject()
+    method = meta.method(meta.indexOfSignal('itemChanged(QStandardItem*)'))
+    found = Signal._findPythonType(method.parameterType(0))
+    self.assertIs(found, QStandardItem)

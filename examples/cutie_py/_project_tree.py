@@ -7,16 +7,18 @@ import os
 from typing import TYPE_CHECKING
 
 from cutienator.QtCore import QFile, Qt
-from cutienator.QtGui import QFileSystemModel
 from cutienator.QtWidgets import QApplication, QInputDialog, QMessageBox
 from cutienator.QtWidgets import QTreeView, QWidget
 
 from ..cute_kit import Command, Menu
+from ._project_files_model import ProjectFilesModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Callable, Optional
 
   from cutienator.QtCore import QModelIndex
+
+  from ._project_file import ProjectFile
   from cutienator.QtGui import QContextMenuEvent, QKeyEvent, QMouseEvent
 
   Change = Callable[[str, str, Optional[str]], None]
@@ -28,7 +30,10 @@ class ProjectTree(QTreeView):
   them, which reads folders as they are opened and follows what changes
   on the disk. A double click or Return opens a file. The menu of the
   right button makes files and folders, renames them, moves them to the
-  trash of the system, and copies a path.
+  trash of the system, and copies a path; and marks a file or a folder
+  for a role in the project, see 'ProjectFile', by Mark As, the roles
+  that fit it offered, the one it has checked. The files and folders of
+  the roles are drawn bold in their colors, see 'ProjectFilesModel'.
 
   The window is told of each change it makes, by the function of
   changes: 'created', 'renamed' or 'removed', with the path, and the new
@@ -55,6 +60,8 @@ class ProjectTree(QTreeView):
   __tree_menu__ = None
   __tree_commands__ = None
   __menu_target__ = None
+  __mark_menu__ = None
+  __mark_action__ = None
 
   #  Public Variables
 
@@ -64,9 +71,18 @@ class ProjectTree(QTreeView):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def getModel(self) -> QFileSystemModel:
+  def getModel(self) -> ProjectFilesModel:
     """Gives the model of the files."""
     return self.__tree_model__
+
+  def getProject(self) -> Optional[ProjectFile]:
+    """Gives the project whose roles the tree shows, or None."""
+    return self.__tree_model__.getProject()
+
+  def getMarkMenu(self) -> Menu:
+    """Gives the menu Mark As of the menu of the right button."""
+    self._getMenu()
+    return self.__mark_menu__
 
   def getRoot(self) -> Optional[str]:
     """Gives the folder shown."""
@@ -96,6 +112,17 @@ class ProjectTree(QTreeView):
     """Sets the function given the path of a file to open."""
     self.__open_action__ = action
 
+  def setProject(self, project: Optional[ProjectFile]) -> None:
+    """Sets the project whose roles the tree shows, and draws them."""
+    self.__tree_model__.setProject(project)
+    self.viewport().update()
+
+  def setMarkAction(self, action: Callable[[str, Optional[str]], None]
+                    ) -> None:
+    """Sets the function given the key of a role and the path marked
+    for it, or None to take the mark away."""
+    self.__mark_action__ = action
+
   def setChangeAction(self, action: Change) -> None:
     """Sets the function told of each change made; see the class."""
     self.__change_action__ = action
@@ -120,7 +147,7 @@ class ProjectTree(QTreeView):
   def __init__(self, parent: Optional[QWidget] = None) -> None:
     """A tree of no folder yet."""
     super().__init__(parent)
-    model = QFileSystemModel(self)
+    model = ProjectFilesModel(self)
     self.__tree_model__ = model
     self.setModel(model)
     for column in (1, 2, 3):
@@ -148,7 +175,8 @@ class ProjectTree(QTreeView):
         ('rename', 'Rename...', self.renameTarget),
         ('delete', 'Move to Trash', self.deleteTarget),
         ('line2', None, None),
-        ('copy', 'Copy Path', self.copyPath)):
+        ('copy', 'Copy Path', self.copyPath),
+        ('line3', None, None)):
       if text is None:
         commands[key] = menu.addSeparator()
         continue
@@ -156,8 +184,51 @@ class ProjectTree(QTreeView):
       command.setAction(action)
       menu.addAction(command)
       commands[key] = command
+    marks = Menu('Mark As', menu)
+    marks.setToolTipsVisible(True)
+    menu.addMenu(marks)
+    self.__mark_menu__ = marks
     self.__tree_menu__, self.__tree_commands__ = menu, commands
     return menu
+
+  def fillMarkMenu(self, target: Optional[str]) -> None:
+    """Fills the menu Mark As for a file or a folder: each role of the
+    project that fits it, the one it has checked, and Unmark where it is
+    marked; nothing where there is no project or no target."""
+    self._getMenu()
+    marks = self.__mark_menu__
+    marks.clear()
+    project = self.getProject()
+    if project is None or target is None:
+      marks.menuAction().setVisible(False)
+      return
+    marks.menuAction().setVisible(True)
+    folder, now = os.path.isdir(target), project.findRoleAt(target)
+    for role in project.getRoles():
+      if role.isFolder() != folder:
+        continue
+      command = Command(role.getLabel(), marks)
+      command.setCheckable(True)
+      command.setChecked(now is not None and now.getKey() == role.getKey())
+      command.setToolTip(role.getWords())
+      command.setAction(lambda key=role.getKey(): self.markTarget(key))
+      marks.addAction(command)
+    if now is not None:
+      marks.addSeparator()
+      command = Command('Unmark %s' % now.getLabel(), marks)
+      command.setAction(lambda key=now.getKey(): self._mark(key, None))
+      marks.addAction(command)
+
+  def markTarget(self, key: str) -> None:
+    """Marks the file or folder the menu was opened on for a role."""
+    if self.__menu_target__ is not None:
+      self._mark(key, self.__menu_target__)
+
+  def _mark(self, key: str, path: Optional[str]) -> None:
+    """Tells the function of marks of a mark, and draws the tree anew."""
+    if self.__mark_action__ is not None:
+      self.__mark_action__(key, path)
+    self.viewport().update()
 
   def _ask(self, title: str, label: str, text: str = '') -> Optional[str]:
     """Asks for a name; gives None when cancelled or empty."""
@@ -201,8 +272,9 @@ class ProjectTree(QTreeView):
     target = self.__tree_model__.filePath(index) if index.isValid() else None
     self.__menu_target__ = target
     menu = self._getMenu()
-    for key in ('rename', 'delete', 'copy', 'line1', 'line2'):
+    for key in ('rename', 'delete', 'copy', 'line1', 'line2', 'line3'):
       self.__tree_commands__[key].setVisible(target is not None)
+    self.fillMarkMenu(target)
     menu.exec(event.globalPos())
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

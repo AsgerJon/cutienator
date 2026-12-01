@@ -63,6 +63,7 @@ class StartWindow(QWidget):
   #  Private Variables
   __start_session__ = None
   __open_action__ = None
+  __setup_action__ = None
   __project_list__ = None
   __search_field__ = None
   __start_check__ = None
@@ -118,6 +119,11 @@ class StartWindow(QWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def setSetupAction(self, action: Callable[[], None]) -> None:
+    """Sets the function that makes the environment of the project just
+    opened, called after New Project where it asks for it."""
+    self.__setup_action__ = action
 
   def setOpenAction(self, action: Callable[[str], None]) -> None:
     """Sets the function given the folder of the project to open."""
@@ -272,12 +278,15 @@ class StartWindow(QWidget):
       self.openFolder(chosen)
 
   def newProject(self) -> None:
-    """Asks for a new project, makes it, and opens it."""
+    """Asks for a new project, makes it, and opens it; makes its
+    environment where New Project asks for it, see 'setSetupAction'."""
     recent = self.__start_session__.getRecentFolders()
     dialog = NewProjectDialog(ProjectMaker.findPlace(recent), self)
     dialog.exec()
     if dialog.getMade() is not None:
       self.openFolder(dialog.getMade())
+      if dialog.isSetupAsked() and self.__setup_action__ is not None:
+        self.__setup_action__()
 
   def removeFolder(self, folder: str) -> None:
     """Takes a project off the list; its folder stays as it is."""

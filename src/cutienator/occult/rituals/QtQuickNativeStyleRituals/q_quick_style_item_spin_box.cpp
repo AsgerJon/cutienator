@@ -12,6 +12,11 @@
 //  that day: written by dev_tooling.RitualGenerator, with its probe compiled
 //  as the summon compiles the file, which its probe of every part at once
 //  refused.
+//  Edited by hand on 2026-12-01: the copies of functions whose whole
+//  source file another ritual file of this part takes are fenced off
+//  on macOS and Windows, as the hand fix of 2026-11-30 fenced its
+//  own: that file holds the one definition there (Windows' linker
+//  refused the two).
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
@@ -98,6 +103,7 @@ static QWindow *effectiveWindow(QQuickWindow *window)
 }
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 180, as _ZNK15QQuickStyleItem19initStyleOptionBaseERN4QQC212QStyleOptionE
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 inline void QQuickStyleItem::initStyleOptionBase(QStyleOption &styleOption) const
 {
     Q_ASSERT(m_control);
@@ -138,6 +144,7 @@ inline void QQuickStyleItem::initStyleOptionBase(QStyleOption &styleOption) cons
 
     qqc2Info() << styleOption;
 }
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitemspinbox.cpp, line 15, as _ZNK22QQuickStyleItemSpinBox16connectToControlEv
 inline void QQuickStyleItemSpinBox::connectToControl() const
@@ -149,6 +156,7 @@ inline void QQuickStyleItemSpinBox::connectToControl() const
 }
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 164, as _ZN15QQuickStyleItem11controlSizeEP10QQuickItem
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 inline QStyle::State QQuickStyleItem::controlSize(QQuickItem *item)
 {
     // TODO: add proper API for small and mini
@@ -158,24 +166,30 @@ inline QStyle::State QQuickStyleItem::controlSize(QQuickItem *item)
         return QStyle::State_Mini;
     return QStyle::State_None;
 }
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 533, as _ZNK15QQuickStyleItem9imageSizeEv
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 inline QSize QQuickStyleItem::imageSize() const
 {
     // Returns the size of the QImage (unscaled) that
     // is used to draw the control from QStyle.
     return m_useNinePatchImage ? m_styleItemGeometry.minimumSize : size().toSize();
 }
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 92, as _ZN15QQuickStyleItem14markImageDirtyEv
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 inline void QQuickStyleItem::markImageDirty()
 {
     m_dirty.setFlag(DirtyFlag::Image);
     if (isComponentComplete())
         polish();
 }
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 81, as _ZNK15QQuickStyleItem16connectToControlEv
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 inline void QQuickStyleItem::connectToControl() const
 {
     connect(m_control, &QQuickStyleItem::enabledChanged, this, &QQuickStyleItem::markImageDirty);
@@ -186,6 +200,7 @@ inline void QQuickStyleItem::connectToControl() const
         m_connectedWindow = win;
     }
 }
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitemspinbox.cpp, line 52, as _ZNK22QQuickStyleItemSpinBox15initStyleOptionERN4QQC219QStyleOptionSpinBoxE
 inline void QQuickStyleItemSpinBox::initStyleOption(QStyleOptionSpinBox &styleOption) const

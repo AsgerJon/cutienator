@@ -12,6 +12,11 @@
 //  that day: written by dev_tooling.RitualGenerator, with its probe compiled
 //  as the summon compiles the file, which its probe of every part at once
 //  refused.
+//  Edited by hand on 2026-12-01: the copies of functions whose whole
+//  source file another ritual file of this part takes are fenced off
+//  on macOS and Windows, as the hand fix of 2026-11-30 fenced its
+//  own: that file holds the one definition there (Windows' linker
+//  refused the two).
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtQuick/6.12.0/QtQuick/private/qtquick-config_p.h>
@@ -99,6 +104,7 @@ static QWindow *effectiveWindow(QQuickWindow *window)
 }
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 180, as _ZNK15QQuickStyleItem19initStyleOptionBaseERN4QQC212QStyleOptionE
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 inline void QQuickStyleItem::initStyleOptionBase(QStyleOption &styleOption) const
 {
     Q_ASSERT(m_control);
@@ -139,6 +145,7 @@ inline void QQuickStyleItem::initStyleOptionBase(QStyleOption &styleOption) cons
 
     qqc2Info() << styleOption;
 }
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitemtreeindicator.cpp, line 9, as _ZNK28QQuickStyleItemTreeIndicator16connectToControlEv
 inline void QQuickStyleItemTreeIndicator::connectToControl() const
@@ -163,6 +170,7 @@ inline StyleItemGeometry QQuickStyleItemTreeIndicator::calculateGeometry()
 }
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 164, as _ZN15QQuickStyleItem11controlSizeEP10QQuickItem
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 inline QStyle::State QQuickStyleItem::controlSize(QQuickItem *item)
 {
     // TODO: add proper API for small and mini
@@ -172,24 +180,30 @@ inline QStyle::State QQuickStyleItem::controlSize(QQuickItem *item)
         return QStyle::State_Mini;
     return QStyle::State_None;
 }
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 533, as _ZNK15QQuickStyleItem9imageSizeEv
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 inline QSize QQuickStyleItem::imageSize() const
 {
     // Returns the size of the QImage (unscaled) that
     // is used to draw the control from QStyle.
     return m_useNinePatchImage ? m_styleItemGeometry.minimumSize : size().toSize();
 }
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 92, as _ZN15QQuickStyleItem14markImageDirtyEv
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 inline void QQuickStyleItem::markImageDirty()
 {
     m_dirty.setFlag(DirtyFlag::Image);
     if (isComponentComplete())
         polish();
 }
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 81, as _ZNK15QQuickStyleItem16connectToControlEv
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 inline void QQuickStyleItem::connectToControl() const
 {
     connect(m_control, &QQuickStyleItem::enabledChanged, this, &QQuickStyleItem::markImageDirty);
@@ -200,15 +214,19 @@ inline void QQuickStyleItem::connectToControl() const
         m_connectedWindow = win;
     }
 }
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 27, as _ZN4QQC212QStyleOptionD2Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOption::~QStyleOption()
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 433, as _ZN4QQC220QStyleOptionViewItemC1Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 #if QT_CONFIG(quick_itemview)
 namespace QQC2 {
 inline QStyleOptionViewItem::QStyleOptionViewItem()
@@ -221,8 +239,10 @@ inline QStyleOptionViewItem::QStyleOptionViewItem()
 }
 }  // namespace QQC2
 #endif  // QT_CONFIG(quick_itemview)
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 16, as _ZN4QQC212QStyleOptionC2Eii
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOption::QStyleOption(int version, int type)
     : version(version), type(type), state(QStyle::State_None),
@@ -231,6 +251,7 @@ inline QStyleOption::QStyleOption(int version, int type)
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitemtreeindicator.cpp, line 36, as _ZNK28QQuickStyleItemTreeIndicator15initStyleOptionERN4QQC220QStyleOptionViewItemE
 inline void QQuickStyleItemTreeIndicator::initStyleOption(QStyleOptionViewItem &styleOption) const

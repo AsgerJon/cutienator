@@ -1,6 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/6.12.0/QtCore/private/qfactoryloader_p.h, Qt 6.12.0. Changes made
-//  here are lost.
+//  QtCore/6.12.0/QtCore/private/qfactoryloader_p.h, Qt 6.12.0.
+//  Edited by hand on 2026-12-01: on Windows, where Qt's library
+//  offers no QLibraryPrivate::release, which the members of
+//  QFactoryLoader::Private call as they go, it is defined here, by
+//  the one function of Qt's that offers it: QLibrary's destructor,
+//  which is 'if (d) d->release();'. Qt's own release works on
+//  Qt's store of libraries, data a copy of its code could not reach.
+//  Kept as it is when the generator runs again.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if !defined(QT_NO_QOBJECT)
@@ -12,6 +18,17 @@
 #include <QtCore/qbytearray.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
+
+#if defined(Q_OS_WIN) && QT_CONFIG(library)
+#include <QtCore/qlibrary.h>
+
+//  void QLibraryPrivate::release(), through QLibrary::~QLibrary(), see
+//  the head of the file: a QLibrary given this as its d releases it.
+inline void QLibraryPrivate::release() {
+  QLibrary owner;
+  owner.d = this;
+}
+#endif  // defined(Q_OS_WIN) && QT_CONFIG(library)
 
 //  QFactoryLoader::Private *QFactoryLoader::Private::operator->()
 extern "C" Q_DECL_EXPORT

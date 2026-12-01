@@ -1,6 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/6.12.0/QtCore/private/qfuturewatcher_p.h, Qt 6.12.0. Changes made
-//  here are lost.
+//  QtCore/6.12.0/QtCore/private/qfuturewatcher_p.h, Qt 6.12.0.
+//  Edited by hand on 2026-12-01: the code taken for postCallOutEvent
+//  calls QFutureInterfaceBasePrivate::internal_setThrottled, which no
+//  library of Qt offers on any system: it is taken from Qt's source
+//  here too, with the helpers it calls, as the ritual file of
+//  QFutureInterfaceBasePrivate takes it.
+//  Kept as it is when the generator runs again.
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if QT_CONFIG(future)
@@ -29,6 +34,42 @@
 //      GPL-3.0-only
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
+
+//  from src/corelib/thread/qfutureinterface.cpp, line 44, as local:qfutureinterface.cpp:suspendingOrSuspended
+namespace {
+const auto suspendingOrSuspended =
+        QFutureInterfaceBase::Suspending | QFutureInterfaceBase::Suspended;
+}  // namespace
+
+//  from src/corelib/thread/qfutureinterface.cpp, line 97, as local:qfutureinterface.cpp:switch_on
+static inline int switch_on(QAtomicInt &a, int which)
+{
+    return a.fetchAndOrRelaxed(which) | which;
+}
+
+//  from src/corelib/thread/qfutureinterface.cpp, line 102, as local:qfutureinterface.cpp:switch_off
+static inline int switch_off(QAtomicInt &a, int which)
+{
+    return a.fetchAndAndRelaxed(~which) & ~which;
+}
+
+//  from src/corelib/thread/qfutureinterface.cpp, line 789, as _ZN27QFutureInterfaceBasePrivate21internal_setThrottledEb
+inline void QFutureInterfaceBasePrivate::internal_setThrottled(bool enable)
+{
+    // bail out if we are not changing the state
+    if ((enable && (state.loadRelaxed() & QFutureInterfaceBase::Throttled))
+        || (!enable && !(state.loadRelaxed() & QFutureInterfaceBase::Throttled)))
+        return;
+
+    // change the state
+    if (enable) {
+        switch_on(state, QFutureInterfaceBase::Throttled);
+    } else {
+        switch_off(state, QFutureInterfaceBase::Throttled);
+        if (!(state.loadRelaxed() & suspendingOrSuspended))
+            pausedWaitCondition.wakeAll();
+    }
+}
 
 //  from src/corelib/thread/qfuturewatcher.cpp, line 470, as _ZN25QFutureWatcherBasePrivate16postCallOutEventERK19QFutureCallOutEvent
 inline void QFutureWatcherBasePrivate::postCallOutEvent(const QFutureCallOutEvent &callOutEvent)

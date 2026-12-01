@@ -49,6 +49,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from cutienator.QtGui import QPaintEvent, QResizeEvent, QTextBlock
   from cutienator.QtGui import QWheelEvent
 
+  from ._environment_index import EnvironmentIndex
+
   Line = Tuple[QTextBlock, float, int, str]
   Edit = Tuple[int, int, Optional[List[str]]]
 
@@ -211,6 +213,7 @@ class CodeEditor(QPlainTextEdit):
   __editor_gutter__ = None
   __editor_highlighter__ = None
   __editor_analysis__ = None
+  __editor_environment__ = None
   __parsed_analysis__ = None
   __problem_lines__ = None
   __find_spans__ = None
@@ -637,6 +640,15 @@ class CodeEditor(QPlainTextEdit):
       self.__editor_settings__ = IdeSettings()
     return self.__editor_settings__
 
+  def setEnvironment(self, environment: Optional[EnvironmentIndex]) -> None:
+    """Sets what the environment of the project can import, which the
+    completion offers, see 'CompletionSource'."""
+    self.__editor_environment__ = environment
+
+  def getEnvironment(self) -> Optional[EnvironmentIndex]:
+    """Gives what the environment of the project can import, or None."""
+    return self.__editor_environment__
+
   def applySettings(self, settings: IdeSettings) -> None:
     """Follows settings: the indentation of the text, when it has one
     and the settings say to keep it, else the style's; how wide a tab is
@@ -1056,7 +1068,8 @@ class CodeEditor(QPlainTextEdit):
     line = self.textCursor().blockNumber() + 1
     block = self.textCursor().block()
     self.__completion_all__ = CompletionSource.complete(
-        analysis, self.toPlainText(), owner, line)
+        analysis, self.toPlainText(), owner, line,
+        self.__editor_environment__, text[:start])
     self.__completion_start__ = block.position() + TextUnits.toUnits(
         text, start)
     self._updateCompletion()

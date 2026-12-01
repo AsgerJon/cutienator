@@ -15,6 +15,8 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Dict, Iterable, List, Optional, Tuple
 
+  from ._environment_index import EnvironmentIndex
+
   Symbol = Tuple[str, str, str, int]
 
 
@@ -35,6 +37,11 @@ class ImportFinder:
     'LIBRARY' ('from typing import Optional');
   - a module of Python's library, or one Python finds installed
     ('import json').
+  Given the 'EnvironmentIndex' of the project, once it has scanned, the
+  modules installed and their names are those of the project's own
+  environment instead of CutiePy's: a name a package offers at its top
+  or in a module one step in ('from numpy import array'), and the
+  modules there are; see 'findImports'.
 
   'addImport' writes an import into a text: the name added to an
   'from' import of its module at the top of the file where there is
@@ -165,6 +172,9 @@ class ImportFinder:
              'tokenize', 'weakref', 'numbers', 'pickle', 'shlex', 'stat',
              'platform', 'signal', 'locale', 'calendar', 'secrets')
 
+  #  The most imports offered for a name.
+  MOST = 12
+
   #  Fallback Variables
 
   #  Private Variables
@@ -181,28 +191,68 @@ class ImportFinder:
 
   @classmethod
   def findImports(cls, name: str, path: Optional[str],
-                  symbols: Iterable[Symbol]) -> List[str]:
+                  symbols: Iterable[Symbol],
+                  environment: Optional[EnvironmentIndex] = None
+                  ) -> List[str]:
     """Gives the imports that would bind a name in a file, by its path,
     or None for a file not saved yet, with the symbols of the index of
-    the folder; the project's first, then cutienator's, then the
-    library's, then the module; each once."""
+    the folder; the project's first; then, where the environment of the
+    project is scanned, those of its environment, see 'findInstalled';
+    else cutienator's, the library's and the module, as CutiePy's own
+    Python finds them; each once, at most 'MOST'."""
     found = []  # type: List[str]
     for symbol in symbols:
       if symbol[0] == name and symbol[1] in ('class', 'function') and (
           path is None or os.path.abspath(symbol[2]) != os.path.abspath(
               path)):
         found.append(cls.writeFrom(path, symbol[2], name))
+    if environment is not None and environment.isReady():
+      found += cls.findInstalled(name, environment)
+      return cls._unique(found)[:cls.MOST]
     for module in cls._findCuteNames().get(name, ()):
       found.append('from %s import %s' % (module, name))
     for module in cls._findLibraryNames().get(name, ()):
       found.append('from %s import %s' % (module, name))
     if cls.isModule(name):
       found.append('import %s' % name)
+    return cls._unique(found)
+
+  @staticmethod
+  def _unique(found: List[str]) -> List[str]:
+    """Gives the imports each once, in their order."""
     unique = []  # type: List[str]
     for statement in found:
       if statement not in unique:
         unique.append(statement)
     return unique
+
+  @staticmethod
+  def findInstalled(name: str, environment: EnvironmentIndex
+                    ) -> List[str]:
+    """Gives the imports of a name from the environment of a project:
+    a module of the name; then from the modules that offer it, those at
+    the top of a package before those one step in; among each, the
+    modules of the library of 'LIBRARY' first, then the packages
+    installed, then the rest of the library."""
+    module = []
+    if environment.hasModule(name) and '.' not in name:
+      module.append('import %s' % name)
+    places = []
+    for statement in environment.findImports(name):
+      if statement.startswith('from '):
+        places.append(statement.split()[1])
+    common = set(ImportFinder.LIBRARY)
+
+    def rank(place: str) -> Tuple[int, int]:
+      """Orders a module offering the name; see above."""
+      if place in common:
+        return place.count('.'), 0
+      library = environment.isLibrary(place.split('.')[0])
+      return place.count('.'), 2 if library else 1
+
+    places.sort(key=rank)
+    return module + ['from %s import %s' % (place, name)
+                     for place in places]
 
   @classmethod
   def writeFrom(cls, path: Optional[str], target: str, name: str) -> str:

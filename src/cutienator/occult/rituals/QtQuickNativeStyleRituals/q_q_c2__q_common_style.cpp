@@ -13,6 +13,11 @@
 //  that day: written by dev_tooling.RitualGenerator, with its probe compiled
 //  as the summon compiles the file, which its probe of every part at once
 //  refused.
+//  Edited by hand on 2026-12-01: the copies of functions whose whole
+//  source file another ritual file of this part takes are fenced off
+//  on macOS and Windows, as the hand fix of 2026-11-30 fenced its
+//  own: that file holds the one definition there (Windows' linker
+//  refused the two).
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
@@ -6620,6 +6625,7 @@ static const qreal qstyleBaseDpi = 72;
 #endif  // defined(Q_OS_DARWIN)
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstylehelper.cpp, line 30, as _ZN4QQC212QStyleHelper10uniqueNameERK7QStringPKNS_12QStyleOptionERK5QSize
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2::QStyleHelper {
 inline QString uniqueName(const QString &key, const QStyleOption *option, const QSize &size)
 {
@@ -6640,8 +6646,10 @@ inline QString uniqueName(const QString &key, const QStyleOption *option, const 
     return tmp;
 }
 }  // namespace QQC2::QStyleHelper
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 786, as _ZN4QQC213qDrawWinPanelEP8QPainterRK5QRectRK8QPalettebPK6QBrush
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline void qDrawWinPanel(QPainter *p, const QRect &r,
                     const QPalette &pal, bool sunken, const QBrush *fill)
@@ -6649,8 +6657,10 @@ inline void qDrawWinPanel(QPainter *p, const QRect &r,
     qDrawWinPanel(p, r.x(), r.y(), r.width(), r.height(), pal, sunken, fill);
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 812, as _ZN4QQC214qDrawPlainRectEP8QPainterRK5QRectRK6QColoriPK6QBrush
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline void qDrawPlainRect(QPainter *p, const QRect &r, const QColor &c,
                      int lineWidth, const QBrush *fill)
@@ -6659,8 +6669,10 @@ inline void qDrawPlainRect(QPainter *p, const QRect &r, const QColor &c,
                     lineWidth, fill);
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 651, as _ZN4QQC214qDrawShadeLineEP8QPainterRK6QPointS4_RK8QPalettebii
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline void qDrawShadeLine(QPainter *p, const QPoint &p1, const QPoint &p2,
                      const QPalette &pal, bool sunken,
@@ -6670,8 +6682,10 @@ inline void qDrawShadeLine(QPainter *p, const QPoint &p1, const QPoint &p2,
                     lineWidth, midLineWidth);
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 689, as _ZN4QQC214qDrawShadeRectEP8QPainterRK5QRectRK8QPalettebiiPK6QBrush
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline void qDrawShadeRect(QPainter *p, const QRect &r,
                      const QPalette &pal, bool sunken,
@@ -6682,8 +6696,10 @@ inline void qDrawShadeRect(QPainter *p, const QRect &r,
                     lineWidth, midLineWidth, fill);
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 217, as _ZN4QQC214qDrawShadeRectEP8QPainteriiiiRK8QPalettebiiPK6QBrush
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline void qDrawShadeRect(QPainter *p, int x, int y, int w, int h,
                      const QPalette &pal, bool sunken,
@@ -6772,8 +6788,10 @@ inline void qDrawShadeRect(QPainter *p, int x, int y, int w, int h,
     p->setPen(oldPen);                        // restore pen
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 725, as _ZN4QQC215qDrawShadePanelEP8QPainterRK5QRectRK8QPalettebiPK6QBrush
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline void qDrawShadePanel(QPainter *p, const QRect &r,
                       const QPalette &pal, bool sunken,
@@ -6783,8 +6801,10 @@ inline void qDrawShadePanel(QPainter *p, const QRect &r,
                      lineWidth, fill);
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 333, as _ZN4QQC215qDrawShadePanelEP8QPainteriiiiRK8QPalettebiPK6QBrush
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline void qDrawShadePanel(QPainter *p, int x, int y, int w, int h,
                       const QPalette &pal, bool sunken,
@@ -6868,8 +6888,10 @@ inline void qDrawShadePanel(QPainter *p, int x, int y, int w, int h,
     p->setPen(oldPen);                        // restore pen
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 35, as _ZN4QQC212QStyleOptionC1ERKS0_
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOption::QStyleOption(const QStyleOption &other)
     : version(Version), type(Type), state(other.state),
@@ -6879,8 +6901,10 @@ inline QStyleOption::QStyleOption(const QStyleOption &other)
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 16, as _ZN4QQC212QStyleOptionC2Eii
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOption::QStyleOption(int version, int type)
     : version(version), type(type), state(QStyle::State_None),
@@ -6889,15 +6913,19 @@ inline QStyleOption::QStyleOption(int version, int type)
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 27, as _ZN4QQC212QStyleOptionD1Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOption::~QStyleOption()
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 47, as _ZN4QQC212QStyleOptionaSERKS0_
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOption &QStyleOption::operator=(const QStyleOption &other)
 {
@@ -6912,8 +6940,10 @@ inline QStyleOption &QStyleOption::operator=(const QStyleOption &other)
     return *this;
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 85, as _ZN4QQC217QStyleOptionFrameC1Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOptionFrame::QStyleOptionFrame()
     : QStyleOption(Version, SO_Frame), lineWidth(0), midLineWidth(0),
@@ -6921,22 +6951,28 @@ inline QStyleOptionFrame::QStyleOptionFrame()
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 564, as _ZN4QQC220QStyleHintReturnMaskC1Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleHintReturnMask::QStyleHintReturnMask() : QStyleHintReturn(Version, Type)
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 568, as _ZN4QQC220QStyleHintReturnMaskD1Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleHintReturnMask::~QStyleHintReturnMask()
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 65, as _ZN4QQC221QStyleOptionFocusRectC1Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOptionFocusRect::QStyleOptionFocusRect()
     : QStyleOption(Version, SO_FocusRect)
@@ -6944,8 +6980,10 @@ inline QStyleOptionFocusRect::QStyleOptionFocusRect()
     state |= QStyle::State_KeyboardFocusChange; // assume we had one, will be corrected in initFrom()
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyle.cpp, line 200, as _ZN4QQC26QStyle10visualRectEN2Qt15LayoutDirectionERK5QRectS5_
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QRect QStyle::visualRect(Qt::LayoutDirection direction, const QRect &boundingRect, const QRect &logicalRect)
 {
@@ -6957,8 +6995,10 @@ inline QRect QStyle::visualRect(Qt::LayoutDirection direction, const QRect &boun
     return rect;
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyle.cpp, line 231, as _ZN4QQC26QStyle11alignedRectEN2Qt15LayoutDirectionE6QFlagsINS1_13AlignmentFlagEERK5QSizeRK5QRect
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QRect QStyle::alignedRect(Qt::LayoutDirection direction, Qt::Alignment alignment, const QSize &size, const QRect &rectangle)
 {
@@ -6978,16 +7018,20 @@ inline QRect QStyle::alignedRect(Qt::LayoutDirection direction, Qt::Alignment al
     return QRect(x, y, w, h);
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyle.cpp, line 262, as _ZN4QQC26QStyle15visualAlignmentEN2Qt15LayoutDirectionE6QFlagsINS1_13AlignmentFlagEE
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline Qt::Alignment QStyle::visualAlignment(Qt::LayoutDirection direction, Qt::Alignment alignment)
 {
     return QGuiApplicationPrivate::visualAlignment(direction, alignment);
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstylehelper.cpp, line 109, as _ZN4QQC212QStyleHelper15calcBigLineSizeEi
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2::QStyleHelper {
 inline int calcBigLineSize(int radius)
 {
@@ -6999,8 +7043,10 @@ inline int calcBigLineSize(int radius)
     return bigLineSize;
 }
 }  // namespace QQC2::QStyleHelper
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstylehelper.cpp, line 141, as _ZN4QQC212QStyleHelper5angleERK7QPointFS3_
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2::QStyleHelper {
 inline qreal angle(const QPointF &p1, const QPointF &p2)
 {
@@ -7034,8 +7080,10 @@ inline qreal angle(const QPointF &p1, const QPointF &p2)
     return _angle;
 }
 }  // namespace QQC2::QStyleHelper
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstylehelper.cpp, line 173, as _ZN4QQC212QStyleHelper9calcLinesEPKNS_18QStyleOptionSliderE
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2::QStyleHelper {
 inline QPolygonF calcLines(const QStyleOptionSlider *dial)
 {
@@ -7078,24 +7126,30 @@ inline QPolygonF calcLines(const QStyleOptionSlider *dial)
     return poly;
 }
 }  // namespace QQC2::QStyleHelper
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 148, as _ZN4QQC218QStyleOptionButtonC1Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOptionButton::QStyleOptionButton()
     : QStyleOption(QStyleOptionButton::Version, SO_Button), features(None)
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 263, as _ZN4QQC219QStyleOptionComplexC2Eii
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOptionComplex::QStyleOptionComplex(int versionIn, int typeIn)
     : QStyleOption(versionIn, typeIn), subControls(QStyle::SC_All), activeSubControls(QStyle::SC_None)
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyle.cpp, line 284, as _ZN4QQC26QStyle23sliderPositionFromValueEiiiib
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline int QStyle::sliderPositionFromValue(int min, int max, int logicalValue, int span, bool upsideDown)
 {
@@ -7122,8 +7176,10 @@ inline int QStyle::sliderPositionFromValue(int min, int max, int logicalValue, i
     // span <= 4096
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 189, as _ZN4QQC215QStyleOptionTabC1Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleOptionTab::QStyleOptionTab()
     : QStyleOption(QStyleOptionTab::Version, SO_Tab),
@@ -7135,8 +7191,10 @@ inline QStyleOptionTab::QStyleOptionTab()
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 543, as _ZN4QQC213qDrawWinPanelEP8QPainteriiiiRK8QPalettebPK6QBrush
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline void qDrawWinPanel(QPainter *p, int x, int y, int w, int h,
                     const QPalette &pal, bool        sunken,
@@ -7152,8 +7210,10 @@ inline void qDrawWinPanel(QPainter *p, int x, int y, int w, int h,
                        pal.dark().color(), fill);
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 578, as _ZN4QQC214qDrawPlainRectEP8QPainteriiiiRK6QColoriPK6QBrush
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline void qDrawPlainRect(QPainter *p, int x, int y, int w, int h, const QColor &c,
                      int lineWidth, const QBrush *fill)
@@ -7193,8 +7253,10 @@ inline void qDrawPlainRect(QPainter *p, int x, int y, int w, int h, const QColor
     p->setBrush(oldBrush);
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qdrawutil.cpp, line 91, as _ZN4QQC214qDrawShadeLineEP8QPainteriiiiRK8QPalettebii
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline void qDrawShadeLine(QPainter *p, int x1, int y1, int x2, int y2,
                      const QPalette &pal, bool sunken,
@@ -7290,21 +7352,26 @@ inline void qDrawShadeLine(QPainter *p, int x1, int y1, int x2, int y2,
     p->setPen(oldPen);
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 546, as _ZN4QQC216QStyleHintReturnC2Eii
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleHintReturn::QStyleHintReturn(int versionIn, int type)
     : version(versionIn), type(type)
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/qqc2qstyleoption.cpp, line 555, as _ZN4QQC216QStyleHintReturnD2Ev
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 namespace QQC2 {
 inline QStyleHintReturn::~QStyleHintReturn()
 {
 }
 }  // namespace QQC2
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  -----------------------------------------------------------------------
 

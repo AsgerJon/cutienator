@@ -713,6 +713,8 @@ class SettingsDialog(QDialog):
       form.addRow(label, line)
     self._addSpin(form, 'aiDelay', 'Ask after typing stops for:', ' ms')
     self._addSpin(form, 'aiMaxTokens', 'Let it write at most:', ' tokens')
+    self._addCheck(form, 'aiPackages', 'Show the model the packages the '
+                   'project imports, and the names they offer')
     self._addCheck(form, 'aiLearn', 'Learn from the suggestions kept: '
                    'show the model those most like the code')
     self._addSpin(form, 'aiKeepSeconds', 'Kept when it still stands after:',

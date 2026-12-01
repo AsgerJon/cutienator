@@ -16,15 +16,20 @@ from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable
 
-from cutienator.QtCore import QByteArray, Qt
-from cutienator.QtGui import QFontDatabase, QKeySequence, QTextCursor
+from cutienator.QtCore import QByteArray, Qt, QUrl
+from cutienator.QtGui import QDesktopServices, QFontDatabase, QKeySequence
+from cutienator.QtGui import QTextCursor
 from cutienator.QtWidgets import QApplication, QDockWidget, QFileDialog
-from cutienator.QtWidgets import QInputDialog, QLabel
+from cutienator.QtWidgets import QInputDialog, QLabel, QProgressBar
 from cutienator.QtWidgets import QMainWindow, QMessageBox, QToolTip
 from cutienator.QtWidgets import QWidget
 
-from ..cute_kit import Command, Menu, Row, SaveQuestion
+from ..cute_kit import Command, Menu, Row, SaveQuestion, Theme
 from ._panel_dock import PanelDock
+from ._dependency_dialog import DependencyDialog
+from ._dependency_finder import DependencyFinder
+from ._environment_index import EnvironmentIndex
+from ._environment_manager import EnvironmentManager
 from ._ai_completion import AiCompletion
 from ._ai_runtime import AiRuntime
 from ._art_distributor import ArtDistributor
@@ -49,6 +54,9 @@ from ._file_search import FileSearch
 from ._find_panel import FindPanel
 from ._fuzzy_match import FuzzyMatch
 from ._git_changes import GitChanges
+from ._git_host import GitHost
+from ._git_panel import GitPanel
+from ._git_repository import GitRepository
 from ._ide_settings import IdeSettings
 from ._ide_icons import IdeIcons
 from ._import_cleaner import ImportCleaner
@@ -61,6 +69,9 @@ from ._local_history_dialog import LocalHistoryDialog
 from ._name_search import NameSearch
 from ._navigation_history import NavigationHistory
 from ._problems_panel import ProblemsPanel
+from ._project_dialog import ProjectDialog
+from ._project_templates import ProjectTemplates
+from ._project_file import ProjectFile
 from ._project_index import ProjectIndex
 from ._project_tree import ProjectTree
 from ._quick_fixes import QuickFixes
@@ -137,6 +148,11 @@ class IdeWindow(QMainWindow):
   #  GPU, and light, on the processor.
   FULL_SHAPE = (6000, 2000, 0, 0)
   LIGHT_SHAPE = (2000, 400, 32, 1500)
+  #  The letters of the packages the project imports a big and a small
+  #  model are shown, and the seconds before they are read again.
+  PACKAGES_BIG = 12000
+  PACKAGES_SMALL = 2500
+  PACKAGES_SECONDS = 30.0
   TICK = 100
   PAUSE = 0.35
   #  The commands whose keys the editor takes itself, and only while the
@@ -169,6 +185,12 @@ class IdeWindow(QMainWindow):
   #  The model the user was told is slow on the processor, once.
   __light_told__ = None
   __window_index__ = None
+  __window_project__ = None
+  __git_panel__ = None
+  __environment_index__ = None
+  __ai_packages__ = None
+  __pending_clone__ = None
+  __python_told__ = None
   __window_history__ = None
   __window_tabs__ = None
   __find_bar__ = None
@@ -196,6 +218,8 @@ class IdeWindow(QMainWindow):
   #  The fonts of a scheme the user was told the machine has none of.
   __fonts_told__ = None
   __status_labels__ = None
+  __ai_progress__ = None
+  __ai_reading__ = False
   __timer_id__ = None
   __analysis_due__ = None
   __analyzed_key__ = None
@@ -290,21 +314,98 @@ class IdeWindow(QMainWindow):
     return self.__history_library__
 
   def findHistory(self) -> List[Tuple[str, str]]:
-    """Gives the files of the suggestions kept the model is shown, none
-    when it does not learn: at most 'aiHistoryChars' letters of them,
-    fewer where the context of the model CutiePy runs has no room: its
-    tokens for them, at the letters a token the server last counted,
-    'AiCompletion.getLettersPerToken', less a tenth to spare."""
+    """Gives the files the model is shown before the code: the packages
+    the project imports, see 'findPackageContext', then the suggestions
+    kept, none when it does not learn: together at most 'aiHistoryChars'
+    letters, fewer where the context of the model CutiePy runs has no
+    room: its tokens for them, at the letters a token the server last
+    counted, 'AiCompletion.getLettersPerToken', less a tenth to
+    spare."""
     settings = self.getSettings()
     if not settings.get('aiLearn'):
-      return []
+      packages = self.findPackageContext()
+      return [('dependencies.py', packages)] if packages else []
     budget = settings.get('aiHistoryChars')
     if settings.get('aiMode') == 'managed':
       room = self.getAiRuntime().countHistoryRoom()
       budget = min(budget, int(
           room * self.getAi().getLettersPerToken() * 0.9))
-    return self.getHistoryLibrary().findFiles(
+    packages = self.findPackageContext()
+    files = [('dependencies.py', packages)] if packages else []
+    budget -= len(packages)
+    if budget <= 0:
+      return files
+    return files + self.getHistoryLibrary().findFiles(
         self.getAiMemory().getKept(), budget)
+
+  def isAiBig(self) -> bool:
+    """Tells whether the model asked is a big one, which is shown the
+    packages in full: a server of the user's own, or a model of 7B or
+    more CutiePy runs on the GPU."""
+    settings = self.getSettings()
+    if settings.get('aiMode') == 'external':
+      return True
+    model = settings.get('aiManagedModel')
+    return not self.isAiLight() and not model.endswith(('0.5b', '1.5b'))
+
+  def findPackageContext(self) -> str:
+    """Gives what the model is shown of the packages the project imports,
+    see 'DependencyFinder.writeContext', read again at most every
+    'PACKAGES_SECONDS'; '' where the setting is off or nothing is
+    known."""
+    settings = self.getSettings()
+    index = self.__environment_index__
+    if not settings.get('aiPackages') or index is None or not (
+        index.isReady()) or self.__window_index__ is None:
+      return ''
+    big = self.isAiBig()
+    key = (index.getPython(), big)
+    held = self.__ai_packages__
+    now = time.monotonic()
+    if held is not None and held[0] == key and (
+        now - held[1] < self.PACKAGES_SECONDS):
+      return held[2]
+    budget = self.PACKAGES_BIG if big else self.PACKAGES_SMALL
+    text = DependencyFinder.writeContext(self.findDependencyRows(), index,
+                                         budget, big)
+    self.__ai_packages__ = (key, now, text)
+    return text
+
+  def findDependencyRows(self) -> List[Dict[str, Any]]:
+    """Gives the packages the project imports or lists, see
+    'DependencyFinder.findRows'."""
+    project = self.__window_project__
+    python = project is not None and project.getKind() == 'python'
+    imports = DependencyFinder.readImports(self.getIndex().getFiles(),
+                                           self._findCodeFolders())
+    return DependencyFinder.findRows(
+        imports, self.__environment_index__,
+        project.findExisting('pipRequirements') if python else None,
+        project.findExisting('condaEnvironment') if python else None)
+
+  def showDependencies(self) -> None:
+    """Shows the packages the project imports or lists, see
+    'DependencyDialog'; installs what the files list where it asks."""
+    project = self.__window_project__
+    if project is None or project.getKind() != 'python':
+      self.say('Dependencies are of a project of Python: choose its kind '
+               'in Project Structure.')
+      return
+    index = self.__environment_index__
+    if not index.isReady():
+      self.say('Reading what the environment of the project has...')
+      self.refreshEnvironment(force=not index.isScanning(), wait=True)
+      if index.isScanning():
+        while index.isScanning():
+          time.sleep(0.05)
+    version = '.'.join((index.getVersion() or '%d.%d' % (
+        sys.version_info[:2])).split('.')[:2])
+    dialog = DependencyDialog(project, self.findDependencyRows, version,
+                              self)
+    dialog.exec()
+    self.__ai_packages__ = None
+    if dialog.isInstallAsked():
+      self.setUpEnvironment()
 
   def isAiLight(self) -> bool:
     """Tells whether the model CutiePy runs runs light, on the
@@ -341,6 +442,82 @@ class IdeWindow(QMainWindow):
   def getFolder(self) -> str:
     """Gives the folder open."""
     return self.getIndex().getRoot()
+
+  def getProject(self) -> Optional[ProjectFile]:
+    """Gives the project of the folder open, see 'ProjectFile', or None
+    before a folder is open."""
+    return self.__window_project__
+
+  def findPython(self, chosen: str = '') -> str:
+    """Gives the Python a run uses: one chosen, as by a configuration of
+    runs; else that of the project, see 'EnvironmentManager'; else the
+    one CutiePy runs on, told once where the project's is not made."""
+    if chosen:
+      return chosen
+    project = self.__window_project__
+    if project is None or project.getKind() != 'python':
+      return sys.executable
+    python = EnvironmentManager.findInterpreter(project)
+    if python is not None:
+      return python
+    if self.__python_told__ != project.getRoot():
+      self.__python_told__ = project.getRoot()
+      self.say('The environment of the project is not made yet, so it '
+               "runs with CutiePy's Python: File > Set Up Environment.")
+    return sys.executable
+
+  def findProjectPython(self) -> str:
+    """Gives the Python of the project, see 'findPython', told nothing
+    where it is not made: CutiePy's own then."""
+    project = self.__window_project__
+    if project is not None and project.getKind() == 'python':
+      python = EnvironmentManager.findInterpreter(project)
+      if python is not None:
+        return python
+    return sys.executable
+
+  def getEnvironmentIndex(self) -> Optional[EnvironmentIndex]:
+    """Gives what the environment of the project can import, see
+    'EnvironmentIndex', or None before a folder is open."""
+    return self.__environment_index__
+
+  def refreshEnvironment(self, force: bool = False,
+                         wait: bool = False) -> bool:
+    """Scans the environment of the project again where it changed, or
+    where 'force' asks, in a thread of its own, or here with 'wait';
+    tells whether a scan started."""
+    index = self.__environment_index__
+    if index is None:
+      return False
+    return index.refresh(self.findProjectPython(),
+                         self._createRunEnvironment([]), wait, force,
+                         self._findCodeFolders())
+
+  def _findCodeFolders(self) -> List[str]:
+    """Gives the folders of the project's own code, which CutiePy reads
+    itself: the folder and its sources."""
+    folders = [self.getFolder(), os.path.join(self.getFolder(), 'src')]
+    if self.findSources() is not None:
+      folders.append(self.findSources())
+    return folders
+
+  def findSources(self) -> Optional[str]:
+    """Gives the folder of the sources of the project, where it is
+    there, else None."""
+    project = self.__window_project__
+    if project is None or project.getKind() != 'python':
+      return None
+    return project.findExisting('sources')
+
+  def _createRunEnvironment(self, roots: List[str]) -> Dict[str, str]:
+    """Gives the environment of a run, see '_createEnvironment', with the
+    variables of the environment of the project, see
+    'EnvironmentManager.writeEnvironment'."""
+    environment = self._createEnvironment(roots)
+    project = self.__window_project__
+    if project is None or project.getKind() != 'python':
+      return environment
+    return EnvironmentManager.writeEnvironment(project, environment)
 
   def getTabs(self) -> EditorTabs:
     """Gives the editors and their tabs."""
@@ -601,6 +778,7 @@ class IdeWindow(QMainWindow):
     tree = ProjectTree()
     tree.setOpenAction(self.openFile)
     tree.setChangeAction(self._noteFileChange)
+    tree.setMarkAction(self._markRole)
     structure = StructurePanel()
     structure.setGoAction(lambda line, column: self._goInCurrent(
         line, column))
@@ -623,6 +801,13 @@ class IdeWindow(QMainWindow):
     console = RunPanel(True)
     console.setAgainAction(self.restartConsole)
     console.setOpenAction(self.openAt)
+    git = GitPanel()
+    git.setRunAction(self._runGit)
+    git.setDiffAction(self._showDiffText)
+    git.setSayAction(self.say)
+    git.setCreateAction(self.createRepository)
+    git.setPushAction(self.pushBranch)
+    self.__git_panel__ = git
     debug = DebugPanel()
     debug.setPlaceAction(self.openAt)
     debug.setStopAction(self._showStop)
@@ -635,6 +820,7 @@ class IdeWindow(QMainWindow):
                     Qt.DockWidgetArea.BottomDockWidgetArea)
     for name, widget, area in (('Project', tree, left),
                                ('Structure', structure, left),
+                               ('Git', git, left),
                                ('Run', run, bottom),
                                ('Debug', debug, bottom),
                                ('Console', console, bottom),
@@ -644,6 +830,7 @@ class IdeWindow(QMainWindow):
       self._addDock(name, widget, area)
     docks = self.__window_docks__
     self.tabifyDockWidget(docks['Project'], docks['Structure'])
+    self.tabifyDockWidget(docks['Project'], docks['Git'])
     for name in ('Debug', 'Console', 'Find', 'Problems', 'Inspection'):
       self.tabifyDockWidget(docks['Run'], docks[name])
     for name, dock in docks.items():
@@ -871,6 +1058,10 @@ class IdeWindow(QMainWindow):
     add(menu, '&Open File...', Standard.Open, self.openFileDialog)
     add(menu, 'Open &Folder...', None, self.openFolderDialog)
     add(menu, 'Close Pro&ject', None, self.closeProject)
+    add(menu, 'Project Str&ucture...', 'Ctrl+Alt+Shift+P',
+        self.openProjectStructure)
+    add(menu, 'Set &Up Environment', None, self.setUpEnvironment)
+    add(menu, '&Dependencies...', None, self.showDependencies)
     self.__recent_menu__ = self._addMenu('Open &Recent', menu)
     menu.addSeparator()
     add(menu, '&Save', Standard.Save, self.save)
@@ -984,6 +1175,26 @@ class IdeWindow(QMainWindow):
     menu.addSeparator()
     add(menu, 'Run Selection in &Console', 'Alt+Shift+E', self.runSelection)
     add(menu, 'Restart C&onsole', None, self.restartConsole)
+    menu = self._addMenu('&Git')
+    add(menu, '&Commit...', 'Ctrl+K', self.showCommit)
+    add(menu, '&Push', 'Ctrl+Shift+K', self.pushBranch)
+    add(menu, 'P&ull', 'Ctrl+T', self.pullBranch)
+    add(menu, '&Fetch', None, self.fetchRemotes)
+    menu.addSeparator()
+    add(menu, '&New Branch...', None, self.newBranch)
+    add(menu, '&Switch Branch...', None, self.switchBranch)
+    add(menu, '&Delete Branch...', None, self.deleteBranch)
+    add(menu, 'Show &Log', None, self.showLog)
+    menu.addSeparator()
+    add(menu, 'Create Git &Repository', None, self.createRepository)
+    add(menu, '&Add Remote...', None, self.addRemote)
+    add(menu, 'Get from &Version Control...', None,
+        self.getFromVersionControl)
+    menu.addSeparator()
+    add(menu, '&Open on Host', None, self.openOnHost)
+    add(menu, 'Create Pull &Request', None, self.createPullRequest)
+    add(menu, 'Create Repository on &GitHub...', None,
+        self.createOnGitHub)
     menu = self._addMenu('&View')
     add(menu, 'Find &Action...', 'Ctrl+Shift+A', self.findAction)
     menu.addSeparator()
@@ -1019,10 +1230,20 @@ class IdeWindow(QMainWindow):
     add(menu, '&About CutiePy', None, self.showAbout)
 
   def _buildStatus(self) -> None:
-    """Makes the labels of the status bar."""
+    """Makes the labels of the status bar, and the bar of the progress
+    of the AI completion before its label, hidden until it has
+    something to show."""
     bar = self.statusBar()
-    for name in ('ai', 'branch', 'index', 'problems', 'kind', 'indent',
-                 'ending', 'place'):
+    for name in ('project', 'ai', 'branch', 'index', 'problems', 'kind',
+                 'indent', 'ending', 'place'):
+      if name == 'ai':
+        progress = QProgressBar()
+        progress.setFixedWidth(120)
+        progress.setMaximumHeight(self.fontMetrics().height())
+        progress.setTextVisible(True)
+        progress.hide()
+        bar.addPermanentWidget(progress)
+        self.__ai_progress__ = progress
       label = QLabel()
       label.setContentsMargins(8, 0, 8, 0)
       bar.addPermanentWidget(label)
@@ -1033,6 +1254,28 @@ class IdeWindow(QMainWindow):
     label = self.__status_labels__[name]
     if label.text() != text:
       label.setText(text)
+
+  def getAiProgress(self) -> QProgressBar:
+    """Gives the bar of the status bar that shows how far the AI
+    completion is: downloading, loading or reading the code."""
+    return self.__ai_progress__
+
+  def _showAiProgress(self, share: Optional[Tuple[int, int]]) -> None:
+    """Shows in the status bar how far the AI completion is: a share
+    done of a total, as MB of a download; (0, 0) for a busy bar, as
+    while the model loads; None hides the bar."""
+    progress = self.__ai_progress__
+    if share is None:
+      if not progress.isHidden():
+        progress.hide()
+      return
+    done, total = share
+    if (progress.minimum(), progress.maximum()) != (0, total):
+      progress.setRange(0, total)
+    if total and progress.value() != done:
+      progress.setValue(done)
+    if progress.isHidden():
+      progress.show()
 
   def say(self, text: str) -> None:
     """Shows a message in the status bar for a while."""
@@ -1095,6 +1338,7 @@ class IdeWindow(QMainWindow):
     editor.setAcceptAction(self._noteAccepted)
     self._giveSuggestionKeys(editor)
     editor.setZoomAction(self.zoom)
+    editor.setEnvironment(self.__environment_index__)
     editor.applySettings(self.getSettings())
     editor.applyStyle()
     editor.applyColors()
@@ -1172,6 +1416,9 @@ class IdeWindow(QMainWindow):
       folder = os.path.dirname(folder)
     roots = [folder, self.getFolder()]
     roots += [os.path.join(root, 'src') for root in roots]
+    sources = self.findSources()
+    if sources is not None:
+      roots.insert(2, sources)
     if len(parts) > 1:
       if parts[-1] == '__main__':
         parts.pop()
@@ -1627,7 +1874,12 @@ class IdeWindow(QMainWindow):
         self.__ai_told__ = text
         self.say('AI completion: %s' % text)
     model = ai.getModel()
-    self._showAi(model, ai.getDownReason())
+    if model is None and not ai.getDownReason() and (
+        settings.get('aiMode') == 'managed'):
+      #  Ready, but not yet asked for its model: loading still.
+      self._showRuntime('starting', 'Asking the server for its model')
+    else:
+      self._showAi(model, ai.getDownReason())
     if model is not None and not ai.isWaiting() and (
         self.__ai_warmed__ != (ai.getServer(), model)):
       self._warmAi(editor)
@@ -1663,6 +1915,7 @@ class IdeWindow(QMainWindow):
     whole library without a GPU takes a while."""
     ai = self.getAi()
     self.__ai_warmed__ = (ai.getServer(), ai.getModel())
+    self.__ai_reading__ = True
     text = editor.toPlainText()
     place = self._findIndex(text, editor.textCursor().position())
     sizeBefore, sizeAfter = self.findAiShape()[:2]
@@ -1747,10 +2000,11 @@ class IdeWindow(QMainWindow):
           'settings, Ctrl+Alt+S.' % (model, detail))
       told = tip
     elif state == 'downloading':
-      text, tip, told = 'AI: \u2193 %s' % detail.split(' ', 1)[0], (
+      text, tip, told = 'AI: downloading', (
           'Downloading llama-server and %s: %s.' % (model, detail)), None
     elif state == 'starting':
-      text, tip, told = 'AI: \u2026', '%s.' % detail, None
+      text, tip, told = 'AI: loading', 'Loading %s: %s.' % (
+          model, detail), None
     else:
       text, tip = 'AI: %s' % self.getShrug(), (
           'No model to offer code: %s' % detail)
@@ -1758,6 +2012,14 @@ class IdeWindow(QMainWindow):
     self._setStatus('ai', text)
     if label.toolTip() != tip:
       label.setToolTip(tip)
+    if state == 'downloading':
+      done, total = self.getAiRuntime().getDownloadShare()
+      self._showAiProgress((done // 1000000, max(1, total // 1000000)))
+      self.__ai_progress__.setFormat('%p%')
+    elif state == 'starting':
+      self._showAiProgress((0, 0))
+    else:
+      self._showAiProgress(None)
     if told is not None and self.__ai_told__ != told:
       self.__ai_told__ = told
       self.say(told)
@@ -1788,7 +2050,17 @@ class IdeWindow(QMainWindow):
     is found to ask, a shrug, and why in its tip; nothing while the
     completion is off or the server is still being found."""
     label = self.__status_labels__['ai']
-    if model is not None:
+    reading = model is not None and self.__ai_warmed__ == (
+        self.getAi().getServer(), model) and self.getAi().isWaiting() and (
+            self.__ai_reading__)
+    if not reading:
+      self.__ai_reading__ = False
+    self._showAiProgress((0, 0) if reading else None)
+    if reading:
+      self._setStatus('ai', 'AI: reading the code')
+      tip = ('%s reads the code and the suggestions kept into its cache, '
+             'once, before it offers code.' % model)
+    elif model is not None:
       self._setStatus('ai', 'AI: %s' % model)
       tip = 'Code is offered by %s, at %s.' % (model,
                                                self.getAi().getServer())
@@ -1989,6 +2261,7 @@ class IdeWindow(QMainWindow):
       if editor is not None:
         self._refreshChanges(editor)
       self._showBranch()
+      self._refreshGit()
 
   def closeEvent(self, event: QCloseEvent) -> None:
     """Asks to save what is not saved, stops the programs running, and
@@ -2065,6 +2338,9 @@ class IdeWindow(QMainWindow):
     GitChanges.forget()
     self.__window_index__ = ProjectIndex(folder)
     self.__project_tree__.setRoot(folder)
+    self._loadProject(folder)
+    self.__git_panel__.setFolder(folder)
+    self._showGitInTree()
     self.setWindowTitle('%s - CutiePy' % os.path.basename(folder))
     split = session.getSplit() if restore else None
     if split is not None:
@@ -2174,6 +2450,460 @@ class IdeWindow(QMainWindow):
     path = QFileDialog.getOpenFileName(self, 'Open File', self.getFolder())
     if path:
       self.openFile(path)
+
+  def _loadProject(self, folder: str) -> None:
+    """Reads the project of a folder, see 'ProjectFile'; a project file
+    CutiePy cannot read is told, and the project guessed instead."""
+    try:
+      project = ProjectFile.load(folder)
+    except ValueError as refusal:
+      self._warn('Project', '%s The project is guessed from its files '
+                 'until Project Structure saves it anew.' % refusal)
+      project = ProjectFile(folder)
+      project.guess()
+    self.__window_project__ = project
+    self.__python_told__ = None
+    self.__project_tree__.setProject(project)
+    self.__environment_index__ = EnvironmentIndex(folder)
+    for editor in self.__window_tabs__.getEditors():
+      editor.setEnvironment(self.__environment_index__)
+    self.refreshEnvironment()
+    self._showProjectProblems()
+
+  def _showProjectProblems(self, tell: bool = False) -> None:
+    """Shows in the status bar, in red, what the project needs and
+    lacks, as its license; with 'tell', says it too."""
+    project = self.__window_project__
+    missing = project.findMissing() if project is not None else []
+    label = self.__status_labels__['project']
+    if not missing:
+      self._setStatus('project', '')
+      label.setToolTip('')
+      return
+    names = ', '.join(role.getPath() for role in missing)
+    self._setStatus('project', 'No %s' % names)
+    label.setStyleSheet('color: %s; font-weight: bold' % Theme.getColor(
+        'red').name())
+    words = ('The project needs %s: File > Project Structure, '
+             'Ctrl+Alt+Shift+P, makes it.' % ', '.join(
+                 '%s (%s)' % (role.getLabel(), role.getPath())
+                 for role in missing))
+    label.setToolTip(words)
+    if tell:
+      self.say(words)
+
+  def _markRole(self, key: str, path: Optional[str]) -> None:
+    """Marks a path for a role of the project, or takes the mark away
+    for None, and keeps it in the project file."""
+    project = self.__window_project__
+    if project is None:
+      return
+    try:
+      if path is None:
+        project.clearRole(key)
+      else:
+        project.markRole(key, path)
+      project.save()
+    except (ValueError, KeyError, OSError) as refusal:
+      self._warn('Mark As', str(refusal))
+    self._showProjectProblems()
+
+  def openProjectStructure(self) -> None:
+    """Shows the structure of the project, see 'ProjectDialog'; keeps
+    what it changed, and makes the environment where it asks to."""
+    project = self.__window_project__
+    if project is None:
+      self.say('Open a folder first.')
+      return
+    dialog = ProjectDialog(project, self)
+    dialog.exec()
+    if not dialog.isAccepted():
+      self.__project_tree__.viewport().update()
+      self._showProjectProblems()
+      return
+    project.setRecord(dialog.getProject().getRecord())
+    try:
+      project.save()
+    except OSError as refusal:
+      self._warn('Project Structure', 'The project file cannot be '
+                 'written: %s' % refusal)
+    self.__python_told__ = None
+    self.__project_tree__.setProject(project)
+    self._showProjectProblems()
+    if dialog.isSetupAsked():
+      self.setUpEnvironment()
+
+  def setUpEnvironment(self) -> None:
+    """Makes or updates the environment of the project in the panel
+    Run, see 'EnvironmentManager.planSetup'."""
+    project = self.__window_project__
+    if project is None:
+      self.say('Open a folder first.')
+      return
+    try:
+      steps = EnvironmentManager.planSetup(project)
+    except ValueError as refusal:
+      self._warn('Set Up Environment', str(refusal))
+      return
+    if not steps:
+      self.say('The environment is made, and nothing is to install.')
+      return
+    program, arguments = EnvironmentManager.writeCommand(steps)
+    self._showPanel('Run')
+    try:
+      self.__run_panel__.run(program, arguments, project.getRoot(),
+                             dict(os.environ), 'Set up the environment')
+    except OSError as refusal:
+      self._warn('Set Up Environment', str(refusal))
+    self.__python_told__ = None
+
+  def getGitPanel(self) -> GitPanel:
+    """Gives the panel Git."""
+    return self.__git_panel__
+
+  def openUrl(self, url: str) -> None:
+    """Opens a page in the browser of the system."""
+    QDesktopServices.openUrl(QUrl(url))
+
+  def _findRepository(self, tell: bool = True) -> Optional[GitRepository]:
+    """Gives the repository of the folder open; where there is none,
+    says so with 'tell', and gives None."""
+    git = self.__git_panel__
+    git.refresh()
+    repository = git.getRepository()
+    if repository is None and tell:
+      self.say('The folder is in no repository of git: Git > Create Git '
+               'Repository makes one.')
+    return repository
+
+  def _refreshGit(self) -> None:
+    """Reads the repository anew for the panel Git and the colors of the
+    tree of files, and follows a clone running."""
+    pending = self.__pending_clone__
+    if pending is not None and not self.__run_panel__.isRunning():
+      self.__pending_clone__ = None
+      if os.path.isdir(os.path.join(pending, '.git')):
+        self.openFolder(pending)
+        self.say('Cloned into %s.' % pending)
+        return
+      self.say('The clone did not finish: see the panel Run.')
+    if self.__window_index__ is None:
+      return
+    self.__git_panel__.refresh()
+    self._showGitInTree()
+    self.refreshEnvironment()
+
+  def _showGitInTree(self) -> None:
+    """Gives the tree of files the changes git tells, to draw."""
+    repository = self.__git_panel__.getRepository()
+    states = {}
+    if repository is not None:
+      top = repository.getTop()
+      for state in self.__git_panel__.getStates():
+        path = os.path.normpath(os.path.join(top, state.getPath()))
+        states[path] = state.getKind()
+    tree = self.__project_tree__
+    if tree.getModel().setGitStates(states):
+      tree.viewport().update()
+
+  def _runGit(self, command: List[str], title: str) -> None:
+    """Runs a command that reaches a remote, as git or gh, in the panel
+    Run, at the top of the repository."""
+    repository = self._findRepository(False)
+    folder = repository.getTop() if repository else self.getFolder()
+    self._showPanel('Run')
+    try:
+      self.__run_panel__.run(command[0], command[1:], folder,
+                             GitRepository.findNetworkEnvironment(), title)
+    except OSError as refusal:
+      self._warn(title, str(refusal))
+
+  def _showDiffText(self, title: str, text: str) -> None:
+    """Shows the text of a diff in a dialog."""
+    dialog = DiffDialog(self)
+    dialog.setTitle(title)
+    dialog.setDiff(text or '(no changes)')
+    dialog.exec()
+
+  def showCommit(self) -> None:
+    """Shows the panel Git at its changes, the message ready to type."""
+    self._showPanel('Git')
+    git = self.__git_panel__
+    git.refresh()
+    if git.isRepository():
+      git.getMessageField().setFocus()
+
+  def showLog(self) -> None:
+    """Shows the panel Git at its log."""
+    self._showPanel('Git')
+    self.__git_panel__.refresh()
+
+  def pushBranch(self) -> None:
+    """Pushes the branch checked out, in the panel Run; one that follows
+    none is pushed to a branch of its name, which it then follows."""
+    repository = self._findRepository()
+    if repository is None:
+      return
+    try:
+      command = repository.planPush()
+    except (ValueError, OSError) as refusal:
+      self._warn('Push', str(refusal))
+      return
+    self._runGit(command, 'git push')
+
+  def pullBranch(self) -> None:
+    """Brings the branch up to the one it follows, in the panel Run."""
+    if self._findRepository() is not None:
+      self.__git_panel__.pull()
+
+  def fetchRemotes(self) -> None:
+    """Fetches every remote, in the panel Run."""
+    if self._findRepository() is not None:
+      self.__git_panel__.fetch()
+
+  def newBranch(self) -> None:
+    """Asks for the name of a branch, makes it and switches to it."""
+    repository = self._findRepository()
+    if repository is None:
+      return
+    name, ok = QInputDialog.getText(self, 'New Branch', 'Name:')
+    name = name.strip()
+    if not ok or not name:
+      return
+    try:
+      repository.createBranch(name)
+    except OSError as refusal:
+      self._warn('New Branch', str(refusal))
+      return
+    self._afterGit('Switched to the new branch %s.' % name)
+
+  def switchBranch(self) -> None:
+    """Asks for a branch, local or of a remote, and switches to it."""
+    repository = self._findRepository()
+    if repository is None:
+      return
+    local, remote = repository.readBranches()
+    names = local + remote
+    if not names:
+      self.say('The repository has no branch yet: commit first.')
+      return
+    current = repository.readBranch()
+    name, ok = QInputDialog.getItem(
+        self, 'Switch Branch', 'Branch:', names,
+        names.index(current) if current in names else 0, False)
+    if not ok or not name or name == current:
+      return
+    try:
+      repository.switchBranch(name)
+    except OSError as refusal:
+      self._warn('Switch Branch', str(refusal))
+      return
+    self._afterGit('Switched to %s.' % name)
+
+  def deleteBranch(self) -> None:
+    """Asks for a local branch, not the one checked out, and deletes
+    it; one not merged after asking again."""
+    repository = self._findRepository()
+    if repository is None:
+      return
+    current = repository.readBranch()
+    names = [name for name in repository.readBranches()[0]
+             if name != current]
+    if not names:
+      self.say('There is no other local branch to delete.')
+      return
+    name, ok = QInputDialog.getItem(self, 'Delete Branch', 'Branch:',
+                                    names, 0, False)
+    if not ok or not name:
+      return
+    try:
+      repository.deleteBranch(name)
+    except OSError as refusal:
+      answer = QMessageBox.question(
+          self, 'Delete Branch', '%s\n\nDelete it anyway, its commits '
+          'not merged lost?' % refusal)
+      if answer != QMessageBox.StandardButton.Yes:
+        return
+      try:
+        repository.deleteBranch(name, True)
+      except OSError as again:
+        self._warn('Delete Branch', str(again))
+        return
+    self._afterGit('Deleted the branch %s.' % name)
+
+  def addRemote(self) -> None:
+    """Asks for the name and the address of a remote, and adds it."""
+    repository = self._findRepository()
+    if repository is None:
+      return
+    name, ok = QInputDialog.getText(self, 'Add Remote', 'Name:',
+                                    text='origin')
+    if not ok or not name.strip():
+      return
+    url, ok = QInputDialog.getText(
+        self, 'Add Remote', 'Address, as https://github.com/you/name.git '
+        'or git@github.com:you/name.git:')
+    if not ok or not url.strip():
+      return
+    try:
+      repository.addRemote(name.strip(), url.strip())
+    except OSError as refusal:
+      self._warn('Add Remote', str(refusal))
+      return
+    self._afterGit('Added the remote %s: Git > Push sends the branch to '
+                   'it.' % name.strip())
+
+  def _afterGit(self, words: str) -> None:
+    """Reads the repository anew after a change, and says what was
+    done."""
+    self.__git_panel__.refresh()
+    self._showGitInTree()
+    self._showBranch()
+    for editor in self.__window_tabs__.getEditors():
+      self._refreshChanges(editor)
+    self.say(words)
+
+  def createRepository(self) -> None:
+    """Makes a repository of git in the folder open, with the file of
+    what git ignores the project has, made where it lacks one."""
+    if self.__window_index__ is None:
+      self.say('Open a folder first.')
+      return
+    if not GitRepository.hasGit():
+      self._warn('Create Git Repository', 'git is not installed: '
+                 'https://git-scm.com/downloads.')
+      return
+    folder = self.getFolder()
+    if GitRepository.findTop(folder) is not None:
+      self.say('The folder is in a repository already.')
+      return
+    project = self.__window_project__
+    try:
+      if project is not None:
+        ProjectTemplates.makeFile(project.findRolePath('gitignore'),
+                                  'gitignore', os.path.basename(folder))
+      GitRepository.init(folder)
+    except OSError as refusal:
+      self._warn('Create Git Repository', str(refusal))
+      return
+    self._afterGit('Made a repository of git, of the branch main.')
+
+  def getFromVersionControl(self) -> None:
+    """Asks for the address of a repository and a folder to put it in,
+    clones it in the panel Run, and opens it once cloned."""
+    if not GitRepository.hasGit():
+      self._warn('Get from Version Control', 'git is not installed: '
+                 'https://git-scm.com/downloads.')
+      return
+    url, ok = QInputDialog.getText(
+        self, 'Get from Version Control', 'Address of the repository:')
+    url = url.strip()
+    if not ok or not url:
+      return
+    read = GitHost.readAddress(url)
+    name = os.path.basename(read[1] if read else url.rstrip('/'))
+    if name.endswith('.git'):
+      name = name[:-4]
+    place = QFileDialog.getExistingDirectory(
+        self, 'Clone Into', os.path.dirname(self.getFolder()) if (
+            self.__window_index__ is not None) else os.path.expanduser(
+                '~'))
+    if not place:
+      return
+    target = os.path.join(place, name or 'repository')
+    if os.path.exists(target):
+      self._warn('Get from Version Control', "'%s' is there already."
+                 % target)
+      return
+    self.__pending_clone__ = target
+    self._showPanel('Run')
+    command = GitRepository.planClone(url, target)
+    try:
+      self.__run_panel__.run(command[0], command[1:], place,
+                             GitRepository.findNetworkEnvironment(),
+                             'git clone')
+    except OSError as refusal:
+      self.__pending_clone__ = None
+      self._warn('Get from Version Control', str(refusal))
+
+  def _findRemote(self, repository: GitRepository
+                  ) -> Optional[Tuple[str, str]]:
+    """Gives the remote the branch follows, else 'origin', else the
+    first, with its address; None where there is none, said."""
+    remotes = repository.readRemotes()
+    if not remotes:
+      self.say('The repository has no remote: Git > Add Remote, or '
+               'Create Repository on GitHub.')
+      return None
+    tracking = repository.readTracking()
+    name = tracking[0].split('/', 1)[0] if tracking else None
+    if name not in remotes:
+      name = 'origin' if 'origin' in remotes else sorted(remotes)[0]
+    return name, remotes[name]
+
+  def openOnHost(self) -> None:
+    """Opens the page of the branch on the host of its remote."""
+    repository = self._findRepository()
+    found = None if repository is None else self._findRemote(repository)
+    if found is None:
+      return
+    branch = repository.readBranch()
+    url = GitHost.findBranchUrl(found[1], branch) if branch else (
+        GitHost.findWebUrl(found[1]))
+    if url is None:
+      self.say("The remote %s is no host's: %s." % found)
+      return
+    self.openUrl(url)
+
+  def createPullRequest(self) -> None:
+    """Asks for the branch to be merged: by gh on GitHub where it is
+    installed, else on the page of the host, in the browser."""
+    repository = self._findRepository()
+    found = None if repository is None else self._findRemote(repository)
+    if found is None:
+      return
+    branch = repository.readBranch()
+    if branch is None:
+      self.say('HEAD is detached: switch to a branch first.')
+      return
+    if repository.readTracking() is None:
+      self.say('Push the branch first, Git > Push: the host has it not.')
+      return
+    if GitHost.hasGh() and GitHost.findName(found[1]) == 'GitHub':
+      self._runGit(GitHost.planPullRequest(), 'gh pr create')
+      return
+    url = GitHost.findRequestUrl(found[1], branch)
+    if url is None:
+      self.say("The remote %s is no host's: %s." % found)
+      return
+    self.openUrl(url)
+
+  def createOnGitHub(self) -> None:
+    """Makes a repository on GitHub of the project and pushes to it, by
+    gh; without gh, opens GitHub's page that makes one."""
+    repository = self._findRepository()
+    if repository is None:
+      return
+    if 'origin' in repository.readRemotes():
+      self.say('The repository has a remote origin already.')
+      return
+    if not GitHost.hasGh():
+      self.openUrl(GitHost.NEW_REPOSITORY)
+      self.say('Make the repository on the page, then Git > Add Remote '
+               'with its address, and Git > Push. With GitHub\'s program '
+               'gh installed and signed in, CutiePy does it all.')
+      return
+    if not repository.hasCommits():
+      self.say('Commit first: GitHub is given the commits there are.')
+      return
+    choice, ok = QInputDialog.getItem(
+        self, 'Create Repository on GitHub', 'Who may see it:',
+        ['Private', 'Public'], 0, False)
+    if not ok:
+      return
+    name = os.path.basename(repository.getTop())
+    self._runGit(GitHost.planCreateRepository(name, choice == 'Private'),
+                 'gh repo create')
 
   def openFolderDialog(self) -> None:
     """Asks for a folder and opens it."""
@@ -2494,8 +3224,8 @@ class IdeWindow(QMainWindow):
     symbols = [] if self.__window_index__ is None else (
         self.__window_index__.getSymbols())
     rows = []
-    for statement in ImportFinder.findImports(name, editor.getPath(),
-                                              symbols):
+    for statement in ImportFinder.findImports(
+        name, editor.getPath(), symbols, self.__environment_index__):
       rows.append(Row(statement, "Import '%s'" % name, ('I', 'green'),
                       lambda statement=statement: self._applyFix(
                           editor, lambda: ImportFinder.addImport(
@@ -2726,8 +3456,8 @@ class IdeWindow(QMainWindow):
     arguments, folder, roots, title = self._planRun(path)
     self._showPanel('Run')
     try:
-      self.__run_panel__.run(sys.executable, arguments, folder,
-                             self._createEnvironment(roots), title)
+      self.__run_panel__.run(self.findPython(), arguments, folder,
+                             self._createRunEnvironment(roots), title)
     except OSError as refusal:
       self._warn('Run', str(refusal))
       return
@@ -2773,12 +3503,12 @@ class IdeWindow(QMainWindow):
     except ValueError as refusal:
       self._warn('Run', "'%s': %s" % (config.getName(), refusal))
       return
-    environment = self._createEnvironment(roots)
+    environment = self._createRunEnvironment(roots)
     environment.update(added)
     folder = config.getFolder() or folder
     self._showPanel('Run')
     try:
-      self.__run_panel__.run(config.getPython() or sys.executable,
+      self.__run_panel__.run(self.findPython(config.getPython()),
                              arguments, folder, environment,
                              '%s: %s' % (config.getName(), title))
     except OSError as refusal:
@@ -2834,10 +3564,12 @@ class IdeWindow(QMainWindow):
     """Starts Python's prompt in the console, again if it runs."""
     folder = self.getFolder()
     roots = [folder, os.path.join(folder, 'src')]
+    if self.findSources() is not None:
+      roots.insert(1, self.findSources())
     self._showPanel('Console')
     try:
-      self.__console_panel__.run(sys.executable, ['-i', '-q', '-u'],
-                                 folder, self._createEnvironment(roots),
+      self.__console_panel__.run(self.findPython(), ['-i', '-q', '-u'],
+                                 folder, self._createRunEnvironment(roots),
                                  'Python console')
     except OSError as refusal:
       self._warn('Console', str(refusal))
@@ -2919,8 +3651,8 @@ class IdeWindow(QMainWindow):
       arguments = arguments[1:]
     self._showPanel('Debug')
     try:
-      self.__debug_panel__.debug(sys.executable, arguments, folder,
-                                 self._createEnvironment(roots),
+      self.__debug_panel__.debug(self.findPython(), arguments, folder,
+                                 self._createRunEnvironment(roots),
                                  self.collectMarks('breakpoints'), title)
     except OSError as refusal:
       self._warn('Debug', str(refusal))

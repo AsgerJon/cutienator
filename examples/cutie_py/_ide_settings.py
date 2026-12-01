@@ -84,6 +84,9 @@ class IdeSettings:
   shown those kept before each question, at most 'aiHistoryChars'
   letters of them, fewer where the context of the model CutiePy runs
   has no room; see 'AiMemory' and 'HistoryLibrary'.
+  'aiPackages', the model shown the packages the project imports and
+  the names they offer, before the suggestions kept: in full for a big
+  model, a few names of each for a small one; see 'DependencyFinder'.
 
   The keymap: 'keymap', the keys of the commands of the menus the user
   changed, by the text of the command without '&', as 'Save All', each
@@ -237,6 +240,7 @@ class IdeSettings:
       'aiDelay': (400, 100, 5000),
       'aiMaxTokens': (96, 8, 1024),
       'aiLearn': (True,),
+      'aiPackages': (True,),
       'aiKeepSeconds': (30, 1, 600),
       'aiHistoryChars': (60000, 1000, 300000),
       'keymap': ({},),

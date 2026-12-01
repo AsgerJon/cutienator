@@ -12,6 +12,11 @@
 //  that day: written by dev_tooling.RitualGenerator, with its probe compiled
 //  as the summon compiles the file, which its probe of every part at once
 //  refused.
+//  Edited by hand on 2026-12-01: the copies of functions whose whole
+//  source file another ritual file of this part takes are fenced off
+//  on macOS and Windows, as the hand fix of 2026-11-30 fenced its
+//  own: that file holds the one definition there (Windows' linker
+//  refused the two).
 #include <QtCore/qglobal.h>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
@@ -106,14 +111,17 @@ inline void QQuickStyleItemTextField::connectToControl() const
 }
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 92, as _ZN15QQuickStyleItem14markImageDirtyEv
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 inline void QQuickStyleItem::markImageDirty()
 {
     m_dirty.setFlag(DirtyFlag::Image);
     if (isComponentComplete())
         polish();
 }
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 81, as _ZNK15QQuickStyleItem16connectToControlEv
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))  // whole source there
 inline void QQuickStyleItem::connectToControl() const
 {
     connect(m_control, &QQuickStyleItem::enabledChanged, this, &QQuickStyleItem::markImageDirty);
@@ -124,6 +132,7 @@ inline void QQuickStyleItem::connectToControl() const
         m_connectedWindow = win;
     }
 }
+#endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
 //  -----------------------------------------------------------------------
 

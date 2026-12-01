@@ -55,6 +55,9 @@ QOBJECT_STAR = 39
 #  The flags of QMetaType::TypeFlag telling an enum and a QObject *.
 ENUMERATION = 0x10
 POINTER_TO_QOBJECT = 0x8
+#  QMetaType::IsPointer: a pointer to an object of a class that is no
+#  QObject, as 'QListWidgetItem *'.
+IS_POINTER = 0x800
 
 
 class Signal(Object):
@@ -540,7 +543,8 @@ class Signal(Object):
     Gives the type of Python an argument of a meta-type is handed to a
     function as, for a signal of Qt whose emitting function names no
     types: a number, text, a QObject of the cute class it really is, or
-    a value class of Qt whose cute class is made.
+    a value class of Qt whose cute class is made, or the cute class of an
+    object handed by its address, as 'QListWidgetItem *'.
 
     Raises
     ------
@@ -564,6 +568,8 @@ class Signal(Object):
     if flags & POINTER_TO_QOBJECT or typeId == QOBJECT_STAR:
       return QObject
     name = metaType.name() or ''
+    if flags & IS_POINTER:
+      name = name.rstrip('*').strip()
     #  A cute class is made when it is first asked for: each part of Qt
     #  imported so far is asked for it.
     for moduleName in sorted(sys.modules):
@@ -618,6 +624,15 @@ class Signal(Object):
         return given._cuteAt(address)
 
       return readObject
+    pointer = QMetaType(typeId).flags().value & IS_POINTER
+    if pointer and getattr(given, '__qt_class__', None) is not None:
+      #  An object Qt hands by its address, as the item of a list: the
+      #  cute object standing for it, made around it, not a copy.
+      def readPointer(args: int, i: int) -> Any:
+        address = ctypes.c_void_p.from_address(at(args, i)).value
+        return given._cuteAt(address)
+
+      return readPointer
     if getattr(given, '__qt_class__', None) is not None:
       def readValue(args: int, i: int) -> Any:
         address = Rituals.call('ritual_cute_slot_copy', args, i, typeId)

@@ -319,6 +319,13 @@ class AiRuntime:
     return self.getInstall().countPending(build, program,
                                           self._findPin(model))
 
+  def getDownloadShare(self) -> Tuple[int, int]:
+    """Gives the bytes downloaded so far and the bytes of the whole
+    download running; (0, 0) when none runs."""
+    if not self.isDownloading():
+      return 0, 0
+    return self.__download_done__, self.__download_total__
+
   def countDownloaded(self) -> int:
     """Gives the bytes the servers and models downloaded take."""
     return self.getInstall().countDownloaded()
