@@ -31,6 +31,7 @@
     ],
     "ritual_take_QScxmlInternal_StateMachineInfoProxy": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QScxmlInternal_StateMachineInfoProxy": ["address"]
   }
 }

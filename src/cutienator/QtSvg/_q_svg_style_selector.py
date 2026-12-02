@@ -91,7 +91,7 @@ class QSvgStyleSelector(QCss.StyleSelector):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgStyleSelector'
 
-  #  A C++ QSvgStyleSelector Python makes is of a C++ class of ours, in which
+  #  A C++ QSvgStyleSelector Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSvgStyleSelector'
@@ -337,11 +337,14 @@ class QSvgStyleSelector(QCss.StyleSelector):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QSvgStyleSelector::nodeIds(NodePtr node) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK17QSvgStyleSelector7nodeIdsEN4QCss13StyleSelector7NodePt'
-        'rE',
-        self._valueOf(node),
-    )
+        'rE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK17QSvgStyleSelector7nodeIdsEN4QCss13StyleSelector7'
+          'NodePtrE')
+    address = self.uglySide.call(ritual, self._valueOf(node))
     return QStringList._cuteOwning(address)
 
   @overload(QCss.StyleSelector.NodePtr)
@@ -366,11 +369,14 @@ class QSvgStyleSelector(QCss.StyleSelector):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QSvgStyleSelector::nodeNames(NodePtr node) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK17QSvgStyleSelector9nodeNamesEN4QCss13StyleSelector7Node'
-        'PtrE',
-        self._valueOf(node),
-    )
+        'PtrE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK17QSvgStyleSelector9nodeNamesEN4QCss13StyleSelecto'
+          'r7NodePtrE')
+    address = self.uglySide.call(ritual, self._valueOf(node))
     return QStringList._cuteOwning(address)
 
   @overload(QCss.StyleSelector.NodePtr)

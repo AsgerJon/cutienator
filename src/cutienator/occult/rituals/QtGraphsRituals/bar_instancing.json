@@ -32,6 +32,7 @@
       "address", "address", "address"
     ],
     "ritual_take_BarInstancing": ["bool", "address", "chars", "address"],
+    "ritual_method_list_BarInstancing": ["address"],
     "ritual_get_13BarInstancing14m_instanceData": ["address", "address"],
     "ritual_set_13BarInstancing14m_instanceData": [
       "nothing", "address", "address"

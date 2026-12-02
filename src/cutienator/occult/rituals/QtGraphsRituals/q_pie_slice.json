@@ -142,6 +142,7 @@
     "ritual_ZN9QPieSlice6d_funcEv": ["address", "address"],
     "ritual_ZNK9QPieSlice6d_funcEv": ["address", "address"],
     "ritual_take_QPieSlice": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPieSlice": ["address"],
     "ritual_list_make_QPieSlice_ptr": ["address"],
     "ritual_list_add_QPieSlice_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QPieSlice_ptr": ["long long", "address"],

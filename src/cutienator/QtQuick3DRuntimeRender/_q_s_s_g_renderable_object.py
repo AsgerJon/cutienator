@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtQuick3DUtils import QSSGDepthDrawMode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QVector3D
@@ -45,17 +46,10 @@ class QSSGRenderableObject(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QSSGRenderableObject yet. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's QSSGRenderableObject
-  that Python can read are attributes, 11 in all: 'bounds', 'globalBounds',
+  that Python can read are attributes, 12 in all: 'bounds', 'globalBounds',
   'globalBoundsInstancing', 'renderableFlags', 'worldCenterPoint',
-  'depthBiasSq', 'camdistSq', 'type', 'instancingLodMin', 'instancingLodMax',
-  'isInstanced'; see the section 'NAMESPACE'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'reads the data member QSSGDepthDrawMode
-    QSSGRenderableObject::depthWriteMode': gives the enum
-    'QSSGDepthDrawMode', whose class cannot be named here.
+  'depthBiasSq', 'camdistSq', 'depthWriteMode', 'type', 'instancingLodMin',
+  'instancingLodMax', 'isInstanced'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -118,6 +112,7 @@ class QSSGRenderableObject(CuteMixin, metaclass=MetaCute):
   worldCenterPoint = Field()
   depthBiasSq = Field()
   camdistSq = Field()
+  depthWriteMode = Field()
   type = Field()
   instancingLodMin = Field()
   instancingLodMax = Field()
@@ -219,6 +214,18 @@ class QSSGRenderableObject(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member float QSSGRenderableObject::camdistSq
     return self.uglySide.call('ritual_get_20QSSGRenderableObject9camdistSq')
+
+  @depthWriteMode.GET
+  def _getDepthWriteMode(self) -> QSSGDepthDrawMode:
+    """
+    Reads Qt's data member 'QSSGDepthDrawMode
+    QSSGRenderableObject::depthWriteMode'.
+    """
+    #  reads the data member QSSGDepthDrawMode
+    #      QSSGRenderableObject::depthWriteMode
+    return QSSGDepthDrawMode(self.uglySide.call(
+        'ritual_get_20QSSGRenderableObject14depthWriteMode',
+    ))
 
   @type.GET
   def _getType(self) -> Type:
@@ -355,6 +362,21 @@ class QSSGRenderableObject(CuteMixin, metaclass=MetaCute):
       raise TypeException('camdistSq', value, int, float)
     #  writes the data member float QSSGRenderableObject::camdistSq
     self.uglySide.call('ritual_set_20QSSGRenderableObject9camdistSq', value)
+
+  @depthWriteMode.SET
+  def _setDepthWriteMode(self, value: QSSGDepthDrawMode) -> None:
+    """
+    Writes Qt's data member 'QSSGDepthDrawMode
+    QSSGRenderableObject::depthWriteMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGDepthDrawMode):
+      raise TypeException('depthWriteMode', value, QSSGDepthDrawMode)
+    #  writes the data member QSSGDepthDrawMode
+    #      QSSGRenderableObject::depthWriteMode
+    self.uglySide.call(
+        'ritual_set_20QSSGRenderableObject14depthWriteMode', value.value,
+    )
 
   @instancingLodMin.SET
   def _setInstancingLodMin(self, value: float) -> None:

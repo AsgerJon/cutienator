@@ -267,6 +267,7 @@
     "ritual_take_QQuick3DShaderUtilsPipelineStateOverride": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DShaderUtilsPipelineStateOverride": ["address"],
     "ritual_own_ZN40QQuick3DShaderUtilsPipelineStateOverride12cloneCommandEv": [
       "address", "address"
     ],

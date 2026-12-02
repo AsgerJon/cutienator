@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QObject, QSet
 from ..QtQuick3D import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -341,8 +341,8 @@ class QAbstractPhysicsNode(QQuick3DNode):
       'exitedTriggerBody', 'filterGroupChanged', 'filterIgnoreGroupsChanged',
   )
 
-  #  A C++ QAbstractPhysicsNode Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractPhysicsNode Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractPhysicsNode'
 
@@ -1211,4 +1211,17 @@ QList.createKind(
     size='ritual_list_size_QAbstractPhysicsNode_ptr',
     at='ritual_list_at_QAbstractPhysicsNode_ptr',
     drop='ritual_list_drop_QAbstractPhysicsNode_ptr',
+)
+
+
+#  Qt's 'QSet<QAbstractPhysicsNode *>': the set of QAbstractPhysicsNode,
+#  which 'QSet[QAbstractPhysicsNode]' gives. It is made here, so that there
+#  is one as soon as there can be a QAbstractPhysicsNode.
+QSet.createKind(
+    QAbstractPhysicsNode, 'address',
+    make='ritual_qset_make_QAbstractPhysicsNode_ptr',
+    add='ritual_qset_add_QAbstractPhysicsNode_ptr',
+    size='ritual_qset_size_QAbstractPhysicsNode_ptr',
+    at='ritual_qset_at_QAbstractPhysicsNode_ptr',
+    drop='ritual_qset_drop_QAbstractPhysicsNode_ptr',
 )

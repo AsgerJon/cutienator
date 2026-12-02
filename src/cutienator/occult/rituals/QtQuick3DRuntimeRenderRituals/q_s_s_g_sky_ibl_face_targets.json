@@ -13,6 +13,15 @@
     ],
     "ritual_set_21QSSGSkyIblFaceTargets14renderPassDesc": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_list_make_QSSGSkyIblFaceTargets": ["address"],
+    "ritual_list_add_QSSGSkyIblFaceTargets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSSGSkyIblFaceTargets": ["long long", "address"],
+    "ritual_list_at_QSSGSkyIblFaceTargets": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSSGSkyIblFaceTargets": ["nothing", "address"]
   }
 }

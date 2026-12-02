@@ -14,12 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteNum
-from ..QtCore import QList, QObject
+from ..cute import CuteNum, WAIT
+from ..QtCore import QList, QObject, QSet
 from . import QtQuick3DXr
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -27,6 +28,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject, QUuid
   from ..QtGui import QQuaternion, QVector2D, QVector3D
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QUuid = WAIT['QUuid']
 
 
 class QQuick3DXrSpatialAnchor(QObject):
@@ -41,19 +47,21 @@ class QQuick3DXrSpatialAnchor(QObject):
   -----------
 
   Every function of Qt's QQuick3DXrSpatialAnchor that has a ritual and that
-  Python can call so far, 24 names in all: 'metaObject', 'offset3D',
+  Python can call so far, 28 names in all: 'metaObject', 'offset3D',
   'extent3D', 'position', 'rotation', 'classification',
   'classificationString', 'has2DBounds', 'has3DBounds', 'offset2D',
-  'extent2D', 'identifier', 'space', 'offset3DChanged', 'extent3DChanged',
-  'positionChanged', 'rotationChanged', 'classificationChanged',
-  'classificationStringChanged', 'has2DBoundsChanged', 'has3DBoundsChanged',
-  'offset2DChanged', 'extent2DChanged', 'uuid'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's QQuick3DXrSpatialAnchor that Python can read are
-  attributes, 12 in all: 'm_space', 'm_uuid', 'm_offset3D', 'm_extent3D',
-  'm_position', 'm_rotation', 'm_classification', 'm_classificationString',
-  'm_has2DBounds', 'm_has3DBounds', 'm_offset2D', 'm_extent2D'; see the
-  section 'NAMESPACE'.
+  'extent2D', 'identifier', 'roomLayoutUuids', 'setRoomLayoutUuids',
+  'spaceContainerUuids', 'setSpaceContainerUuids', 'space',
+  'offset3DChanged', 'extent3DChanged', 'positionChanged', 'rotationChanged',
+  'classificationChanged', 'classificationStringChanged',
+  'has2DBoundsChanged', 'has3DBoundsChanged', 'offset2DChanged',
+  'extent2DChanged', 'uuid'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QQuick3DXrSpatialAnchor that Python can read are attributes, 14 in all:
+  'm_space', 'm_uuid', 'm_offset3D', 'm_extent3D', 'm_position',
+  'm_rotation', 'm_classification', 'm_classificationString',
+  'm_roomLayoutUuids', 'm_spaceContainerUuids', 'm_has2DBounds',
+  'm_has3DBounds', 'm_offset2D', 'm_extent2D'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,15 +74,6 @@ class QQuick3DXrSpatialAnchor(QObject):
     Qt's own inner workings.
   - Qt's 'QQuick3DXrSpatialAnchor::~QQuick3DXrSpatialAnchor()': the
     destructor: Python never removes a C++ QQuick3DXrSpatialAnchor.
-  - Qt's 'QSet<QUuid> QQuick3DXrSpatialAnchor::roomLayoutUuids() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'void QQuick3DXrSpatialAnchor::setRoomLayoutUuids(const QSet<QUuid>
-    &newRoomLayoutUuids)': names 'QSet<QUuid>', which has no cute class yet.
-  - Qt's 'QSet<QUuid> QQuick3DXrSpatialAnchor::spaceContainerUuids() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'void QQuick3DXrSpatialAnchor::setSpaceContainerUuids(const
-    QSet<QUuid> &newSpaceContainerUuids)': names 'QSet<QUuid>', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -97,11 +96,10 @@ class QQuick3DXrSpatialAnchor(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DXrSpatialAnchor that has no cute function yet,
-    '__init__', 'roomLayoutUuids', 'setBounds2D', 'setBounds3D',
-    'setClassification', 'setClassificationString', 'setExtent3D',
-    'setOffset3D', 'setPosition', 'setRoomLayoutUuids', 'setRotation',
-    'setSpaceContainerUuids', 'spaceContainerUuids', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'setBounds2D', 'setBounds3D', 'setClassification',
+    'setClassificationString', 'setExtent3D', 'setOffset3D', 'setPosition',
+    'setRotation', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DXrSpatialAnchor, each a class in here
@@ -153,7 +151,7 @@ class QQuick3DXrSpatialAnchor(QObject):
       'has3DBoundsChanged', 'offset2DChanged', 'extent2DChanged',
   )
 
-  #  A C++ QQuick3DXrSpatialAnchor Python makes is of a C++ class of ours, in
+  #  A C++ QQuick3DXrSpatialAnchor Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuick3DXrSpatialAnchor'
@@ -176,6 +174,8 @@ class QQuick3DXrSpatialAnchor(QObject):
   m_rotation = Field()
   m_classification = Field()
   m_classificationString = Field()
+  m_roomLayoutUuids = Field()
+  m_spaceContainerUuids = Field()
   m_has2DBounds = Field()
   m_has3DBounds = Field()
   m_offset2D = Field()
@@ -297,6 +297,38 @@ class QQuick3DXrSpatialAnchor(QObject):
     return self.uglySide.call(
         'ritual_get_23QQuick3DXrSpatialAnchor22m_classificationString',
     )
+
+  @m_roomLayoutUuids.GET
+  def _getM_roomLayoutUuids(self) -> QSet[QUuid]:
+    """
+    Reads Qt's data member 'QSet<QUuid>
+    QQuick3DXrSpatialAnchor::m_roomLayoutUuids' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DXrSpatialAnchor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QUuid>
+    #      QQuick3DXrSpatialAnchor::m_roomLayoutUuids
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DXrSpatialAnchor17m_roomLayoutUuids',
+    )
+    from ..QtCore import QUuid
+    return QSet[QUuid]._cuteInside(address, self)
+
+  @m_spaceContainerUuids.GET
+  def _getM_spaceContainerUuids(self) -> QSet[QUuid]:
+    """
+    Reads Qt's data member 'QSet<QUuid>
+    QQuick3DXrSpatialAnchor::m_spaceContainerUuids' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DXrSpatialAnchor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QUuid>
+    #      QQuick3DXrSpatialAnchor::m_spaceContainerUuids
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DXrSpatialAnchor21m_spaceContainerUuids',
+    )
+    from ..QtCore import QUuid
+    return QSet[QUuid]._cuteInside(address, self)
 
   @m_has2DBounds.GET
   def _getM_has2DBounds(self) -> bool:
@@ -572,6 +604,48 @@ class QQuick3DXrSpatialAnchor(QObject):
         'ritual_ZNK23QQuick3DXrSpatialAnchor10identifierEv',
     )
 
+  def roomLayoutUuids(self) -> QSet[QUuid]:
+    """
+    Calls Qt's 'QSet<QUuid> QQuick3DXrSpatialAnchor::roomLayoutUuids()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dxrspatialanchor.html#roomLayoutUuids
+
+    Returns
+    -------
+
+    QSet[QUuid]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QUuid> QQuick3DXrSpatialAnchor::roomLayoutUuids() const
+    address = self.uglySide.call(
+        'ritual_ZNK23QQuick3DXrSpatialAnchor15roomLayoutUuidsEv',
+    )
+    from ..QtCore import QUuid
+    return QSet[QUuid]._cuteOwning(address)
+
+  def spaceContainerUuids(self) -> QSet[QUuid]:
+    """
+    Calls Qt's 'QSet<QUuid> QQuick3DXrSpatialAnchor::spaceContainerUuids()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dxrspatialanchor.html#spaceContainerUuids
+
+    Returns
+    -------
+
+    QSet[QUuid]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QUuid> QQuick3DXrSpatialAnchor::spaceContainerUuids() const
+    address = self.uglySide.call(
+        'ritual_ZNK23QQuick3DXrSpatialAnchor19spaceContainerUuidsEv',
+    )
+    from ..QtCore import QUuid
+    return QSet[QUuid]._cuteOwning(address)
+
   def space(self) -> QtQuick3DXr.XrSpaceId:
     """
     Calls Qt's 'QtQuick3DXr::XrSpaceId QQuick3DXrSpatialAnchor::space()
@@ -738,6 +812,44 @@ class QQuick3DXrSpatialAnchor(QObject):
         value,
     )
 
+  @m_roomLayoutUuids.SET
+  def _setM_roomLayoutUuids(self, value: QSet[QUuid]) -> None:
+    """
+    Writes Qt's data member 'QSet<QUuid>
+    QQuick3DXrSpatialAnchor::m_roomLayoutUuids'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUuid
+    if isinstance(value, (list, tuple)):
+      value = QSet[QUuid](value)
+    if not isinstance(value, QSet[QUuid]):
+      raise TypeException('m_roomLayoutUuids', value, QSet[QUuid])
+    #  writes the data member QSet<QUuid>
+    #      QQuick3DXrSpatialAnchor::m_roomLayoutUuids
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrSpatialAnchor17m_roomLayoutUuids',
+        self._valueOf(value),
+    )
+
+  @m_spaceContainerUuids.SET
+  def _setM_spaceContainerUuids(self, value: QSet[QUuid]) -> None:
+    """
+    Writes Qt's data member 'QSet<QUuid>
+    QQuick3DXrSpatialAnchor::m_spaceContainerUuids'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUuid
+    if isinstance(value, (list, tuple)):
+      value = QSet[QUuid](value)
+    if not isinstance(value, QSet[QUuid]):
+      raise TypeException('m_spaceContainerUuids', value, QSet[QUuid])
+    #  writes the data member QSet<QUuid>
+    #      QQuick3DXrSpatialAnchor::m_spaceContainerUuids
+    self.uglySide.call(
+        'ritual_set_23QQuick3DXrSpatialAnchor21m_spaceContainerUuids',
+        self._valueOf(value),
+    )
+
   @m_has2DBounds.SET
   def _setM_has2DBounds(self, value: bool) -> None:
     """
@@ -792,6 +904,59 @@ class QQuick3DXrSpatialAnchor(QObject):
     self.uglySide.call(
         'ritual_set_23QQuick3DXrSpatialAnchor10m_extent2D',
         self._valueOf(value),
+    )
+
+  @overload(QSet[QUuid])
+  def setRoomLayoutUuids(self, newRoomLayoutUuids: QSet[QUuid]) -> None:
+    """
+    Calls Qt's 'void QQuick3DXrSpatialAnchor::setRoomLayoutUuids(const
+    QSet<QUuid> &newRoomLayoutUuids)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dxrspatialanchor.html#setRoomLayoutUuids
+
+    Parameters
+    ----------
+
+    newRoomLayoutUuids : QSet[QUuid]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QQuick3DXrSpatialAnchor::setRoomLayoutUuids(const QSet<QUuid>
+    #      &newRoomLayoutUuids)
+    self.uglySide.call(
+        'ritual_ZN23QQuick3DXrSpatialAnchor18setRoomLayoutUuidsERK4QSetI5QU'
+        'uidE',
+        self._valueOf(newRoomLayoutUuids),
+    )
+
+  @overload(QSet[QUuid])
+  def setSpaceContainerUuids(
+      self,
+      newSpaceContainerUuids: QSet[QUuid],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuick3DXrSpatialAnchor::setSpaceContainerUuids(const
+    QSet<QUuid> &newSpaceContainerUuids)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dxrspatialanchor.html
+
+    Parameters
+    ----------
+
+    newSpaceContainerUuids : QSet[QUuid]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QQuick3DXrSpatialAnchor::setSpaceContainerUuids(const QSet<QUuid>
+    #      &newSpaceContainerUuids)
+    self.uglySide.call(
+        'ritual_ZN23QQuick3DXrSpatialAnchor22setSpaceContainerUuidsERK4QSet'
+        'I5QUuidE',
+        self._valueOf(newSpaceContainerUuids),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -965,17 +1130,6 @@ class QQuick3DXrSpatialAnchor(QObject):
     )
 
   @staticmethod
-  def roomLayoutUuids(*__, **_) -> Never:
-    """
-    Qt's 'QSet<QUuid> QQuick3DXrSpatialAnchor::roomLayoutUuids() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrSpatialAnchor.roomLayoutUuids' has no cute function "
-        "yet. Qt's 'QSet<QUuid> QQuick3DXrSpatialAnchor::roomLayoutUuids() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
   def setBounds2D(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DXrSpatialAnchor::setBounds2D(const QVector2D &offset,
@@ -1092,18 +1246,6 @@ class QQuick3DXrSpatialAnchor(QObject):
         "could be taken.")
 
   @staticmethod
-  def setRoomLayoutUuids(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DXrSpatialAnchor::setRoomLayoutUuids(const QSet<QUuid>
-    &newRoomLayoutUuids)': names 'QSet<QUuid>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrSpatialAnchor.setRoomLayoutUuids' has no cute function "
-        "yet. Qt's 'void QQuick3DXrSpatialAnchor::setRoomLayoutUuids(const "
-        "QSet<QUuid> &newRoomLayoutUuids)': names 'QSet<QUuid>', which has "
-        "no cute class yet.")
-
-  @staticmethod
   def setRotation(*__, **_) -> Never:
     """
     Qt's 'void QQuick3DXrSpatialAnchor::setRotation(const QQuaternion
@@ -1118,32 +1260,6 @@ class QQuick3DXrSpatialAnchor(QObject):
         "'QQuick3DXrSpatialAnchor::rotationChanged()', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
-
-  @staticmethod
-  def setSpaceContainerUuids(*__, **_) -> Never:
-    """
-    Qt's 'void QQuick3DXrSpatialAnchor::setSpaceContainerUuids(const
-    QSet<QUuid> &newSpaceContainerUuids)': names 'QSet<QUuid>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrSpatialAnchor.setSpaceContainerUuids' has no cute "
-        "function yet. Qt's 'void "
-        "QQuick3DXrSpatialAnchor::setSpaceContainerUuids(const QSet<QUuid> "
-        "&newSpaceContainerUuids)': names 'QSet<QUuid>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def spaceContainerUuids(*__, **_) -> Never:
-    """
-    Qt's 'QSet<QUuid> QQuick3DXrSpatialAnchor::spaceContainerUuids() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrSpatialAnchor.spaceContainerUuids' has no cute function "
-        "yet. Qt's 'QSet<QUuid> "
-        "QQuick3DXrSpatialAnchor::spaceContainerUuids() const': gives a "
-        "type Python has no way to take yet.")
 
 
 #  Qt's 'QList<QQuick3DXrSpatialAnchor *>': the list of

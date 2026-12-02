@@ -25,6 +25,7 @@
     "ritual_take_QUnixEventDispatcherQPA": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QUnixEventDispatcherQPA": ["address"],
     "ritual_own_ZN23QUnixEventDispatcherQPA13processEventsE6QFlagsIN10QEventLoop17ProcessEventsFlagEE": [
       "bool", "address", "int"
     ]

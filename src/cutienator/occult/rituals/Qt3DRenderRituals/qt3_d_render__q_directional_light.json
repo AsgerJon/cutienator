@@ -41,6 +41,7 @@
     ],
     "ritual_take_Qt3DRender_QDirectionalLight": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DRender_QDirectionalLight": ["address"]
   }
 }

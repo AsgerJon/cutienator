@@ -31,6 +31,7 @@
     "ritual_take_QXYLegendMarkerPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QXYLegendMarkerPrivate": ["address"],
     "ritual_own_ZN22QXYLegendMarkerPrivate6seriesEv": ["address", "address"],
     "ritual_own_ZN22QXYLegendMarkerPrivate13relatedObjectEv": [
       "address", "address"

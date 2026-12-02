@@ -17,12 +17,19 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from ..QtCore import QRect
+  from . import QWidget
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRect = WAIT['QRect']
+  QWidget = WAIT['QWidget']
 
 
 class Rearranger(CuteMixin, metaclass=MetaCute):
@@ -34,15 +41,12 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMdi::Rearranger that has a ritual and that Python
-  can call so far, 1 name in all: 'type'. It can be made from Python, in 1
-  way; see '__init__'.
+  can call so far, 2 names in all: 'rearrange', 'type'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QMdi::Rearranger::rearrange(QList<QWidget *> &widgets, const
-    QRect &domain) const': names 'QList<QWidget *>', which has no cute class
-    yet.
   - Qt's 'QMdi::Rearranger::~Rearranger()': the destructor: Python never
     removes a C++ QMdi::Rearranger.
 
@@ -57,9 +61,6 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QMdi::Rearranger.
-  - Each name of Qt's QMdi::Rearranger that has no cute function yet,
-    'rearrange', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QMdi::Rearranger, each a class in here as in
@@ -86,7 +87,7 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMdi::Rearranger'
 
-  #  A C++ QMdi::Rearranger Python makes is of a C++ class of ours, in which
+  #  A C++ QMdi::Rearranger Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QMdi_Rearranger'
@@ -192,18 +193,37 @@ class Rearranger(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def rearrange(*__, **_) -> Never:
+  @overload(QList[QWidget], QRect)
+  @abstract
+  def rearrange(
+      self,
+      widgets: QList[QWidget],
+      domain: QRect,
+  ) -> QList[QWidget]:
     """
     Qt's 'void QMdi::Rearranger::rearrange(QList<QWidget *> &widgets, const
-    QRect &domain) const': names 'QList<QWidget *>', which has no cute class
-    yet.
+    QRect &domain) const', an abstract method: a class built on Rearranger
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmdi-rearranger.html#rearrange
+
+    Parameters
+    ----------
+
+    widgets : QList[QWidget]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    domain : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    Returns
+    -------
+
+    QList[QWidget]
+      What 'widgets' are to hold, in that order.
     """
-    raise NotImplementedError(
-        "'QMdi.Rearranger.rearrange' has no cute function yet. Qt's 'void "
-        "QMdi::Rearranger::rearrange(QList<QWidget *> &widgets, const QRect "
-        "&domain) const': names 'QList<QWidget *>', which has no cute class "
-        "yet.")
 
 
 #  Qt's 'QList<QMdi::Rearranger *>': the list of QMdi::Rearranger, which

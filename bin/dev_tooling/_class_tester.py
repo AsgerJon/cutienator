@@ -322,7 +322,7 @@ class ClassTester:
           #  no cute class stands for, as 'QBindable<bool>'. No file
           #  calls it until the cute side takes such values.
           continue
-        if plan['kind'] in ('take', 'list', 'map'):
+        if plan['kind'] in ('take', 'list', 'map', 'method list'):
           #  No function of Qt either: the class names it as the ritual
           #  that hands a Python function over, or as a ritual of a kind
           #  of list that holds the class.

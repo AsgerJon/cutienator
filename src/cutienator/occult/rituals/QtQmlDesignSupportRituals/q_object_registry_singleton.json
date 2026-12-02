@@ -51,6 +51,7 @@
     "ritual_take_QObjectRegistrySingleton": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QObjectRegistrySingleton": ["address"],
     "ritual_drop_QObjectRegistrySingleton__QSet_QObject": [
       "nothing", "address"
     ]

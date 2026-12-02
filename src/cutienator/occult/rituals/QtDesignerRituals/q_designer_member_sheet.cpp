@@ -27,31 +27,33 @@ typedef bool (*CuteQDesignerMemberSheetCall8)(const void *, int, int *);
 typedef bool (*CuteQDesignerMemberSheetCall9)(const void *, int, int *);
 typedef QString * (*CuteQDesignerMemberSheetCall10)(const void *, int, int *);
 typedef QString * (*CuteQDesignerMemberSheetCall11)(const void *, int, int *);
+typedef const QList<QByteArray> * (*CuteQDesignerMemberSheetCall12)(const void *, int, int *);
+typedef const QList<QByteArray> * (*CuteQDesignerMemberSheetCall13)(const void *, int, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQDesignerMemberSheetCall12)(const void *, QEvent *, int *);
+typedef bool (*CuteQDesignerMemberSheetCall14)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQDesignerMemberSheetCall13)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQDesignerMemberSheetCall15)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDesignerMemberSheetCall14)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQDesignerMemberSheetCall16)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDesignerMemberSheetCall15)(const void *, QChildEvent *, int *);
+typedef void (*CuteQDesignerMemberSheetCall17)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDesignerMemberSheetCall16)(const void *, QEvent *, int *);
+typedef void (*CuteQDesignerMemberSheetCall18)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDesignerMemberSheetCall17)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQDesignerMemberSheetCall19)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDesignerMemberSheetCall18)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQDesignerMemberSheetCall20)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQDesignerMemberSheet : public QDesignerMemberSheet {
 public:
   using QDesignerMemberSheet::QDesignerMemberSheet;
-  void *taken[19] = {};
+  void *taken[21] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK29QDesignerMemberSheetExtension7indexOfERK7QString")) {
@@ -102,45 +104,53 @@ public:
       taken[11] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZNK29QDesignerMemberSheetExtension14parameterTypesEi")) {
       taken[12] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZNK29QDesignerMemberSheetExtension14parameterNamesEi")) {
       taken[13] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[18] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[19] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[20] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -150,10 +160,10 @@ public:
   //  int QDesignerMemberSheet::indexOf(const QString &name) const
   int indexOf(const QString &name) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall0 call = reinterpret_cast<CuteQDesignerMemberSheetCall0>(taken[0]);
-      int given = call(this, &name, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall0 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QDesignerMemberSheet::indexOf(name);
   }
@@ -161,10 +171,10 @@ public:
   //  int QDesignerMemberSheet::count() const
   int count() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall1 call = reinterpret_cast<CuteQDesignerMemberSheetCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall1 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QDesignerMemberSheet::count();
   }
@@ -172,13 +182,13 @@ public:
   //  QString QDesignerMemberSheet::memberName(int index) const
   QString memberName(int index) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall2 call = reinterpret_cast<CuteQDesignerMemberSheetCall2>(taken[2]);
-      QString * given = call(this, index, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall2 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall2>(taken[2]);
+      QString * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QDesignerMemberSheet::memberName(index);
@@ -187,13 +197,13 @@ public:
   //  QString QDesignerMemberSheet::memberGroup(int index) const
   QString memberGroup(int index) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall3 call = reinterpret_cast<CuteQDesignerMemberSheetCall3>(taken[3]);
-      QString * given = call(this, index, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall3 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall3>(taken[3]);
+      QString * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QDesignerMemberSheet::memberGroup(index);
@@ -203,10 +213,10 @@ public:
   //      &group)
   void setMemberGroup(int index, const QString &group) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall4 call = reinterpret_cast<CuteQDesignerMemberSheetCall4>(taken[4]);
-      call(this, index, &group, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall4 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall4>(taken[4]);
+      cuteCall(this, index, &group, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDesignerMemberSheet::setMemberGroup(index, group);
   }
@@ -214,10 +224,10 @@ public:
   //  bool QDesignerMemberSheet::isVisible(int index) const
   bool isVisible(int index) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall5 call = reinterpret_cast<CuteQDesignerMemberSheetCall5>(taken[5]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall5 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QDesignerMemberSheet::isVisible(index);
   }
@@ -225,10 +235,10 @@ public:
   //  void QDesignerMemberSheet::setVisible(int index, bool b)
   void setVisible(int index, bool b) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall6 call = reinterpret_cast<CuteQDesignerMemberSheetCall6>(taken[6]);
-      call(this, index, b, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall6 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall6>(taken[6]);
+      cuteCall(this, index, b, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDesignerMemberSheet::setVisible(index, b);
   }
@@ -236,10 +246,10 @@ public:
   //  bool QDesignerMemberSheet::isSignal(int index) const
   bool isSignal(int index) const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall7 call = reinterpret_cast<CuteQDesignerMemberSheetCall7>(taken[7]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall7 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QDesignerMemberSheet::isSignal(index);
   }
@@ -247,10 +257,10 @@ public:
   //  bool QDesignerMemberSheet::isSlot(int index) const
   bool isSlot(int index) const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall8 call = reinterpret_cast<CuteQDesignerMemberSheetCall8>(taken[8]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall8 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QDesignerMemberSheet::isSlot(index);
   }
@@ -258,10 +268,10 @@ public:
   //  bool QDesignerMemberSheet::inheritedFromWidget(int index) const
   bool inheritedFromWidget(int index) const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall9 call = reinterpret_cast<CuteQDesignerMemberSheetCall9>(taken[9]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall9 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QDesignerMemberSheet::inheritedFromWidget(index);
   }
@@ -269,13 +279,13 @@ public:
   //  QString QDesignerMemberSheet::declaredInClass(int index) const
   QString declaredInClass(int index) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall10 call = reinterpret_cast<CuteQDesignerMemberSheetCall10>(taken[10]);
-      QString * given = call(this, index, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall10 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall10>(taken[10]);
+      QString * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QDesignerMemberSheet::declaredInClass(index);
@@ -284,26 +294,50 @@ public:
   //  QString QDesignerMemberSheet::signature(int index) const
   QString signature(int index) const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall11 call = reinterpret_cast<CuteQDesignerMemberSheetCall11>(taken[11]);
-      QString * given = call(this, index, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall11 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall11>(taken[11]);
+      QString * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QDesignerMemberSheet::signature(index);
   }
 
+  //  QList<QByteArray> QDesignerMemberSheet::parameterTypes(int index)
+  //      const
+  QList<QByteArray> parameterTypes(int index) const override {
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall12 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall12>(taken[12]);
+      const QList<QByteArray> * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QDesignerMemberSheet::parameterTypes(index);
+  }
+
+  //  QList<QByteArray> QDesignerMemberSheet::parameterNames(int index)
+  //      const
+  QList<QByteArray> parameterNames(int index) const override {
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall13 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall13>(taken[13]);
+      const QList<QByteArray> * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QDesignerMemberSheet::parameterNames(index);
+  }
+
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall12 call = reinterpret_cast<CuteQDesignerMemberSheetCall12>(taken[12]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall14 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -312,11 +346,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall13 call = reinterpret_cast<CuteQDesignerMemberSheetCall13>(taken[13]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall15 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -325,11 +359,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall14 call = reinterpret_cast<CuteQDesignerMemberSheetCall14>(taken[14]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall16 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall16>(taken[16]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -338,11 +372,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall15 call = reinterpret_cast<CuteQDesignerMemberSheetCall15>(taken[15]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall17 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall17>(taken[17]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -351,11 +385,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall16 call = reinterpret_cast<CuteQDesignerMemberSheetCall16>(taken[16]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall18 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall18>(taken[18]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -364,11 +398,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall17 call = reinterpret_cast<CuteQDesignerMemberSheetCall17>(taken[17]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall19 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall19>(taken[19]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -377,15 +411,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetCall18 call = reinterpret_cast<CuteQDesignerMemberSheetCall18>(taken[18]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetCall20 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetCall20>(taken[20]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QDesignerMemberSheet::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QDesignerMemberSheet::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QDesignerMemberSheet::metaObject() const
@@ -578,6 +655,13 @@ bool ritual_take_QDesignerMemberSheet(
   return static_cast<CuteQDesignerMemberSheet *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QDesignerMemberSheet, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QDesignerMemberSheet() {
+  return &QDesignerMemberSheet::staticMetaObject;
+}
+
 //  int QDesignerMemberSheet::indexOf(const QString &name) const
 extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK20QDesignerMemberSheet7indexOfERK7QString(
@@ -695,4 +779,28 @@ void ritual_set_20QDesignerMemberSheet1d(
     QDesignerMemberSheet *self,
     QDesignerMemberSheetPrivate *value) {
   self->d = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QByteArray> QDesignerMemberSheet::parameterTypes(int index) const
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_own_ZNK20QDesignerMemberSheet14parameterTypesEi(
+    const QDesignerMemberSheet *self,
+    int index) {
+  return new QList<QByteArray>(
+      self->QDesignerMemberSheet::parameterTypes(
+          index));
+}
+
+//  QList<QByteArray> QDesignerMemberSheet::parameterNames(int index) const
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_own_ZNK20QDesignerMemberSheet14parameterNamesEi(
+    const QDesignerMemberSheet *self,
+    int index) {
+  return new QList<QByteArray>(
+      self->QDesignerMemberSheet::parameterNames(
+          index));
 }

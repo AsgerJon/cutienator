@@ -153,8 +153,8 @@ class QValidator(QObject):
   #  'Signal'.
   __qt_signals__ = ('changed',)
 
-  #  A C++ QValidator Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QValidator Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QValidator'
 
@@ -307,7 +307,7 @@ class QValidator(QObject):
     QValidator has an abstract method, 'validate', so worktoy refuses
     'QValidator(...)' itself with 'MissingImplementation': only an object
     of a class built on it that writes 'validate' is made, and the C++
-    object of ours calls that 'validate'.
+    object of a Cute++ class calls that 'validate'.
 
     Parameters
     ----------

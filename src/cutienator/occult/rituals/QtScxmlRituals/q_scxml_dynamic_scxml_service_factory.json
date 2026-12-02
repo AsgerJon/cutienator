@@ -26,6 +26,7 @@
     "ritual_take_QScxmlDynamicScxmlServiceFactory": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QScxmlDynamicScxmlServiceFactory": ["address"],
     "ritual_own_ZN32QScxmlDynamicScxmlServiceFactory6invokeEP18QScxmlStateMachine": [
       "address", "address", "address"
     ]

@@ -191,6 +191,99 @@ inline QList<QHelpSearchResult> QHelpSearchIndexReader::searchResults(int start,
     return m_searchResults.mid(start, end - start);
 }
 }  // namespace fulltextsearch
+
+//  from ../qttools/src/assistant/help/qhelpsearchindexreader.cpp, line 86, as local:qhelpsearchindexreader.cpp:bindNamespacesAndAttributes
+namespace fulltextsearch {
+using namespace Qt::StringLiterals;
+static void bindNamespacesAndAttributes(QSqlQuery *query,
+                                        const QMultiMap<QString, QStringList> &namespaces)
+{
+    const auto &namespaceList = namespaces.uniqueKeys();
+    for (const QString &ns : namespaceList) {
+        query->addBindValue(ns);
+
+        const QList<QStringList> &attributeSets = namespaces.values(ns);
+        for (const QStringList &attributeSet : attributeSets) {
+            if (!attributeSet.isEmpty())
+                query->addBindValue(attributeSet.join(u'|'));
+        }
+    }
+}
+}  // namespace fulltextsearch
+
+//  from ../qttools/src/assistant/help/qhelpsearchindexreader.cpp, line 101, as local:qhelpsearchindexreader.cpp:namespacePlaceholders@101
+namespace fulltextsearch {
+using namespace Qt::StringLiterals;
+static QString namespacePlaceholders(const QStringList &namespaceList)
+{
+    QString placeholders;
+    bool firstNS = true;
+    for (int i = namespaceList.size(); i; --i) {
+        if (firstNS)
+            firstNS = false;
+        else
+            placeholders += " OR "_L1;
+        placeholders += "namespace = ?"_L1;
+    }
+    return placeholders;
+}
+}  // namespace fulltextsearch
+
+//  from ../qttools/src/assistant/help/qhelpsearchindexreader.cpp, line 115, as local:qhelpsearchindexreader.cpp:bindNamespacesAndAttributes@115
+namespace fulltextsearch {
+using namespace Qt::StringLiterals;
+static void bindNamespacesAndAttributes(QSqlQuery *query, const QStringList &namespaceList)
+{
+    for (const QString &ns : namespaceList)
+        query->addBindValue(ns);
+}
+}  // namespace fulltextsearch
+
+//  from ../qttools/src/assistant/help/qhelpsearchindexreader.cpp, line 121, as local:qhelpsearchindexreader.cpp:Reader::queryTable
+namespace fulltextsearch {
+using namespace Qt::StringLiterals;
+inline QList<QHelpSearchResult> Reader::queryTable(const QSqlDatabase &db, const QString &tableName,
+                                            const QString &searchInput) const
+{
+    const QString nsPlaceholders = m_useFilterEngine
+            ? namespacePlaceholders(m_filterEngineNamespaceList)
+            : namespacePlaceholders(m_namespaceAttributes);
+    QSqlQuery query(db);
+    query.prepare("SELECT url, title, snippet("_L1 + tableName +
+                  ", -1, '<b>', '</b>', '...', '10') FROM "_L1 + tableName +
+                  " WHERE ("_L1 + nsPlaceholders +
+                  ") AND "_L1 + tableName +
+                  " MATCH ? ORDER BY rank"_L1);
+    m_useFilterEngine
+            ? bindNamespacesAndAttributes(&query, m_filterEngineNamespaceList)
+            : bindNamespacesAndAttributes(&query, m_namespaceAttributes);
+    query.addBindValue(searchInput);
+    query.exec();
+
+    QList<QHelpSearchResult> results;
+
+    while (query.next()) {
+        const QString &url = query.value("url"_L1).toString();
+        const QString &title = query.value("title"_L1).toString();
+        const QString &snippet = query.value(2).toString();
+        results.append(QHelpSearchResult(QUrl(url), title, snippet));
+    }
+    return results;
+}
+}  // namespace fulltextsearch
+
+//  from ../qttools/src/assistant/help/qhelpsearchindexreader.cpp, line 183, as local:qhelpsearchindexreader.cpp:attributesMatchFilter
+namespace fulltextsearch {
+using namespace Qt::StringLiterals;
+static bool attributesMatchFilter(const QStringList &attributes, const QStringList &filter)
+{
+    for (const QString &attribute : filter) {
+        if (!attributes.contains(attribute, Qt::CaseInsensitive))
+            return false;
+    }
+    return true;
+}
+}  // namespace fulltextsearch
 //  -----------------------------------------------------------------------
 
 //  A fulltextsearch::QHelpSearchIndexReader that Python can take functions over in. Every fulltextsearch::QHelpSearchIndexReader
@@ -374,6 +467,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : fulltextsearch::QHelpSearchIndexReader::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return fulltextsearch::QHelpSearchIndexReader::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *fulltextsearch::QHelpSearchIndexReader::metaObject()
@@ -517,6 +653,13 @@ bool ritual_take_fulltextsearch_QHelpSearchIndexReader(
     const char *key,
     void *call) {
   return static_cast<Cutefulltextsearch_QHelpSearchIndexReader *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for fulltextsearch::QHelpSearchIndexReader, for
+//      the extra method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_fulltextsearch_QHelpSearchIndexReader() {
+  return &fulltextsearch::QHelpSearchIndexReader::staticMetaObject;
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):

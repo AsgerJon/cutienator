@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QQmlJS, QV4, QmlIR
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -61,9 +61,10 @@ class IRBuilder(QQmlJS.AST.Visitor):
   'isRedundantNullInitializerForPropertyDeclaration',
   'sanityCheckFunctionNames'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QmlIR::IRBuilder that Python can read
-  are attributes, 10 in all: 'errors', '_pragmas', '_objects',
-  '_typeReferences', '_object', '_propertyDeclaration', 'pool', 'sourceCode',
-  'jsGenerator', 'insideInlineComponent'; see the section 'NAMESPACE'.
+  are attributes, 11 in all: 'errors', 'inlineComponentsNames', '_pragmas',
+  '_objects', '_typeReferences', '_object', '_propertyDeclaration', 'pool',
+  'sourceCode', 'jsGenerator', 'insideInlineComponent'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -291,7 +292,7 @@ class IRBuilder(QQmlJS.AST.Visitor):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QmlIR::IRBuilder'
 
-  #  A C++ QmlIR::IRBuilder Python makes is of a C++ class of ours, in which
+  #  A C++ QmlIR::IRBuilder Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QmlIR_IRBuilder'
@@ -338,6 +339,7 @@ class IRBuilder(QQmlJS.AST.Visitor):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   errors = Field()
+  inlineComponentsNames = Field()
   _pragmas = Field()
   _objects = Field()
   _typeReferences = Field()
@@ -366,6 +368,21 @@ class IRBuilder(QQmlJS.AST.Visitor):
     #      QmlIR::IRBuilder::errors
     address = self.uglySide.call('ritual_get_5QmlIR9IRBuilder6errors')
     return QList[QQmlJS.DiagnosticMessage]._cuteInside(address, self)
+
+  @inlineComponentsNames.GET
+  def _getInlineComponentsNames(self) -> QSet[str]:
+    """
+    Reads Qt's data member 'QSet<QString>
+    QmlIR::IRBuilder::inlineComponentsNames' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QmlIR::IRBuilder. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QString>
+    #      QmlIR::IRBuilder::inlineComponentsNames
+    address = self.uglySide.call(
+        'ritual_get_5QmlIR9IRBuilder21inlineComponentsNames',
+    )
+    return QSet[str]._cuteInside(address, self)
 
   @_pragmas.GET
   def _getPragmas(self) -> QList[QmlIR.Pragma]:
@@ -613,6 +630,24 @@ class IRBuilder(QQmlJS.AST.Visitor):
     #      QmlIR::IRBuilder::errors
     self.uglySide.call(
         'ritual_set_5QmlIR9IRBuilder6errors', self._valueOf(value),
+    )
+
+  @inlineComponentsNames.SET
+  def _setInlineComponentsNames(self, value: QSet[str]) -> None:
+    """
+    Writes Qt's data member 'QSet<QString>
+    QmlIR::IRBuilder::inlineComponentsNames'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[str](value)
+    if not isinstance(value, QSet[str]):
+      raise TypeException('inlineComponentsNames', value, QSet[str])
+    #  writes the data member QSet<QString>
+    #      QmlIR::IRBuilder::inlineComponentsNames
+    self.uglySide.call(
+        'ritual_set_5QmlIR9IRBuilder21inlineComponentsNames',
+        self._valueOf(value),
     )
 
   @_pragmas.SET

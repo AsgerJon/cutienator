@@ -214,6 +214,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QWaylandQuickItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWaylandQuickItem": ["address"],
     "ritual_own_ZNK17QWaylandQuickItem17isTextureProviderEv": [
       "bool", "address"
     ],

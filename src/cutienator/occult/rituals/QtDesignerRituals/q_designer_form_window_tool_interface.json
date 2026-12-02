@@ -53,6 +53,7 @@
     "ritual_take_QDesignerFormWindowToolInterface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDesignerFormWindowToolInterface": ["address"],
     "ritual_own_ZN32QDesignerFormWindowToolInterface9saveToDomEP5DomUIP7QWidget": [
       "nothing", "address", "address", "address"
     ],

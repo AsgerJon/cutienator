@@ -88,6 +88,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_take_QRhiWidget": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QRhiWidget": ["address"],
     "ritual_own_ZN10QRhiWidget10initializeEP17QRhiCommandBuffer": [
       "nothing", "address", "address"
     ],

@@ -91,6 +91,7 @@
     "ritual_take_QQuickShaderEffect": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickShaderEffect": ["address"],
     "ritual_own_ZN18QQuickShaderEffect5eventEP6QEvent": [
       "bool", "address", "address"
     ],

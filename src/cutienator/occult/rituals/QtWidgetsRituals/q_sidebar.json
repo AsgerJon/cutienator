@@ -40,6 +40,7 @@
     ],
     "ritual_ZN8QSidebar11removeEntryEv": ["nothing", "address"],
     "ritual_take_QSidebar": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSidebar": ["address"],
     "ritual_own_ZNK8QSidebar8sizeHintEv": ["address", "address"],
     "ritual_own_ZN8QSidebar5eventEP6QEvent": ["bool", "address", "address"],
     "ritual_own_ZN8QSidebar12focusInEventEP11QFocusEvent": [

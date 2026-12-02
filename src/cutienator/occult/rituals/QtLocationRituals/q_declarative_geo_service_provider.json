@@ -124,6 +124,7 @@
     "ritual_take_QDeclarativeGeoServiceProvider": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeGeoServiceProvider": ["address"],
     "ritual_own_ZN30QDeclarativeGeoServiceProvider10classBeginEv": [
       "nothing", "address"
     ],

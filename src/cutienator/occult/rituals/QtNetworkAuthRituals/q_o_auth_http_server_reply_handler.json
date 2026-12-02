@@ -72,6 +72,7 @@
     "ritual_take_QOAuthHttpServerReplyHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QOAuthHttpServerReplyHandler": ["address"],
     "ritual_own_ZNK28QOAuthHttpServerReplyHandler8callbackEv": [
       "text", "address"
     ]

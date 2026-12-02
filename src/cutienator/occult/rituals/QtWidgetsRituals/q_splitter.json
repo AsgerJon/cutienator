@@ -85,6 +85,7 @@
     "ritual_ZN9QSplitter6d_funcEv": ["address", "address"],
     "ritual_ZNK9QSplitter6d_funcEv": ["address", "address"],
     "ritual_take_QSplitter": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSplitter": ["address"],
     "ritual_own_ZNK9QSplitter8sizeHintEv": ["address", "address"],
     "ritual_own_ZNK9QSplitter15minimumSizeHintEv": ["address", "address"],
     "ritual_own_ZN9QSplitter12createHandleEv": ["address", "address"],

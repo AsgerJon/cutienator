@@ -72,6 +72,7 @@
     "ritual_ZNK10Qt3DRender10QSpotLight6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QSpotLight": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DRender_QSpotLight": ["address"]
   }
 }

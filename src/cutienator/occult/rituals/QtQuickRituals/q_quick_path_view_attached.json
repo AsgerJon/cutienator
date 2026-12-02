@@ -44,6 +44,7 @@
     "ritual_take_QQuickPathViewAttached": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickPathViewAttached": ["address"],
     "ritual_get_22QQuickPathViewAttached9m_percent": ["double", "address"],
     "ritual_set_22QQuickPathViewAttached9m_percent": [
       "nothing", "address", "double"

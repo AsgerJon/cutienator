@@ -136,6 +136,76 @@ inline void QFileSystemEntry::findLastSeparator() const
     }
 }
 
+//  from src/corelib/io/qfilesystementry.cpp, line 100, as _ZNK16QFileSystemEntry8filePathEv
+inline QString QFileSystemEntry::filePath() const
+{
+    resolveFilePath();
+    return m_filePath;
+}
+
+//  from src/corelib/io/qfilesystementry.cpp, line 327, as _ZNK16QFileSystemEntry22findFileNameSeparatorsEv
+inline void QFileSystemEntry::findFileNameSeparators() const
+{
+    if (m_firstDotInFileName == Uninitialized) {
+        resolveFilePath();
+        int firstDotInFileName = -1;
+        int lastDotInFileName = -1;
+        int lastSeparator = m_lastSeparator;
+
+        int stop;
+        if (lastSeparator < 0) {
+            lastSeparator = -1;
+            stop = 0;
+        } else {
+            stop = lastSeparator;
+        }
+
+        Q_ASSERT(m_filePath.size() == int(m_filePath.size()));
+        int i = int(m_filePath.size() - 1);
+        for (; i >= stop; --i) {
+            if (m_filePath.at(i).unicode() == '.') {
+                firstDotInFileName = lastDotInFileName = i;
+                break;
+            } else if (m_filePath.at(i).unicode() == '/') {
+                lastSeparator = i;
+                break;
+            }
+        }
+
+        if (lastSeparator != i) {
+            for (--i; i >= stop; --i) {
+                if (m_filePath.at(i).unicode() == '.')
+                    firstDotInFileName = i;
+                else if (m_filePath.at(i).unicode() == '/') {
+                    lastSeparator = i;
+                    break;
+                }
+            }
+        }
+        m_lastSeparator = lastSeparator;
+        m_firstDotInFileName = firstDotInFileName == -1 ? -1 : firstDotInFileName - qMax(0, lastSeparator);
+        if (lastDotInFileName == -1)
+            m_lastDotInFileName = -1;
+        else if (firstDotInFileName == lastDotInFileName)
+            m_lastDotInFileName = 0;
+        else
+            m_lastDotInFileName = lastDotInFileName - firstDotInFileName;
+    }
+}
+
+//  from src/corelib/io/qfilesystementry.cpp, line 112, as _ZNK16QFileSystemEntry15resolveFilePathEv
+#if defined(Q_OS_LINUX)
+inline void QFileSystemEntry::resolveFilePath() const
+{
+    if (m_filePath.isEmpty() && !m_nativeFilePath.isEmpty()) {
+#ifdef Q_OS_WIN
+        m_filePath = QDir::fromNativeSeparators(m_nativeFilePath);
+#else
+        m_filePath = QDir::fromNativeSeparators(QFile::decodeName(m_nativeFilePath));
+#endif
+    }
+}
+#endif  // defined(Q_OS_LINUX)
 //  -----------------------------------------------------------------------
 
 //  QDirEntryInfo::QDirEntryInfo()

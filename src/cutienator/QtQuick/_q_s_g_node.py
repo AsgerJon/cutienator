@@ -17,7 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -141,8 +141,8 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
   #  'CuteSpace'.
   __implicit_from__ = ('QSGNode.NodeType',)
 
-  #  A C++ QSGNode Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QSGNode Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSGNode'
 
@@ -908,6 +908,18 @@ class QSGNode(CuteMixin, metaclass=MetaCute):
     """
     #  void QSGNode::destroy()
     self._callAs('QSGNode', 'ritual_ZN7QSGNode7destroyEv')
+
+
+#  Qt's 'QSet<QSGNode *>': the set of QSGNode, which 'QSet[QSGNode]' gives.
+#  It is made here, so that there is one as soon as there can be a QSGNode.
+QSet.createKind(
+    QSGNode, 'address',
+    make='ritual_qset_make_QSGNode_ptr',
+    add='ritual_qset_add_QSGNode_ptr',
+    size='ritual_qset_size_QSGNode_ptr',
+    at='ritual_qset_at_QSGNode_ptr',
+    drop='ritual_qset_drop_QSGNode_ptr',
+)
 
 
 #  Qt's 'QList<QSGNode *>': the list of QSGNode, which 'QList[QSGNode]'

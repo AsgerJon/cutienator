@@ -41,6 +41,7 @@
     "ritual_take_fulltextsearch_QHelpSearchIndexReader": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_fulltextsearch_QHelpSearchIndexReader": ["address"],
     "ritual_get_14fulltextsearch22QHelpSearchIndexReader15m_searchResults": [
       "address", "address"
     ],

@@ -87,6 +87,29 @@ inline void QQuickUniversalProgressBar::setIndeterminate(bool indeterminate)
     setClip(m_indeterminate);
     update();
 }
+
+//  from ../qtdeclarative/src/quickcontrols/universal/impl/qquickuniversalprogressbar.cpp, line 28, as local:qquickuniversalprogressbar.cpp:QQuickUniversalProgressBarNode
+class QQuickUniversalProgressBarNode : public QQuickAnimatedNode
+{
+public:
+    QQuickUniversalProgressBarNode(QQuickUniversalProgressBar *item);
+
+    void updateCurrentTime(int time) override;
+    void sync(QQuickItem *item) override;
+
+private:
+    struct Phase {
+        Phase() = default;
+        Phase(int d, qreal f, qreal t) : duration(d), from(f), to(t) { }
+        int duration = 0;
+        qreal from = 0;
+        qreal to = 0;
+    };
+
+    bool m_indeterminate = false;
+    Phase m_borderPhases[QupbPhaseCount];
+    Phase m_ellipsePhases[QupbPhaseCount];
+};
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QQuickUniversalProgressBar may call these functions of it.

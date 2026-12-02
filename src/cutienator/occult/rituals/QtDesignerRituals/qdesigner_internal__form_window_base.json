@@ -188,6 +188,7 @@
     "ritual_take_qdesigner_internal_FormWindowBase": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_FormWindowBase": ["address"],
     "ritual_own_ZNK18qdesigner_internal14FormWindowBase4gridEv": [
       "address", "address"
     ],
@@ -217,6 +218,9 @@
     ],
     "ritual_own_ZN18qdesigner_internal14FormWindowBase14setResourceSetEP13QtResourceSet": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK18qdesigner_internal14FormWindowBase13checkContentsEv": [
+      "address", "address"
     ]
   }
 }

@@ -10,6 +10,7 @@
     ],
     "ritual_take_QtPrivate_ProtectedLayoutAccessor": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QtPrivate_ProtectedLayoutAccessor": ["address"]
   }
 }

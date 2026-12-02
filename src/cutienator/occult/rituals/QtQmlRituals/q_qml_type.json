@@ -145,6 +145,11 @@
     "ritual_list_drop_QQmlType": ["nothing", "address"],
     "ritual_drop_QQmlType__QQmlType_SingletonInstanceInfo_ConstPtr": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_qset_make_QQmlType": ["address"],
+    "ritual_qset_add_QQmlType": ["nothing", "address", "address"],
+    "ritual_qset_size_QQmlType": ["long long", "address"],
+    "ritual_qset_at_QQmlType": ["address", "address", "long long"],
+    "ritual_qset_drop_QQmlType": ["nothing", "address"]
   }
 }

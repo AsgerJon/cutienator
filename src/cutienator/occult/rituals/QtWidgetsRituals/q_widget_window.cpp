@@ -581,6 +581,54 @@ inline void QWidgetWindow::updateNormalGeometry()
     if (normalGeometry.isValid())
         tle->normalGeometry = normalGeometry;
 }
+
+//  from src/widgets/kernel/qwidgetwindow.cpp, line 1007, as _ZN13QWidgetWindow19handleDragMoveEventEP14QDragMoveEvent
+#if QT_CONFIG(draganddrop)
+inline void QWidgetWindow::handleDragMoveEvent(QDragMoveEvent *event)
+{
+    QPointer<QWidget> widget = findDnDTarget(m_widget, event->position());
+    if (!widget) {
+        event->ignore();
+        if (m_dragTarget) { // Send DragLeave to previous
+            QDragLeaveEvent leaveEvent;
+            QWidget *dragTarget = m_dragTarget;
+            m_dragTarget = nullptr;
+            QGuiApplication::forwardEvent(dragTarget, &leaveEvent, event);
+        }
+    } else {
+        const QPointF mapped = widget->mapFromGlobal(m_widget->mapToGlobal(event->position()));
+        QDragMoveEvent translated(mapped, event->possibleActions(), event->mimeData(),
+                                  event->buttons(), event->modifiers());
+
+        if (widget == m_dragTarget) { // Target widget unchanged: Send DragMove
+            translated.setDropAction(event->dropAction());
+            translated.setAccepted(event->isAccepted());
+            QGuiApplication::forwardEvent(m_dragTarget, &translated, event);
+        } else {
+            if (m_dragTarget) { // Send DragLeave to previous
+                QDragLeaveEvent leaveEvent;
+                QWidget *dragTarget = m_dragTarget;
+                m_dragTarget = nullptr;
+                QGuiApplication::forwardEvent(dragTarget, &leaveEvent, event);
+            }
+            // widget might have been deleted when handling the leaveEvent
+            if (widget) {
+                // Send DragEnter to new widget.
+                handleDragEnterEvent(event, widget);
+                // Handling 'DragEnter' should suffice for the application.
+                translated.setDropAction(event->dropAction());
+                translated.setAccepted(event->isAccepted());
+                // The drag enter event is always immediately followed by a drag move event,
+                // see QDragEnterEvent documentation.
+                if (m_dragTarget)
+                    QGuiApplication::forwardEvent(m_dragTarget, &translated, event);
+            }
+        }
+        event->setAccepted(translated.isAccepted());
+        event->setDropAction(translated.dropAction());
+    }
+}
+#endif  // QT_CONFIG(draganddrop)
 //  -----------------------------------------------------------------------
 
 //  A QWidgetWindow that Python can take functions over in. Every QWidgetWindow
@@ -1150,6 +1198,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QWidgetWindow::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QWidgetWindow::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QWidgetWindow::metaObject() const
@@ -1405,6 +1496,13 @@ bool ritual_take_QWidgetWindow(
     const char *key,
     void *call) {
   return static_cast<CuteQWidgetWindow *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QWidgetWindow, for the extra method lists
+//      of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWidgetWindow() {
+  return &QWidgetWindow::staticMetaObject;
 }
 
 #if QT_CONFIG(accessibility)

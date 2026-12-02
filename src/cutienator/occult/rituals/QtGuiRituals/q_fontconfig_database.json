@@ -63,6 +63,12 @@
       "address", "address"
     ],
     "ritual_ZN19QFontconfigDatabaseC1Ev": ["address"],
-    "ritual_ZN19QFontconfigDatabaseC1ERKS_": ["address", "address"]
+    "ritual_ZN19QFontconfigDatabaseC1ERKS_": ["address", "address"],
+    "ritual_own_ZNK19QFontconfigDatabase18fallbacksForFamilyERK7QStringN5QFont5StyleENS3_9StyleHintEN20QFontDatabasePrivate14ExtendedScriptE": [
+      "address", "address", "text", "int", "int", "int"
+    ],
+    "ritual_own_ZN19QFontconfigDatabase18addApplicationFontERK10QByteArrayRK7QStringPN20QFontDatabasePrivate15ApplicationFontE": [
+      "address", "address", "address", "text", "address"
+    ]
   }
 }

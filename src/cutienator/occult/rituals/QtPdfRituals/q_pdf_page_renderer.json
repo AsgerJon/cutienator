@@ -38,6 +38,7 @@
       "nothing", "address", "int", "address", "address", "address",
       "unsigned long long"
     ],
-    "ritual_take_QPdfPageRenderer": ["bool", "address", "chars", "address"]
+    "ritual_take_QPdfPageRenderer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPdfPageRenderer": ["address"]
   }
 }

@@ -72,6 +72,7 @@
     ],
     "ritual_ZN18QWindowsPipeReader14consumePendingEv": ["bool", "address"],
     "ritual_take_QWindowsPipeReader": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWindowsPipeReader": ["address"],
     "ritual_own_ZN18QWindowsPipeReader5eventEP6QEvent": [
       "bool", "address", "address"
     ]

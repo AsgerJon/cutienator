@@ -53,6 +53,7 @@
     ],
     "ritual_take_QQuickWebEngineScriptCollection": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickWebEngineScriptCollection": ["address"]
   }
 }

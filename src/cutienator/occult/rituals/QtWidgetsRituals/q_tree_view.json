@@ -251,6 +251,7 @@
     "ritual_ZN9QTreeView6d_funcEv": ["address", "address"],
     "ritual_ZNK9QTreeView6d_funcEv": ["address", "address"],
     "ritual_take_QTreeView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTreeView": ["address"],
     "ritual_own_ZN9QTreeView8setModelEP18QAbstractItemModel": [
       "nothing", "address", "address"
     ],
@@ -350,6 +351,10 @@
     ],
     "ritual_own_ZN9QTreeView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE": [
       "address", "address", "int", "int"
-    ]
+    ],
+    "ritual_own_ZN9QTreeView11dataChangedERK11QModelIndexS2_RK5QListIiE": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK9QTreeView15selectedIndexesEv": ["address", "address"]
   }
 }

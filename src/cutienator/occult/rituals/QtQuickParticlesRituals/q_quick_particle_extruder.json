@@ -30,6 +30,7 @@
     "ritual_take_QQuickParticleExtruder": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickParticleExtruder": ["address"],
     "ritual_own_ZN22QQuickParticleExtruder7extrudeERK6QRectF": [
       "address", "address", "address"
     ],

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -25,7 +25,7 @@ from ..QtCore import QHash, QObject, QStringList
 from ..Qt3DCore import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
 else:
@@ -52,11 +52,10 @@ class QSceneExporter(QObject):
 
   Every function of Qt's Qt3DRender::QSceneExporter that has a ritual and
   that Python can call so far, 7 names in all: 'metaObject', 'tr',
-  'exportScene', 'errors', 'errorsChanged', 'logError', 'logInfo'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's Qt3DRender::QSceneExporter that
-  Python can read are attributes, 1 in all: 'm_errors'; see the section
-  'NAMESPACE'.
+  'exportScene', 'errors', 'errorsChanged', 'logError', 'logInfo'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QSceneExporter that Python can read are attributes, 1 in all:
+  'm_errors'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,9 +70,7 @@ class QSceneExporter(QObject):
   What has no ritual
   ------------------
 
-  3 of the 13 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 13 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -89,9 +86,6 @@ class QSceneExporter(QObject):
   - Qt tells when it has removed the C++ Qt3DRender::QSceneExporter. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QSceneExporter that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,20 +147,26 @@ class QSceneExporter(QObject):
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('errorsChanged',)
 
-  #  A C++ Qt3DRender::QSceneExporter Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ Qt3DRender::QSceneExporter Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_QSceneExporter'
 
   #  The functions Qt calls itself that Qt3DRender::QSceneExporter is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  first to declare. A class of a program built on it can write one anew,
+  #  and Qt then calls that. For each name: the key C++ knows the function
+  #  by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'exportScene': (
-          'bool Qt3DRender::QSceneExporter::exportScene(Qt3DCore::QEntity '
-          '*, const QString &, const QString &, const QVariantHash &)',
+          ('_ZN10Qt3DRender14QSceneExporter11exportSceneEPN8Qt3DCore7QEntit'
+           'yERK7QStringS6_RK5QHashIS4_8QVariantE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'Qt3DCore:Qt3DCore.QEntity'),
+               ('address', 'text', ''),
+               ('address', 'text', ''),
+               ('address', 'map', 'QHash|str|QtCore:QVariant'),
+           )),
       ),
   }
 
@@ -277,18 +277,20 @@ class QSceneExporter(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'Qt3DRender::QSceneExporter::QSceneExporter()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's
+    'Qt3DRender::QSceneExporter::QSceneExporter()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qsceneexporter.html#QSceneExporter
     """
-    raise NotImplementedError(
-        "'Qt3DRender.QSceneExporter.__init__' has no cute function yet. "
-        "Qt's 'Qt3DRender::QSceneExporter::QSceneExporter()': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+    #  Qt3DRender::QSceneExporter::QSceneExporter()
+    self._noteCreation(QSceneExporter, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender14QSceneExporterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,6 +314,7 @@ class QSceneExporter(QObject):
 
   @overload(WAIT['Qt3DCore.QEntity'], str, str, QHash[str, QVariant])
   @overload(NoneType, str, str, QHash[str, QVariant])
+  @abstract
   def exportScene(
       self,
       sceneRoot: Optional[Qt3DCore.QEntity],
@@ -320,10 +323,11 @@ class QSceneExporter(QObject):
       options: QHash[str, QVariant],
   ) -> bool:
     """
-    Calls Qt's 'bool
-    Qt3DRender::QSceneExporter::exportScene(Qt3DCore::QEntity *sceneRoot,
-    const QString &outDir, const QString &exportName, const QVariantHash
-    &options)'.
+    Qt's 'bool Qt3DRender::QSceneExporter::exportScene(Qt3DCore::QEntity
+    *sceneRoot, const QString &outDir, const QString &exportName, const
+    QVariantHash &options)', an abstract method: a class built on
+    QSceneExporter writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qsceneexporter.html#exportScene
@@ -346,15 +350,6 @@ class QSceneExporter(QObject):
       own. A dict of Python is made into one first, and refused when a key or
       a value does not fit.
     """
-    #  bool Qt3DRender::QSceneExporter::exportScene(Qt3DCore::QEntity
-    #      *sceneRoot, const QString &outDir, const QString &exportName,
-    #      const QVariantHash &options)
-    return self.uglySide.call(
-        'ritual_ZN10Qt3DRender14QSceneExporter11exportSceneEPN8Qt3DCore7QEn'
-        'tityERK7QStringS6_RK5QHashIS4_8QVariantE',
-        self._addressOf(sceneRoot), outDir, exportName,
-        self._valueOf(options),
-    )
 
   @overload(QStringList)
   def errorsChanged(self, errors: QStringList) -> None:

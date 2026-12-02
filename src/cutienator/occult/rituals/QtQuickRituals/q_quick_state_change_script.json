@@ -37,9 +37,13 @@
     "ritual_take_QQuickStateChangeScript": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickStateChangeScript": ["address"],
     "ritual_own_ZNK23QQuickStateChangeScript4typeEv": ["int", "address"],
     "ritual_own_ZN23QQuickStateChangeScript7executeEv": [
       "nothing", "address"
+    ],
+    "ritual_own_ZN23QQuickStateChangeScript7actionsEv": [
+      "address", "address"
     ]
   }
 }

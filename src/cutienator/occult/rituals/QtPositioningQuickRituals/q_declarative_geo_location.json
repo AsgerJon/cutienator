@@ -78,6 +78,7 @@
     "ritual_take_QDeclarativeGeoLocation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeGeoLocation": ["address"],
     "ritual_drop_QDeclarativeGeoLocation__QBindable_QDeclarativeGeoAddress": [
       "nothing", "address"
     ],

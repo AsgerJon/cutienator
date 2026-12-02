@@ -82,6 +82,7 @@
     "ritual_take_QOAuth2DeviceAuthorizationFlow": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QOAuth2DeviceAuthorizationFlow": ["address"],
     "ritual_own_ZN30QOAuth2DeviceAuthorizationFlow5grantEv": [
       "nothing", "address"
     ],

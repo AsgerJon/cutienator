@@ -24,6 +24,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from ..QtGui import QRhiGraphicsPipeline
 from . import QSGBatchRenderer, QSGMaterialShader, QSGNode, QSGRenderer
 from . import QSGRendererInterface
@@ -86,16 +87,16 @@ class Renderer(QSGRenderer):
   'hasVisualizationModeWithContinuousUpdate', 'mergedIndexElemSize',
   'useDepthBuffer', 'setStateForDepthPostPass'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's
-  QSGBatchRenderer::Renderer that Python can read are attributes, 28 in all:
-  'm_context', 'm_renderMode', 'm_nextRenderOrder', 'm_partialRebuild',
-  'm_partialRebuildRoot', 'm_forceNoDepthBuffer', 'm_vboPoolCost',
-  'm_iboPoolCost', 'm_rebuild', 'm_zRange', 'm_batchNodeThreshold',
-  'm_batchVertexThreshold', 'm_srbPoolThreshold', 'm_bufferPoolSizeLimit',
-  'm_minimumOrderPadding', 'm_visualizer', 'm_shaderManager',
-  'm_currentMaterial', 'm_currentProgram', 'm_currentShader',
-  'm_currentClipState', 'm_mainRenderPassContext', 'm_resourceUpdates',
-  'm_ubufAlignment', 'm_uint32IndexForRhi', 'm_gstate', 'm_pstate',
-  'm_dummyTexture'; see the section 'NAMESPACE'.
+  QSGBatchRenderer::Renderer that Python can read are attributes, 29 in all:
+  'm_context', 'm_renderMode', 'm_taggedRoots', 'm_nextRenderOrder',
+  'm_partialRebuild', 'm_partialRebuildRoot', 'm_forceNoDepthBuffer',
+  'm_vboPoolCost', 'm_iboPoolCost', 'm_rebuild', 'm_zRange',
+  'm_batchNodeThreshold', 'm_batchVertexThreshold', 'm_srbPoolThreshold',
+  'm_bufferPoolSizeLimit', 'm_minimumOrderPadding', 'm_visualizer',
+  'm_shaderManager', 'm_currentMaterial', 'm_currentProgram',
+  'm_currentShader', 'm_currentClipState', 'm_mainRenderPassContext',
+  'm_resourceUpdates', 'm_ubufAlignment', 'm_uint32IndexForRhi', 'm_gstate',
+  'm_pstate', 'm_dummyTexture'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -1214,8 +1215,8 @@ class Renderer(QSGRenderer):
   #  'CuteSpace'.
   __implicit_from__ = ('QSGDefaultRenderContext',)
 
-  #  A C++ QSGBatchRenderer::Renderer Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QSGBatchRenderer::Renderer Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSGBatchRenderer_Renderer'
 
@@ -1231,6 +1232,7 @@ class Renderer(QSGRenderer):
   #  be changed has no function writing it, and writing it is refused.
   m_context = Field()
   m_renderMode = Field()
+  m_taggedRoots = Field()
   m_nextRenderOrder = Field()
   m_partialRebuild = Field()
   m_partialRebuildRoot = Field()
@@ -1289,6 +1291,21 @@ class Renderer(QSGRenderer):
     return QSGRendererInterface.RenderMode(self.uglySide.call(
         'ritual_get_16QSGBatchRenderer8Renderer12m_renderMode',
     ))
+
+  @m_taggedRoots.GET
+  def _getM_taggedRoots(self) -> QSet[QSGBatchRenderer.Node]:
+    """
+    Reads Qt's data member 'QSet<QSGBatchRenderer::Node *>
+    QSGBatchRenderer::Renderer::m_taggedRoots' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSGBatchRenderer::Renderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<Node *>
+    #      QSGBatchRenderer::Renderer::m_taggedRoots
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer8Renderer13m_taggedRoots',
+    )
+    return QSet[QSGBatchRenderer.Node]._cuteInside(address, self)
 
   @m_nextRenderOrder.GET
   def _getM_nextRenderOrder(self) -> int:
@@ -1700,6 +1717,25 @@ class Renderer(QSGRenderer):
     #      QSGBatchRenderer::Renderer::m_renderMode
     self.uglySide.call(
         'ritual_set_16QSGBatchRenderer8Renderer12m_renderMode', value.value,
+    )
+
+  @m_taggedRoots.SET
+  def _setM_taggedRoots(self, value: QSet[QSGBatchRenderer.Node]) -> None:
+    """
+    Writes Qt's data member 'QSet<QSGBatchRenderer::Node *>
+    QSGBatchRenderer::Renderer::m_taggedRoots'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QSGBatchRenderer.Node](value)
+    if not isinstance(value, QSet[QSGBatchRenderer.Node]):
+      raise TypeException(
+          'm_taggedRoots', value, QSet[QSGBatchRenderer.Node])
+    #  writes the data member QSet<Node *>
+    #      QSGBatchRenderer::Renderer::m_taggedRoots
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer8Renderer13m_taggedRoots',
+        self._valueOf(value),
     )
 
   @m_nextRenderOrder.SET

@@ -22,6 +22,7 @@
     "ritual_ZN13QSwipeGesture13setSwipeAngleEd": [
       "nothing", "address", "double"
     ],
-    "ritual_take_QSwipeGesture": ["bool", "address", "chars", "address"]
+    "ritual_take_QSwipeGesture": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSwipeGesture": ["address"]
   }
 }

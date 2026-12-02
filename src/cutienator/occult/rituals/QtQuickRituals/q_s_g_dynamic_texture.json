@@ -20,6 +20,7 @@
     "ritual_ZN17QSGDynamicTextureC1ER17QSGTexturePrivate": [
       "address", "address"
     ],
-    "ritual_take_QSGDynamicTexture": ["bool", "address", "chars", "address"]
+    "ritual_take_QSGDynamicTexture": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSGDynamicTexture": ["address"]
   }
 }

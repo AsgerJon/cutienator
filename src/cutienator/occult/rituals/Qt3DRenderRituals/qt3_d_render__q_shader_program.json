@@ -108,6 +108,20 @@
     ],
     "ritual_take_Qt3DRender_QShaderProgram": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_Qt3DRender_QShaderProgram": ["address"],
+    "ritual_qset_make_Qt3DRender__QShaderProgram__ShaderType": ["address"],
+    "ritual_qset_add_Qt3DRender__QShaderProgram__ShaderType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_qset_size_Qt3DRender__QShaderProgram__ShaderType": [
+      "long long", "address"
+    ],
+    "ritual_qset_at_Qt3DRender__QShaderProgram__ShaderType": [
+      "int", "address", "long long"
+    ],
+    "ritual_qset_drop_Qt3DRender__QShaderProgram__ShaderType": [
+      "nothing", "address"
     ]
   }
 }

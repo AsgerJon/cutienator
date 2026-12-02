@@ -14,6 +14,7 @@
     ],
     "ritual_ZNK20QWinRegistryNotifier7isValidEv": ["bool", "address"],
     "ritual_ZNK20QWinRegistryNotifier3keyEv": ["address", "address"],
-    "ritual_take_QWinRegistryNotifier": ["bool", "address", "chars", "address"]
+    "ritual_take_QWinRegistryNotifier": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWinRegistryNotifier": ["address"]
   }
 }

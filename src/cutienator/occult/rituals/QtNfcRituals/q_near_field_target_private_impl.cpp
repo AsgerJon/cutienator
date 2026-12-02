@@ -112,33 +112,34 @@ typedef bool (*CuteQNearFieldTargetPrivateImplCall3)(const void *, int *);
 typedef int (*CuteQNearFieldTargetPrivateImplCall4)(const void *, int *);
 typedef const QNearFieldTarget::RequestId * (*CuteQNearFieldTargetPrivateImplCall5)(const void *, const QByteArray *, int *);
 typedef const QNearFieldTarget::RequestId * (*CuteQNearFieldTargetPrivateImplCall6)(const void *, int *);
-typedef bool (*CuteQNearFieldTargetPrivateImplCall7)(const void *, int *);
-typedef void (*CuteQNearFieldTargetPrivateImplCall8)(const void *, const QNearFieldTarget::RequestId *, const QVariant *, bool, int *);
+typedef const QNearFieldTarget::RequestId * (*CuteQNearFieldTargetPrivateImplCall7)(const void *, const QList<QNdefMessage> *, int *);
+typedef bool (*CuteQNearFieldTargetPrivateImplCall8)(const void *, int *);
+typedef void (*CuteQNearFieldTargetPrivateImplCall9)(const void *, const QNearFieldTarget::RequestId *, const QVariant *, bool, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQNearFieldTargetPrivateImplCall9)(const void *, QEvent *, int *);
+typedef bool (*CuteQNearFieldTargetPrivateImplCall10)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQNearFieldTargetPrivateImplCall10)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQNearFieldTargetPrivateImplCall11)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNearFieldTargetPrivateImplCall11)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQNearFieldTargetPrivateImplCall12)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNearFieldTargetPrivateImplCall12)(const void *, QChildEvent *, int *);
+typedef void (*CuteQNearFieldTargetPrivateImplCall13)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNearFieldTargetPrivateImplCall13)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNearFieldTargetPrivateImplCall14)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQNearFieldTargetPrivateImplCall14)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQNearFieldTargetPrivateImplCall15)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQNearFieldTargetPrivateImplCall16)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQNearFieldTargetPrivateImpl : public QNearFieldTargetPrivateImpl {
 public:
   using QNearFieldTargetPrivateImpl::QNearFieldTargetPrivateImpl;
-  void *taken[16] = {};
+  void *taken[17] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK23QNearFieldTargetPrivate3uidEv")) {
@@ -169,53 +170,57 @@ public:
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN23QNearFieldTargetPrivate14hasNdefMessageEv")) {
+    if (!std::strcmp(key, "_ZN23QNearFieldTargetPrivate17writeNdefMessagesERK5QListI12QNdefMessageE")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN23QNearFieldTargetPrivate21setResponseForRequestERKN16QNearFieldTarget9RequestIdERK8QVariantb")) {
+    if (!std::strcmp(key, "_ZN23QNearFieldTargetPrivate14hasNdefMessageEv")) {
       taken[8] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN23QNearFieldTargetPrivate21setResponseForRequestERKN16QNearFieldTarget9RequestIdERK8QVariantb")) {
+      taken[9] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[9] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[15] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -225,10 +230,10 @@ public:
   //  QByteArray QNearFieldTargetPrivateImpl::uid() const
   QByteArray uid() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall0 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall0>(taken[0]);
-      const QByteArray * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall0 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall0>(taken[0]);
+      const QByteArray * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QNearFieldTargetPrivateImpl::uid();
   }
@@ -236,10 +241,10 @@ public:
   //  QNearFieldTarget::Type QNearFieldTargetPrivateImpl::type() const
   QNearFieldTarget::Type type() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall1 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QNearFieldTarget::Type>(given);
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall1 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QNearFieldTarget::Type>(cuteGiven);
     }
     return QNearFieldTargetPrivateImpl::type();
   }
@@ -248,10 +253,10 @@ public:
   //      QNearFieldTargetPrivateImpl::accessMethods() const
   QNearFieldTarget::AccessMethods accessMethods() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall2 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall2>(taken[2]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QNearFieldTarget::AccessMethod>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall2 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QNearFieldTarget::AccessMethod>::fromInt(cuteGiven);
     }
     return QNearFieldTargetPrivateImpl::accessMethods();
   }
@@ -259,10 +264,10 @@ public:
   //  bool QNearFieldTargetPrivateImpl::disconnect()
   bool disconnect() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall3 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall3>(taken[3]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall3 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QNearFieldTargetPrivateImpl::disconnect();
   }
@@ -270,10 +275,10 @@ public:
   //  int QNearFieldTargetPrivateImpl::maxCommandLength() const
   int maxCommandLength() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall4 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall4>(taken[4]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall4 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QNearFieldTargetPrivateImpl::maxCommandLength();
   }
@@ -284,10 +289,10 @@ public:
   QNearFieldTarget::RequestId sendCommand(
       const QByteArray &command) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall5 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall5>(taken[5]);
-      const QNearFieldTarget::RequestId * given = call(this, &command, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall5 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall5>(taken[5]);
+      const QNearFieldTarget::RequestId * cuteGiven = cuteCall(this, &command, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QNearFieldTargetPrivateImpl::sendCommand(command);
   }
@@ -296,21 +301,35 @@ public:
   //      QNearFieldTargetPrivateImpl::readNdefMessages()
   QNearFieldTarget::RequestId readNdefMessages() override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall6 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall6>(taken[6]);
-      const QNearFieldTarget::RequestId * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall6 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall6>(taken[6]);
+      const QNearFieldTarget::RequestId * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QNearFieldTargetPrivateImpl::readNdefMessages();
   }
 
+  //  QNearFieldTarget::RequestId
+  //      QNearFieldTargetPrivateImpl::writeNdefMessages(const
+  //      QList<QNdefMessage> &messages)
+  QNearFieldTarget::RequestId writeNdefMessages(
+      const QList<QNdefMessage> &messages) override {
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall7 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall7>(taken[7]);
+      const QNearFieldTarget::RequestId * cuteGiven = cuteCall(this, &messages, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QNearFieldTargetPrivateImpl::writeNdefMessages(messages);
+  }
+
   //  bool QNearFieldTargetPrivate::hasNdefMessage()
   bool hasNdefMessage() override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall7 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall7>(taken[7]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall8 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QNearFieldTargetPrivate::hasNdefMessage();
   }
@@ -322,11 +341,11 @@ public:
       const QNearFieldTarget::RequestId &id,
       const QVariant &response,
       bool emitRequestCompleted) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall8 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall8>(taken[8]);
-      call(this, &id, &response, emitRequestCompleted, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall9 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall9>(taken[9]);
+      cuteCall(this, &id, &response, emitRequestCompleted, &cuteHandled);
+      if (cuteHandled) return;
     }
     QNearFieldTargetPrivate::setResponseForRequest(id, response, emitRequestCompleted);
   }
@@ -334,11 +353,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall9 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall9>(taken[9]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall10 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -347,11 +366,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall10 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall10>(taken[10]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall11 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -360,11 +379,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall11 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall12 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -373,11 +392,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall12 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall12>(taken[12]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall13 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall13>(taken[13]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -386,11 +405,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall13 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall13>(taken[13]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall14 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall14>(taken[14]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -399,11 +418,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall14 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall14>(taken[14]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall15 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall15>(taken[15]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -412,15 +431,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQNearFieldTargetPrivateImplCall15 call = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall15>(taken[15]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQNearFieldTargetPrivateImplCall16 cuteCall = reinterpret_cast<CuteQNearFieldTargetPrivateImplCall16>(taken[16]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QNearFieldTargetPrivateImpl::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QNearFieldTargetPrivateImpl::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  QNearFieldTarget::RequestId
@@ -763,6 +825,13 @@ bool ritual_take_QNearFieldTargetPrivateImpl(
     const char *key,
     void *call) {
   return static_cast<CuteQNearFieldTargetPrivateImpl *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QNearFieldTargetPrivateImpl, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QNearFieldTargetPrivateImpl() {
+  return &QNearFieldTargetPrivateImpl::staticMetaObject;
 }
 
 #endif  // QT_CONFIG(pcsclite)

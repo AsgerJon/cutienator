@@ -53,6 +53,7 @@
     "ritual_ZN14QStackedWidget6d_funcEv": ["address", "address"],
     "ritual_ZNK14QStackedWidget6d_funcEv": ["address", "address"],
     "ritual_take_QStackedWidget": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QStackedWidget": ["address"],
     "ritual_own_ZN14QStackedWidget5eventEP6QEvent": [
       "bool", "address", "address"
     ]

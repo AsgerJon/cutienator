@@ -8,6 +8,28 @@
 #include <QtQml/6.12.0/QtQml/private/qqmltype_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQml/private/qqmlimport_p.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qdir.h>
+#include <QtQml/qqmlfile.h>
+#include <QtCore/qfileinfo.h>
+#include <QtCore/qpluginloader.h>
+#include <QtCore/qloggingcategory.h>
+#include <QtQml/qqmlextensioninterface.h>
+#include <QtQml/qqmlextensionplugin.h>
+#include <QtQml/private/qqmlextensionplugin_p.h>
+#include <QtQml/private/qqmlglobal_p.h>
+#include <QtQml/private/qqmltypenamecache_p.h>
+#include <QtQml/private/qqmlengine_p.h>
+#include <QtQml/private/qqmltypemodule_p.h>
+#include <QtQml/private/qqmltypeloaderqmldircontent_p.h>
+#include <QtQml/private/qqmlpluginimporter_p.h>
+#include <QtCore/qjsonobject.h>
+#include <QtCore/qjsonarray.h>
+#include <QtQml/private/qqmltype_p_p.h>
+#include <QtQml/private/qqmlimportresolver_p.h>
+#include <algorithm>
+#include <functional>
 #include <QtQml/private/qqmlengine_p.h>
 #include <QtQml/qqmlengine.h>
 #include <QtQml/private/qqmlcontext_p.h>
@@ -58,6 +80,7 @@
 //  'inline' put before it where Qt did not write it.
 
 using namespace Qt::StringLiterals;
+using namespace Qt::Literals::StringLiterals;
 
 //  from ../qtdeclarative/src/qml/qml/qqmlengine.cpp, line 1678, as _ZN10LoadHelper16registerCallbackEP20QQmlComponentPrivate
 inline void LoadHelper::registerCallback(QQmlComponentPrivate *callback)
@@ -121,6 +144,62 @@ inline bool LoadHelper::couldFindModule() const
         if (import->priority == 0) // compare QQmlTypeData::allDependenciesDone
             return false;
     return true;
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmlimport.cpp, line 35, as local:qqmlimport.cpp:QmlImportCategoryHolder
+DEFINE_BOOL_CONFIG_OPTION(qmlImportTrace, QML_IMPORT_TRACE)
+
+class QmlImportCategoryHolder
+{
+    Q_DISABLE_COPY_MOVE(QmlImportCategoryHolder);
+public:
+
+    QmlImportCategoryHolder() : m_category("qt.qml.import")
+    {
+        // We have to explicitly setEnabled() here because for categories that start with
+        // "qt." it won't accept QtDebugMsg as argument. Debug messages are off by default
+        // for all Qt logging categories.
+        if (qmlImportTrace())
+            m_category.setEnabled(QtDebugMsg, true);
+    }
+
+    ~QmlImportCategoryHolder() = default;
+
+    const QLoggingCategory &category() const { return m_category; }
+
+private:
+    QLoggingCategory m_category;
+};
+
+//  from ../qtdeclarative/src/qml/qml/qqmlimport.cpp, line 59, as _Z11lcQmlImportv
+inline const QLoggingCategory &lcQmlImport()
+{
+    static const QmlImportCategoryHolder holder;
+    return holder.category();
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmlengine.cpp, line 1667, as _ZN10LoadHelperC1EP14QQmlTypeLoader14QAnyStringViewS2_NS0_4ModeE
+inline LoadHelper::LoadHelper(
+        QQmlTypeLoader *loader, QAnyStringView uri, QAnyStringView typeName,
+        QQmlTypeLoader::Mode mode)
+    : QQmlTypeLoader::Blob({}, QQmlDataBlob::QmlFile, loader)
+    , m_uri(uri.toString())
+    , m_typeName(typeName.toString())
+    , m_mode(mode)
+{
+    m_typeLoader->loadWithStaticData(this, QByteArray(), m_mode);
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmlengine.cpp, line 1727, as _ZN10LoadHelper12dataReceivedERKN12QQmlDataBlob14SourceCodeDataE
+inline void LoadHelper::dataReceived(const SourceCodeData &)
+{
+    auto import = std::make_shared<PendingImport>();
+    import->uri = m_uri;
+    QList<QQmlError> errorList;
+    if (!Blob::addImport(import, &errorList)) {
+        qCDebug(lcQmlImport) << "LoadHelper: Errors loading " << m_uri << errorList;
+        m_uri.clear(); // reset m_uri to remember the failure
+    }
 }
 //  -----------------------------------------------------------------------
 

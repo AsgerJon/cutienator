@@ -19,6 +19,7 @@
     "ritual_ZN15QQuickVideoSink17videoFrameChangedEv": [
       "nothing", "address"
     ],
-    "ritual_take_QQuickVideoSink": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickVideoSink": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickVideoSink": ["address"]
   }
 }

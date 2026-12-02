@@ -186,6 +186,7 @@
     "ritual_take_QQuickFolderListModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickFolderListModel": ["address"],
     "ritual_own_ZNK21QQuickFolderListModel8rowCountERK11QModelIndex": [
       "int", "address", "address"
     ],
@@ -200,6 +201,9 @@
     ],
     "ritual_own_ZN21QQuickFolderListModel17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK21QQuickFolderListModel9roleNamesEv": [
+      "address", "address"
     ]
   }
 }

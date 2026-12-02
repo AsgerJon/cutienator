@@ -22,7 +22,10 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtQuick3DUtils import QSSGRenderShaderValue, QSSGRenderTextureFormat
+from ..QtQuick3DUtils import QSSGRenderShaderValue, QSSGRenderTextureCoordOp
+from ..QtQuick3DUtils import QSSGRenderTextureFilterOp
+from ..QtQuick3DUtils import QSSGRenderTextureTypeValue
+from ..QtQuick3DUtils import QSSGRenderTextureFormat
 from . import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -732,8 +735,10 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
 
     No function of Qt's QSSGRenderEffect::TextureProperty yet. It can be made
     from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QSSGRenderEffect::TextureProperty that Python can read are attributes, 3
-    in all: 'texImage', 'name', 'shaderDataType'; see the section
+    QSSGRenderEffect::TextureProperty that Python can read are attributes, 10
+    in all: 'texImage', 'name', 'shaderDataType', 'minFilterType',
+    'magFilterType', 'mipFilterType', 'horizontalClampType',
+    'verticalClampType', 'zClampType', 'usageType'; see the section
     'NAMESPACE'.
 
     What has a ritual and is left out, and why
@@ -742,27 +747,6 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
     - Qt's 'QSSGRenderEffect::TextureProperty::~TextureProperty()': the
       destructor: Python removes its C++ QSSGRenderEffect::TextureProperty by
       it, and has no other use for it.
-    - Qt's 'reads the data member QSSGRenderTextureFilterOp
-      QSSGRenderEffect::TextureProperty::minFilterType': gives the enum
-      'QSSGRenderTextureFilterOp', whose class cannot be named here.
-    - Qt's 'reads the data member QSSGRenderTextureFilterOp
-      QSSGRenderEffect::TextureProperty::magFilterType': gives the enum
-      'QSSGRenderTextureFilterOp', whose class cannot be named here.
-    - Qt's 'reads the data member QSSGRenderTextureFilterOp
-      QSSGRenderEffect::TextureProperty::mipFilterType': gives the enum
-      'QSSGRenderTextureFilterOp', whose class cannot be named here.
-    - Qt's 'reads the data member QSSGRenderTextureCoordOp
-      QSSGRenderEffect::TextureProperty::horizontalClampType': gives the enum
-      'QSSGRenderTextureCoordOp', whose class cannot be named here.
-    - Qt's 'reads the data member QSSGRenderTextureCoordOp
-      QSSGRenderEffect::TextureProperty::verticalClampType': gives the enum
-      'QSSGRenderTextureCoordOp', whose class cannot be named here.
-    - Qt's 'reads the data member QSSGRenderTextureCoordOp
-      QSSGRenderEffect::TextureProperty::zClampType': gives the enum
-      'QSSGRenderTextureCoordOp', whose class cannot be named here.
-    - Qt's 'reads the data member QSSGRenderTextureTypeValue
-      QSSGRenderEffect::TextureProperty::usageType': gives the enum
-      'QSSGRenderTextureTypeValue', whose class cannot be named here.
 
     What to expect
     --------------
@@ -810,6 +794,13 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
     texImage = Field()
     name = Field()
     shaderDataType = Field()
+    minFilterType = Field()
+    magFilterType = Field()
+    mipFilterType = Field()
+    horizontalClampType = Field()
+    verticalClampType = Field()
+    zClampType = Field()
+    usageType = Field()
 
     #  Virtual Variables
 
@@ -858,6 +849,92 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
       #      QSSGRenderEffect::TextureProperty::shaderDataType
       return QSSGRenderShaderValue.Type(self.uglySide.call(
           'ritual_get_16QSSGRenderEffect15TextureProperty14shaderDataType',
+      ))
+
+    @minFilterType.GET
+    def _getMinFilterType(self) -> QSSGRenderTextureFilterOp:
+      """
+      Reads Qt's data member 'QSSGRenderTextureFilterOp
+      QSSGRenderEffect::TextureProperty::minFilterType'.
+      """
+      #  reads the data member QSSGRenderTextureFilterOp
+      #      QSSGRenderEffect::TextureProperty::minFilterType
+      return QSSGRenderTextureFilterOp(self.uglySide.call(
+          'ritual_get_16QSSGRenderEffect15TextureProperty13minFilterType',
+      ))
+
+    @magFilterType.GET
+    def _getMagFilterType(self) -> QSSGRenderTextureFilterOp:
+      """
+      Reads Qt's data member 'QSSGRenderTextureFilterOp
+      QSSGRenderEffect::TextureProperty::magFilterType'.
+      """
+      #  reads the data member QSSGRenderTextureFilterOp
+      #      QSSGRenderEffect::TextureProperty::magFilterType
+      return QSSGRenderTextureFilterOp(self.uglySide.call(
+          'ritual_get_16QSSGRenderEffect15TextureProperty13magFilterType',
+      ))
+
+    @mipFilterType.GET
+    def _getMipFilterType(self) -> QSSGRenderTextureFilterOp:
+      """
+      Reads Qt's data member 'QSSGRenderTextureFilterOp
+      QSSGRenderEffect::TextureProperty::mipFilterType'.
+      """
+      #  reads the data member QSSGRenderTextureFilterOp
+      #      QSSGRenderEffect::TextureProperty::mipFilterType
+      return QSSGRenderTextureFilterOp(self.uglySide.call(
+          'ritual_get_16QSSGRenderEffect15TextureProperty13mipFilterType',
+      ))
+
+    @horizontalClampType.GET
+    def _getHorizontalClampType(self) -> QSSGRenderTextureCoordOp:
+      """
+      Reads Qt's data member 'QSSGRenderTextureCoordOp
+      QSSGRenderEffect::TextureProperty::horizontalClampType'.
+      """
+      #  reads the data member QSSGRenderTextureCoordOp
+      #      QSSGRenderEffect::TextureProperty::horizontalClampType
+      return QSSGRenderTextureCoordOp(self.uglySide.call(
+          'ritual_get_16QSSGRenderEffect15TextureProperty19horizontalClampT'
+          'ype',
+      ))
+
+    @verticalClampType.GET
+    def _getVerticalClampType(self) -> QSSGRenderTextureCoordOp:
+      """
+      Reads Qt's data member 'QSSGRenderTextureCoordOp
+      QSSGRenderEffect::TextureProperty::verticalClampType'.
+      """
+      #  reads the data member QSSGRenderTextureCoordOp
+      #      QSSGRenderEffect::TextureProperty::verticalClampType
+      return QSSGRenderTextureCoordOp(self.uglySide.call(
+          'ritual_get_16QSSGRenderEffect15TextureProperty17verticalClampTyp'
+          'e',
+      ))
+
+    @zClampType.GET
+    def _getZClampType(self) -> QSSGRenderTextureCoordOp:
+      """
+      Reads Qt's data member 'QSSGRenderTextureCoordOp
+      QSSGRenderEffect::TextureProperty::zClampType'.
+      """
+      #  reads the data member QSSGRenderTextureCoordOp
+      #      QSSGRenderEffect::TextureProperty::zClampType
+      return QSSGRenderTextureCoordOp(self.uglySide.call(
+          'ritual_get_16QSSGRenderEffect15TextureProperty10zClampType',
+      ))
+
+    @usageType.GET
+    def _getUsageType(self) -> QSSGRenderTextureTypeValue:
+      """
+      Reads Qt's data member 'QSSGRenderTextureTypeValue
+      QSSGRenderEffect::TextureProperty::usageType'.
+      """
+      #  reads the data member QSSGRenderTextureTypeValue
+      #      QSSGRenderEffect::TextureProperty::usageType
+      return QSSGRenderTextureTypeValue(self.uglySide.call(
+          'ritual_get_16QSSGRenderEffect15TextureProperty9usageType',
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -912,6 +989,128 @@ class QSSGRenderEffect(QSSGRenderGraphObject):
       #      QSSGRenderEffect::TextureProperty::shaderDataType
       self.uglySide.call(
           'ritual_set_16QSSGRenderEffect15TextureProperty14shaderDataType',
+          value.value,
+      )
+
+    @minFilterType.SET
+    def _setMinFilterType(self, value: QSSGRenderTextureFilterOp) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderTextureFilterOp
+      QSSGRenderEffect::TextureProperty::minFilterType'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderTextureFilterOp):
+        raise TypeException(
+            'minFilterType', value, QSSGRenderTextureFilterOp)
+      #  writes the data member QSSGRenderTextureFilterOp
+      #      QSSGRenderEffect::TextureProperty::minFilterType
+      self.uglySide.call(
+          'ritual_set_16QSSGRenderEffect15TextureProperty13minFilterType',
+          value.value,
+      )
+
+    @magFilterType.SET
+    def _setMagFilterType(self, value: QSSGRenderTextureFilterOp) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderTextureFilterOp
+      QSSGRenderEffect::TextureProperty::magFilterType'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderTextureFilterOp):
+        raise TypeException(
+            'magFilterType', value, QSSGRenderTextureFilterOp)
+      #  writes the data member QSSGRenderTextureFilterOp
+      #      QSSGRenderEffect::TextureProperty::magFilterType
+      self.uglySide.call(
+          'ritual_set_16QSSGRenderEffect15TextureProperty13magFilterType',
+          value.value,
+      )
+
+    @mipFilterType.SET
+    def _setMipFilterType(self, value: QSSGRenderTextureFilterOp) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderTextureFilterOp
+      QSSGRenderEffect::TextureProperty::mipFilterType'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderTextureFilterOp):
+        raise TypeException(
+            'mipFilterType', value, QSSGRenderTextureFilterOp)
+      #  writes the data member QSSGRenderTextureFilterOp
+      #      QSSGRenderEffect::TextureProperty::mipFilterType
+      self.uglySide.call(
+          'ritual_set_16QSSGRenderEffect15TextureProperty13mipFilterType',
+          value.value,
+      )
+
+    @horizontalClampType.SET
+    def _setHorizontalClampType(
+        self,
+        value: QSSGRenderTextureCoordOp,
+    ) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderTextureCoordOp
+      QSSGRenderEffect::TextureProperty::horizontalClampType'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderTextureCoordOp):
+        raise TypeException(
+            'horizontalClampType', value, QSSGRenderTextureCoordOp)
+      #  writes the data member QSSGRenderTextureCoordOp
+      #      QSSGRenderEffect::TextureProperty::horizontalClampType
+      self.uglySide.call(
+          'ritual_set_16QSSGRenderEffect15TextureProperty19horizontalClampT'
+          'ype',
+          value.value,
+      )
+
+    @verticalClampType.SET
+    def _setVerticalClampType(self, value: QSSGRenderTextureCoordOp) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderTextureCoordOp
+      QSSGRenderEffect::TextureProperty::verticalClampType'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderTextureCoordOp):
+        raise TypeException(
+            'verticalClampType', value, QSSGRenderTextureCoordOp)
+      #  writes the data member QSSGRenderTextureCoordOp
+      #      QSSGRenderEffect::TextureProperty::verticalClampType
+      self.uglySide.call(
+          'ritual_set_16QSSGRenderEffect15TextureProperty17verticalClampTyp'
+          'e',
+          value.value,
+      )
+
+    @zClampType.SET
+    def _setZClampType(self, value: QSSGRenderTextureCoordOp) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderTextureCoordOp
+      QSSGRenderEffect::TextureProperty::zClampType'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderTextureCoordOp):
+        raise TypeException('zClampType', value, QSSGRenderTextureCoordOp)
+      #  writes the data member QSSGRenderTextureCoordOp
+      #      QSSGRenderEffect::TextureProperty::zClampType
+      self.uglySide.call(
+          'ritual_set_16QSSGRenderEffect15TextureProperty10zClampType',
+          value.value,
+      )
+
+    @usageType.SET
+    def _setUsageType(self, value: QSSGRenderTextureTypeValue) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderTextureTypeValue
+      QSSGRenderEffect::TextureProperty::usageType'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderTextureTypeValue):
+        raise TypeException('usageType', value, QSSGRenderTextureTypeValue)
+      #  writes the data member QSSGRenderTextureTypeValue
+      #      QSSGRenderEffect::TextureProperty::usageType
+      self.uglySide.call(
+          'ritual_set_16QSSGRenderEffect15TextureProperty9usageType',
           value.value,
       )
 

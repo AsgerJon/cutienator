@@ -27,6 +27,7 @@
     "ritual_ZN9Q3DObject8setDirtyEb": ["nothing", "address", "bool"],
     "ritual_ZNK9Q3DObject7isDirtyEv": ["bool", "address"],
     "ritual_take_Q3DObject": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Q3DObject": ["address"],
     "ritual_own_ZN9Q3DObject14copyValuesFromERKS_": [
       "nothing", "address", "address"
     ]

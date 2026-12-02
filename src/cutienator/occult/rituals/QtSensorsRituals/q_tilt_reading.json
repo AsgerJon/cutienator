@@ -26,6 +26,7 @@
       "nothing", "address", "double"
     ],
     "ritual_take_QTiltReading": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTiltReading": ["address"],
     "ritual_own_ZN12QTiltReading14copyValuesFromEP14QSensorReading": [
       "nothing", "address", "address"
     ]

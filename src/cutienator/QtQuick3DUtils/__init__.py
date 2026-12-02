@@ -38,6 +38,21 @@ __all__ = (
     'QSSGFrustum',
     'QSSGLightmapUVGenerator',
     'QSSGMeshBVHBuilder',
+    'HandleType',
+    'QSSGCameraId',
+    'QSSGCullFaceMode',
+    'QSSGDepthDrawMode',
+    'QSSGExtensionId',
+    'QSSGNodeId',
+    'QSSGRenderComponentType',
+    'QSSGRenderDrawMode',
+    'QSSGRenderSamplerType',
+    'QSSGRenderTextureCoordOp',
+    'QSSGRenderTextureCubeFace',
+    'QSSGRenderTextureFilterOp',
+    'QSSGRenderTextureTypeValue',
+    'QSSGRenderWinding',
+    'QSSGResourceId',
     'QSSGMesh',
     'QSSGRenderShaderValue',
 )
@@ -67,6 +82,21 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_s_s_g_frustum import QSSGFrustum
   from ._q_s_s_g_lightmap_u_v_generator import QSSGLightmapUVGenerator
   from ._q_s_s_g_mesh_b_v_h_builder import QSSGMeshBVHBuilder
+  from ._top_enums import HandleType
+  from ._top_enums import QSSGCameraId
+  from ._top_enums import QSSGCullFaceMode
+  from ._top_enums import QSSGDepthDrawMode
+  from ._top_enums import QSSGExtensionId
+  from ._top_enums import QSSGNodeId
+  from ._top_enums import QSSGRenderComponentType
+  from ._top_enums import QSSGRenderDrawMode
+  from ._top_enums import QSSGRenderSamplerType
+  from ._top_enums import QSSGRenderTextureCoordOp
+  from ._top_enums import QSSGRenderTextureCubeFace
+  from ._top_enums import QSSGRenderTextureFilterOp
+  from ._top_enums import QSSGRenderTextureTypeValue
+  from ._top_enums import QSSGRenderWinding
+  from ._top_enums import QSSGResourceId
   from . import QSSGMesh
   from . import QSSGRenderShaderValue
 else:
@@ -95,6 +125,21 @@ else:
       'QSSGFrustum': '_q_s_s_g_frustum',
       'QSSGLightmapUVGenerator': '_q_s_s_g_lightmap_u_v_generator',
       'QSSGMeshBVHBuilder': '_q_s_s_g_mesh_b_v_h_builder',
+      'HandleType': '_top_enums',
+      'QSSGCameraId': '_top_enums',
+      'QSSGCullFaceMode': '_top_enums',
+      'QSSGDepthDrawMode': '_top_enums',
+      'QSSGExtensionId': '_top_enums',
+      'QSSGNodeId': '_top_enums',
+      'QSSGRenderComponentType': '_top_enums',
+      'QSSGRenderDrawMode': '_top_enums',
+      'QSSGRenderSamplerType': '_top_enums',
+      'QSSGRenderTextureCoordOp': '_top_enums',
+      'QSSGRenderTextureCubeFace': '_top_enums',
+      'QSSGRenderTextureFilterOp': '_top_enums',
+      'QSSGRenderTextureTypeValue': '_top_enums',
+      'QSSGRenderWinding': '_top_enums',
+      'QSSGResourceId': '_top_enums',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QSSGMesh', 'QSSGRenderShaderValue',)
@@ -103,7 +148,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtQuick3DUtils import QSSGMeshBVHBuilder'. Python calls
+    as by 'from cutienator.QtQuick3DUtils import QSSGResourceId'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

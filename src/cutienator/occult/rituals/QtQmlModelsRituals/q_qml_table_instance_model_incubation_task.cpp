@@ -220,6 +220,90 @@ inline void QQmlDelegateModelPrivate::incubatorStatusChanged(QQDMIncubationTask 
         }
     }
 }
+
+//  from ../qtdeclarative/src/qmlmodels/qqmldelegatemodel.cpp, line 2992, as local:qqmldelegatemodel.cpp:GroupEmitterListIt
+typedef QQmlDelegateModelGroupEmitterList::iterator GroupEmitterListIt;
+
+//  from ../qtdeclarative/src/qmlmodels/qqmldelegatemodel.cpp, line 1004, as _ZN18QQDMIncubationTask28initializeRequiredPropertiesEP21QQmlDelegateModelItemP7QObjectN17QQmlDelegateModel19DelegateModelAccessE
+inline void QQDMIncubationTask::initializeRequiredProperties(
+        QQmlDelegateModelItem *modelItemToIncubate, QObject *object,
+        QQmlDelegateModel::DelegateModelAccess access)
+{
+    // QQmlObjectCreator produces a private internal context.
+    // We can always attach the extra object there.
+    QQmlData *d = QQmlData::get(object);
+    if (auto contextData = d ? d->context : nullptr)
+        contextData->setExtraObject(modelItemToIncubate);
+
+    Q_ASSERT(modelItemToIncubate->delegate());
+    const bool isBound = QQmlComponentPrivate::get(modelItemToIncubate->delegate())->isBound();
+
+    auto incubatorPriv = QQmlIncubatorPrivate::get(this);
+    if (incubatorPriv->hadTopLevelRequiredProperties()) {
+        // If we have required properties, we clear the context object
+        // so that the model role names are not polluting the context.
+        // Unless the context is bound, in which case we have never set the context object.
+        if (incubating && !isBound) {
+            Q_ASSERT(incubating->contextData());
+            incubating->contextData()->setContextObject(nullptr);
+        }
+        if (proxyContext) {
+            proxyContext->setContextObject(nullptr);
+        }
+
+        // Retrieve the metaObject before the potential return so that the accessors have a chance
+        // to perform some finalization in case they produce a dynamic metaobject. Here we know for
+        // sure that we are using required properties.
+        const QMetaObject *qmlMetaObject = modelItemToIncubate->metaObject();
+
+        RequiredProperties *requiredProperties = incubatorPriv->requiredProperties();
+        if (requiredProperties->empty())
+            return;
+
+        const RequiredPropertiesInitializer initializer(
+                QQmlEnginePrivate::get(incubatorPriv->enginePriv),
+                object, requiredProperties, access);
+
+        // if a required property was not in the model, it might still be a static property of the
+        // QQmlDelegateModelItem or one of its derived classes this is the case for index, row,
+        // column, model and more
+        // the most derived subclasses of QQmlDelegateModelItem are QQmlDMAbstractItemModelData and
+        // QQmlDMObjectData at depth 2, so 4 should be plenty
+
+        // we first check the dynamic meta object for properties originating from the model
+        // contains abstractitemmodelproperties
+        initializer(qmlMetaObject, modelItemToIncubate);
+
+        auto delegateModelItemSubclassMO = qmlMetaObject->superClass();
+        initializer(delegateModelItemSubclassMO, modelItemToIncubate);
+
+        while (strcmp(delegateModelItemSubclassMO->className(),
+                      modelItemToIncubate->staticMetaObject.className())) {
+            delegateModelItemSubclassMO = delegateModelItemSubclassMO->superClass();
+            initializer(delegateModelItemSubclassMO, modelItemToIncubate);
+        }
+
+        if (proxiedObject)
+            initializer(proxiedObject->metaObject(), proxiedObject.data());
+
+    } else {
+        // To retain compatibility, we cannot enable structured model data if the data is passed
+        // via context properties.
+        modelItemToIncubate->disableStructuredModelData();
+
+        if (!isBound)
+            modelItemToIncubate->contextData()->setContextObject(modelItemToIncubate);
+        if (proxiedObject)
+            proxyContext->setContextObject(proxiedObject);
+
+        // Retrieve the metaObject() once so that the accessors have a chance to perform some
+        // finalization in case they produce a dynamic metaobject. For example, they might be
+        // inclined to create a propertyCache now because there are no required properties and any
+        // revisioned properties should be hidden after all. Here is the first time we know for
+        // sure whether we are using context properties.
+        modelItemToIncubate->metaObject();
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  A QQmlTableInstanceModelIncubationTask that Python can take functions over in. Every QQmlTableInstanceModelIncubationTask

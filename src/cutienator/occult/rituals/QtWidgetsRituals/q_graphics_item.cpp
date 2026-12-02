@@ -1,5 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/qgraphicsitem.h, Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
 #include <QtWidgets/qtwidgetsglobal.h>
 #if QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
@@ -2998,6 +2999,52 @@ void ritual_own_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant(
   static_cast<OwnQGraphicsItem *>(self)->OwnQGraphicsItem::setExtension(
       extension,
       *variant);
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  QSet<QGraphicsItem *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QGraphicsItem *> *ritual_qset_make_QGraphicsItem_ptr() {
+  return new QSet<QGraphicsItem *>();
+}
+
+//  void QSet<QGraphicsItem *>::insert(const QGraphicsItem * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QGraphicsItem_ptr(
+    QSet<QGraphicsItem *> *self,
+    QGraphicsItem *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QGraphicsItem *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QGraphicsItem_ptr(
+    const QSet<QGraphicsItem *> *self) {
+  return self->size();
+}
+
+//  const QGraphicsItem * &QSet<QGraphicsItem *>::const_iterator::operator*()
+//      const
+extern "C" Q_DECL_EXPORT
+QGraphicsItem *ritual_qset_at_QGraphicsItem_ptr(
+    const QSet<QGraphicsItem *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QGraphicsItem *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QGraphicsItem_ptr(QSet<QGraphicsItem *> *self) {
+  delete self;
 }
 
 #endif  // QT_CONFIG(graphicsview)

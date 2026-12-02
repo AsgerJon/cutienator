@@ -20,7 +20,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -200,8 +200,8 @@ class QQuick3DNode(QQuick3DObject):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QQuick3DNodePrivate',)
 
-  #  A C++ QQuick3DNode Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuick3DNode Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuick3DNode'
 
@@ -1490,4 +1490,17 @@ QList.createKind(
     size='ritual_list_size_QQuick3DNode_ptr',
     at='ritual_list_at_QQuick3DNode_ptr',
     drop='ritual_list_drop_QQuick3DNode_ptr',
+)
+
+
+#  Qt's 'QSet<QQuick3DNode *>': the set of QQuick3DNode, which
+#  'QSet[QQuick3DNode]' gives. It is made here, so that there is one as soon
+#  as there can be a QQuick3DNode.
+QSet.createKind(
+    QQuick3DNode, 'address',
+    make='ritual_qset_make_QQuick3DNode_ptr',
+    add='ritual_qset_add_QQuick3DNode_ptr',
+    size='ritual_qset_size_QQuick3DNode_ptr',
+    at='ritual_qset_at_QQuick3DNode_ptr',
+    drop='ritual_qset_drop_QQuick3DNode_ptr',
 )

@@ -98,6 +98,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_take_QLegend": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QLegend": ["address"],
     "ritual_own_ZN7QLegend5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget": [
       "nothing", "address", "address", "address", "address"
     ],

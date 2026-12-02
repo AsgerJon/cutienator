@@ -58,6 +58,7 @@
     "ritual_take_QQuickAnchorChanges": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickAnchorChanges": ["address"],
     "ritual_own_ZN19QQuickAnchorChanges7executeEv": ["nothing", "address"],
     "ritual_own_ZN19QQuickAnchorChanges12isReversableEv": [
       "bool", "address"
@@ -86,6 +87,7 @@
     ],
     "ritual_own_ZN19QQuickAnchorChanges16saveTargetValuesEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_own_ZN19QQuickAnchorChanges7actionsEv": ["address", "address"]
   }
 }

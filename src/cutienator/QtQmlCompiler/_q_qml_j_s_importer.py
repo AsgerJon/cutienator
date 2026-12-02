@@ -24,7 +24,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
 from ..QtQml import QQmlDirParser, QQmlJS
-from . import QQmlJS
+from . import QQmlJSImporterFlags, QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -56,26 +56,24 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSImporter that has a ritual and that Python can
-  call so far, 29 names in all: 'resourceFileMapper',
+  call so far, 30 names in all: 'resourceFileMapper',
   'setResourceFileMapper', 'metaDataMapper', 'setMetaDataMapper',
   'importHardCodedBuiltins', 'importQmldirs', 'importDirectory',
   'importModule', 'builtinInternalNames', 'takeGlobalWarnings',
   'importPaths', 'setImportPaths', 'clearCache', 'pathOfModule',
-  'runImportVisitor', 'builtinImportHelper', 'importHelper', 'processImport',
-  'insertAliases', 'insertExport', 'computeSeenVersion',
+  'runImportVisitor', 'flags', 'builtinImportHelper', 'importHelper',
+  'processImport', 'insertAliases', 'insertExport', 'computeSeenVersion',
   'importDependencies', 'createQmldirParserForFile', 'readQmltypes',
   'readQmldir', 'readDirectory', 'setQualifiedNamesOn', 'useOptionalImports',
-  'preferQmlFilesFromSourceFolder'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QQmlJSImporter that Python can read
-  are attributes, 5 in all: 'm_importPaths', 'm_globalWarnings',
-  'm_builtins', 'm_mapper', 'm_metaDataMapper'; see the section 'NAMESPACE'.
+  'preferQmlFilesFromSourceFolder'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QQmlJSImporter that Python can
+  read are attributes, 6 in all: 'm_importPaths', 'm_globalWarnings',
+  'm_builtins', 'm_mapper', 'm_metaDataMapper', 'm_flags'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQmlJSImporter::QQmlJSImporter(const QStringList &importPaths,
-    QQmlJSResourceFileMapper *mapper, QQmlJSImporterFlags flags)': names the
-    enum 'QQmlJSImporterFlag', whose class cannot be named here.
   - Qt's 'QQmlJSScope::Ptr QQmlJSImporter::importFile(const QString &file)':
     gives a type Python has no way to take yet.
   - Qt's 'QHash<QString, QQmlJSScope::Ptr> QQmlJSImporter::importedFiles()
@@ -86,8 +84,6 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'void QQmlJSImporter::setFlags(const QQmlJSImporterFlags &flags)':
     names 'QQmlJSImporterFlags', which has no cute class yet.
-  - Qt's 'QQmlJSImporterFlags QQmlJSImporter::flags() const': gives the enum
-    'QQmlJSImporterFlag', whose class cannot be named here.
   - Qt's 'QQmlJSScope::Export QQmlJSImporter::resolveConflictingExports(const
     QQmlJS::Import &importDescription, const QQmlJSExportedScope &val, quint8
     precedence, QHash<QString, QList<QQmlJSScope::Export>> *seenExports,
@@ -111,8 +107,6 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
   - Qt's 'writes the data member std::optional<AvailableTypes>
     QQmlJSImporter::m_builtins': a data member of a type Python has no way to
     hand over yet.
-  - Qt's 'reads the data member QQmlJSImporterFlags QQmlJSImporter::m_flags':
-    gives the enum 'QQmlJSImporterFlag', whose class cannot be named here.
 
   What to expect
   --------------
@@ -126,7 +120,7 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlJSImporter back gives a copy the ritual made for
     Python, in a new cute QQmlJSImporter.
-  - Each name of Qt's QQmlJSImporter that has no cute function yet, 'flags',
+  - Each name of Qt's QQmlJSImporter that has no cute function yet,
     'importFile', 'importedFiles', 'insertExportWithConflictingVersion',
     'insertExports', 'jsGlobalObject', 'localFile2QQmlJSScope',
     'resolveConflictingExports', 'setFlags', 'setImportVisitor', holds a
@@ -1707,6 +1701,7 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
   m_builtins = Field()
   m_mapper = Field()
   m_metaDataMapper = Field()
+  m_flags = Field()
 
   #  Virtual Variables
 
@@ -1781,6 +1776,16 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
     )
     from . import QQmlJSResourceFileMapper
     return QQmlJSResourceFileMapper._cuteAt(address)
+
+  @m_flags.GET
+  def _getM_flags(self) -> QQmlJSImporterFlags:
+    """
+    Reads Qt's data member 'QQmlJSImporterFlags QQmlJSImporter::m_flags'.
+    """
+    #  reads the data member QQmlJSImporterFlags QQmlJSImporter::m_flags
+    return QQmlJSImporterFlags(self.uglySide.call(
+        'ritual_get_14QQmlJSImporter7m_flags',
+    ))
 
   def resourceFileMapper(self) -> Optional[QQmlJSResourceFileMapper]:
     """
@@ -1872,6 +1877,23 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK14QQmlJSImporter12pathOfModuleERK7QString13QTypeRevision',
         moduleName, self._valueOf(revision),
     )
+
+  def flags(self) -> QQmlJSImporterFlags:
+    """
+    Calls Qt's 'QQmlJSImporterFlags QQmlJSImporter::flags() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsimporter.html#flags
+
+    Returns
+    -------
+
+    QQmlJSImporterFlags
+      The value standing for the combination Qt gave back.
+    """
+    #  QQmlJSImporterFlags QQmlJSImporter::flags() const
+    return QQmlJSImporterFlags(self.uglySide.call(
+        'ritual_ZNK14QQmlJSImporter5flagsEv',
+    ))
 
   @overload(
       WAIT['QQmlJS.Import'], QList[WAIT['QQmlJS.Export']], QTypeRevision,
@@ -2024,6 +2046,17 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
         self._addressOf(value),
     )
 
+  @m_flags.SET
+  def _setM_flags(self, value: QQmlJSImporterFlags) -> None:
+    """
+    Writes Qt's data member 'QQmlJSImporterFlags QQmlJSImporter::m_flags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJSImporterFlags):
+      raise TypeException('m_flags', value, QQmlJSImporterFlags)
+    #  writes the data member QQmlJSImporterFlags QQmlJSImporter::m_flags
+    self.uglySide.call('ritual_set_14QQmlJSImporter7m_flags', value.value)
+
   @overload(QQmlJSResourceFileMapper)
   @overload(NoneType)
   def setResourceFileMapper(
@@ -2125,6 +2158,47 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QStringList, QQmlJSResourceFileMapper)
+  @overload(QStringList, NoneType)
+  @overload(QStringList, QQmlJSResourceFileMapper, QQmlJSImporterFlags)
+  @overload(QStringList, NoneType, QQmlJSImporterFlags)
+  def __init__(
+      self,
+      importPaths: QStringList,
+      mapper: Optional[QQmlJSResourceFileMapper],
+      flags: QQmlJSImporterFlags = QQmlJSImporterFlags(),
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlJSImporter::QQmlJSImporter(const
+    QStringList &importPaths, QQmlJSResourceFileMapper *mapper,
+    QQmlJSImporterFlags flags)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsimporter.html#QQmlJSImporter
+
+    Parameters
+    ----------
+
+    importPaths : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    mapper : Optional[QQmlJSResourceFileMapper]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    flags : QQmlJSImporterFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      QQmlJSImporterFlags().
+    """
+    #  QQmlJSImporter::QQmlJSImporter(const QStringList &importPaths,
+    #      QQmlJSResourceFileMapper *mapper, QQmlJSImporterFlags flags)
+    self._noteCreation(QQmlJSImporter, lambda: Rituals.call(
+        'ritual_ZN14QQmlJSImporterC1ERK5QListI7QStringEP24QQmlJSResourceFil'
+        'eMapper6QFlagsI18QQmlJSImporterFlagE',
+        self._valueOf(importPaths), self._addressOf(mapper), flags.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QQmlJSImporter) -> None:
@@ -2788,17 +2862,6 @@ class QQmlJSImporter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QQmlJSImporter13readDirectoryERK7QString', directory,
     )
     return QQmlJSImporter.Import._cuteOwning(address)
-
-  @staticmethod
-  def flags(*__, **_) -> Never:
-    """
-    Qt's 'QQmlJSImporterFlags QQmlJSImporter::flags() const': gives the enum
-    'QQmlJSImporterFlag', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQmlJSImporter.flags' has no cute function yet. Qt's "
-        "'QQmlJSImporterFlags QQmlJSImporter::flags() const': gives the "
-        "enum 'QQmlJSImporterFlag', whose class cannot be named here.")
 
   @staticmethod
   def importFile(*__, **_) -> Never:

@@ -81,6 +81,7 @@
     "ritual_ZN10QSGContext10setBackendERK7QString": ["nothing", "text"],
     "ritual_ZN10QSGContext7backendEv": ["text"],
     "ritual_take_QSGContext": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSGContext": ["address"],
     "ritual_own_ZN10QSGContext24renderContextInitializedEP16QSGRenderContext": [
       "nothing", "address", "address"
     ],

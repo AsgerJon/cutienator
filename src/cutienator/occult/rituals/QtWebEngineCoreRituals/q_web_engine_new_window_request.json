@@ -38,6 +38,7 @@
     ],
     "ritual_take_QWebEngineNewWindowRequest": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QWebEngineNewWindowRequest": ["address"]
   }
 }

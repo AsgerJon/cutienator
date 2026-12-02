@@ -24,6 +24,7 @@
     ],
     "ritual_ZN9QBoxShape19updatePhysXGeometryEv": ["nothing", "address"],
     "ritual_take_QBoxShape": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QBoxShape": ["address"],
     "ritual_own_ZN9QBoxShape16getPhysXGeometryEv": ["address", "address"],
     "ritual_own_ZNK9QBoxShape13isStaticShapeEv": ["bool", "address"],
     "ritual_get_9QBoxShape15m_physXGeometry": ["address", "address"],

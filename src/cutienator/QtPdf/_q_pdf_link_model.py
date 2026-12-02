@@ -161,8 +161,8 @@ class QPdfLinkModel(QAbstractListModel):
   #  a 'Signal'.
   __qt_signals__ = ('documentChanged', 'pageChanged')
 
-  #  A C++ QPdfLinkModel Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QPdfLinkModel Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPdfLinkModel'
 
@@ -226,7 +226,10 @@ class QPdfLinkModel(QAbstractListModel):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> QPdfLinkModel::roleNames() const
-    address = self.uglySide.call('ritual_ZNK13QPdfLinkModel9roleNamesEv')
+    ritual = 'ritual_ZNK13QPdfLinkModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK13QPdfLinkModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 

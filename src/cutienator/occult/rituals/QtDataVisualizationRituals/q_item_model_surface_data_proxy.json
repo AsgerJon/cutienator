@@ -245,6 +245,7 @@
     "ritual_ZNK26QItemModelSurfaceDataProxy5dptrcEv": ["address", "address"],
     "ritual_take_QItemModelSurfaceDataProxy": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QItemModelSurfaceDataProxy": ["address"]
   }
 }

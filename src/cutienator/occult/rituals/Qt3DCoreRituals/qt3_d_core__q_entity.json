@@ -34,6 +34,7 @@
     "ritual_ZN8Qt3DCore7QEntity6d_funcEv": ["address", "address"],
     "ritual_ZNK8Qt3DCore7QEntity6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DCore_QEntity": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Qt3DCore_QEntity": ["address"],
     "ritual_drop_Qt3DCore_QEntity__Qt3DCore_QComponentVector": [
       "nothing", "address"
     ],

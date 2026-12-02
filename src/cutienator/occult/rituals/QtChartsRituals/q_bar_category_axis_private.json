@@ -52,6 +52,7 @@
     "ritual_take_QBarCategoryAxisPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QBarCategoryAxisPrivate": ["address"],
     "ritual_own_ZN23QBarCategoryAxisPrivate18initializeGraphicsEP13QGraphicsItem": [
       "nothing", "address", "address"
     ],

@@ -28,6 +28,7 @@
     ],
     "ritual_ZN17Q3DSurfacePrivate4qptrEv": ["address", "address"],
     "ritual_take_Q3DSurfacePrivate": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Q3DSurfacePrivate": ["address"],
     "ritual_own_ZN17Q3DSurfacePrivate18handleAxisXChangedEP15QAbstract3DAxis": [
       "nothing", "address", "address"
     ],

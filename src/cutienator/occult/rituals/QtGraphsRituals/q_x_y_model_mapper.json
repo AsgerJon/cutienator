@@ -61,6 +61,7 @@
     "ritual_ZN14QXYModelMapperC1ER21QXYModelMapperPrivateP7QObject": [
       "address", "address", "address"
     ],
-    "ritual_take_QXYModelMapper": ["bool", "address", "chars", "address"]
+    "ritual_take_QXYModelMapper": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QXYModelMapper": ["address"]
   }
 }

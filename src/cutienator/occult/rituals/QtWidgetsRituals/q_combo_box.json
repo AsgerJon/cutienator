@@ -210,6 +210,7 @@
     "ritual_ZN9QComboBox6d_funcEv": ["address", "address"],
     "ritual_ZNK9QComboBox6d_funcEv": ["address", "address"],
     "ritual_take_QComboBox": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QComboBox": ["address"],
     "ritual_own_ZN9QComboBox8setModelEP18QAbstractItemModel": [
       "nothing", "address", "address"
     ],

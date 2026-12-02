@@ -115,6 +115,7 @@
     "ritual_ZNK14QQuickListView10maxYExtentEv": ["double", "address"],
     "ritual_ZNK14QQuickListView10maxXExtentEv": ["double", "address"],
     "ritual_take_QQuickListView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickListView": ["address"],
     "ritual_own_ZN14QQuickListView30setHighlightFollowsCurrentItemEb": [
       "nothing", "address", "bool"
     ],

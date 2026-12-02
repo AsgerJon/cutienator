@@ -147,26 +147,10 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
   #  'CuteSpace'.
   __implicit_from__ = ('Qt3DInput.QAbstractPhysicalDevicePrivate',)
 
-  #  A C++ Qt3DInput::QAbstractPhysicalDevice Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ Qt3DInput::QAbstractPhysicalDevice Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DInput_QAbstractPhysicalDevice'
-
-  #  The functions Qt calls itself that Qt3DInput::QAbstractPhysicalDevice is
-  #  the first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'axisNames': (
-          'QStringList Qt3DInput::QAbstractPhysicalDevice::axisNames() '
-          'const',
-      ),
-      'buttonNames': (
-          'QStringList Qt3DInput::QAbstractPhysicalDevice::buttonNames() '
-          'const',
-      ),
-  }
 
   #  The functions Qt calls itself that Qt3DInput::QAbstractPhysicalDevice is
   #  the first to declare. A class of a program built on it can write one
@@ -181,6 +165,16 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
       'buttonCount': (
           ('_ZNK9Qt3DInput23QAbstractPhysicalDevice11buttonCountEv',
            ('int', 'number', ''),
+           ()),
+      ),
+      'axisNames': (
+          ('_ZNK9Qt3DInput23QAbstractPhysicalDevice9axisNamesEv',
+           ('address', 'list', 'QList|text'),
+           ()),
+      ),
+      'buttonNames': (
+          ('_ZNK9Qt3DInput23QAbstractPhysicalDevice11buttonNamesEv',
+           ('address', 'list', 'QList|text'),
            ()),
       ),
       'axisIdentifier': (
@@ -279,9 +273,11 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList Qt3DInput::QAbstractPhysicalDevice::axisNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK9Qt3DInput23QAbstractPhysicalDevice9axisNamesEv',
-    )
+    ritual = 'ritual_ZNK9Qt3DInput23QAbstractPhysicalDevice9axisNamesEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK9Qt3DInput23QAbstractPhysicalDevice9axisNamesEv')
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   def buttonNames(self) -> QStringList:
@@ -299,9 +295,11 @@ class QAbstractPhysicalDevice(Qt3DCore.QNode):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList Qt3DInput::QAbstractPhysicalDevice::buttonNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK9Qt3DInput23QAbstractPhysicalDevice11buttonNamesEv',
-    )
+    ritual = 'ritual_ZNK9Qt3DInput23QAbstractPhysicalDevice11buttonNamesEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK9Qt3DInput23QAbstractPhysicalDevice11buttonNamesEv')
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(str)

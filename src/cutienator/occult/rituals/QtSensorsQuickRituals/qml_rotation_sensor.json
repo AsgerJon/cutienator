@@ -24,6 +24,7 @@
     ],
     "ritual_ZNK17QmlRotationSensor13createReadingEv": ["address", "address"],
     "ritual_take_QmlRotationSensor": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QmlRotationSensor": ["address"],
     "ritual_own_ZNK17QmlRotationSensor6sensorEv": ["address", "address"],
     "ritual_own_ZNK17QmlRotationSensor13createReadingEv": [
       "address", "address"

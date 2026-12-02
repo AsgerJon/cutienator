@@ -63,6 +63,7 @@
     "ritual_take_QQuickWebViewSettings": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWebViewSettings": ["address"],
     "ritual_get_21QQuickWebViewSettings1d": ["address", "address"],
     "ritual_set_21QQuickWebViewSettings1d": ["nothing", "address", "address"],
     "ritual_get_21QQuickWebViewSettings17m_allowFileAccess": [

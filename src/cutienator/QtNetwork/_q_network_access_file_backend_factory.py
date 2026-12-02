@@ -87,8 +87,8 @@ class QNetworkAccessFileBackendFactory(QNetworkAccessBackendFactory):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNetworkAccessFileBackendFactory'
 
-  #  A C++ QNetworkAccessFileBackendFactory Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
+  #  A C++ QNetworkAccessFileBackendFactory Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QNetworkAccessFileBackendFactory'
 
@@ -119,9 +119,13 @@ class QNetworkAccessFileBackendFactory(QNetworkAccessBackendFactory):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QNetworkAccessFileBackendFactory::supportedSchemes() const
-    address = self.uglySide.call(
-        'ritual_ZNK32QNetworkAccessFileBackendFactory16supportedSchemesEv',
-    )
+    ritual = (
+        'ritual_ZNK32QNetworkAccessFileBackendFactory16supportedSchemesEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK32QNetworkAccessFileBackendFactory16supportedSchem'
+          'esEv')
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(QNetworkAccessManager.Operation, QNetworkRequest)

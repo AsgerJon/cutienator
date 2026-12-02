@@ -9,13 +9,16 @@
 #include <QtCore/qstring.h>
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtDataVisualization/private/scatterseriesrendercache_p.h>
+#include <QtDataVisualization/private/scatterobjectbufferhelper_p.h>
+#include <QtDataVisualization/private/scatterpointbufferhelper_p.h>
 #include <QtDataVisualization/private/seriesrendercache_p.h>
 #include <QtDataVisualization/private/abstract3drenderer_p.h>
 #include <QtDataVisualization/private/texturehelper_p.h>
 #include <QtDataVisualization/private/utils_p.h>
-#include <QtDataVisualization/private/scatterseriesrendercache_p.h>
-#include <QtDataVisualization/private/scatterobjectbufferhelper_p.h>
-#include <QtDataVisualization/private/scatterpointbufferhelper_p.h>
+#include <QtDataVisualization/private/meshloader_p.h>
+#include <QtDataVisualization/private/vertexindexer_p.h>
+#include <QtDataVisualization/private/objecthelper_p.h>
 #include <QtDataVisualization/private/texturehelper_p.h>
 #include <QtDataVisualization/private/utils_p.h>
 #include <QtGui/QImage>
@@ -89,6 +92,40 @@ inline void TextureHelper::deleteTexture(GLuint *texture)
         if (QOpenGLContext::currentContext())
             glDeleteTextures(1, texture);
         *texture = 0;
+    }
+}
+
+//  from ../qtdatavis3d/src/datavisualization/utils/objecthelper.cpp, line 22, as local:objecthelper.cpp:cacheTable
+static QHash<const Abstract3DRenderer *, QHash<QString, ObjectHelperRef *> *> cacheTable;
+
+//  from ../qtdatavis3d/src/datavisualization/utils/objecthelper.cpp, line 42, as _ZN12ObjectHelper19releaseObjectHelperEPK18Abstract3DRendererRPS_
+inline void ObjectHelper::releaseObjectHelper(const Abstract3DRenderer *cacheId, ObjectHelper *&obj)
+{
+    Q_ASSERT(cacheId);
+
+    if (obj) {
+        QHash<QString, ObjectHelperRef *> *objectTable = cacheTable.value(cacheId, 0);
+        if (objectTable) {
+            // Delete object if last reference is released
+            ObjectHelperRef *objRef = objectTable->value(obj->m_objectFile, 0);
+            if (objRef) {
+                objRef->refCount--;
+                if (objRef->refCount <= 0) {
+                    objectTable->remove(obj->m_objectFile);
+                    delete objRef->obj;
+                    delete objRef;
+                }
+            }
+            if (objectTable->isEmpty()) {
+                // Remove the entire cache if last object was removed
+                cacheTable.remove(cacheId);
+                delete objectTable;
+            }
+        } else {
+            // Just delete the object if unknown cache
+            delete obj;
+        }
+        obj = 0;
     }
 }
 //  -----------------------------------------------------------------------

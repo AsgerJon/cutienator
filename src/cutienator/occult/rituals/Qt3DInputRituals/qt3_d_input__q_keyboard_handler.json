@@ -163,6 +163,7 @@
     ],
     "ritual_take_Qt3DInput_QKeyboardHandler": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DInput_QKeyboardHandler": ["address"]
   }
 }

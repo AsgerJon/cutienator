@@ -78,8 +78,8 @@ class QAbstractCollisionQueryServicePrivate(Qt3DCore.QAbstractServiceProviderPri
   __implicit_from__ = ('str',)
 
   #  A C++ Qt3DRender::RayCasting::QAbstractCollisionQueryServicePrivate
-  #  Python makes is of a C++ class of ours, in which Python can take
-  #  functions over. This ritual hands one over; see 'CuteMixin._takeOver'.
+  #  Python makes is of a Cute++ class, in which Python can take functions
+  #  over. This ritual hands one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_RayCasting_QAbstractCollisionQueryServicePrivate'
 
   #  Fallback Variables

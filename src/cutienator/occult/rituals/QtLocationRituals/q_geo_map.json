@@ -105,6 +105,7 @@
     ],
     "ritual_ZN7QGeoMap18visibleAreaChangedEv": ["nothing", "address"],
     "ritual_take_QGeoMap": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGeoMap": ["address"],
     "ritual_own_ZNK7QGeoMap12capabilitiesEv": ["int", "address"],
     "ritual_own_ZN7QGeoMap12prefetchDataEv": ["nothing", "address"],
     "ritual_own_ZN7QGeoMap9clearDataEv": ["nothing", "address"],

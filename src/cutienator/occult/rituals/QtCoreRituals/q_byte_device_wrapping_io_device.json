@@ -38,6 +38,7 @@
     "ritual_take_QByteDeviceWrappingIoDevice": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QByteDeviceWrappingIoDevice": ["address"],
     "ritual_own_ZNK27QByteDeviceWrappingIoDevice12isSequentialEv": [
       "bool", "address"
     ],

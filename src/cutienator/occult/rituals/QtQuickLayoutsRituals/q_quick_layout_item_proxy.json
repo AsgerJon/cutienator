@@ -130,6 +130,7 @@
     "ritual_take_QQuickLayoutItemProxy": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickLayoutItemProxy": ["address"],
     "ritual_list_make_QQuickLayoutItemProxy_ptr": ["address"],
     "ritual_list_add_QQuickLayoutItemProxy_ptr": [
       "nothing", "address", "address"

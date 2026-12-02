@@ -24,6 +24,7 @@
     "ritual_ZNK11QTapReading11isDoubleTapEv": ["bool", "address"],
     "ritual_ZN11QTapReading12setDoubleTapEb": ["nothing", "address", "bool"],
     "ritual_take_QTapReading": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTapReading": ["address"],
     "ritual_own_ZN11QTapReading14copyValuesFromEP14QSensorReading": [
       "nothing", "address", "address"
     ]

@@ -34,6 +34,7 @@
     "ritual_take_QQuickRectangleExtruder": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickRectangleExtruder": ["address"],
     "ritual_own_ZN23QQuickRectangleExtruder7extrudeERK6QRectF": [
       "address", "address", "address"
     ],

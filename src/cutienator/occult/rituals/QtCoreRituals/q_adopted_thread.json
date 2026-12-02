@@ -10,6 +10,7 @@
     "ritual_ZN14QAdoptedThreadD1Ev": ["nothing", "address"],
     "ritual_ZN14QAdoptedThread3runEv": ["nothing", "address"],
     "ritual_take_QAdoptedThread": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAdoptedThread": ["address"],
     "ritual_own_ZN14QAdoptedThread3runEv": ["nothing", "address"]
   }
 }

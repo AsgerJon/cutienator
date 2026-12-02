@@ -27,11 +27,13 @@
       "address", "address"
     ],
     "ritual_take_QSGContextPlugin": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSGContextPlugin": ["address"],
     "ritual_own_ZN16QSGContextPlugin29createTextureFactoryFromImageERK6QImage": [
       "address", "address", "address"
     ],
     "ritual_own_ZN16QSGContextPlugin19createWindowManagerEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN16QSGContextPluginC1EP7QObject": ["address", "address"]
   }
 }

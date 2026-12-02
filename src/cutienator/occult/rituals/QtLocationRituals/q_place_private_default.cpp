@@ -27,115 +27,130 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQPlacePrivateDefaultCall0)(const void *, int *);
-typedef const QGeoLocation * (*CuteQPlacePrivateDefaultCall1)(const void *, int *);
-typedef void (*CuteQPlacePrivateDefaultCall2)(const void *, const QGeoLocation *, int *);
-typedef const QPlaceRatings * (*CuteQPlacePrivateDefaultCall3)(const void *, int *);
-typedef void (*CuteQPlacePrivateDefaultCall4)(const void *, const QPlaceRatings *, int *);
-typedef const QPlaceSupplier * (*CuteQPlacePrivateDefaultCall5)(const void *, int *);
-typedef void (*CuteQPlacePrivateDefaultCall6)(const void *, const QPlaceSupplier *, int *);
-typedef QString * (*CuteQPlacePrivateDefaultCall7)(const void *, int *);
-typedef void (*CuteQPlacePrivateDefaultCall8)(const void *, const QString *, int *);
+typedef const QList<QPlaceCategory> * (*CuteQPlacePrivateDefaultCall1)(const void *, int *);
+typedef void (*CuteQPlacePrivateDefaultCall2)(const void *, const QList<QPlaceCategory> *, int *);
+typedef const QGeoLocation * (*CuteQPlacePrivateDefaultCall3)(const void *, int *);
+typedef void (*CuteQPlacePrivateDefaultCall4)(const void *, const QGeoLocation *, int *);
+typedef const QPlaceRatings * (*CuteQPlacePrivateDefaultCall5)(const void *, int *);
+typedef void (*CuteQPlacePrivateDefaultCall6)(const void *, const QPlaceRatings *, int *);
+typedef const QPlaceSupplier * (*CuteQPlacePrivateDefaultCall7)(const void *, int *);
+typedef void (*CuteQPlacePrivateDefaultCall8)(const void *, const QPlaceSupplier *, int *);
 typedef QString * (*CuteQPlacePrivateDefaultCall9)(const void *, int *);
 typedef void (*CuteQPlacePrivateDefaultCall10)(const void *, const QString *, int *);
 typedef QString * (*CuteQPlacePrivateDefaultCall11)(const void *, int *);
 typedef void (*CuteQPlacePrivateDefaultCall12)(const void *, const QString *, int *);
-typedef int (*CuteQPlacePrivateDefaultCall13)(const void *, int *);
-typedef void (*CuteQPlacePrivateDefaultCall14)(const void *, int, int *);
-typedef const QPlaceIcon * (*CuteQPlacePrivateDefaultCall15)(const void *, int *);
-typedef void (*CuteQPlacePrivateDefaultCall16)(const void *, const QPlaceIcon *, int *);
-typedef bool (*CuteQPlacePrivateDefaultCall17)(const void *, int *);
-typedef void (*CuteQPlacePrivateDefaultCall18)(const void *, bool, int *);
+typedef QString * (*CuteQPlacePrivateDefaultCall13)(const void *, int *);
+typedef void (*CuteQPlacePrivateDefaultCall14)(const void *, const QString *, int *);
+typedef int (*CuteQPlacePrivateDefaultCall15)(const void *, int *);
+typedef void (*CuteQPlacePrivateDefaultCall16)(const void *, int, int *);
+typedef const QPlaceIcon * (*CuteQPlacePrivateDefaultCall17)(const void *, int *);
+typedef void (*CuteQPlacePrivateDefaultCall18)(const void *, const QPlaceIcon *, int *);
 typedef bool (*CuteQPlacePrivateDefaultCall19)(const void *, int *);
-typedef const QPlaceAttribute * (*CuteQPlacePrivateDefaultCall20)(const void *, const QString *, int *);
+typedef void (*CuteQPlacePrivateDefaultCall20)(const void *, bool, int *);
+typedef const QMap<QString, QPlaceAttribute> * (*CuteQPlacePrivateDefaultCall21)(const void *, int *);
+typedef bool (*CuteQPlacePrivateDefaultCall22)(const void *, int *);
+typedef const QPlaceAttribute * (*CuteQPlacePrivateDefaultCall23)(const void *, const QString *, int *);
 class CuteQPlacePrivateDefault : public QPlacePrivateDefault {
 public:
   using QPlacePrivateDefault::QPlacePrivateDefault;
   CuteQPlacePrivateDefault(const QPlacePrivateDefault & other) : QPlacePrivateDefault(other) {}
-  void *taken[21] = {};
+  void *taken[24] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN13QPlacePrivate5cloneEv")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK13QPlacePrivate8locationEv")) {
+    if (!std::strcmp(key, "_ZNK13QPlacePrivate10categoriesEv")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QPlacePrivate11setLocationERK12QGeoLocation")) {
+    if (!std::strcmp(key, "_ZN13QPlacePrivate13setCategoriesERK5QListI14QPlaceCategoryE")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK13QPlacePrivate7ratingsEv")) {
+    if (!std::strcmp(key, "_ZNK13QPlacePrivate8locationEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QPlacePrivate10setRatingsERK13QPlaceRatings")) {
+    if (!std::strcmp(key, "_ZN13QPlacePrivate11setLocationERK12QGeoLocation")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK13QPlacePrivate8supplierEv")) {
+    if (!std::strcmp(key, "_ZNK13QPlacePrivate7ratingsEv")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QPlacePrivate11setSupplierERK14QPlaceSupplier")) {
+    if (!std::strcmp(key, "_ZN13QPlacePrivate10setRatingsERK13QPlaceRatings")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK13QPlacePrivate4nameEv")) {
+    if (!std::strcmp(key, "_ZNK13QPlacePrivate8supplierEv")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QPlacePrivate7setNameERK7QString")) {
+    if (!std::strcmp(key, "_ZN13QPlacePrivate11setSupplierERK14QPlaceSupplier")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK13QPlacePrivate7placeIdEv")) {
+    if (!std::strcmp(key, "_ZNK13QPlacePrivate4nameEv")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QPlacePrivate10setPlaceIdERK7QString")) {
+    if (!std::strcmp(key, "_ZN13QPlacePrivate7setNameERK7QString")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK13QPlacePrivate11attributionEv")) {
+    if (!std::strcmp(key, "_ZNK13QPlacePrivate7placeIdEv")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QPlacePrivate14setAttributionERK7QString")) {
+    if (!std::strcmp(key, "_ZN13QPlacePrivate10setPlaceIdERK7QString")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK13QPlacePrivate10visibilityEv")) {
+    if (!std::strcmp(key, "_ZNK13QPlacePrivate11attributionEv")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QPlacePrivate13setVisibilityEN9QLocation10VisibilityE")) {
+    if (!std::strcmp(key, "_ZN13QPlacePrivate14setAttributionERK7QString")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK13QPlacePrivate4iconEv")) {
+    if (!std::strcmp(key, "_ZNK13QPlacePrivate10visibilityEv")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QPlacePrivate7setIconERK10QPlaceIcon")) {
+    if (!std::strcmp(key, "_ZN13QPlacePrivate13setVisibilityEN9QLocation10VisibilityE")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK13QPlacePrivate14detailsFetchedEv")) {
+    if (!std::strcmp(key, "_ZNK13QPlacePrivate4iconEv")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN13QPlacePrivate17setDetailsFetchedEb")) {
+    if (!std::strcmp(key, "_ZN13QPlacePrivate7setIconERK10QPlaceIcon")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK13QPlacePrivate7isEmptyEv")) {
+    if (!std::strcmp(key, "_ZNK13QPlacePrivate14detailsFetchedEv")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK13QPlacePrivate17extendedAttributeERK7QString")) {
+    if (!std::strcmp(key, "_ZN13QPlacePrivate17setDetailsFetchedEb")) {
       taken[20] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK13QPlacePrivate18extendedAttributesEv")) {
+      taken[21] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK13QPlacePrivate7isEmptyEv")) {
+      taken[22] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK13QPlacePrivate17extendedAttributeERK7QString")) {
+      taken[23] = call;
       return true;
     }
     return false;
@@ -144,65 +159,88 @@ public:
   //  QPlacePrivate *QPlacePrivateDefault::clone()
   QPlacePrivate *clone() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall0 call = reinterpret_cast<CuteQPlacePrivateDefaultCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlacePrivate *>(given);
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall0 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlacePrivate *>(cuteGiven);
     }
     return QPlacePrivateDefault::clone();
   }
 
+  //  QList<QPlaceCategory> QPlacePrivateDefault::categories() const
+  QList<QPlaceCategory> categories() const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall1 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall1>(taken[1]);
+      const QList<QPlaceCategory> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPlacePrivateDefault::categories();
+  }
+
+  //  void QPlacePrivateDefault::setCategories(const QList<QPlaceCategory>
+  //      &categories)
+  void setCategories(const QList<QPlaceCategory> &categories) override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall2 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall2>(taken[2]);
+      cuteCall(this, &categories, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QPlacePrivateDefault::setCategories(categories);
+  }
+
   //  QGeoLocation QPlacePrivateDefault::location() const
   QGeoLocation location() const override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall1 call = reinterpret_cast<CuteQPlacePrivateDefaultCall1>(taken[1]);
-      const QGeoLocation * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall3 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall3>(taken[3]);
+      const QGeoLocation * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlacePrivateDefault::location();
   }
 
   //  void QPlacePrivateDefault::setLocation(const QGeoLocation &location)
   void setLocation(const QGeoLocation &location) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall2 call = reinterpret_cast<CuteQPlacePrivateDefaultCall2>(taken[2]);
-      call(this, &location, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall4 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall4>(taken[4]);
+      cuteCall(this, &location, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlacePrivateDefault::setLocation(location);
   }
 
   //  QPlaceRatings QPlacePrivateDefault::ratings() const
   QPlaceRatings ratings() const override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall3 call = reinterpret_cast<CuteQPlacePrivateDefaultCall3>(taken[3]);
-      const QPlaceRatings * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall5 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall5>(taken[5]);
+      const QPlaceRatings * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlacePrivateDefault::ratings();
   }
 
   //  void QPlacePrivateDefault::setRatings(const QPlaceRatings &ratings)
   void setRatings(const QPlaceRatings &ratings) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall4 call = reinterpret_cast<CuteQPlacePrivateDefaultCall4>(taken[4]);
-      call(this, &ratings, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall6 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall6>(taken[6]);
+      cuteCall(this, &ratings, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlacePrivateDefault::setRatings(ratings);
   }
 
   //  QPlaceSupplier QPlacePrivateDefault::supplier() const
   QPlaceSupplier supplier() const override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall5 call = reinterpret_cast<CuteQPlacePrivateDefaultCall5>(taken[5]);
-      const QPlaceSupplier * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall7 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall7>(taken[7]);
+      const QPlaceSupplier * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlacePrivateDefault::supplier();
   }
@@ -210,25 +248,25 @@ public:
   //  void QPlacePrivateDefault::setSupplier(const QPlaceSupplier
   //      &supplier)
   void setSupplier(const QPlaceSupplier &supplier) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall6 call = reinterpret_cast<CuteQPlacePrivateDefaultCall6>(taken[6]);
-      call(this, &supplier, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall8 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall8>(taken[8]);
+      cuteCall(this, &supplier, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlacePrivateDefault::setSupplier(supplier);
   }
 
   //  QString QPlacePrivateDefault::name() const
   QString name() const override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall7 call = reinterpret_cast<CuteQPlacePrivateDefaultCall7>(taken[7]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall9 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall9>(taken[9]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QPlacePrivateDefault::name();
@@ -236,25 +274,25 @@ public:
 
   //  void QPlacePrivateDefault::setName(const QString &name)
   void setName(const QString &name) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall8 call = reinterpret_cast<CuteQPlacePrivateDefaultCall8>(taken[8]);
-      call(this, &name, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall10 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall10>(taken[10]);
+      cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlacePrivateDefault::setName(name);
   }
 
   //  QString QPlacePrivateDefault::placeId() const
   QString placeId() const override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall9 call = reinterpret_cast<CuteQPlacePrivateDefaultCall9>(taken[9]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall11 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall11>(taken[11]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QPlacePrivateDefault::placeId();
@@ -262,25 +300,25 @@ public:
 
   //  void QPlacePrivateDefault::setPlaceId(const QString &placeIdentifier)
   void setPlaceId(const QString &placeIdentifier) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall10 call = reinterpret_cast<CuteQPlacePrivateDefaultCall10>(taken[10]);
-      call(this, &placeIdentifier, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall12 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall12>(taken[12]);
+      cuteCall(this, &placeIdentifier, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlacePrivateDefault::setPlaceId(placeIdentifier);
   }
 
   //  QString QPlacePrivateDefault::attribution() const
   QString attribution() const override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall11 call = reinterpret_cast<CuteQPlacePrivateDefaultCall11>(taken[11]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall13 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall13>(taken[13]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QPlacePrivateDefault::attribution();
@@ -288,22 +326,22 @@ public:
 
   //  void QPlacePrivateDefault::setAttribution(const QString &attribution)
   void setAttribution(const QString &attribution) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall12 call = reinterpret_cast<CuteQPlacePrivateDefaultCall12>(taken[12]);
-      call(this, &attribution, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall14 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall14>(taken[14]);
+      cuteCall(this, &attribution, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlacePrivateDefault::setAttribution(attribution);
   }
 
   //  QLocation::Visibility QPlacePrivateDefault::visibility() const
   QLocation::Visibility visibility() const override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall13 call = reinterpret_cast<CuteQPlacePrivateDefaultCall13>(taken[13]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QLocation::Visibility>(given);
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall15 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall15>(taken[15]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QLocation::Visibility>(cuteGiven);
     }
     return QPlacePrivateDefault::visibility();
   }
@@ -311,66 +349,78 @@ public:
   //  void QPlacePrivateDefault::setVisibility(QLocation::Visibility
   //      visibility)
   void setVisibility(QLocation::Visibility visibility) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall14 call = reinterpret_cast<CuteQPlacePrivateDefaultCall14>(taken[14]);
-      call(this, static_cast<int>(visibility), &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall16 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall16>(taken[16]);
+      cuteCall(this, static_cast<int>(visibility), &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlacePrivateDefault::setVisibility(visibility);
   }
 
   //  QPlaceIcon QPlacePrivateDefault::icon() const
   QPlaceIcon icon() const override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall15 call = reinterpret_cast<CuteQPlacePrivateDefaultCall15>(taken[15]);
-      const QPlaceIcon * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall17 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall17>(taken[17]);
+      const QPlaceIcon * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlacePrivateDefault::icon();
   }
 
   //  void QPlacePrivateDefault::setIcon(const QPlaceIcon &icon)
   void setIcon(const QPlaceIcon &icon) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall16 call = reinterpret_cast<CuteQPlacePrivateDefaultCall16>(taken[16]);
-      call(this, &icon, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall18 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall18>(taken[18]);
+      cuteCall(this, &icon, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlacePrivateDefault::setIcon(icon);
   }
 
   //  bool QPlacePrivateDefault::detailsFetched() const
   bool detailsFetched() const override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall17 call = reinterpret_cast<CuteQPlacePrivateDefaultCall17>(taken[17]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall19 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall19>(taken[19]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlacePrivateDefault::detailsFetched();
   }
 
   //  void QPlacePrivateDefault::setDetailsFetched(bool fetched)
   void setDetailsFetched(bool fetched) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall18 call = reinterpret_cast<CuteQPlacePrivateDefaultCall18>(taken[18]);
-      call(this, fetched, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall20 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall20>(taken[20]);
+      cuteCall(this, fetched, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlacePrivateDefault::setDetailsFetched(fetched);
   }
 
+  //  QMap<QString, QPlaceAttribute>
+  //      QPlacePrivateDefault::extendedAttributes() const
+  QMap<QString, QPlaceAttribute> extendedAttributes() const override {
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall21 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall21>(taken[21]);
+      const QMap<QString, QPlaceAttribute> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPlacePrivateDefault::extendedAttributes();
+  }
+
   //  bool QPlacePrivate::isEmpty() const
   bool isEmpty() const override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall19 call = reinterpret_cast<CuteQPlacePrivateDefaultCall19>(taken[19]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall22 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall22>(taken[22]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlacePrivate::isEmpty();
   }
@@ -379,11 +429,11 @@ public:
   //      &attributeType) const
   QPlaceAttribute extendedAttribute(
       const QString &attributeType) const override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQPlacePrivateDefaultCall20 call = reinterpret_cast<CuteQPlacePrivateDefaultCall20>(taken[20]);
-      const QPlaceAttribute * given = call(this, &attributeType, &handled);
-      if (handled && given) return *given;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQPlacePrivateDefaultCall23 cuteCall = reinterpret_cast<CuteQPlacePrivateDefaultCall23>(taken[23]);
+      const QPlaceAttribute * cuteGiven = cuteCall(this, &attributeType, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlacePrivate::extendedAttribute(attributeType);
   }
@@ -934,4 +984,33 @@ void ritual_set_20QPlacePrivateDefault16m_detailsFetched(
     QPlacePrivateDefault *self,
     bool value) {
   self->m_detailsFetched = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QPlaceCategory> QPlacePrivateDefault::categories() const
+extern "C" Q_DECL_EXPORT
+QList<QPlaceCategory> *ritual_own_ZNK20QPlacePrivateDefault10categoriesEv(
+    const QPlacePrivateDefault *self) {
+  return new QList<QPlaceCategory>(self->QPlacePrivateDefault::categories());
+}
+
+//  void QPlacePrivateDefault::setCategories(const QList<QPlaceCategory>
+//      &categories)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN20QPlacePrivateDefault13setCategoriesERK5QListI14QPlaceCategoryE(
+    QPlacePrivateDefault *self,
+    const QList<QPlaceCategory> *categories) {
+  self->QPlacePrivateDefault::setCategories(*categories);
+}
+
+//  QMap<QString, QPlaceAttribute> QPlacePrivateDefault::extendedAttributes()
+//      const
+extern "C" Q_DECL_EXPORT
+QMap<QString, QPlaceAttribute> *ritual_own_ZNK20QPlacePrivateDefault18extendedAttributesEv(
+    const QPlacePrivateDefault *self) {
+  return new QMap<QString, QPlaceAttribute>(
+      self->QPlacePrivateDefault::extendedAttributes());
 }

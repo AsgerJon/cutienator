@@ -39,6 +39,7 @@
 //  of each file it comes from, as its own SPDX line has it:
 //    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
 //      GPL-3.0-only
+//    NOASSERTION
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
 
@@ -203,6 +204,80 @@ inline void ShaderManager::clearCachedRendererData()
             sd->clearCachedRendererData();
         }
     }
+}
+}  // namespace QSGBatchRenderer
+
+//  from ../qtdeclarative/src/quick/scenegraph/coreapi/qsgbatchrenderer.cpp, line 97, as local:qsgbatchrenderer.cpp:qsg_vertexInputFormat
+namespace QSGBatchRenderer {
+inline QRhiVertexInputAttribute::Format qsg_vertexInputFormat(const QSGGeometry::Attribute &a)
+{
+    switch (a.type) {
+    case QSGGeometry::FloatType:
+        if (a.tupleSize == 4)
+            return QRhiVertexInputAttribute::Float4;
+        if (a.tupleSize == 3)
+            return QRhiVertexInputAttribute::Float3;
+        if (a.tupleSize == 2)
+            return QRhiVertexInputAttribute::Float2;
+        if (a.tupleSize == 1)
+            return QRhiVertexInputAttribute::Float;
+        break;
+    case QSGGeometry::UnsignedByteType:
+        if (a.tupleSize == 4)
+            return QRhiVertexInputAttribute::UNormByte4;
+        if (a.tupleSize == 2)
+            return QRhiVertexInputAttribute::UNormByte2;
+        if (a.tupleSize == 1)
+            return QRhiVertexInputAttribute::UNormByte;
+        break;
+    default:
+        break;
+    }
+    qWarning("Unsupported attribute type 0x%x with %d components", a.type, a.tupleSize);
+    Q_UNREACHABLE_RETURN(QRhiVertexInputAttribute::Float);
+}
+}  // namespace QSGBatchRenderer
+
+//  from ../qtdeclarative/src/quick/scenegraph/coreapi/qsgbatchrenderer.cpp, line 125, as local:qsgbatchrenderer.cpp:calculateVertexInputLayout
+namespace QSGBatchRenderer {
+static QRhiVertexInputLayout calculateVertexInputLayout(const QSGMaterialShader *s, const QSGGeometry *geometry, bool batchable)
+{
+    Q_ASSERT(geometry);
+    const QSGMaterialShaderPrivate *sd = QSGMaterialShaderPrivate::get(s);
+    if (!sd->vertexShader) {
+        qWarning("No vertex shader in QSGMaterialShader %p", s);
+        return QRhiVertexInputLayout();
+    }
+
+    const int attrCount = geometry->attributeCount();
+    QVarLengthArray<QRhiVertexInputAttribute, 8> inputAttributes;
+    inputAttributes.reserve(attrCount + 1);
+    quint32 offset = 0;
+    for (int i = 0; i < attrCount; ++i) {
+        const QSGGeometry::Attribute &a = geometry->attributes()[i];
+        if (!sd->vertexShader->vertexInputLocations.contains(a.position)) {
+            qWarning("Vertex input %d is present in material but not in shader. This is wrong.",
+                     a.position);
+        }
+        inputAttributes.append(QRhiVertexInputAttribute(VERTEX_BUFFER_BINDING, a.position, qsg_vertexInputFormat(a), offset));
+        offset += a.tupleSize * size_of_type(a.type);
+    }
+    if (batchable) {
+        inputAttributes.append(QRhiVertexInputAttribute(ZORDER_BUFFER_BINDING, sd->vertexShader->qt_order_attrib_location,
+                                                        QRhiVertexInputAttribute::Float, 0));
+    }
+
+    Q_ASSERT(VERTEX_BUFFER_BINDING == 0 && ZORDER_BUFFER_BINDING == 1); // not very flexible
+    QVarLengthArray<QRhiVertexInputBinding, 2> inputBindings;
+    inputBindings.append(QRhiVertexInputBinding(geometry->sizeOfVertex()));
+    if (batchable)
+        inputBindings.append(QRhiVertexInputBinding(sizeof(float)));
+
+    QRhiVertexInputLayout inputLayout;
+    inputLayout.setBindings(inputBindings.cbegin(), inputBindings.cend());
+    inputLayout.setAttributes(inputAttributes.cbegin(), inputAttributes.cend());
+
+    return inputLayout;
 }
 }  // namespace QSGBatchRenderer
 //  -----------------------------------------------------------------------
@@ -372,6 +447,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QSGBatchRenderer::ShaderManager::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QSGBatchRenderer::ShaderManager::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QSGBatchRenderer::ShaderManager::metaObject() const
@@ -465,6 +583,13 @@ bool ritual_take_QSGBatchRenderer_ShaderManager(
     const char *key,
     void *call) {
   return static_cast<CuteQSGBatchRenderer_ShaderManager *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QSGBatchRenderer::ShaderManager, for the
+//      extra method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QSGBatchRenderer_ShaderManager() {
+  return &QSGBatchRenderer::ShaderManager::staticMetaObject;
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):

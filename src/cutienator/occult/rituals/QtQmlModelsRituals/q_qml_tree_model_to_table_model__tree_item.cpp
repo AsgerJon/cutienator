@@ -78,3 +78,49 @@ void ritual_set_25QQmlTreeModelToTableModel8TreeItem8expanded(
 }
 
 #endif  // QT_CONFIG(qml_table_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_table_model)
+
+//  QList<QQmlTreeModelToTableModel::TreeItem>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlTreeModelToTableModel::TreeItem> *ritual_list_make_QQmlTreeModelToTableModel__TreeItem() {
+  return new QList<QQmlTreeModelToTableModel::TreeItem>();
+}
+
+//  void QList<QQmlTreeModelToTableModel::TreeItem>::append(const
+//      QQmlTreeModelToTableModel::TreeItem &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlTreeModelToTableModel__TreeItem(
+    QList<QQmlTreeModelToTableModel::TreeItem> *self,
+    const QQmlTreeModelToTableModel::TreeItem *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlTreeModelToTableModel::TreeItem>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlTreeModelToTableModel__TreeItem(
+    const QList<QQmlTreeModelToTableModel::TreeItem> *self) {
+  return self->size();
+}
+
+//  const QQmlTreeModelToTableModel::TreeItem
+//      &QList<QQmlTreeModelToTableModel::TreeItem>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQmlTreeModelToTableModel::TreeItem *ritual_list_at_QQmlTreeModelToTableModel__TreeItem(
+    const QList<QQmlTreeModelToTableModel::TreeItem> *self,
+    long long index) {
+  return new QQmlTreeModelToTableModel::TreeItem(self->at(index));
+}
+
+//  QList<QQmlTreeModelToTableModel::TreeItem>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlTreeModelToTableModel__TreeItem(
+    QList<QQmlTreeModelToTableModel::TreeItem> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qml_table_model)

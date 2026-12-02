@@ -73,6 +73,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QScatterDataProxy": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QScatterDataProxy": ["address"],
     "ritual_ZN17QScatterDataProxy15scaleArrayResetEv": ["nothing", "address"],
     "ritual_ZN17QScatterDataProxy16itemCountChangedEx": [
       "nothing", "address", "long long"

@@ -216,21 +216,10 @@ class QNetworkReply(QIODevice):
       'uploadProgress', 'downloadProgress',
   )
 
-  #  A C++ QNetworkReply Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QNetworkReply Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QNetworkReply'
-
-  #  The functions Qt calls itself that QNetworkReply is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'ignoreSslErrorsImplementation': (
-          'void QNetworkReply::ignoreSslErrorsImplementation(const '
-          'QList<QSslError> &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QNetworkReply is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -268,6 +257,14 @@ class QNetworkReply(QIODevice):
            ('nothing', 'nothing', ''),
            (
                ('address', 'value', 'QtNetwork:QSslConfiguration'),
+           )),
+      ),
+      'ignoreSslErrorsImplementation': (
+          ('_ZN13QNetworkReply29ignoreSslErrorsImplementationERK5QListI9QSs'
+           'lErrorE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtNetwork:QSslError'),
            )),
       ),
   }
@@ -1309,11 +1306,14 @@ class QNetworkReply(QIODevice):
     """
     #  void QNetworkReply::ignoreSslErrorsImplementation(const
     #      QList<QSslError> &a0)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN13QNetworkReply29ignoreSslErrorsImplementationERK5QListI9'
-        'QSslErrorE',
-        self._valueOf(a0),
-    )
+        'QSslErrorE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13QNetworkReply29ignoreSslErrorsImplementationERK5Q'
+          'ListI9QSslErrorE')
+    self.uglySide.call(ritual, self._valueOf(a0))
 
   def d_func(self) -> Optional[QNetworkReplyPrivate]:
     """

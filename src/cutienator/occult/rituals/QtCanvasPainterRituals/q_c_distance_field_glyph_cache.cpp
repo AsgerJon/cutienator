@@ -904,6 +904,15 @@ inline QCDistanceFieldGlyphCache::FontKeyData *QCDistanceFieldGlyphCache::fontKe
     m_lastFontKeyData = it.value();
     return m_lastFontKeyData;
 }
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcrhicolorglyphcache.cpp, line 104, as local:qcrhicolorglyphcache.cpp:allocationRect
+static inline QRect allocationRect(const QRect &atlasRect)
+{
+    return QRect(atlasRect.x() - QC_COLOR_GLYPH_PADDING,
+                 atlasRect.y() - QC_COLOR_GLYPH_PADDING,
+                 atlasRect.width() + QC_COLOR_GLYPH_PADDING * 2,
+                 atlasRect.height() + QC_COLOR_GLYPH_PADDING * 2);
+}
 //  -----------------------------------------------------------------------
 
 //  QCDistanceFieldGlyphCache::~QCDistanceFieldGlyphCache()

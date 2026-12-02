@@ -46,6 +46,7 @@
     "ritual_ZN16QGraphicsSvgItem6d_funcEv": ["address", "address"],
     "ritual_ZNK16QGraphicsSvgItem6d_funcEv": ["address", "address"],
     "ritual_take_QGraphicsSvgItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGraphicsSvgItem": ["address"],
     "ritual_own_ZNK16QGraphicsSvgItem12boundingRectEv": [
       "address", "address"
     ],

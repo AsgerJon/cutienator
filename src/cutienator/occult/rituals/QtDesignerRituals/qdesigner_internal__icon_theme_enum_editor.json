@@ -43,6 +43,7 @@
     ],
     "ritual_take_qdesigner_internal_IconThemeEnumEditor": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_qdesigner_internal_IconThemeEnumEditor": ["address"]
   }
 }

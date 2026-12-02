@@ -66,6 +66,7 @@
     "ritual_ZN6QState6d_funcEv": ["address", "address"],
     "ritual_ZNK6QState6d_funcEv": ["address", "address"],
     "ritual_take_QState": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QState": ["address"],
     "ritual_own_ZN6QState7onEntryEP6QEvent": [
       "nothing", "address", "address"
     ],

@@ -10,14 +10,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QPlatformTheme
@@ -39,9 +39,8 @@ class QPlatformThemePlugin(QObject):
   -----------
 
   Every function of Qt's QPlatformThemePlugin that has a ritual and that
-  Python can call so far, 3 names in all: 'metaObject', 'tr', 'create'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 3 names in all: 'metaObject', 'tr', 'create'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +55,7 @@ class QPlatformThemePlugin(QObject):
   What has no ritual
   ------------------
 
-  3 of the 9 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 9 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -74,9 +71,6 @@ class QPlatformThemePlugin(QObject):
   - Qt tells when it has removed the C++ QPlatformThemePlugin. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QPlatformThemePlugin that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,19 +128,23 @@ class QPlatformThemePlugin(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformThemePlugin'
 
-  #  A C++ QPlatformThemePlugin Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QPlatformThemePlugin Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlatformThemePlugin'
 
   #  The functions Qt calls itself that QPlatformThemePlugin is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
       'create': (
-          'QPlatformTheme *QPlatformThemePlugin::create(const QString &, '
-          'const QStringList &)',
+          ('_ZN20QPlatformThemePlugin6createERK7QStringRK5QListIS0_E',
+           ('address', 'address', 'QtGui:QPlatformTheme'),
+           (
+               ('address', 'text', ''),
+               ('address', 'list', 'QList|text'),
+           )),
       ),
   }
 
@@ -199,18 +197,30 @@ class QPlatformThemePlugin(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QPlatformThemePlugin::QPlatformThemePlugin(QObject *parent)': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QPlatformThemePlugin::QPlatformThemePlugin(QObject *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformthemeplugin.html#QPlatformThemePlugin
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QPlatformThemePlugin.__init__' has no cute function yet. Qt's "
-        "'QPlatformThemePlugin::QPlatformThemePlugin(QObject *parent)': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+    #  QPlatformThemePlugin::QPlatformThemePlugin(QObject *parent)
+    self._noteCreation(QPlatformThemePlugin, lambda: Rituals.call(
+        'ritual_ZN20QPlatformThemePluginC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,14 +243,17 @@ class QPlatformThemePlugin(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, QStringList)
+  @abstract
   def create(
       self,
       key: str,
       paramList: QStringList,
   ) -> Optional[QPlatformTheme]:
     """
-    Calls Qt's 'QPlatformTheme *QPlatformThemePlugin::create(const QString
-    &key, const QStringList &paramList)'.
+    Qt's 'QPlatformTheme *QPlatformThemePlugin::create(const QString &key,
+    const QStringList &paramList)', an abstract method: a class built on
+    QPlatformThemePlugin writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplatformthemeplugin.html#create
 
@@ -262,11 +275,3 @@ class QPlatformThemePlugin(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPlatformTheme *QPlatformThemePlugin::create(const QString &key, const
-    #      QStringList &paramList)
-    address = self.uglySide.call(
-        'ritual_ZN20QPlatformThemePlugin6createERK7QStringRK5QListIS0_E',
-        key, self._valueOf(paramList),
-    )
-    from . import QPlatformTheme
-    return QPlatformTheme._cuteAt(address)

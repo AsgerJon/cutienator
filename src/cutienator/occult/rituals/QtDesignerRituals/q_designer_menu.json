@@ -156,6 +156,7 @@
       "bool", "address"
     ],
     "ritual_take_QDesignerMenu": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDesignerMenu": ["address"],
     "ritual_own_ZN13QDesignerMenu10setVisibleEb": [
       "nothing", "address", "bool"
     ],

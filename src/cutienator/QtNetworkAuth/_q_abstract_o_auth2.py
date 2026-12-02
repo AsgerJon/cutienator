@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QObject, QtPrivate
+from ..QtCore import QMap, QObject, QSet, QtPrivate
 from . import QAbstractOAuth
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,16 +55,18 @@ class QAbstractOAuth2(QAbstractOAuth):
   -----------
 
   Every function of Qt's QAbstractOAuth2 that has a ritual and that Python
-  can call so far, 58 names in all: 'metaObject', 'tr',
+  can call so far, 63 names in all: 'metaObject', 'tr',
   'createAuthenticatedUrl', 'head', 'get', 'post', 'put', 'deleteResource',
-  'scope', 'setScope', 'userAgent', 'setUserAgent', 'responseType',
+  'scope', 'setScope', 'grantedScopeTokens', 'requestedScopeTokens',
+  'setRequestedScopeTokens', 'userAgent', 'setUserAgent', 'responseType',
   'clientIdentifierSharedKey', 'setClientIdentifierSharedKey', 'state',
   'setState', 'expirationAt', 'refreshToken', 'setRefreshToken',
   'refreshLeadTime', 'setRefreshLeadTime', 'autoRefresh', 'setAutoRefresh',
   'nonceMode', 'setNonceMode', 'nonce', 'setNonce', 'idToken', 'tokenUrl',
   'setTokenUrl', 'sslConfiguration', 'setSslConfiguration', 'prepareRequest',
   'clearNetworkRequestModifier', 'refreshTokensImplementation',
-  'refreshTokens', 'scopeChanged', 'userAgentChanged', 'responseTypeChanged',
+  'refreshTokens', 'scopeChanged', 'grantedScopeTokensChanged',
+  'requestedScopeTokensChanged', 'userAgentChanged', 'responseTypeChanged',
   'clientIdentifierSharedKeyChanged', 'stateChanged', 'expirationAtChanged',
   'refreshTokenChanged', 'accessTokenAboutToExpire',
   'refreshLeadTimeChanged', 'autoRefreshChanged', 'nonceModeChanged',
@@ -83,19 +85,6 @@ class QAbstractOAuth2(QAbstractOAuth):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractOAuth2::~QAbstractOAuth2()': the destructor: Python never
     removes a C++ QAbstractOAuth2.
-  - Qt's 'QSet<QByteArray> QAbstractOAuth2::grantedScopeTokens() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QSet<QByteArray> QAbstractOAuth2::requestedScopeTokens() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'void QAbstractOAuth2::setRequestedScopeTokens(const
-    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
-    class yet.
-  - Qt's 'void QAbstractOAuth2::grantedScopeTokensChanged(const
-    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
-    class yet.
-  - Qt's 'void QAbstractOAuth2::requestedScopeTokensChanged(const
-    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
-    class yet.
   - Qt's 'const QAbstractOAuth2Private *QAbstractOAuth2::d_func() const':
     takes in Python what 'QAbstractOAuth2Private *QAbstractOAuth2::d_func()'
     takes.
@@ -120,10 +109,8 @@ class QAbstractOAuth2(QAbstractOAuth):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractOAuth2 that has no cute function yet,
-    'grantedScopeTokens', 'grantedScopeTokensChanged',
-    'requestedScopeTokens', 'requestedScopeTokensChanged',
-    'setNetworkRequestModifier', 'setRequestedScopeTokens', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'setNetworkRequestModifier', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractOAuth2, each a class in here as in
@@ -208,27 +195,25 @@ class QAbstractOAuth2(QAbstractOAuth):
       'authorizationCallbackReceived',
   )
 
-  #  A C++ QAbstractOAuth2 Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractOAuth2 Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractOAuth2'
-
-  #  The functions Qt calls itself that QAbstractOAuth2 is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'createAuthenticatedUrl': (
-          'QUrl QAbstractOAuth2::createAuthenticatedUrl(const QUrl &, '
-          'const QVariantMap &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QAbstractOAuth2 is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'createAuthenticatedUrl': (
+          ('_ZN15QAbstractOAuth222createAuthenticatedUrlERK4QUrlRK4QMapI7QS'
+           'tring8QVariantE',
+           ('address', 'value', 'QtCore:QUrl'),
+           (
+               ('address', 'value', 'QtCore:QUrl'),
+               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+           )),
+      ),
       'post': (
           ('_ZN15QAbstractOAuth24postERK4QUrlRK10QByteArray',
            ('address', 'address', 'QtNetwork:QNetworkReply'),
@@ -303,6 +288,48 @@ class QAbstractOAuth2(QAbstractOAuth):
     """
     #  QString QAbstractOAuth2::scope() const
     return self.uglySide.call('ritual_ZNK15QAbstractOAuth25scopeEv')
+
+  def grantedScopeTokens(self) -> QSet[QByteArray]:
+    """
+    Calls Qt's 'QSet<QByteArray> QAbstractOAuth2::grantedScopeTokens()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth2.html#grantedScopeTokens
+
+    Returns
+    -------
+
+    QSet[QByteArray]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QByteArray> QAbstractOAuth2::grantedScopeTokens() const
+    address = self.uglySide.call(
+        'ritual_ZNK15QAbstractOAuth218grantedScopeTokensEv',
+    )
+    from ..QtCore import QByteArray
+    return QSet[QByteArray]._cuteOwning(address)
+
+  def requestedScopeTokens(self) -> QSet[QByteArray]:
+    """
+    Calls Qt's 'QSet<QByteArray> QAbstractOAuth2::requestedScopeTokens()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth2.html#requestedScopeTokens
+
+    Returns
+    -------
+
+    QSet[QByteArray]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QByteArray> QAbstractOAuth2::requestedScopeTokens() const
+    address = self.uglySide.call(
+        'ritual_ZNK15QAbstractOAuth220requestedScopeTokensEv',
+    )
+    from ..QtCore import QByteArray
+    return QSet[QByteArray]._cuteOwning(address)
 
   def userAgent(self) -> str:
     """
@@ -536,6 +563,31 @@ class QAbstractOAuth2(QAbstractOAuth):
     #  void QAbstractOAuth2::setScope(const QString &scope)
     self.uglySide.call(
         'ritual_ZN15QAbstractOAuth28setScopeERK7QString', scope,
+    )
+
+  @overload(QSet[QByteArray])
+  def setRequestedScopeTokens(self, tokens: QSet[QByteArray]) -> None:
+    """
+    Calls Qt's 'void QAbstractOAuth2::setRequestedScopeTokens(const
+    QSet<QByteArray> &tokens)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth2.html#setRequestedScopeTokens
+
+    Parameters
+    ----------
+
+    tokens : QSet[QByteArray]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QAbstractOAuth2::setRequestedScopeTokens(const QSet<QByteArray>
+    #      &tokens)
+    self.uglySide.call(
+        'ritual_ZN15QAbstractOAuth223setRequestedScopeTokensERK4QSetI10QByt'
+        'eArrayE',
+        self._valueOf(tokens),
     )
 
   @overload(str)
@@ -965,10 +1017,15 @@ class QAbstractOAuth2(QAbstractOAuth):
     if parameters is None:
       from ..QtCore import QVariant
       parameters = QMap[str, QVariant]()
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN15QAbstractOAuth222createAuthenticatedUrlERK4QUrlRK4QMapI'
-        '7QString8QVariantE',
-        self._valueOf(url), self._valueOf(parameters),
+        '7QString8QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QAbstractOAuth222createAuthenticatedUrlERK4QUrlRK'
+          '4QMapI7QString8QVariantE')
+    address = self.uglySide.call(
+        ritual, self._valueOf(url), self._valueOf(parameters),
     )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
@@ -1010,9 +1067,14 @@ class QAbstractOAuth2(QAbstractOAuth):
     if parameters is None:
       from ..QtCore import QVariant
       parameters = QMap[str, QVariant]()
+    ritual = (
+        'ritual_ZN15QAbstractOAuth24headERK4QUrlRK4QMapI7QString8QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QAbstractOAuth24headERK4QUrlRK4QMapI7QString8QVar'
+          'iantE')
     address = self.uglySide.call(
-        'ritual_ZN15QAbstractOAuth24headERK4QUrlRK4QMapI7QString8QVariantE',
-        self._valueOf(url), self._valueOf(parameters),
+        ritual, self._valueOf(url), self._valueOf(parameters),
     )
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
@@ -1054,9 +1116,14 @@ class QAbstractOAuth2(QAbstractOAuth):
     if parameters is None:
       from ..QtCore import QVariant
       parameters = QMap[str, QVariant]()
+    ritual = (
+        'ritual_ZN15QAbstractOAuth23getERK4QUrlRK4QMapI7QString8QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QAbstractOAuth23getERK4QUrlRK4QMapI7QString8QVari'
+          'antE')
     address = self.uglySide.call(
-        'ritual_ZN15QAbstractOAuth23getERK4QUrlRK4QMapI7QString8QVariantE',
-        self._valueOf(url), self._valueOf(parameters),
+        ritual, self._valueOf(url), self._valueOf(parameters),
     )
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
@@ -1098,9 +1165,14 @@ class QAbstractOAuth2(QAbstractOAuth):
     if parameters is None:
       from ..QtCore import QVariant
       parameters = QMap[str, QVariant]()
+    ritual = (
+        'ritual_ZN15QAbstractOAuth24postERK4QUrlRK4QMapI7QString8QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QAbstractOAuth24postERK4QUrlRK4QMapI7QString8QVar'
+          'iantE')
     address = self.uglySide.call(
-        'ritual_ZN15QAbstractOAuth24postERK4QUrlRK4QMapI7QString8QVariantE',
-        self._valueOf(url), self._valueOf(parameters),
+        ritual, self._valueOf(url), self._valueOf(parameters),
     )
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
@@ -1219,9 +1291,14 @@ class QAbstractOAuth2(QAbstractOAuth):
     if parameters is None:
       from ..QtCore import QVariant
       parameters = QMap[str, QVariant]()
+    ritual = (
+        'ritual_ZN15QAbstractOAuth23putERK4QUrlRK4QMapI7QString8QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QAbstractOAuth23putERK4QUrlRK4QMapI7QString8QVari'
+          'antE')
     address = self.uglySide.call(
-        'ritual_ZN15QAbstractOAuth23putERK4QUrlRK4QMapI7QString8QVariantE',
-        self._valueOf(url), self._valueOf(parameters),
+        ritual, self._valueOf(url), self._valueOf(parameters),
     )
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
@@ -1341,10 +1418,15 @@ class QAbstractOAuth2(QAbstractOAuth):
     if parameters is None:
       from ..QtCore import QVariant
       parameters = QMap[str, QVariant]()
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN15QAbstractOAuth214deleteResourceERK4QUrlRK4QMapI7QString'
-        '8QVariantE',
-        self._valueOf(url), self._valueOf(parameters),
+        '8QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QAbstractOAuth214deleteResourceERK4QUrlRK4QMapI7Q'
+          'String8QVariantE')
+    address = self.uglySide.call(
+        ritual, self._valueOf(url), self._valueOf(parameters),
     )
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
@@ -1447,6 +1529,56 @@ class QAbstractOAuth2(QAbstractOAuth):
     #  void QAbstractOAuth2::scopeChanged(const QString &scope)
     self.uglySide.call(
         'ritual_ZN15QAbstractOAuth212scopeChangedERK7QString', scope,
+    )
+
+  @overload(QSet[QByteArray])
+  def grantedScopeTokensChanged(self, tokens: QSet[QByteArray]) -> None:
+    """
+    Calls Qt's 'void QAbstractOAuth2::grantedScopeTokensChanged(const
+    QSet<QByteArray> &tokens)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth2.html#grantedScopeTokensChanged
+
+    Parameters
+    ----------
+
+    tokens : QSet[QByteArray]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QAbstractOAuth2::grantedScopeTokensChanged(const QSet<QByteArray>
+    #      &tokens)
+    self.uglySide.call(
+        'ritual_ZN15QAbstractOAuth225grantedScopeTokensChangedERK4QSetI10QB'
+        'yteArrayE',
+        self._valueOf(tokens),
+    )
+
+  @overload(QSet[QByteArray])
+  def requestedScopeTokensChanged(self, tokens: QSet[QByteArray]) -> None:
+    """
+    Calls Qt's 'void QAbstractOAuth2::requestedScopeTokensChanged(const
+    QSet<QByteArray> &tokens)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth2.html#requestedScopeTokensChanged
+
+    Parameters
+    ----------
+
+    tokens : QSet[QByteArray]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QAbstractOAuth2::requestedScopeTokensChanged(const
+    #      QSet<QByteArray> &tokens)
+    self.uglySide.call(
+        'ritual_ZN15QAbstractOAuth227requestedScopeTokensChangedERK4QSetI10'
+        'QByteArrayE',
+        self._valueOf(tokens),
     )
 
   @overload(str)
@@ -1842,54 +1974,6 @@ class QAbstractOAuth2(QAbstractOAuth):
     return QAbstractOAuth2Private._cuteAt(address)
 
   @staticmethod
-  def grantedScopeTokens(*__, **_) -> Never:
-    """
-    Qt's 'QSet<QByteArray> QAbstractOAuth2::grantedScopeTokens() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractOAuth2.grantedScopeTokens' has no cute function yet. "
-        "Qt's 'QSet<QByteArray> QAbstractOAuth2::grantedScopeTokens() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def grantedScopeTokensChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractOAuth2::grantedScopeTokensChanged(const
-    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractOAuth2.grantedScopeTokensChanged' has no cute function "
-        "yet. Qt's 'void QAbstractOAuth2::grantedScopeTokensChanged(const "
-        "QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no "
-        "cute class yet.")
-
-  @staticmethod
-  def requestedScopeTokens(*__, **_) -> Never:
-    """
-    Qt's 'QSet<QByteArray> QAbstractOAuth2::requestedScopeTokens() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractOAuth2.requestedScopeTokens' has no cute function yet. "
-        "Qt's 'QSet<QByteArray> QAbstractOAuth2::requestedScopeTokens() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def requestedScopeTokensChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractOAuth2::requestedScopeTokensChanged(const
-    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractOAuth2.requestedScopeTokensChanged' has no cute function "
-        "yet. Qt's 'void QAbstractOAuth2::requestedScopeTokensChanged(const "
-        "QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no "
-        "cute class yet.")
-
-  @staticmethod
   def setNetworkRequestModifier(*__, **_) -> Never:
     """
     Qt's 'QAbstractOAuth2::setNetworkRequestModifier': a template: a pattern
@@ -1899,16 +1983,3 @@ class QAbstractOAuth2(QAbstractOAuth):
         "'QAbstractOAuth2.setNetworkRequestModifier' has no cute function "
         "yet. Qt's 'QAbstractOAuth2::setNetworkRequestModifier': a "
         "template: a pattern and no single function.")
-
-  @staticmethod
-  def setRequestedScopeTokens(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractOAuth2::setRequestedScopeTokens(const
-    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractOAuth2.setRequestedScopeTokens' has no cute function "
-        "yet. Qt's 'void QAbstractOAuth2::setRequestedScopeTokens(const "
-        "QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no "
-        "cute class yet.")

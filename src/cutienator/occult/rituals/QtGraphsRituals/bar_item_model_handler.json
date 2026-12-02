@@ -23,6 +23,7 @@
     "ritual_take_BarItemModelHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_BarItemModelHandler": ["address"],
     "ritual_get_19BarItemModelHandler7m_proxy": ["address", "address"],
     "ritual_set_19BarItemModelHandler7m_proxy": [
       "nothing", "address", "address"

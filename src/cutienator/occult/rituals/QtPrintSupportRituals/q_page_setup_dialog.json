@@ -29,6 +29,7 @@
     "ritual_ZN16QPageSetupDialog4doneEi": ["nothing", "address", "int"],
     "ritual_ZN16QPageSetupDialog7printerEv": ["address", "address"],
     "ritual_take_QPageSetupDialog": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPageSetupDialog": ["address"],
     "ritual_own_ZN16QPageSetupDialog4execEv": ["int", "address"],
     "ritual_own_ZN16QPageSetupDialog4doneEi": ["nothing", "address", "int"]
   }

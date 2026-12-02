@@ -54,6 +54,7 @@
     "ritual_ZN14QScreenCapture6d_funcEv": ["address", "address"],
     "ritual_ZNK14QScreenCapture6d_funcEv": ["address", "address"],
     "ritual_take_QScreenCapture": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QScreenCapture": ["address"],
     "ritual_drop_QScreenCapture__std_optional_qreal": ["nothing", "address"]
   }
 }

@@ -84,6 +84,7 @@
     "ritual_take_QGeoTiledMappingManagerEngine": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGeoTiledMappingManagerEngine": ["address"],
     "ritual_own_ZN29QGeoTiledMappingManagerEngine9createMapEv": [
       "address", "address"
     ],

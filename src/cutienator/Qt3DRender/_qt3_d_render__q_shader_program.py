@@ -14,6 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -130,6 +131,19 @@ class QShaderProgram(Qt3DCore.QNode):
     Ready = Kee[int](1)
     Error = Kee[int](2)
 
+  #  Qt's 'QSet<Qt3DRender::QShaderProgram::ShaderType>': the set of
+  #  Qt3DRender::QShaderProgram::ShaderType, which 'QSet[ShaderType]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  Qt3DRender::QShaderProgram::ShaderType.
+  QSet.createKind(
+      ShaderType, 'enum',
+      make='ritual_qset_make_Qt3DRender__QShaderProgram__ShaderType',
+      add='ritual_qset_add_Qt3DRender__QShaderProgram__ShaderType',
+      size='ritual_qset_size_Qt3DRender__QShaderProgram__ShaderType',
+      at='ritual_qset_at_Qt3DRender__QShaderProgram__ShaderType',
+      drop='ritual_qset_drop_Qt3DRender__QShaderProgram__ShaderType',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,8 +239,8 @@ class QShaderProgram(Qt3DCore.QNode):
       'statusChanged', 'formatChanged',
   )
 
-  #  A C++ Qt3DRender::QShaderProgram Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ Qt3DRender::QShaderProgram Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_QShaderProgram'
 

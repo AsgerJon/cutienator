@@ -75,31 +75,10 @@ class QPlatformSessionManager(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformSessionManager'
 
-  #  A C++ QPlatformSessionManager Python makes is of a C++ class of ours, in
+  #  A C++ QPlatformSessionManager Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlatformSessionManager'
-
-  #  The functions Qt calls itself that QPlatformSessionManager is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'setRestartCommand': (
-          'void QPlatformSessionManager::setRestartCommand(const '
-          'QStringList &)',
-      ),
-      'restartCommand': (
-          'QStringList QPlatformSessionManager::restartCommand() const',
-      ),
-      'setDiscardCommand': (
-          'void QPlatformSessionManager::setDiscardCommand(const '
-          'QStringList &)',
-      ),
-      'discardCommand': (
-          'QStringList QPlatformSessionManager::discardCommand() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QPlatformSessionManager is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
@@ -149,12 +128,45 @@ class QPlatformSessionManager(CuteMixin, metaclass=MetaCute):
            ('int', 'enum', 'QtGui:QSessionManager.RestartHint'),
            ()),
       ),
+      'setRestartCommand': (
+          ('_ZN23QPlatformSessionManager17setRestartCommandERK5QListI7QStri'
+           'ngE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|text'),
+           )),
+      ),
+      'restartCommand': (
+          ('_ZNK23QPlatformSessionManager14restartCommandEv',
+           ('address', 'list', 'QList|text'),
+           ()),
+      ),
+      'setDiscardCommand': (
+          ('_ZN23QPlatformSessionManager17setDiscardCommandERK5QListI7QStri'
+           'ngE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|text'),
+           )),
+      ),
+      'discardCommand': (
+          ('_ZNK23QPlatformSessionManager14discardCommandEv',
+           ('address', 'list', 'QList|text'),
+           ()),
+      ),
       'setManagerProperty': (
           ('_ZN23QPlatformSessionManager18setManagerPropertyERK7QStringS2_',
            ('nothing', 'nothing', ''),
            (
                ('address', 'text', ''),
                ('address', 'text', ''),
+           )),
+          ('_ZN23QPlatformSessionManager18setManagerPropertyERK7QStringRK5Q'
+           'ListIS0_E',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'text', ''),
+               ('address', 'list', 'QList|text'),
            )),
       ),
       'isPhase2': (
@@ -328,9 +340,10 @@ class QPlatformSessionManager(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QPlatformSessionManager::restartCommand() const
-    address = self.uglySide.call(
-        'ritual_ZNK23QPlatformSessionManager14restartCommandEv',
-    )
+    ritual = 'ritual_ZNK23QPlatformSessionManager14restartCommandEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK23QPlatformSessionManager14restartCommandEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   def discardCommand(self) -> QStringList:
@@ -347,9 +360,10 @@ class QPlatformSessionManager(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QPlatformSessionManager::discardCommand() const
-    address = self.uglySide.call(
-        'ritual_ZNK23QPlatformSessionManager14discardCommandEv',
-    )
+    ritual = 'ritual_ZNK23QPlatformSessionManager14discardCommandEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK23QPlatformSessionManager14discardCommandEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   def isPhase2(self) -> bool:
@@ -493,11 +507,14 @@ class QPlatformSessionManager(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlatformSessionManager::setRestartCommand(const QStringList
     #      &command)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN23QPlatformSessionManager17setRestartCommandERK5QListI7QS'
-        'tringE',
-        self._valueOf(command),
-    )
+        'tringE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN23QPlatformSessionManager17setRestartCommandERK5QLi'
+          'stI7QStringE')
+    self.uglySide.call(ritual, self._valueOf(command))
 
   @overload(QStringList)
   def setDiscardCommand(self, command: QStringList) -> None:
@@ -518,11 +535,14 @@ class QPlatformSessionManager(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlatformSessionManager::setDiscardCommand(const QStringList
     #      &command)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN23QPlatformSessionManager17setDiscardCommandERK5QListI7QS'
-        'tringE',
-        self._valueOf(command),
-    )
+        'tringE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN23QPlatformSessionManager17setDiscardCommandERK5QLi'
+          'stI7QStringE')
+    self.uglySide.call(ritual, self._valueOf(command))
 
   @overload(str, str)
   def setManagerProperty(self, name: str, value: str) -> None:
@@ -575,11 +595,14 @@ class QPlatformSessionManager(CuteMixin, metaclass=MetaCute):
     """
     #  void QPlatformSessionManager::setManagerProperty(const QString &name,
     #      const QStringList &value)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN23QPlatformSessionManager18setManagerPropertyERK7QStringR'
-        'K5QListIS0_E',
-        name, self._valueOf(value),
-    )
+        'K5QListIS0_E')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN23QPlatformSessionManager18setManagerPropertyERK7QS'
+          'tringRK5QListIS0_E')
+    self.uglySide.call(ritual, name, self._valueOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

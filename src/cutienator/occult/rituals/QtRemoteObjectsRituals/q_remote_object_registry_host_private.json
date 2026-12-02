@@ -25,6 +25,9 @@
     ],
     "ritual_set_32QRemoteObjectRegistryHostPrivate14registrySource": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK32QRemoteObjectRegistryHostPrivate21remoteObjectAddressesEv": [
+      "address", "address"
     ]
   }
 }

@@ -27,6 +27,7 @@
     "ritual_take_QtWayland_IviSurfaceIntegration": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtWayland_IviSurfaceIntegration": ["address"],
     "ritual_get_9QtWayland21IviSurfaceIntegration6m_item": [
       "address", "address"
     ],

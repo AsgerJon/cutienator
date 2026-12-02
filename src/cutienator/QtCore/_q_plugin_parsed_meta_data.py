@@ -21,11 +21,11 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QtPluginMetaDataKeys
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
-  from . import QByteArrayView, QCborMap, QJsonObject, QPluginMetaData
+  from . import QByteArrayView, QCborMap, QCborValue, QJsonObject
+  from . import QPluginMetaData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,18 +47,15 @@ class QPluginParsedMetaData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPluginParsedMetaData that has a ritual and that
-  Python can call so far, 6 names in all: 'setError', 'isError',
-  'errorString', 'parse', 'toJson', 'toCbor'. It can be made from Python, in
-  3 ways; see '__init__'. The data members of Qt's QPluginParsedMetaData that
-  Python can read are attributes, 1 in all: 'data'; see the section
-  'NAMESPACE'.
+  Python can call so far, 7 names in all: 'setError', 'isError',
+  'errorString', 'parse', 'toJson', 'toCbor', 'value'. It can be made from
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QPluginParsedMetaData that Python can read are attributes, 1 in all:
+  'data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QCborValue QPluginParsedMetaData::value(QtPluginMetaDataKeys k)
-    const': names the enum 'QtPluginMetaDataKeys', whose class cannot be
-    named here.
   - Qt's 'QPluginParsedMetaData::~QPluginParsedMetaData()': the destructor:
     Python removes its C++ QPluginParsedMetaData by it, and has no other use
     for it.
@@ -81,9 +78,6 @@ class QPluginParsedMetaData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPluginParsedMetaData back gives a copy the ritual
     made for Python, in a new cute QPluginParsedMetaData.
-  - Each name of Qt's QPluginParsedMetaData that has no cute function yet,
-    'value', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,6 +198,34 @@ class QPluginParsedMetaData(CuteMixin, metaclass=MetaCute):
     )
     from . import QCborMap
     return QCborMap._cuteOwning(address)
+
+  @overload(QtPluginMetaDataKeys)
+  def value(self, k: QtPluginMetaDataKeys) -> QCborValue:
+    """
+    Calls Qt's 'QCborValue QPluginParsedMetaData::value(QtPluginMetaDataKeys
+    k) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpluginparsedmetadata.html#value
+
+    Parameters
+    ----------
+
+    k : QtPluginMetaDataKeys
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QCborValue
+      A new cute QCborValue around the copy Qt gave back. Python owns it.
+    """
+    #  QCborValue QPluginParsedMetaData::value(QtPluginMetaDataKeys k) const
+    address = self.uglySide.call(
+        'ritual_ZNK21QPluginParsedMetaData5valueE20QtPluginMetaDataKeys',
+        k.value,
+    )
+    from . import QCborValue
+    return QCborValue._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,16 +389,3 @@ class QPluginParsedMetaData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN21QPluginParsedMetaData5parseE15QPluginMetaData',
         self._valueOf(metaData),
     )
-
-  @staticmethod
-  def value(*__, **_) -> Never:
-    """
-    Qt's 'QCborValue QPluginParsedMetaData::value(QtPluginMetaDataKeys k)
-    const': names the enum 'QtPluginMetaDataKeys', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'QPluginParsedMetaData.value' has no cute function yet. Qt's "
-        "'QCborValue QPluginParsedMetaData::value(QtPluginMetaDataKeys k) "
-        "const': names the enum 'QtPluginMetaDataKeys', whose class cannot "
-        "be named here.")

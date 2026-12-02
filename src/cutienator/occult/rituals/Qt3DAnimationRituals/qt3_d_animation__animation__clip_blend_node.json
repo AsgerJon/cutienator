@@ -61,6 +61,9 @@
     ],
     "ritual_set_13Qt3DAnimation9Animation13ClipBlendNode13m_animatorIds": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation13ClipBlendNodeC1ENS1_9BlendTypeE": [
+      "address", "int"
     ]
   }
 }

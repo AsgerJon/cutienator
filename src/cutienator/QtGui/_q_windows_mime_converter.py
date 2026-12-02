@@ -63,8 +63,8 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
   ------------------
 
   3 of the 11 functions Qt declares: 2 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -117,8 +117,8 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWindowsMimeConverter'
 
-  #  A C++ QWindowsMimeConverter Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QWindowsMimeConverter Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWindowsMimeConverter'
 
@@ -250,14 +250,14 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QWindowsMimeConverter::QWindowsMimeConverter()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    abstract, so C++ cannot make one, and the Cute++ class does not fill in
+    every function it leaves open.
     """
     raise NotImplementedError(
         "'QWindowsMimeConverter.__init__' has no cute function yet. Qt's "
         "'QWindowsMimeConverter::QWindowsMimeConverter()': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+        "abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

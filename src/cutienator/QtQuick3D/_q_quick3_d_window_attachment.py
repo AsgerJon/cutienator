@@ -21,10 +21,10 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject
   from ..QtQuick import QQuickWindow
@@ -57,15 +57,17 @@ class QQuick3DWindowAttachment(QObject):
   -----------
 
   Every function of Qt's QQuick3DWindowAttachment that has a ritual and that
-  Python can call so far, 15 names in all: 'metaObject', 'tr', 'preSync',
-  'cleanupResources', 'requestUpdate', 'evaluateEol', 'window', 'rootNode',
-  'registerSceneManager', 'unregisterSceneManager', 'queueForCleanup',
-  'releaseCachedResources', 'renderContextInterfaceChanged',
-  'onReleaseCachedResources', 'onInvalidated'. It can be made from Python, in
-  1 way; see '__init__'. The data members of Qt's QQuick3DWindowAttachment
-  that Python can read are attributes, 5 in all: 'm_rootNode',
-  'sceneManagers', 'sceneManagerCleanupQueue', 'pendingResourceCleanupQueue',
-  'pendingLayerCleanupQueue'; see the section 'NAMESPACE'.
+  Python can call so far, 16 names in all: 'metaObject', 'tr', 'preSync',
+  'cleanupResources', 'synchronize', 'requestUpdate', 'evaluateEol',
+  'window', 'rootNode', 'registerSceneManager', 'unregisterSceneManager',
+  'queueForCleanup', 'releaseCachedResources',
+  'renderContextInterfaceChanged', 'onReleaseCachedResources',
+  'onInvalidated'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuick3DWindowAttachment that Python can read are
+  attributes, 6 in all: 'm_rootNode', 'sceneManagers',
+  'sceneManagerCleanupQueue', 'pendingResourceCleanupQueue',
+  'resourceCleanupQueue', 'pendingLayerCleanupQueue'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,10 +78,6 @@ class QQuick3DWindowAttachment(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DWindowAttachment::~QQuick3DWindowAttachment()': the
     destructor: Python never removes a C++ QQuick3DWindowAttachment.
-  - Qt's 'SyncResult
-    QQuick3DWindowAttachment::synchronize(QSet<QSSGRenderGraphObject *>
-    &resourceLoaders)': names 'QSet<QSSGRenderGraphObject *>', which has no
-    cute class yet.
   - Qt's 'const std::shared_ptr<QSSGRenderContextInterface>
     &QQuick3DWindowAttachment::rci() const': gives
     'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
@@ -109,8 +107,8 @@ class QQuick3DWindowAttachment(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DWindowAttachment that has no cute function yet,
-    'rci', 'setRci', 'synchronize', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'rci', 'setRci', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuick3DWindowAttachment, each a class in
@@ -188,8 +186,8 @@ class QQuick3DWindowAttachment(QObject):
       'releaseCachedResources', 'renderContextInterfaceChanged',
   )
 
-  #  A C++ QQuick3DWindowAttachment Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuick3DWindowAttachment Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuick3DWindowAttachment'
 
@@ -207,6 +205,7 @@ class QQuick3DWindowAttachment(QObject):
   sceneManagers = Field()
   sceneManagerCleanupQueue = Field()
   pendingResourceCleanupQueue = Field()
+  resourceCleanupQueue = Field()
   pendingLayerCleanupQueue = Field()
 
   #  Virtual Variables
@@ -278,6 +277,22 @@ class QQuick3DWindowAttachment(QObject):
     )
     from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
     return QList[QSSGRenderGraphObject]._cuteInside(address, self)
+
+  @resourceCleanupQueue.GET
+  def _getResourceCleanupQueue(self) -> QSet[QSSGRenderGraphObject]:
+    """
+    Reads Qt's data member 'QSet<QSSGRenderGraphObject *>
+    QQuick3DWindowAttachment::resourceCleanupQueue' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DWindowAttachment. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QSSGRenderGraphObject *>
+    #      QQuick3DWindowAttachment::resourceCleanupQueue
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DWindowAttachment20resourceCleanupQueue',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+    return QSet[QSSGRenderGraphObject]._cuteInside(address, self)
 
   @pendingLayerCleanupQueue.GET
   def _getPendingLayerCleanupQueue(self) -> QList[QSSGRenderLayer]:
@@ -447,6 +462,29 @@ class QQuick3DWindowAttachment(QObject):
         self._valueOf(value),
     )
 
+  @resourceCleanupQueue.SET
+  def _setResourceCleanupQueue(
+      self,
+      value: QSet[QSSGRenderGraphObject],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<QSSGRenderGraphObject *>
+    QQuick3DWindowAttachment::resourceCleanupQueue'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
+    if isinstance(value, (list, tuple)):
+      value = QSet[QSSGRenderGraphObject](value)
+    if not isinstance(value, QSet[QSSGRenderGraphObject]):
+      raise TypeException(
+          'resourceCleanupQueue', value, QSet[QSSGRenderGraphObject])
+    #  writes the data member QSet<QSSGRenderGraphObject *>
+    #      QQuick3DWindowAttachment::resourceCleanupQueue
+    self.uglySide.call(
+        'ritual_set_24QQuick3DWindowAttachment20resourceCleanupQueue',
+        self._valueOf(value),
+    )
+
   @pendingLayerCleanupQueue.SET
   def _setPendingLayerCleanupQueue(
       self,
@@ -548,6 +586,42 @@ class QQuick3DWindowAttachment(QObject):
     self.uglySide.call(
         'ritual_ZN24QQuick3DWindowAttachment16cleanupResourcesEv',
     )
+
+  @overload(QSet[QSSGRenderGraphObject])
+  def synchronize(
+      self,
+      resourceLoaders: QSet[QSSGRenderGraphObject],
+  ) -> Tuple[int, QSet[QSSGRenderGraphObject]]:
+    """
+    Calls Qt's 'SyncResult
+    QQuick3DWindowAttachment::synchronize(QSet<QSSGRenderGraphObject *>
+    &resourceLoaders)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dwindowattachment.html#synchronize
+
+    Parameters
+    ----------
+
+    resourceLoaders : QSet[QSSGRenderGraphObject]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[int, QSet[QSSGRenderGraphObject]]
+      What Qt gave back. Then what Qt left in 'resourceLoaders'.
+    """
+    #  SyncResult
+    #      QQuick3DWindowAttachment::synchronize(QSet<QSSGRenderGraphObject
+    #      *> &resourceLoaders)
+    given = self.uglySide.call(
+        'ritual_ZN24QQuick3DWindowAttachment11synchronizeER4QSetIP21QSSGRen'
+        'derGraphObjectE',
+        self._valueOf(resourceLoaders),
+    )
+    return given, resourceLoaders
 
   def requestUpdate(self) -> None:
     """
@@ -773,18 +847,3 @@ class QQuick3DWindowAttachment(QObject):
         "std::shared_ptr<QSSGRenderContextInterface> &rciptr)': names "
         "'std::shared_ptr<QSSGRenderContextInterface>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def synchronize(*__, **_) -> Never:
-    """
-    Qt's 'SyncResult
-    QQuick3DWindowAttachment::synchronize(QSet<QSSGRenderGraphObject *>
-    &resourceLoaders)': names 'QSet<QSSGRenderGraphObject *>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DWindowAttachment.synchronize' has no cute function yet. "
-        "Qt's 'SyncResult "
-        "QQuick3DWindowAttachment::synchronize(QSet<QSSGRenderGraphObject "
-        "*> &resourceLoaders)': names 'QSet<QSSGRenderGraphObject *>', "
-        "which has no cute class yet.")

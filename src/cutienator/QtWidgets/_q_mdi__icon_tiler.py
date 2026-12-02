@@ -17,8 +17,20 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QMdi
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from ..QtCore import QRect
+  from . import QWidget
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRect = WAIT['QRect']
+  QWidget = WAIT['QWidget']
 
 
 class IconTiler(QMdi.Rearranger):
@@ -37,15 +49,12 @@ class IconTiler(QMdi.Rearranger):
   -----------
 
   Every function of Qt's QMdi::IconTiler that has a ritual and that Python
-  can call so far, 1 name in all: 'type'. It can be made from Python, in 2
-  ways; see '__init__'.
+  can call so far, 2 names in all: 'rearrange', 'type'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QMdi::IconTiler::rearrange(QList<QWidget *> &widgets, const
-    QRect &domain) const': names 'QList<QWidget *>', which has no cute class
-    yet.
   - Qt's 'QMdi::IconTiler::~IconTiler()': the destructor: Python removes its
     C++ QMdi::IconTiler by it, and has no other use for it.
 
@@ -192,3 +201,41 @@ class IconTiler(QMdi.Rearranger):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[QWidget], QRect)
+  def rearrange(
+      self,
+      widgets: QList[QWidget],
+      domain: QRect,
+  ) -> QList[QWidget]:
+    """
+    Calls Qt's 'void QMdi::IconTiler::rearrange(QList<QWidget *> &widgets,
+    const QRect &domain) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmdi-icontiler.html#rearrange
+
+    Parameters
+    ----------
+
+    widgets : QList[QWidget]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    domain : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    Returns
+    -------
+
+    QList[QWidget]
+      What Qt left in 'widgets', in that order.
+    """
+    #  void QMdi::IconTiler::rearrange(QList<QWidget *> &widgets, const QRect
+    #      &domain) const
+    ritual = 'ritual_ZNK4QMdi9IconTiler9rearrangeER5QListIP7QWidgetERK5QRect'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK4QMdi9IconTiler9rearrangeER5QListIP7QWidgetERK5QRe'
+          'ct')
+    self.uglySide.call(ritual, self._valueOf(widgets), self._valueOf(domain))
+    return widgets

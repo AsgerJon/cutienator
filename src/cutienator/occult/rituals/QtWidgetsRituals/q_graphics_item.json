@@ -584,6 +584,11 @@
     ],
     "ritual_own_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant": [
       "nothing", "address", "int", "address"
-    ]
+    ],
+    "ritual_qset_make_QGraphicsItem_ptr": ["address"],
+    "ritual_qset_add_QGraphicsItem_ptr": ["nothing", "address", "address"],
+    "ritual_qset_size_QGraphicsItem_ptr": ["long long", "address"],
+    "ritual_qset_at_QGraphicsItem_ptr": ["address", "address", "long long"],
+    "ritual_qset_drop_QGraphicsItem_ptr": ["nothing", "address"]
   }
 }

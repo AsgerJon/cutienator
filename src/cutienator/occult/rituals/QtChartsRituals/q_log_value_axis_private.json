@@ -47,6 +47,7 @@
     "ritual_take_QLogValueAxisPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QLogValueAxisPrivate": ["address"],
     "ritual_own_ZN20QLogValueAxisPrivate18initializeGraphicsEP13QGraphicsItem": [
       "nothing", "address", "address"
     ],

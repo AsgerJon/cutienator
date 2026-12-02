@@ -205,6 +205,68 @@ inline void QFutureInterfaceBasePrivate::setState(QFutureInterfaceBase::State ne
 {
     state.storeRelaxed(newState);
 }
+
+//  from src/corelib/thread/qfutureinterface.cpp, line 107, as local:qfutureinterface.cpp:switch_from_to
+static inline int switch_from_to(QAtomicInt &a, int from, int to)
+{
+    const auto adjusted = [&](int old) { return (old & ~from) | to; };
+    int value = a.loadRelaxed();
+    while (!a.testAndSetRelaxed(value, adjusted(value), value))
+        qYieldCpu();
+    return value;
+}
+
+//  from src/corelib/thread/qfutureinterface.cpp, line 116, as _ZN27QFutureInterfaceBasePrivate10cancelImplEN20QFutureInterfaceBase10CancelModeE6QFlagsINS_12CancelOptionEE
+inline void QFutureInterfaceBasePrivate::cancelImpl(QFutureInterfaceBase::CancelMode mode,
+                                             CancelOptions options)
+{
+    QMutexLocker locker(&m_mutex);
+
+    const auto oldState = state.loadRelaxed();
+
+    switch (mode) {
+    case QFutureInterfaceBase::CancelMode::CancelAndFinish:
+        if ((oldState & QFutureInterfaceBase::Finished)
+            && (oldState & QFutureInterfaceBase::Canceled)) {
+            return;
+        }
+        switch_from_to(state, suspendingOrSuspended | QFutureInterfaceBase::Running,
+                       QFutureInterfaceBase::Canceled | QFutureInterfaceBase::Finished);
+        break;
+    case QFutureInterfaceBase::CancelMode::CancelOnly:
+        if (oldState & QFutureInterfaceBase::Canceled)
+            return;
+        switch_from_to(state, suspendingOrSuspended, QFutureInterfaceBase::Canceled);
+        break;
+    }
+
+    if (options & CancelOption::CancelContinuations) {
+        // Cancel the continuations chain
+        QMutexLocker continuationLocker(&continuationMutex);
+        QFutureInterfaceBasePrivate *next = continuationData;
+        while (next) {
+            QMutexLocker nextLocker(&next->continuationMutex);
+            if (next->continuationType == QFutureInterfaceBase::ContinuationType::Then) {
+                next->continuationState = QFutureInterfaceBasePrivate::Canceled;
+                next = next->continuationData;
+            } else {
+                break;
+            }
+        }
+    }
+
+    waitCondition.wakeAll();
+    pausedWaitCondition.wakeAll();
+
+    if (!(oldState & QFutureInterfaceBase::Canceled))
+        sendCallOut(QFutureCallOutEvent(QFutureCallOutEvent::Canceled));
+    if (mode == QFutureInterfaceBase::CancelMode::CancelAndFinish
+        && !(oldState & QFutureInterfaceBase::Finished)) {
+        sendCallOut(QFutureCallOutEvent(QFutureCallOutEvent::Finished));
+    }
+
+    isValid = false;
+}
 //  -----------------------------------------------------------------------
 
 //  QFutureInterfaceBasePrivate::QFutureInterfaceBasePrivate(QFutureInterface

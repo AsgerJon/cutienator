@@ -83,6 +83,7 @@
     "ritual_take_DeclarativePercentBarSeries": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_DeclarativePercentBarSeries": ["address"],
     "ritual_own_ZN27DeclarativePercentBarSeries10classBeginEv": [
       "nothing", "address"
     ],

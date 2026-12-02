@@ -116,6 +116,7 @@
     "ritual_take_qdesigner_internal_QLayoutSupport": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_QLayoutSupport": ["address"],
     "ritual_own_ZNK18qdesigner_internal14QLayoutSupport12currentIndexEv": [
       "int", "address"
     ],
@@ -166,6 +167,9 @@
     ],
     "ritual_ZN18qdesigner_internal14QLayoutSupportC1EP28QDesignerFormWindowInterfaceP7QWidgetPNS_12LayoutHelperEP7QObject": [
       "address", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK18qdesigner_internal14QLayoutSupport7widgetsEP7QLayout": [
+      "address", "address", "address"
     ]
   }
 }

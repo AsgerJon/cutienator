@@ -37,6 +37,7 @@
     ],
     "ritual_take_QtBluetoothPrivate_OrgFreedesktopDBusPropertiesAdaptor": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QtBluetoothPrivate_OrgFreedesktopDBusPropertiesAdaptor": ["address"]
   }
 }

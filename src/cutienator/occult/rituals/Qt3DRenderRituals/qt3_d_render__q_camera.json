@@ -182,6 +182,7 @@
     "ritual_ZN10Qt3DRender7QCameraC1ERNS_14QCameraPrivateEPN8Qt3DCore5QNodeE": [
       "address", "address", "address"
     ],
-    "ritual_take_Qt3DRender_QCamera": ["bool", "address", "chars", "address"]
+    "ritual_take_Qt3DRender_QCamera": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Qt3DRender_QCamera": ["address"]
   }
 }

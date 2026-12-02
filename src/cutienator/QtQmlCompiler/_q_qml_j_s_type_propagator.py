@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from ..QtQml import QSOperator, QV4
 from . import QQmlJSCompilePass, QQmlJSTypeResolver
 
@@ -412,9 +412,9 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
 
     No function of Qt's QQmlJSTypePropagator::PassState yet. It can be made
     from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QQmlJSTypePropagator::PassState that Python can read are attributes, 3 in
-    all: 'skipInstructionsUntilNextJumpTarget', 'needsMorePasses',
-    'instructionHasError'; see the section 'NAMESPACE'.
+    QQmlJSTypePropagator::PassState that Python can read are attributes, 4 in
+    all: 'jumpTargets', 'skipInstructionsUntilNextJumpTarget',
+    'needsMorePasses', 'instructionHasError'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -466,6 +466,7 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
     #  so a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    jumpTargets = Field()
     skipInstructionsUntilNextJumpTarget = Field()
     needsMorePasses = Field()
     instructionHasError = Field()
@@ -475,6 +476,22 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @jumpTargets.GET
+    def _getJumpTargets(self) -> QSet[int]:
+      """
+      Reads Qt's data member 'QSet<int>
+      QQmlJSTypePropagator::PassState::jumpTargets' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQmlJSTypePropagator::PassState. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QSet<int>
+      #      QQmlJSTypePropagator::PassState::jumpTargets
+      address = self.uglySide.call(
+          'ritual_get_20QQmlJSTypePropagator9PassState11jumpTargets',
+      )
+      return QSet[int]._cuteInside(address, self)
 
     @skipInstructionsUntilNextJumpTarget.GET
     def _getSkipInstructionsUntilNextJumpTarget(self) -> bool:
@@ -516,6 +533,24 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @jumpTargets.SET
+    def _setJumpTargets(self, value: QSet[int]) -> None:
+      """
+      Writes Qt's data member 'QSet<int>
+      QQmlJSTypePropagator::PassState::jumpTargets'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QSet[int](value)
+      if not isinstance(value, QSet[int]):
+        raise TypeException('jumpTargets', value, QSet[int])
+      #  writes the data member QSet<int>
+      #      QQmlJSTypePropagator::PassState::jumpTargets
+      self.uglySide.call(
+          'ritual_set_20QQmlJSTypePropagator9PassState11jumpTargets',
+          self._valueOf(value),
+      )
 
     @skipInstructionsUntilNextJumpTarget.SET
     def _setSkipInstructionsUntilNextJumpTarget(self, value: bool) -> None:
@@ -688,8 +723,8 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlJSTypePropagator'
 
-  #  A C++ QQmlJSTypePropagator Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQmlJSTypePropagator Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlJSTypePropagator'
 
@@ -707,10 +742,6 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
           'bool '
           'QQmlJSTypePropagator::isCallingProperty(QQmlJSScope::ConstPtr, '
           'const QString &) const',
-      ),
-      'propagateCall': (
-          'void QQmlJSTypePropagator::propagateCall(const '
-          'QList<QQmlJSMetaMethod> &, int, int, QQmlJSRegisterContent)',
       ),
   }
 
@@ -772,6 +803,17 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
            ('nothing', 'nothing', ''),
            (
                ('int', 'number', ''),
+           )),
+      ),
+      'propagateCall': (
+          ('_ZN20QQmlJSTypePropagator13propagateCallERK5QListI16QQmlJSMetaM'
+           'ethodEii21QQmlJSRegisterContent',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtQmlCompiler:QQmlJSMetaMethod'),
+               ('int', 'number', ''),
+               ('int', 'number', ''),
+               ('address', 'value', 'QtQmlCompiler:QQmlJSRegisterContent'),
            )),
       ),
       'propagateTranslationMethod_SAcheck': (
@@ -4350,10 +4392,15 @@ class QQmlJSTypePropagator(QQmlJSCompilePass):
     """
     #  void QQmlJSTypePropagator::propagateCall(const QList<QQmlJSMetaMethod>
     #      &methods, int argc, int argv, QQmlJSRegisterContent scope)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN20QQmlJSTypePropagator13propagateCallERK5QListI16QQmlJSMe'
-        'taMethodEii21QQmlJSRegisterContent',
-        self._valueOf(methods), argc, argv, self._valueOf(scope),
+        'taMethodEii21QQmlJSRegisterContent')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QQmlJSTypePropagator13propagateCallERK5QListI16QQ'
+          'mlJSMetaMethodEii21QQmlJSRegisterContent')
+    self.uglySide.call(
+        ritual, self._valueOf(methods), argc, argv, self._valueOf(scope),
     )
 
   @overload(str)

@@ -46,6 +46,77 @@
 #  include <algorithm>
 #  include <vector>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/qfilesystemwatcher.h>
+#include <QtCore/private/qfilesystemwatcher_win_p.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qfileinfo.h>
+#include <QtCore/qstringlist.h>
+#include <QtCore/qset.h>
+#include <QtCore/qscopeguard.h>
+#include <QtCore/qdatetime.h>
+#include <QtCore/qdir.h>
+#include <QtCore/qtextstream.h>
+#include <QtCore/private/qlocking_p.h>
+#include <QtCore/qt_windows.h>
+#  include <QtCore/qabstractnativeeventfilter.h>
+#  include <QtCore/qcoreapplication.h>
+#  include <QtCore/qdir.h>
+#  include <QtCore/private/qeventdispatcher_win_p.h>
+#  include <QtCore/private/qthread_p.h>
+#  include <dbt.h>
+#  include <algorithm>
+#  include <vector>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+using namespace Qt::StringLiterals;
+
+//  from src/corelib/io/qfilesystemwatcher_win.cpp, line 567, as _ZN37QWindowsFileSystemWatcherEngineThreadC1Ev
+inline QWindowsFileSystemWatcherEngineThread::QWindowsFileSystemWatcherEngineThread()
+        : msg(0)
+{
+    if (HANDLE h = CreateEvent(0, false, false, 0)) {
+        handles.reserve(MAXIMUM_WAIT_OBJECTS);
+        handles.append(h);
+    }
+}
+
+//  from src/corelib/io/qfilesystemwatcher_win.cpp, line 577, as _ZN37QWindowsFileSystemWatcherEngineThreadD1Ev
+inline QWindowsFileSystemWatcherEngineThread::~QWindowsFileSystemWatcherEngineThread()
+{
+    CloseHandle(handles.at(0));
+    handles[0] = INVALID_HANDLE_VALUE;
+
+    for (HANDLE h : std::as_const(handles)) {
+        if (h == INVALID_HANDLE_VALUE)
+            continue;
+        FindCloseChangeNotification(h);
+    }
+}
+
+//  from src/corelib/io/qfilesystemwatcher_win.cpp, line 697, as _ZN37QWindowsFileSystemWatcherEngineThread4stopEv
+inline void QWindowsFileSystemWatcherEngineThread::stop()
+{
+    msg = 'q';
+    SetEvent(handles.at(0));
+}
+
+//  from src/corelib/io/qfilesystemwatcher_win.cpp, line 703, as _ZN37QWindowsFileSystemWatcherEngineThread6wakeupEv
+inline void QWindowsFileSystemWatcherEngineThread::wakeup()
+{
+    msg = '@';
+    SetEvent(handles.at(0));
+}
+//  -----------------------------------------------------------------------
 
 
 //  A QWindowsFileSystemWatcherEngineThread that Python can take functions over in. Every QWindowsFileSystemWatcherEngineThread
@@ -229,6 +300,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QWindowsFileSystemWatcherEngineThread::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QWindowsFileSystemWatcherEngineThread::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QWindowsFileSystemWatcherEngineThread::metaObject()
@@ -276,6 +390,13 @@ bool ritual_take_QWindowsFileSystemWatcherEngineThread(
     const char *key,
     void *call) {
   return static_cast<CuteQWindowsFileSystemWatcherEngineThread *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QWindowsFileSystemWatcherEngineThread, for
+//      the extra method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWindowsFileSystemWatcherEngineThread() {
+  return &QWindowsFileSystemWatcherEngineThread::staticMetaObject;
 }
 
 

@@ -46,6 +46,7 @@
     "ritual_take_QOAuthUriSchemeReplyHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QOAuthUriSchemeReplyHandler": ["address"],
     "ritual_own_ZNK27QOAuthUriSchemeReplyHandler8callbackEv": [
       "text", "address"
     ],

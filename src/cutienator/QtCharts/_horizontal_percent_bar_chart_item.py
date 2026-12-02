@@ -312,9 +312,11 @@ class HorizontalPercentBarChartItem(AbstractBarChartItem):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QRectF> HorizontalPercentBarChartItem::calculateLayout()
-    address = self.uglySide.call(
-        'ritual_ZN29HorizontalPercentBarChartItem15calculateLayoutEv',
-    )
+    ritual = 'ritual_ZN29HorizontalPercentBarChartItem15calculateLayoutEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN29HorizontalPercentBarChartItem15calculateLayoutEv')
+    address = self.uglySide.call(ritual)
     from ..QtCore import QRectF
     return QList[QRectF]._cuteOwning(address)
 

@@ -21,8 +21,8 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObjectPrivate
-from . import QWindow
+from ..QtCore import Qt, QtPrivate_6_12_0, QObjectPrivate
+from . import QSurface, QWindow
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -67,11 +67,10 @@ class QWindowPrivate(QObjectPrivate):
   'participatesInLastWindowClosed', 'treatAsVisible',
   'maybeSynthesizeContextMenuEvent', 'forwardToPopup', 'isPopup',
   'setAutomaticPositionAndResizeEnabled', 'updateDevicePixelRatio', 'get',
-  'effectiveState'. None can be made from Python: one comes out of a function
-  of another class that gives one back. The data members of Qt's
-  QWindowPrivate that Python can read are attributes, 35 in all:
-  'windowFlags', 'parentWindow', 'platformWindow', 'visible',
-  'visibilityOnDestroy', 'exposed', 'inClose', 'requestedFormat',
+  'effectiveState'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QWindowPrivate that Python can read are attributes, 36
+  in all: 'surfaceType', 'windowFlags', 'parentWindow', 'platformWindow',
+  'visible', 'visibilityOnDestroy', 'exposed', 'inClose', 'requestedFormat',
   'windowTitle', 'windowFilePath', 'windowIcon', 'geometry',
   'devicePixelRatio', 'windowState', 'visibility', 'resizeEventPending',
   'receivedExpose', 'positionPolicy', 'positionAutomatic', 'resizeAutomatic',
@@ -86,15 +85,15 @@ class QWindowPrivate(QObjectPrivate):
 
   - Qt's 'const QWindow *QWindowPrivate::q_func() const': takes in Python
     what 'QWindow *QWindowPrivate::q_func()' takes.
-  - Qt's 'QWindowPrivate::QWindowPrivate(decltype(QObjectPrivateVersion)
-    version)': names the enum 'QtPrivate_6_12_0', whose class cannot be named
-    here.
   - Qt's 'QWindowPrivate::~QWindowPrivate()': the destructor: Python never
     removes a C++ QWindowPrivate.
   - Qt's 'void QWindowPrivate::setMinOrMaxSize(QSize *oldSizeMember, const
     QSize &size, qxp::function_ref<void ()> funcWidthChanged,
     qxp::function_ref<void ()> funcHeightChanged)': takes a type Python has
     no way to hand over yet.
+  - Qt's 'writes the data member QWindow::SurfaceType
+    QWindowPrivate::surfaceType': names the enum 'QWindow::SurfaceType',
+    whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -113,8 +112,8 @@ class QWindowPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QWindowPrivate.
   - Each name of Qt's QWindowPrivate that has no cute function yet,
-    '__init__', 'setMinOrMaxSize', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setMinOrMaxSize', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QWindowPrivate, each a class in here as in
@@ -223,8 +222,14 @@ class QWindowPrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWindowPrivate'
 
-  #  A C++ QWindowPrivate Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  What C++ makes a QWindowPrivate of, unasked, where a QWindowPrivate is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QWindowPrivate is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QtPrivate_6_12_0',)
+
+  #  A C++ QWindowPrivate Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWindowPrivate'
 
@@ -301,6 +306,7 @@ class QWindowPrivate(QObjectPrivate):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  surfaceType = Field()
   windowFlags = Field()
   parentWindow = Field()
   platformWindow = Field()
@@ -342,6 +348,17 @@ class QWindowPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @surfaceType.GET
+  def _getSurfaceType(self) -> QSurface.SurfaceType:
+    """
+    Reads Qt's data member 'QWindow::SurfaceType
+    QWindowPrivate::surfaceType'.
+    """
+    #  reads the data member QWindow::SurfaceType QWindowPrivate::surfaceType
+    return QSurface.SurfaceType(self.uglySide.call(
+        'ritual_get_14QWindowPrivate11surfaceType',
+    ))
 
   @windowFlags.GET
   def _getWindowFlags(self) -> Qt.WindowFlags:
@@ -1525,18 +1542,31 @@ class QWindowPrivate(QObjectPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QtPrivate_6_12_0)
+  def __init__(
+      self,
+      version: QtPrivate_6_12_0 = QtPrivate_6_12_0.QObjectPrivateVersion,
+  ) -> None:
     """
-    Qt's 'QWindowPrivate::QWindowPrivate(decltype(QObjectPrivateVersion)
-    version)': names the enum 'QtPrivate_6_12_0', whose class cannot be named
-    here.
+    Notes what was given, for Qt's
+    'QWindowPrivate::QWindowPrivate(decltype(QObjectPrivateVersion)
+    version)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwindowprivate.html#QWindowPrivate
+
+    Parameters
+    ----------
+
+    version : QtPrivate_6_12_0
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtPrivate_6_12_0.QObjectPrivateVersion.
     """
-    raise NotImplementedError(
-        "'QWindowPrivate.__init__' has no cute function yet. Qt's "
-        "'QWindowPrivate::QWindowPrivate(decltype(QObjectPrivateVersion) "
-        "version)': names the enum 'QtPrivate_6_12_0', whose class cannot "
-        "be named here.")
+    #  QWindowPrivate::QWindowPrivate(decltype(QObjectPrivateVersion)
+    #      version)
+    self._noteCreation(QWindowPrivate, lambda: Rituals.call(
+        'ritual_ZN14QWindowPrivateC1E16QtPrivate_6_12_0', version.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

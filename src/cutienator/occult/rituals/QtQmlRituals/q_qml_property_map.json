@@ -59,6 +59,7 @@
     "ritual_ZN15QQmlPropertyMap6d_funcEv": ["address", "address"],
     "ritual_ZNK15QQmlPropertyMap6d_funcEv": ["address", "address"],
     "ritual_take_QQmlPropertyMap": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlPropertyMap": ["address"],
     "ritual_own_ZN15QQmlPropertyMap11updateValueERK7QStringRK8QVariant": [
       "address", "address", "text", "address"
     ],

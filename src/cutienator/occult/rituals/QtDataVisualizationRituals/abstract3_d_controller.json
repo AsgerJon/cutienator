@@ -449,6 +449,7 @@
     "ritual_take_Abstract3DController": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Abstract3DController": ["address"],
     "ritual_own_ZN20Abstract3DController19synchDataToRendererEv": [
       "nothing", "address"
     ],
@@ -784,6 +785,11 @@
     "ritual_get_20Abstract3DController5m_qml": ["address", "address"],
     "ritual_set_20Abstract3DController5m_qml": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_own_ZNK20Abstract3DController4axesEv": ["address", "address"],
+    "ritual_own_ZNK20Abstract3DController13inputHandlersEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK20Abstract3DController6themesEv": ["address", "address"]
   }
 }

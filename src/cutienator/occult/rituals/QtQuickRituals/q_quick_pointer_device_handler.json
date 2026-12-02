@@ -69,6 +69,7 @@
     "ritual_take_QQuickPointerDeviceHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickPointerDeviceHandler": ["address"],
     "ritual_own_ZN26QQuickPointerDeviceHandler17wantsPointerEventEP13QPointerEvent": [
       "bool", "address", "address"
     ]

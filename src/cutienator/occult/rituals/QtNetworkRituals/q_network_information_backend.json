@@ -62,6 +62,7 @@
     "ritual_take_QNetworkInformationBackend": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QNetworkInformationBackend": ["address"],
     "ritual_get_26QNetworkInformationBackend14m_reachability": [
       "int", "address"
     ],

@@ -70,6 +70,7 @@
     "ritual_take_QCandlestickModelMapper": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QCandlestickModelMapper": ["address"],
     "ritual_get_23QCandlestickModelMapper5d_ptr": ["address", "address"]
   }
 }

@@ -37,6 +37,7 @@
     "ritual_take_ChartLogValueAxisY": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_ChartLogValueAxisY": ["address"],
     "ritual_own_ZNK18ChartLogValueAxisY8sizeHintEN2Qt8SizeHintERK6QSizeF": [
       "address", "address", "int", "address"
     ],
@@ -47,6 +48,9 @@
     "ritual_get_18ChartLogValueAxisY6m_axis": ["address", "address"],
     "ritual_set_18ChartLogValueAxisY6m_axis": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK18ChartLogValueAxisY15calculateLayoutEv": [
+      "address", "address"
     ]
   }
 }

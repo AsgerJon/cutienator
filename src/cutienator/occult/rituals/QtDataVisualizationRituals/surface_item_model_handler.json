@@ -30,6 +30,7 @@
     "ritual_take_SurfaceItemModelHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_SurfaceItemModelHandler": ["address"],
     "ritual_own_ZN23SurfaceItemModelHandler12resolveModelEv": [
       "nothing", "address"
     ],
@@ -108,6 +109,9 @@
     ],
     "ritual_set_23SurfaceItemModelHandler17m_haveZPosPattern": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN23SurfaceItemModelHandler17handleDataChangedERK11QModelIndexS2_RK5QListIiE": [
+      "nothing", "address", "address", "address", "address"
     ]
   }
 }

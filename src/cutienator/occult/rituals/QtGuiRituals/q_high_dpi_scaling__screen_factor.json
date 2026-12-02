@@ -17,6 +17,17 @@
     ],
     "ritual_set_15QHighDpiScaling12ScreenFactor6factor": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_list_make_QHighDpiScaling__ScreenFactor": ["address"],
+    "ritual_list_add_QHighDpiScaling__ScreenFactor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QHighDpiScaling__ScreenFactor": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QHighDpiScaling__ScreenFactor": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QHighDpiScaling__ScreenFactor": ["nothing", "address"]
   }
 }

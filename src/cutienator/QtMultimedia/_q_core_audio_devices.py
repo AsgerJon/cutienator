@@ -98,7 +98,7 @@ class QCoreAudioDevices(QPlatformAudioDevices):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCoreAudioDevices'
 
-  #  A C++ QCoreAudioDevices Python makes is of a C++ class of ours, in which
+  #  A C++ QCoreAudioDevices Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QCoreAudioDevices'
@@ -163,9 +163,10 @@ class QCoreAudioDevices(QPlatformAudioDevices):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QAudioDevice> QCoreAudioDevices::findAudioInputs() const
-    address = self.uglySide.call(
-        'ritual_ZNK17QCoreAudioDevices15findAudioInputsEv',
-    )
+    ritual = 'ritual_ZNK17QCoreAudioDevices15findAudioInputsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QCoreAudioDevices15findAudioInputsEv'
+    address = self.uglySide.call(ritual)
     from . import QAudioDevice
     return QList[QAudioDevice]._cuteOwning(address)
 
@@ -184,9 +185,10 @@ class QCoreAudioDevices(QPlatformAudioDevices):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QAudioDevice> QCoreAudioDevices::findAudioOutputs() const
-    address = self.uglySide.call(
-        'ritual_ZNK17QCoreAudioDevices16findAudioOutputsEv',
-    )
+    ritual = 'ritual_ZNK17QCoreAudioDevices16findAudioOutputsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QCoreAudioDevices16findAudioOutputsEv'
+    address = self.uglySide.call(ritual)
     from . import QAudioDevice
     return QList[QAudioDevice]._cuteOwning(address)
 

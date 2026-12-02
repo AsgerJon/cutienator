@@ -37,6 +37,21 @@
     ],
     "ritual_set_29QSGRhiDistanceFieldGlyphCache11TextureInfo7padding": [
       "nothing", "address", "int"
+    ],
+    "ritual_list_make_QSGRhiDistanceFieldGlyphCache__TextureInfo": [
+      "address"
+    ],
+    "ritual_list_add_QSGRhiDistanceFieldGlyphCache__TextureInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSGRhiDistanceFieldGlyphCache__TextureInfo": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QSGRhiDistanceFieldGlyphCache__TextureInfo": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSGRhiDistanceFieldGlyphCache__TextureInfo": [
+      "nothing", "address"
     ]
   }
 }

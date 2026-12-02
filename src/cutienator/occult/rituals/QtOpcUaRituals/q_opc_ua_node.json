@@ -133,6 +133,7 @@
     "ritual_ZN10QOpcUaNode25resolveBrowsePathFinishedE5QListI22QOpcUaBrowsePathTargetES0_I25QOpcUaRelativePathElementEN6QOpcUa12UaStatusCodeE": [
       "nothing", "address", "address", "address", "unsigned int"
     ],
-    "ritual_take_QOpcUaNode": ["bool", "address", "chars", "address"]
+    "ritual_take_QOpcUaNode": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QOpcUaNode": ["address"]
   }
 }

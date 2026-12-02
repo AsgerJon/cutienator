@@ -149,8 +149,8 @@ class QQuickPlatformFileDialog(QPlatformFileDialogHelper):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPlatformFileDialog'
 
-  #  A C++ QQuickPlatformFileDialog Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickPlatformFileDialog Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickPlatformFileDialog'
 
@@ -285,9 +285,10 @@ class QQuickPlatformFileDialog(QPlatformFileDialogHelper):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QUrl> QQuickPlatformFileDialog::selectedFiles() const
-    address = self.uglySide.call(
-        'ritual_ZNK24QQuickPlatformFileDialog13selectedFilesEv',
-    )
+    ritual = 'ritual_ZNK24QQuickPlatformFileDialog13selectedFilesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK24QQuickPlatformFileDialog13selectedFilesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QUrl
     return QList[QUrl]._cuteOwning(address)
 

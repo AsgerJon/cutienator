@@ -20,10 +20,12 @@ typedef bool (*CuteQReplicaImplementationInterfaceCall2)(const void *, int *);
 typedef int (*CuteQReplicaImplementationInterfaceCall3)(const void *, int *);
 typedef bool (*CuteQReplicaImplementationInterfaceCall4)(const void *, int, int *);
 typedef void * (*CuteQReplicaImplementationInterfaceCall5)(const void *, int *);
+typedef void (*CuteQReplicaImplementationInterfaceCall6)(const void *, int, int, const QList<QVariant> *, int *);
+typedef const QRemoteObjectPendingCall * (*CuteQReplicaImplementationInterfaceCall7)(const void *, int, int, const QList<QVariant> *, int *);
 class CuteQReplicaImplementationInterface : public QReplicaImplementationInterface {
 public:
   using QReplicaImplementationInterface::QReplicaImplementationInterface;
-  void *taken[6] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK31QReplicaImplementationInterface11getPropertyEi")) {
@@ -50,6 +52,14 @@ public:
       taken[5] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZN31QReplicaImplementationInterface7_q_sendEN11QMetaObject4CallEiRK5QListI8QVariantE")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN31QReplicaImplementationInterface16_q_sendWithReplyEN11QMetaObject4CallEiRK5QListI8QVariantE")) {
+      taken[7] = call;
+      return true;
+    }
     return false;
   }
 
@@ -57,68 +67,98 @@ public:
   //      const
   const QVariant getProperty(int i) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQReplicaImplementationInterfaceCall0 call = reinterpret_cast<CuteQReplicaImplementationInterfaceCall0>(taken[0]);
-      const QVariant * given = call(this, i, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQReplicaImplementationInterfaceCall0 cuteCall = reinterpret_cast<CuteQReplicaImplementationInterfaceCall0>(taken[0]);
+      const QVariant * cuteGiven = cuteCall(this, i, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QVariant();
   }
 
   //  void QReplicaImplementationInterface::setProperty(int i, const
   //      QVariant &a1)
   void setProperty(int i, const QVariant &a1) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQReplicaImplementationInterfaceCall1 call = reinterpret_cast<CuteQReplicaImplementationInterfaceCall1>(taken[1]);
-      call(this, i, &a1, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQReplicaImplementationInterfaceCall1 cuteCall = reinterpret_cast<CuteQReplicaImplementationInterfaceCall1>(taken[1]);
+      cuteCall(this, i, &a1, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QReplicaImplementationInterface::isInitialized() const
   bool isInitialized() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQReplicaImplementationInterfaceCall2 call = reinterpret_cast<CuteQReplicaImplementationInterfaceCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQReplicaImplementationInterfaceCall2 cuteCall = reinterpret_cast<CuteQReplicaImplementationInterfaceCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  QRemoteObjectReplica::State QReplicaImplementationInterface::state()
   //      const
   QRemoteObjectReplica::State state() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQReplicaImplementationInterfaceCall3 call = reinterpret_cast<CuteQReplicaImplementationInterfaceCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QRemoteObjectReplica::State>(given);
+      int cuteHandled = 0;
+      CuteQReplicaImplementationInterfaceCall3 cuteCall = reinterpret_cast<CuteQReplicaImplementationInterfaceCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QRemoteObjectReplica::State>(cuteGiven);
     }
-    return {};
+    return QRemoteObjectReplica::State();
   }
 
   //  bool QReplicaImplementationInterface::waitForSource(int a0)
   bool waitForSource(int a0) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQReplicaImplementationInterfaceCall4 call = reinterpret_cast<CuteQReplicaImplementationInterfaceCall4>(taken[4]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQReplicaImplementationInterfaceCall4 cuteCall = reinterpret_cast<CuteQReplicaImplementationInterfaceCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  QRemoteObjectNode *QReplicaImplementationInterface::node() const
   QRemoteObjectNode *node() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQReplicaImplementationInterfaceCall5 call = reinterpret_cast<CuteQReplicaImplementationInterfaceCall5>(taken[5]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QRemoteObjectNode *>(given);
+      int cuteHandled = 0;
+      CuteQReplicaImplementationInterfaceCall5 cuteCall = reinterpret_cast<CuteQReplicaImplementationInterfaceCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QRemoteObjectNode *>(cuteGiven);
     }
-    return {};
+    return nullptr;
+  }
+
+  //  void QReplicaImplementationInterface::_q_send(QMetaObject::Call call,
+  //      int index, const QVariantList &args)
+  void _q_send(
+      QMetaObject::Call call,
+      int index,
+      const QVariantList &args) override {
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQReplicaImplementationInterfaceCall6 cuteCall = reinterpret_cast<CuteQReplicaImplementationInterfaceCall6>(taken[6]);
+      cuteCall(this, static_cast<int>(call), index, &args, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
+  //  QRemoteObjectPendingCall
+  //      QReplicaImplementationInterface::_q_sendWithReply(QMetaObject::Ca
+  //      ll call, int index, const QVariantList &args)
+  QRemoteObjectPendingCall _q_sendWithReply(
+      QMetaObject::Call call,
+      int index,
+      const QVariantList &args) override {
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQReplicaImplementationInterfaceCall7 cuteCall = reinterpret_cast<CuteQReplicaImplementationInterfaceCall7>(taken[7]);
+      const QRemoteObjectPendingCall * cuteGiven = cuteCall(this, static_cast<int>(call), index, &args, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QRemoteObjectPendingCall();
   }
 };
 

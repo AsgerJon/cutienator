@@ -13,6 +13,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_take_QPermissionPlugin": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPermissionPlugin": ["address"],
     "ritual_ZN17QPermissionPluginC1Ev": ["address"]
   }
 }

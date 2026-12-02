@@ -25,6 +25,7 @@
       "nothing", "address", "int", "text"
     ],
     "ritual_take_QNetworkFile": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QNetworkFile": ["address"],
     "ritual_own_ZN12QNetworkFile5closeEv": ["nothing", "address"]
   }
 }

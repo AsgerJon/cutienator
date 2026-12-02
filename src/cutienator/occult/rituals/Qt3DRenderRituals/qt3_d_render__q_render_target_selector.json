@@ -43,6 +43,7 @@
     ],
     "ritual_take_Qt3DRender_QRenderTargetSelector": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DRender_QRenderTargetSelector": ["address"]
   }
 }

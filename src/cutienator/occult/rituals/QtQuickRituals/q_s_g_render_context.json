@@ -84,6 +84,7 @@
       "bool", "address", "address"
     ],
     "ritual_take_QSGRenderContext": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSGRenderContext": ["address"],
     "ritual_own_ZNK16QSGRenderContext7isValidEv": ["bool", "address"],
     "ritual_own_ZN16QSGRenderContext10initializeEPKNS_10InitParamsE": [
       "nothing", "address", "address"
@@ -118,6 +119,13 @@
     ],
     "ritual_set_16QSGRenderContext18m_staleGlyphCaches": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_qset_make_QSGRenderContext_ptr": ["address"],
+    "ritual_qset_add_QSGRenderContext_ptr": ["nothing", "address", "address"],
+    "ritual_qset_size_QSGRenderContext_ptr": ["long long", "address"],
+    "ritual_qset_at_QSGRenderContext_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QSGRenderContext_ptr": ["nothing", "address"]
   }
 }

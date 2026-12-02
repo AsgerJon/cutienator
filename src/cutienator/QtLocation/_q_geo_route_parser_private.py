@@ -20,18 +20,20 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
-from . import QGeoRouteParser
+from ..QtCore import QList, QObjectPrivate
+from . import QGeoRouteParser, QGeoRouteReply
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
-  from ..QtCore import QUrl
-  from . import QGeoRouteRequest
+  from ..QtCore import QByteArray, QUrl
+  from . import QGeoRoute, QGeoRouteRequest
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+  QGeoRoute = WAIT['QGeoRoute']
   QGeoRouteRequest = WAIT['QGeoRouteRequest']
 
 
@@ -47,10 +49,10 @@ class QGeoRouteParserPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QGeoRouteParserPrivate that has a ritual and that
-  Python can call so far, 2 names in all: 'q_func', 'requestUrl'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QGeoRouteParserPrivate that Python can read are attributes, 1 in all:
-  'trafficSide'; see the section 'NAMESPACE'.
+  Python can call so far, 3 names in all: 'q_func', 'parseReply',
+  'requestUrl'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QGeoRouteParserPrivate that Python can read are
+  attributes, 1 in all: 'trafficSide'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +62,6 @@ class QGeoRouteParserPrivate(QObjectPrivate):
     takes.
   - Qt's 'QGeoRouteParserPrivate::~QGeoRouteParserPrivate()': the destructor:
     Python never removes a C++ QGeoRouteParserPrivate.
-  - Qt's 'QGeoRouteReply::Error
-    QGeoRouteParserPrivate::parseReply(QList<QGeoRoute> &routes, QString
-    &errorString, const QByteArray &reply) const': names 'QList<QGeoRoute>',
-    which has no cute class yet.
 
   What to expect
   --------------
@@ -76,9 +74,6 @@ class QGeoRouteParserPrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGeoRouteParserPrivate.
-  - Each name of Qt's QGeoRouteParserPrivate that has no cute function yet,
-    'parseReply', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,8 +88,8 @@ class QGeoRouteParserPrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoRouteParserPrivate'
 
-  #  A C++ QGeoRouteParserPrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QGeoRouteParserPrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGeoRouteParserPrivate'
 
@@ -155,6 +150,47 @@ class QGeoRouteParserPrivate(QObjectPrivate):
     return QGeoRouteParser.TrafficSide(self.uglySide.call(
         'ritual_get_22QGeoRouteParserPrivate11trafficSide',
     ))
+
+  @overload(QList[QGeoRoute], str, QByteArray)
+  @abstract
+  def parseReply(
+      self,
+      routes: QList[QGeoRoute],
+      errorString: str,
+      reply: QByteArray,
+  ) -> Tuple[QGeoRouteReply.Error, QList[QGeoRoute], str]:
+    """
+    Qt's 'QGeoRouteReply::Error
+    QGeoRouteParserPrivate::parseReply(QList<QGeoRoute> &routes, QString
+    &errorString, const QByteArray &reply) const', an abstract method: a
+    class built on QGeoRouteParserPrivate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeorouteparserprivate.html#parseReply
+
+    Parameters
+    ----------
+
+    routes : QList[QGeoRoute]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    errorString : str
+      What Qt holds when it calls the method. The method gives back what it
+      is to hold, after its result.
+
+    reply : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Tuple[QGeoRouteReply.Error, QList[QGeoRoute], str]
+      The result Qt takes, then what 'routes' and 'errorString' are to hold.
+    """
 
   @overload(QGeoRouteRequest, str)
   @abstract
@@ -270,18 +306,3 @@ class QGeoRouteParserPrivate(QObjectPrivate):
         'ritual_ZN22QGeoRouteParserPrivate6q_funcEv',
     )
     return QGeoRouteParser._cuteAt(address)
-
-  @staticmethod
-  def parseReply(*__, **_) -> Never:
-    """
-    Qt's 'QGeoRouteReply::Error
-    QGeoRouteParserPrivate::parseReply(QList<QGeoRoute> &routes, QString
-    &errorString, const QByteArray &reply) const': names 'QList<QGeoRoute>',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGeoRouteParserPrivate.parseReply' has no cute function yet. Qt's "
-        "'QGeoRouteReply::Error "
-        "QGeoRouteParserPrivate::parseReply(QList<QGeoRoute> &routes, "
-        "QString &errorString, const QByteArray &reply) const': names "
-        "'QList<QGeoRoute>', which has no cute class yet.")

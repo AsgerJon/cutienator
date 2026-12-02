@@ -12,6 +12,7 @@ QGestureManager binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -22,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -53,12 +54,13 @@ class QGestureManager(QObject):
   -----------
 
   Every function of Qt's QGestureManager that has a ritual and that Python
-  can call so far, 6 names in all: 'metaObject', 'registerGestureRecognizer',
+  can call so far, 7 names in all: 'metaObject', 'registerGestureRecognizer',
   'unregisterGestureRecognizer', 'cleanupCachedGestures', 'recycle',
-  'cleanupGesturesForRemovedRecognizer'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's QGestureManager that Python can read are attributes, 1 in
-  all: 'm_lastCustomGestureId'; see the section 'NAMESPACE'.
+  'cleanupGesturesForRemovedRecognizer', 'getGestureTargets'. None can be
+  made from Python: one comes out of a function of another class that gives
+  one back. The data members of Qt's QGestureManager that Python can read are
+  attributes, 4 in all: 'm_activeGestures', 'm_maybeGestures',
+  'm_lastCustomGestureId', 'm_gesturesToDelete'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,10 +71,6 @@ class QGestureManager(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGestureManager::~QGestureManager()': the destructor: Python never
     removes a C++ QGestureManager.
-  - Qt's 'void QGestureManager::getGestureTargets(const QSet<QGesture *>
-    &gestures, QHash<QWidget *, QList<QGesture *>> *conflicts, QHash<QWidget
-    *, QList<QGesture *>> *normal)': names 'QSet<QGesture *>', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -97,9 +95,9 @@ class QGestureManager(QObject):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QGestureManager that has no cute function yet,
     '__init__', 'cancelGesturesForChildren', 'deliverEvents', 'filterEvent',
-    'filterEventThroughContexts', 'gesturePending', 'getGestureTargets',
-    'getState', 'instance', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'filterEventThroughContexts', 'gesturePending', 'getState', 'instance',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QGestureManager, each a class in here as in
@@ -373,8 +371,8 @@ class QGestureManager(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGestureManager'
 
-  #  A C++ QGestureManager Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QGestureManager Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGestureManager'
 
@@ -388,13 +386,48 @@ class QGestureManager(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_activeGestures = Field()
+  m_maybeGestures = Field()
   m_lastCustomGestureId = Field()
+  m_gesturesToDelete = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_activeGestures.GET
+  def _getM_activeGestures(self) -> QSet[QGesture]:
+    """
+    Reads Qt's data member 'QSet<QGesture *>
+    QGestureManager::m_activeGestures' in place: what it gives stands for the
+    member itself, and a change made through it changes this QGestureManager.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QGesture *>
+    #      QGestureManager::m_activeGestures
+    address = self.uglySide.call(
+        'ritual_get_15QGestureManager16m_activeGestures',
+    )
+    from . import QGesture
+    return QSet[QGesture]._cuteInside(address, self)
+
+  @m_maybeGestures.GET
+  def _getM_maybeGestures(self) -> QSet[QGesture]:
+    """
+    Reads Qt's data member 'QSet<QGesture *>
+    QGestureManager::m_maybeGestures' in place: what it gives stands for the
+    member itself, and a change made through it changes this QGestureManager.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QGesture *>
+    #      QGestureManager::m_maybeGestures
+    address = self.uglySide.call(
+        'ritual_get_15QGestureManager15m_maybeGestures',
+    )
+    from . import QGesture
+    return QSet[QGesture]._cuteInside(address, self)
 
   @m_lastCustomGestureId.GET
   def _getM_lastCustomGestureId(self) -> int:
@@ -405,6 +438,22 @@ class QGestureManager(QObject):
     return self.uglySide.call(
         'ritual_get_15QGestureManager21m_lastCustomGestureId',
     )
+
+  @m_gesturesToDelete.GET
+  def _getM_gesturesToDelete(self) -> QSet[QGesture]:
+    """
+    Reads Qt's data member 'QSet<QGesture *>
+    QGestureManager::m_gesturesToDelete' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGestureManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QGesture *>
+    #      QGestureManager::m_gesturesToDelete
+    address = self.uglySide.call(
+        'ritual_get_15QGestureManager18m_gesturesToDelete',
+    )
+    from . import QGesture
+    return QSet[QGesture]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -428,6 +477,44 @@ class QGestureManager(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_activeGestures.SET
+  def _setM_activeGestures(self, value: QSet[QGesture]) -> None:
+    """
+    Writes Qt's data member 'QSet<QGesture *>
+    QGestureManager::m_activeGestures'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGesture
+    if isinstance(value, (list, tuple)):
+      value = QSet[QGesture](value)
+    if not isinstance(value, QSet[QGesture]):
+      raise TypeException('m_activeGestures', value, QSet[QGesture])
+    #  writes the data member QSet<QGesture *>
+    #      QGestureManager::m_activeGestures
+    self.uglySide.call(
+        'ritual_set_15QGestureManager16m_activeGestures',
+        self._valueOf(value),
+    )
+
+  @m_maybeGestures.SET
+  def _setM_maybeGestures(self, value: QSet[QGesture]) -> None:
+    """
+    Writes Qt's data member 'QSet<QGesture *>
+    QGestureManager::m_maybeGestures'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGesture
+    if isinstance(value, (list, tuple)):
+      value = QSet[QGesture](value)
+    if not isinstance(value, QSet[QGesture]):
+      raise TypeException('m_maybeGestures', value, QSet[QGesture])
+    #  writes the data member QSet<QGesture *>
+    #      QGestureManager::m_maybeGestures
+    self.uglySide.call(
+        'ritual_set_15QGestureManager15m_maybeGestures',
+        self._valueOf(value),
+    )
+
   @m_lastCustomGestureId.SET
   def _setM_lastCustomGestureId(self, value: int) -> None:
     """
@@ -439,6 +526,25 @@ class QGestureManager(QObject):
     #  writes the data member int QGestureManager::m_lastCustomGestureId
     self.uglySide.call(
         'ritual_set_15QGestureManager21m_lastCustomGestureId', value,
+    )
+
+  @m_gesturesToDelete.SET
+  def _setM_gesturesToDelete(self, value: QSet[QGesture]) -> None:
+    """
+    Writes Qt's data member 'QSet<QGesture *>
+    QGestureManager::m_gesturesToDelete'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGesture
+    if isinstance(value, (list, tuple)):
+      value = QSet[QGesture](value)
+    if not isinstance(value, QSet[QGesture]):
+      raise TypeException('m_gesturesToDelete', value, QSet[QGesture])
+    #  writes the data member QSet<QGesture *>
+    #      QGestureManager::m_gesturesToDelete
+    self.uglySide.call(
+        'ritual_set_15QGestureManager18m_gesturesToDelete',
+        self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -629,6 +735,54 @@ class QGestureManager(QObject):
         self._addressOf(gesture),
     )
 
+  @overload(QSet[QGesture], object, object)
+  def getGestureTargets(
+      self,
+      gestures: QSet[QGesture],
+      conflicts: object,
+      normal: object,
+  ) -> None:
+    """
+    Calls Qt's 'void QGestureManager::getGestureTargets(const QSet<QGesture
+    *> &gestures, QHash<QWidget *, QList<QGesture *>> *conflicts,
+    QHash<QWidget *, QList<QGesture *>> *normal)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgesturemanager.html#getGestureTargets
+
+    Parameters
+    ----------
+
+    gestures : QSet[QGesture]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+
+    conflicts : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    normal : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+    """
+    #  void QGestureManager::getGestureTargets(const QSet<QGesture *>
+    #      &gestures, QHash<QWidget *, QList<QGesture *>> *conflicts,
+    #      QHash<QWidget *, QList<QGesture *>> *normal)
+    conflicts = self._memoryOf(conflicts, ctypes.c_void_p, True)
+    normal = self._memoryOf(normal, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN15QGestureManager17getGestureTargetsERK4QSetIP8QGestureEP'
+        '5QHashIP7QWidget5QListIS2_EESC_',
+        self._valueOf(gestures), conflicts[0], normal[0],
+    )
+
   @staticmethod
   def cancelGesturesForChildren(*__, **_) -> Never:
     """
@@ -727,21 +881,6 @@ class QGestureManager(QObject):
         "'QGestureManager::QGestureManager(QObject*)', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
-
-  @staticmethod
-  def getGestureTargets(*__, **_) -> Never:
-    """
-    Qt's 'void QGestureManager::getGestureTargets(const QSet<QGesture *>
-    &gestures, QHash<QWidget *, QList<QGesture *>> *conflicts, QHash<QWidget
-    *, QList<QGesture *>> *normal)': names 'QSet<QGesture *>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGestureManager.getGestureTargets' has no cute function yet. Qt's "
-        "'void QGestureManager::getGestureTargets(const QSet<QGesture *> "
-        "&gestures, QHash<QWidget *, QList<QGesture *>> *conflicts, "
-        "QHash<QWidget *, QList<QGesture *>> *normal)': names "
-        "'QSet<QGesture *>', which has no cute class yet.")
 
   @staticmethod
   def getState(*__, **_) -> Never:

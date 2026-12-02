@@ -146,9 +146,9 @@ class QQmlGrpcCallOptions(QObject):
   #  name; 'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('deadlineTimeoutChanged', 'metadataChanged')
 
-  #  A C++ QtGrpcQuickPrivate::QQmlGrpcCallOptions Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ QtGrpcQuickPrivate::QQmlGrpcCallOptions Python makes is of a
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtGrpcQuickPrivate_QQmlGrpcCallOptions'
 
   #  Fallback Variables

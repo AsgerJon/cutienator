@@ -41,6 +41,19 @@
     ],
     "ritual_set_3QV44Moth17BytecodeGenerator1I11linkedLabel": [
       "nothing", "address", "int"
+    ],
+    "ritual_list_make_QV4__Moth__BytecodeGenerator__I": ["address"],
+    "ritual_list_add_QV4__Moth__BytecodeGenerator__I": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QV4__Moth__BytecodeGenerator__I": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QV4__Moth__BytecodeGenerator__I": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QV4__Moth__BytecodeGenerator__I": [
+      "nothing", "address"
     ]
   }
 }

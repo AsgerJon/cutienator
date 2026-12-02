@@ -86,6 +86,17 @@ inline bool VariantAssociationObject::setVariant(const QVariant &variant)
     return true;
 }
 }  // namespace QV4::Heap
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4variantassociationobject.cpp, line 198, as local:qv4variantassociationobject.cpp:createDetached
+namespace QV4::Heap {
+inline template<typename Association>
+VariantAssociationObject *createDetached(
+        QV4::ExecutionEngine *engine, const Association &association)
+{
+    return engine->memoryManager->allocate<QV4::VariantAssociationObject>(
+            association, nullptr, -1, ReferenceObject::Flag::NoFlag);
+}
+}  // namespace QV4::Heap
 //  -----------------------------------------------------------------------
 
 //  void QV4::Heap::VariantAssociationObject::markObjects(Heap::Base *b,

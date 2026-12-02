@@ -2640,8 +2640,8 @@ class QGles2CommandBuffer(QRhiCommandBuffer):
   #  QGles2CommandBuffer is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QRhiImplementation',)
 
-  #  A C++ QGles2CommandBuffer Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QGles2CommandBuffer Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGles2CommandBuffer'
 

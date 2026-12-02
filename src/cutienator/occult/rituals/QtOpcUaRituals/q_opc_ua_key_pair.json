@@ -31,6 +31,7 @@
     "ritual_ZN13QOpcUaKeyPair16passphraseNeededER7QStringib": [
       "nothing", "address", "address", "int", "bool"
     ],
-    "ritual_take_QOpcUaKeyPair": ["bool", "address", "chars", "address"]
+    "ritual_take_QOpcUaKeyPair": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QOpcUaKeyPair": ["address"]
   }
 }

@@ -26,6 +26,7 @@
     "ritual_take_QPlatformServiceColorPicker": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlatformServiceColorPicker": ["address"],
     "ritual_ZN27QPlatformServiceColorPickerC1Ev": ["address"]
   }
 }

@@ -143,6 +143,7 @@
     ],
     "ritual_ZN12QInputDialog4doneEi": ["nothing", "address", "int"],
     "ritual_take_QInputDialog": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QInputDialog": ["address"],
     "ritual_own_ZNK12QInputDialog15minimumSizeHintEv": [
       "address", "address"
     ],

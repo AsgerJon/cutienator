@@ -112,8 +112,8 @@ class QSvgFeComposite(QSvgFeFilterPrimitive):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgFeComposite'
 
-  #  A C++ QSvgFeComposite Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QSvgFeComposite Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSvgFeComposite'
 
@@ -249,9 +249,15 @@ class QSvgFeComposite(QSvgFeFilterPrimitive):
     #      QPainter *p, const QRectF &itemBounds, const QRectF &filterBounds,
     #      QtSvg::UnitTypes primitiveUnits, QtSvg::UnitTypes filterUnits)
     #      const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK15QSvgFeComposite5applyERK4QMapI7QString6QImageEP8QPaint'
-        'erRK6QRectFSA_N5QtSvg9UnitTypesESC_',
+        'erRK6QRectFSA_N5QtSvg9UnitTypesESC_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK15QSvgFeComposite5applyERK4QMapI7QString6QImageEP8'
+          'QPainterRK6QRectFSA_N5QtSvg9UnitTypesESC_')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(sources), self._addressOf(p),
         self._valueOf(itemBounds), self._valueOf(filterBounds),
         primitiveUnits.value, filterUnits.value,

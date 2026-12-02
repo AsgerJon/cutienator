@@ -114,6 +114,17 @@ inline QQmlLocale::DayOfWeek QQmlLocaleValueType::firstDayOfWeek() const
 {
     return qtDayToQmlDay(locale.firstDayOfWeek());
 }
+
+//  from ../qtdeclarative/src/qml/qml/qqmllocale.cpp, line 513, as _ZNK19QQmlLocaleValueType8weekDaysEv
+inline QList<QQmlLocale::DayOfWeek> QQmlLocaleValueType::weekDays() const
+{
+    const QList<Qt::DayOfWeek> days = locale.weekdays();
+    QList<QQmlLocale::DayOfWeek> result;
+    result.reserve(days.size());
+    for (Qt::DayOfWeek day : days)
+        result.append(qtDayToQmlDay(day));
+    return result;
+}
 //  -----------------------------------------------------------------------
 
 //  void QQmlLocaleValueType::qt_qmlMarker_anonymous()

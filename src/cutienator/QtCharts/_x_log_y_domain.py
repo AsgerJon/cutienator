@@ -155,8 +155,8 @@ class XLogYDomain(AbstractDomain):
   #  The class of Qt this class stands for.
   __qt_class__ = 'XLogYDomain'
 
-  #  A C++ XLogYDomain Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ XLogYDomain Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_XLogYDomain'
 
@@ -322,11 +322,14 @@ class XLogYDomain(AbstractDomain):
     """
     #  QList<QPointF> XLogYDomain::calculateGeometryPoints(const
     #      QList<QPointF> &list) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK11XLogYDomain23calculateGeometryPointsERK5QListI7QPointF'
-        'E',
-        self._valueOf(list),
-    )
+        'E')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK11XLogYDomain23calculateGeometryPointsERK5QListI7Q'
+          'PointFE')
+    address = self.uglySide.call(ritual, self._valueOf(list))
     from ..QtCore import QPointF
     return QList[QPointF]._cuteOwning(address)
 

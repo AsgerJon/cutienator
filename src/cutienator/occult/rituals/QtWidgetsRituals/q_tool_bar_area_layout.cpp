@@ -27,6 +27,95 @@
 #include <QtWidgets/private/qmainwindowlayout_p.h>
 #include <QtWidgets/private/qtoolbarlayout_p.h>
 #include <QtWidgets/private/qtoolbar_p.h>
+#include <QtWidgets/qtoolbar.h>
+#include <QtWidgets/qapplication.h>
+#if QT_CONFIG(draganddrop)
+#include <QtGui/qdrag.h>
+#endif
+#include <QtGui/qevent.h>
+#include <QtWidgets/qlayout.h>
+#include <QtWidgets/qmainwindow.h>
+#include <QtWidgets/qmenu.h>
+#include <QtCore/qmimedata.h>
+#include <QtWidgets/qstylepainter.h>
+#include <QtWidgets/qstyleoption.h>
+#include <QtWidgets/qtoolbutton.h>
+#include <QtWidgets/qwidgetaction.h>
+#include <QtWidgets/private/qwidgetaction_p.h>
+#include <QtWidgets/private/qmainwindowlayout_p.h>
+#include <QtGui/private/qhighdpiscaling_p.h>
+#ifdef Q_OS_MACOS
+#include <QtGui/qpa/qplatformnativeinterface.h>
+#endif
+#include <QtWidgets/private/qtoolbar_p.h>
+#include <QtWidgets/private/qtoolbarseparator_p.h>
+#include <QtWidgets/private/qtoolbarlayout_p.h>
+#include  <QtCore/qdebug.h>
+#include <QtWidgets/qapplication.h>
+#include <QtWidgets/qaction.h>
+#include <QtWidgets/qwidgetaction.h>
+#include <QtWidgets/qtoolbar.h>
+#include <QtWidgets/qstyleoption.h>
+#if QT_CONFIG(toolbutton)
+#include <QtWidgets/qtoolbutton.h>
+#endif
+#include <QtWidgets/qmenu.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qmath.h>
+#ifdef Q_OS_MACOS
+#include <QtGui/qpa/qplatformnativeinterface.h>
+#endif
+#include <QtWidgets/private/qmainwindowlayout_p.h>
+#if QT_CONFIG(toolbutton)
+#include <QtWidgets/private/qtoolbarextension_p.h>
+#endif
+#include <QtWidgets/private/qtoolbarlayout_p.h>
+#include <QtWidgets/private/qtoolbarseparator_p.h>
+#include <QtWidgets/private/qmainwindowlayout_p.h>
+#if QT_CONFIG(dockwidget)
+#include <QtWidgets/private/qdockarealayout_p.h>
+#include <QtWidgets/qdockwidget.h>
+#include <QtWidgets/private/qdockwidget_p.h>
+#endif
+#if QT_CONFIG(toolbar)
+#include <QtWidgets/private/qtoolbar_p.h>
+#include <QtWidgets/qtoolbar.h>
+#include <QtWidgets/private/qtoolbarlayout_p.h>
+#endif
+#include <QtWidgets/qmainwindow.h>
+#if QT_CONFIG(rubberband)
+#include <QtWidgets/qrubberband.h>
+#endif
+#if QT_CONFIG(tabbar)
+#include <QtWidgets/private/qtabbar_p.h>
+#endif
+#include <QtWidgets/qapplication.h>
+#if QT_CONFIG(draganddrop)
+#include <QtGui/qdrag.h>
+#endif
+#include <QtCore/qmimedata.h>
+#if QT_CONFIG(statusbar)
+#include <QtWidgets/qstatusbar.h>
+#endif
+#include <QtCore/qstring.h>
+#include <QtWidgets/qstyle.h>
+#include <QtWidgets/qstylepainter.h>
+#include <QtCore/qvarlengtharray.h>
+#include <QtCore/qstack.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qpointer.h>
+#ifndef QT_NO_DEBUG_STREAM
+#  include <QtCore/qdebug.h>
+#  include <QtCore/qtextstream.h>
+#endif
+#include <QtWidgets/private/qmenu_p.h>
+#include <QtWidgets/private/qapplication_p.h>
+#include <QtWidgets/private/qlayoutengine_p.h>
+#include <QtWidgets/private/qwidgetresizehandler_p.h>
+#include <QtGui/qpa/qplatformwindow_p.h>
+#include <QtCore/QScopedValueRollback>
+#include <QtCore/private/qoffsetstringarray_p.h>
+#include <optional>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -37,6 +126,8 @@
 //      GPL-3.0-only
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
+
+using namespace Qt::StringLiterals;
 
 //  from src/widgets/widgets/qtoolbararealayout.cpp, line 24, as local:qtoolbararealayout.cpp:StateMarkers
 using StateMarkers = QMainWindowLayoutState::StateMarkers;
@@ -1192,6 +1283,382 @@ inline bool QToolBarAreaLayout::isEmpty() const
             return false;
     }
     return true;
+}
+
+//  from src/widgets/widgets/qtoolbararealayout.cpp, line 1154, as local:qtoolbararealayout.cpp:unpackRect
+static QRect unpackRect(uint geom0, uint geom1, bool *floating)
+{
+    *floating = geom0 & 1;
+    if (!*floating)
+        return QRect();
+
+    geom0 >>= 1;
+
+    int x = (int)(geom0 & 0x0000ffff) - 0x7FFF;
+    int y = (int)(geom1 & 0x0000ffff) - 0x7FFF;
+
+    geom0 >>= 16;
+    geom1 >>= 16;
+
+    int w = geom0 & 0x0000ffff;
+    int h = geom1 & 0x0000ffff;
+
+    return QRect(x, y, w, h);
+}
+
+//  from src/widgets/widgets/qtoolbararealayout.cpp, line 1250, as local:qtoolbararealayout.cpp:getInt
+static inline int getInt(QDataStream &stream)
+{
+    int x;
+    stream >> x;
+    return x;
+}
+
+//  from src/widgets/widgets/qtoolbar.cpp, line 117, as _ZN15QToolBarPrivate14setWindowStateEbbRK5QRect
+inline void QToolBarPrivate::setWindowState(bool floating, bool unplug, const QRect &rect)
+{
+    Q_Q(QToolBar);
+    bool visible = !q->isHidden();
+    bool wasFloating = q->isFloating(); // ...is also currently using popup menus
+
+    updateWindowFlags(floating, unplug);
+
+    if (floating != wasFloating)
+        layout->checkUsePopupMenu();
+
+    if (!rect.isNull())
+        q->setGeometry(rect);
+
+    if (visible)
+        q->show();
+
+    if (floating != wasFloating)
+        emit q->topLevelChanged(floating);
+}
+
+//  from src/widgets/widgets/qtoolbarlayout.cpp, line 120, as _ZN14QToolBarLayout17checkUsePopupMenuEv
+inline void QToolBarLayout::checkUsePopupMenu()
+{
+    QToolBar *tb = static_cast<QToolBar *>(parent());
+    QMainWindow *mw = qobject_cast<QMainWindow *>(tb->parent());
+    Qt::Orientation o = tb->orientation();
+    setUsePopupMenu(!mw || tb->isFloating() || perp(o, expandedSize(mw->size())) >= perp(o, mw->size()));
+}
+
+//  from src/widgets/widgets/qtoolbar.cpp, line 98, as _ZN15QToolBarPrivate17updateWindowFlagsEbb
+inline void QToolBarPrivate::updateWindowFlags(bool floating, bool unplug)
+{
+    Q_Q(QToolBar);
+    Qt::WindowFlags flags = floating ? Qt::Tool : Qt::Widget;
+
+    flags |= Qt::FramelessWindowHint;
+
+#if QT_CONFIG(draganddrop)
+    // If we are performing a platform drag the flag is not needed and we want to avoid recreating
+    // the platform window when it would be removed later
+    if (unplug && !QMainWindowLayout::needsPlatformDrag())
+        flags |= Qt::X11BypassWindowManagerHint;
+#else
+    Q_UNUSED(unplug);
+#endif
+
+    q->setWindowFlags(flags);
+}
+
+//  from src/widgets/widgets/qtoolbarlayout.cpp, line 98, as _ZN14QToolBarLayout15setUsePopupMenuEb
+inline void QToolBarLayout::setUsePopupMenu(bool set)
+{
+    if (!dirty && ((popupMenu == nullptr) == set))
+        invalidate();
+    if (!set) {
+        QObject::connect(extension, SIGNAL(clicked(bool)),
+                        this, SLOT(setExpanded(bool)), Qt::UniqueConnection);
+        extension->setPopupMode(QToolButton::DelayedPopup);
+        extension->setMenu(nullptr);
+        delete popupMenu;
+        popupMenu = nullptr;
+    } else {
+        QObject::disconnect(extension, SIGNAL(clicked(bool)),
+                            this, SLOT(setExpanded(bool)));
+        extension->setPopupMode(QToolButton::InstantPopup);
+        if (!popupMenu) {
+            popupMenu = new QMenu(extension);
+        }
+        extension->setMenu(popupMenu);
+    }
+}
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 3440, as _ZN17QMainWindowLayout17needsPlatformDragEv
+#if QT_CONFIG(draganddrop)
+inline bool QMainWindowLayout::needsPlatformDrag()
+{
+    static const bool wayland =
+            QGuiApplication::platformName().startsWith("wayland"_L1, Qt::CaseInsensitive);
+    return wayland;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+//  from src/widgets/widgets/qtoolbarlayout.cpp, line 542, as _ZNK14QToolBarLayout12expandedSizeERK5QSize
+inline QSize QToolBarLayout::expandedSize(const QSize &size) const
+{
+    if (dirty)
+        updateGeomArray();
+
+    QToolBar *tb = qobject_cast<QToolBar*>(parentWidget());
+    if (!tb)
+        return QSize(0, 0);
+    QMainWindow *win = qobject_cast<QMainWindow*>(tb->parentWidget());
+    Qt::Orientation o = tb->orientation();
+    QStyle *style = tb->style();
+    QStyleOptionToolBar opt;
+    tb->initStyleOption(&opt);
+    const int handleExtent = movable()
+            ? style->pixelMetric(QStyle::PM_ToolBarHandleExtent, &opt, tb) : 0;
+    const QMargins margins = contentsMargins();
+    const int spacing = this->spacing();
+    const int extensionExtent = style->pixelMetric(QStyle::PM_ToolBarExtensionExtent, &opt, tb);
+
+    int total_w = 0;
+    int count = 0;
+    for (int x = 0; x < items.size(); ++x) {
+        if (!geomArray[x].empty) {
+            total_w += (count == 0 ? 0 : spacing) + geomArray[x].minimumSize;
+            ++count;
+        }
+    }
+    if (count == 0)
+        return QSize(0, 0);
+
+    int min_w = pick(o, size);
+    int rows = (int)qSqrt(qreal(count));
+    if (rows == 1)
+        ++rows;      // we want to expand to at least two rows
+    int space = total_w/rows + spacing + extensionExtent;
+    space = qMax(space, min_w - pick(o, margins) - handleExtent);
+    if (win != nullptr)
+        space = qMin(space, pick(o, win->size()) - pick(o, margins) - handleExtent);
+
+    int w = 0;
+    int h = 0;
+    int i = 0;
+    while (i < items.size()) {
+        int count = 0;
+        int size = 0;
+        int prev = -1;
+        int rowHeight = 0;
+        for (; i < items.size(); ++i) {
+            if (geomArray[i].empty)
+                continue;
+
+            int newSize = size + (count == 0 ? 0 : spacing) + geomArray[i].minimumSize;
+            rowHeight = qMax(rowHeight, perp(o, items.at(i)->sizeHint()));
+            if (prev != -1 && newSize > space) {
+                if (count > 1 && size + spacing + extensionExtent > space) {
+                    size -= spacing + geomArray[prev].minimumSize;
+                    i = prev;
+                }
+                break;
+            }
+
+            size = newSize;
+            prev = i;
+            ++count;
+        }
+
+        w = qMax(size, w);
+        h += rowHeight + spacing;
+    }
+
+    w += pick(Qt::Horizontal, margins) + handleExtent + spacing + extensionExtent;
+    w = qMax(w, min_w);
+    if (win != nullptr)
+        w = qMin(w, pick(o, win->size()));
+    h += pick(Qt::Vertical, margins) - spacing; //there is no spacing before the first row
+
+    QSize result;
+    rpick(o, result) = w;
+    rperp(o, result) = h;
+    return result;
+}
+
+//  from src/widgets/widgets/qtoolbarlayout.cpp, line 222, as _ZNK14QToolBarLayout15updateGeomArrayEv
+inline void QToolBarLayout::updateGeomArray() const
+{
+    if (!dirty)
+        return;
+
+    QToolBarLayout *that = const_cast<QToolBarLayout*>(this);
+
+    QToolBar *tb = qobject_cast<QToolBar*>(parentWidget());
+    if (!tb)
+        return;
+    QStyle *style = tb->style();
+    QStyleOptionToolBar opt;
+    tb->initStyleOption(&opt);
+    const int handleExtent = movable()
+            ? style->pixelMetric(QStyle::PM_ToolBarHandleExtent, &opt, tb) : 0;
+    const QMargins margins = contentsMargins();
+    const int spacing = this->spacing();
+    const int extensionExtent = style->pixelMetric(QStyle::PM_ToolBarExtensionExtent, &opt, tb);
+    Qt::Orientation o = tb->orientation();
+
+    that->minSize = QSize(0, 0);
+    that->hint = QSize(0, 0);
+    rperp(o, that->minSize) = style->pixelMetric(QStyle::PM_ToolBarHandleExtent, &opt, tb);
+    rperp(o, that->hint) = style->pixelMetric(QStyle::PM_ToolBarHandleExtent, &opt, tb);
+
+    that->expanding = false;
+    that->empty = false;
+
+    QList<QLayoutStruct> a(items.size() + 1); // + 1 for the stretch
+
+    int count = 0;
+    for (int i = 0; i < items.size(); ++i) {
+        QToolBarItem *item = items.at(i);
+
+        QSize max = item->maximumSize();
+        QSize min = item->minimumSize();
+        QSize hint = item->sizeHint();
+        Qt::Orientations exp = item->expandingDirections();
+        bool empty = item->isEmpty();
+
+        that->expanding = expanding || exp & o;
+
+
+        if (item->widget()) {
+            if ((item->widget()->sizePolicy().horizontalPolicy() & QSizePolicy::ExpandFlag)) {
+                that->expandFlag = true;
+            }
+        }
+
+        if (!empty) {
+            if (count == 0) // the minimum size only displays one widget
+                rpick(o, that->minSize) += pick(o, min);
+            int s = perp(o, minSize);
+            rperp(o, that->minSize) = qMax(s, perp(o, min));
+
+            //we only add spacing before item (ie never before the first one)
+            rpick(o, that->hint) += (count == 0 ? 0 : spacing) + pick(o, hint);
+            s = perp(o, that->hint);
+            rperp(o, that->hint) = qMax(s, perp(o, hint));
+            ++count;
+        }
+
+        a[i].sizeHint = pick(o, hint);
+        a[i].maximumSize = pick(o, max);
+        a[i].minimumSize = pick(o, min);
+        a[i].expansive = exp & o;
+        if (o == Qt::Horizontal)
+            a[i].stretch = item->widget()->sizePolicy().horizontalStretch();
+        else
+            a[i].stretch = item->widget()->sizePolicy().verticalStretch();
+        a[i].empty = empty;
+    }
+
+    that->geomArray = a;
+    that->empty = count == 0;
+
+    rpick(o, that->minSize) += handleExtent;
+    that->minSize += QSize(pick(Qt::Horizontal, margins), pick(Qt::Vertical, margins));
+    if (items.size() > 1)
+        rpick(o, that->minSize) += spacing + extensionExtent;
+
+    rpick(o, that->hint) += handleExtent;
+    that->hint += QSize(pick(Qt::Horizontal, margins), pick(Qt::Vertical, margins));
+    that->dirty = false;
+}
+
+//  from src/widgets/widgets/qtoolbarlayout.cpp, line 213, as _ZNK14QToolBarLayout7movableEv
+inline bool QToolBarLayout::movable() const
+{
+    QToolBar *tb = qobject_cast<QToolBar*>(parentWidget());
+    if (!tb)
+        return false;
+    QMainWindow *win = qobject_cast<QMainWindow*>(tb->parentWidget());
+    return tb->isMovable() && win != nullptr;
+}
+
+//  from src/widgets/widgets/qtoolbararealayout.cpp, line 1258, as _ZN18QToolBarAreaLayout12restoreStateER11QDataStreamRK5QListIP8QToolBarEhN9QInternal8CallModeE
+inline bool QToolBarAreaLayout::restoreState(QDataStream &stream, const QList<QToolBar*> &_toolBars, uchar tmarker, QInternal::CallMode callMode)
+{
+    const auto marker = static_cast<StateMarkers>(tmarker);
+    const bool testing = callMode == QInternal::Testing;
+    QList<QToolBar*> toolBars = _toolBars;
+    int lines;
+    stream >> lines;
+
+    for (int j = 0; j < lines; ++j) {
+        int pos;
+        stream >> pos;
+        if (pos < 0 || pos >= QInternal::DockCount)
+            return false;
+        int cnt;
+        stream >> cnt;
+
+        QToolBarAreaLayoutInfo &dock = docks[pos];
+        const bool applyingLayout = !testing;
+        QToolBarAreaLayoutLine line(dock.o);
+
+        for (int k = 0; k < cnt; ++k) {
+            QToolBarAreaLayoutItem item;
+
+            QString objectName;
+            stream >> objectName;
+            uchar shown;
+            stream >> shown;
+            item.pos = getInt(stream);
+            item.size = getInt(stream);
+
+            /*
+               4.3.0 added floating toolbars, but failed to add the ability to restore them.
+               We need to store there geometry (four ints). We cannot change the format in a
+               patch release (4.3.1) by adding ToolBarStateMarkerEx2 to signal extra data. So
+               for now we'll pack it in the two legacy ints we no longer used in Qt4.3.0.
+               In 4.4, we should add ToolBarStateMarkerEx2 and fix this properly.
+            */
+
+            QRect rect;
+            bool floating = false;
+            uint geom0, geom1;
+            geom0 = getInt(stream);
+            if (marker == StateMarkers::ToolBarEx) {
+                geom1 = getInt(stream);
+                rect = unpackRect(geom0, geom1, &floating);
+            }
+
+            QToolBar *toolBar = nullptr;
+            for (int x = 0; x < toolBars.size(); ++x) {
+                if (toolBars.at(x)->objectName() == objectName) {
+                    toolBar = toolBars.takeAt(x);
+                    break;
+                }
+            }
+            if (toolBar == nullptr) {
+                continue;
+            }
+
+            if (applyingLayout) {
+                // Clear the previous widgetItem for the toolBar, so that it's
+                // assigned correctly in QWidgetItemV2 constructor.
+                auto *toolBarPrivate = QWidgetPrivate::get(toolBar);
+                toolBarPrivate->widgetItem = nullptr;
+                item.widgetItem = new QWidgetItemV2(toolBar);
+                toolBar->setOrientation(floating ? ((shown & 2) ? Qt::Vertical : Qt::Horizontal) : dock.o);
+                toolBar->setVisible(shown & 1);
+                toolBar->d_func()->setWindowState(floating, false, rect);
+
+                item.preferredSize = item.size;
+                line.toolBarItems.append(item);
+            }
+        }
+
+        if (applyingLayout) {
+            dock.lines.append(line);
+        }
+    }
+
+
+    return stream.status() == QDataStream::Ok;
 }
 //  -----------------------------------------------------------------------
 

@@ -39,6 +39,7 @@
     "ritual_take_QLogValue3DAxisFormatterPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QLogValue3DAxisFormatterPrivate": ["address"],
     "ritual_get_31QLogValue3DAxisFormatterPrivate6m_base": [
       "double", "address"
     ],

@@ -29,6 +29,7 @@
       "nothing", "address", "double"
     ],
     "ritual_take_QPressureReading": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPressureReading": ["address"],
     "ritual_own_ZN16QPressureReading14copyValuesFromEP14QSensorReading": [
       "nothing", "address", "address"
     ]

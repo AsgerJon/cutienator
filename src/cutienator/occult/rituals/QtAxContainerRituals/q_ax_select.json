@@ -20,6 +20,7 @@
     "ritual_ZN9QAxSelect23onFilterLineEditChangedERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_take_QAxSelect": ["bool", "address", "chars", "address"]
+    "ritual_take_QAxSelect": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAxSelect": ["address"]
   }
 }

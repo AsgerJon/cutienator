@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QObject, QSet
 from . import QAbstractGeoTileCache, QGeoMappingManagerEngine, QGeoTiledMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -57,14 +57,14 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
   -----------
 
   Every function of Qt's QGeoTiledMappingManagerEngine that has a ritual and
-  that Python can call so far, 19 names in all: 'metaObject', 'tr',
+  that Python can call so far, 20 names in all: 'metaObject', 'tr',
   'tileFetcher', 'createMap', 'releaseMap', 'tileSize', 'tileVersion',
-  'tileCache', 'cacheHint', 'engineTileFinished', 'engineTileError',
-  'tileError', 'tileVersionChanged', 'setTileFetcher', 'setTileSize',
-  'setTileVersion', 'setCacheHint', 'setTileCache', 'd_func'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QGeoTiledMappingManagerEngine that Python can read are attributes, 2 in
-  all: 'm_prefetchStyle', 'd_ptr'; see the section 'NAMESPACE'.
+  'updateTileRequests', 'tileCache', 'cacheHint', 'engineTileFinished',
+  'engineTileError', 'tileError', 'tileVersionChanged', 'setTileFetcher',
+  'setTileSize', 'setTileVersion', 'setCacheHint', 'setTileCache', 'd_func'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QGeoTiledMappingManagerEngine that Python can read are attributes, 2
+  in all: 'm_prefetchStyle', 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,9 +75,6 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QGeoTiledMappingManagerEngine::~QGeoTiledMappingManagerEngine()':
     the destructor: Python never removes a C++ QGeoTiledMappingManagerEngine.
-  - Qt's 'void QGeoTiledMappingManagerEngine::updateTileRequests(QGeoTiledMap
-    *map, const QSet<QGeoTileSpec> &tilesAdded, const QSet<QGeoTileSpec>
-    &tilesRemoved)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
   - Qt's 'QSharedPointer<QGeoTileTexture>
     QGeoTiledMappingManagerEngine::getTileTexture(const QGeoTileSpec &spec)':
     gives a type Python has no way to take yet.
@@ -106,7 +103,7 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QGeoTiledMappingManagerEngine that has no cute function
-    yet, 'getTileTexture', 'updateTileRequests', holds a function that raises
+    yet, 'getTileTexture', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -170,9 +167,9 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('tileError', 'tileVersionChanged')
 
-  #  A C++ QGeoTiledMappingManagerEngine Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QGeoTiledMappingManagerEngine Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGeoTiledMappingManagerEngine'
 
   #  The functions Qt calls itself that QGeoTiledMappingManagerEngine is the
@@ -181,11 +178,6 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
   #  refused, since Qt would never call what it wrote; see
   #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'updateTileRequests': (
-          'void '
-          'QGeoTiledMappingManagerEngine::updateTileRequests(QGeoTiledMap '
-          '*, const QSet<QGeoTileSpec> &, const QSet<QGeoTileSpec> &)',
-      ),
       'getTileTexture': (
           'QSharedPointer<QGeoTileTexture> '
           'QGeoTiledMappingManagerEngine::getTileTexture(const '
@@ -198,6 +190,16 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
   __virtual_functions__ = {
+      'updateTileRequests': (
+          ('_ZN29QGeoTiledMappingManagerEngine18updateTileRequestsEP12QGeoT'
+           'iledMapRK4QSetI12QGeoTileSpecES6_',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtLocation:QGeoTiledMap'),
+               ('address', 'list', 'QSet|QtLocation:QGeoTileSpec'),
+               ('address', 'list', 'QSet|QtLocation:QGeoTileSpec'),
+           )),
+      ),
       'engineTileFinished': (
           ('_ZN29QGeoTiledMappingManagerEngine18engineTileFinishedERK12QGeo'
            'TileSpecRK10QByteArrayRK7QString',
@@ -623,6 +625,56 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
         self._addressOf(map),
     )
 
+  @overload(QGeoTiledMap, QSet[QGeoTileSpec], QSet[QGeoTileSpec])
+  @overload(NoneType, QSet[QGeoTileSpec], QSet[QGeoTileSpec])
+  def updateTileRequests(
+      self,
+      map: Optional[QGeoTiledMap],
+      tilesAdded: QSet[QGeoTileSpec],
+      tilesRemoved: QSet[QGeoTileSpec],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QGeoTiledMappingManagerEngine::updateTileRequests(QGeoTiledMap *map,
+    const QSet<QGeoTileSpec> &tilesAdded, const QSet<QGeoTileSpec>
+    &tilesRemoved)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotiledmappingmanagerengine.html
+
+    Parameters
+    ----------
+
+    map : Optional[QGeoTiledMap]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    tilesAdded : QSet[QGeoTileSpec]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+
+    tilesRemoved : QSet[QGeoTileSpec]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QGeoTiledMappingManagerEngine::updateTileRequests(QGeoTiledMap
+    #      *map, const QSet<QGeoTileSpec> &tilesAdded, const
+    #      QSet<QGeoTileSpec> &tilesRemoved)
+    ritual = (
+        'ritual_ZN29QGeoTiledMappingManagerEngine18updateTileRequestsEP12QG'
+        'eoTiledMapRK4QSetI12QGeoTileSpecES6_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN29QGeoTiledMappingManagerEngine18updateTileRequests'
+          'EP12QGeoTiledMapRK4QSetI12QGeoTileSpecES6_')
+    self.uglySide.call(
+        ritual,
+        self._addressOf(map), self._valueOf(tilesAdded),
+        self._valueOf(tilesRemoved),
+    )
+
   def tileCache(self) -> Optional[QAbstractGeoTileCache]:
     """
     Calls Qt's 'QAbstractGeoTileCache
@@ -790,18 +842,3 @@ class QGeoTiledMappingManagerEngine(QGeoMappingManagerEngine):
         "function yet. Qt's 'QSharedPointer<QGeoTileTexture> "
         "QGeoTiledMappingManagerEngine::getTileTexture(const QGeoTileSpec "
         "&spec)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def updateTileRequests(*__, **_) -> Never:
-    """
-    Qt's 'void QGeoTiledMappingManagerEngine::updateTileRequests(QGeoTiledMap
-    *map, const QSet<QGeoTileSpec> &tilesAdded, const QSet<QGeoTileSpec>
-    &tilesRemoved)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGeoTiledMappingManagerEngine.updateTileRequests' has no cute "
-        "function yet. Qt's 'void "
-        "QGeoTiledMappingManagerEngine::updateTileRequests(QGeoTiledMap "
-        "*map, const QSet<QGeoTileSpec> &tilesAdded, const "
-        "QSet<QGeoTileSpec> &tilesRemoved)': names 'QSet<QGeoTileSpec>', "
-        "which has no cute class yet.")

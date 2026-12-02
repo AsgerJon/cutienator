@@ -78,6 +78,7 @@
     "ritual_take_QOpenGLEngineShaderManager": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QOpenGLEngineShaderManager": ["address"],
     "ritual_get_26QOpenGLEngineShaderManager13sharedShaders": [
       "address", "address"
     ],

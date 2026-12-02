@@ -359,7 +359,10 @@ class InstanceModel(QAbstractListModel):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> InstanceModel::roleNames() const
-    address = self.uglySide.call('ritual_ZNK13InstanceModel9roleNamesEv')
+    ritual = 'ritual_ZNK13InstanceModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK13InstanceModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 

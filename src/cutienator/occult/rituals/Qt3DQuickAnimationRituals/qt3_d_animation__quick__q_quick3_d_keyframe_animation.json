@@ -29,6 +29,7 @@
     "ritual_take_Qt3DAnimation_Quick_QQuick3DKeyframeAnimation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DAnimation_Quick_QQuick3DKeyframeAnimation": ["address"],
     "ritual_drop_Qt3DAnimation_Quick_QQuick3DKeyframeAnimation__QQmlListProperty_Qt3DCore_QTransform": [
       "nothing", "address"
     ]

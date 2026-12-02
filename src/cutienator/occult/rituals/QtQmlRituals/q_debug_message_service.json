@@ -24,6 +24,7 @@
     ],
     "ritual_take_QDebugMessageService": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QDebugMessageService": ["address"]
   }
 }

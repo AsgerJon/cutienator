@@ -83,6 +83,7 @@
     ],
     "ritual_ZN17QFileInfoGatherer13createWatcherEv": ["nothing", "address"],
     "ritual_take_QFileInfoGatherer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QFileInfoGatherer": ["address"],
     "ritual_own_ZN17QFileInfoGatherer5eventEP6QEvent": [
       "bool", "address", "address"
     ],

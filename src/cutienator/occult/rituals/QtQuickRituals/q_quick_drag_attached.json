@@ -109,6 +109,7 @@
     "ritual_take_QQuickDragAttached": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickDragAttached": ["address"],
     "ritual_own_ZN18QQuickDragAttached5eventEP6QEvent": [
       "bool", "address", "address"
     ]

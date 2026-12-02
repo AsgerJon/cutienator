@@ -5,6 +5,19 @@
     "h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN23QQmlAbstractColumnModel14ColumnMetadataC1Ev": ["address"]
+    "ritual_ZN23QQmlAbstractColumnModel14ColumnMetadataC1Ev": ["address"],
+    "ritual_list_make_QQmlAbstractColumnModel__ColumnMetadata": ["address"],
+    "ritual_list_add_QQmlAbstractColumnModel__ColumnMetadata": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlAbstractColumnModel__ColumnMetadata": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQmlAbstractColumnModel__ColumnMetadata": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlAbstractColumnModel__ColumnMetadata": [
+      "nothing", "address"
+    ]
   }
 }

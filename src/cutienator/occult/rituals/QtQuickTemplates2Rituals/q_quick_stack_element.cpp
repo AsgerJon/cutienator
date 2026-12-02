@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickTemplat
 //  es2/6.12.0/QtQuickTemplates2/private/qquickstackelement_p_p.h, Qt 6.12.0.
 //  Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
 #include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qtquicktemplates2global_p.h>
 #include <QtQuickTemplates2/QtQuickTemplates2>
@@ -343,6 +345,20 @@ inline void QQuickStackElement::completeTransition(QQuickTransition *quickTransi
     QQuickItemViewTransitionableItem::completeTransition(quickTransition);
 }
 #endif  // QT_CONFIG(quick_viewtransitions)
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstackelement.cpp, line 246, as _ZN18QQuickStackElement8setIndexEi
+inline void QQuickStackElement::setIndex(int value)
+{
+    if (index == value)
+        return;
+
+    index = value;
+#if QT_CONFIG(quick_viewtransitions)
+    QQuickStackViewAttached *attached = attachedStackObject(this);
+    if (attached)
+        emit attached->indexChanged();
+#endif
+}
 //  -----------------------------------------------------------------------
 
 //  A QQuickStackElement that Python can take functions over in. Every QQuickStackElement
@@ -1036,4 +1052,46 @@ void ritual_set_18QQuickStackElement17qmlCallingContext(
     QQuickStackElement *self,
     const QV4::PersistentValue *value) {
   self->qmlCallingContext = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QQuickStackElement *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QQuickStackElement *> *ritual_qset_make_QQuickStackElement_ptr() {
+  return new QSet<QQuickStackElement *>();
+}
+
+//  void QSet<QQuickStackElement *>::insert(const QQuickStackElement *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QQuickStackElement_ptr(
+    QSet<QQuickStackElement *> *self,
+    QQuickStackElement *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QQuickStackElement *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QQuickStackElement_ptr(
+    const QSet<QQuickStackElement *> *self) {
+  return self->size();
+}
+
+//  const QQuickStackElement * &QSet<QQuickStackElement
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QQuickStackElement *ritual_qset_at_QQuickStackElement_ptr(
+    const QSet<QQuickStackElement *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QQuickStackElement *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QQuickStackElement_ptr(
+    QSet<QQuickStackElement *> *self) {
+  delete self;
 }

@@ -161,6 +161,7 @@
     ],
     "ritual_ZN7QCamera6d_funcEv": ["address", "address"],
     "ritual_ZNK7QCamera6d_funcEv": ["address", "address"],
-    "ritual_take_QCamera": ["bool", "address", "chars", "address"]
+    "ritual_take_QCamera": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCamera": ["address"]
   }
 }

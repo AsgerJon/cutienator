@@ -13,10 +13,10 @@
 typedef int (*CuteQAccessibleSelectionInterfaceCall0)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void * (*CuteQAccessibleSelectionInterfaceCall1)(const void *, int, int *);
+typedef const QList<QAccessibleInterface *> * (*CuteQAccessibleSelectionInterfaceCall1)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef bool (*CuteQAccessibleSelectionInterfaceCall2)(const void *, QAccessibleInterface *, int *);
+typedef void * (*CuteQAccessibleSelectionInterfaceCall2)(const void *, int, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 typedef bool (*CuteQAccessibleSelectionInterfaceCall3)(const void *, QAccessibleInterface *, int *);
@@ -25,15 +25,18 @@ typedef bool (*CuteQAccessibleSelectionInterfaceCall3)(const void *, QAccessible
 typedef bool (*CuteQAccessibleSelectionInterfaceCall4)(const void *, QAccessibleInterface *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef bool (*CuteQAccessibleSelectionInterfaceCall5)(const void *, int *);
+typedef bool (*CuteQAccessibleSelectionInterfaceCall5)(const void *, QAccessibleInterface *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 typedef bool (*CuteQAccessibleSelectionInterfaceCall6)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef bool (*CuteQAccessibleSelectionInterfaceCall7)(const void *, int *);
+#endif  // QT_CONFIG(accessibility)
 class CuteQAccessibleSelectionInterface : public QAccessibleSelectionInterface {
 public:
   using QAccessibleSelectionInterface::QAccessibleSelectionInterface;
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(accessibility)
@@ -43,38 +46,44 @@ public:
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK29QAccessibleSelectionInterface12selectedItemEi")) {
+    if (!std::strcmp(key, "_ZNK29QAccessibleSelectionInterface13selectedItemsEv")) {
       taken[1] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK29QAccessibleSelectionInterface10isSelectedEP20QAccessibleInterface")) {
+    if (!std::strcmp(key, "_ZNK29QAccessibleSelectionInterface12selectedItemEi")) {
       taken[2] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN29QAccessibleSelectionInterface6selectEP20QAccessibleInterface")) {
+    if (!std::strcmp(key, "_ZNK29QAccessibleSelectionInterface10isSelectedEP20QAccessibleInterface")) {
       taken[3] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN29QAccessibleSelectionInterface8unselectEP20QAccessibleInterface")) {
+    if (!std::strcmp(key, "_ZN29QAccessibleSelectionInterface6selectEP20QAccessibleInterface")) {
       taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN29QAccessibleSelectionInterface9selectAllEv")) {
+    if (!std::strcmp(key, "_ZN29QAccessibleSelectionInterface8unselectEP20QAccessibleInterface")) {
       taken[5] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN29QAccessibleSelectionInterface5clearEv")) {
+    if (!std::strcmp(key, "_ZN29QAccessibleSelectionInterface9selectAllEv")) {
       taken[6] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZN29QAccessibleSelectionInterface5clearEv")) {
+      taken[7] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
@@ -85,10 +94,24 @@ public:
   //  int QAccessibleSelectionInterface::selectedItemCount() const
   int selectedItemCount() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAccessibleSelectionInterfaceCall0 call = reinterpret_cast<CuteQAccessibleSelectionInterfaceCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAccessibleSelectionInterfaceCall0 cuteCall = reinterpret_cast<CuteQAccessibleSelectionInterfaceCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return int();
+  }
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+  //  QList<QAccessibleInterface *>
+  //      QAccessibleSelectionInterface::selectedItems() const
+  QList<QAccessibleInterface *> selectedItems() const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQAccessibleSelectionInterfaceCall1 cuteCall = reinterpret_cast<CuteQAccessibleSelectionInterfaceCall1>(taken[1]);
+      const QList<QAccessibleInterface *> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return {};
   }
@@ -98,11 +121,11 @@ public:
   //  QAccessibleInterface *QAccessibleSelectionInterface::selectedItem(int
   //      selectionIndex) const
   QAccessibleInterface *selectedItem(int selectionIndex) const override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQAccessibleSelectionInterfaceCall1 call = reinterpret_cast<CuteQAccessibleSelectionInterfaceCall1>(taken[1]);
-      void * given = call(this, selectionIndex, &handled);
-      if (handled) return static_cast<QAccessibleInterface *>(given);
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQAccessibleSelectionInterfaceCall2 cuteCall = reinterpret_cast<CuteQAccessibleSelectionInterfaceCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, selectionIndex, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
     return QAccessibleSelectionInterface::selectedItem(selectionIndex);
   }
@@ -112,11 +135,11 @@ public:
   //  bool QAccessibleSelectionInterface::isSelected(QAccessibleInterface
   //      *childItem) const
   bool isSelected(QAccessibleInterface *childItem) const override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQAccessibleSelectionInterfaceCall2 call = reinterpret_cast<CuteQAccessibleSelectionInterfaceCall2>(taken[2]);
-      bool given = call(this, childItem, &handled);
-      if (handled) return given;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQAccessibleSelectionInterfaceCall3 cuteCall = reinterpret_cast<CuteQAccessibleSelectionInterfaceCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, childItem, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAccessibleSelectionInterface::isSelected(childItem);
   }
@@ -126,13 +149,13 @@ public:
   //  bool QAccessibleSelectionInterface::select(QAccessibleInterface
   //      *childItem)
   bool select(QAccessibleInterface *childItem) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQAccessibleSelectionInterfaceCall3 call = reinterpret_cast<CuteQAccessibleSelectionInterfaceCall3>(taken[3]);
-      bool given = call(this, childItem, &handled);
-      if (handled) return given;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQAccessibleSelectionInterfaceCall4 cuteCall = reinterpret_cast<CuteQAccessibleSelectionInterfaceCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, childItem, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -140,39 +163,39 @@ public:
   //  bool QAccessibleSelectionInterface::unselect(QAccessibleInterface
   //      *childItem)
   bool unselect(QAccessibleInterface *childItem) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQAccessibleSelectionInterfaceCall4 call = reinterpret_cast<CuteQAccessibleSelectionInterfaceCall4>(taken[4]);
-      bool given = call(this, childItem, &handled);
-      if (handled) return given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQAccessibleSelectionInterfaceCall5 cuteCall = reinterpret_cast<CuteQAccessibleSelectionInterfaceCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, childItem, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(accessibility)
 
 #if QT_CONFIG(accessibility)
   //  bool QAccessibleSelectionInterface::selectAll()
   bool selectAll() override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQAccessibleSelectionInterfaceCall5 call = reinterpret_cast<CuteQAccessibleSelectionInterfaceCall5>(taken[5]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQAccessibleSelectionInterfaceCall6 cuteCall = reinterpret_cast<CuteQAccessibleSelectionInterfaceCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(accessibility)
 
 #if QT_CONFIG(accessibility)
   //  bool QAccessibleSelectionInterface::clear()
   bool clear() override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQAccessibleSelectionInterfaceCall6 call = reinterpret_cast<CuteQAccessibleSelectionInterfaceCall6>(taken[6]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQAccessibleSelectionInterfaceCall7 cuteCall = reinterpret_cast<CuteQAccessibleSelectionInterfaceCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(accessibility)
 };
@@ -275,6 +298,20 @@ bool ritual_own_ZNK29QAccessibleSelectionInterface10isSelectedEP20QAccessibleInt
     const QAccessibleSelectionInterface *self,
     QAccessibleInterface *childItem) {
   return self->QAccessibleSelectionInterface::isSelected(childItem);
+}
+
+#endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(accessibility)
+
+//  QAccessibleSelectionInterface::QAccessibleSelectionInterface()
+extern "C" Q_DECL_EXPORT
+QAccessibleSelectionInterface *ritual_ZN29QAccessibleSelectionInterfaceC1Ev() {
+  return new CuteQAccessibleSelectionInterface();
 }
 
 #endif  // QT_CONFIG(accessibility)

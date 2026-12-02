@@ -4900,3 +4900,26 @@ void ritual_set_17QQmlJSCompilePass10m_function(
     const QQmlJSCompilePass::Function *value) {
   self->m_function = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQmlJSCompilePass::QQmlJSCompilePass(const QV4::Compiler::JSUnitGenerator
+//      *jsUnitGenerator, const QQmlJSTypeResolver *typeResolver,
+//      QQmlJSLogger *logger, const BasicBlocks &basicBlocks, const
+//      InstructionAnnotations &annotations)
+extern "C" Q_DECL_EXPORT
+QQmlJSCompilePass *ritual_ZN17QQmlJSCompilePassC1EPKN3QV48Compiler15JSUnitGeneratorEPK18QQmlJSTypeResolverP12QQmlJSLoggerRK8QFlatMapIiNS_10BasicBlockESt4lessIiE5QListIiESE_ISB_EERKSA_IiNS_21InstructionAnnotationESD_SF_SE_ISK_EE(
+    const QV4::Compiler::JSUnitGenerator *jsUnitGenerator,
+    const QQmlJSTypeResolver *typeResolver,
+    QQmlJSLogger *logger,
+    const QQmlJSCompilePass::BasicBlocks *basicBlocks,
+    const QQmlJSCompilePass::InstructionAnnotations *annotations) {
+  return new CuteQQmlJSCompilePass(
+      jsUnitGenerator,
+      typeResolver,
+      logger,
+      *basicBlocks,
+      *annotations);
+}

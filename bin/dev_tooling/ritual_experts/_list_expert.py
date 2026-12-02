@@ -16,6 +16,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   Record = Dict[str, Any]
   Taken = Tuple[str, str, Tuple[str, ...]]
   Given = Tuple[str, str, str, Tuple[str, ...]]
+  Handed = Tuple[str, str, Tuple[str, str, str]]
+  HandedBack = Tuple[str, Tuple[str, str, str], str]
 
 
 class ListExpert(TypeExpert):
@@ -32,6 +34,11 @@ class ListExpert(TypeExpert):
   around: 'getListKinds' goes through the whole tree once for that,
   for the maps and the data members as well, and keeps what it found
   on the tree.
+
+  A set of Qt, as 'QSet<QUrl>', is a kind of list here as well: it
+  crosses the same way and has rituals of the same five roles, under
+  'ritual_qset_' where a list's are under 'ritual_list_'; its 'at'
+  steps through the set to the place asked for.
 
   A list of a class Qt writes inside another, as
   'QList<QTextEdit::ExtraSelection>', is written by that class like any.
@@ -58,6 +65,18 @@ class ListExpert(TypeExpert):
       return True
     arguments = plan.get('arguments') or ()
     return any(a['passing'].get('kind') == 'list' for a in arguments)
+
+  @staticmethod
+  def usesSet(plan: Record) -> bool:
+    """Says whether a ritual takes or gives a set, or is one of the
+    rituals of a set itself: its file needs Qt's header of sets."""
+    found = [plan.get('listed')]
+    giving = plan.get('giving') or dict()
+    found.append(giving.get('listed'))
+    found.extend(
+        a['passing'].get('listed') for a in plan.get('arguments') or ())
+    return any(
+        listed and listed.get('container') == 'QSet' for listed in found)
 
   @staticmethod
   def findCounted(member: Record) -> List[Tuple[int, int, str]]:
@@ -238,7 +257,8 @@ class ListExpert(TypeExpert):
         for cppType in types:
           bare = cppType.replace('const ', '').replace(' &', '').strip()
           templated = any(
-              mark in cppType for mark in ('QList<', 'QMap<', 'QHash<'))
+              mark in cppType
+              for mark in ('QList<', 'QSet<', 'QMap<', 'QHash<'))
           if not templated and bare not in aliases:
             #  A list is written 'QList<...>', or by a second name Qt
             #  has for one, as 'QStringList'. Anything else is spared
@@ -303,19 +323,17 @@ class ListExpert(TypeExpert):
     #  A number is known by the name the header gives it, as 'quint32':
     #  that name means one type on every system, where the type it ends
     #  as on this one, as 'unsigned int', may not.
-    written = ''
-    if cppType.startswith('QList<') and cppType.endswith('>'):
-      written = cppType[len('QList<'):-1].strip()
+    container, written = self._splitContainer(cppType)
     numberKind = self.getNumberKinds().get(written)
     if numberKind is not None:
-      return dict(
-          listType='QList<%s>' % written, element=written,
+      return self._withContainer(container, dict(
+          listType='%s<%s>' % (container, written), element=written,
           crossing='number', holds=numberKind, tag=numberKind,
-      )
+      ))
     cppType = generator._followAliases(cppType)
-    if not cppType.startswith('QList<') or not cppType.endswith('>'):
+    container, element = self._splitContainer(cppType)
+    if not container:
       return None
-    element = cppType[len('QList<'):-1].strip()
     tables = generator._getTypeTables()
     if element == ValueExpert.getTextName():
       crossing, holds, tag = 'text', element, element
@@ -331,10 +349,37 @@ class ListExpert(TypeExpert):
     #  A class or enum Qt writes inside another class, as
     #  'QTextEdit::ExtraSelection', has its words joined as the file of
     #  its rituals joins them.
-    return dict(
-        listType='QList<%s>' % element, element=element,
+    return self._withContainer(container, dict(
+        listType='%s<%s>' % (container, element), element=element,
         crossing=crossing, holds=holds, tag=tag.replace('::', '__'),
-    )
+    ))
+
+  @staticmethod
+  def _splitContainer(cppType: str) -> Tuple[str, str]:
+    """Gives the container of a type that is a list or a set of Qt,
+    'QList' or 'QSet', and what it holds, as C++ writes it; two empty
+    strings for any other type."""
+    for container in ('QList', 'QSet'):
+      opening = '%s<' % container
+      if cppType.startswith(opening) and cppType.endswith('>'):
+        return container, cppType[len(opening):-1].strip()
+    return '', ''
+
+  @staticmethod
+  def _withContainer(container: str, listed: Record) -> Record:
+    """
+    Gives a kind its container, 'QList' or 'QSet', and the stem its
+    rituals are named by: 'ritual_list_' or 'ritual_qset_' and the tag
+    of what it holds. The tag of a set is the tag of what it holds with
+    'QSet_' first, so a set and a list of one class are two kinds.
+    """
+    listed['container'] = container
+    listed['stem'] = '%s_%%s_%s' % (
+        'ritual_qset' if container == 'QSet' else 'ritual_list',
+        listed['tag'])
+    if container == 'QSet':
+      listed['tag'] = 'QSet_%s' % listed['tag']
+    return listed
 
   def claims(self, written: str, plain: str) -> bool:
     """Claims a list handed around as a value; see 'findListKind'."""
@@ -362,6 +407,37 @@ class ListExpert(TypeExpert):
     return '%s *' % className, opening, '));', self._findNeeds(
         giving['listed'])
 
+  def handOver(
+      self,
+      name: str,
+      written: str,
+      passing: Record,
+  ) -> Optional[Handed]:
+    """
+    A list Qt hands a function Python took over goes by the address of
+    the C++ list, as a value does: the Python function gets a cute list
+    standing for Qt's, for as long as the call lasts. For Python, its
+    word is 'list', with the kind of list as C++ writes it, as
+    'QList<QUrl>'; the class generator says where Python finds the
+    class of that kind.
+    """
+    listType = passing['className']
+    taken = 'const %s *' % listType
+    return taken, '&%s' % name, ('address', 'list', listType)
+
+  def handBack(self, written: str, giving: Record) -> Optional[HandedBack]:
+    """
+    Python gives the address of a C++ list, of a cute list or of one
+    made of a list of Python, and the function gives a copy of it. A
+    function that gives a list it keeps, as 'const QStringList &',
+    cannot give one made for the call.
+    """
+    if '&' in written:
+      return None
+    listType = giving['className']
+    given = 'const %s *' % listType
+    return given, ('address', 'list', listType), '*cuteGiven'
+
   @staticmethod
   def _findNeeds(listed: Record) -> Tuple[str, ...]:
     """Gives the class whose header has to be known for a list: the
@@ -383,6 +459,7 @@ class ListExpert(TypeExpert):
     plans = []  # type: List[Record]
     for listed in self.getOwnListKinds():
       listType, element = listed['listType'], listed['element']
+      container = listed['container']
       byValue = listed['crossing'] == 'value'
       handed = 'const %s *' % element if byValue else element
       back = '%s *' % element if byValue else element
@@ -391,28 +468,41 @@ class ListExpert(TypeExpert):
       word = 'address'
       if listed['crossing'] == 'enum':
         word = self.getGenerator()._findPassing(element, element)['word']
+      if container == 'QSet':
+        #  A set has no places: the element at a place is the one its
+        #  iteration reaches there.
+        adding = ('void %s::insert(const %s &value)' % (listType, element),
+                  'self->insert(%selement);' % ('*' if byValue else ''))
+        reached = '*std::next(self->cbegin(), index)'
+        shownAt = 'const %s &%s::const_iterator::operator*() const' % (
+            element, listType)
+      else:
+        adding = ('void %s::append(const %s &value)' % (listType, element),
+                  'self->append(%selement);' % ('*' if byValue else ''))
+        reached = 'self->at(index)'
+        shownAt = 'const %s &%s::at(qsizetype i) const' % (
+            element, listType)
       shapes = (
-          ('make', '%s::QList()' % listType, '%s *' % listType, (),
-           ('address',), 'return new %s();' % listType),
-          ('add', 'void %s::append(const %s &value)' % (listType, element),
+          ('make', '%s::%s()' % (listType, container), '%s *' % listType,
+           (), ('address',), 'return new %s();' % listType),
+          ('add', adding[0],
            'void', (('self', '%s *' % listType), ('element', handed)),
-           ('nothing', 'address', word),
-           'self->append(%selement);' % ('*' if byValue else '')),
+           ('nothing', 'address', word), adding[1]),
           ('size', 'qsizetype %s::size() const' % listType, 'long long',
            (('self', 'const %s *' % listType),), ('long long', 'address'),
            'return self->size();'),
-          ('at', 'const %s &%s::at(qsizetype i) const' % (element, listType),
+          ('at', shownAt,
            back, (('self', 'const %s *' % listType), ('index', 'long long')),
            (word, 'address', 'long long'),
-           'return new %s(self->at(index));' % element if byValue
-           else 'return self->at(index);'),
-          ('drop', '%s::~QList()' % listType, 'void',
+           'return new %s(%s);' % (element, reached) if byValue
+           else 'return %s;' % reached),
+          ('drop', '%s::~%s()' % (listType, container), 'void',
            (('self', '%s *' % listType),), ('nothing', 'address'),
            'delete self;'),
       )
       for role, shown, gives, takes, sigil, line in shapes:
         plan = dict(
-            ritualName='ritual_list_%s_%s' % (role, listed['tag']),
+            ritualName=listed['stem'] % role,
             function=shown, kind='list', gives=gives, takes=takes,
             sigil=sigil, needs=(), unknownTypes=(), unsureNumbers=(),
             words=(), variadic=False, name='', arguments=(), giving=None,

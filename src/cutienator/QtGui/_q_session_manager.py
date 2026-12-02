@@ -57,8 +57,8 @@ class QSessionManager(QObject):
     takes in Python what 'QSessionManagerPrivate *QSessionManager::d_func()'
     takes.
   - Qt's 'QSessionManager::QSessionManager(QGuiApplication *app, QString &id,
-    QString &key)': takes a number or text to change, which a constructor
-    cannot give back.
+    QString &key)': takes a number, text or list to change, which a
+    constructor cannot give back.
   - Qt's 'QSessionManager::~QSessionManager()': the destructor: Python never
     removes a C++ QSessionManager.
 
@@ -420,14 +420,14 @@ class QSessionManager(QObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QSessionManager::QSessionManager(QGuiApplication *app, QString &id,
-    QString &key)': takes a number or text to change, which a constructor
-    cannot give back.
+    QString &key)': takes a number, text or list to change, which a
+    constructor cannot give back.
     """
     raise NotImplementedError(
         "'QSessionManager.__init__' has no cute function yet. Qt's "
         "'QSessionManager::QSessionManager(QGuiApplication *app, QString "
-        "&id, QString &key)': takes a number or text to change, which a "
-        "constructor cannot give back.")
+        "&id, QString &key)': takes a number, text or list to change, which "
+        "a constructor cannot give back.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -55,6 +55,7 @@
     "ritual_take_QQuickSmoothedAnimation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickSmoothedAnimation": ["address"],
     "ritual_own_ZNK23QQuickSmoothedAnimation8durationEv": ["int", "address"],
     "ritual_own_ZN23QQuickSmoothedAnimation11setDurationEi": [
       "nothing", "address", "int"

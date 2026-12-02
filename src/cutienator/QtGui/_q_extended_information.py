@@ -22,10 +22,9 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QFileDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QDateTime, QFileInfo, QTimeZone
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -48,18 +47,16 @@ class QExtendedInformation(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QExtendedInformation that has a ritual and that
-  Python can call so far, 11 names in all: 'isDir', 'isFile', 'isSystem',
-  '__eq__', 'isCaseSensitive', 'type', 'isSymLink', 'isHidden', 'fileInfo',
-  'lastModified', 'size'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's QExtendedInformation that Python can
-  read are attributes, 3 in all: 'displayType', 'icon', 'mFileInfo'; see the
-  section 'NAMESPACE'.
+  Python can call so far, 12 names in all: 'isDir', 'isFile', 'isSystem',
+  '__eq__', 'isCaseSensitive', 'permissions', 'type', 'isSymLink',
+  'isHidden', 'fileInfo', 'lastModified', 'size'. It can be made from Python,
+  in 3 ways; see '__init__'. The data members of Qt's QExtendedInformation
+  that Python can read are attributes, 3 in all: 'displayType', 'icon',
+  'mFileInfo'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QFile::Permissions QExtendedInformation::permissions() const':
-    gives a type Python has no way to take yet.
   - Qt's 'QExtendedInformation::~QExtendedInformation()': the destructor:
     Python removes its C++ QExtendedInformation by it, and has no other use
     for it.
@@ -76,9 +73,6 @@ class QExtendedInformation(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QExtendedInformation back gives a copy the ritual
     made for Python, in a new cute QExtendedInformation.
-  - Each name of Qt's QExtendedInformation that has no cute function yet,
-    'permissions', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QExtendedInformation, each a class in here as
@@ -186,6 +180,25 @@ class QExtendedInformation(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK20QExtendedInformation15isCaseSensitiveEv',
     )
+
+  def permissions(self) -> QFileDevice.Permissions:
+    """
+    Calls Qt's 'QFile::Permissions QExtendedInformation::permissions()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qextendedinformation.html#permissions
+
+    Returns
+    -------
+
+    QFileDevice.Permissions
+      The value standing for the combination Qt gave back.
+    """
+    #  QFile::Permissions QExtendedInformation::permissions() const
+    return QFileDevice.Permissions(self.uglySide.call(
+        'ritual_ZNK20QExtendedInformation11permissionsEv',
+    ))
 
   def type(self) -> Type:
     """
@@ -501,14 +514,3 @@ class QExtendedInformation(CuteMixin, metaclass=MetaCute):
     """
     #  bool QExtendedInformation::isSystem()
     return self.uglySide.call('ritual_ZN20QExtendedInformation8isSystemEv')
-
-  @staticmethod
-  def permissions(*__, **_) -> Never:
-    """
-    Qt's 'QFile::Permissions QExtendedInformation::permissions() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QExtendedInformation.permissions' has no cute function yet. Qt's "
-        "'QFile::Permissions QExtendedInformation::permissions() const': "
-        "gives a type Python has no way to take yet.")

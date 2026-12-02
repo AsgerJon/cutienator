@@ -2,8 +2,8 @@
 
 Started 2026-12-02 on his word: "save this as a ledger that will be the
 central focus of the next several sessions". Every item cutienator
-misses, in one table, one row per cause. Work goes through it one
-bucket at a time; each session starts here and ends by writing its
+misses, in one table, one gap category per cause. Work goes through it one
+gap category at a time; each session starts here and ends by writing its
 progress below.
 
 ## What is counted
@@ -24,11 +24,11 @@ heading says "Qt means X to be private" is private):
 cd /home/AsgerJon/PycharmProjects/cutienator
 taskset -c 7 python3 bin/dev_tooling/count_stubs.py src/cutienator \
   tmp/keep/stubs/stubs_detail_DATE.tsv
-taskset -c 7 python3 bin/dev_tooling/bucket_all.py src/cutienator \
+taskset -c 7 python3 bin/dev_tooling/gap_categories.py src/cutienator \
   tmp/keep/stubs/stubs_detail_DATE.tsv tmp/keep/stubs/unsorted_DATE.tsv
 ```
 
-`bin/dev_tooling/bucket_all.py` sorts by the reason in the docstring
+`bin/dev_tooling/gap_categories.py` sorts by the reason in the docstring
 first, then, for a reason that only names a type, by the kind of that
 type. The detail of
 every stub (which class, which function, its reason) is in the `.tsv`.
@@ -109,36 +109,223 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 28. `QFuture<QStringList> QHelpEngineCore::requestIndex(const QString &)`
 29. `QDBusReply<QString> QDBusConnectionInterface::serviceOwner(...)`
 
-## Known limits of the sorting (check before working a bucket)
+## Known limits of the sorting (check before working a gap category)
 
-- The buckets are a first pass by the words of the reasons and the
-  types. Before a bucket is worked, its items are looked at and the
+- The gap categories are a first pass by the words of the reasons and the
+  types. Before a gap category is worked, its items are looked at and the
   real cause named (his rule: say WHAT the problem is, and if it is
   one of our own assumptions, change that).
-- Row 7 holds some enums and flags the generator fails to name, as
+- Gap category 7 holds some enums and flags the generator fails to name, as
   `QCoapMessage::Type` and `QChartView::RubberBands`: they belong to
-  row 11 once checked.
-- Row 16: the class file does not say why a function Qt calls is left
+  gap category 11 once checked.
+- Gap category 16: the class file does not say why a function Qt calls is left
   out; the generator's `_planCallback` knows. To be asked of it.
-- Rows 12 and 14 have a Python way already (iterating a class with
+- Gap categories 12 and 14 have a Python way already (iterating a class with
   'at' and 'size'; a property's getter and setter); whether they stay
   stubs is his call.
-- Rows 1, 2, 5 are mostly private classes: code Qt keeps in its
+- Gap categories 1, 2, 5 are mostly private classes: code Qt keeps in its
   libraries without a name. The road is copying from Qt's source
   (CopyExpert), his rule "supply virtuals, never drop".
 
-## How the work goes (his rules)
+## The procedure
 
-- One bucket at a time, his pick. Say what it is in Python terms first.
-- A generator change gets his word (samples first); a change that saves
-  fewer than about 100 items is done by hand (by_hand.txt).
-- Builds, summons and class runs on gcloud, announced in the chat, the
-  VM stopped after; quick checks here on one core.
-- After a bucket: measure again with the two commands above, write the
-  new numbers into the table (State: done or the count left) and a line
-  in the log below.
+Set up 2026-12-02 on his word: "stop everything, and begin setting up a
+systematic procedure for fixing the remaining items".
+
+Work goes in CYCLES. One cycle takes several gap categories from open to done.
+Nothing runs on gcloud outside the gcloud step of a cycle, and no
+cycle starts before the one before it is committed.
+
+### 1. Triage (here, no gcloud, once for all gap categories, then kept current)
+
+For every gap category of the table, written into the "Triage" section below:
+
+- the real cause, in Python terms, from looking at its items (not from
+  the words of the reasons alone);
+- the fix, one of: RITUALGENERATOR (named by its expert, as
+  CuteClassExpert), CLASSGENERATOR (ClassGenerator or ClassText), HAND (fewer
+  than about 100 items: by hand, recorded in by_hand.txt), DECISION
+  (his: a design question, written as one question with the options),
+  NONE (stays a stub, with why);
+- its samples: a few classes whose items it fixes, to check it by.
+
+The DECISION questions go to him together, in one message.
+
+### 2. Plan a cycle (here)
+
+He picks the gap categories of the next cycle from the triaged ones. The cycle is
+written in the "Cycles" section below: number, gap categories, what is expected
+to change, before it starts.
+
+### 3. Fix (here, no gcloud)
+
+The fixes of the cycle's gap categories are made in bin/dev_tooling and by hand.
+Each is checked here on one core where it can be (unit tests, the
+cute tests, a check script in tmp/keep/example).
+
+### 4. The gcloud step (one per cycle, announced to him first)
+
+Announced in the chat and to him by name: "cycle N on gcloud: samples,
+class run, build, checks, about 2 hours". In this order, each stopping
+the cycle when it fails:
+
+1. samples: the sample classes of each gap category written with the new
+   tooling (smoke runs, minutes), their items checked gone;
+2. the full class run with retake (about 65 minutes);
+3. every module imported (2 minutes);
+4. the Linux build of every part (15 to 35 minutes);
+5. the checks: cute tests, hand check, example checks, and each
+   check script of the cycle (as dbus_check.py).
+
+Then everything is brought back and the VM stopped. A failure is fixed
+here and the gcloud step run again from where it failed.
+
+### 5. Close the cycle
+
+- measure again (the two commands above), write the new numbers into
+  the table and the State of each gap category;
+- a line in the Log: the cycle, its gap categories, before and after;
+- the commit message, for him to commit;
+- after his commit: he dispatches the four horsemen once, for the
+  cycle; their scrolls are read before the next cycle's gcloud step.
+
+### Rules kept from before
+
+- Say what a problem is in Python terms, and where it is one of our
+  own assumptions, change that.
+- Quick checks here on one core; compiles, summons, class runs on
+  gcloud only in step 4.
+
+## Triage
+
+(empty: step 1 starts here)
+
+## Cycles
+
+- Cycle 0 (begun before the procedure, NOT VERIFIED, unstaged): gap
+  category 16 part and the D-Bus findings. Option A ('qt_metacall'
+  alone) was replaced the same day, on his go "Do Qt's own route", by
+  one extra method list for each Python class: the Cute++ class of
+  every QObject (2,089 ritual files, CuteClassExpert.writeClassMeta,
+  put in by tmp/keep/finish/gen/class_meta.py) answers 'metaObject()'
+  with the list of its Python class and emits a signal of it called by
+  index; the hand ritual file cute_slot_object makes the lists
+  (ritual_cute_class_meta) and hands them over
+  (ritual_cute_set_class_meta); MetaCute makes the list AS THE CLASS
+  IS MADE (Signal.settleClass), a subclass's on its parent's, as moc
+  does, on Qt's method list from a new ritual of each QObject,
+  ritual_method_list_X (CuteClassExpert.planMethodList; 2,088 files
+  given it by tmp/keep/finish/gen/method_list.py). The per-object
+  CuteDynamicMetaObject is gone. Check: tests/test_cute_signal.py
+  (test_one_list_for_each_class) and tmp/keep/example/dbus_check.py
+  (before: 10 of 13; 2b expected to pass after; 2a, a Python method as
+  a D-Bus slot, still fails: slots are not in the lists yet). Nothing
+  built yet: needs the gcloud step of cycle 1.
+
+- Cycle 1, gap category 3, part (his order 2026-12-02 "start with
+  fucking QSet then"; NOT BUILT, unstaged): QSet<T> as a kind of list.
+  RitualGenerator: ListExpert knows 'QSet<...>' (container 'QSet', tag
+  'QSet_<T>', rituals 'ritual_qset_ROLE_T': make, add (insert), size,
+  at (std::next), drop; RitualFileExpert includes qset.h). ClassGenerator
+  and ClassText name it 'QSet[T]', 'QSet[str]', 'QSet[int]' and write
+  'QSet.createKind' at the end of the element's class file. By hand:
+  QtCore/_q_set.py (cute QSet: len, for, in, insert; made of a set,
+  frozenset, list or tuple), q_set_of_numbers.cpp and q_set_of_text.cpp
+  (by_hand.txt), tests/test_cute_q_set.py (8 tests, made-up rituals, OK
+  here on one core). 75 stub lines name a QSet; most elements are cute
+  classes, text or numbers. Needs: a RitualGenerator + ClassGenerator
+  run, then build and tests, in the cycle's gcloud step.
+
+- Cycle 1, gap category 3, the 328 functions Qt calls with a list
+  (his "go" 2026-12-02; NOT BUILT, unstaged): a Python override may now
+  take and give a list or set. ListExpert.handOver/handBack (by the
+  address of the C++ list; a list given by reference, as 'const
+  QStringList &', is still refused); ClassGenerator.findHandedWhere
+  writes where the kind is ('QList|QtCore:QUrl', 'QList|text',
+  'QSet|number:quint32'); CuteMixin._findListKind, _cuteOfHanded and
+  _handBack take 'list', and a list, tuple, set or frozenset of Python
+  is taken back too. Test: test_lists_handed_over_and_back (47 of 47
+  CuteMixin + QSet tests OK here on one core). Of the 328: 243 pass a
+  list by value or const & and close where the kind exists and nothing
+  else blocks; 33 are maps (MapExpert has no handOver yet), 12 a list
+  to fill (non-const &), 2 give a list by reference, 21+ misfiled
+  QByteArray. Needs the generator run of the cycle's gcloud step.
+
+- Cycle 1, more (his "more more more!" 2026-12-02; NOT BUILT, unstaged;
+  the generator parts need the cycle's gcloud run to be seen at all):
+  - Maps handed to and from a Python override (33 of gap category 3):
+    MapExpert.handOver/handBack, ClassGenerator._findMapWhere
+    ('QMap|str|QtCore:QVariant'), CuteMixin._findMapKind; a dict is
+    taken back too. Test test_maps_handed_over_and_back.
+  - A list, set or map Qt takes to change ('QStringList &result'):
+    FunctionPlan._planFilled, kind 'filled': passed by its C++ list,
+    given back after the result as Qt left it (as 'QString &' is), so
+    a list of Python works too. Was "names 'QStringList', which has no
+    cute class yet" (the reason was wrong).
+  - Gap category 11, enums at the top of a part, inside no class or
+    namespace (48 enums, ~130 items: QtMsgType, QCborTag, QDtlsError,
+    QSSG*): new TopEnumGenerator writes PART/_top_enums.py, which
+    PackageGenerator lists ('from cutienator.QtCore import QtMsgType',
+    as PySide6); CuteName.findEnumEntry/findWhere name them.
+  - Names a class has from a base, as 'QFile::FileTime' for Qt's
+    'QFileDevice::FileTime' (~19 items):
+    RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-02 late, his "ad 1 fix it, ad 2 avoid the staticMetaObject,
+  ad 4 [decide]": (1) retake.py never writes a ritual file the compiler
+  refuses (refusedBy: with copied code, then without, else the shipped
+  file stays, 'did': 'kept'), and gives a file edited by hand no copied
+  code; the 20 classes redone: 10 take their new rituals, 2 kept
+  (QQmlValueTypeProxyBinding, QQmlListModelWorkerAgent::Sync: their
+  Cute++ constructor). (2) qt_metacall names no staticMetaObject (a
+  list Python made has no static_metacall; class_meta2.py, 2,085
+  files); where Qt hides the method list of a class, its first object
+  gives it (ritual_cute_meta_of back; Signal fallback). (4) QDBusReply
+  (gap category 29, 10 public): hand cute class QtDBus/_q_d_bus_reply.py
+  (value() RAISES for a failed call: my decision, he could not judge
+  it), hand ritual file QtDBusRituals/cute_d_bus_reply, the ten
+  functions kept by hand in _q_d_bus_connection_interface.py. Build
+  151/151 (17 min); left out: the 124 method-list rituals (first
+  object gives those lists now), and QRasterPaintEnginePrivate's file
+  WHOLE (link: ~QRasterizerPrivate; HEAD versions of its files, so
+  probably the part's common header; OPEN). Suite 663 OK on gcloud.
+  dbus_check 11 of 13 (was 10): 2b a D-Bus signal reaches a Python
+  signal (qt_metacall works), 3 QDBusReply serviceOwner; 2 (a Python
+  method as the slot) waits for slots in the method lists (his signals
+  design). Brought back; VM stopped. Reports in tmp/keep/finish/
+  (final5_report.txt, final4b_report.txt).
+
+- 2026-12-02 evening, CYCLE 1 RUN (gcloud fingen/final4, his "send it
+  on gcloud"): 9,241 -> 8,602 items (public 1,658 -> 1,457, private
+  7,583 -> 7,145). Gap category 3: 941 -> 569; 11: 206 -> 67; 9
+  (abstract): 223 -> 136; 16: 81 -> 76. 8,942 modules import (0 fail);
+  32 stand-ins. Six classes newly raised and were fixed in
+  CuteClassExpert and redone (only_run): 'final' qt_metacall
+  (QRemoteObjectSourceBase family: isMetaCallFinal), two QObject bases
+  or a 'metaObject' data member (QSoundEffectPrivateSynchronous:
+  isMetaObjectAmbiguous, also no method-list ritual), override types
+  spelled in full (_spellFor) and overrides naming a class the tree
+  does not know left out (_namesUnknownClass). retake.py: '<' -> '<='
+  (constructors were dropped), appends list/set/map/method-list
+  rituals. Linux build 151/151 target files; left out: 124
+  ritual_method_list_X (staticMetaObject not exported for private
+  classes; fails only when used) and 3 qt_metacall overrides
+  (QDeclarativePlace*Model, same cause). 20 ritual files retake broke
+  (copied code: lcAIV, redefinitions, incomplete types) kept as
+  shipped, list fingen/regress4.txt on gcloud (QListViewPrivate,
+  QTreeViewPrivate, QTableWidgetPrivate, QUtf8, QMutexPrivate,
+  QLibraryPrivate, QTextHtmlParser, QSerialPortPrivate,
+  QCborContainerPrivate, QRasterizer, QRasterPaintEnginePrivate, ...):
+  their few new rituals fail when used; retake's bringCopies is the
+  suspect. Suite on gcloud: 660 OK (39 skipped) after two test fixes
+  (a Python int signal is 'qlonglong'; a bad signal type is refused by
+  the class statement). Brought back into src/ (class files minus the
+  9 of kept_from_before.txt, ritual files); libraries NOT brought back
+  (Grpc NEEDED issue), so local tests run on stale libraries. Open:
+  qt_metacall could tell its own list without staticMetaObject; the 20
+  files; QDBusReply (29) waits on his answer about value().
 
 - 2026-12-02: baseline measured, 9,241 items (1,658 public, 7,583
   private). Before it the same day: abstract methods with worktoy's

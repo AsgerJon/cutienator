@@ -45,6 +45,7 @@
     "ritual_take_QComboBoxPrivateScroller": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QComboBoxPrivateScroller": ["address"],
     "ritual_own_ZNK24QComboBoxPrivateScroller8sizeHintEv": [
       "address", "address"
     ],

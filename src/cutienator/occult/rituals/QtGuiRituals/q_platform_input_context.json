@@ -90,6 +90,7 @@
     "ritual_take_QPlatformInputContext": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlatformInputContext": ["address"],
     "ritual_own_ZNK21QPlatformInputContext7isValidEv": ["bool", "address"],
     "ritual_own_ZNK21QPlatformInputContext13hasCapabilityENS_10CapabilityE": [
       "bool", "address", "int"

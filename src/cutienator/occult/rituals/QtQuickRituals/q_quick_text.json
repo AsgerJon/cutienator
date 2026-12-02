@@ -253,6 +253,7 @@
     "ritual_ZNK10QQuickText6d_funcEv": ["address", "address"],
     "ritual_cast_QQuickText_QQuickTextInterface": ["address", "address"],
     "ritual_take_QQuickText": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickText": ["address"],
     "ritual_own_ZN10QQuickText17componentCompleteEv": ["nothing", "address"],
     "ritual_own_ZNK10QQuickText12boundingRectEv": ["address", "address"],
     "ritual_own_ZNK10QQuickText8clipRectEv": ["address", "address"],

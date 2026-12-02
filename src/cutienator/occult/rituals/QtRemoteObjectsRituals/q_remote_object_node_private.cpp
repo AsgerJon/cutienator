@@ -311,27 +311,44 @@ inline bool QRemoteObjectNodePrivate::checkSignatures(const QByteArray &a, const
 //  A QRemoteObjectNodePrivate that Python can take functions over in. Every QRemoteObjectNodePrivate
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef void * (*CuteQRemoteObjectNodePrivateCall0)(const void *, const QMetaObject *, QRemoteObjectReplica *, const QString *, int *);
+typedef const QHash<QString, QRemoteObjectSourceLocationInfo> * (*CuteQRemoteObjectNodePrivateCall0)(const void *, int *);
+typedef void * (*CuteQRemoteObjectNodePrivateCall1)(const void *, const QMetaObject *, QRemoteObjectReplica *, const QString *, int *);
 #if !defined(QT_NO_DEBUG_STREAM)
-typedef void (*CuteQRemoteObjectNodePrivateCall1)(const void *, QDebug *, int *);
+typedef void (*CuteQRemoteObjectNodePrivateCall2)(const void *, QDebug *, int *);
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQRemoteObjectNodePrivate : public QRemoteObjectNodePrivate {
 public:
   using QRemoteObjectNodePrivate::QRemoteObjectNodePrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN24QRemoteObjectNodePrivate16handleNewAcquireEPK11QMetaObjectP20QRemoteObjectReplicaRK7QString")) {
+    if (!std::strcmp(key, "_ZNK24QRemoteObjectNodePrivate21remoteObjectAddressesEv")) {
       taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN24QRemoteObjectNodePrivate16handleNewAcquireEPK11QMetaObjectP20QRemoteObjectReplicaRK7QString")) {
+      taken[1] = call;
       return true;
     }
 #if !defined(QT_NO_DEBUG_STREAM)
     if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
-      taken[1] = call;
+      taken[2] = call;
       return true;
     }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
+  }
+
+  //  QRemoteObjectSourceLocations
+  //      QRemoteObjectNodePrivate::remoteObjectAddresses() const
+  QRemoteObjectSourceLocations remoteObjectAddresses() const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectNodePrivateCall0 cuteCall = reinterpret_cast<CuteQRemoteObjectNodePrivateCall0>(taken[0]);
+      const QHash<QString, QRemoteObjectSourceLocationInfo> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QRemoteObjectNodePrivate::remoteObjectAddresses();
   }
 
   //  QReplicaImplementationInterface
@@ -341,11 +358,11 @@ public:
       const QMetaObject *meta,
       QRemoteObjectReplica *instance,
       const QString &name) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQRemoteObjectNodePrivateCall0 call = reinterpret_cast<CuteQRemoteObjectNodePrivateCall0>(taken[0]);
-      void * given = call(this, meta, instance, &name, &handled);
-      if (handled) return static_cast<QReplicaImplementationInterface *>(given);
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectNodePrivateCall1 cuteCall = reinterpret_cast<CuteQRemoteObjectNodePrivateCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, meta, instance, &name, &cuteHandled);
+      if (cuteHandled) return static_cast<QReplicaImplementationInterface *>(cuteGiven);
     }
     return QRemoteObjectNodePrivate::handleNewAcquire(meta, instance, name);
   }
@@ -353,11 +370,11 @@ public:
 #if !defined(QT_NO_DEBUG_STREAM)
   //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
   void writeToDebugStream(QDebug &a0) const override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQRemoteObjectNodePrivateCall1 call = reinterpret_cast<CuteQRemoteObjectNodePrivateCall1>(taken[1]);
-      call(this, &a0, &handled);
-      if (handled) return;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectNodePrivateCall2 cuteCall = reinterpret_cast<CuteQRemoteObjectNodePrivateCall2>(taken[2]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObjectPrivate::writeToDebugStream(a0);
   }
@@ -652,4 +669,17 @@ void ritual_set_24QRemoteObjectNodePrivate18dynamicTypeManager(
     QRemoteObjectNodePrivate *self,
     const QRemoteObjectMetaObjectManager *value) {
   self->dynamicTypeManager = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QRemoteObjectSourceLocations
+//      QRemoteObjectNodePrivate::remoteObjectAddresses() const
+extern "C" Q_DECL_EXPORT
+QHash<QString, QRemoteObjectSourceLocationInfo> *ritual_own_ZNK24QRemoteObjectNodePrivate21remoteObjectAddressesEv(
+    const QRemoteObjectNodePrivate *self) {
+  return new QHash<QString, QRemoteObjectSourceLocationInfo>(
+      self->QRemoteObjectNodePrivate::remoteObjectAddresses());
 }

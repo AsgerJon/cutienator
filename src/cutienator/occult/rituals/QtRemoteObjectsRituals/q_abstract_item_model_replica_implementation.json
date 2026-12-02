@@ -131,6 +131,7 @@
     "ritual_take_QAbstractItemModelReplicaImplementation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstractItemModelReplicaImplementation": ["address"],
     "ritual_drop_QAbstractItemModelReplicaImplementation__QRemoteObjectPendingReply_QSize": [
       "nothing", "address"
     ],

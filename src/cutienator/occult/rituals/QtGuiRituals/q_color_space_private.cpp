@@ -512,6 +512,187 @@ inline void QColorSpacePrivate::clearElementListProcessingForEdit()
     mAB.clear();
     mBA.clear();
 }
+
+//  from src/gui/painting/qcolorspace.cpp, line 1292, as local:qcolorspace.cpp:compareElement@1292
+static bool compareElement(const QColorMatrix &element,
+                           const QColorMatrix &other)
+{
+    return element == other;
+}
+
+//  from src/gui/painting/qcolorspace.cpp, line 1298, as local:qcolorspace.cpp:compareElement@1298
+static bool compareElement(const QColorVector &element,
+                           const QColorVector &other)
+{
+    return element == other;
+}
+
+//  from src/gui/painting/qcolorspace.cpp, line 1304, as local:qcolorspace.cpp:compareElement@1304
+static bool compareElement(const QColorCLUT &element,
+                           const QColorCLUT &other)
+{
+    if (element.gridPointsX != other.gridPointsX)
+        return false;
+    if (element.gridPointsY != other.gridPointsY)
+        return false;
+    if (element.gridPointsZ != other.gridPointsZ)
+        return false;
+    if (element.gridPointsW != other.gridPointsW)
+        return false;
+    if (element.table.size() != other.table.size())
+        return false;
+    for (qsizetype i = 0; i < element.table.size(); ++i) {
+        if (element.table[i] != other.table[i])
+            return false;
+    }
+    return true;
+}
+
+//  from src/gui/painting/qcolorspace.cpp, line 1324, as local:qcolorspace.cpp:compareElements
+template<typename T>
+static bool compareElements(const T &element, const QColorSpacePrivate::Element &other)
+{
+    return compareElement(element, std::get<T>(other));
+}
+
+//  from src/gui/painting/qcolorspace.cpp, line 233, as _ZN18QColorSpacePrivateC1ERKN11QColorSpace13PrimaryPointsERK5QListItE
+inline QColorSpacePrivate::QColorSpacePrivate(const QColorSpace::PrimaryPoints &primaries, const QList<uint16_t> &transferFunctionTable)
+        : primaries(QColorSpace::Primaries::Custom)
+        , transferFunction(QColorSpace::TransferFunction::Custom)
+        , colorModel(QColorSpace::ColorModel::Rgb)
+        , gamma(0)
+        , whitePoint(QColorVector::fromXYChromaticity(primaries.whitePoint))
+{
+    Q_ASSERT(primaries.isValid());
+    toXyz = qColorSpacePrimaryPointsToXyzMatrix(primaries);
+    chad = QColorMatrix::chromaticAdaptation(whitePoint);
+    toXyz = chad * toXyz;
+    setTransferFunctionTable(transferFunctionTable);
+    identifyColorSpace();
+    initialize();
+}
+
+//  from src/gui/painting/qcolorspace.cpp, line 249, as _ZN18QColorSpacePrivateC1ERKN11QColorSpace13PrimaryPointsERK5QListItES7_S7_
+inline QColorSpacePrivate::QColorSpacePrivate(const QColorSpace::PrimaryPoints &primaries,
+                                       const QList<uint16_t> &redTransferFunctionTable,
+                                       const QList<uint16_t> &greenTransferFunctionTable,
+                                       const QList<uint16_t> &blueTransferFunctionTable)
+        : primaries(QColorSpace::Primaries::Custom)
+        , transferFunction(QColorSpace::TransferFunction::Custom)
+        , colorModel(QColorSpace::ColorModel::Rgb)
+        , gamma(0)
+{
+    Q_ASSERT(primaries.isValid());
+    toXyz = qColorSpacePrimaryPointsToXyzMatrix(primaries);
+    whitePoint = QColorVector::fromXYChromaticity(primaries.whitePoint);
+    chad = QColorMatrix::chromaticAdaptation(whitePoint);
+    toXyz = chad * toXyz;
+    setTransferFunctionTables(redTransferFunctionTable,
+                              greenTransferFunctionTable,
+                              blueTransferFunctionTable);
+    identifyColorSpace();
+}
+
+//  from src/gui/painting/qcolorspace.cpp, line 1345, as _ZNK18QColorSpacePrivate6equalsEPKS_
+inline bool QColorSpacePrivate::equals(const QColorSpacePrivate *other) const
+{
+    if (!other)
+        return false;
+
+    if (namedColorSpace && other->namedColorSpace)
+        return namedColorSpace == other->namedColorSpace;
+
+    const bool valid1 = isValid();
+    const bool valid2 = other->isValid();
+    if (valid1 != valid2)
+        return false;
+    if (!valid1 && !valid2) {
+        if (!iccProfile.isEmpty() || !other->iccProfile.isEmpty())
+            return iccProfile == other->iccProfile;
+        return false;
+    }
+
+    // At this point one or both color spaces are unknown, and must be compared in detail instead
+
+    if (transformModel != other->transformModel)
+        return false;
+
+    if (!isThreeComponentMatrix()) {
+        if (isPcsLab != other->isPcsLab)
+            return false;
+        if (colorModel != other->colorModel)
+            return false;
+        if (mAB.count() != other->mAB.count())
+            return false;
+        if (mBA.count() != other->mBA.count())
+            return false;
+
+        // Compare element types
+        for (qsizetype i = 0; i < mAB.count(); ++i) {
+            if (mAB[i].index() != other->mAB[i].index())
+                return false;
+        }
+        for (qsizetype i = 0; i < mBA.count(); ++i) {
+            if (mBA[i].index() != other->mBA[i].index())
+                return false;
+        }
+
+        // Compare element contents
+        for (qsizetype i = 0; i < mAB.count(); ++i) {
+            if (!std::visit([&](auto &&elm) { return compareElements(elm, other->mAB[i]); }, mAB[i]))
+                return false;
+        }
+        for (qsizetype i = 0; i < mBA.count(); ++i) {
+            if (!std::visit([&](auto &&elm) { return compareElements(elm, other->mBA[i]); }, mBA[i]))
+                return false;
+        }
+
+        return true;
+    }
+
+    if (primaries != QColorSpace::Primaries::Custom && other->primaries != QColorSpace::Primaries::Custom) {
+        if (primaries != other->primaries)
+            return false;
+    } else {
+        if (toXyz != other->toXyz)
+            return false;
+    }
+
+    if (transferFunction != QColorSpace::TransferFunction::Custom && other->transferFunction != QColorSpace::TransferFunction::Custom) {
+        if (transferFunction != other->transferFunction)
+            return false;
+        if (transferFunction == QColorSpace::TransferFunction::Gamma)
+            return (qAbs(gamma - other->gamma) <= (1.0f / 512.0f));
+        return true;
+    }
+
+    if (trc[0] != other->trc[0] ||
+        trc[1] != other->trc[1] ||
+        trc[2] != other->trc[2])
+        return false;
+
+    return true;
+}
+
+//  from src/gui/painting/qcolorspace.cpp, line 478, as _ZNK18QColorSpacePrivate26transformationToColorSpaceEPKS_
+inline QColorTransform QColorSpacePrivate::transformationToColorSpace(const QColorSpacePrivate *out) const
+{
+    Q_ASSERT(out);
+    QColorTransform combined;
+    auto ptr = new QColorTransformPrivate;
+    combined.d = ptr;
+    ptr->colorSpaceIn = this;
+    ptr->colorSpaceOut = out;
+    if (isThreeComponentMatrix())
+        ptr->colorMatrix = toXyz;
+    else
+        ptr->colorMatrix = QColorMatrix::identity();
+    if (out->isThreeComponentMatrix())
+        ptr->colorMatrix = out->toXyz.inverted() * ptr->colorMatrix;
+    if (ptr->isIdentity())
+        return QColorTransform();
+    return combined;
+}
 //  -----------------------------------------------------------------------
 
 //  QColorSpacePrivate::QColorSpacePrivate()

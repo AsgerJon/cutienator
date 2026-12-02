@@ -419,21 +419,10 @@ class QWebEnginePage(QObject):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QWebEngineProfile',)
 
-  #  A C++ QWebEnginePage Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QWebEnginePage Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWebEnginePage'
-
-  #  The functions Qt calls itself that QWebEnginePage is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'chooseFiles': (
-          'QStringList QWebEnginePage::chooseFiles(FileSelectionMode, '
-          'const QStringList &, const QStringList &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QWebEnginePage is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -454,6 +443,17 @@ class QWebEnginePage(QObject):
            (
                ('int', 'enum',
                 'QtWebEngineCore:QWebEnginePage.WebWindowType'),
+           )),
+      ),
+      'chooseFiles': (
+          ('_ZN14QWebEnginePage11chooseFilesENS_17FileSelectionModeERK5QLis'
+           'tI7QStringES5_',
+           ('address', 'list', 'QList|text'),
+           (
+               ('int', 'enum',
+                'QtWebEngineCore:QWebEnginePage.FileSelectionMode'),
+               ('address', 'list', 'QList|text'),
+               ('address', 'list', 'QList|text'),
            )),
       ),
       'javaScriptAlert': (
@@ -2675,9 +2675,15 @@ class QWebEnginePage(QObject):
     """
     #  QStringList QWebEnginePage::chooseFiles(FileSelectionMode mode, const
     #      QStringList &oldFiles, const QStringList &acceptedMimeTypes)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN14QWebEnginePage11chooseFilesENS_17FileSelectionModeERK5Q'
-        'ListI7QStringES5_',
+        'ListI7QStringES5_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN14QWebEnginePage11chooseFilesENS_17FileSelectionMod'
+          'eERK5QListI7QStringES5_')
+    address = self.uglySide.call(
+        ritual,
         mode.value, self._valueOf(oldFiles),
         self._valueOf(acceptedMimeTypes),
     )

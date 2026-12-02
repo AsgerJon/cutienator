@@ -99,6 +99,7 @@
     "ritual_take_QQuickGraphsScatterNode": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickGraphsScatterNode": ["address"],
     "ritual_own_ZN23QQuickGraphsScatterNode16setSelectionModeE6QFlagsIN10QtGraphs3D13SelectionFlagEE": [
       "nothing", "address", "int"
     ],

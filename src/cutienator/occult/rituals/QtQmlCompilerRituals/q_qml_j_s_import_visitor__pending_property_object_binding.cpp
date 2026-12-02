@@ -69,3 +69,49 @@ void ritual_set_19QQmlJSImportVisitor28PendingPropertyObjectBinding7onToken(
     bool value) {
   self->onToken = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQmlJSImportVisitor::PendingPropertyObjectBinding>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSImportVisitor::PendingPropertyObjectBinding> *ritual_list_make_QQmlJSImportVisitor__PendingPropertyObjectBinding() {
+  return new QList<QQmlJSImportVisitor::PendingPropertyObjectBinding>();
+}
+
+//  void
+//      QList<QQmlJSImportVisitor::PendingPropertyObjectBinding>::append(cons
+//      t QQmlJSImportVisitor::PendingPropertyObjectBinding &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlJSImportVisitor__PendingPropertyObjectBinding(
+    QList<QQmlJSImportVisitor::PendingPropertyObjectBinding> *self,
+    const QQmlJSImportVisitor::PendingPropertyObjectBinding *element) {
+  self->append(*element);
+}
+
+//  qsizetype
+//      QList<QQmlJSImportVisitor::PendingPropertyObjectBinding>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlJSImportVisitor__PendingPropertyObjectBinding(
+    const QList<QQmlJSImportVisitor::PendingPropertyObjectBinding> *self) {
+  return self->size();
+}
+
+//  const QQmlJSImportVisitor::PendingPropertyObjectBinding
+//      &QList<QQmlJSImportVisitor::PendingPropertyObjectBinding>::at(qsizety
+//      pe i) const
+extern "C" Q_DECL_EXPORT
+QQmlJSImportVisitor::PendingPropertyObjectBinding *ritual_list_at_QQmlJSImportVisitor__PendingPropertyObjectBinding(
+    const QList<QQmlJSImportVisitor::PendingPropertyObjectBinding> *self,
+    long long index) {
+  return new QQmlJSImportVisitor::PendingPropertyObjectBinding(self->at(index));
+}
+
+//  QList<QQmlJSImportVisitor::PendingPropertyObjectBinding>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlJSImportVisitor__PendingPropertyObjectBinding(
+    QList<QQmlJSImportVisitor::PendingPropertyObjectBinding> *self) {
+  delete self;
+}

@@ -38,6 +38,7 @@
       "nothing", "address", "int"
     ],
     "ritual_take_CameraHelper": ["bool", "address", "chars", "address"],
+    "ritual_method_list_CameraHelper": ["address"],
     "ritual_get_12CameraHelper10m_position": ["address", "address"],
     "ritual_set_12CameraHelper10m_position": [
       "nothing", "address", "address"

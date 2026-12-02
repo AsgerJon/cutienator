@@ -24,6 +24,9 @@
     ],
     "ritual_drop_QPlatformCapturableWindows__q23_expected_QCapturableWindow_QString": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK26QPlatformCapturableWindows7windowsEv": [
+      "address", "address"
     ]
   }
 }

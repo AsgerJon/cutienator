@@ -84,6 +84,7 @@
     "ritual_ZNK21QQuickRangeSliderNode6d_funcEv": ["address", "address"],
     "ritual_take_QQuickRangeSliderNode": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickRangeSliderNode": ["address"]
   }
 }

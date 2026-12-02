@@ -44,3 +44,49 @@ void ritual_set_22QInputMethodQueryEvent9QueryPair5value(
 }
 
 #endif  // !defined(QT_NO_INPUTMETHOD)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_INPUTMETHOD)
+
+//  QList<QInputMethodQueryEvent::QueryPair>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QInputMethodQueryEvent::QueryPair> *ritual_list_make_QInputMethodQueryEvent__QueryPair() {
+  return new QList<QInputMethodQueryEvent::QueryPair>();
+}
+
+//  void QList<QInputMethodQueryEvent::QueryPair>::append(const
+//      QInputMethodQueryEvent::QueryPair &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QInputMethodQueryEvent__QueryPair(
+    QList<QInputMethodQueryEvent::QueryPair> *self,
+    const QInputMethodQueryEvent::QueryPair *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QInputMethodQueryEvent::QueryPair>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QInputMethodQueryEvent__QueryPair(
+    const QList<QInputMethodQueryEvent::QueryPair> *self) {
+  return self->size();
+}
+
+//  const QInputMethodQueryEvent::QueryPair
+//      &QList<QInputMethodQueryEvent::QueryPair>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QInputMethodQueryEvent::QueryPair *ritual_list_at_QInputMethodQueryEvent__QueryPair(
+    const QList<QInputMethodQueryEvent::QueryPair> *self,
+    long long index) {
+  return new QInputMethodQueryEvent::QueryPair(self->at(index));
+}
+
+//  QList<QInputMethodQueryEvent::QueryPair>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QInputMethodQueryEvent__QueryPair(
+    QList<QInputMethodQueryEvent::QueryPair> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_INPUTMETHOD)

@@ -71,6 +71,9 @@
     ],
     "ritual_own_ZNK21QSvgFeFilterPrimitive14internalBoundsEP8QPainterR15QSvgExtraStates": [
       "address", "address", "address", "address"
+    ],
+    "ritual_ZN21QSvgFeFilterPrimitiveC1EP8QSvgNodeRK7QStringS4_RK9QSvgRectF": [
+      "address", "address", "text", "text", "address"
     ]
   }
 }

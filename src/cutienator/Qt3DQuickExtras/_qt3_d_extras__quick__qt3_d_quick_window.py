@@ -167,8 +167,8 @@ class Qt3DQuickWindow(QWindow):
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('cameraAspectRatioModeChanged',)
 
-  #  A C++ Qt3DExtras::Quick::Qt3DQuickWindow Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ Qt3DExtras::Quick::Qt3DQuickWindow Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DExtras_Quick_Qt3DQuickWindow'
 

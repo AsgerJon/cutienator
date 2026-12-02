@@ -41,6 +41,7 @@
     "ritual_take_QQuickImageProviderWithOptions": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickImageProviderWithOptions": ["address"],
     "ritual_own_ZN30QQuickImageProviderWithOptions12requestImageERK7QStringP5QSizeRKS3_": [
       "address", "address", "text", "address", "address"
     ],

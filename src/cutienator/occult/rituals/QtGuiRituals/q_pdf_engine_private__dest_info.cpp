@@ -64,3 +64,49 @@ void ritual_set_17QPdfEnginePrivate8DestInfo6coords(
 }
 
 #endif  // !defined(QT_NO_PDF)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_PDF)
+
+//  QList<QPdfEnginePrivate::DestInfo>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QPdfEnginePrivate::DestInfo> *ritual_list_make_QPdfEnginePrivate__DestInfo() {
+  return new QList<QPdfEnginePrivate::DestInfo>();
+}
+
+//  void QList<QPdfEnginePrivate::DestInfo>::append(const
+//      QPdfEnginePrivate::DestInfo &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QPdfEnginePrivate__DestInfo(
+    QList<QPdfEnginePrivate::DestInfo> *self,
+    const QPdfEnginePrivate::DestInfo *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QPdfEnginePrivate::DestInfo>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QPdfEnginePrivate__DestInfo(
+    const QList<QPdfEnginePrivate::DestInfo> *self) {
+  return self->size();
+}
+
+//  const QPdfEnginePrivate::DestInfo
+//      &QList<QPdfEnginePrivate::DestInfo>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QPdfEnginePrivate::DestInfo *ritual_list_at_QPdfEnginePrivate__DestInfo(
+    const QList<QPdfEnginePrivate::DestInfo> *self,
+    long long index) {
+  return new QPdfEnginePrivate::DestInfo(self->at(index));
+}
+
+//  QList<QPdfEnginePrivate::DestInfo>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QPdfEnginePrivate__DestInfo(
+    QList<QPdfEnginePrivate::DestInfo> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_PDF)

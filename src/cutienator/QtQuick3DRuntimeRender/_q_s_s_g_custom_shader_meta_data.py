@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
+from ..QtCore import QSet
 
 
 class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
@@ -37,8 +38,8 @@ class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QSSGCustomShaderMetaData yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGCustomShaderMetaData that Python can read are attributes, 2 in all:
-  'flags', 'features'; see the section 'NAMESPACE'.
+  QSSGCustomShaderMetaData that Python can read are attributes, 3 in all:
+  'flags', 'customFunctions', 'features'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,6 +126,7 @@ class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   flags = Field()
+  customFunctions = Field()
   features = Field()
 
   #  Virtual Variables
@@ -143,6 +145,22 @@ class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
     return QSSGCustomShaderMetaData.Flags(self.uglySide.call(
         'ritual_get_24QSSGCustomShaderMetaData5flags',
     ))
+
+  @customFunctions.GET
+  def _getCustomFunctions(self) -> QSet[QByteArray]:
+    """
+    Reads Qt's data member 'QSet<QByteArray>
+    QSSGCustomShaderMetaData::customFunctions' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGCustomShaderMetaData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QByteArray>
+    #      QSSGCustomShaderMetaData::customFunctions
+    address = self.uglySide.call(
+        'ritual_get_24QSSGCustomShaderMetaData15customFunctions',
+    )
+    from ..QtCore import QByteArray
+    return QSet[QByteArray]._cuteInside(address, self)
 
   @features.GET
   def _getFeatures(self) -> QSSGShaderFeatures:
@@ -176,6 +194,25 @@ class QSSGCustomShaderMetaData(CuteMixin, metaclass=MetaCute):
     #  writes the data member Flags QSSGCustomShaderMetaData::flags
     self.uglySide.call(
         'ritual_set_24QSSGCustomShaderMetaData5flags', value.value,
+    )
+
+  @customFunctions.SET
+  def _setCustomFunctions(self, value: QSet[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QSet<QByteArray>
+    QSSGCustomShaderMetaData::customFunctions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QSet[QByteArray](value)
+    if not isinstance(value, QSet[QByteArray]):
+      raise TypeException('customFunctions', value, QSet[QByteArray])
+    #  writes the data member QSet<QByteArray>
+    #      QSSGCustomShaderMetaData::customFunctions
+    self.uglySide.call(
+        'ritual_set_24QSSGCustomShaderMetaData15customFunctions',
+        self._valueOf(value),
     )
 
   @features.SET

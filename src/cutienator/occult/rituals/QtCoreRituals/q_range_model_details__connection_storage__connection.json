@@ -27,6 +27,21 @@
     ],
     "ritual_set_18QRangeModelDetails17ConnectionStorage10Connection4role": [
       "nothing", "address", "int"
+    ],
+    "ritual_qset_make_QRangeModelDetails__ConnectionStorage__Connection": [
+      "address"
+    ],
+    "ritual_qset_add_QRangeModelDetails__ConnectionStorage__Connection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QRangeModelDetails__ConnectionStorage__Connection": [
+      "long long", "address"
+    ],
+    "ritual_qset_at_QRangeModelDetails__ConnectionStorage__Connection": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QRangeModelDetails__ConnectionStorage__Connection": [
+      "nothing", "address"
     ]
   }
 }

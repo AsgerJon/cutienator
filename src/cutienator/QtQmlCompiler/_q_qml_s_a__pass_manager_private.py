@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from . import QQmlSA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,13 +49,13 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::PassManagerPrivate that has a ritual and
-  that Python can call so far, 11 names in all: 'get', 'createPassManager',
-  'deletePassManager', 'analyze', 'visitor', 'resolver', 'analyzeWrite',
-  'analyzeRead', 'analyzeCall', 'analyzeBinding',
-  'addBindingSourceLocations'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QQmlSA::PassManagerPrivate that Python
-  can read are attributes, 2 in all: 'm_visitor', 'm_typeResolver'; see the
-  section 'NAMESPACE'.
+  that Python can call so far, 12 names in all: 'get', 'createPassManager',
+  'deletePassManager', 'analyze', 'visitor', 'resolver',
+  'findPropertyUsePasses', 'analyzeWrite', 'analyzeRead', 'analyzeCall',
+  'analyzeBinding', 'addBindingSourceLocations'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's
+  QQmlSA::PassManagerPrivate that Python can read are attributes, 2 in all:
+  'm_visitor', 'm_typeResolver'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,10 +72,6 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
     shared_ptr<PropertyPass> pass, QAnyStringView typeName, QAnyStringView
     propertyName, bool allowInheritance)': takes a type Python has no way to
     hand over yet.
-  - Qt's 'QSet<PropertyPass *>
-    QQmlSA::PassManagerPrivate::findPropertyUsePasses(const QQmlSA::Element
-    &element, const QString &propertyName)': gives a type Python has no way
-    to take yet.
 
   What has no ritual
   ------------------
@@ -95,9 +92,9 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlSA::PassManagerPrivate.
   - Each name of Qt's QQmlSA::PassManagerPrivate that has no cute function
-    yet, 'findPropertyUsePasses', 'hasImportedModule', 'registerElementPass',
-    'registerPropertyPass', 'registerPropertyPassOnBuiltinType', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, 'hasImportedModule', 'registerElementPass', 'registerPropertyPass',
+    'registerPropertyPassOnBuiltinType', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -459,6 +456,46 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
         self._valueOf(root),
     )
 
+  @overload(WAIT['QQmlSA.Element'], str)
+  def findPropertyUsePasses(
+      self,
+      element: QQmlSA.Element,
+      propertyName: str,
+  ) -> QSet[QQmlSA.PropertyPass]:
+    """
+    Calls Qt's 'QSet<PropertyPass *>
+    QQmlSA::PassManagerPrivate::findPropertyUsePasses(const QQmlSA::Element
+    &element, const QString &propertyName)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-passmanagerprivate.html
+
+    Parameters
+    ----------
+
+    element : QQmlSA.Element
+      Passed on as a value: Qt reads the C++ QQmlSA::Element, which stays
+      Python's own.
+
+    propertyName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QSet[QQmlSA.PropertyPass]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<PropertyPass *>
+    #      QQmlSA::PassManagerPrivate::findPropertyUsePasses(const
+    #      QQmlSA::Element &element, const QString &propertyName)
+    address = self.uglySide.call(
+        'ritual_ZN6QQmlSA18PassManagerPrivate21findPropertyUsePassesERKNS_7'
+        'ElementERK7QString',
+        self._valueOf(element), propertyName,
+    )
+    return QSet[QQmlSA.PropertyPass]._cuteOwning(address)
+
   @overload(
       WAIT['QQmlSA.Element'], str, WAIT['QQmlSA.Element'],
       WAIT['QQmlSA.Element'], WAIT['QQmlSA.SourceLocation'],
@@ -699,21 +736,6 @@ class PassManagerPrivate(CuteMixin, metaclass=MetaCute):
         'NS_7ElementES3_7QStringb',
         self._valueOf(element), self._valueOf(scope), prefix, isAttached,
     )
-
-  @staticmethod
-  def findPropertyUsePasses(*__, **_) -> Never:
-    """
-    Qt's 'QSet<PropertyPass *>
-    QQmlSA::PassManagerPrivate::findPropertyUsePasses(const QQmlSA::Element
-    &element, const QString &propertyName)': gives a type Python has no way
-    to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.PassManagerPrivate.findPropertyUsePasses' has no cute "
-        "function yet. Qt's 'QSet<PropertyPass *> "
-        "QQmlSA::PassManagerPrivate::findPropertyUsePasses(const "
-        "QQmlSA::Element &element, const QString &propertyName)': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def hasImportedModule(*__, **_) -> Never:

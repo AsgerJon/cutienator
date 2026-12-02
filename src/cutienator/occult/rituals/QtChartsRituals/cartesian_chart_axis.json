@@ -78,6 +78,7 @@
     "ritual_take_CartesianChartAxis": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_CartesianChartAxis": ["address"],
     "ritual_own_ZN18CartesianChartAxis11setGeometryERK6QRectFS2_": [
       "nothing", "address", "address", "address"
     ],
@@ -117,6 +118,12 @@
     ],
     "ritual_get_18CartesianChartAxis10m_gridRect": ["address", "address"],
     "ritual_set_18CartesianChartAxis10m_gridRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_ZN18CartesianChartAxisC1EP13QAbstractAxisP13QGraphicsItemb": [
+      "address", "address", "address", "bool"
+    ],
+    "ritual_own_ZN18CartesianChartAxis12updateLayoutERK5QListIdE": [
       "nothing", "address", "address"
     ]
   }

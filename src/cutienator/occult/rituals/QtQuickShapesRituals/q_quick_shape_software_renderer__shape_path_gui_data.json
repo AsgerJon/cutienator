@@ -55,6 +55,21 @@
     ],
     "ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData8fillRule": [
       "nothing", "address", "int"
+    ],
+    "ritual_list_make_QQuickShapeSoftwareRenderer__ShapePathGuiData": [
+      "address"
+    ],
+    "ritual_list_add_QQuickShapeSoftwareRenderer__ShapePathGuiData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickShapeSoftwareRenderer__ShapePathGuiData": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuickShapeSoftwareRenderer__ShapePathGuiData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickShapeSoftwareRenderer__ShapePathGuiData": [
+      "nothing", "address"
     ]
   }
 }

@@ -17,7 +17,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QHash, QList, QMap, QMetaObject, QtPrivate
+from . import Qt, QHash, QList, QMap, QMetaObject, QSet, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -815,8 +815,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
   #  'CuteSpace'.
   __implicit_from__ = ('QObjectPrivate',)
 
-  #  A C++ QObject Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QObject Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QObject'
 
@@ -1950,6 +1950,18 @@ QObjectList = QList.createKind(
     size='ritual_list_size_QObject_ptr',
     at='ritual_list_at_QObject_ptr',
     drop='ritual_list_drop_QObject_ptr',
+)
+
+
+#  Qt's 'QSet<QObject *>': the set of QObject, which 'QSet[QObject]' gives.
+#  It is made here, so that there is one as soon as there can be a QObject.
+QSet.createKind(
+    QObject, 'address',
+    make='ritual_qset_make_QObject_ptr',
+    add='ritual_qset_add_QObject_ptr',
+    size='ritual_qset_size_QObject_ptr',
+    at='ritual_qset_at_QObject_ptr',
+    drop='ritual_qset_drop_QObject_ptr',
 )
 
 

@@ -62,6 +62,7 @@
     ],
     "ritual_cast_Bar_QGraphicsRectItem": ["address", "address"],
     "ritual_take_Bar": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Bar": ["address"],
     "ritual_own_ZN3Bar15mousePressEventEP24QGraphicsSceneMouseEvent": [
       "nothing", "address", "address"
     ],

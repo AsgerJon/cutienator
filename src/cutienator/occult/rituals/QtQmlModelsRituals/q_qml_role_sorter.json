@@ -34,6 +34,7 @@
     "ritual_ZN14QQmlRoleSorter6d_funcEv": ["address", "address"],
     "ritual_ZNK14QQmlRoleSorter6d_funcEv": ["address", "address"],
     "ritual_take_QQmlRoleSorter": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlRoleSorter": ["address"],
     "ritual_own_ZNK14QQmlRoleSorter7compareERK11QModelIndexS2_PK24QQmlSortFilterProxyModel": [
       "address", "address", "address", "address", "address"
     ],

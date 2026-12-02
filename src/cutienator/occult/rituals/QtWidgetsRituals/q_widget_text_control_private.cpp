@@ -2029,6 +2029,61 @@ inline void QWidgetTextControlPrivate::_q_documentLayoutChanged()
                      &QWidgetTextControl::documentSizeChanged);
 }
 #endif  // !defined(QT_NO_TEXTCONTROL)
+
+//  from src/widgets/widgets/qwidgettextcontrol.cpp, line 1847, as _ZN25QWidgetTextControlPrivate21mouseDoubleClickEventEP6QEventN2Qt11MouseButtonERK7QPointF6QFlagsINS2_16KeyboardModifierEES7_IS3_ES6_
+#if !defined(QT_NO_TEXTCONTROL)
+inline void QWidgetTextControlPrivate::mouseDoubleClickEvent(QEvent *e, Qt::MouseButton button, const QPointF &pos,
+                                                      Qt::KeyboardModifiers modifiers, Qt::MouseButtons buttons,
+                                                      const QPointF &globalPos)
+{
+    Q_Q(QWidgetTextControl);
+
+    if (button == Qt::LeftButton
+        && (interactionFlags & Qt::TextSelectableByMouse)) {
+
+#if QT_CONFIG(draganddrop)
+        mightStartDrag = false;
+#endif
+        commitPreedit();
+
+        const QTextCursor oldSelection = cursor;
+        setCursorPosition(pos);
+        QTextLine line = currentTextLine(cursor);
+        bool doEmit = false;
+        if (line.isValid() && line.textLength()) {
+            cursor.select(QTextCursor::WordUnderCursor);
+            doEmit = true;
+        }
+        if (!cursorIsFocusIndicator)
+            repaintOldAndNewSelection(oldSelection);
+        else {
+            // When the focus indicator is active (link selected with outline style),
+            // we need to repaint the entire old and new selection areas rather than
+            // just the difference. The visual style changes from outline to background
+            // highlight, but repaintOldAndNewSelection's optimization would skip the
+            // repaint when the text range is unchanged.
+            emit q->updateRequest(q->selectionRect(oldSelection));
+            repaintSelection();
+        }
+
+        cursorIsFocusIndicator = false;
+        selectedWordOnDoubleClick = cursor;
+
+        trippleClickPoint = pos;
+        trippleClickTimer.start(QApplication::doubleClickInterval(), q);
+        if (doEmit) {
+            selectionChanged();
+#ifndef QT_NO_CLIPBOARD
+            setClipboardSelection();
+#endif
+            emit q->cursorPositionChanged();
+        }
+    } else if (!sendMouseEventToInputContext(e, QEvent::MouseButtonDblClick, button, pos,
+                                             modifiers, buttons, globalPos)) {
+        e->ignore();
+    }
+}
+#endif  // !defined(QT_NO_TEXTCONTROL)
 //  -----------------------------------------------------------------------
 
 //  QWidgetTextControl *QWidgetTextControlPrivate::q_func()

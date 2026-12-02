@@ -6,6 +6,64 @@
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQmlMeta/6.12.0/QtQmlMeta/private/qqmlconnections_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQmlMeta/private/qqmlconnections_p.h>
+#include <QtQml/private/qqmlboundsignal_p.h>
+#include <QtQml/private/qqmlcontext_p.h>
+#include <QtQml/private/qqmlexpression_p.h>
+#include <QtQml/private/qqmlproperty_p.h>
+#include <QtQml/private/qqmlsignalnames_p.h>
+#include <QtQml/private/qqmlvmemetaobject_p.h>
+#include <QtQml/private/qv4jscall_p.h>
+#include <QtQml/private/qv4qobjectwrapper_p.h>
+#include <QtQml/qqmlcontext.h>
+#include <QtQml/qqmlinfo.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qloggingcategory.h>
+#include <QtCore/qstringlist.h>
+#include <QtCore/private/qobject_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtdeclarative/src/qmlmeta/types/qqmlconnections.cpp, line 334, as _ZN21QQmlConnectionsParser14verifyBindingsERK14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEERK5QListIPKNS2_7BindingEE
+inline void QQmlConnectionsParser::verifyBindings(
+        const QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit,
+        const QList<const QV4::CompiledData::Binding *> &props)
+{
+    for (int ii = 0; ii < props.size(); ++ii) {
+        const QV4::CompiledData::Binding *binding = props.at(ii);
+        const QString &propName = compilationUnit->stringAt(binding->propertyNameIndex);
+
+        if (!QQmlSignalNames::isHandlerName(propName)) {
+            error(props.at(ii), QQmlConnections::tr("Cannot assign to non-existent property \"%1\"").arg(propName));
+            return;
+        }
+
+        if (binding->type() == QV4::CompiledData::Binding::Type_Script)
+            continue;
+
+        if (binding->type() >= QV4::CompiledData::Binding::Type_Object) {
+            const QV4::CompiledData::Object *target = compilationUnit->objectAt(binding->value.objectIndex);
+            if (!compilationUnit->stringAt(target->inheritedTypeNameIndex).isEmpty())
+                error(binding, QQmlConnections::tr("Connections: nested objects not allowed"));
+            else
+                error(binding, QQmlConnections::tr("Connections: syntax error"));
+            return;
+        }
+
+        error(binding, QQmlConnections::tr("Connections: script expected"));
+        return;
+    }
+}
+//  -----------------------------------------------------------------------
 
 //  void QQmlConnectionsParser::verifyBindings(const
 //      QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit,

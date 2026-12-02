@@ -28,6 +28,7 @@
     ],
     "ritual_take_QDesignerMetaDataBaseItemInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN34QDesignerMetaDataBaseItemInterfaceC1Ev": ["address"]
   }
 }

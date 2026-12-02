@@ -23,7 +23,7 @@ from ..QtCore import Qt, QObject
 from . import QCommonStyle, QStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMargins, QMetaObject, QPoint, QRect, QSize
   from ..QtGui import QPainter, QPalette
@@ -65,7 +65,7 @@ class QPixmapStyle(QCommonStyle):
   -----------
 
   Every function of Qt's QPixmapStyle that has a ritual and that Python can
-  call so far, 38 names in all: 'metaObject', 'tr', 'polish', 'unpolish',
+  call so far, 40 names in all: 'metaObject', 'tr', 'polish', 'unpolish',
   'drawPrimitive', 'drawControl', 'drawComplexControl', 'sizeFromContents',
   'subElementRect', 'subControlRect', 'pixelMetric', 'styleHint',
   'hitTestComplexControl', 'eventFilter', 'addDescriptor', 'copyDescriptor',
@@ -76,8 +76,9 @@ class QPixmapStyle(QCommonStyle):
   'drawComboBox', 'drawScrollBar', 'pushButtonSizeFromContents',
   'lineEditSizeFromContents', 'progressBarSizeFromContents',
   'sliderSizeFromContents', 'comboBoxSizeFromContents',
-  'itemViewSizeFromContents', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'itemViewSizeFromContents', 'comboBoxSubControlRect',
+  'scrollBarSubControlRect', 'd_func'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +89,6 @@ class QPixmapStyle(QCommonStyle):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPixmapStyle::~QPixmapStyle()': the destructor: Python never
     removes a C++ QPixmapStyle.
-  - Qt's 'QRect QPixmapStyle::comboBoxSubControlRect(const
-    QStyleOptionComplex *option, QPixmapStyle::SubControl sc, const QWidget
-    *widget) const': takes a type Python has no way to hand over yet.
-  - Qt's 'QRect QPixmapStyle::scrollBarSubControlRect(const
-    QStyleOptionComplex *option, QPixmapStyle::SubControl sc, const QWidget
-    *widget) const': takes a type Python has no way to hand over yet.
   - Qt's 'const QPixmapStylePrivate *QPixmapStyle::d_func() const': takes in
     Python what 'QPixmapStylePrivate *QPixmapStyle::d_func()' takes.
 
@@ -116,9 +111,6 @@ class QPixmapStyle(QCommonStyle):
   - Qt tells when it has removed the C++ QPixmapStyle. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QPixmapStyle that has no cute function yet,
-    'comboBoxSubControlRect', 'scrollBarSubControlRect', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QPixmapStyle, each a class in here as in C++,
@@ -259,8 +251,8 @@ class QPixmapStyle(QCommonStyle):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QPixmapStylePrivate',)
 
-  #  A C++ QPixmapStyle Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QPixmapStyle Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPixmapStyle'
 
@@ -930,6 +922,102 @@ class QPixmapStyle(QCommonStyle):
     )
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
+
+  @overload(QStyleOptionComplex, QStyle.SubControl, QWidget)
+  @overload(QStyleOptionComplex, QStyle.SubControl, NoneType)
+  @overload(NoneType, QStyle.SubControl, QWidget)
+  @overload(NoneType, QStyle.SubControl, NoneType)
+  def comboBoxSubControlRect(
+      self,
+      option: Optional[QStyleOptionComplex],
+      sc: QStyle.SubControl,
+      widget: Optional[QWidget],
+  ) -> QRect:
+    """
+    Calls Qt's 'QRect QPixmapStyle::comboBoxSubControlRect(const
+    QStyleOptionComplex *option, QPixmapStyle::SubControl sc, const QWidget
+    *widget) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpixmapstyle.html#comboBoxSubControlRect
+
+    Parameters
+    ----------
+
+    option : Optional[QStyleOptionComplex]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    sc : QStyle.SubControl
+      Passed on as its number.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QRect
+      A new cute QRect around the copy Qt gave back. Python owns it.
+    """
+    #  QRect QPixmapStyle::comboBoxSubControlRect(const QStyleOptionComplex
+    #      *option, QPixmapStyle::SubControl sc, const QWidget *widget) const
+    address = self.uglySide.call(
+        'ritual_ZNK12QPixmapStyle22comboBoxSubControlRectEPK19QStyleOptionC'
+        'omplexN6QStyle10SubControlEPK7QWidget',
+        self._addressOf(option), sc.value, self._addressOf(widget),
+    )
+    from ..QtCore import QRect
+    return QRect._cuteOwning(address)
+
+  @overload(QStyleOptionComplex, QStyle.SubControl, QWidget)
+  @overload(QStyleOptionComplex, QStyle.SubControl, NoneType)
+  @overload(NoneType, QStyle.SubControl, QWidget)
+  @overload(NoneType, QStyle.SubControl, NoneType)
+  def scrollBarSubControlRect(
+      self,
+      option: Optional[QStyleOptionComplex],
+      sc: QStyle.SubControl,
+      widget: Optional[QWidget],
+  ) -> QRect:
+    """
+    Calls Qt's 'QRect QPixmapStyle::scrollBarSubControlRect(const
+    QStyleOptionComplex *option, QPixmapStyle::SubControl sc, const QWidget
+    *widget) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpixmapstyle.html#scrollBarSubControlRect
+
+    Parameters
+    ----------
+
+    option : Optional[QStyleOptionComplex]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    sc : QStyle.SubControl
+      Passed on as its number.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QRect
+      A new cute QRect around the copy Qt gave back. Python owns it.
+    """
+    #  QRect QPixmapStyle::scrollBarSubControlRect(const QStyleOptionComplex
+    #      *option, QPixmapStyle::SubControl sc, const QWidget *widget) const
+    address = self.uglySide.call(
+        'ritual_ZNK12QPixmapStyle23scrollBarSubControlRectEPK19QStyleOption'
+        'ComplexN6QStyle10SubControlEPK7QWidget',
+        self._addressOf(option), sc.value, self._addressOf(widget),
+    )
+    from ..QtCore import QRect
+    return QRect._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2042,31 +2130,3 @@ class QPixmapStyle(QCommonStyle):
     address = self.uglySide.call('ritual_ZN12QPixmapStyle6d_funcEv')
     from . import QPixmapStylePrivate
     return QPixmapStylePrivate._cuteAt(address)
-
-  @staticmethod
-  def comboBoxSubControlRect(*__, **_) -> Never:
-    """
-    Qt's 'QRect QPixmapStyle::comboBoxSubControlRect(const
-    QStyleOptionComplex *option, QPixmapStyle::SubControl sc, const QWidget
-    *widget) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPixmapStyle.comboBoxSubControlRect' has no cute function yet. "
-        "Qt's 'QRect QPixmapStyle::comboBoxSubControlRect(const "
-        "QStyleOptionComplex *option, QPixmapStyle::SubControl sc, const "
-        "QWidget *widget) const': takes a type Python has no way to hand "
-        "over yet.")
-
-  @staticmethod
-  def scrollBarSubControlRect(*__, **_) -> Never:
-    """
-    Qt's 'QRect QPixmapStyle::scrollBarSubControlRect(const
-    QStyleOptionComplex *option, QPixmapStyle::SubControl sc, const QWidget
-    *widget) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QPixmapStyle.scrollBarSubControlRect' has no cute function yet. "
-        "Qt's 'QRect QPixmapStyle::scrollBarSubControlRect(const "
-        "QStyleOptionComplex *option, QPixmapStyle::SubControl sc, const "
-        "QWidget *widget) const': takes a type Python has no way to hand "
-        "over yet.")

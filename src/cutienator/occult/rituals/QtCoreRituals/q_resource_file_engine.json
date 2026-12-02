@@ -81,6 +81,9 @@
     ],
     "ritual_drop_QResourceFileEngine__QAbstractFileEngine_IteratorUniquePtr": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK19QResourceFileEngine8fileTimeEN11QFileDevice8FileTimeE": [
+      "address", "address", "int"
     ]
   }
 }

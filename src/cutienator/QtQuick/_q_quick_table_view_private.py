@@ -26,7 +26,7 @@ from ..QtCore import Qt, QAbstractItemModel, QHash, QItemSelectionModel
 from ..QtCore import QList
 from ..QtQml import QQmlIncubator
 from . import QQuickFlickablePrivate, QQuickSelectable, QQuickTableView
-from ..QtQmlModels import QQmlDelegateModel
+from ..QtQmlModels import QQmlDelegateModel, QQmlInstanceModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -42,6 +42,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  FxTableItem = WAIT['FxTableItem']
   QItemSelection = WAIT['QItemSelection']
   QKeyEvent = WAIT['QKeyEvent']
   QModelIndex = WAIT['QModelIndex']
@@ -77,7 +78,7 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   -----------
 
   Every function of Qt's QQuickTableViewPrivate that has a ritual and that
-  Python can call so far, 164 names in all: 'q_func', 'get', 'updatePolish',
+  Python can call so far, 166 names in all: 'q_func', 'get', 'updatePolish',
   'fixup', 'init', 'getAttachedObject', 'modelIndexAtCell',
   'cellAtModelIndex', 'modelIndexToCellIndex', 'cellIsValid',
   'sizeHintForColumn', 'sizeHintForRow', 'calculateTableSize',
@@ -96,11 +97,11 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   'nextVisibleEdgeIndexAroundLoadedTable', 'atTableEnd', 'edgeToArrayIndex',
   'clearEdgeSizeCache', 'canLoadTableEdge', 'canUnloadTableEdge',
   'nextEdgeToLoad', 'nextEdgeToUnload', 'cellWidth', 'cellHeight',
-  'loadedTableItem', 'createFxTableItem', 'loadFxTableItem', 'unloadItem',
-  'loadEdge', 'unloadEdge', 'loadAndUnloadVisibleEdges',
-  'drainReusePoolAfterLoadRequest', 'processLoadRequest',
-  'processRebuildTable', 'moveToNextRebuildState', 'calculateTopLeft',
-  'loadInitialTable', 'layoutAfterLoadingInitialTable',
+  'loadedTableItem', 'createFxTableItem', 'loadFxTableItem', 'releaseItem',
+  'releaseLoadedItems', 'unloadItem', 'loadEdge', 'unloadEdge',
+  'loadAndUnloadVisibleEdges', 'drainReusePoolAfterLoadRequest',
+  'processLoadRequest', 'processRebuildTable', 'moveToNextRebuildState',
+  'calculateTopLeft', 'loadInitialTable', 'layoutAfterLoadingInitialTable',
   'adjustViewportXAccordingToAlignment',
   'adjustViewportYAccordingToAlignment', 'cancelOvershootAfterLayout',
   'scheduleRebuildTable', 'updateCursor', 'updateEditItem',
@@ -135,20 +136,21 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   'logicalRowIndex', 'logicalColumnIndex', 'visualRowIndex',
   'visualColumnIndex', 'setContainsDragOnDelegateItem', 'getEditCellIndex'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQuickTableViewPrivate that Python can read are attributes, 70 in all:
+  Qt's QQuickTableViewPrivate that Python can read are attributes, 71 in all:
   'loadedItems', 'model', 'assignedModel', 'loadedTableOuterRect',
   'loadedTableInnerRect', 'origin', 'endExtent', 'viewportRect', 'tableSize',
   'rebuildState', 'rebuildOptions', 'scheduledRebuildOptions', 'loadRequest',
-  'cellSpacing', 'blockItemCreatedCallback', 'layoutWarningIssued',
-  'polishing', 'syncVertically', 'syncHorizontally', 'inSetLocalViewportPos',
-  'inSyncViewportPosRecursive', 'inUpdateContentSize', 'animate',
-  'keyNavigationEnabled', 'pointerNavigationEnabled', 'alternatingRows',
-  'resizableColumns', 'resizableRows', 'm_cursorSet', 'isTransposed',
-  'warnNoSelectionModel', 'assignedDelegateModelAccess', 'rowHeightProvider',
-  'columnWidthProvider', 'cachedColumnWidth', 'cachedRowHeight',
-  'averageEdgeSize', 'assignedSyncDirection', 'selectionBehavior',
-  'selectionMode', 'selectionFlag', 'inSelectionModelUpdate',
-  'needsModelSynchronization', 'assignedPositionViewAtRowAfterRebuild',
+  'cellSpacing', 'reusableFlag', 'blockItemCreatedCallback',
+  'layoutWarningIssued', 'polishing', 'syncVertically', 'syncHorizontally',
+  'inSetLocalViewportPos', 'inSyncViewportPosRecursive',
+  'inUpdateContentSize', 'animate', 'keyNavigationEnabled',
+  'pointerNavigationEnabled', 'alternatingRows', 'resizableColumns',
+  'resizableRows', 'm_cursorSet', 'isTransposed', 'warnNoSelectionModel',
+  'assignedDelegateModelAccess', 'rowHeightProvider', 'columnWidthProvider',
+  'cachedColumnWidth', 'cachedRowHeight', 'averageEdgeSize',
+  'assignedSyncDirection', 'selectionBehavior', 'selectionMode',
+  'selectionFlag', 'inSelectionModelUpdate', 'needsModelSynchronization',
+  'assignedPositionViewAtRowAfterRebuild',
   'assignedPositionViewAtColumnAfterRebuild',
   'positionViewAtRowAfterRebuild', 'positionViewAtColumnAfterRebuild',
   'positionViewAtRowOffset', 'positionViewAtColumnOffset',
@@ -176,15 +178,11 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     &QQuickTableViewPrivate::logicalIndicesForOrientation(Qt::Orientation
     orientation)': gives 'std::vector<QQuickTableViewPrivate::SectionData>',
     which has no cute class yet.
-  - Qt's 'void QQuickTableViewPrivate::releaseItem(FxTableItem *fxTableItem,
-    QQmlTableInstanceModel::ReusableFlag reusableFlag)': takes a type Python
-    has no way to hand over yet.
-  - Qt's 'void
-    QQuickTableViewPrivate::releaseLoadedItems(QQmlTableInstanceModel::
-    ReusableFlag reusableFlag)': takes a type Python has no way to hand over
-    yet.
   - Qt's 'void QQuickTableViewPrivate::setCallback(std::function<void
     (CallBackFlag)> func)': takes a type Python has no way to hand over yet.
+  - Qt's 'writes the data member QQmlTableInstanceModel::ReusableFlag
+    QQuickTableViewPrivate::reusableFlag': names the enum
+    'QQmlTableInstanceModel::ReusableFlag', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -205,10 +203,9 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   - Python never removes the C++ QQuickTableViewPrivate.
   - Each name of Qt's QQuickTableViewPrivate that has no cute function yet,
     '_q_componentFinalized', 'compareModel', 'logicalIndicesForOrientation',
-    'registerCallbackWhenBindingsAreEvaluated', 'releaseItem',
-    'releaseLoadedItems', 'updateTableSize', 'visualIndicesForOrientation',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'registerCallbackWhenBindingsAreEvaluated', 'updateTableSize',
+    'visualIndicesForOrientation', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickTableViewPrivate, each a class in here
@@ -1542,8 +1539,8 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
           'ritual_cast_QQuickTableViewPrivate_QQuickSelectable',
   }
 
-  #  A C++ QQuickTableViewPrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickTableViewPrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickTableViewPrivate'
 
@@ -1710,6 +1707,7 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
   scheduledRebuildOptions = Field()
   loadRequest = Field()
   cellSpacing = Field()
+  reusableFlag = Field()
   blockItemCreatedCallback = Field()
   layoutWarningIssued = Field()
   polishing = Field()
@@ -1798,7 +1796,6 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     #  reads the data member QQmlInstanceModel *
     #      QQuickTableViewPrivate::model
     address = self.uglySide.call('ritual_get_22QQuickTableViewPrivate5model')
-    from ..QtQmlModels import QQmlInstanceModel
     return QQmlInstanceModel._cuteAt(address)
 
   @assignedModel.GET
@@ -1973,6 +1970,18 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     )
     from ..QtCore import QSizeF
     return QSizeF._cuteInside(address, self)
+
+  @reusableFlag.GET
+  def _getReusableFlag(self) -> QQmlInstanceModel.ReusableFlag:
+    """
+    Reads Qt's data member 'QQmlTableInstanceModel::ReusableFlag
+    QQuickTableViewPrivate::reusableFlag'.
+    """
+    #  reads the data member QQmlTableInstanceModel::ReusableFlag
+    #      QQuickTableViewPrivate::reusableFlag
+    return QQmlInstanceModel.ReusableFlag(self.uglySide.call(
+        'ritual_get_22QQuickTableViewPrivate12reusableFlag',
+    ))
 
   @blockItemCreatedCallback.GET
   def _getBlockItemCreatedCallback(self) -> bool:
@@ -3733,7 +3742,6 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     QQuickTableViewPrivate::model'. Anything but what the member holds is
     refused with 'TypeException'.
     """
-    from ..QtQmlModels import QQmlInstanceModel
     if not isinstance(value, (QQmlInstanceModel, NoneType)):
       raise TypeException('model', value, QQmlInstanceModel, NoneType)
     #  writes the data member QQmlInstanceModel *
@@ -5826,6 +5834,65 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
     from . import FxTableItem
     return FxTableItem._cuteAt(address)
 
+  @overload(FxTableItem, QQmlInstanceModel.ReusableFlag)
+  @overload(NoneType, QQmlInstanceModel.ReusableFlag)
+  def releaseItem(
+      self,
+      fxTableItem: Optional[FxTableItem],
+      reusableFlag: QQmlInstanceModel.ReusableFlag,
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickTableViewPrivate::releaseItem(FxTableItem
+    *fxTableItem, QQmlTableInstanceModel::ReusableFlag reusableFlag)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktableviewprivate.html#releaseItem
+
+    Parameters
+    ----------
+
+    fxTableItem : Optional[FxTableItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    reusableFlag : QQmlInstanceModel.ReusableFlag
+      Passed on as its number.
+    """
+    #  void QQuickTableViewPrivate::releaseItem(FxTableItem *fxTableItem,
+    #      QQmlTableInstanceModel::ReusableFlag reusableFlag)
+    self.uglySide.call(
+        'ritual_ZN22QQuickTableViewPrivate11releaseItemEP11FxTableItemN17QQ'
+        'mlInstanceModel12ReusableFlagE',
+        self._addressOf(fxTableItem), reusableFlag.value,
+    )
+
+  @overload(QQmlInstanceModel.ReusableFlag)
+  def releaseLoadedItems(
+      self,
+      reusableFlag: QQmlInstanceModel.ReusableFlag,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQuickTableViewPrivate::releaseLoadedItems(QQmlTableInstanceModel::
+    ReusableFlag reusableFlag)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktableviewprivate.html#releaseLoadedItems
+
+    Parameters
+    ----------
+
+    reusableFlag : QQmlInstanceModel.ReusableFlag
+      Passed on as its number.
+    """
+    #  void QQuickTableViewPrivate::releaseLoadedItems(
+    #      QQmlTableInstanceModel::ReusableFlag reusableFlag)
+    self.uglySide.call(
+        'ritual_ZN22QQuickTableViewPrivate18releaseLoadedItemsEN17QQmlInsta'
+        'nceModel12ReusableFlagE',
+        reusableFlag.value,
+    )
+
   @overload(QPoint)
   def unloadItem(self, cell: QPoint) -> None:
     """
@@ -7604,34 +7671,6 @@ class QQuickTableViewPrivate(QQuickFlickablePrivate, QQuickSelectable):
         "'inline' or nowhere, and it is no signal, slot or invokable "
         "function giving back nothing, of a class built on QObject, and "
         "Qt's source has no code for it that could be told from the rest.")
-
-  @staticmethod
-  def releaseItem(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickTableViewPrivate::releaseItem(FxTableItem *fxTableItem,
-    QQmlTableInstanceModel::ReusableFlag reusableFlag)': takes a type Python
-    has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QQuickTableViewPrivate.releaseItem' has no cute function yet. "
-        "Qt's 'void QQuickTableViewPrivate::releaseItem(FxTableItem "
-        "*fxTableItem, QQmlTableInstanceModel::ReusableFlag reusableFlag)': "
-        "takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def releaseLoadedItems(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QQuickTableViewPrivate::releaseLoadedItems(QQmlTableInstanceModel::
-    ReusableFlag reusableFlag)': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickTableViewPrivate.releaseLoadedItems' has no cute function "
-        "yet. Qt's 'void "
-        "QQuickTableViewPrivate::releaseLoadedItems(QQmlTableInstanceModel::"
-        "ReusableFlag reusableFlag)': takes a type Python has no way to "
-        "hand over yet.")
 
   @staticmethod
   def updateTableSize(*__, **_) -> Never:

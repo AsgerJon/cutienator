@@ -166,6 +166,7 @@
     "ritual_ZN9QListView6d_funcEv": ["address", "address"],
     "ritual_ZNK9QListView6d_funcEv": ["address", "address"],
     "ritual_take_QListView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QListView": ["address"],
     "ritual_own_ZNK9QListView10visualRectERK11QModelIndex": [
       "address", "address", "address"
     ],
@@ -244,6 +245,10 @@
     "ritual_own_ZNK9QListView16viewportSizeHintEv": ["address", "address"],
     "ritual_own_ZN9QListView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE": [
       "address", "address", "int", "int"
-    ]
+    ],
+    "ritual_own_ZN9QListView11dataChangedERK11QModelIndexS2_RK5QListIiE": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK9QListView15selectedIndexesEv": ["address", "address"]
   }
 }

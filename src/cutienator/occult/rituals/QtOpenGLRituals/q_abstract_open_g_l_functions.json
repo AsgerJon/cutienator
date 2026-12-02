@@ -30,6 +30,15 @@
     "ritual_get_24QAbstractOpenGLFunctions5d_ptr": ["address", "address"],
     "ritual_set_24QAbstractOpenGLFunctions5d_ptr": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_qset_make_QAbstractOpenGLFunctions_ptr": ["address"],
+    "ritual_qset_add_QAbstractOpenGLFunctions_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QAbstractOpenGLFunctions_ptr": ["long long", "address"],
+    "ritual_qset_at_QAbstractOpenGLFunctions_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QAbstractOpenGLFunctions_ptr": ["nothing", "address"]
   }
 }

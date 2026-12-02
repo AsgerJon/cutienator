@@ -28,6 +28,7 @@
     "ritual_ZN10QValidator7changedEv": ["nothing", "address"],
     "ritual_ZN10QValidator6d_funcEv": ["address", "address"],
     "ritual_ZNK10QValidator6d_funcEv": ["address", "address"],
-    "ritual_take_QValidator": ["bool", "address", "chars", "address"]
+    "ritual_take_QValidator": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QValidator": ["address"]
   }
 }

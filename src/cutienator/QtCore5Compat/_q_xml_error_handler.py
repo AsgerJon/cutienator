@@ -66,7 +66,7 @@ class QXmlErrorHandler(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QXmlErrorHandler'
 
-  #  A C++ QXmlErrorHandler Python makes is of a C++ class of ours, in which
+  #  A C++ QXmlErrorHandler Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QXmlErrorHandler'

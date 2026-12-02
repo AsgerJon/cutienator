@@ -80,6 +80,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_take_Q3DCameraPrivate": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Q3DCameraPrivate": ["address"],
     "ritual_get_16Q3DCameraPrivate5q_ptr": ["address", "address"],
     "ritual_set_16Q3DCameraPrivate5q_ptr": ["nothing", "address", "address"],
     "ritual_get_16Q3DCameraPrivate14m_actualTarget": ["address", "address"],

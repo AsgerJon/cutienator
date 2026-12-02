@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QStringList
+from ..QtCore import QList, QSet, QStringList
 from ..QtQml import QQmlJS
 from . import QQmlSA, QQmlJSImporter, QQmlJSScope
 
@@ -77,9 +77,10 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   'addImportWithLocation', 'populateCurrentScope', 'enterRootScope',
   'importFromHost', 'importFromQrc'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QQmlJSImportVisitor that Python
-  can read are attributes, 17 in all: 'm_implicitImportDirectory',
+  can read are attributes, 19 in all: 'm_implicitImportDirectory',
   'm_qmldirFiles', 'm_importer', 'm_logger', 'm_nextIsInlineComponent',
-  'm_rootIsSingleton', 'm_scopesById', 'm_rootScopeImports', 'm_bindings',
+  'm_rootIsSingleton', 'm_scopesById', 'm_rootScopeImports',
+  'm_importLocations', 'm_usedTypes', 'm_bindings',
   'm_thisScriptBindingIsJavaScript', 'm_pendingMethodAnnotations',
   'm_pendingPropertyTypes', 'm_pendingMethodTypeAnnotations',
   'm_pendingPropertyObjectBindings', 'm_requiredProperties',
@@ -1476,8 +1477,8 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlJSImportVisitor'
 
-  #  A C++ QQmlJSImportVisitor Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQmlJSImportVisitor Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlJSImportVisitor'
 
@@ -1548,6 +1549,8 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
   m_rootIsSingleton = Field()
   m_scopesById = Field()
   m_rootScopeImports = Field()
+  m_importLocations = Field()
+  m_usedTypes = Field()
   m_bindings = Field()
   m_thisScriptBindingIsJavaScript = Field()
   m_pendingMethodAnnotations = Field()
@@ -1664,6 +1667,35 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
         'ritual_get_19QQmlJSImportVisitor18m_rootScopeImports',
     )
     return QQmlJSImporter.ImportedTypes._cuteInside(address, self)
+
+  @m_importLocations.GET
+  def _getM_importLocations(self) -> QSet[QQmlJS.SourceLocation]:
+    """
+    Reads Qt's data member 'QSet<QQmlJS::SourceLocation>
+    QQmlJSImportVisitor::m_importLocations' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJSImportVisitor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQmlJS::SourceLocation>
+    #      QQmlJSImportVisitor::m_importLocations
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor17m_importLocations',
+    )
+    return QSet[QQmlJS.SourceLocation]._cuteInside(address, self)
+
+  @m_usedTypes.GET
+  def _getM_usedTypes(self) -> QSet[str]:
+    """
+    Reads Qt's data member 'QSet<QString> QQmlJSImportVisitor::m_usedTypes'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlJSImportVisitor. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSet<QString> QQmlJSImportVisitor::m_usedTypes
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSImportVisitor11m_usedTypes',
+    )
+    return QSet[str]._cuteInside(address, self)
 
   @m_bindings.GET
   def _getM_bindings(self) -> QList[UnfinishedBinding]:
@@ -2041,6 +2073,44 @@ class QQmlJSImportVisitor(QQmlJS.AST.Visitor):
     #      QQmlJSImportVisitor::m_rootScopeImports
     self.uglySide.call(
         'ritual_set_19QQmlJSImportVisitor18m_rootScopeImports',
+        self._valueOf(value),
+    )
+
+  @m_importLocations.SET
+  def _setM_importLocations(
+      self,
+      value: QSet[QQmlJS.SourceLocation],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<QQmlJS::SourceLocation>
+    QQmlJSImportVisitor::m_importLocations'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQmlJS.SourceLocation](value)
+    if not isinstance(value, QSet[QQmlJS.SourceLocation]):
+      raise TypeException(
+          'm_importLocations', value, QSet[QQmlJS.SourceLocation])
+    #  writes the data member QSet<QQmlJS::SourceLocation>
+    #      QQmlJSImportVisitor::m_importLocations
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor17m_importLocations',
+        self._valueOf(value),
+    )
+
+  @m_usedTypes.SET
+  def _setM_usedTypes(self, value: QSet[str]) -> None:
+    """
+    Writes Qt's data member 'QSet<QString> QQmlJSImportVisitor::m_usedTypes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[str](value)
+    if not isinstance(value, QSet[str]):
+      raise TypeException('m_usedTypes', value, QSet[str])
+    #  writes the data member QSet<QString> QQmlJSImportVisitor::m_usedTypes
+    self.uglySide.call(
+        'ritual_set_19QQmlJSImportVisitor11m_usedTypes',
         self._valueOf(value),
     )
 

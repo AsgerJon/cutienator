@@ -993,9 +993,15 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
     #  void QQuickShapeSoftwareRenderer::setStrokeStyle(int index,
     #      QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
     #      QList<qreal> &dashPattern)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN27QQuickShapeSoftwareRenderer14setStrokeStyleEiN15QQuickS'
-        'hapePath11StrokeStyleEdRK5QListIdE',
+        'hapePath11StrokeStyleEdRK5QListIdE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN27QQuickShapeSoftwareRenderer14setStrokeStyleEiN15Q'
+          'QuickShapePath11StrokeStyleEdRK5QListIdE')
+    self.uglySide.call(
+        ritual,
         index, strokeStyle.value, dashOffset, self._valueOf(dashPattern),
     )
 

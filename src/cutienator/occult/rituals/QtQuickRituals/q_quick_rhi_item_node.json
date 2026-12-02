@@ -40,6 +40,7 @@
       "address", "address"
     ],
     "ritual_take_QQuickRhiItemNode": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickRhiItemNode": ["address"],
     "ritual_own_ZNK17QQuickRhiItemNode7textureEv": ["address", "address"],
     "ritual_get_17QQuickRhiItemNode6m_item": ["address", "address"],
     "ritual_set_17QQuickRhiItemNode6m_item": [

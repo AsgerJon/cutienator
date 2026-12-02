@@ -39,6 +39,7 @@
     ],
     "ritual_take_QWebEngineNotification": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QWebEngineNotification": ["address"]
   }
 }

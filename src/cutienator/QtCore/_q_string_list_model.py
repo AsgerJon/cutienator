@@ -332,10 +332,10 @@ class QStringListModel(QAbstractListModel):
     """
     #  QMap<int, QVariant> QStringListModel::itemData(const QModelIndex
     #      &index) const
-    address = self.uglySide.call(
-        'ritual_ZNK16QStringListModel8itemDataERK11QModelIndex',
-        self._valueOf(index),
-    )
+    ritual = 'ritual_ZNK16QStringListModel8itemDataERK11QModelIndex'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QStringListModel8itemDataERK11QModelIndex'
+    address = self.uglySide.call(ritual, self._valueOf(index))
     from . import QVariant
     return QMap[int, QVariant]._cuteOwning(address)
 
@@ -462,10 +462,15 @@ class QStringListModel(QAbstractListModel):
     """
     #  bool QStringListModel::setItemData(const QModelIndex &index, const
     #      QMap<int, QVariant> &roles)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN16QStringListModel11setItemDataERK11QModelIndexRK4QMapIi8'
-        'QVariantE',
-        self._valueOf(index), self._valueOf(roles),
+        'QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN16QStringListModel11setItemDataERK11QModelIndexRK4Q'
+          'MapIi8QVariantE')
+    return self.uglySide.call(
+        ritual, self._valueOf(index), self._valueOf(roles),
     )
 
   @overload(QStringList)

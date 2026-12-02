@@ -43,6 +43,7 @@
     "ritual_take_QQmlGrpcHttp2Channel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlGrpcHttp2Channel": ["address"],
     "ritual_drop_QQmlGrpcHttp2Channel__std_shared_ptr_QAbstractGrpcChannel": [
       "nothing", "address"
     ]

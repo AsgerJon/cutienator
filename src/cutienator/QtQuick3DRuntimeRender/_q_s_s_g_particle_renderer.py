@@ -20,18 +20,29 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtQuick3DUtils import QSSGRenderTextureCubeFace
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QSSGRenderModel, QSSGRhiContext, QSSGRhiShaderPipeline
-  from . import QSSGRhiShaderResourceBindingList, QSSGShaderFeatures
+  from ..QtGui import QRhiRenderPassDescriptor
+  from . import QSSGLayerRenderData, QSSGParticlesRenderable
+  from . import QSSGReflectionMapEntry, QSSGRenderCamera, QSSGRenderModel
+  from . import QSSGRhiContext, QSSGRhiGraphicsPipelineState
+  from . import QSSGRhiShaderPipeline, QSSGRhiShaderResourceBindingList
+  from . import QSSGShaderFeatures
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QRhiRenderPassDescriptor = WAIT['QRhiRenderPassDescriptor']
+  QSSGLayerRenderData = WAIT['QSSGLayerRenderData']
+  QSSGParticlesRenderable = WAIT['QSSGParticlesRenderable']
+  QSSGReflectionMapEntry = WAIT['QSSGReflectionMapEntry']
+  QSSGRenderCamera = WAIT['QSSGRenderCamera']
   QSSGRenderModel = WAIT['QSSGRenderModel']
   QSSGRhiContext = WAIT['QSSGRhiContext']
+  QSSGRhiGraphicsPipelineState = WAIT['QSSGRhiGraphicsPipelineState']
   QSSGRhiShaderPipeline = WAIT['QSSGRhiShaderPipeline']
   QSSGRhiShaderResourceBindingList = WAIT['QSSGRhiShaderResourceBindingList']
   QSSGShaderFeatures = WAIT['QSSGShaderFeatures']
@@ -54,10 +65,10 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGParticleRenderer that has a ritual and that
-  Python can call so far, 4 names in all: 'updateUniformsForParticleModel',
-  'prepareParticlesForModel', 'particleShaderFeatures',
-  'setShaderCacheEnabled'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Python can call so far, 6 names in all: 'updateUniformsForParticleModel',
+  'rhiPrepareRenderable', 'rhiRenderRenderable', 'prepareParticlesForModel',
+  'particleShaderFeatures', 'setShaderCacheEnabled'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,20 +88,6 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     &inFeatureSet, QByteArray &shaderString, const
     QSSGShaderParticleMaterialKeyProperties &shaderKeyProperties)': gives a
     type Python has no way to take yet.
-  - Qt's 'void
-    QSSGParticleRenderer::rhiPrepareRenderable(QSSGRhiShaderPipeline
-    &shaderPipeline, QSSGPassKey passKey, QSSGRhiContext *rhiCtx,
-    QSSGRhiGraphicsPipelineState *ps, QSSGParticlesRenderable &renderable,
-    const QSSGLayerRenderData &inData, QRhiRenderPassDescriptor
-    *renderPassDescriptor, int samples, int viewCount, QSSGRenderCamera
-    *alteredCamera, QSSGRenderTextureCubeFace cubeFace,
-    QSSGReflectionMapEntry *entry, bool oit)': names the enum
-    'QSSGRenderTextureCubeFace', whose class cannot be named here.
-  - Qt's 'void QSSGParticleRenderer::rhiRenderRenderable(QSSGRhiContext
-    *rhiCtx, QSSGParticlesRenderable &renderable, bool *needsSetViewport,
-    QSSGRenderTextureCubeFace cubeFace, const QSSGRhiGraphicsPipelineState
-    &state)': names the enum 'QSSGRenderTextureCubeFace', whose class cannot
-    be named here.
   - Qt's 'QSSGParticleRenderer::~QSSGParticleRenderer()': the destructor:
     Python removes its C++ QSSGParticleRenderer by it, and has no other use
     for it.
@@ -109,7 +106,6 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
     made for Python, in a new cute QSSGParticleRenderer.
   - Each name of Qt's QSSGParticleRenderer that has no cute function yet,
     'generateRhiShaderPipeline', 'getShaderPipelineParticles',
-    'rhiPrepareRenderable', 'rhiRenderRenderable',
     'updateUniformsForParticles', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -166,6 +162,608 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(shaderPipeline), ubufData[0],
         CuteMixin._addressOf(model), offset,
     )
+
+  @staticmethod
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, QRhiRenderPassDescriptor, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, QRhiRenderPassDescriptor, int, int, NoneType,
+      QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, NoneType, int, int, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, NoneType, int, int, NoneType,
+      QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, NoneType, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      NoneType, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, NoneType, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      NoneType, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, NoneType, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      NoneType, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, QRhiRenderPassDescriptor, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, QRhiRenderPassDescriptor, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, QRhiRenderPassDescriptor, int, int, NoneType,
+      QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, QRhiRenderPassDescriptor, int, int, NoneType,
+      QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, NoneType, int, int, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, NoneType, int, int, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, NoneType, int, int, NoneType,
+      QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, NoneType, int, int, NoneType,
+      QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, NoneType, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, NoneType, QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      NoneType, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      NoneType, QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, NoneType, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, NoneType, QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      NoneType, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      NoneType, QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, NoneType, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, NoneType, QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      NoneType, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      NoneType, QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, QRhiRenderPassDescriptor, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+      bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, QRhiRenderPassDescriptor, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, QRhiRenderPassDescriptor, int, int, NoneType,
+      QSSGRenderTextureCubeFace, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, QRhiRenderPassDescriptor, int, int, NoneType,
+      QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, NoneType, int, int, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, NoneType, int, int, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, NoneType, int, int, NoneType,
+      QSSGRenderTextureCubeFace, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext,
+      QSSGRhiGraphicsPipelineState, QSSGParticlesRenderable,
+      QSSGLayerRenderData, NoneType, int, int, NoneType,
+      QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, NoneType, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+      bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, NoneType, QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+      bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      NoneType, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, QSSGRhiContext, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      NoneType, QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, NoneType, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+      bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, NoneType, QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+      bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      NoneType, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, QSSGRhiGraphicsPipelineState,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      NoneType, QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, NoneType, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+      bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, QRhiRenderPassDescriptor,
+      int, int, NoneType, QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry,
+      bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      NoneType, QSSGRenderTextureCubeFace, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiShaderPipeline, object, NoneType, NoneType,
+      QSSGParticlesRenderable, QSSGLayerRenderData, NoneType, int, int,
+      NoneType, QSSGRenderTextureCubeFace, NoneType, bool,
+  )
+  def rhiPrepareRenderable(
+      shaderPipeline: QSSGRhiShaderPipeline,
+      passKey: object,
+      rhiCtx: Optional[QSSGRhiContext],
+      ps: Optional[QSSGRhiGraphicsPipelineState],
+      renderable: QSSGParticlesRenderable,
+      inData: QSSGLayerRenderData,
+      renderPassDescriptor: Optional[QRhiRenderPassDescriptor],
+      samples: int,
+      viewCount: int,
+      alteredCamera: Optional[QSSGRenderCamera],
+      cubeFace: QSSGRenderTextureCubeFace,
+      entry: Optional[QSSGReflectionMapEntry] = None,
+      oit: bool = False,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSSGParticleRenderer::rhiPrepareRenderable(QSSGRhiShaderPipeline
+    &shaderPipeline, QSSGPassKey passKey, QSSGRhiContext *rhiCtx,
+    QSSGRhiGraphicsPipelineState *ps, QSSGParticlesRenderable &renderable,
+    const QSSGLayerRenderData &inData, QRhiRenderPassDescriptor
+    *renderPassDescriptor, int samples, int viewCount, QSSGRenderCamera
+    *alteredCamera, QSSGRenderTextureCubeFace cubeFace,
+    QSSGReflectionMapEntry *entry, bool oit)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgparticlerenderer.html#rhiPrepareRenderable
+
+    Parameters
+    ----------
+
+    shaderPipeline : QSSGRhiShaderPipeline
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    passKey : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    rhiCtx : Optional[QSSGRhiContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    ps : Optional[QSSGRhiGraphicsPipelineState]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    renderable : QSSGParticlesRenderable
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    inData : QSSGLayerRenderData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    renderPassDescriptor : Optional[QRhiRenderPassDescriptor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    samples : int
+      Passed on as it is.
+
+    viewCount : int
+      Passed on as it is.
+
+    alteredCamera : Optional[QSSGRenderCamera]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    cubeFace : QSSGRenderTextureCubeFace
+      Passed on as its number.
+
+    entry : Optional[QSSGReflectionMapEntry]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    oit : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  void QSSGParticleRenderer::rhiPrepareRenderable(QSSGRhiShaderPipeline
+    #      &shaderPipeline, QSSGPassKey passKey, QSSGRhiContext *rhiCtx,
+    #      QSSGRhiGraphicsPipelineState *ps, QSSGParticlesRenderable
+    #      &renderable, const QSSGLayerRenderData &inData,
+    #      QRhiRenderPassDescriptor *renderPassDescriptor, int samples, int
+    #      viewCount, QSSGRenderCamera *alteredCamera,
+    #      QSSGRenderTextureCubeFace cubeFace, QSSGReflectionMapEntry *entry,
+    #      bool oit)
+    passKey = CuteMixin._memoryOf(passKey, None, True)
+    Rituals.call(
+        'ritual_ZN20QSSGParticleRenderer20rhiPrepareRenderableER21QSSGRhiSh'
+        'aderPipelinePvP14QSSGRhiContextP28QSSGRhiGraphicsPipelineStateR23Q'
+        'SSGParticlesRenderableRK19QSSGLayerRenderDataP24QRhiRenderPassDesc'
+        'riptoriiP16QSSGRenderCamera25QSSGRenderTextureCubeFaceP22QSSGRefle'
+        'ctionMapEntryb',
+        CuteMixin._addressOf(shaderPipeline), passKey[0],
+        CuteMixin._addressOf(rhiCtx), CuteMixin._addressOf(ps),
+        CuteMixin._addressOf(renderable), CuteMixin._addressOf(inData),
+        CuteMixin._addressOf(renderPassDescriptor), samples, viewCount,
+        CuteMixin._addressOf(alteredCamera), cubeFace.value,
+        CuteMixin._addressOf(entry), oit,
+    )
+
+  @staticmethod
+  @overload(
+      QSSGRhiContext, QSSGParticlesRenderable, QSSGRenderTextureCubeFace,
+      QSSGRhiGraphicsPipelineState,
+  )
+  @overload(
+      NoneType, QSSGParticlesRenderable, QSSGRenderTextureCubeFace,
+      QSSGRhiGraphicsPipelineState,
+  )
+  def rhiRenderRenderable(
+      rhiCtx: Optional[QSSGRhiContext],
+      renderable: QSSGParticlesRenderable,
+      cubeFace: QSSGRenderTextureCubeFace,
+      state: QSSGRhiGraphicsPipelineState,
+  ) -> bool:
+    """
+    Calls Qt's 'void QSSGParticleRenderer::rhiRenderRenderable(QSSGRhiContext
+    *rhiCtx, QSSGParticlesRenderable &renderable, bool *needsSetViewport,
+    QSSGRenderTextureCubeFace cubeFace, const QSSGRhiGraphicsPipelineState
+    &state)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgparticlerenderer.html#rhiRenderRenderable
+
+    Parameters
+    ----------
+
+    rhiCtx : Optional[QSSGRhiContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    renderable : QSSGParticlesRenderable
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    cubeFace : QSSGRenderTextureCubeFace
+      Passed on as its number.
+
+    state : QSSGRhiGraphicsPipelineState
+      Passed on as a value: Qt reads the C++ QSSGRhiGraphicsPipelineState,
+      which stays Python's own.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'needsSetViewport', in that order.
+    """
+    #  void QSSGParticleRenderer::rhiRenderRenderable(QSSGRhiContext *rhiCtx,
+    #      QSSGParticlesRenderable &renderable, bool *needsSetViewport,
+    #      QSSGRenderTextureCubeFace cubeFace, const
+    #      QSSGRhiGraphicsPipelineState &state)
+    needsSetViewport = ctypes.c_bool()
+    Rituals.call(
+        'ritual_ZN20QSSGParticleRenderer19rhiRenderRenderableEP14QSSGRhiCon'
+        'textR23QSSGParticlesRenderablePb25QSSGRenderTextureCubeFaceRK28QSS'
+        'GRhiGraphicsPipelineState',
+        CuteMixin._addressOf(rhiCtx), CuteMixin._addressOf(renderable),
+        ctypes.addressof(needsSetViewport), cubeFace.value,
+        CuteMixin._valueOf(state),
+    )
+    return needsSetViewport.value
 
   @staticmethod
   @overload(
@@ -433,50 +1031,6 @@ class QSSGParticleRenderer(CuteMixin, metaclass=MetaCute):
         "&renderer, QSSGParticlesRenderable &inRenderable, const "
         "QSSGShaderFeatures &inFeatureSet)': gives a type Python has no way "
         "to take yet.")
-
-  @staticmethod
-  def rhiPrepareRenderable(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSSGParticleRenderer::rhiPrepareRenderable(QSSGRhiShaderPipeline
-    &shaderPipeline, QSSGPassKey passKey, QSSGRhiContext *rhiCtx,
-    QSSGRhiGraphicsPipelineState *ps, QSSGParticlesRenderable &renderable,
-    const QSSGLayerRenderData &inData, QRhiRenderPassDescriptor
-    *renderPassDescriptor, int samples, int viewCount, QSSGRenderCamera
-    *alteredCamera, QSSGRenderTextureCubeFace cubeFace,
-    QSSGReflectionMapEntry *entry, bool oit)': names the enum
-    'QSSGRenderTextureCubeFace', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGParticleRenderer.rhiPrepareRenderable' has no cute function "
-        "yet. Qt's 'void "
-        "QSSGParticleRenderer::rhiPrepareRenderable(QSSGRhiShaderPipeline "
-        "&shaderPipeline, QSSGPassKey passKey, QSSGRhiContext *rhiCtx, "
-        "QSSGRhiGraphicsPipelineState *ps, QSSGParticlesRenderable "
-        "&renderable, const QSSGLayerRenderData &inData, "
-        "QRhiRenderPassDescriptor *renderPassDescriptor, int samples, int "
-        "viewCount, QSSGRenderCamera *alteredCamera, "
-        "QSSGRenderTextureCubeFace cubeFace, QSSGReflectionMapEntry *entry, "
-        "bool oit)': names the enum 'QSSGRenderTextureCubeFace', whose "
-        "class cannot be named here.")
-
-  @staticmethod
-  def rhiRenderRenderable(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGParticleRenderer::rhiRenderRenderable(QSSGRhiContext
-    *rhiCtx, QSSGParticlesRenderable &renderable, bool *needsSetViewport,
-    QSSGRenderTextureCubeFace cubeFace, const QSSGRhiGraphicsPipelineState
-    &state)': names the enum 'QSSGRenderTextureCubeFace', whose class cannot
-    be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGParticleRenderer.rhiRenderRenderable' has no cute function "
-        "yet. Qt's 'void "
-        "QSSGParticleRenderer::rhiRenderRenderable(QSSGRhiContext *rhiCtx, "
-        "QSSGParticlesRenderable &renderable, bool *needsSetViewport, "
-        "QSSGRenderTextureCubeFace cubeFace, const "
-        "QSSGRhiGraphicsPipelineState &state)': names the enum "
-        "'QSSGRenderTextureCubeFace', whose class cannot be named here.")
 
   @staticmethod
   def updateUniformsForParticles(*__, **_) -> Never:

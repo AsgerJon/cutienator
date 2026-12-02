@@ -55,6 +55,7 @@
     "ritual_take_QQuickPageIndicator": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickPageIndicator": ["address"],
     "ritual_own_ZN19QQuickPageIndicator17contentItemChangeEP10QQuickItemS1_": [
       "nothing", "address", "address", "address"
     ],

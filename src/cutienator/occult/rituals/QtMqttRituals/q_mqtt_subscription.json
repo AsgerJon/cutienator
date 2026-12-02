@@ -62,6 +62,7 @@
       "nothing", "address", "text"
     ],
     "ritual_ZN17QMqttSubscriptionC1EP7QObject": ["address", "address"],
-    "ritual_take_QMqttSubscription": ["bool", "address", "chars", "address"]
+    "ritual_take_QMqttSubscription": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QMqttSubscription": ["address"]
   }
 }

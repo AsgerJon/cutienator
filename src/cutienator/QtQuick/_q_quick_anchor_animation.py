@@ -18,19 +18,22 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QQuickAbstractAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QEasingCurve, QMetaObject
-  from . import QQuickAnchorAnimationPrivate
+  from ..QtQml import QAbstractAnimationJob, QQmlProperty
+  from . import QQuickAnchorAnimationPrivate, QQuickStateAction
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEasingCurve = WAIT['QEasingCurve']
+  QQmlProperty = WAIT['QQmlProperty']
+  QQuickStateAction = WAIT['QQuickStateAction']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -50,9 +53,10 @@ class QQuickAnchorAnimation(QQuickAbstractAnimation):
   -----------
 
   Every function of Qt's QQuickAnchorAnimation that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 10 names in all: 'metaObject', 'tr', 'd_func',
   'duration', 'setDuration', 'easing', 'setEasing', 'durationChanged',
-  'easingChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'easingChanged', 'transition'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,11 +70,6 @@ class QQuickAnchorAnimation(QQuickAbstractAnimation):
     *QQuickAnchorAnimation::d_func()' takes.
   - Qt's 'QQmlListProperty<QQuickItem> QQuickAnchorAnimation::targets()':
     gives a type Python has no way to take yet.
-  - Qt's 'QAbstractAnimationJob
-    *QQuickAnchorAnimation::transition(QQuickStateActions &actions,
-    QQmlProperties &modified, TransitionDirection direction, QObject
-    *defaultTarget)': names 'QQuickStateActions', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -160,8 +159,8 @@ class QQuickAnchorAnimation(QQuickAbstractAnimation):
   #  QQuickAnchorAnimation is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QObject',)
 
-  #  A C++ QQuickAnchorAnimation Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickAnchorAnimation Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickAnchorAnimation'
 
@@ -389,6 +388,81 @@ class QQuickAnchorAnimation(QQuickAbstractAnimation):
         'ritual_ZN21QQuickAnchorAnimation13easingChangedERK12QEasingCurve',
         self._valueOf(a0),
     )
+
+  @overload(
+      QList[QQuickStateAction], QList[QQmlProperty],
+      QQuickAbstractAnimation.TransitionDirection,
+  )
+  @overload(
+      QList[QQuickStateAction], QList[QQmlProperty],
+      QQuickAbstractAnimation.TransitionDirection, QObject,
+  )
+  @overload(
+      QList[QQuickStateAction], QList[QQmlProperty],
+      QQuickAbstractAnimation.TransitionDirection, NoneType,
+  )
+  def transition(
+      self,
+      actions: QList[QQuickStateAction],
+      modified: QList[QQmlProperty],
+      direction: QQuickAbstractAnimation.TransitionDirection,
+      defaultTarget: Optional[QObject] = None,
+  ) -> Tuple[Optional[QAbstractAnimationJob], QList[QQuickStateAction], QList[QQmlProperty]]:
+    """
+    Calls Qt's 'QAbstractAnimationJob
+    *QQuickAnchorAnimation::transition(QQuickStateActions &actions,
+    QQmlProperties &modified, TransitionDirection direction, QObject
+    *defaultTarget)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanchoranimation.html#transition
+
+    Parameters
+    ----------
+
+    actions : QList[QQuickStateAction]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    modified : QList[QQmlProperty]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    direction : QQuickAbstractAnimation.TransitionDirection
+      Passed on as its number.
+
+    defaultTarget : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[Optional[QAbstractAnimationJob], QList[QQuickStateAction], QList[QQmlProperty]]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'actions' and 'modified'.
+    """
+    #  QAbstractAnimationJob
+    #      *QQuickAnchorAnimation::transition(QQuickStateActions &actions,
+    #      QQmlProperties &modified, TransitionDirection direction, QObject
+    #      *defaultTarget)
+    ritual = (
+        'ritual_ZN21QQuickAnchorAnimation10transitionER5QListI17QQuickState'
+        'ActionERS0_I12QQmlPropertyEN23QQuickAbstractAnimation19TransitionD'
+        'irectionEP7QObject')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QQuickAnchorAnimation10transitionER5QListI17QQuic'
+          'kStateActionERS0_I12QQmlPropertyEN23QQuickAbstractAnimation19Tra'
+          'nsitionDirectionEP7QObject')
+    address = self.uglySide.call(
+        ritual,
+        self._valueOf(actions), self._valueOf(modified), direction.value,
+        self._addressOf(defaultTarget, 'QObject'),
+    )
+    from ..QtQml import QAbstractAnimationJob
+    given = QAbstractAnimationJob._cuteAt(address)
+    return given, actions, modified
 
   @staticmethod
   def targets(*__, **_) -> Never:

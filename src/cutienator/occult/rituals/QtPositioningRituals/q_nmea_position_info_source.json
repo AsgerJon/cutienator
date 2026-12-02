@@ -66,6 +66,7 @@
     "ritual_take_QNmeaPositionInfoSource": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QNmeaPositionInfoSource": ["address"],
     "ritual_own_ZN23QNmeaPositionInfoSource17setUpdateIntervalEi": [
       "nothing", "address", "int"
     ],

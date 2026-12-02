@@ -32,6 +32,7 @@
     "ritual_take_QQmlWebChannelAttached": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlWebChannelAttached": ["address"],
     "ritual_get_22QQmlWebChannelAttached4m_id": ["text", "address"],
     "ritual_set_22QQmlWebChannelAttached4m_id": [
       "nothing", "address", "text"

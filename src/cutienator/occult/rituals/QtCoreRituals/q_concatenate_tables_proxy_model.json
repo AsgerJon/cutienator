@@ -93,6 +93,7 @@
     "ritual_take_QConcatenateTablesProxyModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QConcatenateTablesProxyModel": ["address"],
     "ritual_own_ZNK28QConcatenateTablesProxyModel4dataERK11QModelIndexi": [
       "address", "address", "address", "int"
     ],
@@ -125,6 +126,21 @@
     ],
     "ritual_own_ZNK28QConcatenateTablesProxyModel4spanERK11QModelIndex": [
       "address", "address", "address"
+    ],
+    "ritual_own_ZNK28QConcatenateTablesProxyModel8itemDataERK11QModelIndex": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZN28QConcatenateTablesProxyModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_own_ZNK28QConcatenateTablesProxyModel9mimeTypesEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK28QConcatenateTablesProxyModel8mimeDataERK5QListI11QModelIndexE": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZNK28QConcatenateTablesProxyModel9roleNamesEv": [
+      "address", "address"
     ]
   }
 }

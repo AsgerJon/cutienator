@@ -61,6 +61,49 @@ inline void TransparentPass::resetForFrame()
     ps = {};
     shaderFeatures = {};
 }
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgrenderpass.cpp, line 1036, as _ZN15TransparentPass6renderERK26QSSGRenderContextInterfaceRK28QSSGRhiGraphicsPipelineStateRK5QListI26QSSGRenderableObjectHandleE
+inline void TransparentPass::render(const QSSGRenderContextInterface &ctx,
+                             const QSSGRhiGraphicsPipelineState &ps,
+                             const QSSGRenderableObjectList &sortedTransparentObjects)
+{
+    const auto &rhiCtx = ctx.rhiContext();
+    QSSG_ASSERT(rhiCtx->rhi()->isRecordingFrame(), return);
+    // If scissorRect is set, Item2Ds will be drawn by a workaround of modifying
+    // viewport, not using actual 3D scissor test.
+    // It means non-opaque objects may be affected by this viewport setting.
+    bool needsSetViewport = true;
+    for (const auto &handle : std::as_const(sortedTransparentObjects)) {
+        QSSGRenderableObject *theObject = handle.obj;
+        if (!theObject->renderableFlags.isCompletelyTransparent())
+            RenderHelpers::rhiRenderRenderable(rhiCtx.get(), ps, *theObject, &needsSetViewport);
+    }
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgrenderpass.cpp, line 1053, as _ZN15TransparentPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData
+inline void TransparentPass::renderPrep(QSSGRenderer &renderer, QSSGLayerRenderData &data)
+{
+    auto *ctx = renderer.contextInterface();
+    const auto &rhiCtx = ctx->rhiContext();
+
+    QSSG_ASSERT(!data.renderedCameras.isEmpty() && data.renderedCameraData.has_value() , return);
+    QSSGRenderCamera *camera = data.renderedCameras[0];
+
+    QRhiRenderPassDescriptor *mainRpDesc = rhiCtx->mainRenderPassDescriptor();
+
+    ps = data.getPipelineState();
+    ps.samples = rhiCtx->mainPassSampleCount();
+    ps.viewCount = data.layer.viewCount;
+
+    // transparent objects (or, without LayerEnableDepthTest, all objects)
+    ps.flags.setFlag(QSSGRhiGraphicsPipelineState::Flag::BlendEnabled, true);
+    ps.flags.setFlag(QSSGRhiGraphicsPipelineState::Flag::DepthWriteEnabled, false);
+
+    shaderFeatures = data.getShaderFeatures();
+    sortedTransparentObjects = data.getSortedTransparentRenderableObjects(*camera);
+
+    prep(*ctx, data, this, ps, shaderFeatures, mainRpDesc, sortedTransparentObjects);
+}
 //  -----------------------------------------------------------------------
 
 //  void TransparentPass::prep(const QSSGRenderContextInterface &ctx,

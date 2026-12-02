@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
-from . import QCss, QTextFrameFormat
+from . import QTextHTMLElements, QCss, QTextFrameFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -54,27 +54,25 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextHtmlParser that has a ritual and that Python
-  can call so far, 33 names in all: 'at', '__getitem__', 'count', 'last',
+  can call so far, 34 names in all: 'at', '__getitem__', 'count', 'last',
   'depth', 'topMargin', 'bottomMargin', 'leftMargin', 'rightMargin',
   'topPadding', 'bottomPadding', 'leftPadding', 'rightPadding',
   'tableCellBorder', 'tableCellBorderStyle', 'tableCellBorderBrush',
   'dumpHtml', 'lookupElement', 'parseEntity', 'newNode', 'parseCloseTag',
   'parseExclamationTag', 'parseWord', 'resolveParent', 'resolveNode',
   'parseAttributes', 'applyAttributes', 'eatSpace', 'hasPrefix', 'margin',
-  'declarationsForNode', 'resolveStyleSheetImports', 'importStyleSheet'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QTextHtmlParser that Python can read are attributes, 8 in all:
-  'nodes', 'txt', 'pos', 'len', 'textEditMode', 'externalStyleSheets',
-  'inlineStyleSheets', 'resourceProvider'; see the section 'NAMESPACE'.
+  'nodeIsChildOf', 'declarationsForNode', 'resolveStyleSheetImports',
+  'importStyleSheet'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QTextHtmlParser that Python can read are
+  attributes, 8 in all: 'nodes', 'txt', 'pos', 'len', 'textEditMode',
+  'externalStyleSheets', 'inlineStyleSheets', 'resourceProvider'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QTextHtmlParser::~QTextHtmlParser()': the destructor: Python
     removes its C++ QTextHtmlParser by it, and has no other use for it.
-  - Qt's 'bool QTextHtmlParser::nodeIsChildOf(int i, QTextHTMLElements id)
-    const': names the enum 'QTextHTMLElements', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
@@ -95,9 +93,9 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTextHtmlParser back gives a copy the ritual made for
     Python, in a new cute QTextHtmlParser.
-  - Each name of Qt's QTextHtmlParser that has no cute function yet,
-    'nodeIsChildOf', 'parse', 'parseTag', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QTextHtmlParser that has no cute function yet, 'parse',
+    'parseTag', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QTextHtmlParser, each a class in here as in
@@ -911,6 +909,29 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK15QTextHtmlParser6marginEii', i, mar,
     )
 
+  @overload(int, QTextHTMLElements)
+  def nodeIsChildOf(self, i: int, id: QTextHTMLElements) -> bool:
+    """
+    Calls Qt's 'bool QTextHtmlParser::nodeIsChildOf(int i, QTextHTMLElements
+    id) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtexthtmlparser.html#nodeIsChildOf
+
+    Parameters
+    ----------
+
+    i : int
+      Passed on as it is.
+
+    id : QTextHTMLElements
+      Passed on as its number.
+    """
+    #  bool QTextHtmlParser::nodeIsChildOf(int i, QTextHTMLElements id) const
+    return self.uglySide.call(
+        'ritual_ZNK15QTextHtmlParser13nodeIsChildOfEi17QTextHTMLElements',
+        i, id.value,
+    )
+
   @overload(int)
   def declarationsForNode(self, node: int) -> QList[QCss.Declaration]:
     """
@@ -1358,19 +1379,6 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN15QTextHtmlParser16importStyleSheetERK7QString', href,
     )
-
-  @staticmethod
-  def nodeIsChildOf(*__, **_) -> Never:
-    """
-    Qt's 'bool QTextHtmlParser::nodeIsChildOf(int i, QTextHTMLElements id)
-    const': names the enum 'QTextHTMLElements', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QTextHtmlParser.nodeIsChildOf' has no cute function yet. Qt's "
-        "'bool QTextHtmlParser::nodeIsChildOf(int i, QTextHTMLElements id) "
-        "const': names the enum 'QTextHTMLElements', whose class cannot be "
-        "named here.")
 
   @staticmethod
   def parse(*__, **_) -> Never:

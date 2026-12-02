@@ -138,6 +138,7 @@
     "ritual_ZN15QQuickStackView6d_funcEv": ["address", "address"],
     "ritual_ZNK15QQuickStackView6d_funcEv": ["address", "address"],
     "ritual_take_QQuickStackView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickStackView": ["address"],
     "ritual_own_ZN15QQuickStackView17componentCompleteEv": [
       "nothing", "address"
     ],

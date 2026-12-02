@@ -94,6 +94,7 @@
     "ritual_take_QLowEnergyControllerPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QLowEnergyControllerPrivate": ["address"],
     "ritual_drop_QLowEnergyControllerPrivate__QSharedPointer_QLowEnergyServicePrivate": [
       "nothing", "address"
     ],

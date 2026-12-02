@@ -26,6 +26,7 @@
     "ritual_ZN18QQuickIntValidator17localeNameChangedEv": [
       "nothing", "address"
     ],
-    "ritual_take_QQuickIntValidator": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickIntValidator": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickIntValidator": ["address"]
   }
 }

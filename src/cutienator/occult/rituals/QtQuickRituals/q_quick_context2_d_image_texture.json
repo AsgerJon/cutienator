@@ -39,6 +39,7 @@
     "ritual_take_QQuickContext2DImageTexture": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickContext2DImageTexture": ["address"],
     "ritual_own_ZNK27QQuickContext2DImageTexture12renderTargetEv": [
       "int", "address"
     ],

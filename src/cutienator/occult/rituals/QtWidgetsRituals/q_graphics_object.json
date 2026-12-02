@@ -43,6 +43,7 @@
     ],
     "ritual_cast_QGraphicsObject_QGraphicsItem": ["address", "address"],
     "ritual_take_QGraphicsObject": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGraphicsObject": ["address"],
     "ritual_own_ZN15QGraphicsObject5eventEP6QEvent": [
       "bool", "address", "address"
     ],

@@ -32,6 +32,7 @@
       "address", "address", "text"
     ],
     "ritual_take_QQuickStylePlugin": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickStylePlugin": ["address"],
     "ritual_own_ZN17QQuickStylePlugin11updateThemeEv": [
       "nothing", "address"
     ],

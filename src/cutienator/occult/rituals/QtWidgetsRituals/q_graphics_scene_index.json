@@ -62,6 +62,7 @@
     "ritual_take_QGraphicsSceneIndex": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGraphicsSceneIndex": ["address"],
     "ritual_own_ZN19QGraphicsSceneIndex15updateSceneRectERK6QRectF": [
       "nothing", "address", "address"
     ],
@@ -71,6 +72,24 @@
     ],
     "ritual_own_ZN19QGraphicsSceneIndex25prepareBoundingRectChangeEPK13QGraphicsItem": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK19QGraphicsSceneIndex5itemsERK7QPointFN2Qt17ItemSelectionModeENS3_9SortOrderERK10QTransform": [
+      "address", "address", "address", "int", "int", "address"
+    ],
+    "ritual_own_ZNK19QGraphicsSceneIndex5itemsERK6QRectFN2Qt17ItemSelectionModeENS3_9SortOrderERK10QTransform": [
+      "address", "address", "address", "int", "int", "address"
+    ],
+    "ritual_own_ZNK19QGraphicsSceneIndex5itemsERK9QPolygonFN2Qt17ItemSelectionModeENS3_9SortOrderERK10QTransform": [
+      "address", "address", "address", "int", "int", "address"
+    ],
+    "ritual_own_ZNK19QGraphicsSceneIndex5itemsERK12QPainterPathN2Qt17ItemSelectionModeENS3_9SortOrderERK10QTransform": [
+      "address", "address", "address", "int", "int", "address"
+    ],
+    "ritual_own_ZNK19QGraphicsSceneIndex13estimateItemsERK7QPointFN2Qt9SortOrderE": [
+      "address", "address", "address", "int"
+    ],
+    "ritual_own_ZNK19QGraphicsSceneIndex21estimateTopLevelItemsERK6QRectFN2Qt9SortOrderE": [
+      "address", "address", "address", "int"
     ]
   }
 }

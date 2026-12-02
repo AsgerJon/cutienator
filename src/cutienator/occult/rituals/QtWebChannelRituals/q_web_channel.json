@@ -51,6 +51,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QWebChannel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWebChannel": ["address"],
     "ritual_drop_QWebChannel__QBindable_bool": ["nothing", "address"],
     "ritual_drop_QWebChannel__QBindable_int": ["nothing", "address"]
   }

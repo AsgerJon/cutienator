@@ -119,6 +119,7 @@
     "ritual_take_QDeclarativeSupportedCategoriesModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeSupportedCategoriesModel": ["address"],
     "ritual_own_ZN36QDeclarativeSupportedCategoriesModel10classBeginEv": [
       "nothing", "address"
     ],
@@ -175,6 +176,9 @@
     ],
     "ritual_set_36QDeclarativeSupportedCategoriesModel13m_errorString": [
       "nothing", "address", "text"
+    ],
+    "ritual_own_ZNK36QDeclarativeSupportedCategoriesModel9roleNamesEv": [
+      "address", "address"
     ]
   }
 }

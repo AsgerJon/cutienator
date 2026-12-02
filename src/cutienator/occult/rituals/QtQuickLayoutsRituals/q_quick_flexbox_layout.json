@@ -126,6 +126,7 @@
     "ritual_take_QQuickFlexboxLayout": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickFlexboxLayout": ["address"],
     "ritual_own_ZN19QQuickFlexboxLayout17componentCompleteEv": [
       "nothing", "address"
     ],

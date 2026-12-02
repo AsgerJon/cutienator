@@ -272,6 +272,7 @@
     "ritual_ZN11QHeaderView6d_funcEv": ["address", "address"],
     "ritual_ZNK11QHeaderView6d_funcEv": ["address", "address"],
     "ritual_take_QHeaderView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHeaderView": ["address"],
     "ritual_own_ZN11QHeaderView8setModelEP18QAbstractItemModel": [
       "nothing", "address", "address"
     ],
@@ -346,6 +347,9 @@
     ],
     "ritual_own_ZN11QHeaderView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE": [
       "address", "address", "int", "int"
+    ],
+    "ritual_own_ZN11QHeaderView11dataChangedERK11QModelIndexS2_RK5QListIiE": [
+      "nothing", "address", "address", "address", "address"
     ]
   }
 }

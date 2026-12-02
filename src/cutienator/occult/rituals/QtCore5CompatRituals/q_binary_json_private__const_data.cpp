@@ -166,6 +166,63 @@ inline QJsonDocument ConstData::toJsonDocument() const
     }
 }
 }  // namespace QBinaryJsonPrivate
+
+//  from ../qt5compat/src/core5/serialization/qbinaryjson.cpp, line 534, as _ZNK18QBinaryJsonPrivate5Value13isValidHelperEPKNS_4BaseER15QVarLengthArrayINS_12IsValidFrameELx16EE
+namespace QBinaryJsonPrivate {
+inline bool Value::isValidHelper(const Base *b, IsValidStack &stack) const
+{
+    switch (type()) {
+    case QJsonValue::Null:
+    case QJsonValue::Bool:
+        return true;
+    case QJsonValue::Double:
+        return isLatinOrIntValue() || isValidValueOffset(value(), b->tableOffset);
+    case QJsonValue::String:
+        if (!isValidValueOffset(value(), b->tableOffset))
+            return false;
+        if (isLatinOrIntValue())
+            return asLatin1String(b).isValid(b->tableOffset - value());
+        return asString(b).isValid(b->tableOffset - value());
+    case QJsonValue::Array:
+    case QJsonValue::Object:
+        // do not recurse, instead only check the offset and push the nested
+        // object check on the stack
+        if (isValidValueOffset(value(), b->tableOffset)) {
+            stack.push_back(IsValidFrame(base(b), b->tableOffset - value()));
+            return true;
+        } else {
+            return false;
+        }
+    default:
+        return false;
+    }
+}
+}  // namespace QBinaryJsonPrivate
+
+//  from ../qt5compat/src/core5/serialization/qbinaryjson.cpp, line 306, as _ZNK18QBinaryJsonPrivate9ConstData7isValidEv
+namespace QBinaryJsonPrivate {
+inline bool ConstData::isValid() const
+{
+    if (header->tag != QJsonDocument::BinaryFormatTag || header->version != 1U)
+        return false;
+
+    const Base *root = header->root();
+    const uint maxSize = alloc - sizeof(Header);
+
+    IsValidStack stack;
+    stack.push_back(IsValidFrame(root, maxSize));
+    while (!stack.isEmpty()) {
+        const auto [base, size] = stack.last();
+        stack.removeLast();
+        const bool res = base->isObject()
+                ? static_cast<const Object *>(base)->isValidHelper(size, stack)
+                : static_cast<const Array *>(base)->isValidHelper(size, stack);
+        if (!res)
+            return false;
+    }
+    return true;
+}
+}  // namespace QBinaryJsonPrivate
 //  -----------------------------------------------------------------------
 
 //  QBinaryJsonPrivate::ConstData::ConstData(const char *raw, uint a)

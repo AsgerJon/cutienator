@@ -1,0 +1,13 @@
+{
+  "about": [
+    "Written by hand: the rituals of Qt's QSet<QString>, its set of",
+    "text. See q_set_of_text.cpp."
+  ],
+  "sigils": {
+    "ritual_qset_make_QString": ["address"],
+    "ritual_qset_add_QString": ["nothing", "address", "text"],
+    "ritual_qset_size_QString": ["long long", "address"],
+    "ritual_qset_at_QString": ["text", "address", "long long"],
+    "ritual_qset_drop_QString": ["nothing", "address"]
+  }
+}

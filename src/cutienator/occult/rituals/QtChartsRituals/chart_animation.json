@@ -23,6 +23,7 @@
       "nothing", "address"
     ],
     "ritual_take_ChartAnimation": ["bool", "address", "chars", "address"],
+    "ritual_method_list_ChartAnimation": ["address"],
     "ritual_get_14ChartAnimation13m_destructing": ["bool", "address"],
     "ritual_set_14ChartAnimation13m_destructing": [
       "nothing", "address", "bool"

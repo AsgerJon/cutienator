@@ -136,6 +136,181 @@ inline QSGSoftwareRenderableNodeUpdater::NodeState QSGSoftwareRenderableNodeUpda
     state.parent = node->parent();
     return state;
 }
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 48, as _ZN32QSGSoftwareRenderableNodeUpdater5visitEP11QSGClipNode
+inline bool QSGSoftwareRenderableNodeUpdater::visit(QSGClipNode *node)
+{
+    // Make sure to translate the clip rect into world coordinates
+    if (m_clipState.size() == 0 || (m_clipState.size() == 1 && m_clipState.top().isNull())) {
+        m_clipState.push(m_transformState.top().map(QRegion(node->clipRect().toRect())));
+        m_hasClip = true;
+    } else {
+        const QRegion transformedClipRect = m_transformState.top().map(QRegion(node->clipRect().toRect()));
+        m_clipState.push(transformedClipRect.intersected(m_clipState.top()));
+    }
+    m_stateMap[node] = currentState(node);
+    return true;
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 139, as _ZN32QSGSoftwareRenderableNodeUpdater5visitEP11QSGRootNode
+inline bool QSGSoftwareRenderableNodeUpdater::visit(QSGRootNode *node)
+{
+    m_stateMap[node] = currentState(node);
+    return true;
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 130, as _ZN32QSGSoftwareRenderableNodeUpdater5visitEP12QSGGlyphNode
+inline bool QSGSoftwareRenderableNodeUpdater::visit(QSGGlyphNode *node)
+{
+    return updateRenderableNode(QSGSoftwareRenderableNode::Glyph, node);
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 161, as _ZN32QSGSoftwareRenderableNodeUpdater5visitEP13QSGRenderNode
+inline bool QSGSoftwareRenderableNodeUpdater::visit(QSGRenderNode *node)
+{
+    return updateRenderableNode(QSGSoftwareRenderableNode::RenderNode, node);
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 150, as _ZN32QSGSoftwareRenderableNodeUpdater5visitEP13QSGSpriteNode
+#if QT_CONFIG(quick_sprite)
+inline bool QSGSoftwareRenderableNodeUpdater::visit(QSGSpriteNode *node)
+{
+    return updateRenderableNode(QSGSoftwareRenderableNode::SpriteNode, node);
+}
+#endif  // QT_CONFIG(quick_sprite)
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 91, as _ZN32QSGSoftwareRenderableNodeUpdater5visitEP14QSGOpacityNode
+inline bool QSGSoftwareRenderableNodeUpdater::visit(QSGOpacityNode *node)
+{
+    m_opacityState.push(m_opacityState.top() * node->opacity());
+    m_stateMap[node] = currentState(node);
+    return true;
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 112, as _ZN32QSGSoftwareRenderableNodeUpdater5visitEP14QSGPainterNode
+inline bool QSGSoftwareRenderableNodeUpdater::visit(QSGPainterNode *node)
+{
+    return updateRenderableNode(QSGSoftwareRenderableNode::Painter, node);
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 69, as _ZN32QSGSoftwareRenderableNodeUpdater5visitEP15QSGGeometryNode
+inline bool QSGSoftwareRenderableNodeUpdater::visit(QSGGeometryNode *node)
+{
+    if (QSGSimpleRectNode *rectNode = dynamic_cast<QSGSimpleRectNode *>(node)) {
+        return updateRenderableNode(QSGSoftwareRenderableNode::SimpleRect, rectNode);
+    } else if (QSGSimpleTextureNode *tn = dynamic_cast<QSGSimpleTextureNode *>(node)) {
+        return updateRenderableNode(QSGSoftwareRenderableNode::SimpleTexture, tn);
+    } else if (QSGNinePatchNode *nn = dynamic_cast<QSGNinePatchNode *>(node)) {
+        return updateRenderableNode(QSGSoftwareRenderableNode::NinePatch, nn);
+    } else if (QSGRectangleNode *rn = dynamic_cast<QSGRectangleNode *>(node)) {
+        return updateRenderableNode(QSGSoftwareRenderableNode::SimpleRectangle, rn);
+    } else if (QSGImageNode *n = dynamic_cast<QSGImageNode *>(node)) {
+        return updateRenderableNode(QSGSoftwareRenderableNode::SimpleImage, n);
+    } else {
+        // We dont know, so skip
+        return false;
+    }
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 36, as _ZN32QSGSoftwareRenderableNodeUpdater5visitEP16QSGTransformNode
+inline bool QSGSoftwareRenderableNodeUpdater::visit(QSGTransformNode *node)
+{
+    m_transformState.push(node->matrix().toTransform() * m_transformState.top());
+    m_stateMap[node] = currentState(node);
+    return true;
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 103, as _ZN32QSGSoftwareRenderableNodeUpdater5visitEP20QSGInternalImageNode
+inline bool QSGSoftwareRenderableNodeUpdater::visit(QSGInternalImageNode *node)
+{
+    return updateRenderableNode(QSGSoftwareRenderableNode::Image, node);
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 121, as _ZN32QSGSoftwareRenderableNodeUpdater5visitEP24QSGInternalRectangleNode
+inline bool QSGSoftwareRenderableNodeUpdater::visit(QSGInternalRectangleNode *node)
+{
+    return updateRenderableNode(QSGSoftwareRenderableNode::Rectangle, node);
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 62, as _ZN32QSGSoftwareRenderableNodeUpdater8endVisitEP11QSGClipNode
+inline void QSGSoftwareRenderableNodeUpdater::endVisit(QSGClipNode *)
+{
+    m_clipState.pop();
+    if (m_clipState.size() == 0 || (m_clipState.size() == 1 && m_clipState.top().isNull()))
+        m_hasClip = false;
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 145, as _ZN32QSGSoftwareRenderableNodeUpdater8endVisitEP11QSGRootNode
+inline void QSGSoftwareRenderableNodeUpdater::endVisit(QSGRootNode *)
+{
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 135, as _ZN32QSGSoftwareRenderableNodeUpdater8endVisitEP12QSGGlyphNode
+inline void QSGSoftwareRenderableNodeUpdater::endVisit(QSGGlyphNode *)
+{
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 166, as _ZN32QSGSoftwareRenderableNodeUpdater8endVisitEP13QSGRenderNode
+inline void QSGSoftwareRenderableNodeUpdater::endVisit(QSGRenderNode *)
+{
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 155, as _ZN32QSGSoftwareRenderableNodeUpdater8endVisitEP13QSGSpriteNode
+#if QT_CONFIG(quick_sprite)
+inline void QSGSoftwareRenderableNodeUpdater::endVisit(QSGSpriteNode *)
+{
+
+}
+#endif  // QT_CONFIG(quick_sprite)
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 98, as _ZN32QSGSoftwareRenderableNodeUpdater8endVisitEP14QSGOpacityNode
+inline void QSGSoftwareRenderableNodeUpdater::endVisit(QSGOpacityNode *)
+{
+    m_opacityState.pop();
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 117, as _ZN32QSGSoftwareRenderableNodeUpdater8endVisitEP14QSGPainterNode
+inline void QSGSoftwareRenderableNodeUpdater::endVisit(QSGPainterNode *)
+{
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 87, as _ZN32QSGSoftwareRenderableNodeUpdater8endVisitEP15QSGGeometryNode
+inline void QSGSoftwareRenderableNodeUpdater::endVisit(QSGGeometryNode *)
+{
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 43, as _ZN32QSGSoftwareRenderableNodeUpdater8endVisitEP16QSGTransformNode
+inline void QSGSoftwareRenderableNodeUpdater::endVisit(QSGTransformNode *)
+{
+    m_transformState.pop();
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 108, as _ZN32QSGSoftwareRenderableNodeUpdater8endVisitEP20QSGInternalImageNode
+inline void QSGSoftwareRenderableNodeUpdater::endVisit(QSGInternalImageNode *)
+{
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 126, as _ZN32QSGSoftwareRenderableNodeUpdater8endVisitEP24QSGInternalRectangleNode
+inline void QSGSoftwareRenderableNodeUpdater::endVisit(QSGInternalRectangleNode *)
+{
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 31, as _ZN32QSGSoftwareRenderableNodeUpdaterD2Ev
+inline QSGSoftwareRenderableNodeUpdater::~QSGSoftwareRenderableNodeUpdater()
+{
+
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarerenderablenodeupdater.cpp, line 21, as _ZN32QSGSoftwareRenderableNodeUpdaterC1EP27QSGAbstractSoftwareRenderer
+inline QSGSoftwareRenderableNodeUpdater::QSGSoftwareRenderableNodeUpdater(QSGAbstractSoftwareRenderer *renderer)
+    : m_renderer(renderer)
+{
+    m_opacityState.push(1.0f);
+    // Invalid RectF by default for no clip
+    m_clipState.push(QRegion());
+    m_hasClip = false;
+    m_transformState.push(QTransform());
+}
 //  -----------------------------------------------------------------------
 
 //  A QSGSoftwareRenderableNodeUpdater that Python can take functions over in. Every QSGSoftwareRenderableNodeUpdater

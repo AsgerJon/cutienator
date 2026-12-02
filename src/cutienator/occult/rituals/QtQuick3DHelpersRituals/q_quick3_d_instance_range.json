@@ -47,6 +47,7 @@
     "ritual_take_QQuick3DInstanceRange": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DInstanceRange": ["address"],
     "ritual_own_ZN21QQuick3DInstanceRange17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],

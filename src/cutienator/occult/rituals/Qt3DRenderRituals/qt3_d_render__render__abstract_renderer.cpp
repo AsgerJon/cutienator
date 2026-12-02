@@ -53,20 +53,21 @@ typedef void * (*CuteQt3DRender_Render_AbstractRendererCall29)(const void *, int
 typedef void * (*CuteQt3DRender_Render_AbstractRendererCall30)(const void *, int *);
 typedef void (*CuteQt3DRender_Render_AbstractRendererCall31)(const void *, Qt3DRender::Render::RenderSettings *, int *);
 typedef void * (*CuteQt3DRender_Render_AbstractRendererCall32)(const void *, int *);
-typedef void (*CuteQt3DRender_Render_AbstractRendererCall33)(const void *, QOpenGLContext *, int *);
-typedef void (*CuteQt3DRender_Render_AbstractRendererCall34)(const void *, QRhi *, int *);
-typedef void (*CuteQt3DRender_Render_AbstractRendererCall35)(const void *, QRhiRenderTarget *, int *);
-typedef void (*CuteQt3DRender_Render_AbstractRendererCall36)(const void *, QRhiCommandBuffer *, int *);
-typedef void (*CuteQt3DRender_Render_AbstractRendererCall37)(const void *, QScreen *, int *);
-typedef void * (*CuteQt3DRender_Render_AbstractRendererCall38)(const void *, int *);
-typedef void (*CuteQt3DRender_Render_AbstractRendererCall39)(const void *, Qt3DRender::Render::OffscreenSurfaceHelper *, int *);
-typedef const QSurfaceFormat * (*CuteQt3DRender_Render_AbstractRendererCall40)(const void *, int *);
-typedef void * (*CuteQt3DRender_Render_AbstractRendererCall41)(const void *, int *);
+typedef const QVariant * (*CuteQt3DRender_Render_AbstractRendererCall33)(const void *, const QList<QString> *, int *);
+typedef void (*CuteQt3DRender_Render_AbstractRendererCall34)(const void *, QOpenGLContext *, int *);
+typedef void (*CuteQt3DRender_Render_AbstractRendererCall35)(const void *, QRhi *, int *);
+typedef void (*CuteQt3DRender_Render_AbstractRendererCall36)(const void *, QRhiRenderTarget *, int *);
+typedef void (*CuteQt3DRender_Render_AbstractRendererCall37)(const void *, QRhiCommandBuffer *, int *);
+typedef void (*CuteQt3DRender_Render_AbstractRendererCall38)(const void *, QScreen *, int *);
+typedef void * (*CuteQt3DRender_Render_AbstractRendererCall39)(const void *, int *);
+typedef void (*CuteQt3DRender_Render_AbstractRendererCall40)(const void *, Qt3DRender::Render::OffscreenSurfaceHelper *, int *);
+typedef const QSurfaceFormat * (*CuteQt3DRender_Render_AbstractRendererCall41)(const void *, int *);
 typedef void * (*CuteQt3DRender_Render_AbstractRendererCall42)(const void *, int *);
+typedef void * (*CuteQt3DRender_Render_AbstractRendererCall43)(const void *, int *);
 class CuteQt3DRender_Render_AbstractRenderer : public Qt3DRender::Render::AbstractRenderer {
 public:
   using Qt3DRender::Render::AbstractRenderer::AbstractRenderer;
-  void *taken[43] = {};
+  void *taken[44] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK10Qt3DRender6Render16AbstractRenderer8dumpInfoEv")) {
@@ -201,44 +202,48 @@ public:
       taken[32] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer16setOpenGLContextEP14QOpenGLContext")) {
+    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer14executeCommandERK5QListI7QStringE")) {
       taken[33] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer13setRHIContextEP4QRhi")) {
+    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer16setOpenGLContextEP14QOpenGLContext")) {
       taken[34] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer25setDefaultRHIRenderTargetEP16QRhiRenderTarget")) {
+    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer13setRHIContextEP4QRhi")) {
       taken[35] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer19setRHICommandBufferEP17QRhiCommandBuffer")) {
+    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer25setDefaultRHIRenderTargetEP16QRhiRenderTarget")) {
       taken[36] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer9setScreenEP7QScreen")) {
+    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer19setRHICommandBufferEP17QRhiCommandBuffer")) {
       taken[37] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10Qt3DRender6Render16AbstractRenderer6screenEv")) {
+    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer9setScreenEP7QScreen")) {
       taken[38] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer25setOffscreenSurfaceHelperEPNS0_22OffscreenSurfaceHelperE")) {
+    if (!std::strcmp(key, "_ZNK10Qt3DRender6Render16AbstractRenderer6screenEv")) {
       taken[39] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer6formatEv")) {
+    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer25setOffscreenSurfaceHelperEPNS0_22OffscreenSurfaceHelperE")) {
       taken[40] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10Qt3DRender6Render16AbstractRenderer12shareContextEv")) {
+    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer6formatEv")) {
       taken[41] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10Qt3DRender6Render16AbstractRenderer11contextInfoEv")) {
+    if (!std::strcmp(key, "_ZNK10Qt3DRender6Render16AbstractRenderer12shareContextEv")) {
       taken[42] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK10Qt3DRender6Render16AbstractRenderer11contextInfoEv")) {
+      taken[43] = call;
       return true;
     }
     return false;
@@ -247,22 +252,22 @@ public:
   //  void Qt3DRender::Render::AbstractRenderer::dumpInfo() const
   void dumpInfo() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall0 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall0 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  API Qt3DRender::Render::AbstractRenderer::api() const
   Qt3DRender::API api() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall1 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<Qt3DRender::API>(given);
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall1 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt3DRender::API>(cuteGiven);
     }
-    return {};
+    return Qt3DRender::API();
   }
 
   //  void
@@ -271,10 +276,10 @@ public:
   void setRenderDriver(
       Qt3DRender::Render::AbstractRenderer::RenderDriver driver) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall2 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall2>(taken[2]);
-      call(this, static_cast<int>(driver), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall2 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall2>(taken[2]);
+      cuteCall(this, static_cast<int>(driver), &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -282,32 +287,32 @@ public:
   //      const
   Qt3DRender::Render::AbstractRenderer::RenderDriver renderDriver() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall3 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<Qt3DRender::Render::AbstractRenderer::RenderDriver>(given);
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall3 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt3DRender::Render::AbstractRenderer::RenderDriver>(cuteGiven);
     }
-    return {};
+    return Qt3DRender::Render::AbstractRenderer::RenderDriver();
   }
 
   //  qint64 Qt3DRender::Render::AbstractRenderer::time() const
   qint64 time() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall4 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall4>(taken[4]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall4 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall4>(taken[4]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return qint64();
   }
 
   //  void Qt3DRender::Render::AbstractRenderer::setTime(qint64 time)
   void setTime(qint64 time) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall5 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall5>(taken[5]);
-      call(this, time, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall5 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall5>(taken[5]);
+      cuteCall(this, time, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -315,10 +320,10 @@ public:
   //      jobsInLastFrame)
   void setJobsInLastFrame(int jobsInLastFrame) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall6 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall6>(taken[6]);
-      call(this, jobsInLastFrame, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall6 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall6>(taken[6]);
+      cuteCall(this, jobsInLastFrame, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -326,10 +331,10 @@ public:
   //      *aspect)
   void setAspect(Qt3DRender::QRenderAspect *aspect) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall7 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall7>(taken[7]);
-      call(this, aspect, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall7 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall7>(taken[7]);
+      cuteCall(this, aspect, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -338,10 +343,10 @@ public:
   //      s *managers)
   void setNodeManagers(Qt3DRender::Render::NodeManagers *managers) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall8 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall8>(taken[8]);
-      call(this, managers, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall8 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall8>(taken[8]);
+      cuteCall(this, managers, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -349,10 +354,10 @@ public:
   //      viceLocator *services)
   void setServices(Qt3DCore::QServiceLocator *services) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall9 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall9>(taken[9]);
-      call(this, services, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall9 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall9>(taken[9]);
+      cuteCall(this, services, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -360,107 +365,107 @@ public:
   //      exposed)
   void setSurfaceExposed(bool exposed) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall10 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall10>(taken[10]);
-      call(this, exposed, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall10 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall10>(taken[10]);
+      cuteCall(this, exposed, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QRenderAspect *Qt3DRender::Render::AbstractRenderer::aspect() const
   Qt3DRender::QRenderAspect *aspect() const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall11 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall11>(taken[11]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<Qt3DRender::QRenderAspect *>(given);
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall11 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall11>(taken[11]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt3DRender::QRenderAspect *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  NodeManagers *Qt3DRender::Render::AbstractRenderer::nodeManagers()
   //      const
   Qt3DRender::Render::NodeManagers *nodeManagers() const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall12 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall12>(taken[12]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<Qt3DRender::Render::NodeManagers *>(given);
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall12 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall12>(taken[12]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt3DRender::Render::NodeManagers *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  Qt3DCore::QServiceLocator
   //      *Qt3DRender::Render::AbstractRenderer::services() const
   Qt3DCore::QServiceLocator *services() const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall13 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall13>(taken[13]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<Qt3DCore::QServiceLocator *>(given);
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall13 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall13>(taken[13]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt3DCore::QServiceLocator *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  void Qt3DRender::Render::AbstractRenderer::initialize()
   void initialize() override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall14 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall14>(taken[14]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall14 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall14>(taken[14]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void Qt3DRender::Render::AbstractRenderer::shutdown()
   void shutdown() override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall15 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall15>(taken[15]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall15 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall15>(taken[15]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void Qt3DRender::Render::AbstractRenderer::releaseGraphicsResources()
   void releaseGraphicsResources() override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall16 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall16>(taken[16]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall16 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall16>(taken[16]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void Qt3DRender::Render::AbstractRenderer::render(bool swapBuffers)
   void render(bool swapBuffers) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall17 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall17>(taken[17]);
-      call(this, swapBuffers, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall17 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall17>(taken[17]);
+      cuteCall(this, swapBuffers, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void Qt3DRender::Render::AbstractRenderer::cleanGraphicsResources()
   void cleanGraphicsResources() override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall18 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall18>(taken[18]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall18 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall18>(taken[18]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool Qt3DRender::Render::AbstractRenderer::isRunning() const
   bool isRunning() const override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall19 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall19>(taken[19]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall19 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall19>(taken[19]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void
@@ -470,42 +475,42 @@ public:
       Qt3DRender::Render::AbstractRenderer::BackendNodeDirtySet changes,
       Qt3DRender::Render::BackendNode *node) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall20 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall20>(taken[20]);
-      call(this, static_cast<int>(changes.toInt()), node, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall20 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall20>(taken[20]);
+      cuteCall(this, static_cast<int>(changes.toInt()), node, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  BackendNodeDirtySet Qt3DRender::Render::AbstractRenderer::dirtyBits()
   Qt3DRender::Render::AbstractRenderer::BackendNodeDirtySet dirtyBits() override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall21 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall21>(taken[21]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<Qt3DRender::Render::AbstractRenderer::BackendNodeDirtyFlag>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall21 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall21>(taken[21]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt3DRender::Render::AbstractRenderer::BackendNodeDirtyFlag>::fromInt(cuteGiven);
     }
-    return {};
+    return Qt3DRender::Render::AbstractRenderer::BackendNodeDirtySet();
   }
 
   //  bool Qt3DRender::Render::AbstractRenderer::shouldRender() const
   bool shouldRender() const override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall22 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall22>(taken[22]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall22 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall22>(taken[22]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void Qt3DRender::Render::AbstractRenderer::skipNextFrame()
   void skipNextFrame() override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall23 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall23>(taken[23]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall23 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall23>(taken[23]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -513,10 +518,10 @@ public:
   //      Manager *manager)
   void jobsDone(Qt3DCore::QAspectManager *manager) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall24 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall24>(taken[24]);
-      call(this, manager, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall24 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall24>(taken[24]);
+      cuteCall(this, manager, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -524,57 +529,57 @@ public:
   //      *object, QMouseEvent *event)
   bool processMouseEvent(QObject *object, QMouseEvent *event) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall25 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall25>(taken[25]);
-      bool given = call(this, object, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall25 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall25>(taken[25]);
+      bool cuteGiven = cuteCall(this, object, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool Qt3DRender::Render::AbstractRenderer::processKeyEvent(QObject
   //      *object, QKeyEvent *event)
   bool processKeyEvent(QObject *object, QKeyEvent *event) override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall26 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall26>(taken[26]);
-      bool given = call(this, object, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall26 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall26>(taken[26]);
+      bool cuteGiven = cuteCall(this, object, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void Qt3DRender::Render::AbstractRenderer::setSceneRoot(Entity *root)
   void setSceneRoot(Qt3DRender::Render::Entity *root) override {
     if (taken[27]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall27 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall27>(taken[27]);
-      call(this, root, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall27 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall27>(taken[27]);
+      cuteCall(this, root, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  Entity *Qt3DRender::Render::AbstractRenderer::sceneRoot() const
   Qt3DRender::Render::Entity *sceneRoot() const override {
     if (taken[28]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall28 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall28>(taken[28]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<Qt3DRender::Render::Entity *>(given);
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall28 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall28>(taken[28]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt3DRender::Render::Entity *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  FrameGraphNode
   //      *Qt3DRender::Render::AbstractRenderer::frameGraphRoot() const
   Qt3DRender::Render::FrameGraphNode *frameGraphRoot() const override {
     if (taken[29]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall29 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall29>(taken[29]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<Qt3DRender::Render::FrameGraphNode *>(given);
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall29 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall29>(taken[29]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt3DRender::Render::FrameGraphNode *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  Qt3DCore::QAbstractFrameAdvanceService
@@ -582,22 +587,22 @@ public:
   //      const
   Qt3DCore::QAbstractFrameAdvanceService *frameAdvanceService() const override {
     if (taken[30]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall30 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall30>(taken[30]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<Qt3DCore::QAbstractFrameAdvanceService *>(given);
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall30 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall30>(taken[30]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt3DCore::QAbstractFrameAdvanceService *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  void Qt3DRender::Render::AbstractRenderer::setSettings(RenderSettings
   //      *settings)
   void setSettings(Qt3DRender::Render::RenderSettings *settings) override {
     if (taken[31]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall31 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall31>(taken[31]);
-      call(this, settings, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall31 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall31>(taken[31]);
+      cuteCall(this, settings, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -605,76 +610,88 @@ public:
   //      const
   Qt3DRender::Render::RenderSettings *settings() const override {
     if (taken[32]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall32 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall32>(taken[32]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<Qt3DRender::Render::RenderSettings *>(given);
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall32 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall32>(taken[32]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt3DRender::Render::RenderSettings *>(cuteGiven);
     }
-    return {};
+    return nullptr;
+  }
+
+  //  QVariant Qt3DRender::Render::AbstractRenderer::executeCommand(const
+  //      QStringList &args)
+  QVariant executeCommand(const QStringList &args) override {
+    if (taken[33]) {
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall33 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall33>(taken[33]);
+      const QVariant * cuteGiven = cuteCall(this, &args, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QVariant();
   }
 
   //  void
   //      Qt3DRender::Render::AbstractRenderer::setOpenGLContext(QOpenGLCon
   //      text *ctx)
   void setOpenGLContext(QOpenGLContext *ctx) override {
-    if (taken[33]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall33 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall33>(taken[33]);
-      call(this, ctx, &handled);
-      if (handled) return;
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall34 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall34>(taken[34]);
+      cuteCall(this, ctx, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void Qt3DRender::Render::AbstractRenderer::setRHIContext(QRhi *ctx)
   void setRHIContext(QRhi *ctx) override {
-    if (taken[34]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall34 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall34>(taken[34]);
-      call(this, ctx, &handled);
-      if (handled) return;
+    if (taken[35]) {
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall35 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall35>(taken[35]);
+      cuteCall(this, ctx, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void Qt3DRender::Render::AbstractRenderer::setDefaultRHIRenderTarget(
   //      QRhiRenderTarget *defaultTarget)
   void setDefaultRHIRenderTarget(QRhiRenderTarget *defaultTarget) override {
-    if (taken[35]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall35 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall35>(taken[35]);
-      call(this, defaultTarget, &handled);
-      if (handled) return;
+    if (taken[36]) {
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall36 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall36>(taken[36]);
+      cuteCall(this, defaultTarget, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void Qt3DRender::Render::AbstractRenderer::setRHICommandBuffer(QRhiCo
   //      mmandBuffer *commandBuffer)
   void setRHICommandBuffer(QRhiCommandBuffer *commandBuffer) override {
-    if (taken[36]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall36 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall36>(taken[36]);
-      call(this, commandBuffer, &handled);
-      if (handled) return;
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall37 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall37>(taken[37]);
+      cuteCall(this, commandBuffer, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void Qt3DRender::Render::AbstractRenderer::setScreen(QScreen *a0)
   void setScreen(QScreen *a0) override {
-    if (taken[37]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall37 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall37>(taken[37]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall38 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall38>(taken[38]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     Qt3DRender::Render::AbstractRenderer::setScreen(a0);
   }
 
   //  QScreen *Qt3DRender::Render::AbstractRenderer::screen() const
   QScreen *screen() const override {
-    if (taken[38]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall38 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall38>(taken[38]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QScreen *>(given);
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall39 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall39>(taken[39]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QScreen *>(cuteGiven);
     }
     return Qt3DRender::Render::AbstractRenderer::screen();
   }
@@ -683,47 +700,47 @@ public:
   //      OffscreenSurfaceHelper *helper)
   void setOffscreenSurfaceHelper(
       Qt3DRender::Render::OffscreenSurfaceHelper *helper) override {
-    if (taken[39]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall39 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall39>(taken[39]);
-      call(this, helper, &handled);
-      if (handled) return;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall40 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall40>(taken[40]);
+      cuteCall(this, helper, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QSurfaceFormat Qt3DRender::Render::AbstractRenderer::format()
   QSurfaceFormat format() override {
-    if (taken[40]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall40 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall40>(taken[40]);
-      const QSurfaceFormat * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall41 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall41>(taken[41]);
+      const QSurfaceFormat * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QSurfaceFormat();
   }
 
   //  QOpenGLContext *Qt3DRender::Render::AbstractRenderer::shareContext()
   //      const
   QOpenGLContext *shareContext() const override {
-    if (taken[41]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall41 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall41>(taken[41]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QOpenGLContext *>(given);
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall42 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall42>(taken[42]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QOpenGLContext *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  const GraphicsApiFilterData
   //      *Qt3DRender::Render::AbstractRenderer::contextInfo() const
   const Qt3DRender::GraphicsApiFilterData *contextInfo() const override {
-    if (taken[42]) {
-      int handled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall42 call = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall42>(taken[42]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<const Qt3DRender::GraphicsApiFilterData *>(given);
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall43 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall43>(taken[43]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<const Qt3DRender::GraphicsApiFilterData *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 };
 

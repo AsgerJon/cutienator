@@ -329,6 +329,7 @@
     "ritual_ZNK15QQuickTableView10maxYExtentEv": ["double", "address"],
     "ritual_cast_QQuickTableView_QQmlFinalizerHook": ["address", "address"],
     "ritual_take_QQuickTableView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickTableView": ["address"],
     "ritual_own_ZNK15QQuickTableView10modelIndexEii": [
       "address", "address", "int", "int"
     ],

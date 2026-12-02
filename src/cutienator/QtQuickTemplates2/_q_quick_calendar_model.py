@@ -271,9 +271,10 @@ class QQuickCalendarModel(QAbstractListModel, QQmlParserStatus):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> QQuickCalendarModel::roleNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QQuickCalendarModel9roleNamesEv',
-    )
+    ritual = 'ritual_ZNK19QQuickCalendarModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK19QQuickCalendarModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 

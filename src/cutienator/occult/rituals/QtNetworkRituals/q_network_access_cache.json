@@ -21,6 +21,7 @@
     ],
     "ritual_take_QNetworkAccessCache": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QNetworkAccessCache": ["address"]
   }
 }

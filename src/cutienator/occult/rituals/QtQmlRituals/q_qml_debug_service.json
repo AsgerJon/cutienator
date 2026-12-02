@@ -64,6 +64,7 @@
       "nothing", "address", "text", "address"
     ],
     "ritual_take_QQmlDebugService": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlDebugService": ["address"],
     "ritual_own_ZN16QQmlDebugService21stateAboutToBeChangedENS_5StateE": [
       "nothing", "address", "int"
     ],

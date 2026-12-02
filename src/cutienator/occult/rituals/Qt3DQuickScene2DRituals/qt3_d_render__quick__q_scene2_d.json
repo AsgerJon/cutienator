@@ -71,6 +71,7 @@
     "ritual_take_Qt3DRender_Quick_QScene2D": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_Quick_QScene2D": ["address"],
     "ritual_drop_Qt3DRender_Quick_QScene2D__QList_Qt3DCore_QEntity": [
       "nothing", "address"
     ]

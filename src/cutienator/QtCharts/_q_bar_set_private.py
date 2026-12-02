@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -57,10 +57,10 @@ class QBarSetPrivate(QObject):
   'setLabelsDirty', 'labelsDirty', 'setBarSelected', 'isBarSelected',
   'updatedBars', 'valueChanged', 'valueAdded', 'valueRemoved'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QBarSetPrivate that Python can read are attributes, 10 in all: 'q_ptr',
-  'm_label', 'm_values', 'm_pen', 'm_brush', 'm_labelBrush', 'm_labelFont',
-  'm_selectedColor', 'm_visualsDirty', 'm_labelsDirty'; see the section
-  'NAMESPACE'.
+  QBarSetPrivate that Python can read are attributes, 11 in all: 'q_ptr',
+  'm_label', 'm_values', 'm_selectedBars', 'm_pen', 'm_brush',
+  'm_labelBrush', 'm_labelFont', 'm_selectedColor', 'm_visualsDirty',
+  'm_labelsDirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,8 +155,8 @@ class QBarSetPrivate(QObject):
       'updatedBars', 'valueChanged', 'valueAdded', 'valueRemoved',
   )
 
-  #  A C++ QBarSetPrivate Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QBarSetPrivate Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QBarSetPrivate'
 
@@ -173,6 +173,7 @@ class QBarSetPrivate(QObject):
   q_ptr = Field()
   m_label = Field()
   m_values = Field()
+  m_selectedBars = Field()
   m_pen = Field()
   m_brush = Field()
   m_labelBrush = Field()
@@ -217,6 +218,20 @@ class QBarSetPrivate(QObject):
     address = self.uglySide.call('ritual_get_14QBarSetPrivate8m_values')
     from ..QtCore import QPointF
     return QList[QPointF]._cuteInside(address, self)
+
+  @m_selectedBars.GET
+  def _getM_selectedBars(self) -> QSet[int]:
+    """
+    Reads Qt's data member 'QSet<int> QBarSetPrivate::m_selectedBars' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QBarSetPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSet<int> QBarSetPrivate::m_selectedBars
+    address = self.uglySide.call(
+        'ritual_get_14QBarSetPrivate14m_selectedBars',
+    )
+    return QSet[int]._cuteInside(address, self)
 
   @m_pen.GET
   def _getM_pen(self) -> QPen:
@@ -379,6 +394,21 @@ class QBarSetPrivate(QObject):
     #  writes the data member QList<QPointF> QBarSetPrivate::m_values
     self.uglySide.call(
         'ritual_set_14QBarSetPrivate8m_values', self._valueOf(value),
+    )
+
+  @m_selectedBars.SET
+  def _setM_selectedBars(self, value: QSet[int]) -> None:
+    """
+    Writes Qt's data member 'QSet<int> QBarSetPrivate::m_selectedBars'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[int](value)
+    if not isinstance(value, QSet[int]):
+      raise TypeException('m_selectedBars', value, QSet[int])
+    #  writes the data member QSet<int> QBarSetPrivate::m_selectedBars
+    self.uglySide.call(
+        'ritual_set_14QBarSetPrivate14m_selectedBars', self._valueOf(value),
     )
 
   @m_pen.SET

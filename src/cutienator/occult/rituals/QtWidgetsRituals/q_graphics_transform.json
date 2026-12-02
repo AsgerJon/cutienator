@@ -29,6 +29,7 @@
     "ritual_take_QGraphicsTransform": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGraphicsTransform": ["address"],
     "ritual_list_make_QGraphicsTransform_ptr": ["address"],
     "ritual_list_add_QGraphicsTransform_ptr": [
       "nothing", "address", "address"

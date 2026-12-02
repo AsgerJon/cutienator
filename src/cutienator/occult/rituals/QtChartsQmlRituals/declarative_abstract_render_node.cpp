@@ -20,13 +20,14 @@ typedef const QSize * (*CuteDeclarativeAbstractRenderNodeCall1)(const void *, in
 typedef void (*CuteDeclarativeAbstractRenderNodeCall2)(const void *, const QRectF *, int *);
 typedef void (*CuteDeclarativeAbstractRenderNodeCall3)(const void *, bool, const GLXYDataMap *, int *);
 typedef void (*CuteDeclarativeAbstractRenderNodeCall4)(const void *, bool, int *);
-typedef void (*CuteDeclarativeAbstractRenderNodeCall5)(const void *, QList<MouseEventResponse> *, int *);
-typedef bool (*CuteDeclarativeAbstractRenderNodeCall6)(const void *, int *);
-typedef void (*CuteDeclarativeAbstractRenderNodeCall7)(const void *, int *);
+typedef void (*CuteDeclarativeAbstractRenderNodeCall5)(const void *, const QList<QMouseEvent *> *, int *);
+typedef void (*CuteDeclarativeAbstractRenderNodeCall6)(const void *, QList<MouseEventResponse> *, int *);
+typedef bool (*CuteDeclarativeAbstractRenderNodeCall7)(const void *, int *);
+typedef void (*CuteDeclarativeAbstractRenderNodeCall8)(const void *, int *);
 class CuteDeclarativeAbstractRenderNode : public DeclarativeAbstractRenderNode {
 public:
   using DeclarativeAbstractRenderNode::DeclarativeAbstractRenderNode;
-  void *taken[8] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode14setTextureSizeERK5QSize")) {
@@ -49,16 +50,20 @@ public:
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode23takeMouseEventResponsesER5QListI18MouseEventResponseE")) {
+    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode14addMouseEventsERK5QListIP11QMouseEventE")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QSGNode16isSubtreeBlockedEv")) {
+    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode23takeMouseEventResponsesER5QListI18MouseEventResponseE")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QSGNode10preprocessEv")) {
+    if (!std::strcmp(key, "_ZNK7QSGNode16isSubtreeBlockedEv")) {
       taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QSGNode10preprocessEv")) {
+      taken[8] = call;
       return true;
     }
     return false;
@@ -68,20 +73,20 @@ public:
   //      &textureSize)
   void setTextureSize(const QSize &textureSize) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteDeclarativeAbstractRenderNodeCall0 call = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall0>(taken[0]);
-      call(this, &textureSize, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteDeclarativeAbstractRenderNodeCall0 cuteCall = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall0>(taken[0]);
+      cuteCall(this, &textureSize, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QSize DeclarativeAbstractRenderNode::textureSize() const
   QSize textureSize() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteDeclarativeAbstractRenderNodeCall1 call = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall1>(taken[1]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteDeclarativeAbstractRenderNodeCall1 cuteCall = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall1>(taken[1]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSize();
   }
@@ -89,10 +94,10 @@ public:
   //  void DeclarativeAbstractRenderNode::setRect(const QRectF &rect)
   void setRect(const QRectF &rect) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteDeclarativeAbstractRenderNodeCall2 call = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall2>(taken[2]);
-      call(this, &rect, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteDeclarativeAbstractRenderNodeCall2 cuteCall = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall2>(taken[2]);
+      cuteCall(this, &rect, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -100,20 +105,31 @@ public:
   //      const GLXYDataMap &dataMap)
   void setSeriesData(bool mapDirty, const GLXYDataMap &dataMap) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteDeclarativeAbstractRenderNodeCall3 call = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall3>(taken[3]);
-      call(this, mapDirty, &dataMap, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteDeclarativeAbstractRenderNodeCall3 cuteCall = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall3>(taken[3]);
+      cuteCall(this, mapDirty, &dataMap, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void DeclarativeAbstractRenderNode::setAntialiasing(bool enable)
   void setAntialiasing(bool enable) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteDeclarativeAbstractRenderNodeCall4 call = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall4>(taken[4]);
-      call(this, enable, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteDeclarativeAbstractRenderNodeCall4 cuteCall = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall4>(taken[4]);
+      cuteCall(this, enable, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
+  //  void DeclarativeAbstractRenderNode::addMouseEvents(const
+  //      QList<QMouseEvent *> &events)
+  void addMouseEvents(const QList<QMouseEvent *> &events) override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteDeclarativeAbstractRenderNodeCall5 cuteCall = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall5>(taken[5]);
+      cuteCall(this, &events, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -121,32 +137,32 @@ public:
   //      seEventResponse> &responses)
   void takeMouseEventResponses(
       QList<MouseEventResponse> &responses) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteDeclarativeAbstractRenderNodeCall5 call = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall5>(taken[5]);
-      call(this, &responses, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteDeclarativeAbstractRenderNodeCall6 cuteCall = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall6>(taken[6]);
+      cuteCall(this, &responses, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QSGNode::isSubtreeBlocked() const
   bool isSubtreeBlocked() const override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteDeclarativeAbstractRenderNodeCall6 call = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall6>(taken[6]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteDeclarativeAbstractRenderNodeCall7 cuteCall = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGNode::isSubtreeBlocked();
   }
 
   //  void QSGNode::preprocess()
   void preprocess() override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteDeclarativeAbstractRenderNodeCall7 call = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteDeclarativeAbstractRenderNodeCall8 cuteCall = reinterpret_cast<CuteDeclarativeAbstractRenderNodeCall8>(taken[8]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNode::preprocess();
   }
@@ -220,4 +236,14 @@ bool ritual_take_DeclarativeAbstractRenderNode(
     const char *key,
     void *call) {
   return static_cast<CuteDeclarativeAbstractRenderNode *>(self)->take(key, call);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  DeclarativeAbstractRenderNode::DeclarativeAbstractRenderNode()
+extern "C" Q_DECL_EXPORT
+DeclarativeAbstractRenderNode *ritual_ZN29DeclarativeAbstractRenderNodeC1Ev() {
+  return new CuteDeclarativeAbstractRenderNode();
 }

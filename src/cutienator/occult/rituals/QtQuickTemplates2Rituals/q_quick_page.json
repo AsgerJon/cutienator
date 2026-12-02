@@ -61,6 +61,7 @@
     "ritual_ZN10QQuickPage6d_funcEv": ["address", "address"],
     "ritual_ZNK10QQuickPage6d_funcEv": ["address", "address"],
     "ritual_take_QQuickPage": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickPage": ["address"],
     "ritual_own_ZN10QQuickPage17componentCompleteEv": ["nothing", "address"],
     "ritual_own_ZN10QQuickPage13spacingChangeEdd": [
       "nothing", "address", "double", "double"

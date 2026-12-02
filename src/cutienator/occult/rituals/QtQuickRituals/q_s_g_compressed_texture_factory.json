@@ -23,6 +23,7 @@
     "ritual_take_QSGCompressedTextureFactory": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGCompressedTextureFactory": ["address"],
     "ritual_own_ZNK27QSGCompressedTextureFactory13createTextureEP12QQuickWindow": [
       "address", "address", "address"
     ],

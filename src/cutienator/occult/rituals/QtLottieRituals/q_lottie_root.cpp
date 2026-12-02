@@ -355,3 +355,68 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_11QLottieRoot10m_endFrame(QLottieRoot *self, int value) {
   self->m_endFrame = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QHash<int, QLottieRoot *>: QHash<int, QLottieRoot *>()
+extern "C" Q_DECL_EXPORT
+QHash<int, QLottieRoot *> *ritual_map_make_QHash_int_QLottieRoot_ptr() {
+  return new QHash<int, QLottieRoot *>();
+}
+
+//  QHash<int, QLottieRoot *>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_QLottieRoot_ptr(
+    QHash<int, QLottieRoot *> *self,
+    int key,
+    QLottieRoot *value) {
+  self->insert(key, value);
+}
+
+//  QHash<int, QLottieRoot *>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_int_QLottieRoot_ptr(
+    const QHash<int, QLottieRoot *> *self) {
+  return self->size();
+}
+
+//  QHash<int, QLottieRoot *>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_QLottieRoot_ptr(
+    const QHash<int, QLottieRoot *> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<int, QLottieRoot *>: the value at a place
+extern "C" Q_DECL_EXPORT
+QLottieRoot *ritual_map_value_QHash_int_QLottieRoot_ptr(
+    const QHash<int, QLottieRoot *> *self,
+    long long index) {
+  return *std::next(self->constBegin(), index);
+}
+
+//  QHash<int, QLottieRoot *>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_QLottieRoot_ptr(
+    const QHash<int, QLottieRoot *> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QHash<int, QLottieRoot *>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QLottieRoot *ritual_map_get_QHash_int_QLottieRoot_ptr(
+    const QHash<int, QLottieRoot *> *self,
+    int key) {
+  return self->value(key);
+}
+
+//  QHash<int, QLottieRoot *>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_QLottieRoot_ptr(
+    QHash<int, QLottieRoot *> *self) {
+  delete self;
+}

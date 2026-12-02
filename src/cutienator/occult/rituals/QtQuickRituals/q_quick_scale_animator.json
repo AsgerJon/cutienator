@@ -21,6 +21,7 @@
     "ritual_take_QQuickScaleAnimator": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickScaleAnimator": ["address"],
     "ritual_own_ZNK19QQuickScaleAnimator9createJobEv": [
       "address", "address"
     ],

@@ -83,6 +83,7 @@
     "ritual_take_QDeclarativeGeoServiceProviderRequirements": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeGeoServiceProviderRequirements": ["address"],
     "ritual_get_42QDeclarativeGeoServiceProviderRequirements8mapping_": [
       "int", "address"
     ],

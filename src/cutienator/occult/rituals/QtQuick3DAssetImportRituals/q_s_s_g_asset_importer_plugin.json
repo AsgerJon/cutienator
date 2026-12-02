@@ -22,6 +22,8 @@
     ],
     "ritual_take_QSSGAssetImporterPlugin": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QSSGAssetImporterPlugin": ["address"],
+    "ritual_ZN23QSSGAssetImporterPluginC1Ev": ["address"]
   }
 }

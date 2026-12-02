@@ -59,6 +59,7 @@
     "ritual_take_QDesignerWidgetDataBaseInterface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDesignerWidgetDataBaseInterface": ["address"],
     "ritual_own_ZNK32QDesignerWidgetDataBaseInterface5countEv": [
       "int", "address"
     ],

@@ -70,6 +70,7 @@
     ],
     "ritual_take_Qt3DExtras_QCuboidMesh": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DExtras_QCuboidMesh": ["address"]
   }
 }

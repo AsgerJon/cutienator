@@ -21,24 +21,37 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtQuick3DUtils import QSSGRenderShaderValue
+from ..QtQuick3DUtils import QSSGRenderShaderValue, QSSGRenderTextureCubeFace
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QVariant
+  from ..QtGui import QMatrix4x4, QRhiRenderPassDescriptor
+  from . import QSSGLayerRenderData, QSSGReflectionMapEntry, QSSGRenderCamera
   from . import QSSGRenderContextInterface, QSSGRenderCustomMaterial
-  from . import QSSGRenderModel, QSSGRenderSubset, QSSGRhiShaderPipeline
+  from . import QSSGRenderModel, QSSGRenderSubset, QSSGRhiContext
+  from . import QSSGRhiGraphicsPipelineState, QSSGRhiShaderPipeline
+  from . import QSSGShaderFeatures, QSSGSubsetRenderable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QMatrix4x4 = WAIT['QMatrix4x4']
+  QRhiRenderPassDescriptor = WAIT['QRhiRenderPassDescriptor']
+  QSSGLayerRenderData = WAIT['QSSGLayerRenderData']
+  QSSGReflectionMapEntry = WAIT['QSSGReflectionMapEntry']
+  QSSGRenderCamera = WAIT['QSSGRenderCamera']
   QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
   QSSGRenderCustomMaterial = WAIT['QSSGRenderCustomMaterial']
   QSSGRenderModel = WAIT['QSSGRenderModel']
   QSSGRenderSubset = WAIT['QSSGRenderSubset']
+  QSSGRhiContext = WAIT['QSSGRhiContext']
+  QSSGRhiGraphicsPipelineState = WAIT['QSSGRhiGraphicsPipelineState']
   QSSGRhiShaderPipeline = WAIT['QSSGRhiShaderPipeline']
+  QSSGShaderFeatures = WAIT['QSSGShaderFeatures']
+  QSSGSubsetRenderable = WAIT['QSSGSubsetRenderable']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -55,9 +68,10 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGCustomMaterialSystem that has a ritual and that
-  Python can call so far, 5 names in all: 'setShaderResources',
+  Python can call so far, 7 names in all: 'setShaderResources',
   'setRenderContextInterface', 'releaseCachedResources', 'prepareForRender',
-  'applyRhiShaderPropertyValues'. It can be made from Python, in 1 way; see
+  'rhiPrepareRenderable', 'applyRhiShaderPropertyValues',
+  'rhiRenderRenderable'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QSSGCustomMaterialSystem that Python
   can read are attributes, 1 in all: 'context'; see the section 'NAMESPACE'.
 
@@ -81,20 +95,6 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     &renderable, const QSSGRenderCameraList &cameras, const QVector2D
     *depthAdjust, const QMatrix4x4 *alteredModelViewProjection)': names
     'QSSGRenderCameraList', which has no cute class yet.
-  - Qt's 'void QSSGCustomMaterialSystem::rhiPrepareRenderable(
-    QSSGRhiGraphicsPipelineState *ps, QSSGPassKey passKey,
-    QSSGSubsetRenderable &renderable, const QSSGShaderFeatures &featureSet,
-    const QSSGRenderCustomMaterial &material, const QSSGLayerRenderData
-    &layerData, QRhiRenderPassDescriptor *renderPassDescriptor, int samples,
-    int viewCount, bool screenMapPass, QSSGRenderCamera *camera,
-    QSSGRenderTextureCubeFace cubeFace, QMatrix4x4 *modelViewProjection,
-    QSSGReflectionMapEntry *entry, bool oit)': names the enum
-    'QSSGRenderTextureCubeFace', whose class cannot be named here.
-  - Qt's 'void QSSGCustomMaterialSystem::rhiRenderRenderable(QSSGRhiContext
-    *rhiCtx, QSSGSubsetRenderable &renderable, bool *needsSetViewport,
-    QSSGRenderTextureCubeFace cubeFace, const QSSGRhiGraphicsPipelineState
-    &state, qsizetype userPassIndex)': names the enum
-    'QSSGRenderTextureCubeFace', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -113,7 +113,6 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGCustomMaterialSystem.
   - Each name of Qt's QSSGCustomMaterialSystem that has no cute function yet,
-    'rhiPrepareRenderable', 'rhiRenderRenderable',
     'shadersForCustomMaterial', 'updateUniformsForCustomMaterial', holds a
     function that raises 'NotImplementedError', and its docstring says why.
   """
@@ -378,6 +377,637 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
         self._addressOf(inMaterial),
     )
 
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, NoneType, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, NoneType, QSSGRenderTextureCubeFace,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, QMatrix4x4,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, QMatrix4x4,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      QMatrix4x4,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      NoneType,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, NoneType, QSSGRenderTextureCubeFace,
+      QMatrix4x4,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, NoneType, QSSGRenderTextureCubeFace,
+      NoneType,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, QMatrix4x4,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, QMatrix4x4,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, QSSGRenderCamera, QSSGRenderTextureCubeFace, QMatrix4x4,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, NoneType, QSSGRenderTextureCubeFace, QMatrix4x4,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, NoneType, QSSGRenderTextureCubeFace, NoneType,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, QMatrix4x4, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, QMatrix4x4, NoneType,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, NoneType, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, NoneType, NoneType,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, QMatrix4x4, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, QMatrix4x4, NoneType,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, NoneType, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, NoneType, NoneType,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      QMatrix4x4, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      QMatrix4x4, NoneType,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      NoneType, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      NoneType, NoneType,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, NoneType, QSSGRenderTextureCubeFace,
+      QMatrix4x4, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, NoneType, QSSGRenderTextureCubeFace,
+      QMatrix4x4, NoneType,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, NoneType, QSSGRenderTextureCubeFace,
+      NoneType, QSSGReflectionMapEntry,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, NoneType, QSSGRenderTextureCubeFace,
+      NoneType, NoneType,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, QMatrix4x4, QSSGReflectionMapEntry,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, QMatrix4x4, NoneType,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, NoneType, QSSGReflectionMapEntry,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, NoneType, NoneType,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, QMatrix4x4, QSSGReflectionMapEntry,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, QMatrix4x4, NoneType,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, NoneType, QSSGReflectionMapEntry,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, NoneType, NoneType,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, QSSGRenderCamera, QSSGRenderTextureCubeFace, QMatrix4x4,
+      QSSGReflectionMapEntry,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, QSSGRenderCamera, QSSGRenderTextureCubeFace, QMatrix4x4,
+      NoneType,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType,
+      QSSGReflectionMapEntry,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType, NoneType,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, NoneType, QSSGRenderTextureCubeFace, QMatrix4x4,
+      QSSGReflectionMapEntry,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, NoneType, QSSGRenderTextureCubeFace, QMatrix4x4, NoneType,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, NoneType, QSSGRenderTextureCubeFace, NoneType,
+      QSSGReflectionMapEntry,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, NoneType, QSSGRenderTextureCubeFace, NoneType, NoneType,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, QMatrix4x4, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, QMatrix4x4, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, NoneType, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, NoneType, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, QMatrix4x4, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, QMatrix4x4, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, NoneType, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, NoneType, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      QMatrix4x4, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      QMatrix4x4, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      NoneType, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, QSSGRenderCamera, QSSGRenderTextureCubeFace,
+      NoneType, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, NoneType, QSSGRenderTextureCubeFace,
+      QMatrix4x4, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, NoneType, QSSGRenderTextureCubeFace,
+      QMatrix4x4, NoneType, bool,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, NoneType, QSSGRenderTextureCubeFace,
+      NoneType, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      QSSGRhiGraphicsPipelineState, object, QSSGSubsetRenderable,
+      QSSGShaderFeatures, QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      NoneType, int, int, bool, NoneType, QSSGRenderTextureCubeFace,
+      NoneType, NoneType, bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, QMatrix4x4, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, QMatrix4x4, NoneType, bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, NoneType, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, QSSGRenderCamera,
+      QSSGRenderTextureCubeFace, NoneType, NoneType, bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, QMatrix4x4, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, QMatrix4x4, NoneType, bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, NoneType, QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData,
+      QRhiRenderPassDescriptor, int, int, bool, NoneType,
+      QSSGRenderTextureCubeFace, NoneType, NoneType, bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, QSSGRenderCamera, QSSGRenderTextureCubeFace, QMatrix4x4,
+      QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, QSSGRenderCamera, QSSGRenderTextureCubeFace, QMatrix4x4,
+      NoneType, bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType,
+      QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, QSSGRenderCamera, QSSGRenderTextureCubeFace, NoneType, NoneType,
+      bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, NoneType, QSSGRenderTextureCubeFace, QMatrix4x4,
+      QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, NoneType, QSSGRenderTextureCubeFace, QMatrix4x4, NoneType, bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, NoneType, QSSGRenderTextureCubeFace, NoneType,
+      QSSGReflectionMapEntry, bool,
+  )
+  @overload(
+      NoneType, object, QSSGSubsetRenderable, QSSGShaderFeatures,
+      QSSGRenderCustomMaterial, QSSGLayerRenderData, NoneType, int, int,
+      bool, NoneType, QSSGRenderTextureCubeFace, NoneType, NoneType, bool,
+  )
+  def rhiPrepareRenderable(
+      self,
+      ps: Optional[QSSGRhiGraphicsPipelineState],
+      passKey: object,
+      renderable: QSSGSubsetRenderable,
+      featureSet: QSSGShaderFeatures,
+      material: QSSGRenderCustomMaterial,
+      layerData: QSSGLayerRenderData,
+      renderPassDescriptor: Optional[QRhiRenderPassDescriptor],
+      samples: int,
+      viewCount: int,
+      screenMapPass: bool,
+      camera: Optional[QSSGRenderCamera],
+      cubeFace: QSSGRenderTextureCubeFace,
+      modelViewProjection: Optional[QMatrix4x4] = None,
+      entry: Optional[QSSGReflectionMapEntry] = None,
+      oit: bool = False,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGCustomMaterialSystem::rhiPrepareRenderable(
+    QSSGRhiGraphicsPipelineState *ps, QSSGPassKey passKey,
+    QSSGSubsetRenderable &renderable, const QSSGShaderFeatures &featureSet,
+    const QSSGRenderCustomMaterial &material, const QSSGLayerRenderData
+    &layerData, QRhiRenderPassDescriptor *renderPassDescriptor, int samples,
+    int viewCount, bool screenMapPass, QSSGRenderCamera *camera,
+    QSSGRenderTextureCubeFace cubeFace, QMatrix4x4 *modelViewProjection,
+    QSSGReflectionMapEntry *entry, bool oit)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgcustommaterialsystem.html#rhiPrepareRenderable
+
+    Parameters
+    ----------
+
+    ps : Optional[QSSGRhiGraphicsPipelineState]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    passKey : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    renderable : QSSGSubsetRenderable
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    featureSet : QSSGShaderFeatures
+      Passed on as a value: Qt reads the C++ QSSGShaderFeatures, which stays
+      Python's own.
+
+    material : QSSGRenderCustomMaterial
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    layerData : QSSGLayerRenderData
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    renderPassDescriptor : Optional[QRhiRenderPassDescriptor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    samples : int
+      Passed on as it is.
+
+    viewCount : int
+      Passed on as it is.
+
+    screenMapPass : bool
+      Passed on as it is.
+
+    camera : Optional[QSSGRenderCamera]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    cubeFace : QSSGRenderTextureCubeFace
+      Passed on as its number.
+
+    modelViewProjection : Optional[QMatrix4x4]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    entry : Optional[QSSGReflectionMapEntry]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    oit : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  void QSSGCustomMaterialSystem::rhiPrepareRenderable(
+    #      QSSGRhiGraphicsPipelineState *ps, QSSGPassKey passKey,
+    #      QSSGSubsetRenderable &renderable, const QSSGShaderFeatures
+    #      &featureSet, const QSSGRenderCustomMaterial &material, const
+    #      QSSGLayerRenderData &layerData, QRhiRenderPassDescriptor
+    #      *renderPassDescriptor, int samples, int viewCount, bool
+    #      screenMapPass, QSSGRenderCamera *camera, QSSGRenderTextureCubeFace
+    #      cubeFace, QMatrix4x4 *modelViewProjection, QSSGReflectionMapEntry
+    #      *entry, bool oit)
+    passKey = self._memoryOf(passKey, None, True)
+    self.uglySide.call(
+        'ritual_ZN24QSSGCustomMaterialSystem20rhiPrepareRenderableEP28QSSGR'
+        'hiGraphicsPipelineStatePvR20QSSGSubsetRenderableRK18QSSGShaderFeat'
+        'uresRK24QSSGRenderCustomMaterialRK19QSSGLayerRenderDataP24QRhiRend'
+        'erPassDescriptoriibP16QSSGRenderCamera25QSSGRenderTextureCubeFaceP'
+        '10QMatrix4x4P22QSSGReflectionMapEntryb',
+        self._addressOf(ps), passKey[0], self._addressOf(renderable),
+        self._valueOf(featureSet), self._addressOf(material),
+        self._addressOf(layerData), self._addressOf(renderPassDescriptor),
+        samples, viewCount, screenMapPass, self._addressOf(camera),
+        cubeFace.value, self._addressOf(modelViewProjection),
+        self._addressOf(entry), oit,
+    )
+
   @overload(object, QSSGRenderCustomMaterial, QSSGRhiShaderPipeline)
   def applyRhiShaderPropertyValues(
       self,
@@ -423,51 +1053,81 @@ class QSSGCustomMaterialSystem(CuteMixin, metaclass=MetaCute):
         self._addressOf(shaderPipeline),
     )
 
-  @staticmethod
-  def rhiPrepareRenderable(*__, **_) -> Never:
+  @overload(
+      QSSGRhiContext, QSSGSubsetRenderable, QSSGRenderTextureCubeFace,
+      QSSGRhiGraphicsPipelineState,
+  )
+  @overload(
+      NoneType, QSSGSubsetRenderable, QSSGRenderTextureCubeFace,
+      QSSGRhiGraphicsPipelineState,
+  )
+  @overload(
+      QSSGRhiContext, QSSGSubsetRenderable, QSSGRenderTextureCubeFace,
+      QSSGRhiGraphicsPipelineState, int,
+  )
+  @overload(
+      NoneType, QSSGSubsetRenderable, QSSGRenderTextureCubeFace,
+      QSSGRhiGraphicsPipelineState, int,
+  )
+  def rhiRenderRenderable(
+      self,
+      rhiCtx: Optional[QSSGRhiContext],
+      renderable: QSSGSubsetRenderable,
+      cubeFace: QSSGRenderTextureCubeFace,
+      state: QSSGRhiGraphicsPipelineState,
+      userPassIndex: int = -1,
+  ) -> bool:
     """
-    Qt's 'void QSSGCustomMaterialSystem::rhiPrepareRenderable(
-    QSSGRhiGraphicsPipelineState *ps, QSSGPassKey passKey,
-    QSSGSubsetRenderable &renderable, const QSSGShaderFeatures &featureSet,
-    const QSSGRenderCustomMaterial &material, const QSSGLayerRenderData
-    &layerData, QRhiRenderPassDescriptor *renderPassDescriptor, int samples,
-    int viewCount, bool screenMapPass, QSSGRenderCamera *camera,
-    QSSGRenderTextureCubeFace cubeFace, QMatrix4x4 *modelViewProjection,
-    QSSGReflectionMapEntry *entry, bool oit)': names the enum
-    'QSSGRenderTextureCubeFace', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGCustomMaterialSystem.rhiPrepareRenderable' has no cute "
-        "function yet. Qt's 'void "
-        "QSSGCustomMaterialSystem::rhiPrepareRenderable(QSSGRhiGraphicsPipel"
-        "ineState *ps, QSSGPassKey passKey, QSSGSubsetRenderable "
-        "&renderable, const QSSGShaderFeatures &featureSet, const "
-        "QSSGRenderCustomMaterial &material, const QSSGLayerRenderData "
-        "&layerData, QRhiRenderPassDescriptor *renderPassDescriptor, int "
-        "samples, int viewCount, bool screenMapPass, QSSGRenderCamera "
-        "*camera, QSSGRenderTextureCubeFace cubeFace, QMatrix4x4 "
-        "*modelViewProjection, QSSGReflectionMapEntry *entry, bool oit)': "
-        "names the enum 'QSSGRenderTextureCubeFace', whose class cannot be "
-        "named here.")
-
-  @staticmethod
-  def rhiRenderRenderable(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGCustomMaterialSystem::rhiRenderRenderable(QSSGRhiContext
-    *rhiCtx, QSSGSubsetRenderable &renderable, bool *needsSetViewport,
+    Calls Qt's 'void
+    QSSGCustomMaterialSystem::rhiRenderRenderable(QSSGRhiContext *rhiCtx,
+    QSSGSubsetRenderable &renderable, bool *needsSetViewport,
     QSSGRenderTextureCubeFace cubeFace, const QSSGRhiGraphicsPipelineState
-    &state, qsizetype userPassIndex)': names the enum
-    'QSSGRenderTextureCubeFace', whose class cannot be named here.
+    &state, qsizetype userPassIndex)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgcustommaterialsystem.html#rhiRenderRenderable
+
+    Parameters
+    ----------
+
+    rhiCtx : Optional[QSSGRhiContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    renderable : QSSGSubsetRenderable
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    cubeFace : QSSGRenderTextureCubeFace
+      Passed on as its number.
+
+    state : QSSGRhiGraphicsPipelineState
+      Passed on as a value: Qt reads the C++ QSSGRhiGraphicsPipelineState,
+      which stays Python's own.
+
+    userPassIndex : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    Returns
+    -------
+
+    bool
+      What Qt left in 'needsSetViewport', in that order.
     """
-    raise NotImplementedError(
-        "'QSSGCustomMaterialSystem.rhiRenderRenderable' has no cute "
-        "function yet. Qt's 'void "
-        "QSSGCustomMaterialSystem::rhiRenderRenderable(QSSGRhiContext "
-        "*rhiCtx, QSSGSubsetRenderable &renderable, bool *needsSetViewport, "
-        "QSSGRenderTextureCubeFace cubeFace, const "
-        "QSSGRhiGraphicsPipelineState &state, qsizetype userPassIndex)': "
-        "names the enum 'QSSGRenderTextureCubeFace', whose class cannot be "
-        "named here.")
+    #  void QSSGCustomMaterialSystem::rhiRenderRenderable(QSSGRhiContext
+    #      *rhiCtx, QSSGSubsetRenderable &renderable, bool *needsSetViewport,
+    #      QSSGRenderTextureCubeFace cubeFace, const
+    #      QSSGRhiGraphicsPipelineState &state, qsizetype userPassIndex)
+    needsSetViewport = ctypes.c_bool()
+    self.uglySide.call(
+        'ritual_ZN24QSSGCustomMaterialSystem19rhiRenderRenderableEP14QSSGRh'
+        'iContextR20QSSGSubsetRenderablePb25QSSGRenderTextureCubeFaceRK28QS'
+        'SGRhiGraphicsPipelineStatex',
+        self._addressOf(rhiCtx), self._addressOf(renderable),
+        ctypes.addressof(needsSetViewport), cubeFace.value,
+        self._valueOf(state), userPassIndex,
+    )
+    return needsSetViewport.value
 
   @staticmethod
   def shadersForCustomMaterial(*__, **_) -> Never:

@@ -45,6 +45,18 @@
 #include <QtDBus/private/qdbuspendingcall_p.h>
 #include <QtDBus/private/qdbusthreaddebug_p.h>
 #include <algorithm>
+#include <string.h>
+#ifndef QT_BOOTSTRAPPED
+#include <QtCore/qcoreapplication.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetaobject.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/private/qurl_p.h>
+#include <QtDBus/private/qdbusutil_p.h>
+#include <QtDBus/private/qdbusconnection_p.h>
+#include <QtDBus/private/qdbusabstractadaptor_p.h> // for QCLASSINFO_DBUS_*
+#endif
+#include <QtDBus/private/qdbusmetatype_p.h>
 #include <QtDBus/qdbuspendingcall.h>
 #include <QtDBus/private/qdbuspendingcall_p.h>
 #include <QtDBus/private/qdbusconnection_p.h>
@@ -166,6 +178,78 @@ inline void QDBusPendingCallPrivate::checkReceivedSignature()
             errorMsg.arg(replyMessage.signature(), expectedReplySignature));
 
     }
+}
+#endif  // !defined(QT_NO_DBUS)
+
+//  from src/dbus/qdbusmisc.cpp, line 125, as _Z24qDBusParametersForMethodRK11QMetaMethodR5QListI9QMetaTypeER7QString
+#if !defined(QT_NO_DBUS)
+#if !defined(QT_BOOTSTRAPPED)
+inline int qDBusParametersForMethod(const QMetaMethod &mm, QList<QMetaType> &metaTypes, QString &errorMsg)
+{
+    QList<QByteArray> parameterTypes;
+    parameterTypes.reserve(mm.parameterCount());
+
+    // Not using QMetaMethod::parameterTypes() since we call QMetaType::fromName below
+    // where we need any typedefs resolved already.
+    for (int i = 0; i < mm.parameterCount(); ++i) {
+        QByteArray typeName = mm.parameterMetaType(i).name();
+        if (typeName.isEmpty())
+            typeName = mm.parameterTypeName(i);
+        parameterTypes.append(typeName);
+    }
+
+    return qDBusParametersForMethod(parameterTypes, metaTypes, errorMsg);
+}
+#endif  // !defined(QT_BOOTSTRAPPED)
+#endif  // !defined(QT_NO_DBUS)
+
+//  from src/dbus/qdbuspendingcall.cpp, line 111, as _ZN23QDBusPendingCallPrivate16setReplyCallbackEP7QObjectPKc
+#if !defined(QT_NO_DBUS)
+inline bool QDBusPendingCallPrivate::setReplyCallback(QObject *target, const char *member)
+{
+    receiver = target;
+    metaTypes.clear();
+    methodIdx = -1;
+    if (!target)
+        return true;;           // unsetting
+
+    if (!member || !*member) {
+        // would not be able to deliver a reply
+        qWarning("QDBusPendingCall::setReplyCallback: error: cannot deliver a reply to %s::%s (%s)",
+                 target ? target->metaObject()->className() : "(null)",
+                 member ? member + 1 : "(null)",
+                 target ? qPrintable(target->objectName()) : "no name");
+        return false;
+    }
+
+    QString errorMsg;
+    methodIdx = QDBusConnectionPrivate::findSlot(target, member + 1, metaTypes, errorMsg);
+    if (methodIdx == -1) {
+        QByteArray normalizedName = QMetaObject::normalizedSignature(member + 1);
+        methodIdx = QDBusConnectionPrivate::findSlot(target, normalizedName, metaTypes, errorMsg);
+    }
+    if (methodIdx == -1) {
+        // would not be able to deliver a reply
+        qWarning("QDBusPendingCall::setReplyCallback: error: cannot deliver a reply to %s::%s (%s) "
+                 "because %s",
+                 target->metaObject()->className(), member + 1, qPrintable(target->objectName()),
+                 qPrintable(errorMsg));
+        return false;
+    }
+
+    // success
+    // construct the expected signature
+    int count = metaTypes.size() - 1;
+    if (count == 1 && metaTypes.at(1) == QDBusMetaTypeId::message()) {
+        // wildcard slot, can receive anything, so don't set the signature
+        return true;
+    }
+
+    if (metaTypes.at(count) == QDBusMetaTypeId::message())
+        --count;
+
+    setMetaTypes(count, count ? metaTypes.constData() + 1 : nullptr);
+    return true;
 }
 #endif  // !defined(QT_NO_DBUS)
 //  -----------------------------------------------------------------------

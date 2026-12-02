@@ -102,6 +102,7 @@
     "ritual_take_QQuick3DParticleSpriteSequence": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DParticleSpriteSequence": ["address"],
     "ritual_own_ZN30QQuick3DParticleSpriteSequence17componentCompleteEv": [
       "nothing", "address"
     ],

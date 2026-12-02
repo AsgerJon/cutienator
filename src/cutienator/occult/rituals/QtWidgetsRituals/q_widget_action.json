@@ -40,6 +40,7 @@
     ],
     "ritual_ZNK13QWidgetAction14createdWidgetsEv": ["address", "address"],
     "ritual_take_QWidgetAction": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWidgetAction": ["address"],
     "ritual_own_ZN13QWidgetAction5eventEP6QEvent": [
       "bool", "address", "address"
     ],

@@ -784,10 +784,11 @@ class QAreaSeriesPrivate(QAbstractSeriesPrivate):
     """
     #  QList<QLegendMarker *> QAreaSeriesPrivate::createLegendMarkers(QLegend
     #      *legend)
-    address = self.uglySide.call(
-        'ritual_ZN18QAreaSeriesPrivate19createLegendMarkersEP7QLegend',
-        self._addressOf(legend),
-    )
+    ritual = 'ritual_ZN18QAreaSeriesPrivate19createLegendMarkersEP7QLegend'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QAreaSeriesPrivate19createLegendMarkersEP7QLegend')
+    address = self.uglySide.call(ritual, self._addressOf(legend))
     from . import QLegendMarker
     return QList[QLegendMarker]._cuteOwning(address)
 

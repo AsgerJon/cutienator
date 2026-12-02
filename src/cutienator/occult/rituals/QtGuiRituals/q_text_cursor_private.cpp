@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/private/qtextcursor_p.h, Qt 6.12.0. Changes made here
 //  are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -340,4 +342,46 @@ void ritual_set_18QTextCursorPrivate7changed(
     QTextCursorPrivate *self,
     uint value) {
   self->changed = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QTextCursorPrivate *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QTextCursorPrivate *> *ritual_qset_make_QTextCursorPrivate_ptr() {
+  return new QSet<QTextCursorPrivate *>();
+}
+
+//  void QSet<QTextCursorPrivate *>::insert(const QTextCursorPrivate *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QTextCursorPrivate_ptr(
+    QSet<QTextCursorPrivate *> *self,
+    QTextCursorPrivate *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QTextCursorPrivate *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QTextCursorPrivate_ptr(
+    const QSet<QTextCursorPrivate *> *self) {
+  return self->size();
+}
+
+//  const QTextCursorPrivate * &QSet<QTextCursorPrivate
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QTextCursorPrivate *ritual_qset_at_QTextCursorPrivate_ptr(
+    const QSet<QTextCursorPrivate *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QTextCursorPrivate *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QTextCursorPrivate_ptr(
+    QSet<QTextCursorPrivate *> *self) {
+  delete self;
 }

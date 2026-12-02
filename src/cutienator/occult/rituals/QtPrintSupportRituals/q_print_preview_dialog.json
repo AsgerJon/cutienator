@@ -38,6 +38,7 @@
     "ritual_take_QPrintPreviewDialog": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPrintPreviewDialog": ["address"],
     "ritual_own_ZN19QPrintPreviewDialog10setVisibleEb": [
       "nothing", "address", "bool"
     ],

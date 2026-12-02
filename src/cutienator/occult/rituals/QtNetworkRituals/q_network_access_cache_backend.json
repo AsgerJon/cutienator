@@ -22,6 +22,7 @@
     "ritual_take_QNetworkAccessCacheBackend": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QNetworkAccessCacheBackend": ["address"],
     "ritual_own_ZN26QNetworkAccessCacheBackend4openEv": [
       "nothing", "address"
     ],

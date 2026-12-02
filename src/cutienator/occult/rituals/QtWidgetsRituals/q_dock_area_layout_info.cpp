@@ -1265,6 +1265,348 @@ inline void QDockAreaLayoutInfo::setCurrentTabId(quintptr id)
     }
 }
 #endif  // QT_CONFIG(tabbar)
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 892, as local:qdockarealayout.cpp:separatorMoveHelper
+static int separatorMoveHelper(QList<QLayoutStruct> &list, int index, int delta, int sep)
+{
+    // adjust sizes
+    int pos = -1;
+    for (int i = 0; i < list.size(); ++i) {
+        const QLayoutStruct &ls = list.at(i);
+        if (!ls.empty) {
+            pos = ls.pos;
+            break;
+        }
+    }
+    if (pos == -1)
+        return 0;
+
+    if (delta > 0) {
+        int growlimit = 0;
+        for (int i = 0; i<=index; ++i) {
+            const QLayoutStruct &ls = list.at(i);
+            if (ls.empty)
+                continue;
+            if (ls.maximumSize == QLAYOUTSIZE_MAX) {
+                growlimit = QLAYOUTSIZE_MAX;
+                break;
+            }
+            growlimit += ls.maximumSize - ls.size;
+        }
+        if (delta > growlimit)
+            delta = growlimit;
+
+        int d = 0;
+        for (int i = index + 1; d < delta && i < list.size(); ++i)
+            d += shrink(list[i], delta - d);
+        delta = d;
+        d = 0;
+        for (int i = index; d < delta && i >= 0; --i)
+            d += grow(list[i], delta - d);
+    } else if (delta < 0) {
+        int growlimit = 0;
+        for (int i = index + 1; i < list.size(); ++i) {
+            const QLayoutStruct &ls = list.at(i);
+            if (ls.empty)
+                continue;
+            if (ls.maximumSize == QLAYOUTSIZE_MAX) {
+                growlimit = QLAYOUTSIZE_MAX;
+                break;
+            }
+            growlimit += ls.maximumSize - ls.size;
+        }
+        if (-delta > growlimit)
+            delta = -growlimit;
+
+        int d = 0;
+        for (int i = index; d < -delta && i >= 0; --i)
+            d += shrink(list[i], -delta - d);
+        delta = -d;
+        d = 0;
+        for (int i = index + 1; d < -delta && i < list.size(); ++i)
+            d += grow(list[i], -delta - d);
+    }
+
+    // adjust positions
+    bool first = true;
+    for (int i = 0; i < list.size(); ++i) {
+        QLayoutStruct &ls = list[i];
+        if (ls.empty) {
+            ls.pos = pos + (first ? 0 : sep);
+            continue;
+        }
+        if (!first)
+            pos += sep;
+        ls.pos = pos;
+        pos += ls.size;
+        first = false;
+    }
+
+    return delta;
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 80, as _ZN19QDockAreaLayoutItemC1ERKS_
+inline QDockAreaLayoutItem::QDockAreaLayoutItem(const QDockAreaLayoutItem &other)
+    : widgetItem(other.widgetItem), subinfo(nullptr), placeHolderItem(nullptr), pos(other.pos),
+        size(other.size), flags(other.flags)
+{
+    if (other.subinfo != nullptr)
+        subinfo = new QDockAreaLayoutInfo(*other.subinfo);
+    else if (other.placeHolderItem != nullptr)
+        placeHolderItem = new QPlaceHolderItem(*other.placeHolderItem);
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 162, as _ZN19QDockAreaLayoutItemaSERKS_
+inline QDockAreaLayoutItem
+    &QDockAreaLayoutItem::operator = (const QDockAreaLayoutItem &other)
+{
+    if (this == &other)
+        return *this;
+
+    widgetItem = other.widgetItem;
+    delete subinfo;
+    if (other.subinfo == nullptr)
+        subinfo = nullptr;
+    else
+        subinfo = new QDockAreaLayoutInfo(*other.subinfo);
+
+    delete placeHolderItem;
+    if (other.placeHolderItem == nullptr)
+        placeHolderItem = nullptr;
+    else
+        placeHolderItem = new QPlaceHolderItem(*other.placeHolderItem);
+
+    pos = other.pos;
+    size = other.size;
+    flags = other.flags;
+
+    return *this;
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 65, as _ZN19QDockAreaLayoutItemC1EP11QLayoutItem
+inline QDockAreaLayoutItem::QDockAreaLayoutItem(QLayoutItem *_widgetItem)
+    : widgetItem(_widgetItem), subinfo(nullptr), placeHolderItem(nullptr), pos(0), size(-1), flags(NoFlags)
+{
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1064, as _ZN19QDockAreaLayoutInfo4plugERK5QListIiE
+inline QLayoutItem *QDockAreaLayoutInfo::plug(const QList<int> &path)
+{
+    Q_ASSERT(!path.isEmpty());
+
+    int index = path.first();
+    if (index < 0)
+        index = -index - 1;
+
+    if (path.size() > 1) {
+        QDockAreaLayoutItem &item = item_list[index];
+        Q_ASSERT(item.subinfo != nullptr);
+        return item.subinfo->plug(path.mid(1));
+    }
+
+    QDockAreaLayoutItem &item = item_list[index];
+
+    Q_ASSERT(item.widgetItem != nullptr);
+    Q_ASSERT(item.flags & QDockAreaLayoutItem::GapItem);
+    item.flags &= ~QDockAreaLayoutItem::GapItem;
+    return item.widgetItem;
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1086, as _ZN19QDockAreaLayoutInfo6unplugERK5QListIiE
+inline QLayoutItem *QDockAreaLayoutInfo::unplug(const QList<int> &path)
+{
+    Q_ASSERT(!path.isEmpty());
+
+    const int index = path.first();
+    if (path.size() > 1) {
+        QDockAreaLayoutItem &item = item_list[index];
+        Q_ASSERT(item.subinfo != nullptr);
+        return item.subinfo->unplug(path.mid(1));
+    }
+
+    QDockAreaLayoutItem &item = item_list[index];
+    int prev = this->prev(index);
+    int next = this->next(index);
+
+    Q_ASSERT(!(item.flags & QDockAreaLayoutItem::GapItem));
+    item.flags |= QDockAreaLayoutItem::GapItem;
+
+#if QT_CONFIG(tabbar)
+    if (tabbed) {
+    } else
+#endif
+    {
+        if (prev != -1 && !(item_list.at(prev).flags & QDockAreaLayoutItem::GapItem)) {
+            item.pos -= *sep;
+            item.size += *sep;
+        }
+        if (next != -1 && !(item_list.at(next).flags & QDockAreaLayoutItem::GapItem))
+            item.size += *sep;
+    }
+
+    return item.widgetItem;
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1040, as _ZN19QDockAreaLayoutInfo6removeERK5QListIiE
+inline void QDockAreaLayoutInfo::remove(const QList<int> &path)
+{
+    Q_ASSERT(!path.isEmpty());
+
+    if (path.size() > 1) {
+        const int index = path.first();
+        QDockAreaLayoutItem &item = item_list[index];
+        Q_ASSERT(item.subinfo != nullptr);
+        item.subinfo->remove(path.mid(1));
+        unnest(index);
+    } else {
+        int index = path.first();
+        item_list.removeAt(index);
+    }
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1056, as _ZN19QDockAreaLayoutInfo6removeEP7QWidget
+inline void QDockAreaLayoutInfo::remove(QWidget *widget)
+{
+    const QList<int> path = indexOf(widget);
+    if (path.isEmpty())
+        return;
+    remove(path);
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1014, as _ZN19QDockAreaLayoutInfo6unnestEi
+inline void QDockAreaLayoutInfo::unnest(int index)
+{
+    QDockAreaLayoutItem &item = item_list[index];
+    if (item.subinfo == nullptr)
+        return;
+    if (item.subinfo->item_list.size() > 1)
+        return;
+
+    if (item.subinfo->item_list.size() == 0) {
+        item_list.removeAt(index);
+    } else if (item.subinfo->item_list.size() == 1) {
+        QDockAreaLayoutItem &child = item.subinfo->item_list.first();
+        if (child.widgetItem != nullptr) {
+            item.widgetItem = child.widgetItem;
+            delete item.subinfo;
+            item.subinfo = nullptr;
+        } else if (child.subinfo != nullptr) {
+            QDockAreaLayoutInfo *tmp = item.subinfo;
+            item.subinfo = child.subinfo;
+            child.subinfo = nullptr;
+            tmp->item_list.clear();
+            delete tmp;
+        }
+    }
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1758, as _ZN19QDockAreaLayoutInfo5splitEiN2Qt11OrientationEP11QLayoutItem
+inline void QDockAreaLayoutInfo::split(int index, Qt::Orientation orientation,
+                                       QLayoutItem *dockWidgetItem)
+{
+    if (orientation == o) {
+        item_list.insert(index + 1, QDockAreaLayoutItem(dockWidgetItem));
+    } else {
+#if !QT_CONFIG(tabbar)
+        const int tabBarShape = 0;
+#endif
+        QDockAreaLayoutInfo *new_info
+            = new QDockAreaLayoutInfo(sep, dockPos, orientation, tabBarShape, mainWindow);
+        item_list[index].subinfo = new_info;
+        new_info->item_list.append(QDockAreaLayoutItem(item_list.at(index).widgetItem));
+        item_list[index].widgetItem = nullptr;
+        new_info->item_list.append(QDockAreaLayoutItem(dockWidgetItem));
+    }
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1776, as _ZN19QDockAreaLayoutInfo4itemERK5QListIiE
+inline QDockAreaLayoutItem &QDockAreaLayoutInfo::item(const QList<int> &path)
+{
+    Q_ASSERT(!path.isEmpty());
+    const int index = path.first();
+    if (path.size() > 1) {
+        const QDockAreaLayoutItem &item = item_list[index];
+        Q_ASSERT(item.subinfo != nullptr);
+        return item.subinfo->item(path.mid(1));
+    }
+    return item_list[index];
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1337, as _ZN19QDockAreaLayoutInfo4infoERK5QListIiE
+inline QDockAreaLayoutInfo *QDockAreaLayoutInfo::info(const QList<int> &path)
+{
+    int index = path.first();
+    if (index < 0)
+        index = -index - 1;
+    if (index >= item_list.size())
+        return this;
+    if (path.size() == 1 || item_list[index].subinfo == nullptr)
+        return this;
+    return item_list[index].subinfo->info(path.mid(1));
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1534, as _ZN19QDockAreaLayoutInfo14takeWidgetItemEP7QWidget
+inline std::unique_ptr<QLayoutItem> QDockAreaLayoutInfo::takeWidgetItem(QWidget *widget)
+{
+    std::unique_ptr<QLayoutItem> widgetItem;
+    if (const auto path = indexOf(widget); !path.isEmpty())
+        widgetItem.reset(item(path).widgetItem);
+    return widgetItem;
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1854, as _ZN19QDockAreaLayoutInfo20deleteAllLayoutItemsEv
+inline void QDockAreaLayoutInfo::deleteAllLayoutItems()
+{
+    for (int i = 0; i < item_list.size(); ++i) {
+        QDockAreaLayoutItem &item= item_list[i];
+        if (item.subinfo) {
+            item.subinfo->deleteAllLayoutItems();
+        } else {
+            delete item.widgetItem;
+            item.widgetItem = nullptr;
+        }
+    }
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 2304, as _ZN19QDockAreaLayoutInfo14setTabBarShapeEi
+#if QT_CONFIG(tabbar)
+inline void QDockAreaLayoutInfo::setTabBarShape(int shape)
+{
+    if (shape == tabBarShape)
+        return;
+    tabBarShape = shape;
+    if (tabBar != nullptr)
+        tabBar->setShape(static_cast<QTabBar::Shape>(shape));
+
+    for (int i = 0; i < item_list.size(); ++i) {
+        QDockAreaLayoutItem &item = item_list[i];
+        if (item.subinfo != nullptr)
+            item.subinfo->setTabBarShape(shape);
+    }
+}
+#endif  // QT_CONFIG(tabbar)
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 2407, as _ZNK19QDockAreaLayoutInfo19tabIndexToListIndexEi
+#if QT_CONFIG(tabbar)
+inline int QDockAreaLayoutInfo::tabIndexToListIndex(int tabIndex) const
+{
+    Q_ASSERT(tabbed && tabBar);
+    quintptr data = qvariant_cast<quintptr>(tabBar->tabData(tabIndex));
+    for (int i = 0; i < item_list.size(); ++i) {
+        if (tabId(item_list.at(i)) == data)
+            return i;
+    }
+    return -1;
+}
+#endif  // QT_CONFIG(tabbar)
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 2418, as _ZN19QDockAreaLayoutInfo7moveTabEii
+#if QT_CONFIG(tabbar)
+inline void QDockAreaLayoutInfo::moveTab(int from, int to)
+{
+    item_list.move(tabIndexToListIndex(from), tabIndexToListIndex(to));
+}
+#endif  // QT_CONFIG(tabbar)
 //  -----------------------------------------------------------------------
 
 //  QDockAreaLayoutInfo::QDockAreaLayoutInfo()

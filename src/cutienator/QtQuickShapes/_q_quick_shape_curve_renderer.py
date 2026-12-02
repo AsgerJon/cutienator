@@ -965,8 +965,8 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
   #  QQuickShapeCurveRenderer is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QQuickItem',)
 
-  #  A C++ QQuickShapeCurveRenderer Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickShapeCurveRenderer Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickShapeCurveRenderer'
 
@@ -1450,9 +1450,15 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
     #  void QQuickShapeCurveRenderer::setStrokeStyle(int index,
     #      QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
     #      QList<qreal> &dashPattern)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN24QQuickShapeCurveRenderer14setStrokeStyleEiN15QQuickShap'
-        'ePath11StrokeStyleEdRK5QListIdE',
+        'ePath11StrokeStyleEdRK5QListIdE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QQuickShapeCurveRenderer14setStrokeStyleEiN15QQui'
+          'ckShapePath11StrokeStyleEdRK5QListIdE')
+    self.uglySide.call(
+        ritual,
         index, strokeStyle.value, dashOffset, self._valueOf(dashPattern),
     )
 

@@ -151,8 +151,8 @@ class ChartDateTimeAxisY(VerticalAxis):
   #  ChartDateTimeAxisY is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QDateTimeAxis',)
 
-  #  A C++ ChartDateTimeAxisY Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ ChartDateTimeAxisY Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_ChartDateTimeAxisY'
 
@@ -256,9 +256,10 @@ class ChartDateTimeAxisY(VerticalAxis):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<qreal> ChartDateTimeAxisY::calculateLayout() const
-    address = self.uglySide.call(
-        'ritual_ZNK18ChartDateTimeAxisY15calculateLayoutEv',
-    )
+    ritual = 'ritual_ZNK18ChartDateTimeAxisY15calculateLayoutEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK18ChartDateTimeAxisY15calculateLayoutEv'
+    address = self.uglySide.call(ritual)
     return QList[float]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

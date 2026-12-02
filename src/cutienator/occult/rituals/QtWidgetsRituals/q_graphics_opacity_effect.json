@@ -43,6 +43,7 @@
     "ritual_take_QGraphicsOpacityEffect": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGraphicsOpacityEffect": ["address"],
     "ritual_own_ZN22QGraphicsOpacityEffect4drawEP8QPainter": [
       "nothing", "address", "address"
     ]

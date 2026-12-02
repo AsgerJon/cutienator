@@ -60,6 +60,7 @@
       "long long", "address", "chars", "long long"
     ],
     "ritual_take_QQnxNativeIo": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQnxNativeIo": ["address"],
     "ritual_own_ZNK12QQnxNativeIo12isSequentialEv": ["bool", "address"],
     "ritual_own_ZNK12QQnxNativeIo14bytesAvailableEv": [
       "long long", "address"

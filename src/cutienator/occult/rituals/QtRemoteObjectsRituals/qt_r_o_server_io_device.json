@@ -20,6 +20,7 @@
     "ritual_take_QtROServerIoDevice": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtROServerIoDevice": ["address"],
     "ritual_own_ZNK18QtROServerIoDevice10deviceTypeEv": ["text", "address"]
   }
 }

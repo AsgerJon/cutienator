@@ -85,6 +85,15 @@
     ],
     "ritual_set_18QQuickStackElement17qmlCallingContext": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_qset_make_QQuickStackElement_ptr": ["address"],
+    "ritual_qset_add_QQuickStackElement_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QQuickStackElement_ptr": ["long long", "address"],
+    "ritual_qset_at_QQuickStackElement_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QQuickStackElement_ptr": ["nothing", "address"]
   }
 }

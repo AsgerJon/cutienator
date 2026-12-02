@@ -82,6 +82,7 @@
     "ritual_take_QDeclarativeCategory": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeCategory": ["address"],
     "ritual_own_ZN20QDeclarativeCategory10classBeginEv": [
       "nothing", "address"
     ],

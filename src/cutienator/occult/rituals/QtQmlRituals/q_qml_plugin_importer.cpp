@@ -9,6 +9,28 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qtyperevision.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQml/private/qqmlimport_p.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qdir.h>
+#include <QtQml/qqmlfile.h>
+#include <QtCore/qfileinfo.h>
+#include <QtCore/qpluginloader.h>
+#include <QtCore/qloggingcategory.h>
+#include <QtQml/qqmlextensioninterface.h>
+#include <QtQml/qqmlextensionplugin.h>
+#include <QtQml/private/qqmlextensionplugin_p.h>
+#include <QtQml/private/qqmlglobal_p.h>
+#include <QtQml/private/qqmltypenamecache_p.h>
+#include <QtQml/private/qqmlengine_p.h>
+#include <QtQml/private/qqmltypemodule_p.h>
+#include <QtQml/private/qqmltypeloaderqmldircontent_p.h>
+#include <QtQml/private/qqmlpluginimporter_p.h>
+#include <QtCore/qjsonobject.h>
+#include <QtCore/qjsonarray.h>
+#include <QtQml/private/qqmltype_p_p.h>
+#include <QtQml/private/qqmlimportresolver_p.h>
+#include <algorithm>
+#include <functional>
 #include <QtQml/private/qqmlpluginimporter_p.h>
 #include <QtQml/private/qqmlimport_p.h>
 #include <QtQml/private/qqmlextensionplugin_p.h>
@@ -30,6 +52,8 @@
 //      GPL-3.0-only
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
+
+using namespace Qt::Literals::StringLiterals;
 
 //  from ../qtdeclarative/src/qml/qml/qqmlpluginimporter.cpp, line 22, as local:qqmlpluginimporter.cpp:QmlPlugin
 struct QmlPlugin
@@ -180,6 +204,200 @@ inline QString QQmlPluginImporter::truncateToDirectory(const QString &qmldirFile
 {
     const int slash = qmldirFilePath.lastIndexOf(u'/');
     return slash > 0 ? qmldirFilePath.left(slash) : qmldirFilePath;
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmlimport.cpp, line 35, as local:qqmlimport.cpp:QmlImportCategoryHolder
+DEFINE_BOOL_CONFIG_OPTION(qmlImportTrace, QML_IMPORT_TRACE)
+
+class QmlImportCategoryHolder
+{
+    Q_DISABLE_COPY_MOVE(QmlImportCategoryHolder);
+public:
+
+    QmlImportCategoryHolder() : m_category("qt.qml.import")
+    {
+        // We have to explicitly setEnabled() here because for categories that start with
+        // "qt." it won't accept QtDebugMsg as argument. Debug messages are off by default
+        // for all Qt logging categories.
+        if (qmlImportTrace())
+            m_category.setEnabled(QtDebugMsg, true);
+    }
+
+    ~QmlImportCategoryHolder() = default;
+
+    const QLoggingCategory &category() const { return m_category; }
+
+private:
+    QLoggingCategory m_category;
+};
+
+//  from ../qtdeclarative/src/qml/qml/qqmlpluginimporter.cpp, line 103, as local:qqmlpluginimporter.cpp:VersionedURI
+struct VersionedURI
+{
+    QString id;
+    QTypeRevision version;
+};
+
+//  from ../qtdeclarative/src/qml/qml/qqmlpluginimporter.cpp, line 176, as local:qqmlpluginimporter.cpp:versionUriList
+static QStringList versionUriList(const VersionedURI &uri)
+{
+    QStringList result;
+    for (int mode = QQmlImports::FullyVersioned; mode <= QQmlImports::Unversioned; ++mode) {
+        int index = uri.id.size();
+        do {
+            QString versionUri = uri.id;
+            versionUri.insert(
+                    index,
+                    QQmlImports::versionString(uri.version, QQmlImports::ImportVersion(mode)));
+            result += versionUri;
+
+            index = uri.id.lastIndexOf(u'.', index - 1);
+        } while (index > 0 && mode != QQmlImports::Unversioned);
+    }
+    return result;
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmlpluginimporter.cpp, line 199, as local:qqmlpluginimporter.cpp:staticQmlPluginsMatchingURI
+static QList<StaticPluginMapping> staticQmlPluginsMatchingURI(const VersionedURI &uri)
+{
+    static const auto qmlPlugins = staticQmlPlugins();
+
+    // Since plugin metadata URIs can be anything from
+    // fully versioned to unversioned, we need to compare with differnt version strings.
+    // If a module has several plugins, they must all have the same version. Start by
+    // populating pluginPairs with relevant plugins to cut the list short early on:
+    const QStringList versionedURIs = versionUriList(uri);
+    QList<StaticPluginMapping> matches;
+    std::copy_if(qmlPlugins.begin(), qmlPlugins.end(), std::back_inserter(matches),
+                 [&](const auto &pluginMapping) {
+                     return versionedURIs.contains(pluginMapping.metadataURI);
+                 });
+    return matches;
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmlimport.cpp, line 59, as _Z11lcQmlImportv
+inline const QLoggingCategory &lcQmlImport()
+{
+    static const QmlImportCategoryHolder holder;
+    return holder.category();
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmlpluginimporter.cpp, line 479, as _ZN18QQmlPluginImporter13resolvePluginERK7QStringS2_
+#if defined(Q_OS_LINUX)
+inline QString QQmlPluginImporter::resolvePlugin(const QString &qmldirPluginPath, const QString &baseName)
+{
+#if defined(Q_OS_WIN)
+    static const QString prefix;
+    static const QStringList suffixes = {
+    # ifdef QT_DEBUG
+        QLatin1String("d.dll"), // try a qmake-style debug build first
+        QLatin1String(".dll")
+    #else
+        QLatin1String(".dll"),
+        QLatin1String("d.dll") // try a qmake-style debug build after
+    # endif
+    };
+#elif defined(Q_OS_DARWIN)
+    static const QString prefix = QLatin1String("lib");
+    static const QStringList suffixes = {
+    # ifdef QT_DEBUG
+        QLatin1String("_debug.dylib"), // try a qmake-style debug build first
+        QLatin1String(".dylib"),
+    # else
+        QLatin1String(".dylib"),
+        QLatin1String("_debug.dylib"), // try a qmake-style debug build after
+    # endif
+        QLatin1String(".so"),
+        QLatin1String(".bundle")
+    };
+#else  // Unix
+    static const QString prefix = QLatin1String("lib");
+    static const QStringList suffixes = {
+    # if defined(Q_OS_ANDROID)
+        QStringLiteral(LIBS_SUFFIX),
+    # endif
+        QLatin1String(".so")
+    };
+#endif
+
+    QStringList searchPaths = typeLoader->pluginPathList();
+    bool qmldirPluginPathIsRelative = QDir::isRelativePath(qmldirPluginPath);
+    if (!qmldirPluginPathIsRelative)
+        searchPaths.prepend(qmldirPluginPath);
+
+    for (const QString &pluginPath : std::as_const(searchPaths)) {
+        QString resolvedBasePath;
+        if (pluginPath == QLatin1String(".")) {
+            if (qmldirPluginPathIsRelative && !qmldirPluginPath.isEmpty()
+                    && qmldirPluginPath != QLatin1String(".")) {
+                resolvedBasePath = QDir::cleanPath(qmldirPath + u'/' + qmldirPluginPath);
+            } else {
+                resolvedBasePath = qmldirPath;
+            }
+        } else {
+            if (QDir::isRelativePath(pluginPath))
+                resolvedBasePath = QDir::cleanPath(qmldirPath + u'/' + pluginPath);
+            else
+                resolvedBasePath = pluginPath;
+        }
+
+        // hack for resources, should probably go away
+        if (resolvedBasePath.startsWith(u':'))
+            resolvedBasePath = QCoreApplication::applicationDirPath();
+
+        if (!resolvedBasePath.endsWith(u'/'))
+            resolvedBasePath += u'/';
+
+        QString resolvedPath = resolvedBasePath + prefix + baseName;
+        for (const QString &suffix : suffixes) {
+            QString cleanPath = typeLoader->cleanFilePath(resolvedPath + suffix);
+            if (!cleanPath.isEmpty())
+                return cleanPath;
+        }
+
+#if defined(Q_OS_ANDROID)
+        if (qmldirPath.size() > 25 && qmldirPath.at(0) == QLatin1Char(':')
+            && qmldirPath.at(1) == QLatin1Char('/')
+            && qmldirPath.startsWith(QStringLiteral(":/android_rcc_bundle/qml/"),
+                                     Qt::CaseInsensitive)) {
+            QString pluginName = qmldirPath.mid(21) + u'/' + baseName;
+            pluginName.replace(QLatin1Char('/'), QLatin1Char('_'));
+            QString bundledPath = resolvedBasePath + QLatin1String("lib") + pluginName;
+            for (const QString &suffix : suffixes) {
+                const QString absolutePath = typeLoader->cleanFilePath(bundledPath + suffix);
+                if (!absolutePath.isEmpty()) {
+                    qWarning("The implicit resolving of Qml plugin locations using the URI "
+                             "embedded in the filename has been deprecated. Please use the "
+                             "modern CMake API to create QML modules or set the name of "
+                             "QML plugin in qmldir file, that matches the name of plugin "
+                             "on file system. The correct plugin name is '%s'.",
+                             qPrintable(pluginName));
+                    return absolutePath;
+                }
+            }
+        }
+#endif
+    }
+
+    qCDebug(lcQmlImport) << "resolvePlugin" << "Could not resolve dynamic plugin with base name"
+                         << baseName << "in" << qmldirPath
+                         << " file does not exist";
+
+    return QString();
+}
+#endif  // defined(Q_OS_LINUX)
+
+//  from ../qtdeclarative/src/qml/qml/qqmlpluginimporter.cpp, line 291, as _ZN18QQmlPluginImporter14finalizePluginEP7QObjectRK7QString
+inline void QQmlPluginImporter::finalizePlugin(QObject *instance, const QString &pluginId) {
+    // The plugin's per-engine initialization does not need lock protection, as this function is
+    // only called from the engine specific loader thread and importDynamicPlugin as well as
+    // importStaticPlugin are the only places of access.
+
+    typeLoader->setPluginInitialized(pluginId);
+    if (auto *extensionIface = qobject_cast<QQmlExtensionInterface *>(instance))
+        typeLoader->initializeEngine(extensionIface, uri.toUtf8().constData());
+    else if (auto *engineIface = qobject_cast<QQmlEngineExtensionInterface *>(instance))
+        typeLoader->initializeEngine(engineIface, uri.toUtf8().constData());
 }
 //  -----------------------------------------------------------------------
 

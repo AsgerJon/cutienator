@@ -166,6 +166,12 @@
     "ritual_own_ZNK20QPlatformIntegration28createPlatformVulkanInstanceEP15QVulkanInstance": [
       "address", "address", "address"
     ],
-    "ritual_drop_QPlatformIntegration__QList_int": ["nothing", "address"]
+    "ritual_drop_QPlatformIntegration__QList_int": ["nothing", "address"],
+    "ritual_own_ZNK20QPlatformIntegration12possibleKeysEPK9QKeyEvent": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZNK20QPlatformIntegration10themeNamesEv": [
+      "address", "address"
+    ]
   }
 }

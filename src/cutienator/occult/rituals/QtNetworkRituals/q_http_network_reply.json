@@ -169,6 +169,7 @@
       "address", "address"
     ],
     "ritual_take_QHttpNetworkReply": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHttpNetworkReply": ["address"],
     "ritual_own_ZNK17QHttpNetworkReply3urlEv": ["address", "address"],
     "ritual_own_ZN17QHttpNetworkReply6setUrlERK4QUrl": [
       "nothing", "address", "address"

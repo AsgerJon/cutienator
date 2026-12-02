@@ -920,6 +920,7 @@
       "nothing", "address"
     ],
     "ritual_take_QQuickGraphsItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickGraphsItem": ["address"],
     "ritual_own_ZN16QQuickGraphsItem30handleAxisTitleChangedBySenderEP7QObject": [
       "nothing", "address", "address"
     ],
@@ -1876,6 +1877,7 @@
     ],
     "ritual_ZN16QQuickGraphsItem19gridLineTypeChangedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_own_ZNK16QQuickGraphsItem4axesEv": ["address", "address"]
   }
 }

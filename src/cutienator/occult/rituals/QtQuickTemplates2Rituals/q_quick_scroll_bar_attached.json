@@ -39,6 +39,7 @@
     "ritual_ZNK23QQuickScrollBarAttached6d_funcEv": ["address", "address"],
     "ritual_take_QQuickScrollBarAttached": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickScrollBarAttached": ["address"]
   }
 }

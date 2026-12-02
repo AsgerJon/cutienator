@@ -55,6 +55,7 @@
     "ritual_take_QEventDispatcherGlib": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QEventDispatcherGlib": ["address"],
     "ritual_own_ZN20QEventDispatcherGlib13processEventsE6QFlagsIN10QEventLoop17ProcessEventsFlagEE": [
       "bool", "address", "int"
     ],

@@ -728,9 +728,11 @@ class QOAuth1(QAbstractOAuth):
     if parameters is None:
       from ..QtCore import QVariant
       parameters = QMap[str, QVariant]()
+    ritual = 'ritual_ZN7QOAuth14headERK4QUrlRK4QMapI7QString8QVariantE'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN7QOAuth14headERK4QUrlRK4QMapI7QString8QVariantE'
     address = self.uglySide.call(
-        'ritual_ZN7QOAuth14headERK4QUrlRK4QMapI7QString8QVariantE',
-        self._valueOf(url), self._valueOf(parameters),
+        ritual, self._valueOf(url), self._valueOf(parameters),
     )
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
@@ -772,9 +774,11 @@ class QOAuth1(QAbstractOAuth):
     if parameters is None:
       from ..QtCore import QVariant
       parameters = QMap[str, QVariant]()
+    ritual = 'ritual_ZN7QOAuth13getERK4QUrlRK4QMapI7QString8QVariantE'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN7QOAuth13getERK4QUrlRK4QMapI7QString8QVariantE'
     address = self.uglySide.call(
-        'ritual_ZN7QOAuth13getERK4QUrlRK4QMapI7QString8QVariantE',
-        self._valueOf(url), self._valueOf(parameters),
+        ritual, self._valueOf(url), self._valueOf(parameters),
     )
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
@@ -816,9 +820,11 @@ class QOAuth1(QAbstractOAuth):
     if parameters is None:
       from ..QtCore import QVariant
       parameters = QMap[str, QVariant]()
+    ritual = 'ritual_ZN7QOAuth14postERK4QUrlRK4QMapI7QString8QVariantE'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN7QOAuth14postERK4QUrlRK4QMapI7QString8QVariantE'
     address = self.uglySide.call(
-        'ritual_ZN7QOAuth14postERK4QUrlRK4QMapI7QString8QVariantE',
-        self._valueOf(url), self._valueOf(parameters),
+        ritual, self._valueOf(url), self._valueOf(parameters),
     )
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
@@ -860,9 +866,11 @@ class QOAuth1(QAbstractOAuth):
     if parameters is None:
       from ..QtCore import QVariant
       parameters = QMap[str, QVariant]()
+    ritual = 'ritual_ZN7QOAuth13putERK4QUrlRK4QMapI7QString8QVariantE'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN7QOAuth13putERK4QUrlRK4QMapI7QString8QVariantE'
     address = self.uglySide.call(
-        'ritual_ZN7QOAuth13putERK4QUrlRK4QMapI7QString8QVariantE',
-        self._valueOf(url), self._valueOf(parameters),
+        ritual, self._valueOf(url), self._valueOf(parameters),
     )
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)
@@ -904,10 +912,15 @@ class QOAuth1(QAbstractOAuth):
     if parameters is None:
       from ..QtCore import QVariant
       parameters = QMap[str, QVariant]()
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN7QOAuth114deleteResourceERK4QUrlRK4QMapI7QString8QVariant'
-        'E',
-        self._valueOf(url), self._valueOf(parameters),
+        'E')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN7QOAuth114deleteResourceERK4QUrlRK4QMapI7QString8QV'
+          'ariantE')
+    address = self.uglySide.call(
+        ritual, self._valueOf(url), self._valueOf(parameters),
     )
     from ..QtNetwork import QNetworkReply
     return QNetworkReply._cuteAt(address)

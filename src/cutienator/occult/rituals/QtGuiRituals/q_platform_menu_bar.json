@@ -33,6 +33,7 @@
     ],
     "ritual_ZNK16QPlatformMenuBar10createMenuEv": ["address", "address"],
     "ritual_take_QPlatformMenuBar": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPlatformMenuBar": ["address"],
     "ritual_own_ZNK16QPlatformMenuBar12parentWindowEv": [
       "address", "address"
     ],

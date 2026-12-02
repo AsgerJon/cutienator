@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/6.12.0/QtCanvasPainter/private/qcrhicolorglyphcache_p.h,
 //  Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtCanvasPainter/QtCanvasPainter>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -100,4 +102,47 @@ void ritual_set_20QCRhiColorGlyphCache8GlyphKey5color(
     QCRhiColorGlyphCache::GlyphKey *self,
     QRgb value) {
   self->color = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QCRhiColorGlyphCache::GlyphKey>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QCRhiColorGlyphCache::GlyphKey> *ritual_qset_make_QCRhiColorGlyphCache__GlyphKey() {
+  return new QSet<QCRhiColorGlyphCache::GlyphKey>();
+}
+
+//  void QSet<QCRhiColorGlyphCache::GlyphKey>::insert(const
+//      QCRhiColorGlyphCache::GlyphKey &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QCRhiColorGlyphCache__GlyphKey(
+    QSet<QCRhiColorGlyphCache::GlyphKey> *self,
+    const QCRhiColorGlyphCache::GlyphKey *element) {
+  self->insert(*element);
+}
+
+//  qsizetype QSet<QCRhiColorGlyphCache::GlyphKey>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QCRhiColorGlyphCache__GlyphKey(
+    const QSet<QCRhiColorGlyphCache::GlyphKey> *self) {
+  return self->size();
+}
+
+//  const QCRhiColorGlyphCache::GlyphKey
+//      &QSet<QCRhiColorGlyphCache::GlyphKey>::const_iterator::operator*()
+//      const
+extern "C" Q_DECL_EXPORT
+QCRhiColorGlyphCache::GlyphKey *ritual_qset_at_QCRhiColorGlyphCache__GlyphKey(
+    const QSet<QCRhiColorGlyphCache::GlyphKey> *self,
+    long long index) {
+  return new QCRhiColorGlyphCache::GlyphKey(*std::next(self->cbegin(), index));
+}
+
+//  QSet<QCRhiColorGlyphCache::GlyphKey>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QCRhiColorGlyphCache__GlyphKey(
+    QSet<QCRhiColorGlyphCache::GlyphKey> *self) {
+  delete self;
 }

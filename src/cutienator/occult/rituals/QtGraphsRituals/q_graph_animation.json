@@ -38,6 +38,7 @@
     ],
     "ritual_ZN15QGraphAnimation16animatingChangedEv": ["nothing", "address"],
     "ritual_take_QGraphAnimation": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGraphAnimation": ["address"],
     "ritual_get_15QGraphAnimation11m_animating": ["int", "address"],
     "ritual_set_15QGraphAnimation11m_animating": [
       "nothing", "address", "int"

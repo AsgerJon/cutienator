@@ -30,6 +30,7 @@
     "ritual_take_Q3DInputHandlerPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Q3DInputHandlerPrivate": ["address"],
     "ritual_get_22Q3DInputHandlerPrivate5q_ptr": ["address", "address"],
     "ritual_set_22Q3DInputHandlerPrivate5q_ptr": [
       "nothing", "address", "address"

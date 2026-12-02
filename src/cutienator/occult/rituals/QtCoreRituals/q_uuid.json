@@ -70,6 +70,11 @@
     "ritual_get_5QUuid5data2": ["unsigned short", "address"],
     "ritual_set_5QUuid5data2": ["nothing", "address", "unsigned short"],
     "ritual_get_5QUuid5data3": ["unsigned short", "address"],
-    "ritual_set_5QUuid5data3": ["nothing", "address", "unsigned short"]
+    "ritual_set_5QUuid5data3": ["nothing", "address", "unsigned short"],
+    "ritual_qset_make_QUuid": ["address"],
+    "ritual_qset_add_QUuid": ["nothing", "address", "address"],
+    "ritual_qset_size_QUuid": ["long long", "address"],
+    "ritual_qset_at_QUuid": ["address", "address", "long long"],
+    "ritual_qset_drop_QUuid": ["nothing", "address"]
   }
 }

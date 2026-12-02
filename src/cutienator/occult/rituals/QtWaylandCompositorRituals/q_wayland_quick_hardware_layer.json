@@ -55,6 +55,7 @@
     "ritual_take_QWaylandQuickHardwareLayer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWaylandQuickHardwareLayer": ["address"],
     "ritual_own_ZN26QWaylandQuickHardwareLayer10classBeginEv": [
       "nothing", "address"
     ],

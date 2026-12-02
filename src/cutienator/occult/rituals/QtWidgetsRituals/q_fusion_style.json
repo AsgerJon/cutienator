@@ -88,6 +88,7 @@
     "ritual_ZNK12QFusionStyle14isHighContrastEv": ["bool", "address"],
     "ritual_ZNK12QFusionStyle11colorSchemeEv": ["int", "address"],
     "ritual_take_QFusionStyle": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QFusionStyle": ["address"],
     "ritual_own_ZNK12QFusionStyle15standardPaletteEv": [
       "address", "address"
     ],

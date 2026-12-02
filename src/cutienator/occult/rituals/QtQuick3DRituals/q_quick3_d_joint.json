@@ -30,6 +30,7 @@
     ],
     "ritual_ZN13QQuick3DJoint12markAllDirtyEv": ["nothing", "address"],
     "ritual_take_QQuick3DJoint": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DJoint": ["address"],
     "ritual_own_ZN13QQuick3DJoint17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],

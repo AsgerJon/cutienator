@@ -36,6 +36,7 @@
     ],
     "ritual_take_Qt3DInput_QKeyEvent": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DInput_QKeyEvent": ["address"]
   }
 }

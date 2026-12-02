@@ -20,7 +20,7 @@ its work to, one kind of work each.
   'TypeExpert'.
 - The rest, one job each: 'ConditionExpert' finds the '#if' lines,
   'SpellingExpert' writes names in full, 'ProbeExpert' asks the
-  compiler, 'CuteClassExpert' writes the C++ class of ours through which
+  compiler, 'CuteClassExpert' writes the Cute++ class through which
   Python takes functions over, 'FieldExpert' writes the rituals that
   read and write the data members, and 'RitualFileExpert' writes the text
   of the ritual file and of the sigil file.

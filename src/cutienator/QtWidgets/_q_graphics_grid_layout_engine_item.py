@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
-from ..QtGui import QGridLayoutItem, QLayoutPolicy
+from ..QtGui import LayoutSide, QGridLayoutItem, QLayoutPolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -61,19 +61,16 @@ class QGraphicsGridLayoutEngineItem(QGridLayoutItem):
   -----------
 
   Every function of Qt's QGraphicsGridLayoutEngineItem that has a ritual and
-  that Python can call so far, 7 names in all: 'sizePolicy', 'sizeHint',
-  'setGeometry', 'hasDynamicConstraint', 'dynamicConstraintOrientation',
-  'isEmpty', 'layoutItem'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QGraphicsGridLayoutEngineItem that
-  Python can read are attributes, 1 in all: 'q_layoutItem'; see the section
-  'NAMESPACE'.
+  that Python can call so far, 8 names in all: 'sizePolicy', 'controlTypes',
+  'sizeHint', 'setGeometry', 'hasDynamicConstraint',
+  'dynamicConstraintOrientation', 'isEmpty', 'layoutItem'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGraphicsGridLayoutEngineItem that Python can read are attributes, 1 in
+  all: 'q_layoutItem'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QLayoutPolicy::ControlTypes
-    QGraphicsGridLayoutEngineItem::controlTypes(LayoutSide a0) const': names
-    the enum 'LayoutSide', whose class cannot be named here.
   - Qt's 'QGraphicsGridLayoutEngineItem::~QGraphicsGridLayoutEngineItem()':
     the destructor: Python removes its C++ QGraphicsGridLayoutEngineItem by
     it, and has no other use for it.
@@ -104,9 +101,9 @@ class QGraphicsGridLayoutEngineItem(QGridLayoutItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsGridLayoutEngineItem'
 
-  #  A C++ QGraphicsGridLayoutEngineItem Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QGraphicsGridLayoutEngineItem Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGraphicsGridLayoutEngineItem'
 
   #  Qt's '~QGraphicsGridLayoutEngineItem()'. Naming it makes this a value
@@ -181,6 +178,38 @@ class QGraphicsGridLayoutEngineItem(QGridLayoutItem):
     return QLayoutPolicy.Policy(self.uglySide.call(
         ritual, orientation.value,
     ))
+
+  @overload(LayoutSide)
+  def controlTypes(self, a0: LayoutSide) -> QLayoutPolicy.ControlTypes:
+    """
+    Calls Qt's 'QLayoutPolicy::ControlTypes
+    QGraphicsGridLayoutEngineItem::controlTypes(LayoutSide a0) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsgridlayoutengineitem.html#controlTypes
+
+    Parameters
+    ----------
+
+    a0 : LayoutSide
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QLayoutPolicy.ControlTypes
+      The value standing for the combination Qt gave back.
+    """
+    #  QLayoutPolicy::ControlTypes
+    #      QGraphicsGridLayoutEngineItem::controlTypes(LayoutSide a0) const
+    ritual = (
+        'ritual_ZNK29QGraphicsGridLayoutEngineItem12controlTypesE10LayoutSi'
+        'de')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK29QGraphicsGridLayoutEngineItem12controlTypesE10La'
+          'youtSide')
+    return QLayoutPolicy.ControlTypes(self.uglySide.call(ritual, a0.value))
 
   @overload(Qt.SizeHint, QSizeF)
   def sizeHint(self, which: Qt.SizeHint, constraint: QSizeF) -> QSizeF:

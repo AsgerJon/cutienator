@@ -73,6 +73,20 @@ inline void QQmlDelegateModelGroupPrivate::createdPackage(int index, QQuickPacka
     for (GroupEmitterListIt it = emitters.begin(), end = emitters.end(); it != end; ++it)
         it->createdPackage(index, package);
 }
+
+//  from ../qtdeclarative/src/qmlmodels/qqmldelegatemodel.cpp, line 3000, as _ZN29QQmlDelegateModelGroupPrivate11initPackageEiP13QQuickPackage
+inline void QQmlDelegateModelGroupPrivate::initPackage(int index, QQuickPackage *package)
+{
+    for (GroupEmitterListIt it = emitters.begin(), end = emitters.end(); it != end; ++it)
+        it->initPackage(index, package);
+}
+
+//  from ../qtdeclarative/src/qmlmodels/qqmldelegatemodel.cpp, line 3006, as _ZN29QQmlDelegateModelGroupPrivate17destroyingPackageEP13QQuickPackage
+inline void QQmlDelegateModelGroupPrivate::destroyingPackage(QQuickPackage *package)
+{
+    for (GroupEmitterListIt it = emitters.begin(), end = emitters.end(); it != end; ++it)
+        it->destroyingPackage(package);
+}
 //  -----------------------------------------------------------------------
 
 //  QQmlDelegateModelGroup *QQmlDelegateModelGroupPrivate::q_func()

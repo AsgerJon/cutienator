@@ -519,10 +519,11 @@ class RitualTester:
     #  handing a Python function over, those of a list or a map, the one
     #  removing a held value Python got, and the one running just the
     #  class's own function, which is named after that function.
-    apart = ('cast', 'take', 'own', 'list', 'map', 'drop')
+    apart = ('cast', 'take', 'own', 'list', 'map', 'drop',
+             'method list')
     for ritual in written:
       name, kind = ritual['ritualName'], ritual['kind']
-      if kind in ('cast', 'take', 'list', 'map', 'drop'):
+      if kind in ('cast', 'take', 'list', 'map', 'drop', 'method list'):
         continue
       start = len('ritual_own') if kind == 'own' else len('ritual')
       if name[start:] not in compilerNames:

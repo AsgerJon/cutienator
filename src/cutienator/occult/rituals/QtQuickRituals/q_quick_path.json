@@ -122,6 +122,7 @@
     ],
     "ritual_cast_QQuickPath_QQmlParserStatus": ["address", "address"],
     "ritual_take_QQuickPath": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickPath": ["address"],
     "ritual_own_ZN10QQuickPath17componentCompleteEv": ["nothing", "address"],
     "ritual_own_ZN10QQuickPath10classBeginEv": ["nothing", "address"],
     "ritual_drop_QQuickPath__QQmlListProperty_QQuickPathElement": [

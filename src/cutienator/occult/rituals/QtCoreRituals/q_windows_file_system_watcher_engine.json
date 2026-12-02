@@ -17,6 +17,7 @@
     "ritual_take_QWindowsFileSystemWatcherEngine": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWindowsFileSystemWatcherEngine": ["address"],
     "ritual_get_31QWindowsFileSystemWatcherEngine7threads": [
       "address", "address"
     ],
@@ -28,6 +29,12 @@
     ],
     "ritual_set_31QWindowsFileSystemWatcherEngine15m_driveListener": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN31QWindowsFileSystemWatcherEngine8addPathsERK5QListI7QStringEPS2_S5_": [
+      "address", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN31QWindowsFileSystemWatcherEngine11removePathsERK5QListI7QStringEPS2_S5_": [
+      "address", "address", "address", "address", "address"
     ]
   }
 }

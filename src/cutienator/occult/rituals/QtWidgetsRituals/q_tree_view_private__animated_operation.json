@@ -21,6 +21,7 @@
     "ritual_take_QTreeViewPrivate_AnimatedOperation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QTreeViewPrivate_AnimatedOperation": ["address"],
     "ritual_own_ZN16QTreeViewPrivate17AnimatedOperation18updateCurrentValueERK8QVariant": [
       "nothing", "address", "address"
     ],

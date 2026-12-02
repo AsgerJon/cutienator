@@ -21,6 +21,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QGeoSatelliteInfo
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,7 +57,7 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLocationUtils that has a ritual and that Python can
-  call so far, 27 names in all: 'isValidLat', 'isValidLong', 'clipLat',
+  call so far, 28 names in all: 'isValidLat', 'isValidLong', 'clipLat',
   'wrapLong', 'azimuthToCardinalDirection4', 'azimuthToCardinalDirection8',
   'azimuthToCardinalDirection16', 'wrapLongExt', 'mirrorAzimuthX',
   'mirrorAzimuthY', 'radians', 'degrees', 'earthMeanRadius',
@@ -64,8 +65,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
   'mapLeftLongitude', 'mapRightLongitude', 'split_double', 'metersPerPixel',
   'getNmeaSentenceType', 'getSatelliteSystem',
   'getSatelliteSystemBySatelliteId', 'getPosInfoFromNmea',
-  'hasValidNmeaChecksum', 'getNmeaTime', 'getNmeaLatLong'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'getSatInUseFromNmea', 'hasValidNmeaChecksum', 'getNmeaTime',
+  'getNmeaLatLong'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,10 +74,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
   - Qt's 'QNmeaSatelliteInfoSource::SatelliteInfoParseStatus
     QLocationUtils::getSatInfoFromNmea(QByteArrayView bv,
     QList<QGeoSatelliteInfo> &infos, QGeoSatelliteInfo::SatelliteSystem
-    &system)': names 'QList<QGeoSatelliteInfo>', which has no cute class yet.
-  - Qt's 'QGeoSatelliteInfo::SatelliteSystem
-    QLocationUtils::getSatInUseFromNmea(QByteArrayView bv, QList<int>
-    &pnrsInUse)': names 'QList<int>', which has no cute class yet.
+    &system)': names 'QGeoSatelliteInfo::SatelliteSystem', which has no cute
+    class yet.
   - Qt's 'QLocationUtils::~QLocationUtils()': the destructor: Python removes
     its C++ QLocationUtils by it, and has no other use for it.
 
@@ -93,8 +92,8 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
   - A function giving a QLocationUtils back gives a copy the ritual made for
     Python, in a new cute QLocationUtils.
   - Each name of Qt's QLocationUtils that has no cute function yet,
-    'getSatInUseFromNmea', 'getSatInfoFromNmea', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'getSatInfoFromNmea', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QLocationUtils, each a class in here as in
@@ -705,6 +704,50 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
     return given, hasFix.value
 
   @staticmethod
+  @overload(QByteArrayView, QList[int])
+  def getSatInUseFromNmea(
+      bv: QByteArrayView,
+      pnrsInUse: QList[int],
+  ) -> Tuple[QGeoSatelliteInfo.SatelliteSystem, QList[int]]:
+    """
+    Calls Qt's 'QGeoSatelliteInfo::SatelliteSystem
+    QLocationUtils::getSatInUseFromNmea(QByteArrayView bv, QList<int>
+    &pnrsInUse)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlocationutils.html#getSatInUseFromNmea
+
+    Parameters
+    ----------
+
+    bv : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    pnrsInUse : QList[int]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[QGeoSatelliteInfo.SatelliteSystem, QList[int]]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QGeoSatelliteInfo.SatelliteSystem(number)' gives. Then what Qt left in
+      'pnrsInUse'.
+    """
+    #  QGeoSatelliteInfo::SatelliteSystem
+    #      QLocationUtils::getSatInUseFromNmea(QByteArrayView bv, QList<int>
+    #      &pnrsInUse)
+    given = QGeoSatelliteInfo.SatelliteSystem(Rituals.call(
+        'ritual_ZN14QLocationUtils19getSatInUseFromNmeaE14QByteArrayViewR5Q'
+        'ListIiE',
+        CuteMixin._valueOf(bv), CuteMixin._valueOf(pnrsInUse),
+    ))
+    return given, pnrsInUse
+
+  @staticmethod
   @overload(QByteArrayView)
   def hasValidNmeaChecksum(bv: QByteArrayView) -> bool:
     """
@@ -914,25 +957,13 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def getSatInUseFromNmea(*__, **_) -> Never:
-    """
-    Qt's 'QGeoSatelliteInfo::SatelliteSystem
-    QLocationUtils::getSatInUseFromNmea(QByteArrayView bv, QList<int>
-    &pnrsInUse)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QLocationUtils.getSatInUseFromNmea' has no cute function yet. "
-        "Qt's 'QGeoSatelliteInfo::SatelliteSystem "
-        "QLocationUtils::getSatInUseFromNmea(QByteArrayView bv, QList<int> "
-        "&pnrsInUse)': names 'QList<int>', which has no cute class yet.")
-
-  @staticmethod
   def getSatInfoFromNmea(*__, **_) -> Never:
     """
     Qt's 'QNmeaSatelliteInfoSource::SatelliteInfoParseStatus
     QLocationUtils::getSatInfoFromNmea(QByteArrayView bv,
     QList<QGeoSatelliteInfo> &infos, QGeoSatelliteInfo::SatelliteSystem
-    &system)': names 'QList<QGeoSatelliteInfo>', which has no cute class yet.
+    &system)': names 'QGeoSatelliteInfo::SatelliteSystem', which has no cute
+    class yet.
     """
     raise NotImplementedError(
         "'QLocationUtils.getSatInfoFromNmea' has no cute function yet. Qt's "
@@ -940,4 +971,4 @@ class QLocationUtils(CuteMixin, metaclass=MetaCute):
         "QLocationUtils::getSatInfoFromNmea(QByteArrayView bv, "
         "QList<QGeoSatelliteInfo> &infos, "
         "QGeoSatelliteInfo::SatelliteSystem &system)': names "
-        "'QList<QGeoSatelliteInfo>', which has no cute class yet.")
+        "'QGeoSatelliteInfo::SatelliteSystem', which has no cute class yet.")

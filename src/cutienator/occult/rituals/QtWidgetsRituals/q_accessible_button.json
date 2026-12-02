@@ -28,6 +28,12 @@
     "ritual_own_ZNK17QAccessibleButton4roleEv": ["int", "address"],
     "ritual_own_ZN17QAccessibleButton8doActionERK7QString": [
       "nothing", "address", "text"
+    ],
+    "ritual_own_ZNK17QAccessibleButton11actionNamesEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK17QAccessibleButton20keyBindingsForActionERK7QString": [
+      "address", "address", "text"
     ]
   }
 }

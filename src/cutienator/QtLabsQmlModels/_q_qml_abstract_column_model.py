@@ -904,7 +904,7 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
   #  makes each a 'Signal'.
   __qt_signals__ = ('columnCountChanged', 'rowsChanged')
 
-  #  A C++ QQmlAbstractColumnModel Python makes is of a C++ class of ours, in
+  #  A C++ QQmlAbstractColumnModel Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlAbstractColumnModel'
@@ -1152,9 +1152,10 @@ class QQmlAbstractColumnModel(CuteMixin, metaclass=MetaCute):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> QQmlAbstractColumnModel::roleNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK23QQmlAbstractColumnModel9roleNamesEv',
-    )
+    ritual = 'ritual_ZNK23QQmlAbstractColumnModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK23QQmlAbstractColumnModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 

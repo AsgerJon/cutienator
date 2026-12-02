@@ -20,6 +20,7 @@
     "ritual_ZNK19QAmbientLightSensor7readingEv": ["address", "address"],
     "ritual_take_QAmbientLightSensor": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QAmbientLightSensor": ["address"]
   }
 }

@@ -61,7 +61,7 @@ class QQuickPath(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickPath that has a ritual and that Python can
-  call so far, 48 names in all: 'metaObject', 'tr', 'startX', 'setStartX',
+  call so far, 49 names in all: 'metaObject', 'tr', 'startX', 'setStartX',
   'hasStartX', 'startY', 'setStartY', 'hasStartY', 'isClosed', 'path',
   'setPath', 'attributes', 'attributeAt', 'pointAtPercent',
   'sequentialPointAt', 'invalidateSequentialHistory', 'scale', 'setScale',
@@ -73,8 +73,8 @@ class QQuickPath(QObject, QQmlParserStatus):
   'pathElements_append', 'pathElements_count', 'pathElements_clear',
   'pathElements_replace', 'pathElements_removeLast', 'doProcessPath',
   'interpolate', 'endpoint', 'createPointCache', 'forwardsPointAt',
-  'backwardsPointAt', 'd_func', 'createShapePath'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'backwardsPointAt', 'd_func', 'createPath', 'createShapePath'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,18 +87,8 @@ class QQuickPath(QObject, QQmlParserStatus):
     C++ QQuickPath.
   - Qt's 'QQmlListProperty<QQuickPathElement> QQuickPath::pathElements()':
     gives a type Python has no way to take yet.
-  - Qt's 'void QQuickPath::interpolate(QList<AttributePoint> &points, int
-    idx, const QString &name, qreal value)': names
-    'QList<QQuickPath::AttributePoint>', which has no cute class yet.
-  - Qt's 'void QQuickPath::endpoint(QList<AttributePoint> &attributePoints,
-    const QString &name)': names 'QList<QQuickPath::AttributePoint>', which
-    has no cute class yet.
   - Qt's 'const QQuickPathPrivate *QQuickPath::d_func() const': takes in
     Python what 'QQuickPathPrivate *QQuickPath::d_func()' takes.
-  - Qt's 'QPainterPath QQuickPath::createPath(const QPointF &startPoint,
-    const QPointF &endPoint, const QStringList &attributes, qreal
-    &pathLength, QList<AttributePoint> &attributePoints, bool *closed)':
-    names 'QList<QQuickPath::AttributePoint>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -118,7 +108,7 @@ class QQuickPath(QObject, QQmlParserStatus):
   - Qt tells when it has removed the C++ QQuickPath. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QQuickPath that has no cute function yet, 'createPath',
+  - Each name of Qt's QQuickPath that has no cute function yet,
     'pathElements', holds a function that raises 'NotImplementedError', and
     its docstring says why.
   """
@@ -777,8 +767,8 @@ class QQuickPath(QObject, QQmlParserStatus):
   #  'CuteSpace'.
   __implicit_from__ = ('QObject', 'QQuickPathPrivate',)
 
-  #  A C++ QQuickPath Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QQuickPath Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickPath'
 
@@ -1423,6 +1413,51 @@ class QQuickPath(QObject, QQmlParserStatus):
         'ritual_ZN10QQuickPath11interpolateEiRK7QStringd', idx, name, value,
     )
 
+  @staticmethod
+  @overload(QList[AttributePoint], int, str, float)
+  def interpolate(
+      points: QList[AttributePoint],
+      idx: int,
+      name: str,
+      value: float,
+  ) -> QList[AttributePoint]:
+    """
+    Calls Qt's 'void QQuickPath::interpolate(QList<AttributePoint> &points,
+    int idx, const QString &name, qreal value)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpath.html#interpolate
+
+    Parameters
+    ----------
+
+    points : QList[AttributePoint]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    idx : int
+      Passed on as it is.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    value : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QList[AttributePoint]
+      What Qt left in 'points', in that order.
+    """
+    #  void QQuickPath::interpolate(QList<AttributePoint> &points, int idx,
+    #      const QString &name, qreal value)
+    Rituals.call(
+        'ritual_ZN10QQuickPath11interpolateER5QListINS_14AttributePointEEiR'
+        'K7QStringd',
+        CuteMixin._valueOf(points), idx, name, value,
+    )
+    return points
+
   @overload(str)
   def endpoint(self, name: str) -> None:
     """
@@ -1438,6 +1473,43 @@ class QQuickPath(QObject, QQmlParserStatus):
     """
     #  void QQuickPath::endpoint(const QString &name)
     self.uglySide.call('ritual_ZN10QQuickPath8endpointERK7QString', name)
+
+  @staticmethod
+  @overload(QList[AttributePoint], str)
+  def endpoint(
+      attributePoints: QList[AttributePoint],
+      name: str,
+  ) -> QList[AttributePoint]:
+    """
+    Calls Qt's 'void QQuickPath::endpoint(QList<AttributePoint>
+    &attributePoints, const QString &name)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpath.html#endpoint
+
+    Parameters
+    ----------
+
+    attributePoints : QList[AttributePoint]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QList[AttributePoint]
+      What Qt left in 'attributePoints', in that order.
+    """
+    #  void QQuickPath::endpoint(QList<AttributePoint> &attributePoints,
+    #      const QString &name)
+    Rituals.call(
+        'ritual_ZN10QQuickPath8endpointER5QListINS_14AttributePointEERK7QSt'
+        'ring',
+        CuteMixin._valueOf(attributePoints), name,
+    )
+    return attributePoints
 
   def createPointCache(self) -> None:
     """
@@ -1465,6 +1537,70 @@ class QQuickPath(QObject, QQmlParserStatus):
     address = self.uglySide.call('ritual_ZN10QQuickPath6d_funcEv')
     from . import QQuickPathPrivate
     return QQuickPathPrivate._cuteAt(address)
+
+  @overload(QPointF, QPointF, QStringList, float, QList[AttributePoint])
+  def createPath(
+      self,
+      startPoint: QPointF,
+      endPoint: QPointF,
+      attributes: QStringList,
+      pathLength: float,
+      attributePoints: QList[AttributePoint],
+  ) -> Tuple[QPainterPath, float, QList[AttributePoint], bool]:
+    """
+    Calls Qt's 'QPainterPath QQuickPath::createPath(const QPointF
+    &startPoint, const QPointF &endPoint, const QStringList &attributes,
+    qreal &pathLength, QList<AttributePoint> &attributePoints, bool
+    *closed)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickpath.html#createPath
+
+    Parameters
+    ----------
+
+    startPoint : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    endPoint : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    attributes : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    pathLength : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    attributePoints : QList[AttributePoint]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[QPainterPath, float, QList[AttributePoint], bool]
+      A new cute QPainterPath around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'pathLength', 'attributePoints' and 'closed'.
+    """
+    #  QPainterPath QQuickPath::createPath(const QPointF &startPoint, const
+    #      QPointF &endPoint, const QStringList &attributes, qreal
+    #      &pathLength, QList<AttributePoint> &attributePoints, bool *closed)
+    pathLength = ctypes.c_double(pathLength)
+    closed = ctypes.c_bool()
+    address = self.uglySide.call(
+        'ritual_ZN10QQuickPath10createPathERK7QPointFS2_RK5QListI7QStringER'
+        'dRS3_INS_14AttributePointEEPb',
+        self._valueOf(startPoint, 'QPointF'), self._valueOf(endPoint,
+        'QPointF'), self._valueOf(attributes), ctypes.addressof(pathLength),
+        self._valueOf(attributePoints), ctypes.addressof(closed),
+    )
+    from ..QtGui import QPainterPath
+    given = QPainterPath._cuteOwning(address)
+    return given, pathLength.value, attributePoints, closed.value
 
   @overload(QPointF, QPointF, float)
   def createShapePath(
@@ -1513,22 +1649,6 @@ class QQuickPath(QObject, QQmlParserStatus):
     from ..QtGui import QPainterPath
     given = QPainterPath._cuteOwning(address)
     return given, pathLength.value, closed.value
-
-  @staticmethod
-  def createPath(*__, **_) -> Never:
-    """
-    Qt's 'QPainterPath QQuickPath::createPath(const QPointF &startPoint,
-    const QPointF &endPoint, const QStringList &attributes, qreal
-    &pathLength, QList<AttributePoint> &attributePoints, bool *closed)':
-    names 'QList<QQuickPath::AttributePoint>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickPath.createPath' has no cute function yet. Qt's "
-        "'QPainterPath QQuickPath::createPath(const QPointF &startPoint, "
-        "const QPointF &endPoint, const QStringList &attributes, qreal "
-        "&pathLength, QList<AttributePoint> &attributePoints, bool "
-        "*closed)': names 'QList<QQuickPath::AttributePoint>', which has no "
-        "cute class yet.")
 
   @staticmethod
   def pathElements(*__, **_) -> Never:

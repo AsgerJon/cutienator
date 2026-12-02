@@ -13,10 +13,11 @@ from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMimeData, QVariant
 else:
@@ -42,10 +43,10 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QUtiMimeConverter that has a ritual and that Python
   can call so far, 7 names in all: 'scope', 'canConvert', 'convertFromMime',
-  'utiForMime', 'mimeForUti', 'convertToMime', 'count'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QUtiMimeConverter that Python can read are
-  attributes, 1 in all: 'm_scope'; see the section 'NAMESPACE'.
+  'utiForMime', 'mimeForUti', 'convertToMime', 'count'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QUtiMimeConverter that Python can read are attributes, 1 in all: 'm_scope';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +57,7 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 12 functions Qt declares: 2 forbidden; 2 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 12 functions Qt declares: 2 forbidden.
 
   What to expect
   --------------
@@ -71,9 +70,6 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QUtiMimeConverter.
-  - Each name of Qt's QUtiMimeConverter that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QUtiMimeConverter, each a class in here as in
@@ -108,31 +104,26 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QUtiMimeConverter'
 
-  #  A C++ QUtiMimeConverter Python makes is of a C++ class of ours, in which
+  #  A C++ QUtiMimeConverter Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QUtiMimeConverter'
-
-  #  The functions Qt calls itself that QUtiMimeConverter is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'convertFromMime': (
-          'QList<QByteArray> QUtiMimeConverter::convertFromMime(const '
-          'QString &, const QVariant &, const QString &) const',
-      ),
-      'convertToMime': (
-          'QVariant QUtiMimeConverter::convertToMime(const QString &, '
-          'const QList<QByteArray> &, const QString &) const',
-      ),
-  }
 
   #  The functions Qt calls itself that QUtiMimeConverter is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'convertFromMime': (
+          ('_ZNK17QUtiMimeConverter15convertFromMimeERK7QStringRK8QVariantS'
+           '2_',
+           ('address', 'list', 'QList|QtCore:QByteArray'),
+           (
+               ('address', 'text', ''),
+               ('address', 'value', 'QtCore:QVariant'),
+               ('address', 'text', ''),
+           )),
+      ),
       'utiForMime': (
           ('_ZNK17QUtiMimeConverter10utiForMimeERK7QString',
            ('address', 'text', ''),
@@ -144,6 +135,16 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
           ('_ZNK17QUtiMimeConverter10mimeForUtiERK7QString',
            ('address', 'text', ''),
            (
+               ('address', 'text', ''),
+           )),
+      ),
+      'convertToMime': (
+          ('_ZNK17QUtiMimeConverter13convertToMimeERK7QStringRK5QListI10QBy'
+           'teArrayES2_',
+           ('address', 'value', 'QtCore:QVariant'),
+           (
+               ('address', 'text', ''),
+               ('address', 'list', 'QList|QtCore:QByteArray'),
                ('address', 'text', ''),
            )),
       ),
@@ -226,6 +227,7 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
     )
 
   @overload(str, QVariant, str)
+  @abstract
   def convertFromMime(
       self,
       mime: str,
@@ -233,8 +235,11 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
       uti: str,
   ) -> QList[QByteArray]:
     """
-    Calls Qt's 'QList<QByteArray> QUtiMimeConverter::convertFromMime(const
-    QString &mime, const QVariant &data, const QString &uti) const'.
+    Qt's 'QList<QByteArray> QUtiMimeConverter::convertFromMime(const QString
+    &mime, const QVariant &data, const QString &uti) const', an abstract
+    method: a class built on QUtiMimeConverter writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qutimimeconverter.html#convertFromMime
@@ -258,15 +263,6 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
     QList[QByteArray]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QByteArray> QUtiMimeConverter::convertFromMime(const QString
-    #      &mime, const QVariant &data, const QString &uti) const
-    address = self.uglySide.call(
-        'ritual_ZNK17QUtiMimeConverter15convertFromMimeERK7QStringRK8QVaria'
-        'ntS2_',
-        mime, self._valueOf(data), uti,
-    )
-    from ..QtCore import QByteArray
-    return QList[QByteArray]._cuteOwning(address)
 
   @overload(str)
   @abstract
@@ -317,6 +313,7 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(str, QList[QByteArray], str)
+  @abstract
   def convertToMime(
       self,
       mime: str,
@@ -324,8 +321,11 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
       uti: str,
   ) -> QVariant:
     """
-    Calls Qt's 'QVariant QUtiMimeConverter::convertToMime(const QString
-    &mime, const QList<QByteArray> &data, const QString &uti) const'.
+    Qt's 'QVariant QUtiMimeConverter::convertToMime(const QString &mime,
+    const QList<QByteArray> &data, const QString &uti) const', an abstract
+    method: a class built on QUtiMimeConverter writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qutimimeconverter.html#convertToMime
@@ -350,15 +350,6 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant QUtiMimeConverter::convertToMime(const QString &mime, const
-    #      QList<QByteArray> &data, const QString &uti) const
-    address = self.uglySide.call(
-        'ritual_ZNK17QUtiMimeConverter13convertToMimeERK7QStringRK5QListI10'
-        'QByteArrayES2_',
-        mime, self._valueOf(data), uti,
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   @overload(QMimeData)
   @overload(NoneType)
@@ -398,24 +389,41 @@ class QUtiMimeConverter(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    - Qt's 'QUtiMimeConverter::QUtiMimeConverter()': the class is abstract,
-      so C++ cannot make one, and the C++ class of ours does not fill in
-      every function it leaves open.
-    - Qt's 'QUtiMimeConverter::QUtiMimeConverter(HandlerScope scope)': the
-      class is abstract, so C++ cannot make one, and the C++ class of ours
-      does not fill in every function it leaves open.
+    Notes what was given, for Qt's 'QUtiMimeConverter::QUtiMimeConverter()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qutimimeconverter.html#QUtiMimeConverter
     """
-    raise NotImplementedError(
-        "'QUtiMimeConverter.__init__' has no cute function yet. Qt's "
-        "'QUtiMimeConverter::QUtiMimeConverter()': the class is abstract, "
-        "so C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open. Qt's "
-        "'QUtiMimeConverter::QUtiMimeConverter(HandlerScope scope)': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+    #  QUtiMimeConverter::QUtiMimeConverter()
+    self._noteCreation(QUtiMimeConverter, lambda: Rituals.call(
+        'ritual_ZN17QUtiMimeConverterC1Ev',
+    ))
+
+  @overload(HandlerScope)
+  def __init__(self, scope: HandlerScope) -> None:
+    """
+    Notes what was given, for Qt's
+    'QUtiMimeConverter::QUtiMimeConverter(HandlerScope scope)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qutimimeconverter.html#QUtiMimeConverter
+
+    Parameters
+    ----------
+
+    scope : HandlerScope
+      Passed on as its number.
+    """
+    #  QUtiMimeConverter::QUtiMimeConverter(HandlerScope scope)
+    self._noteCreation(QUtiMimeConverter, lambda: Rituals.call(
+        'ritual_ZN17QUtiMimeConverterC1E6QFlagsINS_16HandlerScopeFlagEE',
+        scope.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -107,6 +107,7 @@
     "ritual_take_QQuick3DInstancing": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DInstancing": ["address"],
     "ritual_own_ZN18QQuick3DInstancing17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ]

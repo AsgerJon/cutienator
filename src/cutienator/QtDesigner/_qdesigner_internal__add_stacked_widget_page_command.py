@@ -104,8 +104,8 @@ class AddStackedWidgetPageCommand(qdesigner_internal.StackedWidgetCommand):
   __qt_class__ = 'qdesigner_internal::AddStackedWidgetPageCommand'
 
   #  A C++ qdesigner_internal::AddStackedWidgetPageCommand Python makes is of
-  #  a C++ class of ours, in which Python can take functions over. This
-  #  ritual hands one over; see 'CuteMixin._takeOver'.
+  #  a Cute++ class, in which Python can take functions over. This ritual
+  #  hands one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_qdesigner_internal_AddStackedWidgetPageCommand'
 
   #  Fallback Variables

@@ -103,91 +103,115 @@ typedef void (*CuteQFileSystemModelCall12)(const void *, int, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(filesystemmodel)
-typedef bool (*CuteQFileSystemModelCall13)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
+typedef const QList<QString> * (*CuteQFileSystemModelCall13)(const void *, int *);
 #endif  // QT_CONFIG(filesystemmodel)
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(filesystemmodel)
-typedef int (*CuteQFileSystemModelCall14)(const void *, int *);
+typedef void * (*CuteQFileSystemModelCall14)(const void *, const QList<QModelIndex> *, int *);
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(filesystemmodel)
+typedef bool (*CuteQFileSystemModelCall15)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(filesystemmodel)
+typedef int (*CuteQFileSystemModelCall16)(const void *, int *);
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(filesystemmodel)
+typedef const QHash<int, QByteArray> * (*CuteQFileSystemModelCall17)(const void *, int *);
 #endif  // QT_CONFIG(filesystemmodel)
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(filesystemmodel)
-typedef void (*CuteQFileSystemModelCall15)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQFileSystemModelCall18)(const void *, QTimerEvent *, int *);
 #endif  // QT_CONFIG(filesystemmodel)
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(filesystemmodel)
-typedef bool (*CuteQFileSystemModelCall16)(const void *, QEvent *, int *);
+typedef bool (*CuteQFileSystemModelCall19)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(filesystemmodel)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQFileSystemModelCall17)(const void *, int, int, const QVariant *, int, int *);
+typedef bool (*CuteQFileSystemModelCall20)(const void *, int, int, const QVariant *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQFileSystemModelCall18)(const void *, const QModelIndex *, int *);
+typedef const QMap<int, QVariant> * (*CuteQFileSystemModelCall21)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQFileSystemModelCall19)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQFileSystemModelCall22)(const void *, const QModelIndex *, const QMap<int, QVariant> *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef int (*CuteQFileSystemModelCall20)(const void *, int *);
+typedef bool (*CuteQFileSystemModelCall23)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQFileSystemModelCall21)(const void *, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQFileSystemModelCall24)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQFileSystemModelCall22)(const void *, int, int, const QModelIndex *, int *);
+typedef int (*CuteQFileSystemModelCall25)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQFileSystemModelCall23)(const void *, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQFileSystemModelCall26)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQFileSystemModelCall24)(const void *, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQFileSystemModelCall27)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQFileSystemModelCall25)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef bool (*CuteQFileSystemModelCall28)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQFileSystemModelCall26)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef bool (*CuteQFileSystemModelCall29)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QModelIndex * (*CuteQFileSystemModelCall27)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQFileSystemModelCall30)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QSize * (*CuteQFileSystemModelCall28)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQFileSystemModelCall31)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQFileSystemModelCall29)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
+typedef const QModelIndex * (*CuteQFileSystemModelCall32)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQFileSystemModelCall30)(const void *, int *);
+typedef const QList<QModelIndex> * (*CuteQFileSystemModelCall33)(const void *, const QModelIndex *, int, const QVariant *, int, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQFileSystemModelCall31)(const void *, int *);
+typedef const QSize * (*CuteQFileSystemModelCall34)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQFileSystemModelCall32)(const void *, int *);
+typedef void (*CuteQFileSystemModelCall35)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef bool (*CuteQFileSystemModelCall36)(const void *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef void (*CuteQFileSystemModelCall37)(const void *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef void (*CuteQFileSystemModelCall38)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQFileSystemModelCall33)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQFileSystemModelCall39)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQFileSystemModelCall34)(const void *, QChildEvent *, int *);
+typedef void (*CuteQFileSystemModelCall40)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQFileSystemModelCall35)(const void *, QEvent *, int *);
+typedef void (*CuteQFileSystemModelCall41)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQFileSystemModelCall36)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQFileSystemModelCall42)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQFileSystemModelCall37)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQFileSystemModelCall43)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQFileSystemModel : public QFileSystemModel {
 public:
   using QFileSystemModel::QFileSystemModel;
-  void *taken[38] = {};
+  void *taken[44] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemmodel)
@@ -296,7 +320,7 @@ public:
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(filesystemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9mimeTypesEv")) {
       taken[13] = call;
       return true;
     }
@@ -304,8 +328,32 @@ public:
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(filesystemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE")) {
       taken[14] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(filesystemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
+      taken[15] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(filesystemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
+      taken[16] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(filesystemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9roleNamesEv")) {
+      taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(filesystemmodel)
@@ -313,7 +361,7 @@ public:
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(filesystemmodel)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[15] = call;
+      taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(filesystemmodel)
@@ -321,134 +369,152 @@ public:
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(filesystemmodel)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[16] = call;
+      taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(filesystemmodel)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(itemmodel)
     if (!std::strcmp(key, "_ZN18QAbstractItemModel13setHeaderDataEiN2Qt11OrientationERK8QVarianti")) {
-      taken[17] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex")) {
-      taken[18] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
-      taken[19] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
       taken[20] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel10insertRowsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8itemDataERK11QModelIndex")) {
       taken[21] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13insertColumnsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE")) {
       taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel10removeRowsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex")) {
       taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13removeColumnsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
       taken[24] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
       taken[25] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel10insertRowsEiiRK11QModelIndex")) {
       taken[26] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13insertColumnsEiiRK11QModelIndex")) {
       taken[27] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel10removeRowsEiiRK11QModelIndex")) {
       taken[28] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13removeColumnsEiiRK11QModelIndex")) {
       taken[29] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel6submitEv")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i")) {
       taken[30] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel6revertEv")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i")) {
       taken[31] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel17resetInternalDataEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
       taken[32] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE")) {
+      taken[33] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
+      taken[34] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
+      taken[35] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel6submitEv")) {
+      taken[36] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel6revertEv")) {
+      taken[37] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel17resetInternalDataEv")) {
+      taken[38] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[33] = call;
+      taken[39] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[34] = call;
+      taken[40] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
-      taken[35] = call;
+      taken[41] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
-      taken[36] = call;
+      taken[42] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
-      taken[37] = call;
+      taken[43] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -464,10 +530,10 @@ public:
       int column,
       const QModelIndex &parent) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQFileSystemModelCall0 call = reinterpret_cast<CuteQFileSystemModelCall0>(taken[0]);
-      const QModelIndex * given = call(this, row, column, &parent, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall0 cuteCall = reinterpret_cast<CuteQFileSystemModelCall0>(taken[0]);
+      const QModelIndex * cuteGiven = cuteCall(this, row, column, &parent, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFileSystemModel::index(row, column, parent);
   }
@@ -479,10 +545,10 @@ public:
   //  QModelIndex QFileSystemModel::parent(const QModelIndex &child) const
   QModelIndex parent(const QModelIndex &child) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQFileSystemModelCall1 call = reinterpret_cast<CuteQFileSystemModelCall1>(taken[1]);
-      const QModelIndex * given = call(this, &child, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall1 cuteCall = reinterpret_cast<CuteQFileSystemModelCall1>(taken[1]);
+      const QModelIndex * cuteGiven = cuteCall(this, &child, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFileSystemModel::parent(child);
   }
@@ -498,10 +564,10 @@ public:
       int column,
       const QModelIndex &idx) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQFileSystemModelCall2 call = reinterpret_cast<CuteQFileSystemModelCall2>(taken[2]);
-      const QModelIndex * given = call(this, row, column, &idx, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall2 cuteCall = reinterpret_cast<CuteQFileSystemModelCall2>(taken[2]);
+      const QModelIndex * cuteGiven = cuteCall(this, row, column, &idx, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFileSystemModel::sibling(row, column, idx);
   }
@@ -513,10 +579,10 @@ public:
   //  bool QFileSystemModel::hasChildren(const QModelIndex &parent) const
   bool hasChildren(const QModelIndex &parent) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQFileSystemModelCall3 call = reinterpret_cast<CuteQFileSystemModelCall3>(taken[3]);
-      bool given = call(this, &parent, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall3 cuteCall = reinterpret_cast<CuteQFileSystemModelCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFileSystemModel::hasChildren(parent);
   }
@@ -528,10 +594,10 @@ public:
   //  bool QFileSystemModel::canFetchMore(const QModelIndex &parent) const
   bool canFetchMore(const QModelIndex &parent) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQFileSystemModelCall4 call = reinterpret_cast<CuteQFileSystemModelCall4>(taken[4]);
-      bool given = call(this, &parent, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall4 cuteCall = reinterpret_cast<CuteQFileSystemModelCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFileSystemModel::canFetchMore(parent);
   }
@@ -543,10 +609,10 @@ public:
   //  void QFileSystemModel::fetchMore(const QModelIndex &parent)
   void fetchMore(const QModelIndex &parent) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQFileSystemModelCall5 call = reinterpret_cast<CuteQFileSystemModelCall5>(taken[5]);
-      call(this, &parent, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall5 cuteCall = reinterpret_cast<CuteQFileSystemModelCall5>(taken[5]);
+      cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFileSystemModel::fetchMore(parent);
   }
@@ -558,10 +624,10 @@ public:
   //  int QFileSystemModel::rowCount(const QModelIndex &parent) const
   int rowCount(const QModelIndex &parent) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQFileSystemModelCall6 call = reinterpret_cast<CuteQFileSystemModelCall6>(taken[6]);
-      int given = call(this, &parent, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall6 cuteCall = reinterpret_cast<CuteQFileSystemModelCall6>(taken[6]);
+      int cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFileSystemModel::rowCount(parent);
   }
@@ -573,10 +639,10 @@ public:
   //  int QFileSystemModel::columnCount(const QModelIndex &parent) const
   int columnCount(const QModelIndex &parent) const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQFileSystemModelCall7 call = reinterpret_cast<CuteQFileSystemModelCall7>(taken[7]);
-      int given = call(this, &parent, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall7 cuteCall = reinterpret_cast<CuteQFileSystemModelCall7>(taken[7]);
+      int cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFileSystemModel::columnCount(parent);
   }
@@ -589,10 +655,10 @@ public:
   //      const
   QVariant data(const QModelIndex &index, int role) const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQFileSystemModelCall8 call = reinterpret_cast<CuteQFileSystemModelCall8>(taken[8]);
-      const QVariant * given = call(this, &index, role, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall8 cuteCall = reinterpret_cast<CuteQFileSystemModelCall8>(taken[8]);
+      const QVariant * cuteGiven = cuteCall(this, &index, role, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFileSystemModel::data(index, role);
   }
@@ -608,10 +674,10 @@ public:
       const QVariant &value,
       int role) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQFileSystemModelCall9 call = reinterpret_cast<CuteQFileSystemModelCall9>(taken[9]);
-      bool given = call(this, &index, &value, role, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall9 cuteCall = reinterpret_cast<CuteQFileSystemModelCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, &index, &value, role, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFileSystemModel::setData(index, value, role);
   }
@@ -627,10 +693,10 @@ public:
       Qt::Orientation orientation,
       int role) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQFileSystemModelCall10 call = reinterpret_cast<CuteQFileSystemModelCall10>(taken[10]);
-      const QVariant * given = call(this, section, static_cast<int>(orientation), role, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall10 cuteCall = reinterpret_cast<CuteQFileSystemModelCall10>(taken[10]);
+      const QVariant * cuteGiven = cuteCall(this, section, static_cast<int>(orientation), role, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFileSystemModel::headerData(section, orientation, role);
   }
@@ -642,10 +708,10 @@ public:
   //  Qt::ItemFlags QFileSystemModel::flags(const QModelIndex &index) const
   Qt::ItemFlags flags(const QModelIndex &index) const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQFileSystemModelCall11 call = reinterpret_cast<CuteQFileSystemModelCall11>(taken[11]);
-      int given = call(this, &index, &handled);
-      if (handled) return QFlags<Qt::ItemFlag>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall11 cuteCall = reinterpret_cast<CuteQFileSystemModelCall11>(taken[11]);
+      int cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::ItemFlag>::fromInt(cuteGiven);
     }
     return QFileSystemModel::flags(index);
   }
@@ -657,12 +723,43 @@ public:
   //  void QFileSystemModel::sort(int column, Qt::SortOrder order)
   void sort(int column, Qt::SortOrder order) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQFileSystemModelCall12 call = reinterpret_cast<CuteQFileSystemModelCall12>(taken[12]);
-      call(this, column, static_cast<int>(order), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall12 cuteCall = reinterpret_cast<CuteQFileSystemModelCall12>(taken[12]);
+      cuteCall(this, column, static_cast<int>(order), &cuteHandled);
+      if (cuteHandled) return;
     }
     QFileSystemModel::sort(column, order);
+  }
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(filesystemmodel)
+  //  QStringList QFileSystemModel::mimeTypes() const
+  QStringList mimeTypes() const override {
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall13 cuteCall = reinterpret_cast<CuteQFileSystemModelCall13>(taken[13]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QFileSystemModel::mimeTypes();
+  }
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(filesystemmodel)
+  //  QMimeData *QFileSystemModel::mimeData(const QModelIndexList &indexes)
+  //      const
+  QMimeData *mimeData(const QModelIndexList &indexes) const override {
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall14 cuteCall = reinterpret_cast<CuteQFileSystemModelCall14>(taken[14]);
+      void * cuteGiven = cuteCall(this, &indexes, &cuteHandled);
+      if (cuteHandled) return static_cast<QMimeData *>(cuteGiven);
+    }
+    return QFileSystemModel::mimeData(indexes);
   }
 #endif  // QT_CONFIG(filesystemmodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -678,11 +775,11 @@ public:
       int row,
       int column,
       const QModelIndex &parent) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQFileSystemModelCall13 call = reinterpret_cast<CuteQFileSystemModelCall13>(taken[13]);
-      bool given = call(this, data, static_cast<int>(action), row, column, &parent, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall15 cuteCall = reinterpret_cast<CuteQFileSystemModelCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFileSystemModel::dropMimeData(data, action, row, column, parent);
   }
@@ -693,13 +790,28 @@ public:
 #if QT_CONFIG(filesystemmodel)
   //  Qt::DropActions QFileSystemModel::supportedDropActions() const
   Qt::DropActions supportedDropActions() const override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQFileSystemModelCall14 call = reinterpret_cast<CuteQFileSystemModelCall14>(taken[14]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<Qt::DropAction>::fromInt(given);
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall16 cuteCall = reinterpret_cast<CuteQFileSystemModelCall16>(taken[16]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::DropAction>::fromInt(cuteGiven);
     }
     return QFileSystemModel::supportedDropActions();
+  }
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(filesystemmodel)
+  //  QHash<int, QByteArray> QFileSystemModel::roleNames() const
+  QHash<int, QByteArray> roleNames() const override {
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall17 cuteCall = reinterpret_cast<CuteQFileSystemModelCall17>(taken[17]);
+      const QHash<int, QByteArray> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QFileSystemModel::roleNames();
   }
 #endif  // QT_CONFIG(filesystemmodel)
 #endif  // QT_CONFIG(itemmodel)
@@ -708,11 +820,11 @@ public:
 #if QT_CONFIG(filesystemmodel)
   //  void QFileSystemModel::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQFileSystemModelCall15 call = reinterpret_cast<CuteQFileSystemModelCall15>(taken[15]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall18 cuteCall = reinterpret_cast<CuteQFileSystemModelCall18>(taken[18]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFileSystemModel::timerEvent(event);
   }
@@ -723,11 +835,11 @@ public:
 #if QT_CONFIG(filesystemmodel)
   //  bool QFileSystemModel::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQFileSystemModelCall16 call = reinterpret_cast<CuteQFileSystemModelCall16>(taken[16]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall19 cuteCall = reinterpret_cast<CuteQFileSystemModelCall19>(taken[19]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFileSystemModel::event(event);
   }
@@ -742,24 +854,54 @@ public:
       Qt::Orientation orientation,
       const QVariant &value,
       int role) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQFileSystemModelCall17 call = reinterpret_cast<CuteQFileSystemModelCall17>(taken[17]);
-      bool given = call(this, section, static_cast<int>(orientation), &value, role, &handled);
-      if (handled) return given;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall20 cuteCall = reinterpret_cast<CuteQFileSystemModelCall20>(taken[20]);
+      bool cuteGiven = cuteCall(this, section, static_cast<int>(orientation), &value, role, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::setHeaderData(section, orientation, value, role);
   }
 #endif  // QT_CONFIG(itemmodel)
 
 #if QT_CONFIG(itemmodel)
+  //  QMap<int, QVariant> QAbstractItemModel::itemData(const QModelIndex
+  //      &index) const
+  QMap<int, QVariant> itemData(const QModelIndex &index) const override {
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall21 cuteCall = reinterpret_cast<CuteQFileSystemModelCall21>(taken[21]);
+      const QMap<int, QVariant> * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAbstractItemModel::itemData(index);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  bool QAbstractItemModel::setItemData(const QModelIndex &index, const
+  //      QMap<int, QVariant> &roles)
+  bool setItemData(
+      const QModelIndex &index,
+      const QMap<int, QVariant> &roles) override {
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall22 cuteCall = reinterpret_cast<CuteQFileSystemModelCall22>(taken[22]);
+      bool cuteGiven = cuteCall(this, &index, &roles, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QAbstractItemModel::setItemData(index, roles);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
   //  bool QAbstractItemModel::clearItemData(const QModelIndex &index)
   bool clearItemData(const QModelIndex &index) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQFileSystemModelCall18 call = reinterpret_cast<CuteQFileSystemModelCall18>(taken[18]);
-      bool given = call(this, &index, &handled);
-      if (handled) return given;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall23 cuteCall = reinterpret_cast<CuteQFileSystemModelCall23>(taken[23]);
+      bool cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::clearItemData(index);
   }
@@ -775,11 +917,11 @@ public:
       int row,
       int column,
       const QModelIndex &parent) const override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQFileSystemModelCall19 call = reinterpret_cast<CuteQFileSystemModelCall19>(taken[19]);
-      bool given = call(this, data, static_cast<int>(action), row, column, &parent, &handled);
-      if (handled) return given;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall24 cuteCall = reinterpret_cast<CuteQFileSystemModelCall24>(taken[24]);
+      bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::canDropMimeData(data, action, row, column, parent);
   }
@@ -788,11 +930,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  Qt::DropActions QAbstractItemModel::supportedDragActions() const
   Qt::DropActions supportedDragActions() const override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQFileSystemModelCall20 call = reinterpret_cast<CuteQFileSystemModelCall20>(taken[20]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<Qt::DropAction>::fromInt(given);
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall25 cuteCall = reinterpret_cast<CuteQFileSystemModelCall25>(taken[25]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::DropAction>::fromInt(cuteGiven);
     }
     return QAbstractItemModel::supportedDragActions();
   }
@@ -802,11 +944,11 @@ public:
   //  bool QAbstractItemModel::insertRows(int row, int count, const
   //      QModelIndex &parent)
   bool insertRows(int row, int count, const QModelIndex &parent) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQFileSystemModelCall21 call = reinterpret_cast<CuteQFileSystemModelCall21>(taken[21]);
-      bool given = call(this, row, count, &parent, &handled);
-      if (handled) return given;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall26 cuteCall = reinterpret_cast<CuteQFileSystemModelCall26>(taken[26]);
+      bool cuteGiven = cuteCall(this, row, count, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::insertRows(row, count, parent);
   }
@@ -819,11 +961,11 @@ public:
       int column,
       int count,
       const QModelIndex &parent) override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQFileSystemModelCall22 call = reinterpret_cast<CuteQFileSystemModelCall22>(taken[22]);
-      bool given = call(this, column, count, &parent, &handled);
-      if (handled) return given;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall27 cuteCall = reinterpret_cast<CuteQFileSystemModelCall27>(taken[27]);
+      bool cuteGiven = cuteCall(this, column, count, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::insertColumns(column, count, parent);
   }
@@ -833,11 +975,11 @@ public:
   //  bool QAbstractItemModel::removeRows(int row, int count, const
   //      QModelIndex &parent)
   bool removeRows(int row, int count, const QModelIndex &parent) override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQFileSystemModelCall23 call = reinterpret_cast<CuteQFileSystemModelCall23>(taken[23]);
-      bool given = call(this, row, count, &parent, &handled);
-      if (handled) return given;
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall28 cuteCall = reinterpret_cast<CuteQFileSystemModelCall28>(taken[28]);
+      bool cuteGiven = cuteCall(this, row, count, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::removeRows(row, count, parent);
   }
@@ -850,11 +992,11 @@ public:
       int column,
       int count,
       const QModelIndex &parent) override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQFileSystemModelCall24 call = reinterpret_cast<CuteQFileSystemModelCall24>(taken[24]);
-      bool given = call(this, column, count, &parent, &handled);
-      if (handled) return given;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall29 cuteCall = reinterpret_cast<CuteQFileSystemModelCall29>(taken[29]);
+      bool cuteGiven = cuteCall(this, column, count, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::removeColumns(column, count, parent);
   }
@@ -870,11 +1012,11 @@ public:
       int count,
       const QModelIndex &destinationParent,
       int destinationChild) override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQFileSystemModelCall25 call = reinterpret_cast<CuteQFileSystemModelCall25>(taken[25]);
-      bool given = call(this, &sourceParent, sourceRow, count, &destinationParent, destinationChild, &handled);
-      if (handled) return given;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall30 cuteCall = reinterpret_cast<CuteQFileSystemModelCall30>(taken[30]);
+      bool cuteGiven = cuteCall(this, &sourceParent, sourceRow, count, &destinationParent, destinationChild, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::moveRows(sourceParent, sourceRow, count, destinationParent, destinationChild);
   }
@@ -890,11 +1032,11 @@ public:
       int count,
       const QModelIndex &destinationParent,
       int destinationChild) override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQFileSystemModelCall26 call = reinterpret_cast<CuteQFileSystemModelCall26>(taken[26]);
-      bool given = call(this, &sourceParent, sourceColumn, count, &destinationParent, destinationChild, &handled);
-      if (handled) return given;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall31 cuteCall = reinterpret_cast<CuteQFileSystemModelCall31>(taken[31]);
+      bool cuteGiven = cuteCall(this, &sourceParent, sourceColumn, count, &destinationParent, destinationChild, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::moveColumns(sourceParent, sourceColumn, count, destinationParent, destinationChild);
   }
@@ -903,24 +1045,44 @@ public:
 #if QT_CONFIG(itemmodel)
   //  QModelIndex QAbstractItemModel::buddy(const QModelIndex &index) const
   QModelIndex buddy(const QModelIndex &index) const override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQFileSystemModelCall27 call = reinterpret_cast<CuteQFileSystemModelCall27>(taken[27]);
-      const QModelIndex * given = call(this, &index, &handled);
-      if (handled && given) return *given;
+    if (taken[32]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall32 cuteCall = reinterpret_cast<CuteQFileSystemModelCall32>(taken[32]);
+      const QModelIndex * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractItemModel::buddy(index);
   }
 #endif  // QT_CONFIG(itemmodel)
 
 #if QT_CONFIG(itemmodel)
+  //  QModelIndexList QAbstractItemModel::match(const QModelIndex &start,
+  //      int role, const QVariant &value, int hits, Qt::MatchFlags flags)
+  //      const
+  QModelIndexList match(
+      const QModelIndex &start,
+      int role,
+      const QVariant &value,
+      int hits,
+      Qt::MatchFlags flags) const override {
+    if (taken[33]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall33 cuteCall = reinterpret_cast<CuteQFileSystemModelCall33>(taken[33]);
+      const QList<QModelIndex> * cuteGiven = cuteCall(this, &start, role, &value, hits, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAbstractItemModel::match(start, role, value, hits, flags);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
   //  QSize QAbstractItemModel::span(const QModelIndex &index) const
   QSize span(const QModelIndex &index) const override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQFileSystemModelCall28 call = reinterpret_cast<CuteQFileSystemModelCall28>(taken[28]);
-      const QSize * given = call(this, &index, &handled);
-      if (handled && given) return *given;
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall34 cuteCall = reinterpret_cast<CuteQFileSystemModelCall34>(taken[34]);
+      const QSize * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractItemModel::span(index);
   }
@@ -932,11 +1094,11 @@ public:
   void multiData(
       const QModelIndex &index,
       QModelRoleDataSpan roleDataSpan) const override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQFileSystemModelCall29 call = reinterpret_cast<CuteQFileSystemModelCall29>(taken[29]);
-      call(this, &index, &roleDataSpan, &handled);
-      if (handled) return;
+    if (taken[35]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall35 cuteCall = reinterpret_cast<CuteQFileSystemModelCall35>(taken[35]);
+      cuteCall(this, &index, &roleDataSpan, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::multiData(index, roleDataSpan);
   }
@@ -945,11 +1107,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  bool QAbstractItemModel::submit()
   bool submit() override {
-    if (taken[30]) {
-      int handled = 0;
-      CuteQFileSystemModelCall30 call = reinterpret_cast<CuteQFileSystemModelCall30>(taken[30]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[36]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall36 cuteCall = reinterpret_cast<CuteQFileSystemModelCall36>(taken[36]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::submit();
   }
@@ -958,11 +1120,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::revert()
   void revert() override {
-    if (taken[31]) {
-      int handled = 0;
-      CuteQFileSystemModelCall31 call = reinterpret_cast<CuteQFileSystemModelCall31>(taken[31]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall37 cuteCall = reinterpret_cast<CuteQFileSystemModelCall37>(taken[37]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::revert();
   }
@@ -971,11 +1133,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::resetInternalData()
   void resetInternalData() override {
-    if (taken[32]) {
-      int handled = 0;
-      CuteQFileSystemModelCall32 call = reinterpret_cast<CuteQFileSystemModelCall32>(taken[32]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall38 cuteCall = reinterpret_cast<CuteQFileSystemModelCall38>(taken[38]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::resetInternalData();
   }
@@ -984,11 +1146,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[33]) {
-      int handled = 0;
-      CuteQFileSystemModelCall33 call = reinterpret_cast<CuteQFileSystemModelCall33>(taken[33]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall39 cuteCall = reinterpret_cast<CuteQFileSystemModelCall39>(taken[39]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -997,11 +1159,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[34]) {
-      int handled = 0;
-      CuteQFileSystemModelCall34 call = reinterpret_cast<CuteQFileSystemModelCall34>(taken[34]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall40 cuteCall = reinterpret_cast<CuteQFileSystemModelCall40>(taken[40]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -1010,11 +1172,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[35]) {
-      int handled = 0;
-      CuteQFileSystemModelCall35 call = reinterpret_cast<CuteQFileSystemModelCall35>(taken[35]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall41 cuteCall = reinterpret_cast<CuteQFileSystemModelCall41>(taken[41]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1023,11 +1185,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[36]) {
-      int handled = 0;
-      CuteQFileSystemModelCall36 call = reinterpret_cast<CuteQFileSystemModelCall36>(taken[36]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall42 cuteCall = reinterpret_cast<CuteQFileSystemModelCall42>(taken[42]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1036,15 +1198,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[37]) {
-      int handled = 0;
-      CuteQFileSystemModelCall37 call = reinterpret_cast<CuteQFileSystemModelCall37>(taken[37]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteQFileSystemModelCall43 cuteCall = reinterpret_cast<CuteQFileSystemModelCall43>(taken[43]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QFileSystemModel::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QFileSystemModel::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QFileSystemModel::metaObject() const
@@ -1601,6 +1806,13 @@ bool ritual_take_QFileSystemModel(
   return static_cast<CuteQFileSystemModel *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QFileSystemModel, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QFileSystemModel() {
+  return &QFileSystemModel::staticMetaObject;
+}
+
 //  QModelIndex QFileSystemModel::index(int row, int column, const
 //      QModelIndex &parent) const
 extern "C" Q_DECL_EXPORT
@@ -1776,6 +1988,39 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QFileSystemModel__QFile_Permissions(
     QFile::Permissions *self) {
   delete self;
+}
+
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(filesystemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(filesystemmodel)
+#if QT_CONFIG(filesystemmodel)
+
+//  QStringList QFileSystemModel::mimeTypes() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK16QFileSystemModel9mimeTypesEv(
+    const QFileSystemModel *self) {
+  return new QList<QString>(self->QFileSystemModel::mimeTypes());
+}
+
+//  QMimeData *QFileSystemModel::mimeData(const QModelIndexList &indexes)
+//      const
+extern "C" Q_DECL_EXPORT
+QMimeData *ritual_own_ZNK16QFileSystemModel8mimeDataERK5QListI11QModelIndexE(
+    const QFileSystemModel *self,
+    const QList<QModelIndex> *indexes) {
+  return self->QFileSystemModel::mimeData(*indexes);
+}
+
+//  QHash<int, QByteArray> QFileSystemModel::roleNames() const
+extern "C" Q_DECL_EXPORT
+QHash<int, QByteArray> *ritual_own_ZNK16QFileSystemModel9roleNamesEv(
+    const QFileSystemModel *self) {
+  return new QHash<int, QByteArray>(self->QFileSystemModel::roleNames());
 }
 
 #endif  // QT_CONFIG(filesystemmodel)

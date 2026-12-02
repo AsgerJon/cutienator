@@ -46,8 +46,7 @@ class QAccessibleToolButton(QAccessibleButton):
   What has no ritual
   ------------------
 
-  1 of the 10 functions Qt declares: 1 leans on 'non-virtual thunk to
-  QAccessibleButton.
+  1 of the 10 functions Qt declares: 1 leans on 'QAccessibleButton.
 
   What to expect
   --------------
@@ -77,8 +76,8 @@ class QAccessibleToolButton(QAccessibleButton):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAccessibleToolButton'
 
-  #  A C++ QAccessibleToolButton Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAccessibleToolButton Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAccessibleToolButton'
 
@@ -189,9 +188,10 @@ class QAccessibleToolButton(QAccessibleButton):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QAccessibleToolButton::actionNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QAccessibleToolButton11actionNamesEv',
-    )
+    ritual = 'ritual_ZNK21QAccessibleToolButton11actionNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK21QAccessibleToolButton11actionNamesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   def toolButton(self) -> Optional[QToolButton]:
@@ -265,17 +265,16 @@ class QAccessibleToolButton(QAccessibleButton):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QAccessibleToolButton::QAccessibleToolButton(QWidget *w)': leans on
-    'non-virtual thunk to QAccessibleButton::keyBindingsForAction(QString
-    const&) const', which Qt's source does not mark for use from outside Qt
-    and has no code for that could be taken.
+    'QAccessibleButton::text(QAccessible::Text) const', which Qt's source
+    does not mark for use from outside Qt and has no code for that could be
+    taken.
     """
     raise NotImplementedError(
         "'QAccessibleToolButton.__init__' has no cute function yet. Qt's "
         "'QAccessibleToolButton::QAccessibleToolButton(QWidget *w)': leans "
-        "on 'non-virtual thunk to "
-        "QAccessibleButton::keyBindingsForAction(QString const&) const', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "on 'QAccessibleButton::text(QAccessible::Text) const', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

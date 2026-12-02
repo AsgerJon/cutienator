@@ -24,91 +24,101 @@ struct OwnQInternalMimeData : QInternalMimeData {
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef bool (*CuteQInternalMimeDataCall0)(const void *, const QString *, int *);
-typedef const QVariant * (*CuteQInternalMimeDataCall1)(const void *, const QString *, const QMetaType *, int *);
-typedef bool (*CuteQInternalMimeDataCall2)(const void *, const QString *, int *);
-typedef const QVariant * (*CuteQInternalMimeDataCall3)(const void *, const QString *, const QMetaType *, int *);
+typedef const QList<QString> * (*CuteQInternalMimeDataCall1)(const void *, int *);
+typedef const QVariant * (*CuteQInternalMimeDataCall2)(const void *, const QString *, const QMetaType *, int *);
+typedef bool (*CuteQInternalMimeDataCall3)(const void *, const QString *, int *);
+typedef const QList<QString> * (*CuteQInternalMimeDataCall4)(const void *, int *);
+typedef const QVariant * (*CuteQInternalMimeDataCall5)(const void *, const QString *, const QMetaType *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQInternalMimeDataCall4)(const void *, QEvent *, int *);
+typedef bool (*CuteQInternalMimeDataCall6)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQInternalMimeDataCall5)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQInternalMimeDataCall7)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQInternalMimeDataCall6)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQInternalMimeDataCall8)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQInternalMimeDataCall7)(const void *, QChildEvent *, int *);
+typedef void (*CuteQInternalMimeDataCall9)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQInternalMimeDataCall8)(const void *, QEvent *, int *);
+typedef void (*CuteQInternalMimeDataCall10)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQInternalMimeDataCall9)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQInternalMimeDataCall11)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQInternalMimeDataCall10)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQInternalMimeDataCall12)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQInternalMimeData : public QInternalMimeData {
 public:
   using QInternalMimeData::QInternalMimeData;
-  void *taken[11] = {};
+  void *taken[13] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK9QMimeData9hasFormatERK7QString")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QMimeData12retrieveDataERK7QString9QMetaType")) {
+    if (!std::strcmp(key, "_ZNK9QMimeData7formatsEv")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK17QInternalMimeData13hasFormat_sysERK7QString")) {
+    if (!std::strcmp(key, "_ZNK9QMimeData12retrieveDataERK7QString9QMetaType")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK17QInternalMimeData16retrieveData_sysERK7QString9QMetaType")) {
+    if (!std::strcmp(key, "_ZNK17QInternalMimeData13hasFormat_sysERK7QString")) {
       taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK17QInternalMimeData11formats_sysEv")) {
+      taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK17QInternalMimeData16retrieveData_sysERK7QString9QMetaType")) {
+      taken[5] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[4] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[5] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[10] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[11] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -118,12 +128,23 @@ public:
   //  bool QInternalMimeData::hasFormat(const QString &mimeType) const
   bool hasFormat(const QString &mimeType) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQInternalMimeDataCall0 call = reinterpret_cast<CuteQInternalMimeDataCall0>(taken[0]);
-      bool given = call(this, &mimeType, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQInternalMimeDataCall0 cuteCall = reinterpret_cast<CuteQInternalMimeDataCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &mimeType, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QInternalMimeData::hasFormat(mimeType);
+  }
+
+  //  QStringList QInternalMimeData::formats() const
+  QStringList formats() const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQInternalMimeDataCall1 cuteCall = reinterpret_cast<CuteQInternalMimeDataCall1>(taken[1]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QInternalMimeData::formats();
   }
 
   //  QVariant QInternalMimeData::retrieveData(const QString &mimeType,
@@ -131,24 +152,35 @@ public:
   QVariant retrieveData(
       const QString &mimeType,
       QMetaType type) const override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQInternalMimeDataCall1 call = reinterpret_cast<CuteQInternalMimeDataCall1>(taken[1]);
-      const QVariant * given = call(this, &mimeType, &type, &handled);
-      if (handled && given) return *given;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQInternalMimeDataCall2 cuteCall = reinterpret_cast<CuteQInternalMimeDataCall2>(taken[2]);
+      const QVariant * cuteGiven = cuteCall(this, &mimeType, &type, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QInternalMimeData::retrieveData(mimeType, type);
   }
 
   //  bool QInternalMimeData::hasFormat_sys(const QString &mimeType) const
   bool hasFormat_sys(const QString &mimeType) const override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQInternalMimeDataCall2 call = reinterpret_cast<CuteQInternalMimeDataCall2>(taken[2]);
-      bool given = call(this, &mimeType, &handled);
-      if (handled) return given;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQInternalMimeDataCall3 cuteCall = reinterpret_cast<CuteQInternalMimeDataCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &mimeType, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
+  }
+
+  //  QStringList QInternalMimeData::formats_sys() const
+  QStringList formats_sys() const override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQInternalMimeDataCall4 cuteCall = reinterpret_cast<CuteQInternalMimeDataCall4>(taken[4]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QStringList();
   }
 
   //  QVariant QInternalMimeData::retrieveData_sys(const QString &mimeType,
@@ -156,23 +188,23 @@ public:
   QVariant retrieveData_sys(
       const QString &mimeType,
       QMetaType type) const override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQInternalMimeDataCall3 call = reinterpret_cast<CuteQInternalMimeDataCall3>(taken[3]);
-      const QVariant * given = call(this, &mimeType, &type, &handled);
-      if (handled && given) return *given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQInternalMimeDataCall5 cuteCall = reinterpret_cast<CuteQInternalMimeDataCall5>(taken[5]);
+      const QVariant * cuteGiven = cuteCall(this, &mimeType, &type, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QVariant();
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQInternalMimeDataCall4 call = reinterpret_cast<CuteQInternalMimeDataCall4>(taken[4]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQInternalMimeDataCall6 cuteCall = reinterpret_cast<CuteQInternalMimeDataCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -181,11 +213,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQInternalMimeDataCall5 call = reinterpret_cast<CuteQInternalMimeDataCall5>(taken[5]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQInternalMimeDataCall7 cuteCall = reinterpret_cast<CuteQInternalMimeDataCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -194,11 +226,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQInternalMimeDataCall6 call = reinterpret_cast<CuteQInternalMimeDataCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQInternalMimeDataCall8 cuteCall = reinterpret_cast<CuteQInternalMimeDataCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -207,11 +239,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQInternalMimeDataCall7 call = reinterpret_cast<CuteQInternalMimeDataCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQInternalMimeDataCall9 cuteCall = reinterpret_cast<CuteQInternalMimeDataCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -220,11 +252,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQInternalMimeDataCall8 call = reinterpret_cast<CuteQInternalMimeDataCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQInternalMimeDataCall10 cuteCall = reinterpret_cast<CuteQInternalMimeDataCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -233,11 +265,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQInternalMimeDataCall9 call = reinterpret_cast<CuteQInternalMimeDataCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQInternalMimeDataCall11 cuteCall = reinterpret_cast<CuteQInternalMimeDataCall11>(taken[11]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -246,15 +278,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQInternalMimeDataCall10 call = reinterpret_cast<CuteQInternalMimeDataCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQInternalMimeDataCall12 cuteCall = reinterpret_cast<CuteQInternalMimeDataCall12>(taken[12]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QInternalMimeData::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QInternalMimeData::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QInternalMimeData::metaObject() const
@@ -393,6 +468,13 @@ bool ritual_take_QInternalMimeData(
   return static_cast<CuteQInternalMimeData *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QInternalMimeData, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QInternalMimeData() {
+  return &QInternalMimeData::staticMetaObject;
+}
+
 //  bool QInternalMimeData::hasFormat(const QString &mimeType) const
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZNK17QInternalMimeData9hasFormatERK7QString(
@@ -412,4 +494,21 @@ QVariant *ritual_own_ZNK17QInternalMimeData12retrieveDataERK7QString9QMetaType(
       static_cast<const OwnQInternalMimeData *>(self)->OwnQInternalMimeData::retrieveData(
           *mimeType,
           *type));
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QInternalMimeData::QInternalMimeData()
+extern "C" Q_DECL_EXPORT
+QInternalMimeData *ritual_ZN17QInternalMimeDataC1Ev() {
+  return new CuteQInternalMimeData();
+}
+
+//  QStringList QInternalMimeData::formats() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK17QInternalMimeData7formatsEv(
+    const QInternalMimeData *self) {
+  return new QList<QString>(self->QInternalMimeData::formats());
 }

@@ -13,6 +13,9 @@
 #include <QtCore/qlocale.h>
 #include <QtCore/qmargins.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuickTemplates2/private/qquickweeknumbermodel_p.h>
+#include <QtCore/private/qabstractitemmodel_p.h>
+#include <QtCore/qdatetime.h>
 #include <QtQuickTemplates2/private/qquickweeknumbercolumn_p.h>
 #include <QtQuickTemplates2/private/qquickweeknumbermodel_p.h>
 #include <QtQuickTemplates2/private/qquickcontrol_p_p.h>
@@ -88,6 +91,93 @@ inline void QQuickWeekNumberColumn::paddingChange(const QMarginsF &newPadding, c
     QQuickControl::paddingChange(newPadding, oldPadding);
     if (isComponentComplete())
         d->resizeItems();
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickweeknumbermodel.cpp, line 12, as local:qquickweeknumbermodel.cpp:QQuickWeekNumberModelPrivate
+class QQuickWeekNumberModelPrivate : public QAbstractItemModelPrivate
+{
+    Q_DECLARE_PUBLIC(QQuickWeekNumberModel)
+
+public:
+    QQuickWeekNumberModelPrivate() : month(-1), year(-1), weekNumbers{}
+    {
+        QDate date = QDate::currentDate();
+        init(date.month(), date.year(), locale);
+        month = date.month();
+        year = date.year();
+    }
+
+    void init(int month, int year, const QLocale &locale = QLocale());
+    static QDate calculateFirst(int month, int year, const QLocale &locale);
+
+    int month;
+    int year;
+    QLocale locale;
+    int weekNumbers[6];
+};
+
+//  from ../qtdeclarative/src/quicktemplates/qquickweeknumbermodel.cpp, line 34, as local:qquickweeknumbermodel.cpp:QQuickWeekNumberModelPrivate::init
+inline void QQuickWeekNumberModelPrivate::init(int m, int y, const QLocale &l)
+{
+    Q_Q(QQuickWeekNumberModel);
+    if (m == month && y == year && l.firstDayOfWeek() == locale.firstDayOfWeek())
+        return;
+
+    // The actual first (1st) day of the month.
+    QDate firstDayOfMonthDate(y, m, 1);
+    int difference = ((firstDayOfMonthDate.dayOfWeek() - l.firstDayOfWeek()) + 7) % 7;
+    // The first day to display should never be the 1st of the month, as we want some days from
+    // the previous month to be visible.
+    if (difference == 0)
+        difference += 7;
+
+    for (int i = 0; i < 6; ++i)
+        weekNumbers[i] = firstDayOfMonthDate.addDays(i * 7 - difference).weekNumber();
+
+    if (q) // null at construction
+        emit q->dataChanged(q->index(0, 0), q->index(5, 0));
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickweeknumbermodel.cpp, line 60, as _ZNK21QQuickWeekNumberModel5monthEv
+inline int QQuickWeekNumberModel::month() const
+{
+    Q_D(const QQuickWeekNumberModel);
+    return d->month;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickweeknumbermodel.cpp, line 76, as _ZNK21QQuickWeekNumberModel4yearEv
+inline int QQuickWeekNumberModel::year() const
+{
+    Q_D(const QQuickWeekNumberModel);
+    return d->year;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickweeknumbercolumn.cpp, line 88, as _ZNK22QQuickWeekNumberColumn5monthEv
+inline int QQuickWeekNumberColumn::month() const
+{
+    Q_D(const QQuickWeekNumberColumn);
+    return d->model->month() - 1;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickweeknumbercolumn.cpp, line 112, as _ZNK22QQuickWeekNumberColumn4yearEv
+inline int QQuickWeekNumberColumn::year() const
+{
+    Q_D(const QQuickWeekNumberColumn);
+    return d->model->year();
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickweeknumbercolumn.cpp, line 135, as _ZNK22QQuickWeekNumberColumn6sourceEv
+inline QVariant QQuickWeekNumberColumn::source() const
+{
+    Q_D(const QQuickWeekNumberColumn);
+    return d->source;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickweeknumbercolumn.cpp, line 169, as _ZNK22QQuickWeekNumberColumn8delegateEv
+inline QQmlComponent *QQuickWeekNumberColumn::delegate() const
+{
+    Q_D(const QQuickWeekNumberColumn);
+    return d->delegate;
 }
 //  -----------------------------------------------------------------------
 

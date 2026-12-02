@@ -30,6 +30,7 @@
     "ritual_take_QWaylandQuickXdgOutputV1": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWaylandQuickXdgOutputV1": ["address"],
     "ritual_own_ZN24QWaylandQuickXdgOutputV110classBeginEv": [
       "nothing", "address"
     ],

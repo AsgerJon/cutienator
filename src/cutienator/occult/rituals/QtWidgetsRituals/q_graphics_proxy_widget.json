@@ -131,6 +131,7 @@
     "ritual_take_QGraphicsProxyWidget": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGraphicsProxyWidget": ["address"],
     "ritual_own_ZN20QGraphicsProxyWidget11setGeometryERK6QRectF": [
       "nothing", "address", "address"
     ],

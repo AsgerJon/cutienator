@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable, TypeException
 
-from . import DependencyTree, NamespaceGenerator
+from . import DependencyTree, NamespaceGenerator, TopEnumGenerator
 from ._class_generator import ClassGenerator
 from .class_tables import LISTED_FIRST
 
@@ -227,6 +227,15 @@ class PackageGenerator:
     see 'DependencyTree.getEnumSpaces'."""
     return self.getDependencyTree().getEnumSpaces(self.getPartName())
 
+  def _createTopEnumGenerator(self) -> TopEnumGenerator:
+    """Gives the 'TopEnumGenerator' of the file of the enums Qt writes at
+    the top of the part, with the same tree and folder."""
+    generator = TopEnumGenerator()
+    generator.setDependencyTree(self.getDependencyTree())
+    generator.setPartName(self.getPartName())
+    generator.setWorkFolder(self.getWorkFolder())
+    return generator
+
   def _createNamespaceGenerator(self, spaceName: str) -> NamespaceGenerator:
     """Gives the 'NamespaceGenerator' of the file of the enums one
     namespace has in the part, with the same tree and folder."""
@@ -276,6 +285,10 @@ class PackageGenerator:
     for generator in generators:
       stem = generator.getFileStem(generator.getClassName())
       entries.extend((name, stem) for name in generator.getNamedLists())
+    #  The enums Qt writes at the top of the part, in a file of their own.
+    topEnums = self._createTopEnumGenerator()
+    entries.extend(
+        (name, topEnums.getFileStem()) for name in topEnums.getNames())
     self.__package_entries__ = (*entries,)
     return self.__package_entries__
 
@@ -562,6 +575,7 @@ class PackageGenerator:
     known.update(
         '%s.py' % self._createNamespaceGenerator(space).getFileStem()
         for space in self.getEnumSpaces())
+    known.add('%s.py' % TopEnumGenerator.getFileStem())
     return (*(
         os.path.join(folder, name) for name in sorted(os.listdir(folder))
         if name.startswith('_q') and name.endswith('.py')
@@ -656,4 +670,8 @@ class PackageGenerator:
     for enumFile, enumText in enumTexts.items():
       with open(enumFile, 'w') as file:
         file.write(enumText)
+    #  The enums Qt writes at the top of the part, which it lists.
+    topEnums = self._createTopEnumGenerator()
+    if topEnums.getEnumNames():
+      topEnums.write()
     return self.getPackageFile()

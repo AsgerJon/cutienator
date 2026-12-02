@@ -438,10 +438,13 @@ typedef const QByteArray * (*CuteQIconvCodecCall1)(const void *, int *);
 typedef int (*CuteQIconvCodecCall2)(const void *, int *);
 #endif  // QT_CONFIG(iconv)
 #endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+typedef const QList<QByteArray> * (*CuteQIconvCodecCall3)(const void *, int *);
+#endif  // QT_CONFIG(textcodec)
 class CuteQIconvCodec : public QIconvCodec {
 public:
   using QIconvCodec::QIconvCodec;
-  void *taken[3] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(textcodec)
@@ -468,6 +471,12 @@ public:
     }
 #endif  // QT_CONFIG(iconv)
 #endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+    if (!std::strcmp(key, "_ZNK10QTextCodec7aliasesEv")) {
+      taken[3] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(textcodec)
     return false;
   }
 
@@ -480,10 +489,10 @@ public:
       int a1,
       QTextCodec::ConverterState *a2) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQIconvCodecCall0 call = reinterpret_cast<CuteQIconvCodecCall0>(taken[0]);
-      const QByteArray * given = call(this, a0, a1, a2, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQIconvCodecCall0 cuteCall = reinterpret_cast<CuteQIconvCodecCall0>(taken[0]);
+      const QByteArray * cuteGiven = cuteCall(this, a0, a1, a2, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QIconvCodec::convertFromUnicode(a0, a1, a2);
   }
@@ -495,10 +504,10 @@ public:
   //  QByteArray QIconvCodec::name() const
   QByteArray name() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQIconvCodecCall1 call = reinterpret_cast<CuteQIconvCodecCall1>(taken[1]);
-      const QByteArray * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQIconvCodecCall1 cuteCall = reinterpret_cast<CuteQIconvCodecCall1>(taken[1]);
+      const QByteArray * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QIconvCodec::name();
   }
@@ -510,14 +519,27 @@ public:
   //  int QIconvCodec::mibEnum() const
   int mibEnum() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQIconvCodecCall2 call = reinterpret_cast<CuteQIconvCodecCall2>(taken[2]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQIconvCodecCall2 cuteCall = reinterpret_cast<CuteQIconvCodecCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIconvCodec::mibEnum();
   }
 #endif  // QT_CONFIG(iconv)
+#endif  // QT_CONFIG(textcodec)
+
+#if QT_CONFIG(textcodec)
+  //  QList<QByteArray> QTextCodec::aliases() const
+  QList<QByteArray> aliases() const override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQIconvCodecCall3 cuteCall = reinterpret_cast<CuteQIconvCodecCall3>(taken[3]);
+      const QList<QByteArray> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QTextCodec::aliases();
+  }
 #endif  // QT_CONFIG(textcodec)
 };
 

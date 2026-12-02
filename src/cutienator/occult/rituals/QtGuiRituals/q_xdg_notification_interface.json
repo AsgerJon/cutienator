@@ -47,6 +47,7 @@
     "ritual_take_QXdgNotificationInterface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QXdgNotificationInterface": ["address"],
     "ritual_drop_QXdgNotificationInterface__QDBusPendingReply": [
       "nothing", "address"
     ],

@@ -107,6 +107,7 @@
     "ritual_take_QSGDefaultRenderContext": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGDefaultRenderContext": ["address"],
     "ritual_own_ZNK23QSGDefaultRenderContext3rhiEv": ["address", "address"],
     "ritual_own_ZNK23QSGDefaultRenderContext7isValidEv": ["bool", "address"],
     "ritual_own_ZN23QSGDefaultRenderContext10initializeEPKN16QSGRenderContext10InitParamsE": [

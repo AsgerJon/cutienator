@@ -128,6 +128,7 @@
     "ritual_ZN13QNetworkReply6d_funcEv": ["address", "address"],
     "ritual_ZNK13QNetworkReply6d_funcEv": ["address", "address"],
     "ritual_take_QNetworkReply": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QNetworkReply": ["address"],
     "ritual_own_ZN13QNetworkReply5closeEv": ["nothing", "address"],
     "ritual_own_ZNK13QNetworkReply12isSequentialEv": ["bool", "address"],
     "ritual_own_ZN13QNetworkReply17setReadBufferSizeEx": [
@@ -140,6 +141,9 @@
       "nothing", "address", "address"
     ],
     "ritual_own_ZNK13QNetworkReply30sslConfigurationImplementationER17QSslConfiguration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN13QNetworkReply29ignoreSslErrorsImplementationERK5QListI9QSslErrorE": [
       "nothing", "address", "address"
     ]
   }

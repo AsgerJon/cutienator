@@ -56,6 +56,7 @@
     "ritual_ZN17QQuickActionGroup6d_funcEv": ["address", "address"],
     "ritual_ZNK17QQuickActionGroup6d_funcEv": ["address", "address"],
     "ritual_take_QQuickActionGroup": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickActionGroup": ["address"],
     "ritual_drop_QQuickActionGroup__QQmlListProperty_QQuickAction": [
       "nothing", "address"
     ]

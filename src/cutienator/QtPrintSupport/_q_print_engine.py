@@ -14,6 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from ..QtGui import QPaintDevice
 from . import QPrinter
 
@@ -100,6 +101,19 @@ class QPrintEngine(CuteMixin, metaclass=MetaCute):
     PPK_PaperSize = Kee[int](10)
     PPK_CustomBase = Kee[int](65280)
 
+  #  Qt's 'QSet<QPrintEngine::PrintEnginePropertyKey>': the set of
+  #  QPrintEngine::PrintEnginePropertyKey, which
+  #  'QSet[PrintEnginePropertyKey]' gives. It is made here, so that there is
+  #  one as soon as there can be a QPrintEngine::PrintEnginePropertyKey.
+  QSet.createKind(
+      PrintEnginePropertyKey, 'enum',
+      make='ritual_qset_make_QPrintEngine__PrintEnginePropertyKey',
+      add='ritual_qset_add_QPrintEngine__PrintEnginePropertyKey',
+      size='ritual_qset_size_QPrintEngine__PrintEnginePropertyKey',
+      at='ritual_qset_at_QPrintEngine__PrintEnginePropertyKey',
+      drop='ritual_qset_drop_QPrintEngine__PrintEnginePropertyKey',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,8 +126,8 @@ class QPrintEngine(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPrintEngine'
 
-  #  A C++ QPrintEngine Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QPrintEngine Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPrintEngine'
 

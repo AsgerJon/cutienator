@@ -73,45 +73,51 @@ typedef void (*CuteQTlsPrivate_DtlsCryptographCall14)(const void *, QUdpSocket *
 typedef void (*CuteQTlsPrivate_DtlsCryptographCall15)(const void *, QUdpSocket *, int *);
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-typedef const QSslCipher * (*CuteQTlsPrivate_DtlsCryptographCall16)(const void *, int *);
+typedef const QList<QSslError> * (*CuteQTlsPrivate_DtlsCryptographCall16)(const void *, int *);
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-typedef int (*CuteQTlsPrivate_DtlsCryptographCall17)(const void *, int *);
+typedef void (*CuteQTlsPrivate_DtlsCryptographCall17)(const void *, const QList<QSslError> *, int *);
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-typedef qint64 (*CuteQTlsPrivate_DtlsCryptographCall18)(const void *, QUdpSocket *, const QByteArray *, int *);
+typedef const QSslCipher * (*CuteQTlsPrivate_DtlsCryptographCall18)(const void *, int *);
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-typedef const QByteArray * (*CuteQTlsPrivate_DtlsCryptographCall19)(const void *, QUdpSocket *, const QByteArray *, int *);
+typedef int (*CuteQTlsPrivate_DtlsCryptographCall19)(const void *, int *);
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-typedef void (*CuteQTlsPrivate_DtlsCryptographCall20)(const void *, int, const QString *, int *);
+typedef qint64 (*CuteQTlsPrivate_DtlsCryptographCall20)(const void *, QUdpSocket *, const QByteArray *, int *);
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-typedef int (*CuteQTlsPrivate_DtlsCryptographCall21)(const void *, int *);
+typedef const QByteArray * (*CuteQTlsPrivate_DtlsCryptographCall21)(const void *, QUdpSocket *, const QByteArray *, int *);
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-typedef QString * (*CuteQTlsPrivate_DtlsCryptographCall22)(const void *, int *);
+typedef void (*CuteQTlsPrivate_DtlsCryptographCall22)(const void *, int, const QString *, int *);
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-typedef void (*CuteQTlsPrivate_DtlsCryptographCall23)(const void *, int *);
+typedef int (*CuteQTlsPrivate_DtlsCryptographCall23)(const void *, int *);
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-typedef void (*CuteQTlsPrivate_DtlsCryptographCall24)(const void *, const QSslConfiguration *, int *);
+typedef QString * (*CuteQTlsPrivate_DtlsCryptographCall24)(const void *, int *);
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-typedef const QSslConfiguration * (*CuteQTlsPrivate_DtlsCryptographCall25)(const void *, int *);
+typedef void (*CuteQTlsPrivate_DtlsCryptographCall25)(const void *, int *);
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-typedef bool (*CuteQTlsPrivate_DtlsCryptographCall26)(const void *, const QDtlsClientVerifier::GeneratorParameters *, int *);
+typedef void (*CuteQTlsPrivate_DtlsCryptographCall26)(const void *, const QSslConfiguration *, int *);
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-typedef const QDtlsClientVerifier::GeneratorParameters * (*CuteQTlsPrivate_DtlsCryptographCall27)(const void *, int *);
+typedef const QSslConfiguration * (*CuteQTlsPrivate_DtlsCryptographCall27)(const void *, int *);
+#endif  // QT_CONFIG(dtls)
+#if QT_CONFIG(dtls)
+typedef bool (*CuteQTlsPrivate_DtlsCryptographCall28)(const void *, const QDtlsClientVerifier::GeneratorParameters *, int *);
+#endif  // QT_CONFIG(dtls)
+#if QT_CONFIG(dtls)
+typedef const QDtlsClientVerifier::GeneratorParameters * (*CuteQTlsPrivate_DtlsCryptographCall29)(const void *, int *);
 #endif  // QT_CONFIG(dtls)
 class CuteQTlsPrivate_DtlsCryptograph : public QTlsPrivate::DtlsCryptograph {
 public:
   using QTlsPrivate::DtlsCryptograph::DtlsCryptograph;
-  void *taken[28] = {};
+  void *taken[30] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(dtls)
@@ -211,74 +217,86 @@ public:
     }
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15DtlsCryptograph17dtlsSessionCipherEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15DtlsCryptograph22peerVerificationErrorsEv")) {
       taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate15DtlsCryptograph19dtlsSessionProtocolEv")) {
+    if (!std::strcmp(key, "_ZN11QTlsPrivate15DtlsCryptograph24ignoreVerificationErrorsERK5QListI9QSslErrorE")) {
       taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-    if (!std::strcmp(key, "_ZN11QTlsPrivate15DtlsCryptograph22writeDatagramEncryptedEP10QUdpSocketRK10QByteArray")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15DtlsCryptograph17dtlsSessionCipherEv")) {
       taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-    if (!std::strcmp(key, "_ZN11QTlsPrivate15DtlsCryptograph15decryptDatagramEP10QUdpSocketRK10QByteArray")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate15DtlsCryptograph19dtlsSessionProtocolEv")) {
       taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-    if (!std::strcmp(key, "_ZN11QTlsPrivate8DtlsBase12setDtlsErrorE10QDtlsErrorRK7QString")) {
+    if (!std::strcmp(key, "_ZN11QTlsPrivate15DtlsCryptograph22writeDatagramEncryptedEP10QUdpSocketRK10QByteArray")) {
       taken[20] = call;
       return true;
     }
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate8DtlsBase5errorEv")) {
+    if (!std::strcmp(key, "_ZN11QTlsPrivate15DtlsCryptograph15decryptDatagramEP10QUdpSocketRK10QByteArray")) {
       taken[21] = call;
       return true;
     }
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate8DtlsBase11errorStringEv")) {
+    if (!std::strcmp(key, "_ZN11QTlsPrivate8DtlsBase12setDtlsErrorE10QDtlsErrorRK7QString")) {
       taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-    if (!std::strcmp(key, "_ZN11QTlsPrivate8DtlsBase14clearDtlsErrorEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate8DtlsBase5errorEv")) {
       taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-    if (!std::strcmp(key, "_ZN11QTlsPrivate8DtlsBase16setConfigurationERK17QSslConfiguration")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate8DtlsBase11errorStringEv")) {
       taken[24] = call;
       return true;
     }
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate8DtlsBase13configurationEv")) {
+    if (!std::strcmp(key, "_ZN11QTlsPrivate8DtlsBase14clearDtlsErrorEv")) {
       taken[25] = call;
       return true;
     }
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-    if (!std::strcmp(key, "_ZN11QTlsPrivate8DtlsBase28setCookieGeneratorParametersERKN19QDtlsClientVerifier19GeneratorParametersE")) {
+    if (!std::strcmp(key, "_ZN11QTlsPrivate8DtlsBase16setConfigurationERK17QSslConfiguration")) {
       taken[26] = call;
       return true;
     }
 #endif  // QT_CONFIG(dtls)
 #if QT_CONFIG(dtls)
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate8DtlsBase25cookieGeneratorParametersEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate8DtlsBase13configurationEv")) {
       taken[27] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(dtls)
+#if QT_CONFIG(dtls)
+    if (!std::strcmp(key, "_ZN11QTlsPrivate8DtlsBase28setCookieGeneratorParametersERKN19QDtlsClientVerifier19GeneratorParametersE")) {
+      taken[28] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(dtls)
+#if QT_CONFIG(dtls)
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate8DtlsBase25cookieGeneratorParametersEv")) {
+      taken[29] = call;
       return true;
     }
 #endif  // QT_CONFIG(dtls)
@@ -290,12 +308,12 @@ public:
   //      const
   QSslSocket::SslMode cryptographMode() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall0 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QSslSocket::SslMode>(given);
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall0 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSslSocket::SslMode>(cuteGiven);
     }
-    return {};
+    return QSslSocket::SslMode();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -307,10 +325,10 @@ public:
       quint16 port,
       const QString &name) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall1 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall1>(taken[1]);
-      call(this, &addr, port, &name, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall1 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall1>(taken[1]);
+      cuteCall(this, &addr, port, &name, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(dtls)
@@ -319,12 +337,12 @@ public:
   //  QHostAddress QTlsPrivate::DtlsCryptograph::peerAddress() const
   QHostAddress peerAddress() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall2 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall2>(taken[2]);
-      const QHostAddress * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall2 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall2>(taken[2]);
+      const QHostAddress * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QHostAddress();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -332,12 +350,12 @@ public:
   //  quint16 QTlsPrivate::DtlsCryptograph::peerPort() const
   quint16 peerPort() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall3 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall3>(taken[3]);
-      quint16 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall3 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall3>(taken[3]);
+      quint16 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return quint16();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -346,10 +364,10 @@ public:
   //      QString &name)
   void setPeerVerificationName(const QString &name) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall4 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall4>(taken[4]);
-      call(this, &name, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall4 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall4>(taken[4]);
+      cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(dtls)
@@ -358,16 +376,16 @@ public:
   //  QString QTlsPrivate::DtlsCryptograph::peerVerificationName() const
   QString peerVerificationName() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall5 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall5>(taken[5]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall5 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall5>(taken[5]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -375,10 +393,10 @@ public:
   //  void QTlsPrivate::DtlsCryptograph::setDtlsMtuHint(quint16 mtu)
   void setDtlsMtuHint(quint16 mtu) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall6 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall6>(taken[6]);
-      call(this, mtu, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall6 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall6>(taken[6]);
+      cuteCall(this, mtu, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(dtls)
@@ -387,12 +405,12 @@ public:
   //  quint16 QTlsPrivate::DtlsCryptograph::dtlsMtuHint() const
   quint16 dtlsMtuHint() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall7 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall7>(taken[7]);
-      quint16 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall7 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall7>(taken[7]);
+      quint16 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return quint16();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -400,12 +418,12 @@ public:
   //  QDtls::HandshakeState QTlsPrivate::DtlsCryptograph::state() const
   QDtls::HandshakeState state() const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall8 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall8>(taken[8]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QDtls::HandshakeState>(given);
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall8 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall8>(taken[8]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QDtls::HandshakeState>(cuteGiven);
     }
-    return {};
+    return QDtls::HandshakeState();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -413,12 +431,12 @@ public:
   //  bool QTlsPrivate::DtlsCryptograph::isConnectionEncrypted() const
   bool isConnectionEncrypted() const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall9 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall9>(taken[9]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall9 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -427,12 +445,12 @@ public:
   //      const QByteArray &dgram)
   bool startHandshake(QUdpSocket *socket, const QByteArray &dgram) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall10 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall10>(taken[10]);
-      bool given = call(this, socket, &dgram, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall10 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, socket, &dgram, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -440,12 +458,12 @@ public:
   //  bool QTlsPrivate::DtlsCryptograph::handleTimeout(QUdpSocket *socket)
   bool handleTimeout(QUdpSocket *socket) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall11 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall11>(taken[11]);
-      bool given = call(this, socket, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall11 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, socket, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -456,12 +474,12 @@ public:
       QUdpSocket *socket,
       const QByteArray &dgram) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall12 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall12>(taken[12]);
-      bool given = call(this, socket, &dgram, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall12 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, socket, &dgram, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -470,12 +488,12 @@ public:
   //      *socket)
   bool resumeHandshake(QUdpSocket *socket) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall13 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall13>(taken[13]);
-      bool given = call(this, socket, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall13 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, socket, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -483,10 +501,10 @@ public:
   //  void QTlsPrivate::DtlsCryptograph::abortHandshake(QUdpSocket *socket)
   void abortHandshake(QUdpSocket *socket) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall14 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall14>(taken[14]);
-      call(this, socket, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall14 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall14>(taken[14]);
+      cuteCall(this, socket, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(dtls)
@@ -496,10 +514,38 @@ public:
   //      *socket)
   void sendShutdownAlert(QUdpSocket *socket) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall15 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall15>(taken[15]);
-      call(this, socket, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall15 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall15>(taken[15]);
+      cuteCall(this, socket, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+#endif  // QT_CONFIG(dtls)
+
+#if QT_CONFIG(dtls)
+  //  QList<QSslError>
+  //      QTlsPrivate::DtlsCryptograph::peerVerificationErrors() const
+  QList<QSslError> peerVerificationErrors() const override {
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall16 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall16>(taken[16]);
+      const QList<QSslError> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QList<QSslError>();
+  }
+#endif  // QT_CONFIG(dtls)
+
+#if QT_CONFIG(dtls)
+  //  void QTlsPrivate::DtlsCryptograph::ignoreVerificationErrors(const
+  //      QList<QSslError> &errorsToIgnore)
+  void ignoreVerificationErrors(
+      const QList<QSslError> &errorsToIgnore) override {
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall17 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall17>(taken[17]);
+      cuteCall(this, &errorsToIgnore, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(dtls)
@@ -507,13 +553,13 @@ public:
 #if QT_CONFIG(dtls)
   //  QSslCipher QTlsPrivate::DtlsCryptograph::dtlsSessionCipher() const
   QSslCipher dtlsSessionCipher() const override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall16 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall16>(taken[16]);
-      const QSslCipher * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall18 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall18>(taken[18]);
+      const QSslCipher * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QSslCipher();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -521,13 +567,13 @@ public:
   //  QSsl::SslProtocol QTlsPrivate::DtlsCryptograph::dtlsSessionProtocol()
   //      const
   QSsl::SslProtocol dtlsSessionProtocol() const override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall17 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall17>(taken[17]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QSsl::SslProtocol>(given);
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall19 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall19>(taken[19]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSsl::SslProtocol>(cuteGiven);
     }
-    return {};
+    return QSsl::SslProtocol();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -538,13 +584,13 @@ public:
   qint64 writeDatagramEncrypted(
       QUdpSocket *socket,
       const QByteArray &dgram) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall18 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall18>(taken[18]);
-      qint64 given = call(this, socket, &dgram, &handled);
-      if (handled) return given;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall20 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall20>(taken[20]);
+      qint64 cuteGiven = cuteCall(this, socket, &dgram, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return qint64();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -554,13 +600,13 @@ public:
   QByteArray decryptDatagram(
       QUdpSocket *socket,
       const QByteArray &dgram) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall19 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall19>(taken[19]);
-      const QByteArray * given = call(this, socket, &dgram, &handled);
-      if (handled && given) return *given;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall21 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall21>(taken[21]);
+      const QByteArray * cuteGiven = cuteCall(this, socket, &dgram, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QByteArray();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -568,11 +614,11 @@ public:
   //  void QTlsPrivate::DtlsBase::setDtlsError(QDtlsError code, const
   //      QString &description)
   void setDtlsError(QDtlsError code, const QString &description) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall20 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall20>(taken[20]);
-      call(this, static_cast<int>(code), &description, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall22 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall22>(taken[22]);
+      cuteCall(this, static_cast<int>(code), &description, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(dtls)
@@ -580,41 +626,41 @@ public:
 #if QT_CONFIG(dtls)
   //  QDtlsError QTlsPrivate::DtlsBase::error() const
   QDtlsError error() const override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall21 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall21>(taken[21]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QDtlsError>(given);
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall23 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall23>(taken[23]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QDtlsError>(cuteGiven);
     }
-    return {};
+    return QDtlsError();
   }
 #endif  // QT_CONFIG(dtls)
 
 #if QT_CONFIG(dtls)
   //  QString QTlsPrivate::DtlsBase::errorString() const
   QString errorString() const override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall22 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall22>(taken[22]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall24 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall24>(taken[24]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 #endif  // QT_CONFIG(dtls)
 
 #if QT_CONFIG(dtls)
   //  void QTlsPrivate::DtlsBase::clearDtlsError()
   void clearDtlsError() override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall23 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall23>(taken[23]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall25 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall25>(taken[25]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(dtls)
@@ -623,11 +669,11 @@ public:
   //  void QTlsPrivate::DtlsBase::setConfiguration(const QSslConfiguration
   //      &configuration)
   void setConfiguration(const QSslConfiguration &configuration) override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall24 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall24>(taken[24]);
-      call(this, &configuration, &handled);
-      if (handled) return;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall26 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall26>(taken[26]);
+      cuteCall(this, &configuration, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(dtls)
@@ -635,13 +681,13 @@ public:
 #if QT_CONFIG(dtls)
   //  QSslConfiguration QTlsPrivate::DtlsBase::configuration() const
   QSslConfiguration configuration() const override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall25 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall25>(taken[25]);
-      const QSslConfiguration * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall27 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall27>(taken[27]);
+      const QSslConfiguration * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QSslConfiguration();
   }
 #endif  // QT_CONFIG(dtls)
 
@@ -650,26 +696,26 @@ public:
   //      GenParams &params)
   bool setCookieGeneratorParameters(
       const QTlsPrivate::DtlsBase::GenParams &params) override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall26 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall26>(taken[26]);
-      bool given = call(this, &params, &handled);
-      if (handled) return given;
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall28 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall28>(taken[28]);
+      bool cuteGiven = cuteCall(this, &params, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(dtls)
 
 #if QT_CONFIG(dtls)
   //  GenParams QTlsPrivate::DtlsBase::cookieGeneratorParameters() const
   QTlsPrivate::DtlsBase::GenParams cookieGeneratorParameters() const override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQTlsPrivate_DtlsCryptographCall27 call = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall27>(taken[27]);
-      const QDtlsClientVerifier::GeneratorParameters * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_DtlsCryptographCall29 cuteCall = reinterpret_cast<CuteQTlsPrivate_DtlsCryptographCall29>(taken[29]);
+      const QDtlsClientVerifier::GeneratorParameters * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QTlsPrivate::DtlsBase::GenParams();
   }
 #endif  // QT_CONFIG(dtls)
 };
@@ -863,6 +909,20 @@ bool ritual_take_QTlsPrivate_DtlsCryptograph(
     const char *key,
     void *call) {
   return static_cast<CuteQTlsPrivate_DtlsCryptograph *>(self)->take(key, call);
+}
+
+#endif  // QT_CONFIG(dtls)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(dtls)
+
+//  QTlsPrivate::DtlsCryptograph::DtlsCryptograph()
+extern "C" Q_DECL_EXPORT
+QTlsPrivate::DtlsCryptograph *ritual_ZN11QTlsPrivate15DtlsCryptographC1Ev() {
+  return new CuteQTlsPrivate_DtlsCryptograph();
 }
 
 #endif  // QT_CONFIG(dtls)

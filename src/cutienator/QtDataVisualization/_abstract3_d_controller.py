@@ -256,27 +256,10 @@ class Abstract3DController(QObject):
       'queriedGraphPositionChanged', 'marginChanged',
   )
 
-  #  A C++ Abstract3DController Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ Abstract3DController Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Abstract3DController'
-
-  #  The functions Qt calls itself that Abstract3DController is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'axes': (
-          'QList<QAbstract3DAxis *> Abstract3DController::axes() const',
-      ),
-      'inputHandlers': (
-          'QList<QAbstract3DInputHandler *> '
-          'Abstract3DController::inputHandlers() const',
-      ),
-      'themes': (
-          'QList<Q3DTheme *> Abstract3DController::themes() const',
-      ),
-  }
 
   #  The functions Qt calls itself that Abstract3DController is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -383,6 +366,11 @@ class Abstract3DController(QObject):
                ('address', 'address', 'QtDataVisualization:QAbstract3DAxis'),
            )),
       ),
+      'axes': (
+          ('_ZNK20Abstract3DController4axesEv',
+           ('address', 'list', 'QList|QtDataVisualization:QAbstract3DAxis'),
+           ()),
+      ),
       'addInputHandler': (
           ('_ZN20Abstract3DController15addInputHandlerEP23QAbstract3DInputH'
            'andler',
@@ -416,6 +404,12 @@ class Abstract3DController(QObject):
             'QtDataVisualization:QAbstract3DInputHandler'),
            ()),
       ),
+      'inputHandlers': (
+          ('_ZNK20Abstract3DController13inputHandlersEv',
+           ('address', 'list',
+            'QList|QtDataVisualization:QAbstract3DInputHandler'),
+           ()),
+      ),
       'addTheme': (
           ('_ZN20Abstract3DController8addThemeEP8Q3DTheme',
            ('nothing', 'nothing', ''),
@@ -441,6 +435,11 @@ class Abstract3DController(QObject):
       'activeTheme': (
           ('_ZNK20Abstract3DController11activeThemeEv',
            ('address', 'address', 'QtDataVisualization:Q3DTheme'),
+           ()),
+      ),
+      'themes': (
+          ('_ZNK20Abstract3DController6themesEv',
+           ('address', 'list', 'QList|QtDataVisualization:Q3DTheme'),
            ()),
       ),
       'setSelectionMode': (
@@ -1285,7 +1284,10 @@ class Abstract3DController(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QAbstract3DAxis *> Abstract3DController::axes() const
-    address = self.uglySide.call('ritual_ZNK20Abstract3DController4axesEv')
+    ritual = 'ritual_ZNK20Abstract3DController4axesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK20Abstract3DController4axesEv'
+    address = self.uglySide.call(ritual)
     return QList[QAbstract3DAxis]._cuteOwning(address)
 
   def inputHandlers(self) -> QList[QAbstract3DInputHandler]:
@@ -1304,9 +1306,10 @@ class Abstract3DController(QObject):
     """
     #  QList<QAbstract3DInputHandler *> Abstract3DController::inputHandlers()
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK20Abstract3DController13inputHandlersEv',
-    )
+    ritual = 'ritual_ZNK20Abstract3DController13inputHandlersEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK20Abstract3DController13inputHandlersEv'
+    address = self.uglySide.call(ritual)
     return QList[QAbstract3DInputHandler]._cuteOwning(address)
 
   def activeTheme(self) -> Optional[Q3DTheme]:
@@ -1343,7 +1346,10 @@ class Abstract3DController(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<Q3DTheme *> Abstract3DController::themes() const
-    address = self.uglySide.call('ritual_ZNK20Abstract3DController6themesEv')
+    ritual = 'ritual_ZNK20Abstract3DController6themesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK20Abstract3DController6themesEv'
+    address = self.uglySide.call(ritual)
     return QList[Q3DTheme]._cuteOwning(address)
 
   def selectionMode(self) -> QAbstract3DGraph.SelectionFlags:

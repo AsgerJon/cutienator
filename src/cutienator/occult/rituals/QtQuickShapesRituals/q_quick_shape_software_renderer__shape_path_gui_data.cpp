@@ -152,3 +152,47 @@ void ritual_set_27QQuickShapeSoftwareRenderer16ShapePathGuiData8fillRule(
     Qt::FillRule value) {
   self->fillRule = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQuickShapeSoftwareRenderer::ShapePathGuiData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickShapeSoftwareRenderer::ShapePathGuiData> *ritual_list_make_QQuickShapeSoftwareRenderer__ShapePathGuiData() {
+  return new QList<QQuickShapeSoftwareRenderer::ShapePathGuiData>();
+}
+
+//  void QList<QQuickShapeSoftwareRenderer::ShapePathGuiData>::append(const
+//      QQuickShapeSoftwareRenderer::ShapePathGuiData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickShapeSoftwareRenderer__ShapePathGuiData(
+    QList<QQuickShapeSoftwareRenderer::ShapePathGuiData> *self,
+    const QQuickShapeSoftwareRenderer::ShapePathGuiData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickShapeSoftwareRenderer::ShapePathGuiData>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickShapeSoftwareRenderer__ShapePathGuiData(
+    const QList<QQuickShapeSoftwareRenderer::ShapePathGuiData> *self) {
+  return self->size();
+}
+
+//  const QQuickShapeSoftwareRenderer::ShapePathGuiData
+//      &QList<QQuickShapeSoftwareRenderer::ShapePathGuiData>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQuickShapeSoftwareRenderer::ShapePathGuiData *ritual_list_at_QQuickShapeSoftwareRenderer__ShapePathGuiData(
+    const QList<QQuickShapeSoftwareRenderer::ShapePathGuiData> *self,
+    long long index) {
+  return new QQuickShapeSoftwareRenderer::ShapePathGuiData(self->at(index));
+}
+
+//  QList<QQuickShapeSoftwareRenderer::ShapePathGuiData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickShapeSoftwareRenderer__ShapePathGuiData(
+    QList<QQuickShapeSoftwareRenderer::ShapePathGuiData> *self) {
+  delete self;
+}

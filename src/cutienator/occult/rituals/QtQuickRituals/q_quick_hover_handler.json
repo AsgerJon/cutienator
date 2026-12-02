@@ -48,6 +48,7 @@
     "ritual_take_QQuickHoverHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickHoverHandler": ["address"],
     "ritual_own_ZN18QQuickHoverHandler5eventEP6QEvent": [
       "bool", "address", "address"
     ],

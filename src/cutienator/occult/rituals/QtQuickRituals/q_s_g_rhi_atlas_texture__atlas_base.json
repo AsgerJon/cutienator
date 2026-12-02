@@ -49,6 +49,7 @@
     "ritual_take_QSGRhiAtlasTexture_AtlasBase": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGRhiAtlasTexture_AtlasBase": ["address"],
     "ritual_get_18QSGRhiAtlasTexture9AtlasBase4m_rc": ["address", "address"],
     "ritual_set_18QSGRhiAtlasTexture9AtlasBase4m_rc": [
       "nothing", "address", "address"

@@ -36,6 +36,7 @@
     "ritual_ZN8AxisLine16lineWidthChangedEv": ["nothing", "address"],
     "ritual_ZN8AxisLine19isHorizontalChangedEv": ["nothing", "address"],
     "ritual_take_AxisLine": ["bool", "address", "chars", "address"],
+    "ritual_method_list_AxisLine": ["address"],
     "ritual_own_ZN8AxisLine17componentCompleteEv": ["nothing", "address"],
     "ritual_own_ZN8AxisLine14geometryChangeERK6QRectFS2_": [
       "nothing", "address", "address", "address"

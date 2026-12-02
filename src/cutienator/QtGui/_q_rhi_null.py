@@ -136,8 +136,8 @@ class QRhiNull(QRhiImplementation):
   #  'CuteSpace'.
   __implicit_from__ = ('QRhiNullInitParams',)
 
-  #  A C++ QRhiNull Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QRhiNull Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRhiNull'
 
@@ -198,9 +198,10 @@ class QRhiNull(QRhiImplementation):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<int> QRhiNull::supportedSampleCounts() const
-    address = self.uglySide.call(
-        'ritual_ZNK8QRhiNull21supportedSampleCountsEv',
-    )
+    ritual = 'ritual_ZNK8QRhiNull21supportedSampleCountsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK8QRhiNull21supportedSampleCountsEv'
+    address = self.uglySide.call(ritual)
     return QList[int]._cuteOwning(address)
 
   @overload(int)
@@ -225,9 +226,10 @@ class QRhiNull(QRhiImplementation):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSize> QRhiNull::supportedShadingRates(int sampleCount) const
-    address = self.uglySide.call(
-        'ritual_ZNK8QRhiNull21supportedShadingRatesEi', sampleCount,
-    )
+    ritual = 'ritual_ZNK8QRhiNull21supportedShadingRatesEi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK8QRhiNull21supportedShadingRatesEi'
+    address = self.uglySide.call(ritual, sampleCount)
     from ..QtCore import QSize
     return QList[QSize]._cuteOwning(address)
 

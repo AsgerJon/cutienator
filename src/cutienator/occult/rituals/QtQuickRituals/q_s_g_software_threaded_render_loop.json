@@ -81,6 +81,7 @@
     "ritual_take_QSGSoftwareThreadedRenderLoop": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGSoftwareThreadedRenderLoop": ["address"],
     "ritual_own_ZN29QSGSoftwareThreadedRenderLoop4showEP12QQuickWindow": [
       "nothing", "address", "address"
     ],

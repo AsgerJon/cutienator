@@ -46,6 +46,7 @@
     ],
     "ritual_take_QQStyleKitImageProperties": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQStyleKitImageProperties": ["address"]
   }
 }

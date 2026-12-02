@@ -26,6 +26,7 @@
     "ritual_take_QtBluezDiscoveryManager": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtBluezDiscoveryManager": ["address"],
     "ritual_get_23QtBluezDiscoveryManager1d": ["address", "address"],
     "ritual_set_23QtBluezDiscoveryManager1d": [
       "nothing", "address", "address"

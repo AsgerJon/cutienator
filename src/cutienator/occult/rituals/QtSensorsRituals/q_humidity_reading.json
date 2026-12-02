@@ -33,6 +33,7 @@
       "nothing", "address", "double"
     ],
     "ritual_take_QHumidityReading": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHumidityReading": ["address"],
     "ritual_own_ZN16QHumidityReading14copyValuesFromEP14QSensorReading": [
       "nothing", "address", "address"
     ]

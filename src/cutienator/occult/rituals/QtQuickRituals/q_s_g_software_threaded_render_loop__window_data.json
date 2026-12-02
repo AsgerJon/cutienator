@@ -29,6 +29,19 @@
     ],
     "ritual_set_29QSGSoftwareThreadedRenderLoop10WindowData15forceRenderPass": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_list_make_QSGSoftwareThreadedRenderLoop__WindowData": ["address"],
+    "ritual_list_add_QSGSoftwareThreadedRenderLoop__WindowData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSGSoftwareThreadedRenderLoop__WindowData": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QSGSoftwareThreadedRenderLoop__WindowData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSGSoftwareThreadedRenderLoop__WindowData": [
+      "nothing", "address"
     ]
   }
 }

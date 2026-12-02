@@ -3,7 +3,7 @@ The 'cutienator.QtQuickDialogs2Utils' package provides the cute classes
 of the part of Qt named QtQuickDialogs2Utils, under the name PySide6 has
 for it.
 
-  from cutienator.QtQuickDialogs2Utils import QQuickFileNameFilter
+  from cutienator.QtQuickDialogs2Utils import QQuickFileNameFilter, QQuickDialogType
 
 A class is brought in the first time it is asked for, with the files it
 needs and no others. So bringing in the package costs nothing, and a
@@ -18,24 +18,27 @@ from typing import TYPE_CHECKING
 
 __all__ = (
     'QQuickFileNameFilter',
+    'QQuickDialogType',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
   from ._q_quick_file_name_filter import QQuickFileNameFilter
+  from ._top_enums import QQuickDialogType
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
       'QQuickFileNameFilter': '_q_quick_file_name_filter',
+      'QQuickDialogType': '_top_enums',
   }
 
 
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtQuickDialogs2Utils import QQuickFileNameFilter'. Python calls
+    as by 'from cutienator.QtQuickDialogs2Utils import QQuickDialogType'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

@@ -40,6 +40,7 @@
     "ritual_take_Qt3DRender_QEffect": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_QEffect": ["address"],
     "ritual_drop_Qt3DRender_QEffect__QList_Qt3DRender_QParameter": [
       "nothing", "address"
     ],

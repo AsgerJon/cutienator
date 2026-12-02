@@ -26,6 +26,7 @@
     ],
     "ritual_take_QV4_Promise_ReactionHandler": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QV4_Promise_ReactionHandler": ["address"]
   }
 }

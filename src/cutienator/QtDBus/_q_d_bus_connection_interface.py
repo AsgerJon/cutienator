@@ -4,7 +4,11 @@ QDBusConnectionInterface binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtDBus/qdbusconnectioninterface.h, Qt 6.12.0. Changes made here are lost.
+#  QtDBus/qdbusconnectioninterface.h, Qt 6.12.0. Changes made here are lost,
+#  save 'activatableServiceNames', 'isServiceRegistered', 'registerService',
+#  'registeredServiceNames', 'serviceCredentials', 'serviceOwner',
+#  'servicePid', 'serviceUid', 'startService', 'unregisterService', written
+#  by hand on 2026-12-02 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -111,11 +115,9 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
   - Qt tells when it has removed the C++ QDBusConnectionInterface. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QDBusConnectionInterface that has no cute function yet,
-    'activatableServiceNames', 'isServiceRegistered', 'registerService',
-    'registeredServiceNames', 'serviceCredentials', 'serviceOwner',
-    'servicePid', 'serviceUid', 'startService', 'unregisterService', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QDBusConnectionInterface that has no cute function
+    yet, 'NotImplementedError', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDBusConnectionInterface, each a class in
@@ -567,131 +569,185 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
           'etaMethod')
     self.uglySide.call(ritual, self._valueOf(signal))
 
-  @staticmethod
-  def activatableServiceNames(*__, **_) -> Never:
+  def activatableServiceNames(self) -> QDBusReply:
     """
-    Qt's 'QDBusReply<QStringList>
-    QDBusConnectionInterface::activatableServiceNames() const': gives a type
-    Python has no way to take yet.
+    Calls Qt's 'QDBusReply<QStringList>
+    QDBusConnectionInterface::activatableServiceNames() const', written by
+    hand: the reply comes as a 'QDBusReply', whose 'value' is a
+    'QStringList'; see 'QDBusReply'.
     """
-    raise NotImplementedError(
-        "'QDBusConnectionInterface.activatableServiceNames' has no cute "
-        "function yet. Qt's 'QDBusReply<QStringList> "
-        "QDBusConnectionInterface::activatableServiceNames() const': gives "
-        "a type Python has no way to take yet.")
+    from . import QDBusError, QDBusReply
+    value = ctypes.c_void_p()
+    error = self.uglySide.call(
+        'ritual_cute_dbus_activatableServiceNames',
+        ctypes.addressof(value))
+    reply = QDBusError._cuteOwning(error)
+    from ..QtCore import QStringList
+    got = None if value.value is None else (
+        QStringList._cuteOwning(value.value))
+    return QDBusReply(got, reply)
 
-  @staticmethod
-  def isServiceRegistered(*__, **_) -> Never:
+  @overload(str)
+  def isServiceRegistered(self, serviceName: str) -> QDBusReply:
     """
-    Qt's 'QDBusReply<bool>
-    QDBusConnectionInterface::isServiceRegistered(const QString &serviceName)
-    const': gives a type Python has no way to take yet.
+    Calls Qt's 'QDBusReply<bool>
+    QDBusConnectionInterface::isServiceRegistered(const QString
+    &serviceName) const', written by hand: the reply comes as a
+    'QDBusReply', whose 'value' is a 'bool'; see 'QDBusReply'.
     """
-    raise NotImplementedError(
-        "'QDBusConnectionInterface.isServiceRegistered' has no cute "
-        "function yet. Qt's 'QDBusReply<bool> "
-        "QDBusConnectionInterface::isServiceRegistered(const QString "
-        "&serviceName) const': gives a type Python has no way to take yet.")
+    from . import QDBusError, QDBusReply
+    value = ctypes.c_longlong()
+    error = self.uglySide.call(
+        'ritual_cute_dbus_isServiceRegistered', serviceName,
+        ctypes.addressof(value))
+    reply = QDBusError._cuteOwning(error)
+    got = bool(value.value)
+    return QDBusReply(got, reply)
 
-  @staticmethod
-  def registerService(*__, **_) -> Never:
+  @overload(str, ServiceQueueOptions, ServiceReplacementOptions)
+  @overload(str, ServiceQueueOptions)
+  @overload(str)
+  def registerService(
+      self,
+      serviceName: str,
+      qoption: ServiceQueueOptions = ServiceQueueOptions.DontQueueService,
+      roption: ServiceReplacementOptions = (
+          ServiceReplacementOptions.DontAllowReplacement),
+  ) -> QDBusReply:
     """
-    Qt's 'QDBusReply<QDBusConnectionInterface::RegisterServiceReply>
+    Calls Qt's 'QDBusReply<QDBusConnectionInterface::RegisterServiceReply>
     QDBusConnectionInterface::registerService(const QString &serviceName,
-    ServiceQueueOptions qoption, ServiceReplacementOptions roption)': gives a
-    type Python has no way to take yet.
+    ServiceQueueOptions qoption, ServiceReplacementOptions roption)',
+    written by hand: the reply comes as a 'QDBusReply', whose 'value' is a
+    member of 'RegisterServiceReply'; see 'QDBusReply'.
     """
-    raise NotImplementedError(
-        "'QDBusConnectionInterface.registerService' has no cute function "
-        "yet. Qt's "
-        "'QDBusReply<QDBusConnectionInterface::RegisterServiceReply> "
-        "QDBusConnectionInterface::registerService(const QString "
-        "&serviceName, ServiceQueueOptions qoption, "
-        "ServiceReplacementOptions roption)': gives a type Python has no "
-        "way to take yet.")
+    from . import QDBusError, QDBusReply
+    value = ctypes.c_longlong()
+    error = self.uglySide.call(
+        'ritual_cute_dbus_registerService', serviceName, qoption.value,
+        roption.value, ctypes.addressof(value))
+    reply = QDBusError._cuteOwning(error)
+    got = self.RegisterServiceReply(value.value)
+    return QDBusReply(got, reply)
 
-  @staticmethod
-  def registeredServiceNames(*__, **_) -> Never:
+  def registeredServiceNames(self) -> QDBusReply:
     """
-    Qt's 'QDBusReply<QStringList>
-    QDBusConnectionInterface::registeredServiceNames() const': gives a type
-    Python has no way to take yet.
+    Calls Qt's 'QDBusReply<QStringList>
+    QDBusConnectionInterface::registeredServiceNames() const', written by
+    hand: the reply comes as a 'QDBusReply', whose 'value' is a
+    'QStringList'; see 'QDBusReply'.
     """
-    raise NotImplementedError(
-        "'QDBusConnectionInterface.registeredServiceNames' has no cute "
-        "function yet. Qt's 'QDBusReply<QStringList> "
-        "QDBusConnectionInterface::registeredServiceNames() const': gives a "
-        "type Python has no way to take yet.")
+    from . import QDBusError, QDBusReply
+    value = ctypes.c_void_p()
+    error = self.uglySide.call(
+        'ritual_cute_dbus_registeredServiceNames',
+        ctypes.addressof(value))
+    reply = QDBusError._cuteOwning(error)
+    from ..QtCore import QStringList
+    got = None if value.value is None else (
+        QStringList._cuteOwning(value.value))
+    return QDBusReply(got, reply)
 
-  @staticmethod
-  def serviceCredentials(*__, **_) -> Never:
+  @overload(str)
+  def serviceCredentials(self, serviceName: str) -> QDBusReply:
     """
-    Qt's 'QDBusReply<QVariantMap>
-    QDBusConnectionInterface::serviceCredentials(const QString &serviceName)
-    const': gives a type Python has no way to take yet.
+    Calls Qt's 'QDBusReply<QVariantMap>
+    QDBusConnectionInterface::serviceCredentials(const QString
+    &serviceName) const', written by hand: the reply comes as a
+    'QDBusReply', whose 'value' is a 'QVariantMap'; see 'QDBusReply'.
     """
-    raise NotImplementedError(
-        "'QDBusConnectionInterface.serviceCredentials' has no cute function "
-        "yet. Qt's 'QDBusReply<QVariantMap> "
-        "QDBusConnectionInterface::serviceCredentials(const QString "
-        "&serviceName) const': gives a type Python has no way to take yet.")
+    from . import QDBusError, QDBusReply
+    value = ctypes.c_void_p()
+    error = self.uglySide.call(
+        'ritual_cute_dbus_serviceCredentials', serviceName,
+        ctypes.addressof(value))
+    reply = QDBusError._cuteOwning(error)
+    from ..QtCore import QVariantMap
+    got = None if value.value is None else (
+        QVariantMap._cuteOwning(value.value))
+    return QDBusReply(got, reply)
 
-  @staticmethod
-  def serviceOwner(*__, **_) -> Never:
+  @overload(str)
+  def serviceOwner(self, name: str) -> QDBusReply:
     """
-    Qt's 'QDBusReply<QString> QDBusConnectionInterface::serviceOwner(const
-    QString &name) const': gives a type Python has no way to take yet.
+    Calls Qt's 'QDBusReply<QString>
+    QDBusConnectionInterface::serviceOwner(const QString &name) const',
+    written by hand: the reply comes as a 'QDBusReply', whose 'value' is a
+    'str'; see 'QDBusReply'.
     """
-    raise NotImplementedError(
-        "'QDBusConnectionInterface.serviceOwner' has no cute function yet. "
-        "Qt's 'QDBusReply<QString> "
-        "QDBusConnectionInterface::serviceOwner(const QString &name) "
-        "const': gives a type Python has no way to take yet.")
+    from . import QDBusError, QDBusReply
+    value = ctypes.c_void_p()
+    error = self.uglySide.call(
+        'ritual_cute_dbus_serviceOwner', name,
+        ctypes.addressof(value))
+    reply = QDBusError._cuteOwning(error)
+    got = None
+    if value.value is not None:
+      got = Rituals.takeText(value.value)
+      #  The QString the ritual made for Python is removed; 10 is
+      #  QMetaType's number of QString.
+      Rituals.call('ritual_cute_value_free', value.value, 10)
+    return QDBusReply(got, reply)
 
-  @staticmethod
-  def servicePid(*__, **_) -> Never:
+  @overload(str)
+  def servicePid(self, serviceName: str) -> QDBusReply:
     """
-    Qt's 'QDBusReply<uint> QDBusConnectionInterface::servicePid(const QString
-    &serviceName) const': gives a type Python has no way to take yet.
+    Calls Qt's 'QDBusReply<uint> QDBusConnectionInterface::servicePid(const
+    QString &serviceName) const', written by hand: the reply comes as a
+    'QDBusReply', whose 'value' is an 'int'; see 'QDBusReply'.
     """
-    raise NotImplementedError(
-        "'QDBusConnectionInterface.servicePid' has no cute function yet. "
-        "Qt's 'QDBusReply<uint> QDBusConnectionInterface::servicePid(const "
-        "QString &serviceName) const': gives a type Python has no way to "
-        "take yet.")
+    from . import QDBusError, QDBusReply
+    value = ctypes.c_longlong()
+    error = self.uglySide.call(
+        'ritual_cute_dbus_servicePid', serviceName,
+        ctypes.addressof(value))
+    reply = QDBusError._cuteOwning(error)
+    got = int(value.value)
+    return QDBusReply(got, reply)
 
-  @staticmethod
-  def serviceUid(*__, **_) -> Never:
+  @overload(str)
+  def serviceUid(self, serviceName: str) -> QDBusReply:
     """
-    Qt's 'QDBusReply<uint> QDBusConnectionInterface::serviceUid(const QString
-    &serviceName) const': gives a type Python has no way to take yet.
+    Calls Qt's 'QDBusReply<uint> QDBusConnectionInterface::serviceUid(const
+    QString &serviceName) const', written by hand: the reply comes as a
+    'QDBusReply', whose 'value' is an 'int'; see 'QDBusReply'.
     """
-    raise NotImplementedError(
-        "'QDBusConnectionInterface.serviceUid' has no cute function yet. "
-        "Qt's 'QDBusReply<uint> QDBusConnectionInterface::serviceUid(const "
-        "QString &serviceName) const': gives a type Python has no way to "
-        "take yet.")
+    from . import QDBusError, QDBusReply
+    value = ctypes.c_longlong()
+    error = self.uglySide.call(
+        'ritual_cute_dbus_serviceUid', serviceName,
+        ctypes.addressof(value))
+    reply = QDBusError._cuteOwning(error)
+    got = int(value.value)
+    return QDBusReply(got, reply)
 
-  @staticmethod
-  def startService(*__, **_) -> Never:
+  @overload(str)
+  def startService(self, name: str) -> QDBusReply:
     """
-    Qt's 'QDBusReply<void> QDBusConnectionInterface::startService(const
-    QString &name)': gives a type Python has no way to take yet.
+    Calls Qt's 'QDBusReply<void>
+    QDBusConnectionInterface::startService(const QString &name)', written
+    by hand: the reply comes as a 'QDBusReply', whose 'value' is None; see
+    'QDBusReply'.
     """
-    raise NotImplementedError(
-        "'QDBusConnectionInterface.startService' has no cute function yet. "
-        "Qt's 'QDBusReply<void> "
-        "QDBusConnectionInterface::startService(const QString &name)': "
-        "gives a type Python has no way to take yet.")
+    from . import QDBusError, QDBusReply
+    error = self.uglySide.call(
+        'ritual_cute_dbus_startService', name)
+    return QDBusReply(None, QDBusError._cuteOwning(error))
 
-  @staticmethod
-  def unregisterService(*__, **_) -> Never:
+  @overload(str)
+  def unregisterService(self, serviceName: str) -> QDBusReply:
     """
-    Qt's 'QDBusReply<bool> QDBusConnectionInterface::unregisterService(const
-    QString &serviceName)': gives a type Python has no way to take yet.
+    Calls Qt's 'QDBusReply<bool>
+    QDBusConnectionInterface::unregisterService(const QString
+    &serviceName)', written by hand: the reply comes as a 'QDBusReply',
+    whose 'value' is a 'bool'; see 'QDBusReply'.
     """
-    raise NotImplementedError(
-        "'QDBusConnectionInterface.unregisterService' has no cute function "
-        "yet. Qt's 'QDBusReply<bool> "
-        "QDBusConnectionInterface::unregisterService(const QString "
-        "&serviceName)': gives a type Python has no way to take yet.")
+    from . import QDBusError, QDBusReply
+    value = ctypes.c_longlong()
+    error = self.uglySide.call(
+        'ritual_cute_dbus_unregisterService', serviceName,
+        ctypes.addressof(value))
+    reply = QDBusError._cuteOwning(error)
+    got = bool(value.value)
+    return QDBusReply(got, reply)
+

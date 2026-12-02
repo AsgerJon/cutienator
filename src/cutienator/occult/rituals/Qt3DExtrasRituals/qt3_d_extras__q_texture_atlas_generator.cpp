@@ -31,6 +31,118 @@ inline QTextureAtlasGenerator::~QTextureAtlasGenerator()
 {
 }
 }  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qtextureatlas.cpp, line 112, as _ZN10Qt3DExtras22QTextureAtlasGeneratorclEv
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline Qt3DRender::QTextureDataPtr QTextureAtlasGenerator::operator()()
+{
+    Qt3DRender::QTextureImageDataPtr texImage = Qt3DRender::QTextureImageDataPtr::create();
+    texImage->setTarget(QOpenGLTexture::Target2D);
+    texImage->setWidth(m_data->width());
+    texImage->setHeight(m_data->height());
+    texImage->setDepth(1);
+    texImage->setFaces(1);
+    texImage->setLayers(1);
+    texImage->setMipLevels(1);
+    texImage->setFormat(static_cast<QOpenGLTexture::TextureFormat>(m_format));
+    texImage->setPixelFormat(m_pixelFormat);
+    texImage->setPixelType(QOpenGLTexture::UInt8);
+
+    const QByteArray bytes = m_data->createUpdatedImageData();
+    texImage->setData(bytes, 1);
+
+    Qt3DRender::QTextureDataPtr generatedData = Qt3DRender::QTextureDataPtr::create();
+    generatedData->setTarget(Qt3DRender::QAbstractTexture::Target2D);
+    generatedData->setFormat(m_format);
+    generatedData->setWidth(m_data->width());
+    generatedData->setHeight(m_data->height());
+    generatedData->setDepth(1);
+    generatedData->setLayers(1);
+    generatedData->addImageData(texImage);
+
+    return generatedData;
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qtextureatlas.cpp, line 141, as _ZNK10Qt3DExtras22QTextureAtlasGeneratoreqERKN10Qt3DRender17QTextureGeneratorE
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline bool QTextureAtlasGenerator::operator==(const QTextureGenerator &other) const
+{
+    const QTextureAtlasGenerator *otherFunctor = Qt3DCore::functor_cast<QTextureAtlasGenerator>(&other);
+    return (otherFunctor != nullptr
+            && otherFunctor->m_data == m_data
+            && otherFunctor->m_atlasId == m_atlasId
+            && otherFunctor->m_generation == m_generation);
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qtextureatlas.cpp, line 36, as _ZN10Qt3DExtras17QTextureAtlasData22createUpdatedImageDataEv
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline QByteArray QTextureAtlasData::createUpdatedImageData()
+{
+    m_mutex.lock();
+    const QList<Update> updates = std::move(m_updates);
+    m_mutex.unlock();
+
+    // copy sub-images into the actual texture image
+    for (const Update &update : updates) {
+        const QImage &image = update.image;
+
+        const int padding = update.textureInfo.padding;
+        const QRect imgRect = update.textureInfo.position;
+        const QRect alloc = imgRect.adjusted(-padding, -padding, padding, padding);
+
+        // bytes per pixel
+        if (image.depth() != m_image.depth()) {
+            qWarning() << "[QTextureAtlas] Image depth does not match. Original =" << m_image.depth() << ", Sub-Image =" << image.depth();
+            continue;
+        }
+        int bpp = image.depth() / 8;
+
+        // copy image contents into texture image
+        // use image border pixels to fill the padding region
+        for (int y = alloc.top(); y <= alloc.bottom(); y++) {
+            uchar *dstLine = m_image.scanLine(y);
+
+            uchar *dstPadL = &dstLine[bpp * alloc.left()];
+            uchar *dstPadR = &dstLine[bpp * imgRect.right()];
+            uchar *dstImg  = &dstLine[bpp * imgRect.left()];
+
+            // do padding with 0 in the upper/lower padding parts around the actual image
+            if (y < imgRect.top() || y > imgRect.bottom()) {
+                memset(dstPadL, 0, bpp * (imgRect.width() + 2 * padding));
+                continue;
+            }
+
+            // copy left and right padding pixels
+            memset(dstPadL, 0, bpp * padding);
+            memset(dstPadR, 0, bpp * padding);
+
+            // copy image scanline
+            const int ySrc = qBound(0, y - imgRect.top(), image.height()-1);
+            memcpy(dstImg, image.scanLine(ySrc), bpp * imgRect.width());
+        }
+    }
+
+    return QByteArray(reinterpret_cast<const char*>(m_image.constBits()), m_image.sizeInBytes());
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qtextureatlas.cpp, line 99, as _ZN10Qt3DExtras22QTextureAtlasGeneratorC1EPKNS_20QTextureAtlasPrivateE
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline QTextureAtlasGenerator::QTextureAtlasGenerator(const QTextureAtlasPrivate *texAtlas)
+    : m_data(texAtlas->m_data)
+    , m_format(texAtlas->m_format)
+    , m_pixelFormat(texAtlas->m_pixelFormat)
+    , m_generation(texAtlas->m_currGen)
+    , m_atlasId(texAtlas->m_id)
+{
+}
+}  // namespace Qt3DExtras
 //  -----------------------------------------------------------------------
 
 //  A Qt3DExtras::QTextureAtlasGenerator that Python can take functions over in. Every Qt3DExtras::QTextureAtlasGenerator
@@ -190,4 +302,16 @@ void ritual_set_10Qt3DExtras22QTextureAtlasGenerator9m_atlasId(
     Qt3DExtras::QTextureAtlasGenerator *self,
     const Qt3DCore::QNodeId *value) {
   self->m_atlasId = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  Qt3DExtras::QTextureAtlasGenerator::QTextureAtlasGenerator(const
+//      QTextureAtlasPrivate *texAtlas)
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::QTextureAtlasGenerator *ritual_ZN10Qt3DExtras22QTextureAtlasGeneratorC1EPKNS_20QTextureAtlasPrivateE(
+    const Qt3DExtras::QTextureAtlasPrivate *texAtlas) {
+  return new CuteQt3DExtras_QTextureAtlasGenerator(texAtlas);
 }

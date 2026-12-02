@@ -76,8 +76,8 @@ class QPlacePrivate(QSharedData):
   ------------------
 
   2 of the 31 functions Qt declares: 2 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -107,8 +107,8 @@ class QPlacePrivate(QSharedData):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlacePrivate'
 
-  #  A C++ QPlacePrivate Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QPlacePrivate Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlacePrivate'
 
@@ -117,18 +117,6 @@ class QPlacePrivate(QSharedData):
   #  of a program that writes one of them anew is refused, since Qt would
   #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'categories': (
-          'QList<QPlaceCategory> QPlacePrivate::categories() const',
-      ),
-      'setCategories': (
-          'void QPlacePrivate::setCategories(const QList<QPlaceCategory> &)',
-      ),
-      'extendedAttributes': (
-          'QMap<QString, QPlaceAttribute> '
-          'QPlacePrivate::extendedAttributes() const',
-          'QMap<QString, QPlaceAttribute> '
-          '&QPlacePrivate::extendedAttributes()',
-      ),
       'contacts': (
           'QMap<QString, QList<QPlaceContactDetail>> '
           'QPlacePrivate::contacts() const',
@@ -151,6 +139,18 @@ class QPlacePrivate(QSharedData):
           ('_ZNK13QPlacePrivate7isEmptyEv',
            ('bool', 'number', ''),
            ()),
+      ),
+      'categories': (
+          ('_ZNK13QPlacePrivate10categoriesEv',
+           ('address', 'list', 'QList|QtLocation:QPlaceCategory'),
+           ()),
+      ),
+      'setCategories': (
+          ('_ZN13QPlacePrivate13setCategoriesERK5QListI14QPlaceCategoryE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtLocation:QPlaceCategory'),
+           )),
       ),
       'location': (
           ('_ZNK13QPlacePrivate8locationEv',
@@ -260,6 +260,11 @@ class QPlacePrivate(QSharedData):
                ('bool', 'number', ''),
            )),
       ),
+      'extendedAttributes': (
+          ('_ZNK13QPlacePrivate18extendedAttributesEv',
+           ('address', 'map', 'QMap|str|QtLocation:QPlaceAttribute'),
+           ()),
+      ),
       'extendedAttribute': (
           ('_ZNK13QPlacePrivate17extendedAttributeERK7QString',
            ('address', 'value', 'QtLocation:QPlaceAttribute'),
@@ -293,9 +298,13 @@ class QPlacePrivate(QSharedData):
       ritual = 'ritual_own_ZNK13QPlacePrivate7isEmptyEv'
     return self.uglySide.call(ritual)
 
+  @abstract
   def categories(self) -> QList[QPlaceCategory]:
     """
-    Calls Qt's 'QList<QPlaceCategory> QPlacePrivate::categories() const'.
+    Qt's 'QList<QPlaceCategory> QPlacePrivate::categories() const', an
+    abstract method: a class built on QPlacePrivate writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#categories
 
@@ -305,10 +314,6 @@ class QPlacePrivate(QSharedData):
     QList[QPlaceCategory]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QPlaceCategory> QPlacePrivate::categories() const
-    address = self.uglySide.call('ritual_ZNK13QPlacePrivate10categoriesEv')
-    from . import QPlaceCategory
-    return QList[QPlaceCategory]._cuteOwning(address)
 
   @abstract
   def location(self) -> QGeoLocation:
@@ -458,10 +463,13 @@ class QPlacePrivate(QSharedData):
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#detailsFetched
     """
 
+  @abstract
   def extendedAttributes(self) -> QMap[str, QPlaceAttribute]:
     """
-    Calls Qt's 'QMap<QString, QPlaceAttribute>
-    QPlacePrivate::extendedAttributes() const'.
+    Qt's 'QMap<QString, QPlaceAttribute> QPlacePrivate::extendedAttributes()
+    const', an abstract method: a class built on QPlacePrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplaceprivate.html#extendedAttributes
@@ -472,13 +480,6 @@ class QPlacePrivate(QSharedData):
     QMap[str, QPlaceAttribute]
       A new cute map around the copy Qt gave back. Python owns it.
     """
-    #  QMap<QString, QPlaceAttribute> QPlacePrivate::extendedAttributes()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK13QPlacePrivate18extendedAttributesEv',
-    )
-    from . import QPlaceAttribute
-    return QMap[str, QPlaceAttribute]._cuteOwning(address)
 
   @overload(str)
   def extendedAttribute(self, attributeType: str) -> QPlaceAttribute:
@@ -516,10 +517,13 @@ class QPlacePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QList[QPlaceCategory])
+  @abstract
   def setCategories(self, categories: QList[QPlaceCategory]) -> None:
     """
-    Calls Qt's 'void QPlacePrivate::setCategories(const QList<QPlaceCategory>
-    &categories)'.
+    Qt's 'void QPlacePrivate::setCategories(const QList<QPlaceCategory>
+    &categories)', an abstract method: a class built on QPlacePrivate writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qplaceprivate.html#setCategories
 
@@ -531,12 +535,6 @@ class QPlacePrivate(QSharedData):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QPlacePrivate::setCategories(const QList<QPlaceCategory>
-    #      &categories)
-    self.uglySide.call(
-        'ritual_ZN13QPlacePrivate13setCategoriesERK5QListI14QPlaceCategoryE',
-        self._valueOf(categories),
-    )
 
   @overload(QGeoLocation)
   @abstract
@@ -750,19 +748,19 @@ class QPlacePrivate(QSharedData):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QPlacePrivate::QPlacePrivate()': the class is abstract, so C++
-      cannot make one, and the C++ class of ours does not fill in every
-      function it leaves open.
+      cannot make one, and the Cute++ class does not fill in every function
+      it leaves open.
     - Qt's 'QPlacePrivate::QPlacePrivate(const QPlacePrivate &other)': the
-      class is abstract, so C++ cannot make one, and the C++ class of ours
-      does not fill in every function it leaves open.
+      class is abstract, so C++ cannot make one, and the Cute++ class does
+      not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QPlacePrivate.__init__' has no cute function yet. Qt's "
         "'QPlacePrivate::QPlacePrivate()': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
+        "cannot make one, and the Cute++ class does not fill in every "
         "function it leaves open. Qt's 'QPlacePrivate::QPlacePrivate(const "
         "QPlacePrivate &other)': the class is abstract, so C++ cannot make "
-        "one, and the C++ class of ours does not fill in every function it "
+        "one, and the Cute++ class does not fill in every function it "
         "leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

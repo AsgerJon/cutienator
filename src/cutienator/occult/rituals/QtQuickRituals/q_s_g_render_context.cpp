@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qsgcontext_p.h, Qt 6.12.0. Changes made
 //  here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -467,6 +469,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QSGRenderContext::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QSGRenderContext::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QSGRenderContext::metaObject() const
@@ -752,6 +797,13 @@ bool ritual_take_QSGRenderContext(
   return static_cast<CuteQSGRenderContext *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QSGRenderContext, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QSGRenderContext() {
+  return &QSGRenderContext::staticMetaObject;
+}
+
 //  bool QSGRenderContext::isValid() const
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZNK16QSGRenderContext7isValidEv(
@@ -877,4 +929,44 @@ void ritual_set_16QSGRenderContext18m_staleGlyphCaches(
     QSGRenderContext *self,
     const QList<QSGDistanceFieldGlyphCache *> *value) {
   self->m_staleGlyphCaches = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QSGRenderContext *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QSGRenderContext *> *ritual_qset_make_QSGRenderContext_ptr() {
+  return new QSet<QSGRenderContext *>();
+}
+
+//  void QSet<QSGRenderContext *>::insert(const QSGRenderContext * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QSGRenderContext_ptr(
+    QSet<QSGRenderContext *> *self,
+    QSGRenderContext *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QSGRenderContext *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QSGRenderContext_ptr(
+    const QSet<QSGRenderContext *> *self) {
+  return self->size();
+}
+
+//  const QSGRenderContext * &QSet<QSGRenderContext
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QSGRenderContext *ritual_qset_at_QSGRenderContext_ptr(
+    const QSet<QSGRenderContext *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QSGRenderContext *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QSGRenderContext_ptr(QSet<QSGRenderContext *> *self) {
+  delete self;
 }

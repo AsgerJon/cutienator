@@ -96,6 +96,7 @@
     "ritual_ZN17QRemoteObjectNode6d_funcEv": ["address", "address"],
     "ritual_ZNK17QRemoteObjectNode6d_funcEv": ["address", "address"],
     "ritual_take_QRemoteObjectNode": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QRemoteObjectNode": ["address"],
     "ritual_own_ZN17QRemoteObjectNode7setNameERK7QString": [
       "nothing", "address", "text"
     ],

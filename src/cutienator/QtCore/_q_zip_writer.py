@@ -23,7 +23,7 @@ from ..occult import Rituals
 from . import QFileDevice, QIODeviceBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QByteArray, QIODevice
 else:
@@ -47,19 +47,18 @@ class QZipWriter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QZipWriter that has a ritual and that Python can
-  call so far, 11 names in all: 'device', 'isWritable', 'exists', 'status',
+  call so far, 12 names in all: 'device', 'isWritable', 'exists', 'status',
   'setCompressionPolicy', 'compressionPolicy', 'setCreationPermissions',
-  'addFile', 'addDirectory', 'addSymLink', 'close'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's QZipWriter that
-  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  'creationPermissions', 'addFile', 'addDirectory', 'addSymLink', 'close'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QZipWriter that Python can read are attributes, 1 in all: 'd'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QZipWriter::~QZipWriter()': the destructor: Python never removes a
     C++ QZipWriter.
-  - Qt's 'QFile::Permissions QZipWriter::creationPermissions() const': gives
-    a type Python has no way to take yet.
   - Qt's 'writes the data member QZipWriterPrivate * QZipWriter::d': a data
     member of a type Python has no way to hand over yet.
 
@@ -78,9 +77,6 @@ class QZipWriter(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QZipWriter.
-  - Each name of Qt's QZipWriter that has no cute function yet,
-    'creationPermissions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QZipWriter, each a class in here as in C++,
@@ -216,6 +212,24 @@ class QZipWriter(CuteMixin, metaclass=MetaCute):
     #  CompressionPolicy QZipWriter::compressionPolicy() const
     return QZipWriter.CompressionPolicy(self.uglySide.call(
         'ritual_ZNK10QZipWriter17compressionPolicyEv',
+    ))
+
+  def creationPermissions(self) -> QFileDevice.Permissions:
+    """
+    Calls Qt's 'QFile::Permissions QZipWriter::creationPermissions() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qzipwriter.html#creationPermissions
+
+    Returns
+    -------
+
+    QFileDevice.Permissions
+      The value standing for the combination Qt gave back.
+    """
+    #  QFile::Permissions QZipWriter::creationPermissions() const
+    return QFileDevice.Permissions(self.uglySide.call(
+        'ritual_ZNK10QZipWriter19creationPermissionsEv',
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -456,14 +470,3 @@ class QZipWriter(CuteMixin, metaclass=MetaCute):
     """
     #  void QZipWriter::close()
     self.uglySide.call('ritual_ZN10QZipWriter5closeEv')
-
-  @staticmethod
-  def creationPermissions(*__, **_) -> Never:
-    """
-    Qt's 'QFile::Permissions QZipWriter::creationPermissions() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QZipWriter.creationPermissions' has no cute function yet. Qt's "
-        "'QFile::Permissions QZipWriter::creationPermissions() const': "
-        "gives a type Python has no way to take yet.")

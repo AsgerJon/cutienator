@@ -32,6 +32,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_take_QLidReading": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QLidReading": ["address"],
     "ritual_own_ZN11QLidReading14copyValuesFromEP14QSensorReading": [
       "nothing", "address", "address"
     ]

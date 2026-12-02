@@ -88,6 +88,7 @@
     "ritual_ZN13QImageCapture6d_funcEv": ["address", "address"],
     "ritual_ZNK13QImageCapture6d_funcEv": ["address", "address"],
     "ritual_take_QImageCapture": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QImageCapture": ["address"],
     "ritual_drop_QImageCapture__QList_QImageCapture_FileFormat": [
       "nothing", "address"
     ],

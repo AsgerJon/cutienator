@@ -21,18 +21,20 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject
+  from ..QtGui import QAction
   from ..QtWidgets import QMenu, QWidget
   from . import QDesignerFormWindowInterface
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAction = WAIT['QAction']
   QDesignerFormWindowInterface = WAIT['QDesignerFormWindowInterface']
   QMenu = WAIT['QMenu']
   QWidget = WAIT['QWidget']
@@ -67,9 +69,6 @@ class MorphMenu(QObject):
     one of Qt's own inner workings.
   - Qt's 'int qdesigner_internal::MorphMenu::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void qdesigner_internal::MorphMenu::populate(QWidget *w,
-    QDesignerFormWindowInterface *fw, ActionList &al)': names
-    'qdesigner_internal::MorphMenu::ActionList', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -373,6 +372,53 @@ class MorphMenu(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QWidget, QDesignerFormWindowInterface, QList[QAction])
+  @overload(QWidget, NoneType, QList[QAction])
+  @overload(NoneType, QDesignerFormWindowInterface, QList[QAction])
+  @overload(NoneType, NoneType, QList[QAction])
+  def populate(
+      self,
+      w: Optional[QWidget],
+      fw: Optional[QDesignerFormWindowInterface],
+      al: QList[QAction],
+  ) -> QList[QAction]:
+    """
+    Calls Qt's 'void qdesigner_internal::MorphMenu::populate(QWidget *w,
+    QDesignerFormWindowInterface *fw, ActionList &al)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-morphmenu.html#populate
+
+    Parameters
+    ----------
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    fw : Optional[QDesignerFormWindowInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    al : QList[QAction]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[QAction]
+      What Qt left in 'al', in that order.
+    """
+    #  void qdesigner_internal::MorphMenu::populate(QWidget *w,
+    #      QDesignerFormWindowInterface *fw, ActionList &al)
+    self.uglySide.call(
+        'ritual_ZN18qdesigner_internal9MorphMenu8populateEP7QWidgetP28QDesi'
+        'gnerFormWindowInterfaceR5QListIP7QActionE',
+        self._addressOf(w), self._addressOf(fw), self._valueOf(al),
+    )
+    return al
 
   @overload(QWidget, QDesignerFormWindowInterface, QMenu)
   @overload(QWidget, NoneType, QMenu)

@@ -219,6 +219,7 @@
     ],
     "ritual_cast_QAbstract3DGraph_QOpenGLFunctions": ["address", "address"],
     "ritual_take_QAbstract3DGraph": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAbstract3DGraph": ["address"],
     "ritual_own_ZNK16QAbstract3DGraph16shadowsSupportedEv": [
       "bool", "address"
     ],

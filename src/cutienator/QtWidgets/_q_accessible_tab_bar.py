@@ -101,7 +101,7 @@ class QAccessibleTabBar(QAccessibleWidgetV2, QAccessibleSelectionInterface):
           'ritual_cast_QAccessibleTabBar_QAccessibleSelectionInterface',
   }
 
-  #  A C++ QAccessibleTabBar Python makes is of a C++ class of ours, in which
+  #  A C++ QAccessibleTabBar Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAccessibleTabBar'
@@ -254,9 +254,10 @@ class QAccessibleTabBar(QAccessibleWidgetV2, QAccessibleSelectionInterface):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QAccessibleInterface *> QAccessibleTabBar::selectedItems() const
-    address = self.uglySide.call(
-        'ritual_ZNK17QAccessibleTabBar13selectedItemsEv',
-    )
+    ritual = 'ritual_ZNK17QAccessibleTabBar13selectedItemsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QAccessibleTabBar13selectedItemsEv'
+    address = self.uglySide.call(ritual)
     return QList[QAccessibleInterface]._cuteOwning(address)
 
   @overload(int)

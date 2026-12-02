@@ -70,6 +70,7 @@
       "nothing", "address"
     ],
     "ritual_take_QWidgetWindow": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWidgetWindow": ["address"],
     "ritual_own_ZNK13QWidgetWindow14accessibleRootEv": [
       "address", "address"
     ],

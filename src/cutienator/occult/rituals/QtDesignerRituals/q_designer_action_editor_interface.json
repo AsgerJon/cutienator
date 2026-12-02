@@ -36,6 +36,7 @@
     "ritual_take_QDesignerActionEditorInterface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDesignerActionEditorInterface": ["address"],
     "ritual_own_ZNK30QDesignerActionEditorInterface4coreEv": [
       "address", "address"
     ]

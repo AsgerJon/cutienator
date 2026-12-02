@@ -64,6 +64,9 @@
     ],
     "ritual_drop_QAccessibleAbstractSlider__QList_QAccessible_Attribute": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK25QAccessibleAbstractSlider13attributeKeysEv": [
+      "address", "address"
     ]
   }
 }

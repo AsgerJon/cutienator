@@ -116,9 +116,10 @@ class QAccessibleQuickScrollBar(QAccessibleQuickControl):
     """
     #  QList<QAccessible::Attribute>
     #      QAccessibleQuickScrollBar::attributeKeys() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QAccessibleQuickScrollBar13attributeKeysEv',
-    )
+    ritual = 'ritual_ZNK25QAccessibleQuickScrollBar13attributeKeysEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK25QAccessibleQuickScrollBar13attributeKeysEv'
+    address = self.uglySide.call(ritual)
     return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)

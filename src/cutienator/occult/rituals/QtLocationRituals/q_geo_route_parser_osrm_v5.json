@@ -26,6 +26,7 @@
     ],
     "ritual_take_QGeoRouteParserOsrmV5": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QGeoRouteParserOsrmV5": ["address"]
   }
 }

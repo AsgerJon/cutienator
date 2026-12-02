@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
+from . import QTextHTMLElements
 
 
 class QTextHtmlElement(CuteMixin, metaclass=MetaCute):
@@ -38,15 +39,14 @@ class QTextHtmlElement(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QTextHtmlElement yet. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QTextHtmlElement that Python
-  can read are attributes, 1 in all: 'name'; see the section 'NAMESPACE'.
+  can read are attributes, 2 in all: 'name', 'id'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QTextHtmlElement::~QTextHtmlElement()': the destructor: Python
     removes its C++ QTextHtmlElement by it, and has no other use for it.
-  - Qt's 'reads the data member QTextHTMLElements QTextHtmlElement::id':
-    gives the enum 'QTextHTMLElements', whose class cannot be named here.
 
   What to expect
   --------------
@@ -104,6 +104,7 @@ class QTextHtmlElement(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   name = Field()
+  id = Field()
 
   #  Virtual Variables
 
@@ -124,6 +125,16 @@ class QTextHtmlElement(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArrayView
     return QByteArrayView._cuteInside(address, self)
 
+  @id.GET
+  def _getId(self) -> QTextHTMLElements:
+    """
+    Reads Qt's data member 'QTextHTMLElements QTextHtmlElement::id'.
+    """
+    #  reads the data member QTextHTMLElements QTextHtmlElement::id
+    return QTextHTMLElements(self.uglySide.call(
+        'ritual_get_16QTextHtmlElement2id',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -141,6 +152,17 @@ class QTextHtmlElement(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_16QTextHtmlElement4name', self._valueOf(value),
     )
+
+  @id.SET
+  def _setId(self, value: QTextHTMLElements) -> None:
+    """
+    Writes Qt's data member 'QTextHTMLElements QTextHtmlElement::id'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QTextHTMLElements):
+      raise TypeException('id', value, QTextHTMLElements)
+    #  writes the data member QTextHTMLElements QTextHtmlElement::id
+    self.uglySide.call('ritual_set_16QTextHtmlElement2id', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

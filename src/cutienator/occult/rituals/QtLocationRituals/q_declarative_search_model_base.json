@@ -117,6 +117,7 @@
     "ritual_take_QDeclarativeSearchModelBase": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeSearchModelBase": ["address"],
     "ritual_own_ZN27QDeclarativeSearchModelBase9clearDataEb": [
       "nothing", "address", "bool"
     ],

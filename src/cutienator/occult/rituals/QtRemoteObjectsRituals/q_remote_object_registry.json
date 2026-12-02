@@ -53,6 +53,7 @@
     "ritual_take_QRemoteObjectRegistry": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QRemoteObjectRegistry": ["address"],
     "ritual_own_ZN21QRemoteObjectRegistry10initializeEv": [
       "nothing", "address"
     ],

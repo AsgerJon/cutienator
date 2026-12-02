@@ -17,13 +17,14 @@
 typedef void * (*CuteQQmlGuiProviderCall0)(const void *, QObject *, int *);
 typedef void * (*CuteQQmlGuiProviderCall1)(const void *, int *);
 typedef void * (*CuteQQmlGuiProviderCall2)(const void *, int *);
-typedef bool (*CuteQQmlGuiProviderCall3)(const void *, const QUrl *, int *);
-typedef QString * (*CuteQQmlGuiProviderCall4)(const void *, int *);
+typedef const QList<QString> * (*CuteQQmlGuiProviderCall3)(const void *, int *);
+typedef bool (*CuteQQmlGuiProviderCall4)(const void *, const QUrl *, int *);
+typedef QString * (*CuteQQmlGuiProviderCall5)(const void *, int *);
 class CuteQQmlGuiProvider : public QQmlGuiProvider {
 public:
   using QQmlGuiProvider::QQmlGuiProvider;
   CuteQQmlGuiProvider(const QQmlGuiProvider & other) : QQmlGuiProvider(other) {}
-  void *taken[5] = {};
+  void *taken[6] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN15QQmlGuiProvider11applicationEP7QObject")) {
@@ -38,12 +39,16 @@ public:
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN15QQmlGuiProvider17openUrlExternallyERK4QUrl")) {
+    if (!std::strcmp(key, "_ZN15QQmlGuiProvider12fontFamiliesEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK15QQmlGuiProvider10pluginNameEv")) {
+    if (!std::strcmp(key, "_ZN15QQmlGuiProvider17openUrlExternallyERK4QUrl")) {
       taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK15QQmlGuiProvider10pluginNameEv")) {
+      taken[5] = call;
       return true;
     }
     return false;
@@ -52,10 +57,10 @@ public:
   //  QQmlApplication *QQmlGuiProvider::application(QObject *parent)
   QQmlApplication *application(QObject *parent) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQmlGuiProviderCall0 call = reinterpret_cast<CuteQQmlGuiProviderCall0>(taken[0]);
-      void * given = call(this, parent, &handled);
-      if (handled) return static_cast<QQmlApplication *>(given);
+      int cuteHandled = 0;
+      CuteQQmlGuiProviderCall0 cuteCall = reinterpret_cast<CuteQQmlGuiProviderCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, parent, &cuteHandled);
+      if (cuteHandled) return static_cast<QQmlApplication *>(cuteGiven);
     }
     return QQmlGuiProvider::application(parent);
   }
@@ -63,10 +68,10 @@ public:
   //  QObject *QQmlGuiProvider::inputMethod()
   QObject *inputMethod() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQmlGuiProviderCall1 call = reinterpret_cast<CuteQQmlGuiProviderCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QObject *>(given);
+      int cuteHandled = 0;
+      CuteQQmlGuiProviderCall1 cuteCall = reinterpret_cast<CuteQQmlGuiProviderCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QObject *>(cuteGiven);
     }
     return QQmlGuiProvider::inputMethod();
   }
@@ -74,35 +79,46 @@ public:
   //  QObject *QQmlGuiProvider::styleHints()
   QObject *styleHints() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQmlGuiProviderCall2 call = reinterpret_cast<CuteQQmlGuiProviderCall2>(taken[2]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QObject *>(given);
+      int cuteHandled = 0;
+      CuteQQmlGuiProviderCall2 cuteCall = reinterpret_cast<CuteQQmlGuiProviderCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QObject *>(cuteGiven);
     }
     return QQmlGuiProvider::styleHints();
   }
 
+  //  QStringList QQmlGuiProvider::fontFamilies()
+  QStringList fontFamilies() override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQQmlGuiProviderCall3 cuteCall = reinterpret_cast<CuteQQmlGuiProviderCall3>(taken[3]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QQmlGuiProvider::fontFamilies();
+  }
+
   //  bool QQmlGuiProvider::openUrlExternally(const QUrl &a0)
   bool openUrlExternally(const QUrl &a0) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQQmlGuiProviderCall3 call = reinterpret_cast<CuteQQmlGuiProviderCall3>(taken[3]);
-      bool given = call(this, &a0, &handled);
-      if (handled) return given;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQQmlGuiProviderCall4 cuteCall = reinterpret_cast<CuteQQmlGuiProviderCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQmlGuiProvider::openUrlExternally(a0);
   }
 
   //  QString QQmlGuiProvider::pluginName() const
   QString pluginName() const override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQQmlGuiProviderCall4 call = reinterpret_cast<CuteQQmlGuiProviderCall4>(taken[4]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQQmlGuiProviderCall5 cuteCall = reinterpret_cast<CuteQQmlGuiProviderCall5>(taken[5]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QQmlGuiProvider::pluginName();
@@ -219,4 +235,15 @@ extern "C" Q_DECL_EXPORT
 QQmlGuiProvider *ritual_ZN15QQmlGuiProviderC1ERKS_(
     const QQmlGuiProvider *other) {
   return new CuteQQmlGuiProvider(*other);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QStringList QQmlGuiProvider::fontFamilies()
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZN15QQmlGuiProvider12fontFamiliesEv(
+    QQmlGuiProvider *self) {
+  return new QList<QString>(self->QQmlGuiProvider::fontFamilies());
 }

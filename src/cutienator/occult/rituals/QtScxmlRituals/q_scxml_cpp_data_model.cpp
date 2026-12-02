@@ -13,111 +13,127 @@
 //  A QScxmlCppDataModel that Python can take functions over in. Every QScxmlCppDataModel
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef const QVariant * (*CuteQScxmlCppDataModelCall0)(const void *, const QString *, int *);
-typedef bool (*CuteQScxmlCppDataModelCall1)(const void *, const QString *, int *);
-typedef bool (*CuteQScxmlCppDataModelCall2)(const void *, const QString *, const QVariant *, const QString *, int *);
+typedef bool (*CuteQScxmlCppDataModelCall0)(const void *, const QMap<QString, QVariant> *, int *);
+typedef const QVariant * (*CuteQScxmlCppDataModelCall1)(const void *, const QString *, int *);
+typedef bool (*CuteQScxmlCppDataModelCall2)(const void *, const QString *, int *);
+typedef bool (*CuteQScxmlCppDataModelCall3)(const void *, const QString *, const QVariant *, const QString *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQScxmlCppDataModelCall3)(const void *, QEvent *, int *);
+typedef bool (*CuteQScxmlCppDataModelCall4)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQScxmlCppDataModelCall4)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQScxmlCppDataModelCall5)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQScxmlCppDataModelCall5)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQScxmlCppDataModelCall6)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQScxmlCppDataModelCall6)(const void *, QChildEvent *, int *);
+typedef void (*CuteQScxmlCppDataModelCall7)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQScxmlCppDataModelCall7)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQScxmlCppDataModelCall8)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQScxmlCppDataModelCall8)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQScxmlCppDataModelCall9)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQScxmlCppDataModelCall10)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQScxmlCppDataModel : public QScxmlCppDataModel {
 public:
   using QScxmlCppDataModel::QScxmlCppDataModel;
-  void *taken[10] = {};
+  void *taken[11] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK15QScxmlDataModel13scxmlPropertyERK7QString")) {
+    if (!std::strcmp(key, "_ZN15QScxmlDataModel5setupERK4QMapI7QString8QVariantE")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK15QScxmlDataModel16hasScxmlPropertyERK7QString")) {
+    if (!std::strcmp(key, "_ZNK15QScxmlDataModel13scxmlPropertyERK7QString")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN15QScxmlDataModel16setScxmlPropertyERK7QStringRK8QVariantS2_")) {
+    if (!std::strcmp(key, "_ZNK15QScxmlDataModel16hasScxmlPropertyERK7QString")) {
       taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN15QScxmlDataModel16setScxmlPropertyERK7QStringRK8QVariantS2_")) {
+      taken[3] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[3] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[9] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
     return false;
   }
 
+  //  bool QScxmlCppDataModel::setup(const QVariantMap &initialDataValues)
+  bool setup(const QVariantMap &initialDataValues) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQScxmlCppDataModelCall0 cuteCall = reinterpret_cast<CuteQScxmlCppDataModelCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &initialDataValues, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QScxmlCppDataModel::setup(initialDataValues);
+  }
+
   //  QVariant QScxmlCppDataModel::scxmlProperty(const QString &name) const
   QVariant scxmlProperty(const QString &name) const override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQScxmlCppDataModelCall0 call = reinterpret_cast<CuteQScxmlCppDataModelCall0>(taken[0]);
-      const QVariant * given = call(this, &name, &handled);
-      if (handled && given) return *given;
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQScxmlCppDataModelCall1 cuteCall = reinterpret_cast<CuteQScxmlCppDataModelCall1>(taken[1]);
+      const QVariant * cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QScxmlCppDataModel::scxmlProperty(name);
   }
 
   //  bool QScxmlCppDataModel::hasScxmlProperty(const QString &name) const
   bool hasScxmlProperty(const QString &name) const override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQScxmlCppDataModelCall1 call = reinterpret_cast<CuteQScxmlCppDataModelCall1>(taken[1]);
-      bool given = call(this, &name, &handled);
-      if (handled) return given;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQScxmlCppDataModelCall2 cuteCall = reinterpret_cast<CuteQScxmlCppDataModelCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QScxmlCppDataModel::hasScxmlProperty(name);
   }
@@ -128,11 +144,11 @@ public:
       const QString &name,
       const QVariant &value,
       const QString &context) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQScxmlCppDataModelCall2 call = reinterpret_cast<CuteQScxmlCppDataModelCall2>(taken[2]);
-      bool given = call(this, &name, &value, &context, &handled);
-      if (handled) return given;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQScxmlCppDataModelCall3 cuteCall = reinterpret_cast<CuteQScxmlCppDataModelCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &name, &value, &context, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QScxmlCppDataModel::setScxmlProperty(name, value, context);
   }
@@ -140,11 +156,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQScxmlCppDataModelCall3 call = reinterpret_cast<CuteQScxmlCppDataModelCall3>(taken[3]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQScxmlCppDataModelCall4 cuteCall = reinterpret_cast<CuteQScxmlCppDataModelCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -153,11 +169,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQScxmlCppDataModelCall4 call = reinterpret_cast<CuteQScxmlCppDataModelCall4>(taken[4]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQScxmlCppDataModelCall5 cuteCall = reinterpret_cast<CuteQScxmlCppDataModelCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -166,11 +182,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQScxmlCppDataModelCall5 call = reinterpret_cast<CuteQScxmlCppDataModelCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQScxmlCppDataModelCall6 cuteCall = reinterpret_cast<CuteQScxmlCppDataModelCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -179,11 +195,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQScxmlCppDataModelCall6 call = reinterpret_cast<CuteQScxmlCppDataModelCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQScxmlCppDataModelCall7 cuteCall = reinterpret_cast<CuteQScxmlCppDataModelCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -192,11 +208,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQScxmlCppDataModelCall7 call = reinterpret_cast<CuteQScxmlCppDataModelCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQScxmlCppDataModelCall8 cuteCall = reinterpret_cast<CuteQScxmlCppDataModelCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -205,11 +221,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQScxmlCppDataModelCall8 call = reinterpret_cast<CuteQScxmlCppDataModelCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQScxmlCppDataModelCall9 cuteCall = reinterpret_cast<CuteQScxmlCppDataModelCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -218,15 +234,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQScxmlCppDataModelCall9 call = reinterpret_cast<CuteQScxmlCppDataModelCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQScxmlCppDataModelCall10 cuteCall = reinterpret_cast<CuteQScxmlCppDataModelCall10>(taken[10]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QScxmlCppDataModel::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QScxmlCppDataModel::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QScxmlCppDataModel::metaObject() const
@@ -378,6 +437,13 @@ bool ritual_take_QScxmlCppDataModel(
   return static_cast<CuteQScxmlCppDataModel *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QScxmlCppDataModel, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QScxmlCppDataModel() {
+  return &QScxmlCppDataModel::staticMetaObject;
+}
+
 //  QVariant QScxmlCppDataModel::scxmlProperty(const QString &name) const
 extern "C" Q_DECL_EXPORT
 QVariant *ritual_own_ZNK18QScxmlCppDataModel13scxmlPropertyERK7QString(
@@ -403,4 +469,16 @@ bool ritual_own_ZN18QScxmlCppDataModel16setScxmlPropertyERK7QStringRK8QVariantS2
     const QVariant *value,
     const QString *context) {
   return self->QScxmlCppDataModel::setScxmlProperty(*name, *value, *context);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QScxmlCppDataModel::setup(const QVariantMap &initialDataValues)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN18QScxmlCppDataModel5setupERK4QMapI7QString8QVariantE(
+    QScxmlCppDataModel *self,
+    const QMap<QString, QVariant> *initialDataValues) {
+  return self->QScxmlCppDataModel::setup(*initialDataValues);
 }

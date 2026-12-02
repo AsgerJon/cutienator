@@ -47,6 +47,7 @@
     ],
     "ritual_cast_QQuickStateGroup_QQmlParserStatus": ["address", "address"],
     "ritual_take_QQuickStateGroup": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickStateGroup": ["address"],
     "ritual_own_ZN16QQuickStateGroup10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN16QQuickStateGroup17componentCompleteEv": [
       "nothing", "address"

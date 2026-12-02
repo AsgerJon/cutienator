@@ -30,6 +30,51 @@ inline void DebugDrawPass::resetForFrame()
 {
     ps = {};
 }
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgrenderpass.cpp, line 1542, as _ZN13DebugDrawPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData
+inline void DebugDrawPass::renderPrep(QSSGRenderer &renderer, QSSGLayerRenderData &data)
+{
+    const auto &rhiCtx = renderer.contextInterface()->rhiContext();
+    QSSG_ASSERT(rhiCtx->rhi()->isRecordingFrame(), return);
+    QSSGRhiContextPrivate *rhiCtxD = QSSGRhiContextPrivate::get(rhiCtx.get());
+    QSSG_ASSERT(!data.renderedCameras.isEmpty(), return);
+    QSSG_ASSERT(data.renderedCameras.count() == data.layer.viewCount, return);
+
+    const auto &shaderCache = renderer.contextInterface()->shaderCache();
+    debugObjectShader = shaderCache->getBuiltInRhiShaders().getRhiDebugObjectShader(data.layer.viewCount);
+    ps = data.getPipelineState();
+    ps.samples = rhiCtx->mainPassSampleCount();
+    ps.viewCount = data.layer.viewCount;
+
+    // debug objects
+    const auto &debugDraw = renderer.contextInterface()->debugDrawSystem();
+    if (debugDraw && debugDraw->hasContent()) {
+        QRhi *rhi = rhiCtx->rhi();
+        QRhiResourceUpdateBatch *rub = rhi->nextResourceUpdateBatch();
+        debugDraw->prepareGeometry(rhiCtx.get(), rub);
+        QSSGRhiDrawCallData &dcd = rhiCtxD->drawCallData({ this, nullptr, nullptr, 0 });
+        if (!dcd.ubuf) {
+            dcd.ubuf = rhi->newBuffer(QRhiBuffer::Dynamic, QRhiBuffer::UniformBuffer, 64 * data.renderedCameras.count());
+            dcd.ubuf->create();
+        }
+        char *ubufData = dcd.ubuf->beginFullDynamicBufferUpdateForCurrentFrame();
+        QMatrix4x4 viewProjection(Qt::Uninitialized);
+        QMatrix4x4 cameraGlobalTransform(Qt::Uninitialized);
+        for (qsizetype viewIdx = 0; viewIdx < data.renderedCameras.count(); ++viewIdx) {
+            cameraGlobalTransform = data.getGlobalTransform(*data.renderedCameras[viewIdx]);
+            data.renderedCameras[viewIdx]->calculateViewProjectionMatrix(cameraGlobalTransform, viewProjection);
+            viewProjection = rhi->clipSpaceCorrMatrix() * viewProjection;
+            memcpy(ubufData, viewProjection.constData() + viewIdx * 64, 64);
+        }
+        dcd.ubuf->endFullDynamicBufferUpdateForCurrentFrame();
+
+        QSSGRhiShaderResourceBindingList bindings;
+        bindings.addUniformBuffer(0, QRhiShaderResourceBinding::VertexStage, dcd.ubuf);
+        dcd.srb = rhiCtxD->srb(bindings);
+
+        rhiCtx->commandBuffer()->resourceUpdate(rub);
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  Type DebugDrawPass::passType() const

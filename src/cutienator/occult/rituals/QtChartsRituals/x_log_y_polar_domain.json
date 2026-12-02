@@ -49,6 +49,7 @@
       "double", "address", "double", "address"
     ],
     "ritual_take_XLogYPolarDomain": ["bool", "address", "chars", "address"],
+    "ritual_method_list_XLogYPolarDomain": ["address"],
     "ritual_own_ZN16XLogYPolarDomain4typeEv": ["int", "address"],
     "ritual_own_ZN16XLogYPolarDomain8setRangeEdddd": [
       "nothing", "address", "double", "double", "double", "double"

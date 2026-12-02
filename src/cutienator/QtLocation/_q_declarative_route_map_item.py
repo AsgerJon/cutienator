@@ -151,8 +151,8 @@ class QDeclarativeRouteMapItem(QDeclarativePolylineMapItem):
   #  makes each a 'Signal'.
   __qt_signals__ = ('routeChanged',)
 
-  #  A C++ QDeclarativeRouteMapItem Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QDeclarativeRouteMapItem Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDeclarativeRouteMapItem'
 
@@ -290,11 +290,14 @@ class QDeclarativeRouteMapItem(QDeclarativePolylineMapItem):
     """
     #  void QDeclarativeRouteMapItem::setPath(const QList<QGeoCoordinate>
     #      &value)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN24QDeclarativeRouteMapItem7setPathERK5QListI14QGeoCoordin'
-        'ateE',
-        self._valueOf(value),
-    )
+        'ateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QDeclarativeRouteMapItem7setPathERK5QListI14QGeoC'
+          'oordinateE')
+    self.uglySide.call(ritual, self._valueOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -52,6 +52,7 @@
       "nothing", "address", "float", "int", "int"
     ],
     "ritual_take_SphereGeometry": ["bool", "address", "chars", "address"],
+    "ritual_method_list_SphereGeometry": ["address"],
     "ritual_drop_SphereGeometry__SphereGeometry_GeometryData": [
       "nothing", "address"
     ],

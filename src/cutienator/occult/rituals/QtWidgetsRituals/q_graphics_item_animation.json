@@ -91,6 +91,7 @@
     "ritual_take_QGraphicsItemAnimation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGraphicsItemAnimation": ["address"],
     "ritual_own_ZN22QGraphicsItemAnimation19beforeAnimationStepEd": [
       "nothing", "address", "double"
     ],

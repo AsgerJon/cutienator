@@ -18,7 +18,7 @@ from ..QtCore import QList, QObject
 from . import QTextToSpeech, QVoice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QLocale, QMetaObject, QVariant
   from ..QtMultimedia import QAudioFormat
@@ -53,8 +53,8 @@ class QTextToSpeechEngine(QObject):
   'stop', 'pause', 'resume', 'rate', 'setRate', 'pitch', 'setPitch',
   'locale', 'setLocale', 'volume', 'setVolume', 'voice', 'setVoice', 'state',
   'errorReason', 'errorString', 'createVoice', 'voiceData', 'stateChanged',
-  'errorOccurred', 'sayingWord', 'synthesized'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'errorOccurred', 'sayingWord', 'synthesized'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +69,7 @@ class QTextToSpeechEngine(QObject):
   What has no ritual
   ------------------
 
-  3 of the 35 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 35 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -87,9 +85,6 @@ class QTextToSpeechEngine(QObject):
   - Qt tells when it has removed the C++ QTextToSpeechEngine. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QTextToSpeechEngine that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,23 +231,10 @@ class QTextToSpeechEngine(QObject):
       'stateChanged', 'errorOccurred', 'sayingWord', 'synthesized',
   )
 
-  #  A C++ QTextToSpeechEngine Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QTextToSpeechEngine Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTextToSpeechEngine'
-
-  #  The functions Qt calls itself that QTextToSpeechEngine is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'availableLocales': (
-          'QList<QLocale> QTextToSpeechEngine::availableLocales() const',
-      ),
-      'availableVoices': (
-          'QList<QVoice> QTextToSpeechEngine::availableVoices() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QTextToSpeechEngine is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -262,6 +244,16 @@ class QTextToSpeechEngine(QObject):
       'capabilities': (
           ('_ZNK19QTextToSpeechEngine12capabilitiesEv',
            ('int', 'flags', 'QtTextToSpeech:QTextToSpeech.Capability'),
+           ()),
+      ),
+      'availableLocales': (
+          ('_ZNK19QTextToSpeechEngine16availableLocalesEv',
+           ('address', 'list', 'QList|QtCore:QLocale'),
+           ()),
+      ),
+      'availableVoices': (
+          ('_ZNK19QTextToSpeechEngine15availableVoicesEv',
+           ('address', 'list', 'QList|QtTextToSpeech:QVoice'),
            ()),
       ),
       'say': (
@@ -427,10 +419,13 @@ class QTextToSpeechEngine(QObject):
       ritual = 'ritual_own_ZNK19QTextToSpeechEngine12capabilitiesEv'
     return QTextToSpeech.Capabilities(self.uglySide.call(ritual))
 
+  @abstract
   def availableLocales(self) -> QList[QLocale]:
     """
-    Calls Qt's 'QList<QLocale> QTextToSpeechEngine::availableLocales()
-    const'.
+    Qt's 'QList<QLocale> QTextToSpeechEngine::availableLocales() const', an
+    abstract method: a class built on QTextToSpeechEngine writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtexttospeechengine.html#availableLocales
@@ -441,16 +436,14 @@ class QTextToSpeechEngine(QObject):
     QList[QLocale]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QLocale> QTextToSpeechEngine::availableLocales() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QTextToSpeechEngine16availableLocalesEv',
-    )
-    from ..QtCore import QLocale
-    return QList[QLocale]._cuteOwning(address)
 
+  @abstract
   def availableVoices(self) -> QList[QVoice]:
     """
-    Calls Qt's 'QList<QVoice> QTextToSpeechEngine::availableVoices() const'.
+    Qt's 'QList<QVoice> QTextToSpeechEngine::availableVoices() const', an
+    abstract method: a class built on QTextToSpeechEngine writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtexttospeechengine.html#availableVoices
@@ -461,11 +454,6 @@ class QTextToSpeechEngine(QObject):
     QList[QVoice]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QVoice> QTextToSpeechEngine::availableVoices() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QTextToSpeechEngine15availableVoicesEv',
-    )
-    return QList[QVoice]._cuteOwning(address)
 
   @abstract
   def rate(self) -> float:
@@ -699,18 +687,30 @@ class QTextToSpeechEngine(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QTextToSpeechEngine::QTextToSpeechEngine(QObject *parent)': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QTextToSpeechEngine::QTextToSpeechEngine(QObject *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexttospeechengine.html#QTextToSpeechEngine
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QTextToSpeechEngine.__init__' has no cute function yet. Qt's "
-        "'QTextToSpeechEngine::QTextToSpeechEngine(QObject *parent)': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+    #  QTextToSpeechEngine::QTextToSpeechEngine(QObject *parent)
+    self._noteCreation(QTextToSpeechEngine, lambda: Rituals.call(
+        'ritual_ZN19QTextToSpeechEngineC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

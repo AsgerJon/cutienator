@@ -150,8 +150,8 @@ class OrgBluezDevice1Interface(CuteMixin, metaclass=MetaCute):
   __qt_class__ = 'QtBluetoothPrivate::OrgBluezDevice1Interface'
 
   #  A C++ QtBluetoothPrivate::OrgBluezDevice1Interface Python makes is of a
-  #  C++ class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtBluetoothPrivate_OrgBluezDevice1Interface'
 
   #  Fallback Variables

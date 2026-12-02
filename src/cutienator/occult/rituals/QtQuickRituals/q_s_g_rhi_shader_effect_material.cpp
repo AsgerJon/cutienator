@@ -203,6 +203,225 @@ inline void QSGRhiShaderEffectMaterial::updateTextureProviders(bool layoutChange
         }
     }
 }
+
+//  from ../qtdeclarative/src/quick/scenegraph/qsgrhishadereffectnode.cpp, line 270, as local:qsgrhishadereffectnode.cpp:qsg_premultiply_color
+static inline QColor qsg_premultiply_color(const QColor &c)
+{
+    float r, g, b, a;
+    c.getRgbF(&r, &g, &b, &a);
+    return QColor::fromRgbF(r * a, g * a, b * a, a);
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/qsgrhishadereffectnode.cpp, line 291, as local:qsgrhishadereffectnode.cpp:QSGRhiShaderEffectMaterialShader::updateUniformData
+inline bool QSGRhiShaderEffectMaterialShader::updateUniformData(RenderState &state, QSGMaterial *newMaterial, QSGMaterial *oldMaterial)
+{
+    Q_UNUSED(oldMaterial);
+    QSGRhiShaderEffectMaterial *mat = static_cast<QSGRhiShaderEffectMaterial *>(newMaterial);
+
+    bool changed = false;
+    QByteArray *buf = state.uniformData();
+
+    for (auto it = mat->m_linker.m_constants.constBegin(), itEnd = mat->m_linker.m_constants.constEnd(); it != itEnd; ++it) {
+        const int offset = it.key();
+        char *dst = buf->data() + offset;
+        const QSGRhiShaderLinker::Constant &c(it.value());
+        if (c.specialType == QSGShaderEffectNode::VariableData::Opacity) {
+            if (state.isOpacityDirty()) {
+                const float f = state.opacity();
+                fillUniformBlockMember<float>(dst, &f, 1, c.size);
+                changed = true;
+            }
+        } else if (c.specialType == QSGShaderEffectNode::VariableData::Matrix) {
+            if (state.isMatrixDirty()) {
+                Q_ASSERT(state.projectionMatrixCount() == mat->viewCount());
+                const int rendererViewCount = state.projectionMatrixCount();
+                const int shaderMatrixCount = c.size / 64;
+                if (shaderMatrixCount < mat->viewCount() && mat->viewCount() >= 2) {
+                    qWarning("qt_Matrix uniform block member size is wrong: expected at least view_count * 64 bytes, "
+                             "where view_count is %d, meaning %d bytes in total, but got only %d bytes. "
+                             "This may be due to the ShaderEffect and its shaders not being multiview-capable, "
+                             "or they are used with an unexpected render target. "
+                             "Check if the shaders declare qt_Matrix as appropriate, "
+                             "and if gl_ViewIndex is used correctly in the vertex shader.",
+                             mat->viewCount(), mat->viewCount() * 64, c.size);
+                }
+                const int matrixCount = qMin(rendererViewCount, shaderMatrixCount);
+                size_t offset = 0;
+                for (int viewIndex = 0; viewIndex < matrixCount; ++viewIndex) {
+                    const QMatrix4x4 m = state.combinedMatrix(viewIndex);
+                    fillUniformBlockMember<float>(dst + offset, m.constData(), 16, 64);
+                    offset += 64;
+                }
+                if (offset < c.size)
+                    memset(dst + offset, 0, c.size - offset);
+                changed = true;
+            }
+        } else if (c.specialType == QSGShaderEffectNode::VariableData::SubRect) {
+            // vec4
+            QRectF subRect(0, 0, 1, 1);
+            const int binding = c.value.toInt(); // filled in by linkTextureSubRects
+            if (binding < QSGRhiShaderEffectMaterial::MAX_BINDINGS) {
+                if (QSGTextureProvider *tp = mat->m_textureProviders.at(binding)) {
+                    if (QSGTexture *t = tp->texture())
+                        subRect = t->normalizedTextureSubRect();
+                }
+            }
+            const float f[4] = { float(subRect.x()), float(subRect.y()),
+                                 float(subRect.width()), float(subRect.height()) };
+            fillUniformBlockMember<float>(dst, f, 4, c.size);
+        } else if (c.specialType == QSGShaderEffectNode::VariableData::None) {
+            changed = true;
+            switch (int(c.value.userType())) {
+            case QMetaType::QColor: {
+                const QColor v = qsg_premultiply_color(qvariant_cast<QColor>(c.value)).toRgb();
+                const float f[4] = { float(v.redF()), float(v.greenF()), float(v.blueF()), float(v.alphaF()) };
+                fillUniformBlockMember<float>(dst, f, 4, c.size);
+                break;
+            }
+            case QMetaType::Float: {
+                const float f = qvariant_cast<float>(c.value);
+                fillUniformBlockMember<float>(dst, &f, 1, c.size);
+                break;
+            }
+            case QMetaType::Double: {
+                const float f = float(qvariant_cast<double>(c.value));
+                fillUniformBlockMember<float>(dst, &f, 1, c.size);
+                break;
+            }
+            case QMetaType::Int: {
+                const qint32 i = c.value.toInt();
+                fillUniformBlockMember<qint32>(dst, &i, 1, c.size);
+                break;
+            }
+            case QMetaType::Bool: {
+                const qint32 b = c.value.toBool();
+                fillUniformBlockMember<qint32>(dst, &b, 1, c.size);
+                break;
+            }
+            case QMetaType::QTransform: { // mat3
+                const QTransform v = qvariant_cast<QTransform>(c.value);
+                const float m[3][3] = {
+                    { float(v.m11()), float(v.m12()), float(v.m13()) },
+                    { float(v.m21()), float(v.m22()), float(v.m23()) },
+                    { float(v.m31()), float(v.m32()), float(v.m33()) }
+                };
+                // stored as 4 floats per column, 1 unused
+                memset(dst, 0, c.size);
+                const size_t bytesPerColumn = 4 * sizeof(float);
+                if (c.size >= bytesPerColumn)
+                    fillUniformBlockMember<float>(dst, m[0], 3, 3 * sizeof(float));
+                if (c.size >= 2 * bytesPerColumn)
+                    fillUniformBlockMember<float>(dst + bytesPerColumn, m[1], 3, 3 * sizeof(float));
+                if (c.size >= 3 * bytesPerColumn)
+                    fillUniformBlockMember<float>(dst + 2 * bytesPerColumn, m[2], 3, 3 * sizeof(float));
+                break;
+            }
+            case QMetaType::QSize:
+            case QMetaType::QSizeF: { // vec2
+                const QSizeF v = c.value.toSizeF();
+                const float f[2] = { float(v.width()), float(v.height()) };
+                fillUniformBlockMember<float>(dst, f, 2, c.size);
+                break;
+            }
+            case QMetaType::QPoint:
+            case QMetaType::QPointF: { // vec2
+                const QPointF v = c.value.toPointF();
+                const float f[2] = { float(v.x()), float(v.y()) };
+                fillUniformBlockMember<float>(dst, f, 2, c.size);
+                break;
+            }
+            case QMetaType::QRect:
+            case QMetaType::QRectF: { // vec4
+                const QRectF v = c.value.toRectF();
+                const float f[4] = { float(v.x()), float(v.y()), float(v.width()), float(v.height()) };
+                fillUniformBlockMember<float>(dst, f, 4, c.size);
+                break;
+            }
+            case QMetaType::QVector2D: { // vec2
+                const QVector2D v = qvariant_cast<QVector2D>(c.value);
+                const float f[2] = { float(v.x()), float(v.y()) };
+                fillUniformBlockMember<float>(dst, f, 2, c.size);
+                break;
+            }
+            case QMetaType::QVector3D: { // vec3
+                const QVector3D v = qvariant_cast<QVector3D>(c.value);
+                const float f[3] = { float(v.x()), float(v.y()), float(v.z()) };
+                fillUniformBlockMember<float>(dst, f, 3, c.size);
+                break;
+            }
+            case QMetaType::QVector4D: { // vec4
+                const QVector4D v = qvariant_cast<QVector4D>(c.value);
+                const float f[4] = { float(v.x()), float(v.y()), float(v.z()), float(v.w()) };
+                fillUniformBlockMember<float>(dst, f, 4, c.size);
+                break;
+            }
+            case QMetaType::QQuaternion: { // vec4
+                const QQuaternion v = qvariant_cast<QQuaternion>(c.value);
+                const float f[4] = { float(v.x()), float(v.y()), float(v.z()), float(v.scalar()) };
+                fillUniformBlockMember<float>(dst, f, 4, c.size);
+                break;
+            }
+            case QMetaType::QMatrix4x4: { // mat4
+                const QMatrix4x4 m = qvariant_cast<QMatrix4x4>(c.value);
+                fillUniformBlockMember<float>(dst, m.constData(), 16, c.size);
+                break;
+            }
+            default:
+                break;
+            }
+        }
+    }
+
+    return changed;
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/qsgrhishadereffectnode.cpp, line 541, as _ZNK26QSGRhiShaderEffectMaterial7compareEPK11QSGMaterial
+inline int QSGRhiShaderEffectMaterial::compare(const QSGMaterial *other) const
+{
+    Q_ASSERT(other && type() == other->type());
+    const QSGRhiShaderEffectMaterial *o = static_cast<const QSGRhiShaderEffectMaterial *>(other);
+
+    if (int diff = m_cullMode - o->m_cullMode)
+        return diff;
+
+    if (int diff = m_textureProviders.size() - o->m_textureProviders.size())
+        return diff;
+
+    if (m_linker.m_constants != o->m_linker.m_constants)
+        return 1;
+
+    if (hasAtlasTexture(m_textureProviders) && !m_geometryUsesTextureSubRect)
+        return -1;
+
+    if (hasAtlasTexture(o->m_textureProviders) && !o->m_geometryUsesTextureSubRect)
+        return 1;
+
+    for (int binding = 0, count = m_textureProviders.size(); binding != count; ++binding) {
+        QSGTextureProvider *tp1 = m_textureProviders.at(binding);
+        QSGTextureProvider *tp2 = o->m_textureProviders.at(binding);
+        if (tp1 && tp2) {
+            QSGTexture *t1 = tp1->texture();
+            QSGTexture *t2 = tp2->texture();
+            if (t1 && t2) {
+                const qint64 diff = t1->comparisonKey() - t2->comparisonKey();
+                if (diff != 0)
+                    return diff < 0 ? -1 : 1;
+            } else {
+                if (!t1 && t2)
+                    return -1;
+                if (t1 && !t2)
+                    return 1;
+            }
+        } else {
+            if (!tp1 && tp2)
+                return -1;
+            if (tp1 && !tp2)
+                return 1;
+        }
+    }
+
+    return 0;
+}
 //  -----------------------------------------------------------------------
 
 //  A QSGRhiShaderEffectMaterial that Python can take functions over in. Every QSGRhiShaderEffectMaterial

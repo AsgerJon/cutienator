@@ -27,6 +27,7 @@
     ],
     "ritual_take_QQuickWindowCapture": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickWindowCapture": ["address"]
   }
 }

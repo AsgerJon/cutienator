@@ -336,6 +336,12 @@
     ],
     "ritual_own_ZN20QAbstractFormBuilder14createPropertyEP7QObjectRK7QStringRK8QVariant": [
       "address", "address", "address", "text", "address"
+    ],
+    "ritual_own_ZN20QAbstractFormBuilder15applyPropertiesEP7QObjectRK5QListIP11DomPropertyE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZN20QAbstractFormBuilder17computePropertiesEP7QObject": [
+      "address", "address", "address"
     ]
   }
 }

@@ -60,8 +60,8 @@ class PropertyCall(CuteMixin, metaclass=MetaCute):
   ------------------
 
   1 of the 5 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -172,14 +172,14 @@ class PropertyCall(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QSSGSceneDesc::PropertyCall::PropertyCall()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    abstract, so C++ cannot make one, and the Cute++ class does not fill in
+    every function it leaves open.
     """
     raise NotImplementedError(
         "'QSSGSceneDesc.PropertyCall.__init__' has no cute function yet. "
         "Qt's 'QSSGSceneDesc::PropertyCall::PropertyCall()': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+        "abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

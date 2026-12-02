@@ -84,6 +84,7 @@
       "float", "int"
     ],
     "ritual_take_CapsuleGeometry": ["bool", "address", "chars", "address"],
+    "ritual_method_list_CapsuleGeometry": ["address"],
     "ritual_drop_CapsuleGeometry__CapsuleGeometry_GeometryData": [
       "nothing", "address"
     ],

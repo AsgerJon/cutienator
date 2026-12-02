@@ -85,8 +85,8 @@ class QGeoPathPrivateBase(QGeoShapePrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoPathPrivateBase'
 
-  #  A C++ QGeoPathPrivateBase Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QGeoPathPrivateBase Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGeoPathPrivateBase'
 
@@ -97,9 +97,6 @@ class QGeoPathPrivateBase(QGeoShapePrivate):
   __virtual_left_out__ = {
       'path': (
           'const QList<QGeoCoordinate> &QGeoPathPrivateBase::path() const',
-      ),
-      'setPath': (
-          'void QGeoPathPrivateBase::setPath(const QList<QGeoCoordinate> &)',
       ),
   }
 
@@ -142,6 +139,13 @@ class QGeoPathPrivateBase(QGeoShapePrivate):
            (
                ('double', 'number', ''),
                ('double', 'number', ''),
+           )),
+      ),
+      'setPath': (
+          ('_ZN19QGeoPathPrivateBase7setPathERK5QListI14QGeoCoordinateE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtPositioning:QGeoCoordinate'),
            )),
       ),
       'clearPath': (
@@ -486,10 +490,13 @@ class QGeoPathPrivateBase(QGeoShapePrivate):
       an element does not fit.
     """
     #  void QGeoPathPrivateBase::setPath(const QList<QGeoCoordinate> &path)
-    self.uglySide.call(
-        'ritual_ZN19QGeoPathPrivateBase7setPathERK5QListI14QGeoCoordinateE',
-        self._valueOf(path),
-    )
+    ritual = (
+        'ritual_ZN19QGeoPathPrivateBase7setPathERK5QListI14QGeoCoordinateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QGeoPathPrivateBase7setPathERK5QListI14QGeoCoordi'
+          'nateE')
+    self.uglySide.call(ritual, self._valueOf(path))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -710,9 +710,14 @@ class QPollingFileSystemWatcherEngine(QFileSystemWatcherEngine):
     """
     #  QStringList QPollingFileSystemWatcherEngine::removePaths(const
     #      QStringList &paths, QStringList *files, QStringList *directories)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN31QPollingFileSystemWatcherEngine11removePathsERK5QListI7'
-        'QStringEPS2_S5_',
-        self._valueOf(paths), files, directories,
+        'QStringEPS2_S5_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN31QPollingFileSystemWatcherEngine11removePathsERK5Q'
+          'ListI7QStringEPS2_S5_')
+    address = self.uglySide.call(
+        ritual, self._valueOf(paths), files, directories,
     )
     return QStringList._cuteOwning(address)

@@ -86,6 +86,15 @@
     ],
     "ritual_set_17QQuickAnimatorJob11m_isUniform": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_qset_make_QQuickAnimatorJob_ptr": ["address"],
+    "ritual_qset_add_QQuickAnimatorJob_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QQuickAnimatorJob_ptr": ["long long", "address"],
+    "ritual_qset_at_QQuickAnimatorJob_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QQuickAnimatorJob_ptr": ["nothing", "address"]
   }
 }

@@ -21,7 +21,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QSet, QSharedData
 from . import QOpcUa, QOpcUaMonitoringParameters
 
 
@@ -44,10 +44,10 @@ class QOpcUaMonitoringParametersPrivate(QSharedData):
 
   No function of Qt's QOpcUaMonitoringParametersPrivate yet. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QOpcUaMonitoringParametersPrivate that Python can read are attributes, 17
+  QOpcUaMonitoringParametersPrivate that Python can read are attributes, 18
   in all: 'samplingInterval', 'filter', 'filterResult', 'queueSize',
-  'discardOldest', 'monitoringMode', 'indexRange', 'subscriptionId',
-  'monitoredItemId', 'publishingInterval', 'lifetimeCount',
+  'discardOldest', 'monitoringMode', 'indexRange', 'triggeredItemIds',
+  'subscriptionId', 'monitoredItemId', 'publishingInterval', 'lifetimeCount',
   'maxKeepAliveCount', 'maxNotificationsPerPublish', 'priority',
   'publishingEnabled', 'statusCode', 'shared'; see the section 'NAMESPACE'.
 
@@ -108,6 +108,7 @@ class QOpcUaMonitoringParametersPrivate(QSharedData):
   discardOldest = Field()
   monitoringMode = Field()
   indexRange = Field()
+  triggeredItemIds = Field()
   subscriptionId = Field()
   monitoredItemId = Field()
   publishingInterval = Field()
@@ -218,6 +219,22 @@ class QOpcUaMonitoringParametersPrivate(QSharedData):
     return self.uglySide.call(
         'ritual_get_33QOpcUaMonitoringParametersPrivate10indexRange',
     )
+
+  @triggeredItemIds.GET
+  def _getTriggeredItemIds(self) -> QSet['quint32']:
+    """
+    Reads Qt's data member 'QSet<quint32>
+    QOpcUaMonitoringParametersPrivate::triggeredItemIds' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QOpcUaMonitoringParametersPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSet<quint32>
+    #      QOpcUaMonitoringParametersPrivate::triggeredItemIds
+    address = self.uglySide.call(
+        'ritual_get_33QOpcUaMonitoringParametersPrivate16triggeredItemIds',
+    )
+    return QSet['quint32']._cuteInside(address, self)
 
   @subscriptionId.GET
   def _getSubscriptionId(self) -> int:
@@ -458,6 +475,24 @@ class QOpcUaMonitoringParametersPrivate(QSharedData):
     #      QOpcUaMonitoringParametersPrivate::indexRange
     self.uglySide.call(
         'ritual_set_33QOpcUaMonitoringParametersPrivate10indexRange', value,
+    )
+
+  @triggeredItemIds.SET
+  def _setTriggeredItemIds(self, value: QSet['quint32']) -> None:
+    """
+    Writes Qt's data member 'QSet<quint32>
+    QOpcUaMonitoringParametersPrivate::triggeredItemIds'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet['quint32'](value)
+    if not isinstance(value, QSet['quint32']):
+      raise TypeException('triggeredItemIds', value, QSet['quint32'])
+    #  writes the data member QSet<quint32>
+    #      QOpcUaMonitoringParametersPrivate::triggeredItemIds
+    self.uglySide.call(
+        'ritual_set_33QOpcUaMonitoringParametersPrivate16triggeredItemIds',
+        self._valueOf(value),
     )
 
   @subscriptionId.SET

@@ -21,6 +21,7 @@
     "ritual_ZN14QQuickRootItemC1Ev": ["address"],
     "ritual_ZN14QQuickRootItem8setWidthEi": ["nothing", "address", "int"],
     "ritual_ZN14QQuickRootItem9setHeightEi": ["nothing", "address", "int"],
-    "ritual_take_QQuickRootItem": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickRootItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickRootItem": ["address"]
   }
 }

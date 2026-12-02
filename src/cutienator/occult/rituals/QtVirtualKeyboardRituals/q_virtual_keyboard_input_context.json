@@ -166,6 +166,7 @@
     "ritual_take_QVirtualKeyboardInputContext": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QVirtualKeyboardInputContext": ["address"],
     "ritual_drop_QVirtualKeyboardInputContext__QList_QInputMethodEvent_Attribute": [
       "nothing", "address"
     ]

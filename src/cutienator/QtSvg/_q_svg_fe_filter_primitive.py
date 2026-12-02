@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
@@ -24,7 +24,7 @@ from ..QtCore import QMap
 from . import QtSvg, QSvgNode, QSvgStructureNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QRectF
   from ..QtGui import QImage, QPainter
@@ -37,6 +37,7 @@ else:
   QPainter = WAIT['QPainter']
   QRectF = WAIT['QRectF']
   QSvgExtraStates = WAIT['QSvgExtraStates']
+  QSvgRectF = WAIT['QSvgRectF']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -59,23 +60,15 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
   'internalFastBounds', 'internalBounds', 'localSubRegion',
   'globalSubRegion', 'clipToTransformedBounds', 'apply',
   'requiresSourceAlpha', 'input', 'result', 'rect', 'castToFilterPrimitive'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QSvgFeFilterPrimitive that
-  Python can read are attributes, 3 in all: 'm_input', 'm_result', 'm_rect';
-  see the section 'NAMESPACE'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QSvgFeFilterPrimitive that Python can read are attributes, 3 in all:
+  'm_input', 'm_result', 'm_rect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgFeFilterPrimitive::~QSvgFeFilterPrimitive()': the destructor:
     Python never removes a C++ QSvgFeFilterPrimitive.
-
-  What has no ritual
-  ------------------
-
-  1 of the 15 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -88,9 +81,6 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgFeFilterPrimitive.
-  - Each name of Qt's QSvgFeFilterPrimitive that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,28 +132,29 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgFeFilterPrimitive'
 
-  #  A C++ QSvgFeFilterPrimitive Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QSvgFeFilterPrimitive Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSvgFeFilterPrimitive'
-
-  #  The functions Qt calls itself that QSvgFeFilterPrimitive is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'apply': (
-          'QImage QSvgFeFilterPrimitive::apply(const QMap<QString, QImage> '
-          '&, QPainter *, const QRectF &, const QRectF &, '
-          'QtSvg::UnitTypes, QtSvg::UnitTypes) const',
-      ),
-  }
 
   #  The functions Qt calls itself that QSvgFeFilterPrimitive is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'apply': (
+          ('_ZNK21QSvgFeFilterPrimitive5applyERK4QMapI7QString6QImageEP8QPa'
+           'interRK6QRectFSA_N5QtSvg9UnitTypesESC_',
+           ('address', 'value', 'QtGui:QImage'),
+           (
+               ('address', 'map', 'QMap|str|QtGui:QImage'),
+               ('address', 'address', 'QtGui:QPainter'),
+               ('address', 'value', 'QtCore:QRectF'),
+               ('address', 'value', 'QtCore:QRectF'),
+               ('int', 'enum', 'QtSvg:QtSvg.UnitTypes'),
+               ('int', 'enum', 'QtSvg:QtSvg.UnitTypes'),
+           )),
+      ),
       'requiresSourceAlpha': (
           ('_ZNK21QSvgFeFilterPrimitive19requiresSourceAlphaEv',
            ('bool', 'number', ''),
@@ -466,6 +457,7 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
       QMap[str, QImage], NoneType, QRectF, QRectF, QtSvg.UnitTypes,
       QtSvg.UnitTypes,
   )
+  @abstract
   def apply(
       self,
       sources: QMap[str, QImage],
@@ -476,10 +468,12 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
       filterUnits: QtSvg.UnitTypes,
   ) -> QImage:
     """
-    Calls Qt's 'QImage QSvgFeFilterPrimitive::apply(const QMap<QString,
-    QImage> &sources, QPainter *p, const QRectF &itemBounds, const QRectF
+    Qt's 'QImage QSvgFeFilterPrimitive::apply(const QMap<QString, QImage>
+    &sources, QPainter *p, const QRectF &itemBounds, const QRectF
     &filterBounds, QtSvg::UnitTypes primitiveUnits, QtSvg::UnitTypes
-    filterUnits) const'.
+    filterUnits) const', an abstract method: a class built on
+    QSvgFeFilterPrimitive writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsvgfefilterprimitive.html#apply
 
@@ -515,19 +509,6 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
     QImage
       A new cute QImage around the copy Qt gave back. Python owns it.
     """
-    #  QImage QSvgFeFilterPrimitive::apply(const QMap<QString, QImage>
-    #      &sources, QPainter *p, const QRectF &itemBounds, const QRectF
-    #      &filterBounds, QtSvg::UnitTypes primitiveUnits, QtSvg::UnitTypes
-    #      filterUnits) const
-    address = self.uglySide.call(
-        'ritual_ZNK21QSvgFeFilterPrimitive5applyERK4QMapI7QString6QImageEP8'
-        'QPainterRK6QRectFSA_N5QtSvg9UnitTypesESC_',
-        self._valueOf(sources), self._addressOf(p),
-        self._valueOf(itemBounds), self._valueOf(filterBounds),
-        primitiveUnits.value, filterUnits.value,
-    )
-    from ..QtGui import QImage
-    return QImage._cuteOwning(address)
 
   def requiresSourceAlpha(self) -> bool:
     """
@@ -641,20 +622,48 @@ class QSvgFeFilterPrimitive(QSvgStructureNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QSvgNode, str, str, QSvgRectF)
+  @overload(NoneType, str, str, QSvgRectF)
+  def __init__(
+      self,
+      parent: Optional[QSvgNode],
+      input: str,
+      result: str,
+      rect: QSvgRectF,
+  ) -> None:
     """
-    Qt's 'QSvgFeFilterPrimitive::QSvgFeFilterPrimitive(QSvgNode *parent,
-    const QString &input, const QString &result, const QSvgRectF &rect)': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QSvgFeFilterPrimitive::QSvgFeFilterPrimitive(QSvgNode *parent, const
+    QString &input, const QString &result, const QSvgRectF &rect)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgfefilterprimitive.html#QSvgFeFilterPrimitive
+
+    Parameters
+    ----------
+
+    parent : Optional[QSvgNode]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    input : str
+      Passed on as it is: a QString is made of it for the call.
+
+    result : str
+      Passed on as it is: a QString is made of it for the call.
+
+    rect : QSvgRectF
+      Passed on as a value: Qt reads the C++ QSvgRectF, which stays Python's
+      own.
     """
-    raise NotImplementedError(
-        "'QSvgFeFilterPrimitive.__init__' has no cute function yet. Qt's "
-        "'QSvgFeFilterPrimitive::QSvgFeFilterPrimitive(QSvgNode *parent, "
-        "const QString &input, const QString &result, const QSvgRectF "
-        "&rect)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+    #  QSvgFeFilterPrimitive::QSvgFeFilterPrimitive(QSvgNode *parent, const
+    #      QString &input, const QString &result, const QSvgRectF &rect)
+    self._noteCreation(QSvgFeFilterPrimitive, lambda: Rituals.call(
+        'ritual_ZN21QSvgFeFilterPrimitiveC1EP8QSvgNodeRK7QStringS4_RK9QSvgR'
+        'ectF',
+        self._addressOf(parent), input, result, self._valueOf(rect),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

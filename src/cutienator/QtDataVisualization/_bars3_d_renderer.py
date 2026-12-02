@@ -111,8 +111,9 @@ class Bars3DRenderer(Abstract3DRenderer):
   - Qt's 'Bars3DRenderer::~Bars3DRenderer()': the destructor: Python never
     removes a C++ Bars3DRenderer.
   - Qt's 'void Bars3DRenderer::updateRenderRow(const QBarDataRow *dataRow,
-    BarRenderItemRow &renderRow)': names 'BarRenderItemRow', which has no
-    cute class yet.
+    BarRenderItemRow &renderRow)': names a list of 'BarRenderItem', whose
+    class has no rituals of that list, so its cute class makes no kind of
+    list of it.
 
   What has no ritual
   ------------------
@@ -194,8 +195,8 @@ class Bars3DRenderer(Abstract3DRenderer):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Bars3DRenderer'
 
-  #  A C++ Bars3DRenderer Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ Bars3DRenderer Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Bars3DRenderer'
 
@@ -1567,11 +1568,14 @@ class Bars3DRenderer(Abstract3DRenderer):
     """
     #  void Bars3DRenderer::updateSeries(const QList<QAbstract3DSeries *>
     #      &seriesList)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN14Bars3DRenderer12updateSeriesERK5QListIP17QAbstract3DSer'
-        'iesE',
-        self._valueOf(seriesList),
-    )
+        'iesE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN14Bars3DRenderer12updateSeriesERK5QListIP17QAbstrac'
+          't3DSeriesE')
+    self.uglySide.call(ritual, self._valueOf(seriesList))
 
   @overload(QAbstract3DSeries)
   @overload(NoneType)
@@ -2758,11 +2762,13 @@ class Bars3DRenderer(Abstract3DRenderer):
   def updateRenderRow(*__, **_) -> Never:
     """
     Qt's 'void Bars3DRenderer::updateRenderRow(const QBarDataRow *dataRow,
-    BarRenderItemRow &renderRow)': names 'BarRenderItemRow', which has no
-    cute class yet.
+    BarRenderItemRow &renderRow)': names a list of 'BarRenderItem', whose
+    class has no rituals of that list, so its cute class makes no kind of
+    list of it.
     """
     raise NotImplementedError(
         "'Bars3DRenderer.updateRenderRow' has no cute function yet. Qt's "
         "'void Bars3DRenderer::updateRenderRow(const QBarDataRow *dataRow, "
-        "BarRenderItemRow &renderRow)': names 'BarRenderItemRow', which has "
-        "no cute class yet.")
+        "BarRenderItemRow &renderRow)': names a list of 'BarRenderItem', "
+        "whose class has no rituals of that list, so its cute class makes "
+        "no kind of list of it.")

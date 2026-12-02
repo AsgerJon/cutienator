@@ -46,6 +46,7 @@
     ],
     "ritual_ZN12QIOQnxSource14onDisconnectedEv": ["nothing", "address"],
     "ritual_take_QIOQnxSource": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QIOQnxSource": ["address"],
     "ritual_own_ZNK12QIOQnxSource12isSequentialEv": ["bool", "address"],
     "ritual_own_ZNK12QIOQnxSource14bytesAvailableEv": [
       "long long", "address"

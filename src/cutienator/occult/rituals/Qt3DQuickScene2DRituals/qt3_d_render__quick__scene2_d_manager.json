@@ -58,6 +58,7 @@
     "ritual_take_Qt3DRender_Quick_Scene2DManager": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_Quick_Scene2DManager": ["address"],
     "ritual_own_ZN10Qt3DRender5Quick14Scene2DManager5eventEP6QEvent": [
       "bool", "address", "address"
     ],

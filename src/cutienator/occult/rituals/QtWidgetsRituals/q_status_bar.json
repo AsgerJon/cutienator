@@ -56,6 +56,7 @@
     "ritual_ZN10QStatusBar6d_funcEv": ["address", "address"],
     "ritual_ZNK10QStatusBar6d_funcEv": ["address", "address"],
     "ritual_take_QStatusBar": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QStatusBar": ["address"],
     "ritual_own_ZN10QStatusBar9showEventEP10QShowEvent": [
       "nothing", "address", "address"
     ],

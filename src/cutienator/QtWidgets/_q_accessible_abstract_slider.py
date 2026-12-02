@@ -17,20 +17,26 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from ..QtGui import QAccessible, QAccessibleValueInterface
 from . import QAccessibleWidgetV2
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QVariant
-  from . import QAbstractSlider
+  from . import QAbstractSlider, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QVariant = WAIT['QVariant']
+  QWidget = WAIT['QWidget']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QAccessibleAbstractSlider(QAccessibleWidgetV2, QAccessibleValueInterface):
@@ -51,14 +57,8 @@ class QAccessibleAbstractSlider(QAccessibleWidgetV2, QAccessibleValueInterface):
   Every function of Qt's QAccessibleAbstractSlider that has a ritual and that
   Python can call so far, 9 names in all: 'interface_cast', 'attributeKeys',
   'attributeValue', 'currentValue', 'setCurrentValue', 'maximumValue',
-  'minimumValue', 'minimumStepSize', 'abstractSlider'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-
-  What has no ritual
-  ------------------
-
-  1 of the 10 functions Qt declares: 1 leans on 'non-virtual thunk to
-  QAccessibleAbstractSlider.
+  'minimumValue', 'minimumStepSize', 'abstractSlider'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -71,9 +71,6 @@ class QAccessibleAbstractSlider(QAccessibleWidgetV2, QAccessibleValueInterface):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAccessibleAbstractSlider.
-  - Each name of Qt's QAccessibleAbstractSlider that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,8 +94,8 @@ class QAccessibleAbstractSlider(QAccessibleWidgetV2, QAccessibleValueInterface):
           'ritual_cast_QAccessibleAbstractSlider_QAccessibleValueInterface',
   }
 
-  #  A C++ QAccessibleAbstractSlider Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAccessibleAbstractSlider Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAccessibleAbstractSlider'
 
@@ -130,9 +127,10 @@ class QAccessibleAbstractSlider(QAccessibleWidgetV2, QAccessibleValueInterface):
     """
     #  QList<QAccessible::Attribute>
     #      QAccessibleAbstractSlider::attributeKeys() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QAccessibleAbstractSlider13attributeKeysEv',
-    )
+    ritual = 'ritual_ZNK25QAccessibleAbstractSlider13attributeKeysEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK25QAccessibleAbstractSlider13attributeKeysEv'
+    address = self.uglySide.call(ritual)
     return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)
@@ -318,21 +316,41 @@ class QAccessibleAbstractSlider(QAccessibleWidgetV2, QAccessibleValueInterface):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QWidget)
+  @overload(NoneType)
+  @overload(QWidget, QAccessible.Role)
+  @overload(NoneType, QAccessible.Role)
+  def __init__(
+      self,
+      w: Optional[QWidget],
+      r: QAccessible.Role = QAccessible.Role.Slider,
+  ) -> None:
     """
-    Qt's 'QAccessibleAbstractSlider::QAccessibleAbstractSlider(QWidget *w,
-    QAccessible::Role r)': leans on 'non-virtual thunk to
-    QAccessibleAbstractSlider::attributeKeys() const', which Qt's source does
-    not mark for use from outside Qt and has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QAccessibleAbstractSlider::QAccessibleAbstractSlider(QWidget *w,
+    QAccessible::Role r)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleabstractslider.html
+
+    Parameters
+    ----------
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    r : QAccessible.Role
+      Passed on as its number. May be left out, as in Qt: it is then
+      QAccessible.Role.Slider.
     """
-    raise NotImplementedError(
-        "'QAccessibleAbstractSlider.__init__' has no cute function yet. "
-        "Qt's 'QAccessibleAbstractSlider::QAccessibleAbstractSlider(QWidget "
-        "*w, QAccessible::Role r)': leans on 'non-virtual thunk to "
-        "QAccessibleAbstractSlider::attributeKeys() const', which Qt's "
-        "source does not mark for use from outside Qt and has no code for "
-        "that could be taken.")
+    #  QAccessibleAbstractSlider::QAccessibleAbstractSlider(QWidget *w,
+    #      QAccessible::Role r)
+    self._noteCreation(QAccessibleAbstractSlider, lambda: Rituals.call(
+        'ritual_ZN25QAccessibleAbstractSliderC1EP7QWidgetN11QAccessible4Rol'
+        'eE',
+        self._addressOf(w), r.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

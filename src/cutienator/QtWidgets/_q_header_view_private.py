@@ -23,7 +23,8 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QAbstractItemModel, QList
-from . import QAbstractItemView, QAbstractItemViewPrivate, QHeaderView
+from . import HeaderMode, QAbstractItemView, QAbstractItemViewPrivate
+from . import QHeaderView
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -58,7 +59,7 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   -----------
 
   Every function of Qt's QHeaderViewPrivate that has a ritual and that Python
-  can call so far, 67 names in all: 'q_func', 'lastVisibleVisualIndex',
+  can call so far, 68 names in all: 'q_func', 'lastVisibleVisualIndex',
   'restoreSizeOnPrevLastSection', 'setNewLastSection',
   'maybeRestorePrevLastSectionAndStretchLast', 'sectionHandleAt',
   'setupSectionIndicator', 'updateSectionIndicator', 'updateHiddenSections',
@@ -76,7 +77,7 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   'executePostedResize', 'disconnectModel', 'clear', 'flipSortIndicator',
   'defaultSortOrderForSection', 'cascadingResize', 'noSectionMemoryUsage',
   'switchToFlexibleModeWithSectionMemoryUsage',
-  'updateCountInNoSectionItemsMode', 'createSectionItems',
+  'updateCountInNoSectionItemsMode', 'setHeaderMode', 'createSectionItems',
   'removeSectionsFromSectionItems', 'resizeSectionItem',
   'setDefaultSectionSize', 'updateDefaultSectionSizeFromStyle',
   'recalcSectionStartPos', 'headerLength', 'sectionsHiddenToBitVector',
@@ -86,7 +87,7 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   'setGlobalHeaderResizeMode', 'viewSectionSizeHint', 'adjustedVisualIndex',
   'setScrollOffset', 'updateSectionsBeforeAfter'. It can be made from Python,
   in 1 way; see '__init__'. The data members of Qt's QHeaderViewPrivate that
-  Python can read are attributes, 47 in all: 'headerOffset', 'orientation',
+  Python can read are attributes, 48 in all: 'headerOffset', 'orientation',
   'sortIndicatorOrder', 'sortIndicatorSection', 'sortIndicatorShown',
   'sortIndicatorClearable', 'visualIndices', 'logicalIndices',
   'sectionSelected', 'cachedSizeHint', 'firstCascadingSection',
@@ -100,7 +101,7 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   'maximumSectionSize', 'lastSectionSize', 'lastSectionLogicalIdx',
   'sectionIndicatorOffset', 'defaultAlignment', 'sectionIndicator',
   'globalResizeMode', 'sectionStartposRecalc', 'resizeContentsPrecision',
-  'sectionItems', 'countInNoSectionItemsMode',
+  'sectionItems', 'headerMode', 'countInNoSectionItemsMode',
   'layoutChangePersistentSections'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -108,10 +109,6 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
 
   - Qt's 'const QHeaderView *QHeaderViewPrivate::q_func() const': takes in
     Python what 'QHeaderView *QHeaderViewPrivate::q_func()' takes.
-  - Qt's 'void QHeaderViewPrivate::setHeaderMode(HeaderMode mode)': names the
-    enum 'HeaderMode', whose class cannot be named here.
-  - Qt's 'reads the data member HeaderMode QHeaderViewPrivate::headerMode':
-    gives the enum 'HeaderMode', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -132,8 +129,8 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     is as in C++.
   - Python never removes the C++ QHeaderViewPrivate.
   - Each name of Qt's QHeaderViewPrivate that has no cute function yet,
-    'getStyleOption', 'read', 'setHeaderMode', 'write', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'getStyleOption', 'read', 'write', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QHeaderViewPrivate, each a class in here as
@@ -787,8 +784,8 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHeaderViewPrivate'
 
-  #  A C++ QHeaderViewPrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QHeaderViewPrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QHeaderViewPrivate'
 
@@ -847,6 +844,7 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   sectionStartposRecalc = Field()
   resizeContentsPrecision = Field()
   sectionItems = Field()
+  headerMode = Field()
   countInNoSectionItemsMode = Field()
   layoutChangePersistentSections = Field()
 
@@ -1327,6 +1325,16 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
         'ritual_get_18QHeaderViewPrivate12sectionItems',
     )
     return QList[QHeaderViewPrivate.SectionItem]._cuteInside(address, self)
+
+  @headerMode.GET
+  def _getHeaderMode(self) -> HeaderMode:
+    """
+    Reads Qt's data member 'HeaderMode QHeaderViewPrivate::headerMode'.
+    """
+    #  reads the data member HeaderMode QHeaderViewPrivate::headerMode
+    return HeaderMode(self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate10headerMode',
+    ))
 
   @countInNoSectionItemsMode.GET
   def _getCountInNoSectionItemsMode(self) -> int:
@@ -2462,6 +2470,19 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
         self._valueOf(value),
     )
 
+  @headerMode.SET
+  def _setHeaderMode(self, value: HeaderMode) -> None:
+    """
+    Writes Qt's data member 'HeaderMode QHeaderViewPrivate::headerMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, HeaderMode):
+      raise TypeException('headerMode', value, HeaderMode)
+    #  writes the data member HeaderMode QHeaderViewPrivate::headerMode
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate10headerMode', value.value,
+    )
+
   @countInNoSectionItemsMode.SET
   def _setCountInNoSectionItemsMode(self, value: int) -> None:
     """
@@ -2564,6 +2585,26 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     self.uglySide.call(
         'ritual_ZN18QHeaderViewPrivate20setVisualIndexHiddenEib',
         visual, hidden,
+    )
+
+  @overload(HeaderMode)
+  def setHeaderMode(self, mode: HeaderMode) -> None:
+    """
+    Calls Qt's 'void QHeaderViewPrivate::setHeaderMode(HeaderMode mode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qheaderviewprivate.html#setHeaderMode
+
+    Parameters
+    ----------
+
+    mode : HeaderMode
+      Passed on as its number.
+    """
+    #  void QHeaderViewPrivate::setHeaderMode(HeaderMode mode)
+    self.uglySide.call(
+        'ritual_ZN18QHeaderViewPrivate13setHeaderModeE10HeaderMode',
+        mode.value,
     )
 
   @overload(int)
@@ -3500,17 +3541,6 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
         "name for it, and its code in Qt's source does not compile apart "
         "from its file: invalid operands to binary expression "
         "('QDataStream' and 'QList<SectionItem>').")
-
-  @staticmethod
-  def setHeaderMode(*__, **_) -> Never:
-    """
-    Qt's 'void QHeaderViewPrivate::setHeaderMode(HeaderMode mode)': names the
-    enum 'HeaderMode', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QHeaderViewPrivate.setHeaderMode' has no cute function yet. Qt's "
-        "'void QHeaderViewPrivate::setHeaderMode(HeaderMode mode)': names "
-        "the enum 'HeaderMode', whose class cannot be named here.")
 
   @staticmethod
   def write(*__, **_) -> Never:

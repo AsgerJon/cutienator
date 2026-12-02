@@ -660,20 +660,10 @@ class Bars3DController(Abstract3DController):
   #  each a 'Signal'.
   __qt_signals__ = ('primarySeriesChanged', 'selectedSeriesChanged')
 
-  #  A C++ Bars3DController Python makes is of a C++ class of ours, in which
+  #  A C++ Bars3DController Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Bars3DController'
-
-  #  The functions Qt calls itself that Bars3DController is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'barSeriesList': (
-          'QList<QBar3DSeries *> Bars3DController::barSeriesList()',
-      ),
-  }
 
   #  The functions Qt calls itself that Bars3DController is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -690,6 +680,11 @@ class Bars3DController(Abstract3DController):
       'primarySeries': (
           ('_ZNK16Bars3DController13primarySeriesEv',
            ('address', 'address', 'QtDataVisualization:QBar3DSeries'),
+           ()),
+      ),
+      'barSeriesList': (
+          ('_ZN16Bars3DController13barSeriesListEv',
+           ('address', 'list', 'QList|QtDataVisualization:QBar3DSeries'),
            ()),
       ),
   }
@@ -1730,9 +1725,10 @@ class Bars3DController(Abstract3DController):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QBar3DSeries *> Bars3DController::barSeriesList()
-    address = self.uglySide.call(
-        'ritual_ZN16Bars3DController13barSeriesListEv',
-    )
+    ritual = 'ritual_ZN16Bars3DController13barSeriesListEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN16Bars3DController13barSeriesListEv'
+    address = self.uglySide.call(ritual)
     from . import QBar3DSeries
     return QList[QBar3DSeries]._cuteOwning(address)
 

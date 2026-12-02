@@ -29,6 +29,7 @@
       "nothing", "address"
     ],
     "ritual_take_QCapsuleShape": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCapsuleShape": ["address"],
     "ritual_own_ZN13QCapsuleShape16getPhysXGeometryEv": [
       "address", "address"
     ],

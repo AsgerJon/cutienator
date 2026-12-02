@@ -51,6 +51,7 @@
     "ritual_take_QEventDispatcherUNIX": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QEventDispatcherUNIX": ["address"],
     "ritual_own_ZN20QEventDispatcherUNIX13processEventsE6QFlagsIN10QEventLoop17ProcessEventsFlagEE": [
       "bool", "address", "int"
     ],

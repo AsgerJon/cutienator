@@ -152,6 +152,80 @@ inline QPicturePaintEngine::~QPicturePaintEngine()
 {
 }
 #endif  // !defined(QT_NO_PICTURE)
+
+//  from src/gui/image/qpaintengine_pic.cpp, line 289, as _ZN19QPicturePaintEngine14writeCmdLengthEiRK6QRectFb
+#if !defined(QT_NO_PICTURE)
+inline void QPicturePaintEngine::writeCmdLength(int pos, const QRectF &r, bool corr)
+{
+    Q_D(QPicturePaintEngine);
+
+    constexpr int sizeLimit = std::numeric_limits<int>::max() - 8; // Leave room for ending bytes
+    if (d->sizeLimitExceeded || d->pic_d->pictb.pos() > sizeLimit) {
+        d->pic_d->trecs--;  // Remove last command added, started by SERIALIZE_CMD
+        d->pic_d->pictb.seek(pos - 2);
+        d->pic_d->pictbData.resize(pos - 2);
+        if (!d->sizeLimitExceeded) {
+            d->sizeLimitExceeded = true;
+            qWarning("QPicture: size limit exceeded, will be truncated");
+        }
+        return;
+    }
+
+    int newpos = d->pic_d->pictb.pos();            // new position
+    int length = newpos - pos;
+    QRectF br(r);
+
+    if (length < 255) {                         // write 8-bit length
+        d->pic_d->pictb.seek(pos - 1);             // position to right index
+        d->s << (quint8)length;
+    } else {                                    // write 32-bit length
+        d->s << (quint32)0;                    // extend the buffer
+        d->pic_d->pictb.seek(pos - 1);             // position to right index
+        d->s << (quint8)255;                   // indicate 32-bit length
+        char *p = d->pic_d->pictb.buffer().data();
+        memmove(p+pos+4, p+pos, length);        // make room for 4 byte
+        d->s << (quint32)length;
+        newpos += 4;
+    }
+    d->pic_d->pictb.seek(newpos);                  // set to new position
+
+    if (br.width() > 0.0 || br.height() > 0.0) {
+        if (corr) {                             // widen bounding rect
+            int w2 = painter()->pen().width() / 2;
+            br.setCoords(br.left() - w2, br.top() - w2,
+                         br.right() + w2, br.bottom() + w2);
+        }
+        br = painter()->transform().mapRect(br);
+        if (painter()->hasClipping()) {
+            QRectF cr = painter()->clipBoundingRect();
+            br &= cr;
+        }
+
+        if (br.width() > 0.0 || br.height() > 0.0) {
+            const auto clampToIntRange = [](qreal v)
+            {
+                return qBound(qreal((std::numeric_limits<int>::min)()),
+                              v,
+                              qreal((std::numeric_limits<int>::max)()));
+            };
+            int minx = qFloor(clampToIntRange(br.left()));
+            int miny = qFloor(clampToIntRange(br.top()));
+            int maxx = qCeil(clampToIntRange(br.right()));
+            int maxy = qCeil(clampToIntRange(br.bottom()));
+
+            if (d->pic_d->brect.width() > 0 || d->pic_d->brect.height() > 0) {
+                minx = qMin(minx, d->pic_d->brect.left());
+                miny = qMin(miny, d->pic_d->brect.top());
+                maxx = qMax(maxx, d->pic_d->brect.x() + d->pic_d->brect.width());
+                maxy = qMax(maxy, d->pic_d->brect.y() + d->pic_d->brect.height());
+                d->pic_d->brect.setCoords(minx, miny, maxx - 1, maxy - 1);
+            } else {
+                d->pic_d->brect.setCoords(minx, miny, maxx - 1, maxy - 1);
+            }
+        }
+    }
+}
+#endif  // !defined(QT_NO_PICTURE)
 //  -----------------------------------------------------------------------
 
 //  A QPicturePaintEngine that Python can take functions over in. Every QPicturePaintEngine

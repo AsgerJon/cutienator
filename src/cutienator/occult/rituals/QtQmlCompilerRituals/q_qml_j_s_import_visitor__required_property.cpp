@@ -50,3 +50,45 @@ void ritual_set_19QQmlJSImportVisitor16RequiredProperty8location(
     const QQmlJS::SourceLocation *value) {
   self->location = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQmlJSImportVisitor::RequiredProperty>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSImportVisitor::RequiredProperty> *ritual_list_make_QQmlJSImportVisitor__RequiredProperty() {
+  return new QList<QQmlJSImportVisitor::RequiredProperty>();
+}
+
+//  void QList<QQmlJSImportVisitor::RequiredProperty>::append(const
+//      QQmlJSImportVisitor::RequiredProperty &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlJSImportVisitor__RequiredProperty(
+    QList<QQmlJSImportVisitor::RequiredProperty> *self,
+    const QQmlJSImportVisitor::RequiredProperty *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlJSImportVisitor::RequiredProperty>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlJSImportVisitor__RequiredProperty(
+    const QList<QQmlJSImportVisitor::RequiredProperty> *self) {
+  return self->size();
+}
+
+//  const QQmlJSImportVisitor::RequiredProperty
+//      &QList<QQmlJSImportVisitor::RequiredProperty>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQmlJSImportVisitor::RequiredProperty *ritual_list_at_QQmlJSImportVisitor__RequiredProperty(
+    const QList<QQmlJSImportVisitor::RequiredProperty> *self,
+    long long index) {
+  return new QQmlJSImportVisitor::RequiredProperty(self->at(index));
+}
+
+//  QList<QQmlJSImportVisitor::RequiredProperty>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlJSImportVisitor__RequiredProperty(
+    QList<QQmlJSImportVisitor::RequiredProperty> *self) {
+  delete self;
+}

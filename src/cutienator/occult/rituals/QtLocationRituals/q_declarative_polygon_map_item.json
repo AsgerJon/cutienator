@@ -75,6 +75,7 @@
     "ritual_take_QDeclarativePolygonMapItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativePolygonMapItem": ["address"],
     "ritual_own_ZN26QDeclarativePolygonMapItem6setMapEP18QDeclarativeGeoMapP7QGeoMap": [
       "nothing", "address", "address", "address"
     ],

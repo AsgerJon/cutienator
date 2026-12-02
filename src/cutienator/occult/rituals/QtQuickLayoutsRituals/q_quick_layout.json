@@ -105,6 +105,7 @@
       "address", "address"
     ],
     "ritual_take_QQuickLayout": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickLayout": ["address"],
     "ritual_own_ZN12QQuickLayout17componentCompleteEv": [
       "nothing", "address"
     ],

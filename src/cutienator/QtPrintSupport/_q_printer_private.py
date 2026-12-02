@@ -21,6 +21,8 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
+from ..QtGui import QPagedPaintDevice
 from . import QPrintEngine, QPrinter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -57,10 +59,11 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
   'findValidPrinter', 'initEngines', 'changeEngines', 'setPreviewMode',
   'previewMode', 'setProperty'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QPrinterPrivate that Python can read
-  are attributes, 13 in all: 'printerMode', 'outputFormat', 'printEngine',
-  'paintEngine', 'realPrintEngine', 'realPaintEngine', 'previewEngine',
-  'q_ptr', 'printRange', 'use_default_engine', 'had_default_engines',
-  'validPrinter', 'hasCustomPageMargins'; see the section 'NAMESPACE'.
+  are attributes, 15 in all: 'printerMode', 'outputFormat', 'pdfVersion',
+  'printEngine', 'paintEngine', 'realPrintEngine', 'realPaintEngine',
+  'previewEngine', 'q_ptr', 'printRange', 'use_default_engine',
+  'had_default_engines', 'validPrinter', 'hasCustomPageMargins',
+  'm_properties'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,6 +74,9 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
     removes its C++ QPrinterPrivate by it, and has no other use for it.
   - Qt's 'QList<const QPicture *> QPrinterPrivate::previewPages() const':
     gives a type Python has no way to take yet.
+  - Qt's 'writes the data member QPrinter::PdfVersion
+    QPrinterPrivate::pdfVersion': names the enum 'QPrinter::PdfVersion',
+    whose class cannot be named here.
 
   What to expect
   --------------
@@ -154,6 +160,7 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   printerMode = Field()
   outputFormat = Field()
+  pdfVersion = Field()
   printEngine = Field()
   paintEngine = Field()
   realPrintEngine = Field()
@@ -165,6 +172,7 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
   had_default_engines = Field()
   validPrinter = Field()
   hasCustomPageMargins = Field()
+  m_properties = Field()
 
   #  Virtual Variables
 
@@ -194,6 +202,17 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
     #      QPrinterPrivate::outputFormat
     return QPrinter.OutputFormat(self.uglySide.call(
         'ritual_get_15QPrinterPrivate12outputFormat',
+    ))
+
+  @pdfVersion.GET
+  def _getPdfVersion(self) -> QPagedPaintDevice.PdfVersion:
+    """
+    Reads Qt's data member 'QPrinter::PdfVersion
+    QPrinterPrivate::pdfVersion'.
+    """
+    #  reads the data member QPrinter::PdfVersion QPrinterPrivate::pdfVersion
+    return QPagedPaintDevice.PdfVersion(self.uglySide.call(
+        'ritual_get_15QPrinterPrivate10pdfVersion',
     ))
 
   @printEngine.GET
@@ -309,6 +328,21 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_15QPrinterPrivate20hasCustomPageMargins',
     )
+
+  @m_properties.GET
+  def _getM_properties(self) -> QSet[QPrintEngine.PrintEnginePropertyKey]:
+    """
+    Reads Qt's data member 'QSet<QPrintEngine::PrintEnginePropertyKey>
+    QPrinterPrivate::m_properties' in place: what it gives stands for the
+    member itself, and a change made through it changes this QPrinterPrivate.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QPrintEngine::PrintEnginePropertyKey>
+    #      QPrinterPrivate::m_properties
+    address = self.uglySide.call(
+        'ritual_get_15QPrinterPrivate12m_properties',
+    )
+    return QSet[QPrintEngine.PrintEnginePropertyKey]._cuteInside(address, self)
 
   def previewMode(self) -> bool:
     """
@@ -506,6 +540,27 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
     #  writes the data member uint QPrinterPrivate::hasCustomPageMargins
     self.uglySide.call(
         'ritual_set_15QPrinterPrivate20hasCustomPageMargins', value,
+    )
+
+  @m_properties.SET
+  def _setM_properties(
+      self,
+      value: QSet[QPrintEngine.PrintEnginePropertyKey],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<QPrintEngine::PrintEnginePropertyKey>
+    QPrinterPrivate::m_properties'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QPrintEngine.PrintEnginePropertyKey](value)
+    if not isinstance(value, QSet[QPrintEngine.PrintEnginePropertyKey]):
+      raise TypeException(
+          'm_properties', value, QSet[QPrintEngine.PrintEnginePropertyKey])
+    #  writes the data member QSet<QPrintEngine::PrintEnginePropertyKey>
+    #      QPrinterPrivate::m_properties
+    self.uglySide.call(
+        'ritual_set_15QPrinterPrivate12m_properties', self._valueOf(value),
     )
 
   @overload(bool)

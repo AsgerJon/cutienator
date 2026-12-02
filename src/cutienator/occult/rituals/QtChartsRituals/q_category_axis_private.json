@@ -28,6 +28,7 @@
     "ritual_take_QCategoryAxisPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QCategoryAxisPrivate": ["address"],
     "ritual_own_ZN20QCategoryAxisPrivate18initializeGraphicsEP13QGraphicsItem": [
       "nothing", "address", "address"
     ],

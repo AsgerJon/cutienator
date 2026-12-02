@@ -285,6 +285,7 @@
     "ritual_take_QWidgetTextControl": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWidgetTextControl": ["address"],
     "ritual_own_ZN18QWidgetTextControl19ensureCursorVisibleEv": [
       "nothing", "address"
     ],

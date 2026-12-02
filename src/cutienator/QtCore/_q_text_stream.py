@@ -75,29 +75,29 @@ class QTextStream(QIODeviceBase):
   - Qt's 'QTextStream &QTextStream::operator>>(char &ch)': names 'char',
     which has no cute class yet.
   - Qt's 'QTextStream &QTextStream::operator>>(char16_t &ch)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QTextStream &QTextStream::operator>>(short &i)': an operator taking
-    a number or text to change.
+    a number, text or list to change.
   - Qt's 'QTextStream &QTextStream::operator>>(unsigned short &i)': an
-    operator taking a number or text to change.
+    operator taking a number, text or list to change.
   - Qt's 'QTextStream &QTextStream::operator>>(int &i)': an operator taking a
-    number or text to change.
+    number, text or list to change.
   - Qt's 'QTextStream &QTextStream::operator>>(unsigned int &i)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QTextStream &QTextStream::operator>>(long &i)': an operator taking
-    a number or text to change.
+    a number, text or list to change.
   - Qt's 'QTextStream &QTextStream::operator>>(unsigned long &i)': an
-    operator taking a number or text to change.
+    operator taking a number, text or list to change.
   - Qt's 'QTextStream &QTextStream::operator>>(qlonglong &i)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QTextStream &QTextStream::operator>>(qulonglong &i)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QTextStream &QTextStream::operator>>(float &f)': an operator taking
-    a number or text to change.
+    a number, text or list to change.
   - Qt's 'QTextStream &QTextStream::operator>>(double &f)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QTextStream &QTextStream::operator>>(QString &s)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QTextStream &QTextStream::operator<<(short i)': takes in Python
     what 'QTextStream &QTextStream::operator<<(char16_t ch)' takes.
   - Qt's 'QTextStream &QTextStream::operator<<(unsigned short i)': takes in

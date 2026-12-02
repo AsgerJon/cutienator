@@ -115,6 +115,7 @@
       "nothing", "address"
     ],
     "ritual_take_QWaylandSeat": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWaylandSeat": ["address"],
     "ritual_own_ZN12QWaylandSeat10initializeEv": ["nothing", "address"],
     "ritual_own_ZNK12QWaylandSeat7isOwnerEP11QInputEvent": [
       "bool", "address", "address"

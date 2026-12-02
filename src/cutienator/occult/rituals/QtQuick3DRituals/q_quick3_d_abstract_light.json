@@ -148,6 +148,7 @@
     "ritual_take_QQuick3DAbstractLight": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DAbstractLight": ["address"],
     "ritual_own_ZN21QQuick3DAbstractLight17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],

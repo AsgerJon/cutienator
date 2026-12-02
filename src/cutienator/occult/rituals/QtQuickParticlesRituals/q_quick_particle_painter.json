@@ -80,6 +80,7 @@
     "ritual_take_QQuickParticlePainter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickParticlePainter": ["address"],
     "ritual_own_ZN21QQuickParticlePainter10itemChangeEN10QQuickItem10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
     ],

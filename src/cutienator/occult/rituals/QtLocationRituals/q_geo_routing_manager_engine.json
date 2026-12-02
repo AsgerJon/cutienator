@@ -94,6 +94,7 @@
     "ritual_take_QGeoRoutingManagerEngine": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGeoRoutingManagerEngine": ["address"],
     "ritual_own_ZN24QGeoRoutingManagerEngine11updateRouteERK9QGeoRouteRK14QGeoCoordinate": [
       "address", "address", "address", "address"
     ],

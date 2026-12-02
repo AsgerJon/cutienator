@@ -47,6 +47,7 @@
     "ritual_take_qdesigner_internal_MetaDataBase": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_MetaDataBase": ["address"],
     "ritual_own_ZNK18qdesigner_internal12MetaDataBase4coreEv": [
       "address", "address"
     ],
@@ -67,6 +68,9 @@
     ],
     "ritual_set_18qdesigner_internal12MetaDataBase6m_core": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK18qdesigner_internal12MetaDataBase7objectsEv": [
+      "address", "address"
     ]
   }
 }

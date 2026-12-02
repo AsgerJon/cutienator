@@ -35,6 +35,7 @@
     "ritual_take_QQmlFunctionFilter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlFunctionFilter": ["address"],
     "ritual_own_ZNK18QQmlFunctionFilter24filterAcceptsRowInternalEiRK11QModelIndexPK24QQmlSortFilterProxyModel": [
       "bool", "address", "int", "address", "address"
     ],

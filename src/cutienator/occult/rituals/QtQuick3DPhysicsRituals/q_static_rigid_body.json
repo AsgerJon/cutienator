@@ -19,6 +19,7 @@
     "ritual_ZN16QStaticRigidBody18createPhysXBackendEv": [
       "address", "address"
     ],
-    "ritual_take_QStaticRigidBody": ["bool", "address", "chars", "address"]
+    "ritual_take_QStaticRigidBody": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QStaticRigidBody": ["address"]
   }
 }

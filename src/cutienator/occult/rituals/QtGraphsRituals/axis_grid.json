@@ -115,6 +115,7 @@
       "nothing", "address", "double"
     ],
     "ritual_take_AxisGrid": ["bool", "address", "chars", "address"],
+    "ritual_method_list_AxisGrid": ["address"],
     "ritual_own_ZN8AxisGrid17componentCompleteEv": ["nothing", "address"],
     "ritual_own_ZN8AxisGrid14geometryChangeERK6QRectFS2_": [
       "nothing", "address", "address", "address"

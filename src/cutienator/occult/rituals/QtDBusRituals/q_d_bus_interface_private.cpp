@@ -285,6 +285,68 @@ inline QDBusInterfacePrivate::~QDBusInterfacePrivate()
         delete metaObject;
 }
 #endif  // !defined(QT_NO_DBUS)
+
+//  from src/dbus/qdbusinterface.cpp, line 235, as _ZN21QDBusInterfacePrivate8metacallEN11QMetaObject4CallEiPPv
+#if !defined(QT_NO_DBUS)
+inline int QDBusInterfacePrivate::metacall(QMetaObject::Call c, int id, void **argv)
+{
+    Q_Q(QDBusInterface);
+
+    if (c == QMetaObject::InvokeMetaMethod) {
+        int offset = metaObject->methodOffset();
+        QMetaMethod mm = metaObject->method(id + offset);
+
+        if (mm.methodType() == QMetaMethod::Signal) {
+            // signal relay from D-Bus world to Qt world
+            QMetaObject::activate(q, metaObject, id, argv);
+
+        } else if (mm.methodType() == QMetaMethod::Slot || mm.methodType() == QMetaMethod::Method) {
+            // method call relay from Qt world to D-Bus world
+            // get D-Bus equivalent signature
+            QString methodName = QString::fromLatin1(mm.name());
+            const int *inputTypes = metaObject->inputTypesForMethod(id);
+            int inputTypesCount = *inputTypes;
+
+            // we will assume that the input arguments were passed correctly
+            QVariantList args;
+            args.reserve(inputTypesCount);
+            int i = 1;
+            for ( ; i <= inputTypesCount; ++i)
+                args << QVariant(QMetaType(inputTypes[i]), argv[i]);
+
+            // make the call
+            QDBusMessage reply = q->callWithArgumentList(QDBus::Block, methodName, args);
+
+            if (reply.type() == QDBusMessage::ReplyMessage) {
+                // attempt to demarshall the return values
+                args = reply.arguments();
+                QVariantList::ConstIterator it = args.constBegin();
+                const int *outputTypes = metaObject->outputTypesForMethod(id);
+                int outputTypesCount = *outputTypes++;
+
+                if (mm.returnType() != QMetaType::UnknownType && mm.returnType() != QMetaType::Void) {
+                    // this method has a return type
+                    if (argv[0] && it != args.constEnd())
+                        copyArgument(argv[0], *outputTypes++, *it);
+
+                    // skip this argument even if we didn't copy it
+                    --outputTypesCount;
+                    ++it;
+                }
+
+                for (int j = 0; j < outputTypesCount && it != args.constEnd(); ++i, ++j, ++it) {
+                    copyArgument(argv[i], outputTypes[j], *it);
+                }
+            }
+
+            // done
+            lastError = QDBusError(reply);
+            return -1;
+        }
+    }
+    return id;
+}
+#endif  // !defined(QT_NO_DBUS)
 //  -----------------------------------------------------------------------
 
 //  QDBusInterface *QDBusInterfacePrivate::q_func()

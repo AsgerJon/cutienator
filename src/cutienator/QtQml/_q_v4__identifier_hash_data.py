@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -329,3 +330,17 @@ class IdentifierHashData(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK3QV418IdentifierHashData11markObjectsEPNS_9MarkStackE',
         self._addressOf(markStack),
     )
+
+
+#  Qt's 'QSet<QV4::IdentifierHashData *>': the set of
+#  QV4::IdentifierHashData, which 'QSet[IdentifierHashData]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  QV4::IdentifierHashData.
+QSet.createKind(
+    IdentifierHashData, 'address',
+    make='ritual_qset_make_QV4__IdentifierHashData_ptr',
+    add='ritual_qset_add_QV4__IdentifierHashData_ptr',
+    size='ritual_qset_size_QV4__IdentifierHashData_ptr',
+    at='ritual_qset_at_QV4__IdentifierHashData_ptr',
+    drop='ritual_qset_drop_QV4__IdentifierHashData_ptr',
+)

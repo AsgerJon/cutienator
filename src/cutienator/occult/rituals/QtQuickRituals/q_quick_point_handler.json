@@ -29,6 +29,7 @@
     "ritual_take_QQuickPointHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickPointHandler": ["address"],
     "ritual_own_ZN18QQuickPointHandler15wantsEventPointEPK13QPointerEventRK11QEventPoint": [
       "bool", "address", "address", "address"
     ],

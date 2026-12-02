@@ -93,6 +93,7 @@
     "ritual_take_QGraphsInputHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGraphsInputHandler": ["address"],
     "ritual_get_19QGraphsInputHandler10m_dragMode": ["int", "address"],
     "ritual_set_19QGraphsInputHandler10m_dragMode": [
       "nothing", "address", "int"

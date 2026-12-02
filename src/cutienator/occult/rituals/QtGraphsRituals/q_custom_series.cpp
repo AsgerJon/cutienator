@@ -1,5 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGraphs/qcustomseries.h, Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
 #include <QtGraphs/qgraphsglobal.h>
 #if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_custom))
 #include <QtGraphs/QtGraphs>
@@ -256,6 +257,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QCustomSeries::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QCustomSeries::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QCustomSeries::metaObject() const
@@ -462,6 +506,13 @@ bool ritual_take_QCustomSeries(
   return static_cast<CuteQCustomSeries *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QCustomSeries, for the extra method lists
+//      of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QCustomSeries() {
+  return &QCustomSeries::staticMetaObject;
+}
+
 //  QAbstractSeries::SeriesType QCustomSeries::type() const
 extern "C" Q_DECL_EXPORT
 QAbstractSeries::SeriesType ritual_own_ZNK13QCustomSeries4typeEv(
@@ -493,6 +544,50 @@ bool ritual_own_ZN13QCustomSeries5eventEP6QEvent(
     QEvent *event) {
   return static_cast<OwnQCustomSeries *>(self)->OwnQCustomSeries::event(
       event);
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_custom))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_custom))
+
+//  QSet<QCustomSeries *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QCustomSeries *> *ritual_qset_make_QCustomSeries_ptr() {
+  return new QSet<QCustomSeries *>();
+}
+
+//  void QSet<QCustomSeries *>::insert(const QCustomSeries * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QCustomSeries_ptr(
+    QSet<QCustomSeries *> *self,
+    QCustomSeries *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QCustomSeries *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QCustomSeries_ptr(
+    const QSet<QCustomSeries *> *self) {
+  return self->size();
+}
+
+//  const QCustomSeries * &QSet<QCustomSeries *>::const_iterator::operator*()
+//      const
+extern "C" Q_DECL_EXPORT
+QCustomSeries *ritual_qset_at_QCustomSeries_ptr(
+    const QSet<QCustomSeries *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QCustomSeries *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QCustomSeries_ptr(QSet<QCustomSeries *> *self) {
+  delete self;
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_custom))

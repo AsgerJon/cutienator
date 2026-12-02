@@ -21,11 +21,10 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtQuick3DUtils import QSSGRenderComponentType
 from . import QQuick3DGeometry, QQuick3DObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -47,21 +46,17 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
   -----------
 
   Every function of Qt's QQuick3DGeometryPrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'semanticFromName'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DGeometryPrivate that Python can read are attributes, 13 in all:
-  'm_vertexBuffer', 'm_targetBuffer', 'm_indexBuffer', 'm_attributeCount',
-  'm_targetAttributeCount', 'm_primitiveType', 'm_min', 'm_max', 'm_stride',
-  'm_geometryChanged', 'm_geometryBoundsChanged', 'm_targetChanged',
-  'm_usesOldTargetSemantics'; see the section 'NAMESPACE'.
+  Python can call so far, 2 names in all: 'semanticFromName',
+  'toComponentType'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuick3DGeometryPrivate that Python can read are
+  attributes, 13 in all: 'm_vertexBuffer', 'm_targetBuffer', 'm_indexBuffer',
+  'm_attributeCount', 'm_targetAttributeCount', 'm_primitiveType', 'm_min',
+  'm_max', 'm_stride', 'm_geometryChanged', 'm_geometryBoundsChanged',
+  'm_targetChanged', 'm_usesOldTargetSemantics'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQuick3DGeometry::Attribute::ComponentType
-    QQuick3DGeometryPrivate::toComponentType(QSSGMesh::Mesh::ComponentType
-    componentType)': names the enum 'QSSGRenderComponentType', whose class
-    cannot be named here.
   - Qt's 'reads the data member QVector<Subset>
     QQuick3DGeometryPrivate::m_subsets': a list of
     'QQuick3DGeometryPrivate::Subset', whose class has no rituals of that
@@ -78,9 +73,6 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuick3DGeometryPrivate.
-  - Each name of Qt's QQuick3DGeometryPrivate that has no cute function yet,
-    'toComponentType', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The classes Qt writes inside QQuick3DGeometryPrivate, each a class in
@@ -441,6 +433,42 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
         CuteMixin._valueOf(name),
     ))
 
+  @staticmethod
+  @overload(QSSGRenderComponentType)
+  def toComponentType(
+      componentType: QSSGRenderComponentType,
+  ) -> QQuick3DGeometry.Attribute.ComponentType:
+    """
+    Calls Qt's 'QQuick3DGeometry::Attribute::ComponentType
+    QQuick3DGeometryPrivate::toComponentType(QSSGMesh::Mesh::ComponentType
+    componentType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dgeometryprivate.html#toComponentType
+
+    Parameters
+    ----------
+
+    componentType : QSSGRenderComponentType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QQuick3DGeometry.Attribute.ComponentType
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QQuick3DGeometry.Attribute.ComponentType(number)' gives.
+    """
+    #  QQuick3DGeometry::Attribute::ComponentType
+    #      QQuick3DGeometryPrivate::toComponentType(QSSGMesh::Mesh::
+    #      ComponentType componentType)
+    return QQuick3DGeometry.Attribute.ComponentType(Rituals.call(
+        'ritual_ZN23QQuick3DGeometryPrivate15toComponentTypeE23QSSGRenderCo'
+        'mponentType',
+        componentType.value,
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -449,7 +477,7 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuick3DGeometryPrivate'
 
-  #  A C++ QQuick3DGeometryPrivate Python makes is of a C++ class of ours, in
+  #  A C++ QQuick3DGeometryPrivate Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuick3DGeometryPrivate'
@@ -899,18 +927,3 @@ class QQuick3DGeometryPrivate(QQuick3DObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def toComponentType(*__, **_) -> Never:
-    """
-    Qt's 'QQuick3DGeometry::Attribute::ComponentType
-    QQuick3DGeometryPrivate::toComponentType(QSSGMesh::Mesh::ComponentType
-    componentType)': names the enum 'QSSGRenderComponentType', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQuick3DGeometryPrivate.toComponentType' has no cute function "
-        "yet. Qt's 'QQuick3DGeometry::Attribute::ComponentType "
-        "QQuick3DGeometryPrivate::toComponentType(QSSGMesh::Mesh::ComponentT"
-        "ype componentType)': names the enum 'QSSGRenderComponentType', "
-        "whose class cannot be named here.")

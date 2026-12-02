@@ -31,6 +31,7 @@
     ],
     "ritual_take_QDBusPendingCallWatcher": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QDBusPendingCallWatcher": ["address"]
   }
 }

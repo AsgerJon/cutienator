@@ -272,9 +272,10 @@ class QWebEngineHistoryModel(QAbstractListModel):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> QWebEngineHistoryModel::roleNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK22QWebEngineHistoryModel9roleNamesEv',
-    )
+    ritual = 'ritual_ZNK22QWebEngineHistoryModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK22QWebEngineHistoryModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 

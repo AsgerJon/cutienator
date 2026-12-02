@@ -223,6 +223,7 @@
       "nothing", "address"
     ],
     "ritual_take_QQuick3DModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DModel": ["address"],
     "ritual_own_ZN13QQuick3DModel17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],
@@ -353,6 +354,11 @@
     "ritual_get_13QQuick3DModel19m_motionVectorScale": ["float", "address"],
     "ritual_set_13QQuick3DModel19m_motionVectorScale": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_list_make_QQuick3DModel_ptr": ["address"],
+    "ritual_list_add_QQuick3DModel_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QQuick3DModel_ptr": ["long long", "address"],
+    "ritual_list_at_QQuick3DModel_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QQuick3DModel_ptr": ["nothing", "address"]
   }
 }

@@ -119,6 +119,7 @@
     "ritual_take_QQuickLabsPlatformMenu": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickLabsPlatformMenu": ["address"],
     "ritual_own_ZN22QQuickLabsPlatformMenu10classBeginEv": [
       "nothing", "address"
     ],

@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QObjectPrivate, QSet
 from . import QOpcUa, QOpcUaGenericStructHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -76,9 +76,9 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
   'processStructRecursive', 'processEnumRecursive',
   'processSubtypeOfKnownTypeRecursive'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QOpcUaGenericStructHandlerPrivate
-  that Python can read are attributes, 4 in all: 'm_finishedCount',
-  'm_hasError', 'm_maxNestingLevel', 'm_initialized'; see the section
-  'NAMESPACE'.
+  that Python can read are attributes, 5 in all: 'm_finishedCount',
+  'm_hasError', 'm_abstractTypeIds', 'm_maxNestingLevel', 'm_initialized';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -777,6 +777,7 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
   #  be changed has no function writing it, and writing it is refused.
   m_finishedCount = Field()
   m_hasError = Field()
+  m_abstractTypeIds = Field()
   m_maxNestingLevel = Field()
   m_initialized = Field()
 
@@ -809,6 +810,22 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_get_33QOpcUaGenericStructHandlerPrivate10m_hasError',
     )
+
+  @m_abstractTypeIds.GET
+  def _getM_abstractTypeIds(self) -> QSet[str]:
+    """
+    Reads Qt's data member 'QSet<QString>
+    QOpcUaGenericStructHandlerPrivate::m_abstractTypeIds' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QOpcUaGenericStructHandlerPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSet<QString>
+    #      QOpcUaGenericStructHandlerPrivate::m_abstractTypeIds
+    address = self.uglySide.call(
+        'ritual_get_33QOpcUaGenericStructHandlerPrivate17m_abstractTypeIds',
+    )
+    return QSet[str]._cuteInside(address, self)
 
   @m_maxNestingLevel.GET
   def _getM_maxNestingLevel(self) -> int:
@@ -1297,6 +1314,24 @@ class QOpcUaGenericStructHandlerPrivate(QObjectPrivate):
     #      QOpcUaGenericStructHandlerPrivate::m_hasError
     self.uglySide.call(
         'ritual_set_33QOpcUaGenericStructHandlerPrivate10m_hasError', value,
+    )
+
+  @m_abstractTypeIds.SET
+  def _setM_abstractTypeIds(self, value: QSet[str]) -> None:
+    """
+    Writes Qt's data member 'QSet<QString>
+    QOpcUaGenericStructHandlerPrivate::m_abstractTypeIds'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[str](value)
+    if not isinstance(value, QSet[str]):
+      raise TypeException('m_abstractTypeIds', value, QSet[str])
+    #  writes the data member QSet<QString>
+    #      QOpcUaGenericStructHandlerPrivate::m_abstractTypeIds
+    self.uglySide.call(
+        'ritual_set_33QOpcUaGenericStructHandlerPrivate17m_abstractTypeIds',
+        self._valueOf(value),
     )
 
   @m_initialized.SET

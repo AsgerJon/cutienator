@@ -35,6 +35,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QAnimationDriver": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAnimationDriver": ["address"],
     "ritual_own_ZN16QAnimationDriver7advanceEv": ["nothing", "address"],
     "ritual_own_ZNK16QAnimationDriver7elapsedEv": ["long long", "address"],
     "ritual_own_ZN16QAnimationDriver5startEv": ["nothing", "address"],

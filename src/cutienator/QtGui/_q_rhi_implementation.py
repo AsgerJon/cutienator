@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QRhi, QRhiBuffer, QRhiCommandBuffer, QRhiRenderBuffer
 from . import QRhiSampler, QRhiShaderResourceBinding, QRhiTexture
 from . import QRhiTextureRenderTarget, QRhiVertexInputAttribute
@@ -105,9 +105,9 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   'clampedSubResourceUploadSizeForSourceData', 'runCleanup'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QRhiImplementation that Python can read are
-  attributes, 11 in all: 'q', 'debugMarkers', 'currentFrameSlot', 'inFrame',
+  attributes, 12 in all: 'q', 'debugMarkers', 'currentFrameSlot', 'inFrame',
   'requestedRhiAdapter', 'implType', 'implThread', 'resUpdPoolMap',
-  'lastResUpdIdx', 'pipelineCreationTimer',
+  'lastResUpdIdx', 'pendingDeleteResources', 'pipelineCreationTimer',
   'accumulatedPipelineCreationTime'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -138,10 +138,10 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   ------------------
 
   3 of the 94 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open; 1 leans on 'QRhiMetal; 1 leans on 'QRHI_LOG_INFO()', which
-  Qt's source does not mark for use from outside Qt and has no code for that
-  could be taken.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open; 1 leans on 'QRhiMetal; 1 leans on 'QRHI_LOG_INFO()', which Qt's
+  source does not mark for use from outside Qt and has no code for that could
+  be taken.
 
   What to expect
   --------------
@@ -241,8 +241,8 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRhiImplementation'
 
-  #  A C++ QRhiImplementation Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QRhiImplementation Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRhiImplementation'
 
@@ -251,11 +251,6 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   #  A class of a program that writes one of them anew is refused, since Qt
   #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'enumerateAdaptersBeforeCreate': (
-          'QRhi::AdapterList '
-          'QRhiImplementation::enumerateAdaptersBeforeCreate(QRhiNativeHand'
-          'les *) const',
-      ),
       'beginOffscreenFrame': (
           'QRhi::FrameOpResult '
           'QRhiImplementation::beginOffscreenFrame(QRhiCommandBuffer **, '
@@ -270,13 +265,6 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
           'void QRhiImplementation::setVertexInput(QRhiCommandBuffer *, '
           'int, int, const QRhiCommandBuffer::VertexInput *, QRhiBuffer *, '
           'quint32, QRhiCommandBuffer::IndexFormat)',
-      ),
-      'supportedSampleCounts': (
-          'QList<int> QRhiImplementation::supportedSampleCounts() const',
-      ),
-      'supportedShadingRates': (
-          'QList<QSize> QRhiImplementation::supportedShadingRates(int) '
-          'const',
       ),
   }
 
@@ -296,6 +284,14 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
           ('_ZN18QRhiImplementation7destroyEv',
            ('nothing', 'nothing', ''),
            ()),
+      ),
+      'enumerateAdaptersBeforeCreate': (
+          ('_ZNK18QRhiImplementation29enumerateAdaptersBeforeCreateEP17QRhi'
+           'NativeHandles',
+           ('address', 'list', 'QList|QtGui:QRhiAdapter'),
+           (
+               ('address', 'address', 'QtGui:QRhiNativeHandles'),
+           )),
       ),
       'createGraphicsPipeline': (
           ('_ZN18QRhiImplementation22createGraphicsPipelineEv',
@@ -639,10 +635,22 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
                ('address', 'address', 'QtGui:QRhiCommandBuffer'),
            )),
       ),
+      'supportedSampleCounts': (
+          ('_ZNK18QRhiImplementation21supportedSampleCountsEv',
+           ('address', 'list', 'QList|number:int'),
+           ()),
+      ),
       'ubufAlignment': (
           ('_ZNK18QRhiImplementation13ubufAlignmentEv',
            ('int', 'number', ''),
            ()),
+      ),
+      'supportedShadingRates': (
+          ('_ZNK18QRhiImplementation21supportedShadingRatesEi',
+           ('address', 'list', 'QList|QtCore:QSize'),
+           (
+               ('int', 'number', ''),
+           )),
       ),
       'isYUpInFramebuffer': (
           ('_ZNK18QRhiImplementation18isYUpInFramebufferEv',
@@ -753,6 +761,7 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   implThread = Field()
   resUpdPoolMap = Field()
   lastResUpdIdx = Field()
+  pendingDeleteResources = Field()
   pipelineCreationTimer = Field()
   accumulatedPipelineCreationTime = Field()
 
@@ -857,6 +866,22 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
         'ritual_get_18QRhiImplementation13lastResUpdIdx',
     )
 
+  @pendingDeleteResources.GET
+  def _getPendingDeleteResources(self) -> QSet[QRhiResource]:
+    """
+    Reads Qt's data member 'QSet<QRhiResource *>
+    QRhiImplementation::pendingDeleteResources' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRhiImplementation. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QRhiResource *>
+    #      QRhiImplementation::pendingDeleteResources
+    address = self.uglySide.call(
+        'ritual_get_18QRhiImplementation22pendingDeleteResources',
+    )
+    from . import QRhiResource
+    return QSet[QRhiResource]._cuteInside(address, self)
+
   @pipelineCreationTimer.GET
   def _getPipelineCreationTimer(self) -> QElapsedTimer:
     """
@@ -914,18 +939,24 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     """
     #  QRhi::AdapterList QRhiImplementation::enumerateAdaptersBeforeCreate(
     #      QRhiNativeHandles *nativeHandles) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK18QRhiImplementation29enumerateAdaptersBeforeCreateEP17Q'
-        'RhiNativeHandles',
-        self._addressOf(nativeHandles),
-    )
+        'RhiNativeHandles')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18QRhiImplementation29enumerateAdaptersBeforeCreat'
+          'eEP17QRhiNativeHandles')
+    address = self.uglySide.call(ritual, self._addressOf(nativeHandles))
     from . import QRhiAdapter
     return QList[QRhiAdapter]._cuteOwning(address)
 
+  @abstract
   def supportedSampleCounts(self) -> QList[int]:
     """
-    Calls Qt's 'QList<int> QRhiImplementation::supportedSampleCounts()
-    const'.
+    Qt's 'QList<int> QRhiImplementation::supportedSampleCounts() const', an
+    abstract method: a class built on QRhiImplementation writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#supportedSampleCounts
@@ -936,11 +967,6 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     QList[int]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<int> QRhiImplementation::supportedSampleCounts() const
-    address = self.uglySide.call(
-        'ritual_ZNK18QRhiImplementation21supportedSampleCountsEv',
-    )
-    return QList[int]._cuteOwning(address)
 
   @abstract
   def ubufAlignment(self) -> int:
@@ -955,10 +981,13 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(int)
+  @abstract
   def supportedShadingRates(self, sampleCount: int) -> QList[QSize]:
     """
-    Calls Qt's 'QList<QSize> QRhiImplementation::supportedShadingRates(int
-    sampleCount) const'.
+    Qt's 'QList<QSize> QRhiImplementation::supportedShadingRates(int
+    sampleCount) const', an abstract method: a class built on
+    QRhiImplementation writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#supportedShadingRates
@@ -975,14 +1004,6 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     QList[QSize]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QSize> QRhiImplementation::supportedShadingRates(int
-    #      sampleCount) const
-    address = self.uglySide.call(
-        'ritual_ZNK18QRhiImplementation21supportedShadingRatesEi',
-        sampleCount,
-    )
-    from ..QtCore import QSize
-    return QList[QSize]._cuteOwning(address)
 
   @abstract
   def isYUpInFramebuffer(self) -> bool:
@@ -1489,6 +1510,26 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
         'ritual_set_18QRhiImplementation13lastResUpdIdx', value,
     )
 
+  @pendingDeleteResources.SET
+  def _setPendingDeleteResources(self, value: QSet[QRhiResource]) -> None:
+    """
+    Writes Qt's data member 'QSet<QRhiResource *>
+    QRhiImplementation::pendingDeleteResources'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QRhiResource
+    if isinstance(value, (list, tuple)):
+      value = QSet[QRhiResource](value)
+    if not isinstance(value, QSet[QRhiResource]):
+      raise TypeException(
+          'pendingDeleteResources', value, QSet[QRhiResource])
+    #  writes the data member QSet<QRhiResource *>
+    #      QRhiImplementation::pendingDeleteResources
+    self.uglySide.call(
+        'ritual_set_18QRhiImplementation22pendingDeleteResources',
+        self._valueOf(value),
+    )
+
   @pipelineCreationTimer.SET
   def _setPipelineCreationTimer(self, value: QElapsedTimer) -> None:
     """
@@ -1916,13 +1957,13 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QRhiImplementation::QRhiImplementation()': the class is abstract,
-    so C++ cannot make one, and the C++ class of ours does not fill in every
+    so C++ cannot make one, and the Cute++ class does not fill in every
     function it leaves open.
     """
     raise NotImplementedError(
         "'QRhiImplementation.__init__' has no cute function yet. Qt's "
         "'QRhiImplementation::QRhiImplementation()': the class is abstract, "
-        "so C++ cannot make one, and the C++ class of ours does not fill in "
+        "so C++ cannot make one, and the Cute++ class does not fill in "
         "every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

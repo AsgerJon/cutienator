@@ -31,6 +31,7 @@
     "ritual_take_QAbstractAnimationTimer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstractAnimationTimer": ["address"],
     "ritual_get_23QAbstractAnimationTimer12isRegistered": ["bool", "address"],
     "ritual_set_23QAbstractAnimationTimer12isRegistered": [
       "nothing", "address", "bool"

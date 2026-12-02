@@ -158,8 +158,8 @@ class QAbstractProxyModel(QAbstractItemModel):
   #  makes each a 'Signal'.
   __qt_signals__ = ('sourceModelChanged',)
 
-  #  A C++ QAbstractProxyModel Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractProxyModel Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractProxyModel'
 
@@ -493,10 +493,10 @@ class QAbstractProxyModel(QAbstractItemModel):
     """
     #  QMap<int, QVariant> QAbstractProxyModel::itemData(const QModelIndex
     #      &index) const
-    address = self.uglySide.call(
-        'ritual_ZNK19QAbstractProxyModel8itemDataERK11QModelIndex',
-        self._valueOf(index),
-    )
+    ritual = 'ritual_ZNK19QAbstractProxyModel8itemDataERK11QModelIndex'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK19QAbstractProxyModel8itemDataERK11QModelIndex'
+    address = self.uglySide.call(ritual, self._valueOf(index))
     from . import QVariant
     return QMap[int, QVariant]._cuteOwning(address)
 
@@ -701,10 +701,13 @@ class QAbstractProxyModel(QAbstractItemModel):
     """
     #  QMimeData *QAbstractProxyModel::mimeData(const QModelIndexList
     #      &indexes) const
-    address = self.uglySide.call(
-        'ritual_ZNK19QAbstractProxyModel8mimeDataERK5QListI11QModelIndexE',
-        self._valueOf(indexes),
-    )
+    ritual = (
+        'ritual_ZNK19QAbstractProxyModel8mimeDataERK5QListI11QModelIndexE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QAbstractProxyModel8mimeDataERK5QListI11QModelIn'
+          'dexE')
+    address = self.uglySide.call(ritual, self._valueOf(indexes))
     from . import QMimeData
     return QMimeData._cuteAt(address)
 
@@ -775,9 +778,10 @@ class QAbstractProxyModel(QAbstractItemModel):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QAbstractProxyModel::mimeTypes() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QAbstractProxyModel9mimeTypesEv',
-    )
+    ritual = 'ritual_ZNK19QAbstractProxyModel9mimeTypesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK19QAbstractProxyModel9mimeTypesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   def supportedDragActions(self) -> Qt.DropActions:
@@ -834,9 +838,10 @@ class QAbstractProxyModel(QAbstractItemModel):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> QAbstractProxyModel::roleNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QAbstractProxyModel9roleNamesEv',
-    )
+    ritual = 'ritual_ZNK19QAbstractProxyModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK19QAbstractProxyModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from . import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 
@@ -988,10 +993,15 @@ class QAbstractProxyModel(QAbstractItemModel):
     """
     #  bool QAbstractProxyModel::setItemData(const QModelIndex &index, const
     #      QMap<int, QVariant> &roles)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN19QAbstractProxyModel11setItemDataERK11QModelIndexRK4QMap'
-        'Ii8QVariantE',
-        self._valueOf(index), self._valueOf(roles),
+        'Ii8QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QAbstractProxyModel11setItemDataERK11QModelIndexR'
+          'K4QMapIi8QVariantE')
+    return self.uglySide.call(
+        ritual, self._valueOf(index), self._valueOf(roles),
     )
 
   @overload(int, Qt.Orientation, QVariant)

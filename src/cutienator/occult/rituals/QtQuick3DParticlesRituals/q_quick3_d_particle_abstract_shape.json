@@ -44,6 +44,7 @@
     "ritual_take_QQuick3DParticleAbstractShape": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DParticleAbstractShape": ["address"],
     "ritual_own_ZN29QQuick3DParticleAbstractShape17componentCompleteEv": [
       "nothing", "address"
     ],

@@ -19,6 +19,7 @@
     "ritual_take_QSGRhiAtlasTexture_Atlas": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGRhiAtlasTexture_Atlas": ["address"],
     "ritual_own_ZN18QSGRhiAtlasTexture5Atlas15generateTextureEv": [
       "bool", "address"
     ],

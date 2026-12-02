@@ -97,6 +97,7 @@
     "ritual_ZN13QTextToSpeech14synthesizeImplERK7QStringPN9QtPrivate15QSlotObjectBaseEPK7QObjectNS_18SynthesizeOverloadE": [
       "nothing", "address", "text", "address", "address", "int"
     ],
-    "ritual_take_QTextToSpeech": ["bool", "address", "chars", "address"]
+    "ritual_take_QTextToSpeech": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTextToSpeech": ["address"]
   }
 }

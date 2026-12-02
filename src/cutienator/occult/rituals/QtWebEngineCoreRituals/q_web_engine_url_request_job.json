@@ -51,6 +51,7 @@
     "ritual_take_QWebEngineUrlRequestJob": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWebEngineUrlRequestJob": ["address"],
     "ritual_drop_QWebEngineUrlRequestJob__QMap_QByteArray_QByteArray": [
       "nothing", "address"
     ],

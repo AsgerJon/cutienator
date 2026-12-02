@@ -311,7 +311,15 @@ class CuteName:
           entry=ownName, shown=ownName, owner='', generator=generator,
           own=True)
     if not ownerName:
-      return None
+      if record['insideClass']:
+        return None
+      #  An enum Qt writes at the top of a part, inside no class and no
+      #  namespace, as 'QtMsgType': the package of the part holds it, as
+      #  'TopEnumGenerator' writes it, and the file asks that part for it
+      #  at its top, as it asks for a namespace.
+      viewer._note('namespace', '%s:%s' % (record['partName'], ownName))
+      return dict(
+          entry=ownName, shown=ownName, owner='', generator=generator)
     if not record['insideClass']:
       #  An enum Qt writes in a namespace, as 'Qt::AlignmentFlag' or
       #  'QSsl::SslProtocol': the package of that namespace in the part
@@ -364,10 +372,12 @@ class CuteName:
             what, viewer.getPartName())
       except ValueError:
         return None
-      if record['insideClass'] or not record['ownerName']:
+      if record['insideClass']:
         return None
       if viewer._getEnumGenerator(what).findRefusal() is not None:
         return None
+      #  An enum of a namespace, or one at the top of a part, inside no
+      #  namespace, as 'QtMsgType', which the package of the part holds.
       return '%s:%s' % (record['partName'], what.replace('::', '.'))
     if not viewer._isCute(holder):
       return None

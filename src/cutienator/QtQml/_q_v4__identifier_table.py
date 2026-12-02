@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -50,8 +51,9 @@ class IdentifierTable(CuteMixin, metaclass=MetaCute):
   'stringForId', 'symbolForId', 'markObjects', 'sweep', 'addIdentifierHash',
   'removeIdentifierHash', 'resolveStringEntry'. It can be made from Python,
   in 2 ways; see '__init__'. The data members of Qt's QV4::IdentifierTable
-  that Python can read are attributes, 6 in all: 'engine', 'alloc', 'size',
-  'numBits', 'entriesByHash', 'entriesById'; see the section 'NAMESPACE'.
+  that Python can read are attributes, 7 in all: 'engine', 'alloc', 'size',
+  'numBits', 'entriesByHash', 'entriesById', 'idHashes'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,6 +132,7 @@ class IdentifierTable(CuteMixin, metaclass=MetaCute):
   numBits = Field()
   entriesByHash = Field()
   entriesById = Field()
+  idHashes = Field()
 
   #  Virtual Variables
 
@@ -194,6 +197,19 @@ class IdentifierTable(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_3QV415IdentifierTable11entriesById',
     )
+
+  @idHashes.GET
+  def _getIdHashes(self) -> QSet[QV4.IdentifierHashData]:
+    """
+    Reads Qt's data member 'QSet<QV4::IdentifierHashData *>
+    QV4::IdentifierTable::idHashes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QV4::IdentifierTable. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<IdentifierHashData *>
+    #      QV4::IdentifierTable::idHashes
+    address = self.uglySide.call('ritual_get_3QV415IdentifierTable8idHashes')
+    return QSet[QV4.IdentifierHashData]._cuteInside(address, self)
 
   @overload(WAIT['QV4.PropertyKey'])
   def resolveId(
@@ -338,6 +354,23 @@ class IdentifierTable(CuteMixin, metaclass=MetaCute):
       raise TypeException('numBits', value, int)
     #  writes the data member int QV4::IdentifierTable::numBits
     self.uglySide.call('ritual_set_3QV415IdentifierTable7numBits', value)
+
+  @idHashes.SET
+  def _setIdHashes(self, value: QSet[QV4.IdentifierHashData]) -> None:
+    """
+    Writes Qt's data member 'QSet<QV4::IdentifierHashData *>
+    QV4::IdentifierTable::idHashes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QV4.IdentifierHashData](value)
+    if not isinstance(value, QSet[QV4.IdentifierHashData]):
+      raise TypeException('idHashes', value, QSet[QV4.IdentifierHashData])
+    #  writes the data member QSet<IdentifierHashData *>
+    #      QV4::IdentifierTable::idHashes
+    self.uglySide.call(
+        'ritual_set_3QV415IdentifierTable8idHashes', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

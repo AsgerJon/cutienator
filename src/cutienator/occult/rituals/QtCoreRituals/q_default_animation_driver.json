@@ -31,6 +31,7 @@
     "ritual_take_QDefaultAnimationDriver": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDefaultAnimationDriver": ["address"],
     "ritual_own_ZN23QDefaultAnimationDriver10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],

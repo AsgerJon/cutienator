@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -151,9 +152,9 @@ class QQuick3DShaderUtilsTextureInput(QQuick3DObject):
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('textureChanged', 'enabledChanged')
 
-  #  A C++ QQuick3DShaderUtilsTextureInput Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QQuick3DShaderUtilsTextureInput Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuick3DShaderUtilsTextureInput'
 
   #  Fallback Variables
@@ -416,3 +417,17 @@ class QQuick3DShaderUtilsTextureInput(QQuick3DObject):
     self.uglySide.call(
         'ritual_ZN31QQuick3DShaderUtilsTextureInput14enabledChangedEv',
     )
+
+
+#  Qt's 'QSet<QQuick3DShaderUtilsTextureInput *>': the set of
+#  QQuick3DShaderUtilsTextureInput, which
+#  'QSet[QQuick3DShaderUtilsTextureInput]' gives. It is made here, so that
+#  there is one as soon as there can be a QQuick3DShaderUtilsTextureInput.
+QSet.createKind(
+    QQuick3DShaderUtilsTextureInput, 'address',
+    make='ritual_qset_make_QQuick3DShaderUtilsTextureInput_ptr',
+    add='ritual_qset_add_QQuick3DShaderUtilsTextureInput_ptr',
+    size='ritual_qset_size_QQuick3DShaderUtilsTextureInput_ptr',
+    at='ritual_qset_at_QQuick3DShaderUtilsTextureInput_ptr',
+    drop='ritual_qset_drop_QQuick3DShaderUtilsTextureInput_ptr',
+)

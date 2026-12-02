@@ -65,6 +65,7 @@
     "ritual_ZN10QTcpServer6d_funcEv": ["address", "address"],
     "ritual_ZNK10QTcpServer6d_funcEv": ["address", "address"],
     "ritual_take_QTcpServer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTcpServer": ["address"],
     "ritual_own_ZNK10QTcpServer21hasPendingConnectionsEv": [
       "bool", "address"
     ],

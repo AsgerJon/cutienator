@@ -16,6 +16,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -41,7 +42,7 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
   No function of Qt's QRangeModelDetails::ConnectionStorage yet. It can be
   made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QRangeModelDetails::ConnectionStorage that Python can read are attributes,
-  1 in all: 'context'; see the section 'NAMESPACE'.
+  2 in all: 'context', 'connections'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -341,6 +342,19 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QSet<QRangeModelDetails::ConnectionStorage::Connection>': the set
+  #  of QRangeModelDetails::ConnectionStorage::Connection, which
+  #  'QSet[Connection]' gives. It is made here, so that there is one as soon
+  #  as there can be a QRangeModelDetails::ConnectionStorage::Connection.
+  QSet.createKind(
+      Connection, 'value',
+      make='ritual_qset_make_QRangeModelDetails__ConnectionStorage__Connection',
+      add='ritual_qset_add_QRangeModelDetails__ConnectionStorage__Connection',
+      size='ritual_qset_size_QRangeModelDetails__ConnectionStorage__Connection',
+      at='ritual_qset_at_QRangeModelDetails__ConnectionStorage__Connection',
+      drop='ritual_qset_drop_QRangeModelDetails__ConnectionStorage__Connection',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -370,6 +384,7 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
   context = Field()
+  connections = Field()
 
   #  Virtual Variables
 
@@ -389,6 +404,23 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
         'ritual_get_18QRangeModelDetails17ConnectionStorage7context',
     )
     return QRangeModelDetails.AutoConnectContext._cuteAt(address)
+
+  @connections.GET
+  def _getConnections(self) -> QSet[Connection]:
+    """
+    Reads Qt's data member
+    'QSet<QRangeModelDetails::ConnectionStorage::Connection>
+    QRangeModelDetails::ConnectionStorage::connections' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QRangeModelDetails::ConnectionStorage. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSet<Connection>
+    #      QRangeModelDetails::ConnectionStorage::connections
+    address = self.uglySide.call(
+        'ritual_get_18QRangeModelDetails17ConnectionStorage11connections',
+    )
+    return QSet[QRangeModelDetails.ConnectionStorage.Connection]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -412,6 +444,26 @@ class ConnectionStorage(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_18QRangeModelDetails17ConnectionStorage7context',
         self._addressOf(value),
+    )
+
+  @connections.SET
+  def _setConnections(self, value: QSet[Connection]) -> None:
+    """
+    Writes Qt's data member
+    'QSet<QRangeModelDetails::ConnectionStorage::Connection>
+    QRangeModelDetails::ConnectionStorage::connections'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QRangeModelDetails.ConnectionStorage.Connection](value)
+    if not isinstance(value, QSet[QRangeModelDetails.ConnectionStorage.Connection]):
+      raise TypeException(
+          'connections', value, QSet[QRangeModelDetails.ConnectionStorage.Connection])
+    #  writes the data member QSet<Connection>
+    #      QRangeModelDetails::ConnectionStorage::connections
+    self.uglySide.call(
+        'ritual_set_18QRangeModelDetails17ConnectionStorage11connections',
+        self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

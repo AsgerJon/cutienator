@@ -66,6 +66,7 @@
     "ritual_take_QHeaderDataProxyModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QHeaderDataProxyModel": ["address"],
     "ritual_own_ZNK21QHeaderDataProxyModel5indexEiiRK11QModelIndex": [
       "address", "address", "int", "int", "address"
     ],
@@ -102,6 +103,9 @@
     "ritual_get_21QHeaderDataProxyModel13m_orientation": ["int", "address"],
     "ritual_set_21QHeaderDataProxyModel13m_orientation": [
       "nothing", "address", "int"
+    ],
+    "ritual_own_ZNK21QHeaderDataProxyModel9roleNamesEv": [
+      "address", "address"
     ]
   }
 }

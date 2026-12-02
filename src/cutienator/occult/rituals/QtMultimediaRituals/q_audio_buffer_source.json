@@ -19,6 +19,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QAudioBufferSource": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAudioBufferSource": ["address"],
     "ritual_ZN18QAudioBufferSourceC1Ev": ["address"]
   }
 }

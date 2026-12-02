@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -1547,6 +1547,19 @@ class QQuickParticleData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QQuickParticleData10extendLifeEfP20QQuickParticleSystem',
         time, self._addressOf(particleSystem),
     )
+
+
+#  Qt's 'QSet<QQuickParticleData *>': the set of QQuickParticleData, which
+#  'QSet[QQuickParticleData]' gives. It is made here, so that there is one as
+#  soon as there can be a QQuickParticleData.
+QSet.createKind(
+    QQuickParticleData, 'address',
+    make='ritual_qset_make_QQuickParticleData_ptr',
+    add='ritual_qset_add_QQuickParticleData_ptr',
+    size='ritual_qset_size_QQuickParticleData_ptr',
+    at='ritual_qset_at_QQuickParticleData_ptr',
+    drop='ritual_qset_drop_QQuickParticleData_ptr',
+)
 
 
 #  Qt's 'QList<QQuickParticleData *>': the list of QQuickParticleData, which

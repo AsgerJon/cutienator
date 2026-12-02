@@ -16,15 +16,17 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import abstract, overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QObject, QSet
 from ..QtGui import QSurface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QAnimationDriver, QMetaObject, QRunnable
   from ..QtGui import QImage
@@ -54,13 +56,15 @@ class QSGRenderLoop(QObject):
   -----------
 
   Every function of Qt's QSGRenderLoop that has a ritual and that Python can
-  call so far, 26 names in all: 'metaObject', 'tr', 'show', 'hide', 'resize',
+  call so far, 27 names in all: 'metaObject', 'tr', 'show', 'hide', 'resize',
   'windowDestroyed', 'exposureChanged', 'grab', 'update', 'maybeUpdate',
   'handleUpdateRequest', 'animationDriver', 'sceneGraphContext',
   'createRenderContext', 'releaseResources', 'postJob', 'addWindow',
-  'removeWindow', 'windowSurfaceType', 'instance', 'setInstance',
+  'removeWindow', 'windows', 'windowSurfaceType', 'instance', 'setInstance',
   'interleaveIncubation', 'flags', 'cleanup', 'handleContextCreationFailure',
-  'timeToIncubate'. It can be made from Python, in 1 way; see '__init__'.
+  'timeToIncubate'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QSGRenderLoop that Python can read are attributes, 1
+  in all: 'm_windows'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +75,6 @@ class QSGRenderLoop(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSGRenderLoop::~QSGRenderLoop()': the destructor: Python never
     removes a C++ QSGRenderLoop.
-  - Qt's 'QSet<QQuickWindow *> QSGRenderLoop::windows() const': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -93,9 +95,6 @@ class QSGRenderLoop(QObject):
   - Qt tells when it has removed the C++ QSGRenderLoop. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSGRenderLoop that has no cute function yet, 'windows',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QSGRenderLoop, each a class in here as in
@@ -217,8 +216,8 @@ class QSGRenderLoop(QObject):
   #  a 'Signal'.
   __qt_signals__ = ('timeToIncubate',)
 
-  #  A C++ QSGRenderLoop Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QSGRenderLoop Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSGRenderLoop'
 
@@ -344,12 +343,31 @@ class QSGRenderLoop(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRenderLoop, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_windows = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_windows.GET
+  def _getM_windows(self) -> QSet[QQuickWindow]:
+    """
+    Reads Qt's data member 'QSet<QQuickWindow *> QSGRenderLoop::m_windows' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGRenderLoop. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSet<QQuickWindow *> QSGRenderLoop::m_windows
+    address = self.uglySide.call('ritual_get_13QSGRenderLoop9m_windows')
+    from . import QQuickWindow
+    return QSet[QQuickWindow]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -437,6 +455,23 @@ class QSGRenderLoop(QObject):
       no object.
     """
 
+  def windows(self) -> QSet[QQuickWindow]:
+    """
+    Calls Qt's 'QSet<QQuickWindow *> QSGRenderLoop::windows() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgrenderloop.html#windows
+
+    Returns
+    -------
+
+    QSet[QQuickWindow]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QQuickWindow *> QSGRenderLoop::windows() const
+    address = self.uglySide.call('ritual_ZNK13QSGRenderLoop7windowsEv')
+    from . import QQuickWindow
+    return QSet[QQuickWindow]._cuteOwning(address)
+
   def windowSurfaceType(self) -> QSurface.SurfaceType:
     """
     Calls Qt's 'QSurface::SurfaceType QSGRenderLoop::windowSurfaceType()
@@ -487,6 +522,22 @@ class QSGRenderLoop(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_windows.SET
+  def _setM_windows(self, value: QSet[QQuickWindow]) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuickWindow *> QSGRenderLoop::m_windows'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickWindow
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuickWindow](value)
+    if not isinstance(value, QSet[QQuickWindow]):
+      raise TypeException('m_windows', value, QSet[QQuickWindow])
+    #  writes the data member QSet<QQuickWindow *> QSGRenderLoop::m_windows
+    self.uglySide.call(
+        'ritual_set_13QSGRenderLoop9m_windows', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -857,14 +908,3 @@ class QSGRenderLoop(QObject):
     """
     #  void QSGRenderLoop::timeToIncubate()
     self.uglySide.call('ritual_ZN13QSGRenderLoop14timeToIncubateEv')
-
-  @staticmethod
-  def windows(*__, **_) -> Never:
-    """
-    Qt's 'QSet<QQuickWindow *> QSGRenderLoop::windows() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSGRenderLoop.windows' has no cute function yet. Qt's "
-        "'QSet<QQuickWindow *> QSGRenderLoop::windows() const': gives a "
-        "type Python has no way to take yet.")

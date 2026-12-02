@@ -106,6 +106,7 @@
     "ritual_take_QQuick3DParticleSceneShape": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DParticleSceneShape": ["address"],
     "ritual_own_ZN26QQuick3DParticleSceneShape11getPositionEi": [
       "address", "address", "int"
     ],

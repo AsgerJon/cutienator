@@ -38,6 +38,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QChartView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QChartView": ["address"],
     "ritual_own_ZN10QChartView11resizeEventEP12QResizeEvent": [
       "nothing", "address", "address"
     ],

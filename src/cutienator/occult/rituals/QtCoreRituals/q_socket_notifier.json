@@ -40,6 +40,7 @@
       "bool", "address", "address"
     ],
     "ritual_take_QSocketNotifier": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSocketNotifier": ["address"],
     "ritual_own_ZN15QSocketNotifier5eventEP6QEvent": [
       "bool", "address", "address"
     ],

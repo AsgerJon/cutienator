@@ -92,8 +92,8 @@ class CartesianChartLayout(AbstractChartLayout):
   #  CartesianChartLayout is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('ChartPresenter',)
 
-  #  A C++ CartesianChartLayout Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ CartesianChartLayout Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_CartesianChartLayout'
 
@@ -142,10 +142,15 @@ class CartesianChartLayout(AbstractChartLayout):
     """
     #  QRectF CartesianChartLayout::calculateAxisMinimum(const QRectF
     #      &minimum, const QList<ChartAxisElement *> &axes) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK20CartesianChartLayout20calculateAxisMinimumERK6QRectFRK'
-        '5QListIP16ChartAxisElementE',
-        self._valueOf(minimum), self._valueOf(axes),
+        '5QListIP16ChartAxisElementE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK20CartesianChartLayout20calculateAxisMinimumERK6QR'
+          'ectFRK5QListIP16ChartAxisElementE')
+    address = self.uglySide.call(
+        ritual, self._valueOf(minimum), self._valueOf(axes),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -190,10 +195,15 @@ class CartesianChartLayout(AbstractChartLayout):
     #  QRectF CartesianChartLayout::calculateAxisGeometry(const QRectF
     #      &geometry, const QList<ChartAxisElement *> &axes, bool update)
     #      const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK20CartesianChartLayout21calculateAxisGeometryERK6QRectFR'
-        'K5QListIP16ChartAxisElementEb',
-        self._valueOf(geometry), self._valueOf(axes), update,
+        'K5QListIP16ChartAxisElementEb')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK20CartesianChartLayout21calculateAxisGeometryERK6Q'
+          'RectFRK5QListIP16ChartAxisElementEb')
+    address = self.uglySide.call(
+        ritual, self._valueOf(geometry), self._valueOf(axes), update,
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)

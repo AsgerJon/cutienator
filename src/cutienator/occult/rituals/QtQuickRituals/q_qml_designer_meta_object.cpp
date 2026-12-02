@@ -117,6 +117,35 @@ inline QQmlPropertyCache::Ptr QQmlDesignerMetaObject::cache() const
 {
     return type()->cache();
 }
+
+//  from ../qtdeclarative/src/quick/designer/qqmldesignermetaobject.cpp, line 138, as _ZN22QQmlDesignerMetaObject12openMetaCallEP7QObjectN11QMetaObject4CallEiPPv
+inline int QQmlDesignerMetaObject::openMetaCall(QObject *o, QMetaObject::Call call, int id, void **a)
+{
+    if ((call == QMetaObject::ReadProperty || call == QMetaObject::WriteProperty)
+            && id >= type()->propertyOffset()) {
+        int propId = id - type()->propertyOffset();
+        if (call == QMetaObject::ReadProperty) {
+            //propertyRead(propId);
+            *reinterpret_cast<QVariant *>(a[0]) = m_data->getData(propId);
+        } else if (call == QMetaObject::WriteProperty) {
+            if (propId <= m_data->count() || m_data->m_data[propId].first != *reinterpret_cast<QVariant *>(a[0]))  {
+                //propertyWrite(propId);
+                std::pair<QVariant, bool> &prop = m_data->getDataRef(propId);
+                prop.first = propertyWriteValue(propId, *reinterpret_cast<QVariant *>(a[0]));
+                prop.second = true;
+                //propertyWritten(propId);
+                activate(myObject(), type()->signalOffset() + propId, nullptr);
+            }
+        }
+        return -1;
+    } else {
+        QDynamicMetaObjectData *dynamicParent = dynamicMetaObjectParent();
+        if (dynamicParent)
+            return dynamicParent->metaCall(o, call, id, a);
+        else
+            return myObject()->qt_metacall(call, id, a);
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QQmlDesignerMetaObject may call these functions of it.

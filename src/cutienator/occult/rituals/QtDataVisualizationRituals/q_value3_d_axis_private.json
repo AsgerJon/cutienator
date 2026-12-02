@@ -42,6 +42,7 @@
     "ritual_take_QValue3DAxisPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QValue3DAxisPrivate": ["address"],
     "ritual_own_ZN19QValue3DAxisPrivate8setRangeEffb": [
       "nothing", "address", "float", "float", "bool"
     ],

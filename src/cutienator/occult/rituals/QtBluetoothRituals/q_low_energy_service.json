@@ -78,6 +78,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QLowEnergyService": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QLowEnergyService": ["address"],
     "ritual_list_make_QLowEnergyService_ptr": ["address"],
     "ritual_list_add_QLowEnergyService_ptr": [
       "nothing", "address", "address"

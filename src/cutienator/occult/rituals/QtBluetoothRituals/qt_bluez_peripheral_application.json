@@ -45,6 +45,7 @@
     "ritual_take_QtBluezPeripheralApplication": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtBluezPeripheralApplication": ["address"],
     "ritual_drop_QtBluezPeripheralApplication__ManagedObjectList": [
       "nothing", "address"
     ],

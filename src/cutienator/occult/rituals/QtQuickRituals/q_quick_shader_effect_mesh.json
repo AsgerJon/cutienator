@@ -33,6 +33,7 @@
     "ritual_take_QQuickShaderEffectMesh": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickShaderEffectMesh": ["address"],
     "ritual_own_ZNK22QQuickShaderEffectMesh3logEv": ["text", "address"]
   }
 }

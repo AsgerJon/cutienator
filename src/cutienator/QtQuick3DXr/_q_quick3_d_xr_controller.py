@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
-from ..QtCore import QList, QMetaObject
+from ..QtCore import QList, QMetaObject, QSet
 from ..QtQuick3D import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -671,3 +671,16 @@ class QQuick3DXrController(QQuick3DNode):
     """
     #  void QQuick3DXrController::isActiveChanged()
     self.uglySide.call('ritual_ZN20QQuick3DXrController15isActiveChangedEv')
+
+
+#  Qt's 'QSet<QQuick3DXrController *>': the set of QQuick3DXrController,
+#  which 'QSet[QQuick3DXrController]' gives. It is made here, so that there
+#  is one as soon as there can be a QQuick3DXrController.
+QSet.createKind(
+    QQuick3DXrController, 'address',
+    make='ritual_qset_make_QQuick3DXrController_ptr',
+    add='ritual_qset_add_QQuick3DXrController_ptr',
+    size='ritual_qset_size_QQuick3DXrController_ptr',
+    at='ritual_qset_at_QQuick3DXrController_ptr',
+    drop='ritual_qset_drop_QQuick3DXrController_ptr',
+)

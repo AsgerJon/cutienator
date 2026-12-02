@@ -42,6 +42,7 @@
     "ritual_take_QGraphicsBlurEffect": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGraphicsBlurEffect": ["address"],
     "ritual_own_ZNK19QGraphicsBlurEffect15boundingRectForERK6QRectF": [
       "address", "address", "address"
     ],

@@ -32,6 +32,7 @@
       "bool", "address", "address"
     ],
     "ritual_take_QEventTransition": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QEventTransition": ["address"],
     "ritual_own_ZN16QEventTransition9eventTestEP6QEvent": [
       "bool", "address", "address"
     ],

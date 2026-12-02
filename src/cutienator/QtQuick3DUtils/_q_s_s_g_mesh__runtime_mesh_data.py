@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
-from . import QSSGMesh
+from . import QSSGRenderComponentType, QSSGRenderDrawMode, QSSGMesh
 
 
 class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
@@ -41,9 +41,9 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
   Python can call so far, 3 names in all: 'clear', 'clearVertexAndIndex',
   'clearTarget'. It can be made from Python, in 2 ways; see '__init__'. The
   data members of Qt's QSSGMesh::RuntimeMeshData that Python can read are
-  attributes, 6 in all: 'm_vertexBuffer', 'm_indexBuffer', 'm_targetBuffer',
-  'm_attributeCount', 'm_targetAttributeCount', 'm_stride'; see the section
-  'NAMESPACE'.
+  attributes, 7 in all: 'm_vertexBuffer', 'm_indexBuffer', 'm_targetBuffer',
+  'm_attributeCount', 'm_targetAttributeCount', 'm_primitiveType',
+  'm_stride'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,9 +55,6 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     QSSGMesh::RuntimeMeshData::m_subsets': a list of
     'QSSGMesh::Mesh::Subset', whose class has no rituals of that list, so its
     cute class makes no kind of list of it.
-  - Qt's 'reads the data member Mesh::DrawMode
-    QSSGMesh::RuntimeMeshData::m_primitiveType': gives the enum
-    'QSSGRenderDrawMode', whose class cannot be named here.
 
   What to expect
   --------------
@@ -94,7 +91,8 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     ritual and that Python can call so far, 1 name in all: 'componentCount'.
     It can be made from Python, in 2 ways; see '__init__'. The data members
     of Qt's QSSGMesh::RuntimeMeshData::Attribute that Python can read are
-    attributes, 2 in all: 'semantic', 'offset'; see the section 'NAMESPACE'.
+    attributes, 3 in all: 'semantic', 'componentType', 'offset'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -102,9 +100,6 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSSGMesh::RuntimeMeshData::Attribute::~Attribute()': the
       destructor: Python removes its C++ QSSGMesh::RuntimeMeshData::Attribute
       by it, and has no other use for it.
-    - Qt's 'reads the data member Mesh::ComponentType
-      QSSGMesh::RuntimeMeshData::Attribute::componentType': gives the enum
-      'QSSGRenderComponentType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -173,6 +168,7 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     #  One that cannot be changed has no function writing it, and writing it
     #  is refused.
     semantic = Field()
+    componentType = Field()
     offset = Field()
 
     #  Virtual Variables
@@ -191,6 +187,18 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
       #      QSSGMesh::RuntimeMeshData::Attribute::semantic
       return RuntimeMeshData.Attribute.Semantic(self.uglySide.call(
           'ritual_get_8QSSGMesh15RuntimeMeshData9Attribute8semantic',
+      ))
+
+    @componentType.GET
+    def _getComponentType(self) -> QSSGRenderComponentType:
+      """
+      Reads Qt's data member 'QSSGMesh::Mesh::ComponentType
+      QSSGMesh::RuntimeMeshData::Attribute::componentType'.
+      """
+      #  reads the data member Mesh::ComponentType
+      #      QSSGMesh::RuntimeMeshData::Attribute::componentType
+      return QSSGRenderComponentType(self.uglySide.call(
+          'ritual_get_8QSSGMesh15RuntimeMeshData9Attribute13componentType',
       ))
 
     @offset.GET
@@ -236,6 +244,22 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
       #      QSSGMesh::RuntimeMeshData::Attribute::semantic
       self.uglySide.call(
           'ritual_set_8QSSGMesh15RuntimeMeshData9Attribute8semantic',
+          value.value,
+      )
+
+    @componentType.SET
+    def _setComponentType(self, value: QSSGRenderComponentType) -> None:
+      """
+      Writes Qt's data member 'QSSGMesh::Mesh::ComponentType
+      QSSGMesh::RuntimeMeshData::Attribute::componentType'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderComponentType):
+        raise TypeException('componentType', value, QSSGRenderComponentType)
+      #  writes the data member Mesh::ComponentType
+      #      QSSGMesh::RuntimeMeshData::Attribute::componentType
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh15RuntimeMeshData9Attribute13componentType',
           value.value,
       )
 
@@ -601,6 +625,7 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
   m_targetBuffer = Field()
   m_attributeCount = Field()
   m_targetAttributeCount = Field()
+  m_primitiveType = Field()
   m_stride = Field()
 
   #  Virtual Variables
@@ -678,6 +703,18 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_8QSSGMesh15RuntimeMeshData22m_targetAttributeCount',
     )
+
+  @m_primitiveType.GET
+  def _getM_primitiveType(self) -> QSSGRenderDrawMode:
+    """
+    Reads Qt's data member 'QSSGMesh::Mesh::DrawMode
+    QSSGMesh::RuntimeMeshData::m_primitiveType'.
+    """
+    #  reads the data member Mesh::DrawMode
+    #      QSSGMesh::RuntimeMeshData::m_primitiveType
+    return QSSGRenderDrawMode(self.uglySide.call(
+        'ritual_get_8QSSGMesh15RuntimeMeshData15m_primitiveType',
+    ))
 
   @m_stride.GET
   def _getM_stride(self) -> int:
@@ -772,6 +809,22 @@ class RuntimeMeshData(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_8QSSGMesh15RuntimeMeshData22m_targetAttributeCount',
         value,
+    )
+
+  @m_primitiveType.SET
+  def _setM_primitiveType(self, value: QSSGRenderDrawMode) -> None:
+    """
+    Writes Qt's data member 'QSSGMesh::Mesh::DrawMode
+    QSSGMesh::RuntimeMeshData::m_primitiveType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderDrawMode):
+      raise TypeException('m_primitiveType', value, QSSGRenderDrawMode)
+    #  writes the data member Mesh::DrawMode
+    #      QSSGMesh::RuntimeMeshData::m_primitiveType
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh15RuntimeMeshData15m_primitiveType',
+        value.value,
     )
 
   @m_stride.SET

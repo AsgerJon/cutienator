@@ -90,9 +90,9 @@ class AspectTaskRunnable(Qt3DCore.RunnableInterface):
   #  'CuteSpace'.
   __implicit_from__ = ('Qt3DCore.QSystemInformationService',)
 
-  #  A C++ Qt3DCore::AspectTaskRunnable Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ Qt3DCore::AspectTaskRunnable Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DCore_AspectTaskRunnable'
 
   #  Fallback Variables

@@ -51,8 +51,8 @@ class RenderBackendResourceAccessor(CuteMixin, metaclass=MetaCute):
   ------------------
 
   1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -146,16 +146,16 @@ class RenderBackendResourceAccessor(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'Qt3DRender::Render::RenderBackendResourceAccessor::
     RenderBackendResourceAccessor()': the class is abstract, so C++ cannot
-    make one, and the C++ class of ours does not fill in every function it
-    leaves open.
+    make one, and the Cute++ class does not fill in every function it leaves
+    open.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.RenderBackendResourceAccessor.__init__' has no "
         "cute function yet. Qt's "
         "'Qt3DRender::Render::RenderBackendResourceAccessor::RenderBackendRe"
         "sourceAccessor()': the class is abstract, so C++ cannot make one, "
-        "and the C++ class of ours does not fill in every function it "
-        "leaves open.")
+        "and the Cute++ class does not fill in every function it leaves "
+        "open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

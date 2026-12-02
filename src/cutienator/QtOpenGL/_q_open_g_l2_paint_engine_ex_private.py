@@ -25,6 +25,7 @@ from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtGui import QFontEngine, QPaintEngineExPrivate
+from . import EngineMode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -63,17 +64,17 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   -----------
 
   Every function of Qt's QOpenGL2PaintEngineExPrivate that has a ritual and
-  that Python can call so far, 25 names in all: 'q_func',
+  that Python can call so far, 26 names in all: 'q_func',
   'updateBrushUniforms', 'updateMatrix', 'updateCompositionMode',
   'activateTextureUnit', 'resetGLState', 'uploadData', 'uploadIndexData',
   'drawVertexArrays', 'composite', 'fillStencilWithVertexArray', 'setBrush',
-  'useSimpleShader', 'clearClip', 'writeClip', 'resetClipIfNeeded',
-  'updateClipScissorTest', 'setScissor', 'regenerateClip',
-  'systemStateChanged', 'setVertexAttribArrayEnabled', 'syncGlState',
-  'shaderManagerForEngine', 'getData', 'cleanupVectorPath'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QOpenGL2PaintEngineExPrivate that Python can read are attributes, 34 in
-  all: 'funcs', 'q', 'shaderManager', 'device', 'width', 'height',
+  'transferMode', 'useSimpleShader', 'clearClip', 'writeClip',
+  'resetClipIfNeeded', 'updateClipScissorTest', 'setScissor',
+  'regenerateClip', 'systemStateChanged', 'setVertexAttribArrayEnabled',
+  'syncGlState', 'shaderManagerForEngine', 'getData', 'cleanupVectorPath'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QOpenGL2PaintEngineExPrivate that Python can read are attributes, 35 in
+  all: 'funcs', 'q', 'shaderManager', 'device', 'width', 'height', 'mode',
   'glyphCacheFormat', 'matrixDirty', 'compositionModeDirty',
   'brushTextureDirty', 'brushUniformsDirty', 'opacityUniformDirty',
   'matrixUniformDirty', 'stencilClean', 'useSystemClip',
@@ -92,14 +93,9 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     *QOpenGL2PaintEngineExPrivate::q_func()' takes.
   - Qt's 'QOpenGL2PaintEngineExPrivate::~QOpenGL2PaintEngineExPrivate()': the
     destructor: Python never removes a C++ QOpenGL2PaintEngineExPrivate.
-  - Qt's 'void QOpenGL2PaintEngineExPrivate::transferMode(EngineMode
-    newMode)': names the enum 'EngineMode', whose class cannot be named here.
   - Qt's 'GLuint QOpenGL2PaintEngineExPrivate::location(const
     QOpenGLEngineShaderManager::Uniform uniform)': takes a type Python has no
     way to hand over yet.
-  - Qt's 'reads the data member EngineMode
-    QOpenGL2PaintEngineExPrivate::mode': gives the enum 'EngineMode', whose
-    class cannot be named here.
 
   What has no ritual
   ------------------
@@ -124,9 +120,8 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   - Each name of Qt's QOpenGL2PaintEngineExPrivate that has no cute function
     yet, 'bindTexture', 'drawCachedGlyphs', 'drawPixmapFragments',
     'drawTexture', 'fill', 'location', 'prepareForCachedGlyphDraw',
-    'prepareForDraw', 'stroke', 'transferMode', 'updateBrushTexture',
-    'updateTexture', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'prepareForDraw', 'stroke', 'updateBrushTexture', 'updateTexture', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpenGL2PaintEngineExPrivate, each a class in
@@ -285,9 +280,9 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   #  'CuteSpace'.
   __implicit_from__ = ('QOpenGL2PaintEngineEx',)
 
-  #  A C++ QOpenGL2PaintEngineExPrivate Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QOpenGL2PaintEngineExPrivate Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QOpenGL2PaintEngineExPrivate'
 
   #  Fallback Variables
@@ -306,6 +301,7 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   device = Field()
   width = Field()
   height = Field()
+  mode = Field()
   glyphCacheFormat = Field()
   matrixDirty = Field()
   compositionModeDirty = Field()
@@ -419,6 +415,16 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     return self.uglySide.call(
         'ritual_get_28QOpenGL2PaintEngineExPrivate6height',
     )
+
+  @mode.GET
+  def _getMode(self) -> EngineMode:
+    """
+    Reads Qt's data member 'EngineMode QOpenGL2PaintEngineExPrivate::mode'.
+    """
+    #  reads the data member EngineMode QOpenGL2PaintEngineExPrivate::mode
+    return EngineMode(self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate4mode',
+    ))
 
   @glyphCacheFormat.GET
   def _getGlyphCacheFormat(self) -> QFontEngine.GlyphFormat:
@@ -890,6 +896,19 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     #  writes the data member int QOpenGL2PaintEngineExPrivate::height
     self.uglySide.call(
         'ritual_set_28QOpenGL2PaintEngineExPrivate6height', value,
+    )
+
+  @mode.SET
+  def _setMode(self, value: EngineMode) -> None:
+    """
+    Writes Qt's data member 'EngineMode QOpenGL2PaintEngineExPrivate::mode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, EngineMode):
+      raise TypeException('mode', value, EngineMode)
+    #  writes the data member EngineMode QOpenGL2PaintEngineExPrivate::mode
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate4mode', value.value,
     )
 
   @glyphCacheFormat.SET
@@ -1807,6 +1826,27 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     )
     return stops.value
 
+  @overload(EngineMode)
+  def transferMode(self, newMode: EngineMode) -> None:
+    """
+    Calls Qt's 'void QOpenGL2PaintEngineExPrivate::transferMode(EngineMode
+    newMode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html#transferMode
+
+    Parameters
+    ----------
+
+    newMode : EngineMode
+      Passed on as its number.
+    """
+    #  void QOpenGL2PaintEngineExPrivate::transferMode(EngineMode newMode)
+    self.uglySide.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivate12transferModeE10EngineMode',
+        newMode.value,
+    )
+
   def useSimpleShader(self) -> None:
     """
     Calls Qt's 'void QOpenGL2PaintEngineExPrivate::useSimpleShader()'.
@@ -2106,18 +2146,6 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         "'QOpenGL2PaintEngineExPrivate::updateBrushTexture()', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")
-
-  @staticmethod
-  def transferMode(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGL2PaintEngineExPrivate::transferMode(EngineMode
-    newMode)': names the enum 'EngineMode', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QOpenGL2PaintEngineExPrivate.transferMode' has no cute function "
-        "yet. Qt's 'void "
-        "QOpenGL2PaintEngineExPrivate::transferMode(EngineMode newMode)': "
-        "names the enum 'EngineMode', whose class cannot be named here.")
 
   @staticmethod
   def updateBrushTexture(*__, **_) -> Never:

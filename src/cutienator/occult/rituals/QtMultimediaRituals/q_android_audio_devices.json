@@ -29,6 +29,7 @@
     "ritual_take_QAndroidAudioDevices": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAndroidAudioDevices": ["address"],
     "ritual_own_ZN20QAndroidAudioDevices17createAudioSourceERK12QAudioDeviceRK12QAudioFormatP7QObject": [
       "address", "address", "address", "address", "address"
     ],
@@ -40,6 +41,12 @@
     ],
     "ritual_own_ZNK20QAndroidAudioDevices14hasCallbackApiEv": [
       "bool", "address"
+    ],
+    "ritual_own_ZNK20QAndroidAudioDevices15findAudioInputsEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK20QAndroidAudioDevices16findAudioOutputsEv": [
+      "address", "address"
     ]
   }
 }

@@ -24,6 +24,7 @@
     ],
     "ritual_ZNK14QmlLightSensor13createReadingEv": ["address", "address"],
     "ritual_take_QmlLightSensor": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QmlLightSensor": ["address"],
     "ritual_own_ZNK14QmlLightSensor6sensorEv": ["address", "address"],
     "ritual_own_ZNK14QmlLightSensor13createReadingEv": ["address", "address"],
     "ritual_get_14QmlLightSensor8m_sensor": ["address", "address"],

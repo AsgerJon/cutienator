@@ -22,19 +22,24 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
-from . import QSSGRenderResult, QSSGGlobalRenderNodeData, QSSGLightmapBaker
-from . import QSSGRenderLayer
+from ..QtCore import QList, QSet
+from ..QtQuick3DUtils import QSSGCameraId, QQsbCollection
+from . import QSSGPrepContextId, QSSGPrepResultId, QSSGRenderResult
+from . import QSSGRenderablesFilters, QSSGRenderablesId
+from . import QSSGGlobalRenderNodeData, QSSGLightmapBaker, QSSGRenderLayer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtGui import QMatrix4x4, QRhiTexture, QVector3D
-  from . import QSSGDefaultMaterialPreparationResult, QSSGFrameData
-  from . import QSSGLayerRenderPreparationResultFlags, QSSGModelContext
-  from . import QSSGOITRenderContext, QSSGRenderCamera, QSSGRenderCameraData
-  from . import QSSGRenderContextInterface, QSSGRenderCustomMaterial
-  from . import QSSGRenderDefaultMaterial, QSSGRenderExtension
+  from ..QtGui import QMatrix4x4, QRhiRenderPassDescriptor, QRhiTexture
+  from ..QtGui import QVector3D
+  from ..QtQuick3DUtils import QSSGBounds3
+  from . import QSSGClippingFrustum, QSSGDefaultMaterialPreparationResult
+  from . import QSSGFrameData, QSSGLayerRenderPreparationResultFlags
+  from . import QSSGModelContext, QSSGOITRenderContext, QSSGRenderCamera
+  from . import QSSGRenderCameraData, QSSGRenderContextInterface
+  from . import QSSGRenderCustomMaterial, QSSGRenderDefaultMaterial
+  from . import QSSGRenderExtension, QSSGRenderGraphObject, QSSGRenderModel
   from . import QSSGRenderNode, QSSGRenderableObjectFlags
   from . import QSSGRenderableObjectHandle, QSSGRenderer, QSSGRhiContext
   from . import QSSGRhiGraphicsPipelineState, QSSGRhiRenderableTexture
@@ -44,7 +49,11 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QMatrix4x4 = WAIT['QMatrix4x4']
+  QRhiRenderPassDescriptor = WAIT['QRhiRenderPassDescriptor']
   QRhiTexture = WAIT['QRhiTexture']
+  QSSGBounds3 = WAIT['QSSGBounds3']
+  QSSGClippingFrustum = WAIT['QSSGClippingFrustum']
   QSSGFrameData = WAIT['QSSGFrameData']
   QSSGLayerRenderPreparationResultFlags = WAIT['QSSGLayerRenderPreparationResultFlags']
   QSSGModelContext = WAIT['QSSGModelContext']
@@ -52,10 +61,14 @@ else:
   QSSGRenderContextInterface = WAIT['QSSGRenderContextInterface']
   QSSGRenderCustomMaterial = WAIT['QSSGRenderCustomMaterial']
   QSSGRenderDefaultMaterial = WAIT['QSSGRenderDefaultMaterial']
+  QSSGRenderExtension = WAIT['QSSGRenderExtension']
+  QSSGRenderModel = WAIT['QSSGRenderModel']
   QSSGRenderNode = WAIT['QSSGRenderNode']
   QSSGRenderableObjectFlags = WAIT['QSSGRenderableObjectFlags']
+  QSSGRenderableObjectHandle = WAIT['QSSGRenderableObjectHandle']
   QSSGRenderer = WAIT['QSSGRenderer']
   QSSGRhiContext = WAIT['QSSGRhiContext']
+  QSSGRhiGraphicsPipelineState = WAIT['QSSGRhiGraphicsPipelineState']
   QSSGShaderFeatures = WAIT['QSSGShaderFeatures']
   QSSGSubsetRenderable = WAIT['QSSGSubsetRenderable']
   QVector3D = WAIT['QVector3D']
@@ -74,35 +87,38 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGLayerRenderData that has a ritual and that
-  Python can call so far, 44 names in all: 'prepareResourceLoaders',
+  Python can call so far, 54 names in all: 'prepareResourceLoaders',
   'prepareForRender', 'prepareReflectionProbesForRender',
+  'frustumCullingInline', 'filterLayerMaskInline',
   'getSortedOpaqueRenderableObjects',
   'getSortedTransparentRenderableObjects',
   'getSortedScreenTextureRenderableObjects',
   'getSortedRenderedDepthWriteObjects',
-  'getSortedrenderedOpaqueDepthPrepassObjects', 'resetForFrame',
-  'getFrameData', 'getShaderFeatures', 'getPipelineState',
-  'initializeLightmapBaking', 'maybeProcessLightmapBaking', 'activeCamera',
-  'getCameraRenderData', 'setLightmapTexture', 'getLightmapTexture',
-  'setBonemapTexture', 'getBonemapTexture', 'contextInterface',
-  'isZPrePassActive', 'setZPrePassPrepResult',
+  'getSortedrenderedOpaqueDepthPrepassObjects', 'getShadowCastingObjects',
+  'resetForFrame', 'getFrameData', 'getShaderFeatures', 'getPipelineState',
+  'initializeLightmapBaking', 'maybeProcessLightmapBaking', 'getCamera',
+  'activeCamera', 'getCameraRenderData', 'setLightmapTexture',
+  'getLightmapTexture', 'setBonemapTexture', 'getBonemapTexture',
+  'contextInterface', 'isZPrePassActive', 'setZPrePassPrepResult',
   'getDefaultMaterialPropertyTable', 'getParticleMaterialPropertyTable',
   'globalRenderProperties', 'getOitRenderContext',
   'getOitRenderContextConst', 'prepareInstancing', 'getRenderResult',
   'resolveLayerIblTexture', 'getCurrent', 'saveRenderState',
-  'restoreRenderState', 'setTonemapFeatures', 'getGlobalTransform',
-  'getInstanceTransforms', 'getGlobalOpacity', 'getCameraDataImpl',
+  'restoreRenderState', 'setTonemapFeatures', 'getOrCreateExtensionContext',
+  'setGlobalTransform', 'getGlobalTransform', 'setGlobalOpacity',
+  'getGlobalOpacity', 'prepareModelsForRender', 'getInstanceTransforms',
+  'prepareRenderables', 'renderRenderables', 'getCameraDataImpl',
   'prepareDefaultMaterialForRender', 'prepareCustomMaterialForRender',
   'updateFilteredLayerNodes', 'ensureCachedCameraDatas',
   'updateSortedDepthObjectsListImp'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QSSGLayerRenderData that Python
-  can read are attributes, 47 in all: 'reflectionMapPass', 'zPrePassPass',
+  can read are attributes, 48 in all: 'reflectionMapPass', 'zPrePassPass',
   'ssaoMapPass', 'depthMapPass', 'depthMapPassMS', 'skyMaterialPass',
   'screenMapPass', 'reflectionPass', 'item2DPass', 'skyboxPass',
   'skyMaterialBackgroundPass', 'skyboxCubeMapPass', 'userRenderPasses',
   'opaquePass', 'transparentPass', 'oitRenderPass', 'oitCompositePass',
   'infiniteGridPass', 'debugDrawPass', 'normalPass', 'motionVectorMapPass',
-  'layer', 'renderer', 'layerPrepResult',
+  'layer', 'renderer', 'layerPrepResult', 'm_particleShaderEntries',
   'nonExplicitCameraWithLayerMaskWarningShown', 'tooManyLightsWarningShown',
   'tooManyDirectionalLightsWarningShown', 'oitWarningUnsupportedShown',
   'oitWarningInvalidBlendModeShown', 'orderIndependentTransparencyEnabled',
@@ -139,13 +155,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     &cameraData, QSSGLayerRenderPreparationResultFlags &ioFlags)': names a
     list of 'QSSGRenderableNodeEntry', whose class has no rituals of that
     list, so its cute class makes no kind of list of it.
-  - Qt's 'qsizetype QSSGLayerRenderData::frustumCullingInline(const
-    QSSGClippingFrustum &clipFrustum, QSSGRenderableObjectList
-    &renderables)': names 'QSSGRenderableObjectList', which has no cute class
-    yet.
-  - Qt's 'qsizetype QSSGLayerRenderData::filterLayerMaskInline(quint32
-    layerMask, QSSGRenderableObjectList &renderables)': names
-    'QSSGRenderableObjectList', which has no cute class yet.
   - Qt's 'const QVector<QSSGBakedLightingModel>
     &QSSGLayerRenderData::getSortedBakedLightingModels()': gives
     'QVector<QSSGBakedLightingModel>', which has no cute class yet.
@@ -153,13 +162,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     &QSSGLayerRenderData::getRenderableItem2Ds()': gives a list of
     'QSSGRenderItem2D', whose class has no rituals of that list, so its cute
     class makes no kind of list of it.
-  - Qt's 'void QSSGLayerRenderData::getShadowCastingObjects(const
-    QSSGRenderCamera &camera, QSSGRenderableObjectList &outObjects,
-    QSSGBounds3 &outBoundsCasting, QSSGBounds3 &outBoundsReceiving)': names
-    'QSSGRenderableObjectList', which has no cute class yet.
-  - Qt's 'QSSGRenderGraphObject *QSSGLayerRenderData::getCamera(QSSGCameraId
-    id) const': names the enum 'QSSGCameraId', whose class cannot be named
-    here.
   - Qt's 'QSSGRenderCameraData QSSGLayerRenderData::getCameraRenderData(const
     QSSGRenderCamera *camera) const': takes in Python what
     'QSSGRenderCameraData QSSGLayerRenderData::getCameraRenderData(const
@@ -208,39 +210,18 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     &QSSGLayerRenderData::perFrameAllocator(QSSGRenderContextInterface
     &ctx)': gives 'std::unique_ptr<QSSGPerFrameAllocator>', which has no cute
     class yet.
-  - Qt's 'QSSGPrepContextId
-    QSSGLayerRenderData::getOrCreateExtensionContext(const
-    QSSGRenderExtension &ext, QSSGRenderCamera *camera, quint32 slot)': gives
-    the enum 'QSSGPrepContextId', whose class cannot be named here.
   - Qt's 'QSSGRenderablesId
     QSSGLayerRenderData::createRenderables(QSSGPrepContextId prepId, const
     QSSGNodeIdList &nodes, QSSGRenderHelpers::CreateFlags createFlags)':
-    names the enum 'QSSGPrepContextId', whose class cannot be named here.
-  - Qt's 'void QSSGLayerRenderData::setGlobalTransform(QSSGRenderablesId
-    renderablesId, const QSSGRenderModel &model, const QMatrix4x4 &mvp)':
-    names the enum 'QSSGRenderablesId', whose class cannot be named here.
-  - Qt's 'QMatrix4x4
-    QSSGLayerRenderData::getGlobalTransform(QSSGPrepContextId prepId, const
-    QSSGRenderModel &model)': names the enum 'QSSGPrepContextId', whose class
-    cannot be named here.
-  - Qt's 'void QSSGLayerRenderData::setGlobalOpacity(QSSGRenderablesId
-    renderablesId, const QSSGRenderModel &model, float opacity)': names the
-    enum 'QSSGRenderablesId', whose class cannot be named here.
-  - Qt's 'float QSSGLayerRenderData::getGlobalOpacity(QSSGPrepContextId
-    prepId, const QSSGRenderModel &model)': names the enum
-    'QSSGPrepContextId', whose class cannot be named here.
+    names a list of the enum 'QSSGNodeId', which no class declares, so no
+    class has the rituals of its list.
   - Qt's 'void QSSGLayerRenderData::setModelMaterials(QSSGRenderablesId
     renderablesId, const QSSGRenderModel &model, const QList<QSSGResourceId>
-    &materials)': names the enum 'QSSGRenderablesId', whose class cannot be
-    named here.
+    &materials)': names a list of the enum 'QSSGResourceId', which no class
+    declares, so no class has the rituals of its list.
   - Qt's 'void QSSGLayerRenderData::setModelMaterials(const QSSGRenderablesId
     renderablesId, const QList<QSSGResourceId> &materials)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'QSSGPrepResultId
-    QSSGLayerRenderData::prepareModelsForRender(QSSGRenderContextInterface
-    &contextInterface, QSSGPrepContextId prepId, QSSGRenderablesId
-    renderablesId, float lodThreshold)': names the enum 'QSSGPrepContextId',
-    whose class cannot be named here.
   - Qt's 'QMatrix4x4
     QSSGLayerRenderData::getGlobalTransform(QSSGRenderNodeHandle h, const
     QMatrix4x4 &defaultValue) const': takes a type Python has no way to hand
@@ -263,15 +244,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGRenderItem2DData::Item2DRenderer
     QSSGLayerRenderData::getItem2DRenderer(const QSSGRenderItem2D &item)
     const': gives a type Python has no way to take yet.
-  - Qt's 'void
-    QSSGLayerRenderData::prepareRenderables(QSSGRenderContextInterface &ctx,
-    QSSGPrepResultId prepId, QRhiRenderPassDescriptor *renderPassDescriptor,
-    const QSSGRhiGraphicsPipelineState &ps, QSSGRenderablesFilters filter)':
-    names the enum 'QSSGPrepResultId', whose class cannot be named here.
-  - Qt's 'void
-    QSSGLayerRenderData::renderRenderables(QSSGRenderContextInterface &ctx,
-    QSSGPrepResultId prepId)': names the enum 'QSSGPrepResultId', whose class
-    cannot be named here.
   - Qt's 'QSSGNodeIdList QSSGLayerRenderData::filter(const
     QSSGGlobalRenderNodeData::LayerNodeView &layerNodes, quint32 layerMask,
     quint32 typeMask)': names 'QSSGGlobalRenderNodeData::LayerNodeView',
@@ -354,19 +326,15 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QSSGLayerRenderData.
   - Each name of Qt's QSSGLayerRenderData that has no cute function yet,
     'calculateGlobalVariables', 'categorizeAndFilterNodes',
-    'createRenderables', 'filter', 'filterLayerMaskInline',
-    'frustumCullingInline', 'getCachedCameraDatas', 'getCamera',
-    'getItem2DMvps', 'getItem2DRenderer', 'getModelMvps',
-    'getMotionvectorMapManager', 'getNormalMatrix',
-    'getOrCreateExtensionContext', 'getReflectionMapManager',
-    'getRenderableItem2Ds', 'getShadowCastingObjects', 'getShadowMapManager',
-    'getSkyMaterialManager', 'getSortedBakedLightingModels',
-    'getUserRenderPassManager', 'perFrameAllocator', 'prepareImageForRender',
-    'prepareModelBoneTextures', 'prepareModelsForRender',
-    'prepareParticlesForRender', 'prepareRenderables', 'renderRenderables',
-    'requestMotionVectorMapManager', 'requestReflectionMapManager',
-    'requestShadowMapManager', 'requestSkyMaterialManager',
-    'requestUserRenderPassManager', 'setGlobalOpacity', 'setGlobalTransform',
+    'createRenderables', 'filter', 'getCachedCameraDatas', 'getItem2DMvps',
+    'getItem2DRenderer', 'getModelMvps', 'getMotionvectorMapManager',
+    'getNormalMatrix', 'getReflectionMapManager', 'getRenderableItem2Ds',
+    'getShadowMapManager', 'getSkyMaterialManager',
+    'getSortedBakedLightingModels', 'getUserRenderPassManager',
+    'perFrameAllocator', 'prepareImageForRender', 'prepareModelBoneTextures',
+    'prepareParticlesForRender', 'requestMotionVectorMapManager',
+    'requestReflectionMapManager', 'requestShadowMapManager',
+    'requestSkyMaterialManager', 'requestUserRenderPassManager',
     'setModelMaterials', 'setVertexInputPresence', holds a function that
     raises 'NotImplementedError', and its docstring says why.
   """
@@ -735,8 +703,8 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     No function of Qt's QSSGLayerRenderData::ExtensionContext yet. It can be
     made from Python, in 3 ways; see '__init__'. The data members of Qt's
     QSSGLayerRenderData::ExtensionContext that Python can read are
-    attributes, 4 in all: 'owner', 'camera', 'index', 'slot'; see the section
-    'NAMESPACE'.
+    attributes, 5 in all: 'owner', 'camera', 'filter', 'index', 'slot'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -745,9 +713,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QSSGLayerRenderData::ExtensionContext by it, and has no other use for
       it.
-    - Qt's 'reads the data member QSSGRenderablesFilters
-      QSSGLayerRenderData::ExtensionContext::filter': gives the enum
-      'QSSGRenderablesFilter', whose class cannot be named here.
 
     What to expect
     --------------
@@ -803,6 +768,7 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     #  is refused.
     owner = Field()
     camera = Field()
+    filter = Field()
     index = Field()
     slot = Field()
 
@@ -839,6 +805,18 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       )
       from . import QSSGRenderCamera
       return QSSGRenderCamera._cuteAt(address)
+
+    @filter.GET
+    def _getFilter(self) -> QSSGRenderablesFilters:
+      """
+      Reads Qt's data member 'QSSGRenderablesFilters
+      QSSGLayerRenderData::ExtensionContext::filter'.
+      """
+      #  reads the data member QSSGRenderablesFilters
+      #      QSSGLayerRenderData::ExtensionContext::filter
+      return QSSGRenderablesFilters(self.uglySide.call(
+          'ritual_get_19QSSGLayerRenderData16ExtensionContext6filter',
+      ))
 
     @index.GET
     def _getIndex(self) -> int:
@@ -900,6 +878,22 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
       self.uglySide.call(
           'ritual_set_19QSSGLayerRenderData16ExtensionContext6camera',
           self._addressOf(value),
+      )
+
+    @filter.SET
+    def _setFilter(self, value: QSSGRenderablesFilters) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderablesFilters
+      QSSGLayerRenderData::ExtensionContext::filter'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderablesFilters):
+        raise TypeException('filter', value, QSSGRenderablesFilters)
+      #  writes the data member QSSGRenderablesFilters
+      #      QSSGLayerRenderData::ExtensionContext::filter
+      self.uglySide.call(
+          'ritual_set_19QSSGLayerRenderData16ExtensionContext6filter',
+          value.value,
       )
 
     @index.SET
@@ -1714,6 +1708,85 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  @overload(QSSGClippingFrustum, QList[QSSGRenderableObjectHandle])
+  def frustumCullingInline(
+      clipFrustum: QSSGClippingFrustum,
+      renderables: QList[QSSGRenderableObjectHandle],
+  ) -> Tuple[int, QList[QSSGRenderableObjectHandle]]:
+    """
+    Calls Qt's 'qsizetype QSSGLayerRenderData::frustumCullingInline(const
+    QSSGClippingFrustum &clipFrustum, QSSGRenderableObjectList
+    &renderables)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html#frustumCullingInline
+
+    Parameters
+    ----------
+
+    clipFrustum : QSSGClippingFrustum
+      Passed on as a value: Qt reads the C++ QSSGClippingFrustum, which stays
+      Python's own.
+
+    renderables : QList[QSSGRenderableObjectHandle]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[int, QList[QSSGRenderableObjectHandle]]
+      What Qt gave back. Then what Qt left in 'renderables'.
+    """
+    #  qsizetype QSSGLayerRenderData::frustumCullingInline(const
+    #      QSSGClippingFrustum &clipFrustum, QSSGRenderableObjectList
+    #      &renderables)
+    given = Rituals.call(
+        'ritual_ZN19QSSGLayerRenderData20frustumCullingInlineERK19QSSGClipp'
+        'ingFrustumR5QListI26QSSGRenderableObjectHandleE',
+        CuteMixin._valueOf(clipFrustum), CuteMixin._valueOf(renderables),
+    )
+    return given, renderables
+
+  @staticmethod
+  @overload(int, QList[QSSGRenderableObjectHandle])
+  def filterLayerMaskInline(
+      layerMask: int,
+      renderables: QList[QSSGRenderableObjectHandle],
+  ) -> Tuple[int, QList[QSSGRenderableObjectHandle]]:
+    """
+    Calls Qt's 'qsizetype QSSGLayerRenderData::filterLayerMaskInline(quint32
+    layerMask, QSSGRenderableObjectList &renderables)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html#filterLayerMaskInline
+
+    Parameters
+    ----------
+
+    layerMask : int
+      Passed on as it is.
+
+    renderables : QList[QSSGRenderableObjectHandle]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[int, QList[QSSGRenderableObjectHandle]]
+      What Qt gave back. Then what Qt left in 'renderables'.
+    """
+    #  qsizetype QSSGLayerRenderData::filterLayerMaskInline(quint32
+    #      layerMask, QSSGRenderableObjectList &renderables)
+    given = Rituals.call(
+        'ritual_ZN19QSSGLayerRenderData21filterLayerMaskInlineEjR5QListI26Q'
+        'SSGRenderableObjectHandleE',
+        layerMask, CuteMixin._valueOf(renderables),
+    )
+    return given, renderables
+
+  @staticmethod
   @overload(QSSGRenderContextInterface)
   def globalRenderProperties(
       ctx: QSSGRenderContextInterface,
@@ -1952,6 +2025,7 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   layer = Field()
   renderer = Field()
   layerPrepResult = Field()
+  m_particleShaderEntries = Field()
   nonExplicitCameraWithLayerMaskWarningShown = Field()
   tooManyLightsWarningShown = Field()
   tooManyDirectionalLightsWarningShown = Field()
@@ -2342,6 +2416,21 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     from . import QSSGLayerRenderPreparationResult
     return QSSGLayerRenderPreparationResult._cuteInside(address, self)
 
+  @m_particleShaderEntries.GET
+  def _getM_particleShaderEntries(self) -> QSet[QQsbCollection.Entry]:
+    """
+    Reads Qt's data member 'QQsbCollection::EntryMap
+    QSSGLayerRenderData::m_particleShaderEntries' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQsbCollection::EntryMap
+    #      QSSGLayerRenderData::m_particleShaderEntries
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData23m_particleShaderEntries',
+    )
+    return QSet[QQsbCollection.Entry]._cuteInside(address, self)
+
   @nonExplicitCameraWithLayerMaskWarningShown.GET
   def _getNonExplicitCameraWithLayerMaskWarningShown(self) -> bool:
     """
@@ -2694,6 +2783,35 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     from . import QSSGRhiGraphicsPipelineState
     return QSSGRhiGraphicsPipelineState._cuteOwning(address)
 
+  @overload(QSSGCameraId)
+  def getCamera(self, id: QSSGCameraId) -> Optional[QSSGRenderGraphObject]:
+    """
+    Calls Qt's 'QSSGRenderGraphObject
+    *QSSGLayerRenderData::getCamera(QSSGCameraId id) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssglayerrenderdata.html#getCamera
+
+    Parameters
+    ----------
+
+    id : QSSGCameraId
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QSSGRenderGraphObject]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QSSGRenderGraphObject *QSSGLayerRenderData::getCamera(QSSGCameraId id)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK19QSSGLayerRenderData9getCameraE12QSSGCameraId', id.value,
+    )
+    from . import QSSGRenderGraphObject
+    return QSSGRenderGraphObject._cuteAt(address)
+
   def activeCamera(self) -> Optional[QSSGRenderCamera]:
     """
     Calls Qt's 'QSSGRenderCamera *QSSGLayerRenderData::activeCamera() const'.
@@ -2897,38 +3015,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     return QSSGOITRenderContext._cuteOwning(address)
 
   @overload(QSSGRenderNode)
-  def getGlobalTransform(self, node: QSSGRenderNode) -> QMatrix4x4:
-    """
-    Calls Qt's 'QMatrix4x4 QSSGLayerRenderData::getGlobalTransform(const
-    QSSGRenderNode &node) const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qssglayerrenderdata.html#getGlobalTransform
-
-    Parameters
-    ----------
-
-    node : QSSGRenderNode
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    Returns
-    -------
-
-    QMatrix4x4
-      A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
-    """
-    #  QMatrix4x4 QSSGLayerRenderData::getGlobalTransform(const
-    #      QSSGRenderNode &node) const
-    address = self.uglySide.call(
-        'ritual_ZNK19QSSGLayerRenderData18getGlobalTransformERK14QSSGRender'
-        'Node',
-        self._addressOf(node),
-    )
-    from ..QtGui import QMatrix4x4
-    return QMatrix4x4._cuteOwning(address)
-
-  @overload(QSSGRenderNode)
   def getInstanceTransforms(
       self,
       node: QSSGRenderNode,
@@ -2963,30 +3049,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         self._addressOf(node),
     )
     return QSSGGlobalRenderNodeData.InstanceTransforms._cuteOwning(address)
-
-  @overload(QSSGRenderNode)
-  def getGlobalOpacity(self, node: QSSGRenderNode) -> float:
-    """
-    Calls Qt's 'float QSSGLayerRenderData::getGlobalOpacity(const
-    QSSGRenderNode &node) const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qssglayerrenderdata.html#getGlobalOpacity
-
-    Parameters
-    ----------
-
-    node : QSSGRenderNode
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-    """
-    #  float QSSGLayerRenderData::getGlobalOpacity(const QSSGRenderNode
-    #      &node) const
-    return self.uglySide.call(
-        'ritual_ZNK19QSSGLayerRenderData16getGlobalOpacityERK14QSSGRenderNo'
-        'de',
-        self._addressOf(node),
-    )
 
   @overload(QSSGRenderCamera)
   @overload(NoneType)
@@ -3371,6 +3433,28 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     #      QSSGLayerRenderData::layerPrepResult
     self.uglySide.call(
         'ritual_set_19QSSGLayerRenderData15layerPrepResult',
+        self._valueOf(value),
+    )
+
+  @m_particleShaderEntries.SET
+  def _setM_particleShaderEntries(
+      self,
+      value: QSet[QQsbCollection.Entry],
+  ) -> None:
+    """
+    Writes Qt's data member 'QQsbCollection::EntryMap
+    QSSGLayerRenderData::m_particleShaderEntries'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQsbCollection.Entry](value)
+    if not isinstance(value, QSet[QQsbCollection.Entry]):
+      raise TypeException(
+          'm_particleShaderEntries', value, QSet[QQsbCollection.Entry])
+    #  writes the data member QQsbCollection::EntryMap
+    #      QSSGLayerRenderData::m_particleShaderEntries
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData23m_particleShaderEntries',
         self._valueOf(value),
     )
 
@@ -3815,6 +3899,79 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QSSGLayerRenderData21setZPrePassPrepResultEb', res,
     )
 
+  @overload(QSSGRenderablesId, QSSGRenderModel, QMatrix4x4)
+  def setGlobalTransform(
+      self,
+      renderablesId: QSSGRenderablesId,
+      model: QSSGRenderModel,
+      mvp: QMatrix4x4,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSSGLayerRenderData::setGlobalTransform(QSSGRenderablesId renderablesId,
+    const QSSGRenderModel &model, const QMatrix4x4 &mvp)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html#setGlobalTransform
+
+    Parameters
+    ----------
+
+    renderablesId : QSSGRenderablesId
+      Passed on as its number.
+
+    model : QSSGRenderModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    mvp : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+    """
+    #  void QSSGLayerRenderData::setGlobalTransform(QSSGRenderablesId
+    #      renderablesId, const QSSGRenderModel &model, const QMatrix4x4
+    #      &mvp)
+    self.uglySide.call(
+        'ritual_ZN19QSSGLayerRenderData18setGlobalTransformE17QSSGRenderabl'
+        'esIdRK15QSSGRenderModelRK10QMatrix4x4',
+        renderablesId.value, self._addressOf(model), self._valueOf(mvp),
+    )
+
+  @overload(QSSGRenderablesId, QSSGRenderModel, float)
+  def setGlobalOpacity(
+      self,
+      renderablesId: QSSGRenderablesId,
+      model: QSSGRenderModel,
+      opacity: float,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGLayerRenderData::setGlobalOpacity(QSSGRenderablesId
+    renderablesId, const QSSGRenderModel &model, float opacity)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html#setGlobalOpacity
+
+    Parameters
+    ----------
+
+    renderablesId : QSSGRenderablesId
+      Passed on as its number.
+
+    model : QSSGRenderModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    opacity : float
+      Passed on as it is.
+    """
+    #  void QSSGLayerRenderData::setGlobalOpacity(QSSGRenderablesId
+    #      renderablesId, const QSSGRenderModel &model, float opacity)
+    self.uglySide.call(
+        'ritual_ZN19QSSGLayerRenderData16setGlobalOpacityE17QSSGRenderables'
+        'IdRK15QSSGRenderModelf',
+        renderablesId.value, self._addressOf(model), opacity,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4134,6 +4291,62 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     from . import QSSGRenderableObjectHandle
     return QList[QSSGRenderableObjectHandle]._cuteOwning(address)
 
+  @overload(
+      QSSGRenderCamera, QList[QSSGRenderableObjectHandle], QSSGBounds3,
+      QSSGBounds3,
+  )
+  def getShadowCastingObjects(
+      self,
+      camera: QSSGRenderCamera,
+      outObjects: QList[QSSGRenderableObjectHandle],
+      outBoundsCasting: QSSGBounds3,
+      outBoundsReceiving: QSSGBounds3,
+  ) -> QList[QSSGRenderableObjectHandle]:
+    """
+    Calls Qt's 'void QSSGLayerRenderData::getShadowCastingObjects(const
+    QSSGRenderCamera &camera, QSSGRenderableObjectList &outObjects,
+    QSSGBounds3 &outBoundsCasting, QSSGBounds3 &outBoundsReceiving)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html#getShadowCastingObjects
+
+    Parameters
+    ----------
+
+    camera : QSSGRenderCamera
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    outObjects : QList[QSSGRenderableObjectHandle]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    outBoundsCasting : QSSGBounds3
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    outBoundsReceiving : QSSGBounds3
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QList[QSSGRenderableObjectHandle]
+      What Qt left in 'outObjects', in that order.
+    """
+    #  void QSSGLayerRenderData::getShadowCastingObjects(const
+    #      QSSGRenderCamera &camera, QSSGRenderableObjectList &outObjects,
+    #      QSSGBounds3 &outBoundsCasting, QSSGBounds3 &outBoundsReceiving)
+    self.uglySide.call(
+        'ritual_ZN19QSSGLayerRenderData23getShadowCastingObjectsERK16QSSGRe'
+        'nderCameraR5QListI26QSSGRenderableObjectHandleER11QSSGBounds3S8_',
+        self._addressOf(camera), self._valueOf(outObjects),
+        self._addressOf(outBoundsCasting),
+        self._addressOf(outBoundsReceiving),
+    )
+    return outObjects
+
   def resetForFrame(self) -> None:
     """
     Calls Qt's 'void QSSGLayerRenderData::resetForFrame()'.
@@ -4352,6 +4565,329 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN19QSSGLayerRenderData18restoreRenderStateER12QSSGRenderer',
         self._addressOf(renderer),
+    )
+
+  @overload(QSSGRenderExtension)
+  @overload(QSSGRenderExtension, QSSGRenderCamera)
+  @overload(QSSGRenderExtension, NoneType)
+  @overload(QSSGRenderExtension, QSSGRenderCamera, int)
+  @overload(QSSGRenderExtension, NoneType, int)
+  def getOrCreateExtensionContext(
+      self,
+      ext: QSSGRenderExtension,
+      camera: Optional[QSSGRenderCamera] = None,
+      slot: int = 0,
+  ) -> QSSGPrepContextId:
+    """
+    Calls Qt's 'QSSGPrepContextId
+    QSSGLayerRenderData::getOrCreateExtensionContext(const
+    QSSGRenderExtension &ext, QSSGRenderCamera *camera, quint32 slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html
+
+    Parameters
+    ----------
+
+    ext : QSSGRenderExtension
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    camera : Optional[QSSGRenderCamera]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    slot : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    QSSGPrepContextId
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QSSGPrepContextId(number)' gives.
+    """
+    #  QSSGPrepContextId
+    #      QSSGLayerRenderData::getOrCreateExtensionContext(const
+    #      QSSGRenderExtension &ext, QSSGRenderCamera *camera, quint32 slot)
+    return QSSGPrepContextId(self.uglySide.call(
+        'ritual_ZN19QSSGLayerRenderData27getOrCreateExtensionContextERK19QS'
+        'SGRenderExtensionP16QSSGRenderCameraj',
+        self._addressOf(ext), self._addressOf(camera), slot,
+    ))
+
+  @overload(QSSGPrepContextId, QSSGRenderModel)
+  def getGlobalTransform(
+      self,
+      prepId: QSSGPrepContextId,
+      model: QSSGRenderModel,
+  ) -> QMatrix4x4:
+    """
+    Calls Qt's 'QMatrix4x4
+    QSSGLayerRenderData::getGlobalTransform(QSSGPrepContextId prepId, const
+    QSSGRenderModel &model)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html#getGlobalTransform
+
+    Parameters
+    ----------
+
+    prepId : QSSGPrepContextId
+      Passed on as its number.
+
+    model : QSSGRenderModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QMatrix4x4
+      A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
+    """
+    #  QMatrix4x4 QSSGLayerRenderData::getGlobalTransform(QSSGPrepContextId
+    #      prepId, const QSSGRenderModel &model)
+    address = self.uglySide.call(
+        'ritual_ZN19QSSGLayerRenderData18getGlobalTransformE17QSSGPrepConte'
+        'xtIdRK15QSSGRenderModel',
+        prepId.value, self._addressOf(model),
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteOwning(address)
+
+  @overload(QSSGRenderNode)
+  def getGlobalTransform(self, node: QSSGRenderNode) -> QMatrix4x4:
+    """
+    Calls Qt's 'QMatrix4x4 QSSGLayerRenderData::getGlobalTransform(const
+    QSSGRenderNode &node) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html#getGlobalTransform
+
+    Parameters
+    ----------
+
+    node : QSSGRenderNode
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QMatrix4x4
+      A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
+    """
+    #  QMatrix4x4 QSSGLayerRenderData::getGlobalTransform(const
+    #      QSSGRenderNode &node) const
+    address = self.uglySide.call(
+        'ritual_ZNK19QSSGLayerRenderData18getGlobalTransformERK14QSSGRender'
+        'Node',
+        self._addressOf(node),
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteOwning(address)
+
+  @overload(QSSGPrepContextId, QSSGRenderModel)
+  def getGlobalOpacity(
+      self,
+      prepId: QSSGPrepContextId,
+      model: QSSGRenderModel,
+  ) -> float:
+    """
+    Calls Qt's 'float QSSGLayerRenderData::getGlobalOpacity(QSSGPrepContextId
+    prepId, const QSSGRenderModel &model)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html#getGlobalOpacity
+
+    Parameters
+    ----------
+
+    prepId : QSSGPrepContextId
+      Passed on as its number.
+
+    model : QSSGRenderModel
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  float QSSGLayerRenderData::getGlobalOpacity(QSSGPrepContextId prepId,
+    #      const QSSGRenderModel &model)
+    return self.uglySide.call(
+        'ritual_ZN19QSSGLayerRenderData16getGlobalOpacityE17QSSGPrepContext'
+        'IdRK15QSSGRenderModel',
+        prepId.value, self._addressOf(model),
+    )
+
+  @overload(QSSGRenderNode)
+  def getGlobalOpacity(self, node: QSSGRenderNode) -> float:
+    """
+    Calls Qt's 'float QSSGLayerRenderData::getGlobalOpacity(const
+    QSSGRenderNode &node) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html#getGlobalOpacity
+
+    Parameters
+    ----------
+
+    node : QSSGRenderNode
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  float QSSGLayerRenderData::getGlobalOpacity(const QSSGRenderNode
+    #      &node) const
+    return self.uglySide.call(
+        'ritual_ZNK19QSSGLayerRenderData16getGlobalOpacityERK14QSSGRenderNo'
+        'de',
+        self._addressOf(node),
+    )
+
+  @overload(
+      QSSGRenderContextInterface, QSSGPrepContextId, QSSGRenderablesId,
+      float,
+  )
+  def prepareModelsForRender(
+      self,
+      contextInterface: QSSGRenderContextInterface,
+      prepId: QSSGPrepContextId,
+      renderablesId: QSSGRenderablesId,
+      lodThreshold: float,
+  ) -> QSSGPrepResultId:
+    """
+    Calls Qt's 'QSSGPrepResultId
+    QSSGLayerRenderData::prepareModelsForRender(QSSGRenderContextInterface
+    &contextInterface, QSSGPrepContextId prepId, QSSGRenderablesId
+    renderablesId, float lodThreshold)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html#prepareModelsForRender
+
+    Parameters
+    ----------
+
+    contextInterface : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    prepId : QSSGPrepContextId
+      Passed on as its number.
+
+    renderablesId : QSSGRenderablesId
+      Passed on as its number.
+
+    lodThreshold : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QSSGPrepResultId
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QSSGPrepResultId(number)'
+      gives.
+    """
+    #  QSSGPrepResultId QSSGLayerRenderData::prepareModelsForRender(
+    #      QSSGRenderContextInterface &contextInterface, QSSGPrepContextId
+    #      prepId, QSSGRenderablesId renderablesId, float lodThreshold)
+    return QSSGPrepResultId(self.uglySide.call(
+        'ritual_ZN19QSSGLayerRenderData22prepareModelsForRenderER26QSSGRend'
+        'erContextInterface17QSSGPrepContextId17QSSGRenderablesIdf',
+        self._addressOf(contextInterface), prepId.value, renderablesId.value,
+        lodThreshold,
+    ))
+
+  @overload(
+      QSSGRenderContextInterface, QSSGPrepResultId, QRhiRenderPassDescriptor,
+      QSSGRhiGraphicsPipelineState, QSSGRenderablesFilters,
+  )
+  @overload(
+      QSSGRenderContextInterface, QSSGPrepResultId, NoneType,
+      QSSGRhiGraphicsPipelineState, QSSGRenderablesFilters,
+  )
+  def prepareRenderables(
+      self,
+      ctx: QSSGRenderContextInterface,
+      prepId: QSSGPrepResultId,
+      renderPassDescriptor: Optional[QRhiRenderPassDescriptor],
+      ps: QSSGRhiGraphicsPipelineState,
+      filter: QSSGRenderablesFilters,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSSGLayerRenderData::prepareRenderables(QSSGRenderContextInterface &ctx,
+    QSSGPrepResultId prepId, QRhiRenderPassDescriptor *renderPassDescriptor,
+    const QSSGRhiGraphicsPipelineState &ps, QSSGRenderablesFilters filter)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html#prepareRenderables
+
+    Parameters
+    ----------
+
+    ctx : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    prepId : QSSGPrepResultId
+      Passed on as its number.
+
+    renderPassDescriptor : Optional[QRhiRenderPassDescriptor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    ps : QSSGRhiGraphicsPipelineState
+      Passed on as a value: Qt reads the C++ QSSGRhiGraphicsPipelineState,
+      which stays Python's own.
+
+    filter : QSSGRenderablesFilters
+      Passed on as its number.
+    """
+    #  void
+    #      QSSGLayerRenderData::prepareRenderables(QSSGRenderContextInterface
+    #      &ctx, QSSGPrepResultId prepId, QRhiRenderPassDescriptor
+    #      *renderPassDescriptor, const QSSGRhiGraphicsPipelineState &ps,
+    #      QSSGRenderablesFilters filter)
+    self.uglySide.call(
+        'ritual_ZN19QSSGLayerRenderData18prepareRenderablesER26QSSGRenderCo'
+        'ntextInterface16QSSGPrepResultIdP24QRhiRenderPassDescriptorRK28QSS'
+        'GRhiGraphicsPipelineState6QFlagsI21QSSGRenderablesFilterE',
+        self._addressOf(ctx), prepId.value,
+        self._addressOf(renderPassDescriptor), self._valueOf(ps),
+        filter.value,
+    )
+
+  @overload(QSSGRenderContextInterface, QSSGPrepResultId)
+  def renderRenderables(
+      self,
+      ctx: QSSGRenderContextInterface,
+      prepId: QSSGPrepResultId,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSSGLayerRenderData::renderRenderables(QSSGRenderContextInterface &ctx,
+    QSSGPrepResultId prepId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderdata.html#renderRenderables
+
+    Parameters
+    ----------
+
+    ctx : QSSGRenderContextInterface
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    prepId : QSSGPrepResultId
+      Passed on as its number.
+    """
+    #  void QSSGLayerRenderData::renderRenderables(QSSGRenderContextInterface
+    #      &ctx, QSSGPrepResultId prepId)
+    self.uglySide.call(
+        'ritual_ZN19QSSGLayerRenderData17renderRenderablesER26QSSGRenderCon'
+        'textInterface16QSSGPrepResultId',
+        self._addressOf(ctx), prepId.value,
     )
 
   @overload(
@@ -4615,15 +5151,16 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     Qt's 'QSSGRenderablesId
     QSSGLayerRenderData::createRenderables(QSSGPrepContextId prepId, const
     QSSGNodeIdList &nodes, QSSGRenderHelpers::CreateFlags createFlags)':
-    names the enum 'QSSGPrepContextId', whose class cannot be named here.
+    names a list of the enum 'QSSGNodeId', which no class declares, so no
+    class has the rituals of its list.
     """
     raise NotImplementedError(
         "'QSSGLayerRenderData.createRenderables' has no cute function yet. "
         "Qt's 'QSSGRenderablesId "
         "QSSGLayerRenderData::createRenderables(QSSGPrepContextId prepId, "
         "const QSSGNodeIdList &nodes, QSSGRenderHelpers::CreateFlags "
-        "createFlags)': names the enum 'QSSGPrepContextId', whose class "
-        "cannot be named here.")
+        "createFlags)': names a list of the enum 'QSSGNodeId', which no "
+        "class declares, so no class has the rituals of its list.")
 
   @staticmethod
   def filter(*__, **_) -> Never:
@@ -4642,36 +5179,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         "yet.")
 
   @staticmethod
-  def filterLayerMaskInline(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QSSGLayerRenderData::filterLayerMaskInline(quint32
-    layerMask, QSSGRenderableObjectList &renderables)': names
-    'QSSGRenderableObjectList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGLayerRenderData.filterLayerMaskInline' has no cute function "
-        "yet. Qt's 'qsizetype "
-        "QSSGLayerRenderData::filterLayerMaskInline(quint32 layerMask, "
-        "QSSGRenderableObjectList &renderables)': names "
-        "'QSSGRenderableObjectList', which has no cute class yet.")
-
-  @staticmethod
-  def frustumCullingInline(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QSSGLayerRenderData::frustumCullingInline(const
-    QSSGClippingFrustum &clipFrustum, QSSGRenderableObjectList
-    &renderables)': names 'QSSGRenderableObjectList', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSSGLayerRenderData.frustumCullingInline' has no cute function "
-        "yet. Qt's 'qsizetype "
-        "QSSGLayerRenderData::frustumCullingInline(const "
-        "QSSGClippingFrustum &clipFrustum, QSSGRenderableObjectList "
-        "&renderables)': names 'QSSGRenderableObjectList', which has no "
-        "cute class yet.")
-
-  @staticmethod
   def getCachedCameraDatas(*__, **_) -> Never:
     """
     Qt's 'const QSSGRenderCameraDataList
@@ -4684,19 +5191,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         "&QSSGLayerRenderData::getCachedCameraDatas()': gives "
         "'QVarLengthArray<QSSGRenderCameraData, 2>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def getCamera(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRenderGraphObject *QSSGLayerRenderData::getCamera(QSSGCameraId
-    id) const': names the enum 'QSSGCameraId', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QSSGLayerRenderData.getCamera' has no cute function yet. Qt's "
-        "'QSSGRenderGraphObject "
-        "*QSSGLayerRenderData::getCamera(QSSGCameraId id) const': names the "
-        "enum 'QSSGCameraId', whose class cannot be named here.")
 
   @staticmethod
   def getItem2DMvps(*__, **_) -> Never:
@@ -4820,22 +5314,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         "take yet.")
 
   @staticmethod
-  def getOrCreateExtensionContext(*__, **_) -> Never:
-    """
-    Qt's 'QSSGPrepContextId
-    QSSGLayerRenderData::getOrCreateExtensionContext(const
-    QSSGRenderExtension &ext, QSSGRenderCamera *camera, quint32 slot)': gives
-    the enum 'QSSGPrepContextId', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGLayerRenderData.getOrCreateExtensionContext' has no cute "
-        "function yet. Qt's 'QSSGPrepContextId "
-        "QSSGLayerRenderData::getOrCreateExtensionContext(const "
-        "QSSGRenderExtension &ext, QSSGRenderCamera *camera, quint32 "
-        "slot)': gives the enum 'QSSGPrepContextId', whose class cannot be "
-        "named here.")
-
-  @staticmethod
   def getReflectionMapManager(*__, **_) -> Never:
     """
     Qt's 'const QSSGRenderReflectionMapPtr
@@ -4863,21 +5341,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         "&QSSGLayerRenderData::getRenderableItem2Ds()': gives a list of "
         "'QSSGRenderItem2D', whose class has no rituals of that list, so "
         "its cute class makes no kind of list of it.")
-
-  @staticmethod
-  def getShadowCastingObjects(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGLayerRenderData::getShadowCastingObjects(const
-    QSSGRenderCamera &camera, QSSGRenderableObjectList &outObjects,
-    QSSGBounds3 &outBoundsCasting, QSSGBounds3 &outBoundsReceiving)': names
-    'QSSGRenderableObjectList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGLayerRenderData.getShadowCastingObjects' has no cute function "
-        "yet. Qt's 'void QSSGLayerRenderData::getShadowCastingObjects(const "
-        "QSSGRenderCamera &camera, QSSGRenderableObjectList &outObjects, "
-        "QSSGBounds3 &outBoundsCasting, QSSGBounds3 &outBoundsReceiving)': "
-        "names 'QSSGRenderableObjectList', which has no cute class yet.")
 
   @staticmethod
   def getShadowMapManager(*__, **_) -> Never:
@@ -4999,45 +5462,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         "for it that could be told from the rest.")
 
   @staticmethod
-  def prepareModelsForRender(*__, **_) -> Never:
-    """
-    - Qt's 'bool
-      QSSGLayerRenderData::prepareModelsForRender(QSSGRenderContextInterface
-      &ctx, const RenderableNodeEntries &renderableModels,
-      QSSGLayerRenderPreparationResultFlags &ioFlags, const
-      QSSGRenderCameraList &allCameras, const QSSGRenderCameraDataList
-      &allCameraData, TModelContextPtrList &modelContexts,
-      QSSGRenderableObjectList &opaqueObjects, QSSGRenderableObjectList
-      &transparentObjects, QSSGRenderableObjectList &screenTextureObjects,
-      float lodThreshold)': names a list of 'QSSGRenderableNodeEntry', whose
-      class has no rituals of that list, so its cute class makes no kind of
-      list of it.
-    - Qt's 'QSSGPrepResultId
-      QSSGLayerRenderData::prepareModelsForRender(QSSGRenderContextInterface
-      &contextInterface, QSSGPrepContextId prepId, QSSGRenderablesId
-      renderablesId, float lodThreshold)': names the enum
-      'QSSGPrepContextId', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGLayerRenderData.prepareModelsForRender' has no cute function "
-        "yet. Qt's 'bool "
-        "QSSGLayerRenderData::prepareModelsForRender(QSSGRenderContextInterf"
-        "ace &ctx, const RenderableNodeEntries &renderableModels, "
-        "QSSGLayerRenderPreparationResultFlags &ioFlags, const "
-        "QSSGRenderCameraList &allCameras, const QSSGRenderCameraDataList "
-        "&allCameraData, TModelContextPtrList &modelContexts, "
-        "QSSGRenderableObjectList &opaqueObjects, QSSGRenderableObjectList "
-        "&transparentObjects, QSSGRenderableObjectList "
-        "&screenTextureObjects, float lodThreshold)': names a list of "
-        "'QSSGRenderableNodeEntry', whose class has no rituals of that "
-        "list, so its cute class makes no kind of list of it. Qt's "
-        "'QSSGPrepResultId "
-        "QSSGLayerRenderData::prepareModelsForRender(QSSGRenderContextInterf"
-        "ace &contextInterface, QSSGPrepContextId prepId, QSSGRenderablesId "
-        "renderablesId, float lodThreshold)': names the enum "
-        "'QSSGPrepContextId', whose class cannot be named here.")
-
-  @staticmethod
   def prepareParticlesForRender(*__, **_) -> Never:
     """
     Qt's 'bool QSSGLayerRenderData::prepareParticlesForRender(const
@@ -5055,39 +5479,6 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         "QSSGLayerRenderPreparationResultFlags &ioFlags)': names a list of "
         "'QSSGRenderableNodeEntry', whose class has no rituals of that "
         "list, so its cute class makes no kind of list of it.")
-
-  @staticmethod
-  def prepareRenderables(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSSGLayerRenderData::prepareRenderables(QSSGRenderContextInterface &ctx,
-    QSSGPrepResultId prepId, QRhiRenderPassDescriptor *renderPassDescriptor,
-    const QSSGRhiGraphicsPipelineState &ps, QSSGRenderablesFilters filter)':
-    names the enum 'QSSGPrepResultId', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGLayerRenderData.prepareRenderables' has no cute function yet. "
-        "Qt's 'void "
-        "QSSGLayerRenderData::prepareRenderables(QSSGRenderContextInterface "
-        "&ctx, QSSGPrepResultId prepId, QRhiRenderPassDescriptor "
-        "*renderPassDescriptor, const QSSGRhiGraphicsPipelineState &ps, "
-        "QSSGRenderablesFilters filter)': names the enum "
-        "'QSSGPrepResultId', whose class cannot be named here.")
-
-  @staticmethod
-  def renderRenderables(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSSGLayerRenderData::renderRenderables(QSSGRenderContextInterface &ctx,
-    QSSGPrepResultId prepId)': names the enum 'QSSGPrepResultId', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGLayerRenderData.renderRenderables' has no cute function yet. "
-        "Qt's 'void "
-        "QSSGLayerRenderData::renderRenderables(QSSGRenderContextInterface "
-        "&ctx, QSSGPrepResultId prepId)': names the enum "
-        "'QSSGPrepResultId', whose class cannot be named here.")
 
   @staticmethod
   def requestMotionVectorMapManager(*__, **_) -> Never:
@@ -5163,41 +5554,13 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         "class yet.")
 
   @staticmethod
-  def setGlobalOpacity(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGLayerRenderData::setGlobalOpacity(QSSGRenderablesId
-    renderablesId, const QSSGRenderModel &model, float opacity)': names the
-    enum 'QSSGRenderablesId', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGLayerRenderData.setGlobalOpacity' has no cute function yet. "
-        "Qt's 'void QSSGLayerRenderData::setGlobalOpacity(QSSGRenderablesId "
-        "renderablesId, const QSSGRenderModel &model, float opacity)': "
-        "names the enum 'QSSGRenderablesId', whose class cannot be named "
-        "here.")
-
-  @staticmethod
-  def setGlobalTransform(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGLayerRenderData::setGlobalTransform(QSSGRenderablesId
-    renderablesId, const QSSGRenderModel &model, const QMatrix4x4 &mvp)':
-    names the enum 'QSSGRenderablesId', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGLayerRenderData.setGlobalTransform' has no cute function yet. "
-        "Qt's 'void "
-        "QSSGLayerRenderData::setGlobalTransform(QSSGRenderablesId "
-        "renderablesId, const QSSGRenderModel &model, const QMatrix4x4 "
-        "&mvp)': names the enum 'QSSGRenderablesId', whose class cannot be "
-        "named here.")
-
-  @staticmethod
   def setModelMaterials(*__, **_) -> Never:
     """
     - Qt's 'void QSSGLayerRenderData::setModelMaterials(QSSGRenderablesId
       renderablesId, const QSSGRenderModel &model, const
-      QList<QSSGResourceId> &materials)': names the enum 'QSSGRenderablesId',
-      whose class cannot be named here.
+      QList<QSSGResourceId> &materials)': names a list of the enum
+      'QSSGResourceId', which no class declares, so no class has the rituals
+      of its list.
     - Qt's 'void QSSGLayerRenderData::setModelMaterials(const
       QSSGRenderablesId renderablesId, const QList<QSSGResourceId>
       &materials)': takes a type Python has no way to hand over yet.
@@ -5207,8 +5570,9 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
         "Qt's 'void "
         "QSSGLayerRenderData::setModelMaterials(QSSGRenderablesId "
         "renderablesId, const QSSGRenderModel &model, const "
-        "QList<QSSGResourceId> &materials)': names the enum "
-        "'QSSGRenderablesId', whose class cannot be named here. Qt's 'void "
+        "QList<QSSGResourceId> &materials)': names a list of the enum "
+        "'QSSGResourceId', which no class declares, so no class has the "
+        "rituals of its list. Qt's 'void "
         "QSSGLayerRenderData::setModelMaterials(const QSSGRenderablesId "
         "renderablesId, const QList<QSSGResourceId> &materials)': takes a "
         "type Python has no way to hand over yet.")

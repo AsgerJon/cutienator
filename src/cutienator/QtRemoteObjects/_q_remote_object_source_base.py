@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QMap, QMetaObject, QObject
+from ..QtCore import QList, QMap, QMetaObject, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -112,9 +112,9 @@ class QRemoteObjectSourceBase(QObject):
 
     No function of Qt's QRemoteObjectSourceBase::Private yet. It can be made
     from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QRemoteObjectSourceBase::Private that Python can read are attributes, 5
-    in all: 'm_sourceIo', 'm_listeners', 'codec', 'isDynamic', 'root'; see
-    the section 'NAMESPACE'.
+    QRemoteObjectSourceBase::Private that Python can read are attributes, 6
+    in all: 'm_sourceIo', 'm_listeners', 'codec', 'sentTypes', 'isDynamic',
+    'root'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -176,6 +176,7 @@ class QRemoteObjectSourceBase(QObject):
     m_sourceIo = Field()
     m_listeners = Field()
     codec = Field()
+    sentTypes = Field()
     isDynamic = Field()
     root = Field()
 
@@ -228,6 +229,22 @@ class QRemoteObjectSourceBase(QObject):
           'ritual_get_23QRemoteObjectSourceBase7Private5codec',
       )
       return QRemoteObjectPackets.CodecBase._cuteAt(address)
+
+    @sentTypes.GET
+    def _getSentTypes(self) -> QSet[str]:
+      """
+      Reads Qt's data member 'QSet<QString>
+      QRemoteObjectSourceBase::Private::sentTypes' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QRemoteObjectSourceBase::Private. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QSet<QString>
+      #      QRemoteObjectSourceBase::Private::sentTypes
+      address = self.uglySide.call(
+          'ritual_get_23QRemoteObjectSourceBase7Private9sentTypes',
+      )
+      return QSet[str]._cuteInside(address, self)
 
     @isDynamic.GET
     def _getIsDynamic(self) -> bool:
@@ -311,6 +328,24 @@ class QRemoteObjectSourceBase(QObject):
       self.uglySide.call(
           'ritual_set_23QRemoteObjectSourceBase7Private5codec',
           self._addressOf(value),
+      )
+
+    @sentTypes.SET
+    def _setSentTypes(self, value: QSet[str]) -> None:
+      """
+      Writes Qt's data member 'QSet<QString>
+      QRemoteObjectSourceBase::Private::sentTypes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QSet[str](value)
+      if not isinstance(value, QSet[str]):
+        raise TypeException('sentTypes', value, QSet[str])
+      #  writes the data member QSet<QString>
+      #      QRemoteObjectSourceBase::Private::sentTypes
+      self.uglySide.call(
+          'ritual_set_23QRemoteObjectSourceBase7Private9sentTypes',
+          self._valueOf(value),
       )
 
     @isDynamic.SET
@@ -464,7 +499,7 @@ class QRemoteObjectSourceBase(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRemoteObjectSourceBase'
 
-  #  A C++ QRemoteObjectSourceBase Python makes is of a C++ class of ours, in
+  #  A C++ QRemoteObjectSourceBase Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRemoteObjectSourceBase'

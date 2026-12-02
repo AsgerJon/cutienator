@@ -52,6 +52,7 @@
     "ritual_take_QQuick3DXrHapticFeedback": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DXrHapticFeedback": ["address"],
     "ritual_own_ZN24QQuick3DXrHapticFeedback10classBeginEv": [
       "nothing", "address"
     ],

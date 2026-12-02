@@ -17,10 +17,11 @@ typedef void * (*CuteQSGContextFactoryInterfaceCall0)(const void *, const QStrin
 typedef int (*CuteQSGContextFactoryInterfaceCall1)(const void *, const QString *, int *);
 typedef void * (*CuteQSGContextFactoryInterfaceCall2)(const void *, const QImage *, int *);
 typedef void * (*CuteQSGContextFactoryInterfaceCall3)(const void *, int *);
+typedef const QList<QString> * (*CuteQSGContextFactoryInterfaceCall4)(const void *, int *);
 class CuteQSGContextFactoryInterface : public QSGContextFactoryInterface {
 public:
   using QSGContextFactoryInterface::QSGContextFactoryInterface;
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK26QSGContextFactoryInterface6createERK7QString")) {
@@ -39,6 +40,10 @@ public:
       taken[3] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZNK17QFactoryInterface4keysEv")) {
+      taken[4] = call;
+      return true;
+    }
     return false;
   }
 
@@ -46,24 +51,24 @@ public:
   //      const
   QSGContext *create(const QString &key) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGContextFactoryInterfaceCall0 call = reinterpret_cast<CuteQSGContextFactoryInterfaceCall0>(taken[0]);
-      void * given = call(this, &key, &handled);
-      if (handled) return static_cast<QSGContext *>(given);
+      int cuteHandled = 0;
+      CuteQSGContextFactoryInterfaceCall0 cuteCall = reinterpret_cast<CuteQSGContextFactoryInterfaceCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &key, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGContext *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  Flags QSGContextFactoryInterface::flags(const QString &key) const
   QSGContextFactoryInterface::Flags flags(
       const QString &key) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGContextFactoryInterfaceCall1 call = reinterpret_cast<CuteQSGContextFactoryInterfaceCall1>(taken[1]);
-      int given = call(this, &key, &handled);
-      if (handled) return QFlags<QSGContextFactoryInterface::Flag>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQSGContextFactoryInterfaceCall1 cuteCall = reinterpret_cast<CuteQSGContextFactoryInterfaceCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &key, &cuteHandled);
+      if (cuteHandled) return QFlags<QSGContextFactoryInterface::Flag>::fromInt(cuteGiven);
     }
-    return {};
+    return QSGContextFactoryInterface::Flags();
   }
 
   //  QQuickTextureFactory
@@ -72,23 +77,34 @@ public:
   QQuickTextureFactory *createTextureFactoryFromImage(
       const QImage &image) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSGContextFactoryInterfaceCall2 call = reinterpret_cast<CuteQSGContextFactoryInterfaceCall2>(taken[2]);
-      void * given = call(this, &image, &handled);
-      if (handled) return static_cast<QQuickTextureFactory *>(given);
+      int cuteHandled = 0;
+      CuteQSGContextFactoryInterfaceCall2 cuteCall = reinterpret_cast<CuteQSGContextFactoryInterfaceCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &image, &cuteHandled);
+      if (cuteHandled) return static_cast<QQuickTextureFactory *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QSGRenderLoop *QSGContextFactoryInterface::createWindowManager()
   QSGRenderLoop *createWindowManager() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSGContextFactoryInterfaceCall3 call = reinterpret_cast<CuteQSGContextFactoryInterfaceCall3>(taken[3]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSGRenderLoop *>(given);
+      int cuteHandled = 0;
+      CuteQSGContextFactoryInterfaceCall3 cuteCall = reinterpret_cast<CuteQSGContextFactoryInterfaceCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGRenderLoop *>(cuteGiven);
     }
-    return {};
+    return nullptr;
+  }
+
+  //  QStringList QFactoryInterface::keys() const
+  QStringList keys() const override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQSGContextFactoryInterfaceCall4 cuteCall = reinterpret_cast<CuteQSGContextFactoryInterfaceCall4>(taken[4]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QStringList();
   }
 };
 
@@ -133,4 +149,14 @@ bool ritual_take_QSGContextFactoryInterface(
     const char *key,
     void *call) {
   return static_cast<CuteQSGContextFactoryInterface *>(self)->take(key, call);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSGContextFactoryInterface::QSGContextFactoryInterface()
+extern "C" Q_DECL_EXPORT
+QSGContextFactoryInterface *ritual_ZN26QSGContextFactoryInterfaceC1Ev() {
+  return new CuteQSGContextFactoryInterface();
 }

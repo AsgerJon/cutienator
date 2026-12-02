@@ -23,6 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -50,27 +51,20 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQsbCollection that has a ritual and that Python can
-  call so far, 4 names in all: 'addEntry', 'extractEntry', 'readEndHeader',
-  'writeEndHeader'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  call so far, 5 names in all: 'availableEntries', 'addEntry',
+  'extractEntry', 'readEndHeader', 'writeEndHeader'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQsbCollection::~QQsbCollection()': the destructor: Python never
     removes a C++ QQsbCollection.
-  - Qt's 'EntryMap QQsbCollection::availableEntries() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void QQsbCollection::writeEndHeader(QIODevice *device, const
-    EntryMap &entries)': names 'QQsbCollection::EntryMap', which has no cute
-    class yet.
 
   What has no ritual
   ------------------
 
-  2 of the 10 functions Qt declares: 1 a template; 1 the class is abstract,
-  so C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  1 of the 10 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -84,8 +78,8 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQsbCollection.
   - Each name of Qt's QQsbCollection that has no cute function yet,
-    '__init__', 'availableEntries', 'toFeatureSet', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'toFeatureSet', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QQsbCollection, each a class in here as in
@@ -386,6 +380,18 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QSet<QQsbCollection::Entry>': the set of QQsbCollection::Entry,
+  #  which 'QSet[Entry]' gives. It is made here, so that there is one as soon
+  #  as there can be a QQsbCollection::Entry.
+  QSet.createKind(
+      Entry, 'value',
+      make='ritual_qset_make_QQsbCollection__Entry',
+      add='ritual_qset_add_QQsbCollection__Entry',
+      size='ritual_qset_size_QQsbCollection__Entry',
+      at='ritual_qset_at_QQsbCollection__Entry',
+      drop='ritual_qset_drop_QQsbCollection__Entry',
+  )
+
   class EntryDesc(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QQsbCollection::EntryDesc: a plain Python object
@@ -681,26 +687,21 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQsbCollection'
 
-  #  A C++ QQsbCollection Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QQsbCollection Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQsbCollection'
-
-  #  The functions Qt calls itself that QQsbCollection is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'availableEntries': (
-          'EntryMap QQsbCollection::availableEntries() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QQsbCollection is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'availableEntries': (
+          ('_ZNK14QQsbCollection16availableEntriesEv',
+           ('address', 'list', 'QSet|QtQuick3DUtils:QQsbCollection.Entry'),
+           ()),
+      ),
       'addEntry': (
           ('_ZN14QQsbCollection8addEntryERK10QByteArrayRKNS_9EntryDescE',
            ('address', 'value', 'QtQuick3DUtils:QQsbCollection.Entry'),
@@ -733,6 +734,24 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
+  def availableEntries(self) -> QSet[Entry]:
+    """
+    Qt's 'EntryMap QQsbCollection::availableEntries() const', an abstract
+    method: a class built on QQsbCollection writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqsbcollection.html#availableEntries
+
+    Returns
+    -------
+
+    QSet[Entry]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -749,18 +768,18 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QQsbCollection::QQsbCollection()': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QQsbCollection::QQsbCollection()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqsbcollection.html#QQsbCollection
     """
-    raise NotImplementedError(
-        "'QQsbCollection.__init__' has no cute function yet. Qt's "
-        "'QQsbCollection::QQsbCollection()': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  QQsbCollection::QQsbCollection()
+    self._noteCreation(QQsbCollection, lambda: Rituals.call(
+        'ritual_ZN14QQsbCollectionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -947,16 +966,38 @@ class QQsbCollection(CuteMixin, metaclass=MetaCute):
         self._addressOf(ds), startPos, version, magic,
     )
 
-  @staticmethod
-  def availableEntries(*__, **_) -> Never:
+  @overload(QIODevice, QSet[Entry])
+  @overload(NoneType, QSet[Entry])
+  def writeEndHeader(
+      self,
+      device: Optional[QIODevice],
+      entries: QSet[Entry],
+  ) -> None:
     """
-    Qt's 'EntryMap QQsbCollection::availableEntries() const': gives a type
-    Python has no way to take yet.
+    Calls Qt's 'void QQsbCollection::writeEndHeader(QIODevice *device, const
+    EntryMap &entries)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqsbcollection.html#writeEndHeader
+
+    Parameters
+    ----------
+
+    device : Optional[QIODevice]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    entries : QSet[Entry]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
     """
-    raise NotImplementedError(
-        "'QQsbCollection.availableEntries' has no cute function yet. Qt's "
-        "'EntryMap QQsbCollection::availableEntries() const': gives a type "
-        "Python has no way to take yet.")
+    #  void QQsbCollection::writeEndHeader(QIODevice *device, const EntryMap
+    #      &entries)
+    self.uglySide.call(
+        'ritual_ZN14QQsbCollection14writeEndHeaderEP9QIODeviceRK4QSetINS_5E'
+        'ntryEE',
+        self._addressOf(device), self._valueOf(entries),
+    )
 
   @staticmethod
   def toFeatureSet(*__, **_) -> Never:

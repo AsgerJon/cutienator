@@ -107,110 +107,111 @@ typedef void (*CuteQQuickGraphsBarsCall44)(const void *, QAbstract3DSeries *, in
 typedef void (*CuteQQuickGraphsBarsCall45)(const void *, QAbstract3DSeries *, int *);
 typedef void (*CuteQQuickGraphsBarsCall46)(const void *, QAbstract3DAxis *, int *);
 typedef void (*CuteQQuickGraphsBarsCall47)(const void *, QAbstract3DAxis *, int *);
-typedef void (*CuteQQuickGraphsBarsCall48)(const void *, int, int *);
-typedef int (*CuteQQuickGraphsBarsCall49)(const void *, int *);
-typedef void (*CuteQQuickGraphsBarsCall50)(const void *, int, int *);
-typedef int (*CuteQQuickGraphsBarsCall51)(const void *, int *);
+typedef const QList<QAbstract3DAxis *> * (*CuteQQuickGraphsBarsCall48)(const void *, int *);
+typedef void (*CuteQQuickGraphsBarsCall49)(const void *, int, int *);
+typedef int (*CuteQQuickGraphsBarsCall50)(const void *, int *);
+typedef void (*CuteQQuickGraphsBarsCall51)(const void *, int, int *);
 typedef int (*CuteQQuickGraphsBarsCall52)(const void *, int *);
-typedef void (*CuteQQuickGraphsBarsCall53)(const void *, int, int *);
-typedef int (*CuteQQuickGraphsBarsCall54)(const void *, int *);
+typedef int (*CuteQQuickGraphsBarsCall53)(const void *, int *);
+typedef void (*CuteQQuickGraphsBarsCall54)(const void *, int, int *);
 typedef int (*CuteQQuickGraphsBarsCall55)(const void *, int *);
-typedef void (*CuteQQuickGraphsBarsCall56)(const void *, int, int *);
-typedef int (*CuteQQuickGraphsBarsCall57)(const void *, int *);
-typedef bool (*CuteQQuickGraphsBarsCall58)(const void *, QAbstract3DSeries *, int *);
-typedef qsizetype (*CuteQQuickGraphsBarsCall59)(const void *, QCustom3DItem *, int *);
-typedef void (*CuteQQuickGraphsBarsCall60)(const void *, int *);
-typedef void (*CuteQQuickGraphsBarsCall61)(const void *, QCustom3DItem *, int *);
-typedef void (*CuteQQuickGraphsBarsCall62)(const void *, const QVector3D *, int *);
-typedef void (*CuteQQuickGraphsBarsCall63)(const void *, QCustom3DItem *, int *);
-typedef int (*CuteQQuickGraphsBarsCall64)(const void *, int *);
-typedef void * (*CuteQQuickGraphsBarsCall65)(const void *, int *);
-typedef qsizetype (*CuteQQuickGraphsBarsCall66)(const void *, int *);
-typedef void * (*CuteQQuickGraphsBarsCall67)(const void *, int *);
-typedef void (*CuteQQuickGraphsBarsCall68)(const void *, const QRectF *, const QRectF *, int *);
+typedef int (*CuteQQuickGraphsBarsCall56)(const void *, int *);
+typedef void (*CuteQQuickGraphsBarsCall57)(const void *, int, int *);
+typedef int (*CuteQQuickGraphsBarsCall58)(const void *, int *);
+typedef bool (*CuteQQuickGraphsBarsCall59)(const void *, QAbstract3DSeries *, int *);
+typedef qsizetype (*CuteQQuickGraphsBarsCall60)(const void *, QCustom3DItem *, int *);
+typedef void (*CuteQQuickGraphsBarsCall61)(const void *, int *);
+typedef void (*CuteQQuickGraphsBarsCall62)(const void *, QCustom3DItem *, int *);
+typedef void (*CuteQQuickGraphsBarsCall63)(const void *, const QVector3D *, int *);
+typedef void (*CuteQQuickGraphsBarsCall64)(const void *, QCustom3DItem *, int *);
+typedef int (*CuteQQuickGraphsBarsCall65)(const void *, int *);
+typedef void * (*CuteQQuickGraphsBarsCall66)(const void *, int *);
+typedef qsizetype (*CuteQQuickGraphsBarsCall67)(const void *, int *);
+typedef void * (*CuteQQuickGraphsBarsCall68)(const void *, int *);
+typedef void (*CuteQQuickGraphsBarsCall69)(const void *, const QRectF *, const QRectF *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickGraphsBarsCall69)(const void *, QEvent *, int *);
+typedef bool (*CuteQQuickGraphsBarsCall70)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickGraphsBarsCall70)(const void *, int *);
-typedef void (*CuteQQuickGraphsBarsCall71)(const void *, int, const QQuickItem::ItemChangeData *, int *);
-typedef void (*CuteQQuickGraphsBarsCall72)(const void *, int *);
-typedef void (*CuteQQuickGraphsBarsCall73)(const void *, int, int *);
+typedef void (*CuteQQuickGraphsBarsCall71)(const void *, int *);
+typedef void (*CuteQQuickGraphsBarsCall72)(const void *, int, const QQuickItem::ItemChangeData *, int *);
+typedef void (*CuteQQuickGraphsBarsCall73)(const void *, int *);
 typedef void (*CuteQQuickGraphsBarsCall74)(const void *, int, int *);
 typedef void (*CuteQQuickGraphsBarsCall75)(const void *, int, int *);
 typedef void (*CuteQQuickGraphsBarsCall76)(const void *, int, int *);
-typedef void (*CuteQQuickGraphsBarsCall77)(const void *, QKeyEvent *, int *);
-typedef void (*CuteQQuickGraphsBarsCall78)(const void *, int *);
+typedef void (*CuteQQuickGraphsBarsCall77)(const void *, int, int *);
+typedef void (*CuteQQuickGraphsBarsCall78)(const void *, QKeyEvent *, int *);
 typedef void (*CuteQQuickGraphsBarsCall79)(const void *, int *);
 typedef void (*CuteQQuickGraphsBarsCall80)(const void *, int *);
-typedef void (*CuteQQuickGraphsBarsCall81)(const void *, int, int *);
-typedef void (*CuteQQuickGraphsBarsCall82)(const void *, int *);
+typedef void (*CuteQQuickGraphsBarsCall81)(const void *, int *);
+typedef void (*CuteQQuickGraphsBarsCall82)(const void *, int, int *);
 typedef void (*CuteQQuickGraphsBarsCall83)(const void *, int *);
-typedef bool (*CuteQQuickGraphsBarsCall84)(const void *, int *);
-typedef void * (*CuteQQuickGraphsBarsCall85)(const void *, int *);
-typedef void (*CuteQQuickGraphsBarsCall86)(const void *, int *);
-typedef void * (*CuteQQuickGraphsBarsCall87)(const void *, QSGNode *, QQuickItem::UpdatePaintNodeData *, int *);
-typedef const QRectF * (*CuteQQuickGraphsBarsCall88)(const void *, int *);
+typedef void (*CuteQQuickGraphsBarsCall84)(const void *, int *);
+typedef bool (*CuteQQuickGraphsBarsCall85)(const void *, int *);
+typedef void * (*CuteQQuickGraphsBarsCall86)(const void *, int *);
+typedef void (*CuteQQuickGraphsBarsCall87)(const void *, int *);
+typedef void * (*CuteQQuickGraphsBarsCall88)(const void *, QSGNode *, QQuickItem::UpdatePaintNodeData *, int *);
 typedef const QRectF * (*CuteQQuickGraphsBarsCall89)(const void *, int *);
-typedef bool (*CuteQQuickGraphsBarsCall90)(const void *, const QPointF *, int *);
+typedef const QRectF * (*CuteQQuickGraphsBarsCall90)(const void *, int *);
+typedef bool (*CuteQQuickGraphsBarsCall91)(const void *, const QPointF *, int *);
 #if QT_CONFIG(im)
-typedef const QVariant * (*CuteQQuickGraphsBarsCall91)(const void *, int, int *);
+typedef const QVariant * (*CuteQQuickGraphsBarsCall92)(const void *, int, int *);
 #endif  // QT_CONFIG(im)
-typedef void (*CuteQQuickGraphsBarsCall92)(const void *, int *);
-typedef void (*CuteQQuickGraphsBarsCall93)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQQuickGraphsBarsCall93)(const void *, int *);
+typedef void (*CuteQQuickGraphsBarsCall94)(const void *, QKeyEvent *, int *);
 #if QT_CONFIG(im)
-typedef void (*CuteQQuickGraphsBarsCall94)(const void *, QInputMethodEvent *, int *);
+typedef void (*CuteQQuickGraphsBarsCall95)(const void *, QInputMethodEvent *, int *);
 #endif  // QT_CONFIG(im)
-typedef void (*CuteQQuickGraphsBarsCall95)(const void *, QFocusEvent *, int *);
 typedef void (*CuteQQuickGraphsBarsCall96)(const void *, QFocusEvent *, int *);
-typedef void (*CuteQQuickGraphsBarsCall97)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQQuickGraphsBarsCall97)(const void *, QFocusEvent *, int *);
 typedef void (*CuteQQuickGraphsBarsCall98)(const void *, QMouseEvent *, int *);
 typedef void (*CuteQQuickGraphsBarsCall99)(const void *, QMouseEvent *, int *);
 typedef void (*CuteQQuickGraphsBarsCall100)(const void *, QMouseEvent *, int *);
-typedef void (*CuteQQuickGraphsBarsCall101)(const void *, int *);
+typedef void (*CuteQQuickGraphsBarsCall101)(const void *, QMouseEvent *, int *);
 typedef void (*CuteQQuickGraphsBarsCall102)(const void *, int *);
+typedef void (*CuteQQuickGraphsBarsCall103)(const void *, int *);
 #if QT_CONFIG(wheelevent)
-typedef void (*CuteQQuickGraphsBarsCall103)(const void *, QWheelEvent *, int *);
+typedef void (*CuteQQuickGraphsBarsCall104)(const void *, QWheelEvent *, int *);
 #endif  // QT_CONFIG(wheelevent)
-typedef void (*CuteQQuickGraphsBarsCall104)(const void *, QTouchEvent *, int *);
-typedef void (*CuteQQuickGraphsBarsCall105)(const void *, QHoverEvent *, int *);
+typedef void (*CuteQQuickGraphsBarsCall105)(const void *, QTouchEvent *, int *);
 typedef void (*CuteQQuickGraphsBarsCall106)(const void *, QHoverEvent *, int *);
 typedef void (*CuteQQuickGraphsBarsCall107)(const void *, QHoverEvent *, int *);
+typedef void (*CuteQQuickGraphsBarsCall108)(const void *, QHoverEvent *, int *);
 #if QT_CONFIG(quick_draganddrop)
-typedef void (*CuteQQuickGraphsBarsCall108)(const void *, QDragEnterEvent *, int *);
+typedef void (*CuteQQuickGraphsBarsCall109)(const void *, QDragEnterEvent *, int *);
 #endif  // QT_CONFIG(quick_draganddrop)
 #if QT_CONFIG(quick_draganddrop)
-typedef void (*CuteQQuickGraphsBarsCall109)(const void *, QDragMoveEvent *, int *);
+typedef void (*CuteQQuickGraphsBarsCall110)(const void *, QDragMoveEvent *, int *);
 #endif  // QT_CONFIG(quick_draganddrop)
 #if QT_CONFIG(quick_draganddrop)
-typedef void (*CuteQQuickGraphsBarsCall110)(const void *, QDragLeaveEvent *, int *);
+typedef void (*CuteQQuickGraphsBarsCall111)(const void *, QDragLeaveEvent *, int *);
 #endif  // QT_CONFIG(quick_draganddrop)
 #if QT_CONFIG(quick_draganddrop)
-typedef void (*CuteQQuickGraphsBarsCall111)(const void *, QDropEvent *, int *);
+typedef void (*CuteQQuickGraphsBarsCall112)(const void *, QDropEvent *, int *);
 #endif  // QT_CONFIG(quick_draganddrop)
-typedef bool (*CuteQQuickGraphsBarsCall112)(const void *, QQuickItem *, QEvent *, int *);
-typedef void (*CuteQQuickGraphsBarsCall113)(const void *, int *);
+typedef bool (*CuteQQuickGraphsBarsCall113)(const void *, QQuickItem *, QEvent *, int *);
+typedef void (*CuteQQuickGraphsBarsCall114)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickGraphsBarsCall114)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQQuickGraphsBarsCall115)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickGraphsBarsCall115)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQQuickGraphsBarsCall116)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickGraphsBarsCall116)(const void *, QChildEvent *, int *);
+typedef void (*CuteQQuickGraphsBarsCall117)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickGraphsBarsCall117)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickGraphsBarsCall118)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQuickGraphsBarsCall118)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQuickGraphsBarsCall119)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQuickGraphsBarsCall120)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQQuickGraphsBars : public QQuickGraphsBars {
 public:
   using QQuickGraphsBars::QQuickGraphsBars;
-  void *taken[120] = {};
+  void *taken[121] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN16QQuickGraphsItem14clearSelectionEv")) {
@@ -405,319 +406,323 @@ public:
       taken[47] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem16setRenderingModeEN10QtGraphs3D13RenderingModeE")) {
+    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem4axesEv")) {
       taken[48] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem13renderingModeEv")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem16setRenderingModeEN10QtGraphs3D13RenderingModeE")) {
       taken[49] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem24setTransparencyTechniqueEN10QtGraphs3D21TransparencyTechniqueE")) {
+    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem13renderingModeEv")) {
       taken[50] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem21transparencyTechniqueEv")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem24setTransparencyTechniqueEN10QtGraphs3D21TransparencyTechniqueE")) {
       taken[51] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem13selectionModeEv")) {
+    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem21transparencyTechniqueEv")) {
       taken[52] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem16setShadowQualityEN10QtGraphs3D13ShadowQualityE")) {
+    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem13selectionModeEv")) {
       taken[53] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem13shadowQualityEv")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem16setShadowQualityEN10QtGraphs3D13ShadowQualityE")) {
       taken[54] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem15selectedElementEv")) {
+    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem13shadowQualityEv")) {
       taken[55] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem14setMsaaSamplesEi")) {
+    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem15selectedElementEv")) {
       taken[56] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem11msaaSamplesEv")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem14setMsaaSamplesEi")) {
       taken[57] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem9hasSeriesEP17QAbstract3DSeries")) {
+    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem11msaaSamplesEv")) {
       taken[58] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem13addCustomItemEP13QCustom3DItem")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem9hasSeriesEP17QAbstract3DSeries")) {
       taken[59] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem17removeCustomItemsEv")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem13addCustomItemEP13QCustom3DItem")) {
       taken[60] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem16removeCustomItemEP13QCustom3DItem")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem17removeCustomItemsEv")) {
       taken[61] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem18removeCustomItemAtE9QVector3D")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem16removeCustomItemEP13QCustom3DItem")) {
       taken[62] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem17releaseCustomItemEP13QCustom3DItem")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem18removeCustomItemAtE9QVector3D")) {
       taken[63] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem18selectedLabelIndexEv")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem17releaseCustomItemEP13QCustom3DItem")) {
       taken[64] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem12selectedAxisEv")) {
+    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem18selectedLabelIndexEv")) {
       taken[65] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem23selectedCustomItemIndexEv")) {
+    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem12selectedAxisEv")) {
       taken[66] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem18selectedCustomItemEv")) {
+    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem23selectedCustomItemIndexEv")) {
       taken[67] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem14geometryChangeERK6QRectFS2_")) {
+    if (!std::strcmp(key, "_ZNK16QQuickGraphsItem18selectedCustomItemEv")) {
       taken[68] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem14geometryChangeERK6QRectFS2_")) {
+      taken[69] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[69] = call;
+      taken[70] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN16QQuickGraphsItem19handleWindowChangedEv")) {
-      taken[70] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN10QQuickItem10itemChangeENS_10ItemChangeERKNS_14ItemChangeDataE")) {
       taken[71] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem22updateWindowParametersEv")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem10itemChangeENS_10ItemChangeERKNS_14ItemChangeDataE")) {
       taken[72] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem25handleSelectionModeChangeE6QFlagsIN10QtGraphs3D13SelectionFlagEE")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem22updateWindowParametersEv")) {
       taken[73] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem25handleShadowQualityChangeEN10QtGraphs3D13ShadowQualityE")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem25handleSelectionModeChangeE6QFlagsIN10QtGraphs3D13SelectionFlagEE")) {
       taken[74] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem27handleSelectedElementChangeEN10QtGraphs3D11ElementTypeE")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem25handleShadowQualityChangeEN10QtGraphs3D13ShadowQualityE")) {
       taken[75] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem28handleOptimizationHintChangeEN10QtGraphs3D16OptimizationHintE")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem27handleSelectedElementChangeEN10QtGraphs3D11ElementTypeE")) {
       taken[76] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem13keyPressEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem28handleOptimizationHintChangeEN10QtGraphs3D16OptimizationHintE")) {
       taken[77] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem21handleThemeTypeChangeEv")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem13keyPressEventEP9QKeyEvent")) {
       taken[78] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem23handleParentWidthChangeEv")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem21handleThemeTypeChangeEv")) {
       taken[79] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem24handleParentHeightChangeEv")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem23handleParentWidthChangeEv")) {
       taken[80] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem19updateShadowQualityEN10QtGraphs3D13ShadowQualityE")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem24handleParentHeightChangeEv")) {
       taken[81] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem26updateSingleHighlightColorEv")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem19updateShadowQualityEN10QtGraphs3D13ShadowQualityE")) {
       taken[82] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQuickGraphsItem31startRecordingRemovesAndInsertsEv")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem26updateSingleHighlightColorEv")) {
       taken[83] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QQuickItem17isTextureProviderEv")) {
+    if (!std::strcmp(key, "_ZN16QQuickGraphsItem31startRecordingRemovesAndInsertsEv")) {
       taken[84] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QQuickItem15textureProviderEv")) {
+    if (!std::strcmp(key, "_ZNK10QQuickItem17isTextureProviderEv")) {
       taken[85] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem16releaseResourcesEv")) {
+    if (!std::strcmp(key, "_ZNK10QQuickItem15textureProviderEv")) {
       taken[86] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem15updatePaintNodeEP7QSGNodePNS_19UpdatePaintNodeDataE")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem16releaseResourcesEv")) {
       taken[87] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QQuickItem12boundingRectEv")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem15updatePaintNodeEP7QSGNodePNS_19UpdatePaintNodeDataE")) {
       taken[88] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QQuickItem8clipRectEv")) {
+    if (!std::strcmp(key, "_ZNK10QQuickItem12boundingRectEv")) {
       taken[89] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QQuickItem8containsERK7QPointF")) {
+    if (!std::strcmp(key, "_ZNK10QQuickItem8clipRectEv")) {
       taken[90] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK10QQuickItem8containsERK7QPointF")) {
+      taken[91] = call;
       return true;
     }
 #if QT_CONFIG(im)
     if (!std::strcmp(key, "_ZNK10QQuickItem16inputMethodQueryEN2Qt16InputMethodQueryE")) {
-      taken[91] = call;
+      taken[92] = call;
       return true;
     }
 #endif  // QT_CONFIG(im)
     if (!std::strcmp(key, "_ZN16QQmlParserStatus10classBeginEv")) {
-      taken[92] = call;
+      taken[93] = call;
       return true;
     }
     if (!std::strcmp(key, "_ZN10QQuickItem15keyReleaseEventEP9QKeyEvent")) {
-      taken[93] = call;
+      taken[94] = call;
       return true;
     }
 #if QT_CONFIG(im)
     if (!std::strcmp(key, "_ZN10QQuickItem16inputMethodEventEP17QInputMethodEvent")) {
-      taken[94] = call;
+      taken[95] = call;
       return true;
     }
 #endif  // QT_CONFIG(im)
     if (!std::strcmp(key, "_ZN10QQuickItem12focusInEventEP11QFocusEvent")) {
-      taken[95] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN10QQuickItem13focusOutEventEP11QFocusEvent")) {
       taken[96] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem15mousePressEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem13focusOutEventEP11QFocusEvent")) {
       taken[97] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem14mouseMoveEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem15mousePressEventEP11QMouseEvent")) {
       taken[98] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem17mouseReleaseEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem14mouseMoveEventEP11QMouseEvent")) {
       taken[99] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem21mouseDoubleClickEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem17mouseReleaseEventEP11QMouseEvent")) {
       taken[100] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem16mouseUngrabEventEv")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem21mouseDoubleClickEventEP11QMouseEvent")) {
       taken[101] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem16touchUngrabEventEv")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem16mouseUngrabEventEv")) {
       taken[102] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem16touchUngrabEventEv")) {
+      taken[103] = call;
       return true;
     }
 #if QT_CONFIG(wheelevent)
     if (!std::strcmp(key, "_ZN10QQuickItem10wheelEventEP11QWheelEvent")) {
-      taken[103] = call;
+      taken[104] = call;
       return true;
     }
 #endif  // QT_CONFIG(wheelevent)
     if (!std::strcmp(key, "_ZN10QQuickItem10touchEventEP11QTouchEvent")) {
-      taken[104] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN10QQuickItem15hoverEnterEventEP11QHoverEvent")) {
       taken[105] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem14hoverMoveEventEP11QHoverEvent")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem15hoverEnterEventEP11QHoverEvent")) {
       taken[106] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem15hoverLeaveEventEP11QHoverEvent")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem14hoverMoveEventEP11QHoverEvent")) {
       taken[107] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem15hoverLeaveEventEP11QHoverEvent")) {
+      taken[108] = call;
       return true;
     }
 #if QT_CONFIG(quick_draganddrop)
     if (!std::strcmp(key, "_ZN10QQuickItem14dragEnterEventEP15QDragEnterEvent")) {
-      taken[108] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(quick_draganddrop)
-#if QT_CONFIG(quick_draganddrop)
-    if (!std::strcmp(key, "_ZN10QQuickItem13dragMoveEventEP14QDragMoveEvent")) {
       taken[109] = call;
       return true;
     }
 #endif  // QT_CONFIG(quick_draganddrop)
 #if QT_CONFIG(quick_draganddrop)
-    if (!std::strcmp(key, "_ZN10QQuickItem14dragLeaveEventEP15QDragLeaveEvent")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem13dragMoveEventEP14QDragMoveEvent")) {
       taken[110] = call;
       return true;
     }
 #endif  // QT_CONFIG(quick_draganddrop)
 #if QT_CONFIG(quick_draganddrop)
-    if (!std::strcmp(key, "_ZN10QQuickItem9dropEventEP10QDropEvent")) {
+    if (!std::strcmp(key, "_ZN10QQuickItem14dragLeaveEventEP15QDragLeaveEvent")) {
       taken[111] = call;
       return true;
     }
 #endif  // QT_CONFIG(quick_draganddrop)
-    if (!std::strcmp(key, "_ZN10QQuickItem21childMouseEventFilterEPS_P6QEvent")) {
+#if QT_CONFIG(quick_draganddrop)
+    if (!std::strcmp(key, "_ZN10QQuickItem9dropEventEP10QDropEvent")) {
       taken[112] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QQuickItem12updatePolishEv")) {
+#endif  // QT_CONFIG(quick_draganddrop)
+    if (!std::strcmp(key, "_ZN10QQuickItem21childMouseEventFilterEPS_P6QEvent")) {
       taken[113] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QQuickItem12updatePolishEv")) {
+      taken[114] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[114] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[115] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[116] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[117] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[118] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[119] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[120] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -727,10 +732,10 @@ public:
   //  void QQuickGraphsBars::clearSelection()
   void clearSelection() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall0 call = reinterpret_cast<CuteQQuickGraphsBarsCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall0 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::clearSelection();
   }
@@ -739,10 +744,10 @@ public:
   //      mode)
   void setSelectionMode(QtGraphs3D::SelectionFlags mode) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall1 call = reinterpret_cast<CuteQQuickGraphsBarsCall1>(taken[1]);
-      call(this, static_cast<int>(mode.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall1 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall1>(taken[1]);
+      cuteCall(this, static_cast<int>(mode.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::setSelectionMode(mode);
   }
@@ -753,10 +758,10 @@ public:
       QAbstract3DAxis::AxisOrientation orientation,
       bool autoAdjust) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall2 call = reinterpret_cast<CuteQQuickGraphsBarsCall2>(taken[2]);
-      call(this, static_cast<int>(orientation), autoAdjust, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall2 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall2>(taken[2]);
+      cuteCall(this, static_cast<int>(orientation), autoAdjust, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::handleAxisAutoAdjustRangeChangedInOrientation(orientation, autoAdjust);
   }
@@ -765,10 +770,10 @@ public:
   //      *sender)
   void handleSeriesVisibilityChangedBySender(QObject *sender) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall3 call = reinterpret_cast<CuteQQuickGraphsBarsCall3>(taken[3]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall3 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall3>(taken[3]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::handleSeriesVisibilityChangedBySender(sender);
   }
@@ -779,10 +784,10 @@ public:
       bool visible,
       QObject *sender) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall4 call = reinterpret_cast<CuteQQuickGraphsBarsCall4>(taken[4]);
-      call(this, visible, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall4 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall4>(taken[4]);
+      cuteCall(this, visible, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::handleItemLabelVisibleChangedBySender(visible, sender);
   }
@@ -791,10 +796,10 @@ public:
   //      *sender)
   void handleAxisRangeChangedBySender(QObject *sender) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall5 call = reinterpret_cast<CuteQQuickGraphsBarsCall5>(taken[5]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall5 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall5>(taken[5]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::handleAxisRangeChangedBySender(sender);
   }
@@ -802,10 +807,10 @@ public:
   //  void QQuickGraphsBars::adjustAxisRanges()
   void adjustAxisRanges() override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall6 call = reinterpret_cast<CuteQQuickGraphsBarsCall6>(taken[6]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall6 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall6>(taken[6]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::adjustAxisRanges();
   }
@@ -813,10 +818,10 @@ public:
   //  void QQuickGraphsBars::handleLightingModeChanged()
   void handleLightingModeChanged() override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall7 call = reinterpret_cast<CuteQQuickGraphsBarsCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall7 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall7>(taken[7]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::handleLightingModeChanged();
   }
@@ -824,10 +829,10 @@ public:
   //  void QQuickGraphsBars::handleMultiAxisChanged(QAbstract3DAxis *axis)
   void handleMultiAxisChanged(QAbstract3DAxis *axis) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall8 call = reinterpret_cast<CuteQQuickGraphsBarsCall8>(taken[8]);
-      call(this, axis, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall8 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall8>(taken[8]);
+      cuteCall(this, axis, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::handleMultiAxisChanged(axis);
   }
@@ -835,10 +840,10 @@ public:
   //  void QQuickGraphsBars::componentComplete()
   void componentComplete() override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall9 call = reinterpret_cast<CuteQQuickGraphsBarsCall9>(taken[9]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall9 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall9>(taken[9]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::componentComplete();
   }
@@ -846,10 +851,10 @@ public:
   //  void QQuickGraphsBars::synchData()
   void synchData() override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall10 call = reinterpret_cast<CuteQQuickGraphsBarsCall10>(taken[10]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall10 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall10>(taken[10]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::synchData();
   }
@@ -857,10 +862,10 @@ public:
   //  void QQuickGraphsBars::updateGraph()
   void updateGraph() override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall11 call = reinterpret_cast<CuteQQuickGraphsBarsCall11>(taken[11]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall11 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall11>(taken[11]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::updateGraph();
   }
@@ -868,10 +873,10 @@ public:
   //  void QQuickGraphsBars::updateAxisRange(float min, float max)
   void updateAxisRange(float min, float max) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall12 call = reinterpret_cast<CuteQQuickGraphsBarsCall12>(taken[12]);
-      call(this, min, max, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall12 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall12>(taken[12]);
+      cuteCall(this, min, max, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::updateAxisRange(min, max);
   }
@@ -879,10 +884,10 @@ public:
   //  void QQuickGraphsBars::updateAxisReversed(bool enable)
   void updateAxisReversed(bool enable) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall13 call = reinterpret_cast<CuteQQuickGraphsBarsCall13>(taken[13]);
-      call(this, enable, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall13 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall13>(taken[13]);
+      cuteCall(this, enable, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::updateAxisReversed(enable);
   }
@@ -890,10 +895,10 @@ public:
   //  void QQuickGraphsBars::updateLightStrength()
   void updateLightStrength() override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall14 call = reinterpret_cast<CuteQQuickGraphsBarsCall14>(taken[14]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall14 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall14>(taken[14]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::updateLightStrength();
   }
@@ -901,10 +906,10 @@ public:
   //  void QQuickGraphsBars::calculateSceneScalingFactors()
   void calculateSceneScalingFactors() override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall15 call = reinterpret_cast<CuteQQuickGraphsBarsCall15>(taken[15]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall15 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall15>(taken[15]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::calculateSceneScalingFactors();
   }
@@ -917,10 +922,10 @@ public:
       QVector3D labelPosition,
       int index) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall16 call = reinterpret_cast<CuteQQuickGraphsBarsCall16>(taken[16]);
-      const QVector3D * given = call(this, axis, &labelPosition, index, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall16 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall16>(taken[16]);
+      const QVector3D * cuteGiven = cuteCall(this, axis, &labelPosition, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQuickGraphsBars::calculateCategoryLabelPosition(axis, labelPosition, index);
   }
@@ -932,10 +937,10 @@ public:
       QAbstract3DAxis *axis,
       int index) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall17 call = reinterpret_cast<CuteQQuickGraphsBarsCall17>(taken[17]);
-      float given = call(this, axis, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall17 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall17>(taken[17]);
+      float cuteGiven = cuteCall(this, axis, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickGraphsBars::calculateCategoryGridLinePosition(axis, index);
   }
@@ -943,10 +948,10 @@ public:
   //  void QQuickGraphsBars::createSliceView()
   void createSliceView() override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall18 call = reinterpret_cast<CuteQQuickGraphsBarsCall18>(taken[18]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall18 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall18>(taken[18]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::createSliceView();
   }
@@ -954,10 +959,10 @@ public:
   //  void QQuickGraphsBars::toggleSliceGraph()
   void toggleSliceGraph() override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall19 call = reinterpret_cast<CuteQQuickGraphsBarsCall19>(taken[19]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall19 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall19>(taken[19]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::toggleSliceGraph();
   }
@@ -968,10 +973,10 @@ public:
       QQuick3DRepeater *repeater,
       QColor axisLabelColor) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall20 call = reinterpret_cast<CuteQQuickGraphsBarsCall20>(taken[20]);
-      call(this, repeater, &axisLabelColor, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall20 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall20>(taken[20]);
+      cuteCall(this, repeater, &axisLabelColor, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::handleLabelCountChanged(repeater, axisLabelColor);
   }
@@ -980,10 +985,10 @@ public:
   //      mode)
   void updateSelectionMode(QtGraphs3D::SelectionFlags mode) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall21 call = reinterpret_cast<CuteQQuickGraphsBarsCall21>(taken[21]);
-      call(this, static_cast<int>(mode.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall21 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall21>(taken[21]);
+      cuteCall(this, static_cast<int>(mode.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::updateSelectionMode(mode);
   }
@@ -991,10 +996,10 @@ public:
   //  bool QQuickGraphsBars::doPicking(QPointF position)
   bool doPicking(QPointF position) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall22 call = reinterpret_cast<CuteQQuickGraphsBarsCall22>(taken[22]);
-      bool given = call(this, &position, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall22 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall22>(taken[22]);
+      bool cuteGiven = cuteCall(this, &position, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickGraphsBars::doPicking(position);
   }
@@ -1003,10 +1008,10 @@ public:
   //      direction)
   bool doRayPicking(QVector3D origin, QVector3D direction) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall23 call = reinterpret_cast<CuteQQuickGraphsBarsCall23>(taken[23]);
-      bool given = call(this, &origin, &direction, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall23 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall23>(taken[23]);
+      bool cuteGiven = cuteCall(this, &origin, &direction, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickGraphsBars::doRayPicking(origin, direction);
   }
@@ -1017,10 +1022,10 @@ public:
   QAbstract3DAxis *createDefaultAxis(
       QAbstract3DAxis::AxisOrientation orientation) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall24 call = reinterpret_cast<CuteQQuickGraphsBarsCall24>(taken[24]);
-      void * given = call(this, static_cast<int>(orientation), &handled);
-      if (handled) return static_cast<QAbstract3DAxis *>(given);
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall24 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall24>(taken[24]);
+      void * cuteGiven = cuteCall(this, static_cast<int>(orientation), &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstract3DAxis *>(cuteGiven);
     }
     return QQuickGraphsBars::createDefaultAxis(orientation);
   }
@@ -1031,10 +1036,10 @@ public:
       const QString &label,
       QVector3D position) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall25 call = reinterpret_cast<CuteQQuickGraphsBarsCall25>(taken[25]);
-      call(this, &label, &position, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall25 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall25>(taken[25]);
+      cuteCall(this, &label, &position, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::updateSliceItemLabel(label, position);
   }
@@ -1046,10 +1051,10 @@ public:
       QAbstract3DSeries *series,
       QAbstract3DAxis::AxisOrientation orientation) override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall26 call = reinterpret_cast<CuteQQuickGraphsBarsCall26>(taken[26]);
-      void * given = call(this, series, static_cast<int>(orientation), &handled);
-      if (handled) return static_cast<QAbstract3DAxis *>(given);
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall26 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall26>(taken[26]);
+      void * cuteGiven = cuteCall(this, series, static_cast<int>(orientation), &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstract3DAxis *>(cuteGiven);
     }
     return QQuickGraphsBars::getSeriesMultiAxis(series, orientation);
   }
@@ -1057,10 +1062,10 @@ public:
   //  void QQuickGraphsBars::handleAxisXChanged(QAbstract3DAxis *axis)
   void handleAxisXChanged(QAbstract3DAxis *axis) override {
     if (taken[27]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall27 call = reinterpret_cast<CuteQQuickGraphsBarsCall27>(taken[27]);
-      call(this, axis, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall27 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall27>(taken[27]);
+      cuteCall(this, axis, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::handleAxisXChanged(axis);
   }
@@ -1068,10 +1073,10 @@ public:
   //  void QQuickGraphsBars::handleAxisYChanged(QAbstract3DAxis *axis)
   void handleAxisYChanged(QAbstract3DAxis *axis) override {
     if (taken[28]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall28 call = reinterpret_cast<CuteQQuickGraphsBarsCall28>(taken[28]);
-      call(this, axis, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall28 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall28>(taken[28]);
+      cuteCall(this, axis, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::handleAxisYChanged(axis);
   }
@@ -1079,10 +1084,10 @@ public:
   //  void QQuickGraphsBars::handleAxisZChanged(QAbstract3DAxis *axis)
   void handleAxisZChanged(QAbstract3DAxis *axis) override {
     if (taken[29]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall29 call = reinterpret_cast<CuteQQuickGraphsBarsCall29>(taken[29]);
-      call(this, axis, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall29 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall29>(taken[29]);
+      cuteCall(this, axis, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsBars::handleAxisZChanged(axis);
   }
@@ -1091,10 +1096,10 @@ public:
   //      *sender)
   void handleAxisTitleChangedBySender(QObject *sender) override {
     if (taken[30]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall30 call = reinterpret_cast<CuteQQuickGraphsBarsCall30>(taken[30]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall30 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall30>(taken[30]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleAxisTitleChangedBySender(sender);
   }
@@ -1103,10 +1108,10 @@ public:
   //      *sender)
   void handleAxisLabelsChangedBySender(QObject *sender) override {
     if (taken[31]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall31 call = reinterpret_cast<CuteQQuickGraphsBarsCall31>(taken[31]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall31 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall31>(taken[31]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleAxisLabelsChangedBySender(sender);
   }
@@ -1115,10 +1120,10 @@ public:
   //      *sender)
   void handleAxisSegmentCountChangedBySender(QObject *sender) override {
     if (taken[32]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall32 call = reinterpret_cast<CuteQQuickGraphsBarsCall32>(taken[32]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall32 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall32>(taken[32]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleAxisSegmentCountChangedBySender(sender);
   }
@@ -1128,10 +1133,10 @@ public:
   //      t *sender)
   void handleAxisSubSegmentCountChangedBySender(QObject *sender) override {
     if (taken[33]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall33 call = reinterpret_cast<CuteQQuickGraphsBarsCall33>(taken[33]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall33 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall33>(taken[33]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleAxisSubSegmentCountChangedBySender(sender);
   }
@@ -1140,10 +1145,10 @@ public:
   //      *sender)
   void handleAxisLabelFormatChangedBySender(QObject *sender) override {
     if (taken[34]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall34 call = reinterpret_cast<CuteQQuickGraphsBarsCall34>(taken[34]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall34 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall34>(taken[34]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleAxisLabelFormatChangedBySender(sender);
   }
@@ -1152,10 +1157,10 @@ public:
   //      *sender)
   void handleAxisReversedChangedBySender(QObject *sender) override {
     if (taken[35]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall35 call = reinterpret_cast<CuteQQuickGraphsBarsCall35>(taken[35]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall35 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall35>(taken[35]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleAxisReversedChangedBySender(sender);
   }
@@ -1164,10 +1169,10 @@ public:
   //      *sender)
   void handleAxisFormatterDirtyBySender(QObject *sender) override {
     if (taken[36]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall36 call = reinterpret_cast<CuteQQuickGraphsBarsCall36>(taken[36]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall36 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall36>(taken[36]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleAxisFormatterDirtyBySender(sender);
   }
@@ -1177,10 +1182,10 @@ public:
   //      ect *sender)
   void handleAxisLabelAutoRotationChangedBySender(QObject *sender) override {
     if (taken[37]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall37 call = reinterpret_cast<CuteQQuickGraphsBarsCall37>(taken[37]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall37 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall37>(taken[37]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleAxisLabelAutoRotationChangedBySender(sender);
   }
@@ -1191,10 +1196,10 @@ public:
   void handleAxisScaleLabelsByCountChangedBySender(
       QObject *sender) override {
     if (taken[38]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall38 call = reinterpret_cast<CuteQQuickGraphsBarsCall38>(taken[38]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall38 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall38>(taken[38]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleAxisScaleLabelsByCountChangedBySender(sender);
   }
@@ -1203,10 +1208,10 @@ public:
   //      *sender)
   void handleAxisLabelSizeChangedBySender(QObject *sender) override {
     if (taken[39]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall39 call = reinterpret_cast<CuteQQuickGraphsBarsCall39>(taken[39]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall39 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall39>(taken[39]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleAxisLabelSizeChangedBySender(sender);
   }
@@ -1216,10 +1221,10 @@ public:
   //      t *sender)
   void handleAxisTitleVisibilityChangedBySender(QObject *sender) override {
     if (taken[40]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall40 call = reinterpret_cast<CuteQQuickGraphsBarsCall40>(taken[40]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall40 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall40>(taken[40]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleAxisTitleVisibilityChangedBySender(sender);
   }
@@ -1229,10 +1234,10 @@ public:
   //      t *sender)
   void handleAxisLabelVisibilityChangedBySender(QObject *sender) override {
     if (taken[41]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall41 call = reinterpret_cast<CuteQQuickGraphsBarsCall41>(taken[41]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall41 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall41>(taken[41]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleAxisLabelVisibilityChangedBySender(sender);
   }
@@ -1241,10 +1246,10 @@ public:
   //      *sender)
   void handleAxisTitleFixedChangedBySender(QObject *sender) override {
     if (taken[42]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall42 call = reinterpret_cast<CuteQQuickGraphsBarsCall42>(taken[42]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall42 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall42>(taken[42]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleAxisTitleFixedChangedBySender(sender);
   }
@@ -1253,10 +1258,10 @@ public:
   //      *sender)
   void handleAxisTitleOffsetChangedBySender(QObject *sender) override {
     if (taken[43]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall43 call = reinterpret_cast<CuteQQuickGraphsBarsCall43>(taken[43]);
-      call(this, sender, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall43 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall43>(taken[43]);
+      cuteCall(this, sender, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleAxisTitleOffsetChangedBySender(sender);
   }
@@ -1264,10 +1269,10 @@ public:
   //  void QQuickGraphsItem::addSeriesInternal(QAbstract3DSeries *series)
   void addSeriesInternal(QAbstract3DSeries *series) override {
     if (taken[44]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall44 call = reinterpret_cast<CuteQQuickGraphsBarsCall44>(taken[44]);
-      call(this, series, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall44 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall44>(taken[44]);
+      cuteCall(this, series, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::addSeriesInternal(series);
   }
@@ -1276,10 +1281,10 @@ public:
   //      *series)
   void removeSeriesInternal(QAbstract3DSeries *series) override {
     if (taken[45]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall45 call = reinterpret_cast<CuteQQuickGraphsBarsCall45>(taken[45]);
-      call(this, series, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall45 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall45>(taken[45]);
+      cuteCall(this, series, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::removeSeriesInternal(series);
   }
@@ -1287,10 +1292,10 @@ public:
   //  void QQuickGraphsItem::addAxis(QAbstract3DAxis *axis)
   void addAxis(QAbstract3DAxis *axis) override {
     if (taken[46]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall46 call = reinterpret_cast<CuteQQuickGraphsBarsCall46>(taken[46]);
-      call(this, axis, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall46 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall46>(taken[46]);
+      cuteCall(this, axis, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::addAxis(axis);
   }
@@ -1298,33 +1303,44 @@ public:
   //  void QQuickGraphsItem::releaseAxis(QAbstract3DAxis *axis)
   void releaseAxis(QAbstract3DAxis *axis) override {
     if (taken[47]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall47 call = reinterpret_cast<CuteQQuickGraphsBarsCall47>(taken[47]);
-      call(this, axis, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall47 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall47>(taken[47]);
+      cuteCall(this, axis, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::releaseAxis(axis);
+  }
+
+  //  QList<QAbstract3DAxis *> QQuickGraphsItem::axes() const
+  QList<QAbstract3DAxis *> axes() const override {
+    if (taken[48]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall48 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall48>(taken[48]);
+      const QList<QAbstract3DAxis *> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QQuickGraphsItem::axes();
   }
 
   //  void QQuickGraphsItem::setRenderingMode(QtGraphs3D::RenderingMode
   //      mode)
   void setRenderingMode(QtGraphs3D::RenderingMode mode) override {
-    if (taken[48]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall48 call = reinterpret_cast<CuteQQuickGraphsBarsCall48>(taken[48]);
-      call(this, static_cast<int>(mode), &handled);
-      if (handled) return;
+    if (taken[49]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall49 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall49>(taken[49]);
+      cuteCall(this, static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::setRenderingMode(mode);
   }
 
   //  QtGraphs3D::RenderingMode QQuickGraphsItem::renderingMode() const
   QtGraphs3D::RenderingMode renderingMode() const override {
-    if (taken[49]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall49 call = reinterpret_cast<CuteQQuickGraphsBarsCall49>(taken[49]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QtGraphs3D::RenderingMode>(given);
+    if (taken[50]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall50 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall50>(taken[50]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QtGraphs3D::RenderingMode>(cuteGiven);
     }
     return QQuickGraphsItem::renderingMode();
   }
@@ -1333,11 +1349,11 @@ public:
   //      ncyTechnique technique)
   void setTransparencyTechnique(
       QtGraphs3D::TransparencyTechnique technique) override {
-    if (taken[50]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall50 call = reinterpret_cast<CuteQQuickGraphsBarsCall50>(taken[50]);
-      call(this, static_cast<int>(technique), &handled);
-      if (handled) return;
+    if (taken[51]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall51 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall51>(taken[51]);
+      cuteCall(this, static_cast<int>(technique), &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::setTransparencyTechnique(technique);
   }
@@ -1345,22 +1361,22 @@ public:
   //  QtGraphs3D::TransparencyTechnique
   //      QQuickGraphsItem::transparencyTechnique() const
   QtGraphs3D::TransparencyTechnique transparencyTechnique() const override {
-    if (taken[51]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall51 call = reinterpret_cast<CuteQQuickGraphsBarsCall51>(taken[51]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QtGraphs3D::TransparencyTechnique>(given);
+    if (taken[52]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall52 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall52>(taken[52]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QtGraphs3D::TransparencyTechnique>(cuteGiven);
     }
     return QQuickGraphsItem::transparencyTechnique();
   }
 
   //  QtGraphs3D::SelectionFlags QQuickGraphsItem::selectionMode() const
   QtGraphs3D::SelectionFlags selectionMode() const override {
-    if (taken[52]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall52 call = reinterpret_cast<CuteQQuickGraphsBarsCall52>(taken[52]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QtGraphs3D::SelectionFlag>::fromInt(given);
+    if (taken[53]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall53 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall53>(taken[53]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QtGraphs3D::SelectionFlag>::fromInt(cuteGiven);
     }
     return QQuickGraphsItem::selectionMode();
   }
@@ -1368,165 +1384,165 @@ public:
   //  void QQuickGraphsItem::setShadowQuality(QtGraphs3D::ShadowQuality
   //      quality)
   void setShadowQuality(QtGraphs3D::ShadowQuality quality) override {
-    if (taken[53]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall53 call = reinterpret_cast<CuteQQuickGraphsBarsCall53>(taken[53]);
-      call(this, static_cast<int>(quality), &handled);
-      if (handled) return;
+    if (taken[54]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall54 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall54>(taken[54]);
+      cuteCall(this, static_cast<int>(quality), &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::setShadowQuality(quality);
   }
 
   //  QtGraphs3D::ShadowQuality QQuickGraphsItem::shadowQuality() const
   QtGraphs3D::ShadowQuality shadowQuality() const override {
-    if (taken[54]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall54 call = reinterpret_cast<CuteQQuickGraphsBarsCall54>(taken[54]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QtGraphs3D::ShadowQuality>(given);
+    if (taken[55]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall55 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall55>(taken[55]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QtGraphs3D::ShadowQuality>(cuteGiven);
     }
     return QQuickGraphsItem::shadowQuality();
   }
 
   //  QtGraphs3D::ElementType QQuickGraphsItem::selectedElement() const
   QtGraphs3D::ElementType selectedElement() const override {
-    if (taken[55]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall55 call = reinterpret_cast<CuteQQuickGraphsBarsCall55>(taken[55]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QtGraphs3D::ElementType>(given);
+    if (taken[56]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall56 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall56>(taken[56]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QtGraphs3D::ElementType>(cuteGiven);
     }
     return QQuickGraphsItem::selectedElement();
   }
 
   //  void QQuickGraphsItem::setMsaaSamples(int samples)
   void setMsaaSamples(int samples) override {
-    if (taken[56]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall56 call = reinterpret_cast<CuteQQuickGraphsBarsCall56>(taken[56]);
-      call(this, samples, &handled);
-      if (handled) return;
+    if (taken[57]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall57 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall57>(taken[57]);
+      cuteCall(this, samples, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::setMsaaSamples(samples);
   }
 
   //  int QQuickGraphsItem::msaaSamples() const
   int msaaSamples() const override {
-    if (taken[57]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall57 call = reinterpret_cast<CuteQQuickGraphsBarsCall57>(taken[57]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[58]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall58 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall58>(taken[58]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickGraphsItem::msaaSamples();
   }
 
   //  bool QQuickGraphsItem::hasSeries(QAbstract3DSeries *series)
   bool hasSeries(QAbstract3DSeries *series) override {
-    if (taken[58]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall58 call = reinterpret_cast<CuteQQuickGraphsBarsCall58>(taken[58]);
-      bool given = call(this, series, &handled);
-      if (handled) return given;
+    if (taken[59]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall59 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall59>(taken[59]);
+      bool cuteGiven = cuteCall(this, series, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickGraphsItem::hasSeries(series);
   }
 
   //  qsizetype QQuickGraphsItem::addCustomItem(QCustom3DItem *item)
   qsizetype addCustomItem(QCustom3DItem *item) override {
-    if (taken[59]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall59 call = reinterpret_cast<CuteQQuickGraphsBarsCall59>(taken[59]);
-      qsizetype given = call(this, item, &handled);
-      if (handled) return given;
+    if (taken[60]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall60 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall60>(taken[60]);
+      qsizetype cuteGiven = cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickGraphsItem::addCustomItem(item);
   }
 
   //  void QQuickGraphsItem::removeCustomItems()
   void removeCustomItems() override {
-    if (taken[60]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall60 call = reinterpret_cast<CuteQQuickGraphsBarsCall60>(taken[60]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[61]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall61 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall61>(taken[61]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::removeCustomItems();
   }
 
   //  void QQuickGraphsItem::removeCustomItem(QCustom3DItem *item)
   void removeCustomItem(QCustom3DItem *item) override {
-    if (taken[61]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall61 call = reinterpret_cast<CuteQQuickGraphsBarsCall61>(taken[61]);
-      call(this, item, &handled);
-      if (handled) return;
+    if (taken[62]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall62 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall62>(taken[62]);
+      cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::removeCustomItem(item);
   }
 
   //  void QQuickGraphsItem::removeCustomItemAt(QVector3D position)
   void removeCustomItemAt(QVector3D position) override {
-    if (taken[62]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall62 call = reinterpret_cast<CuteQQuickGraphsBarsCall62>(taken[62]);
-      call(this, &position, &handled);
-      if (handled) return;
+    if (taken[63]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall63 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall63>(taken[63]);
+      cuteCall(this, &position, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::removeCustomItemAt(position);
   }
 
   //  void QQuickGraphsItem::releaseCustomItem(QCustom3DItem *item)
   void releaseCustomItem(QCustom3DItem *item) override {
-    if (taken[63]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall63 call = reinterpret_cast<CuteQQuickGraphsBarsCall63>(taken[63]);
-      call(this, item, &handled);
-      if (handled) return;
+    if (taken[64]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall64 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall64>(taken[64]);
+      cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::releaseCustomItem(item);
   }
 
   //  int QQuickGraphsItem::selectedLabelIndex() const
   int selectedLabelIndex() const override {
-    if (taken[64]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall64 call = reinterpret_cast<CuteQQuickGraphsBarsCall64>(taken[64]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[65]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall65 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall65>(taken[65]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickGraphsItem::selectedLabelIndex();
   }
 
   //  QAbstract3DAxis *QQuickGraphsItem::selectedAxis() const
   QAbstract3DAxis *selectedAxis() const override {
-    if (taken[65]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall65 call = reinterpret_cast<CuteQQuickGraphsBarsCall65>(taken[65]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QAbstract3DAxis *>(given);
+    if (taken[66]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall66 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall66>(taken[66]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstract3DAxis *>(cuteGiven);
     }
     return QQuickGraphsItem::selectedAxis();
   }
 
   //  qsizetype QQuickGraphsItem::selectedCustomItemIndex() const
   qsizetype selectedCustomItemIndex() const override {
-    if (taken[66]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall66 call = reinterpret_cast<CuteQQuickGraphsBarsCall66>(taken[66]);
-      qsizetype given = call(this, &handled);
-      if (handled) return given;
+    if (taken[67]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall67 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall67>(taken[67]);
+      qsizetype cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickGraphsItem::selectedCustomItemIndex();
   }
 
   //  QCustom3DItem *QQuickGraphsItem::selectedCustomItem() const
   QCustom3DItem *selectedCustomItem() const override {
-    if (taken[67]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall67 call = reinterpret_cast<CuteQQuickGraphsBarsCall67>(taken[67]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QCustom3DItem *>(given);
+    if (taken[68]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall68 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall68>(taken[68]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QCustom3DItem *>(cuteGiven);
     }
     return QQuickGraphsItem::selectedCustomItem();
   }
@@ -1536,11 +1552,11 @@ public:
   void geometryChange(
       const QRectF &newGeometry,
       const QRectF &oldGeometry) override {
-    if (taken[68]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall68 call = reinterpret_cast<CuteQQuickGraphsBarsCall68>(taken[68]);
-      call(this, &newGeometry, &oldGeometry, &handled);
-      if (handled) return;
+    if (taken[69]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall69 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall69>(taken[69]);
+      cuteCall(this, &newGeometry, &oldGeometry, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::geometryChange(newGeometry, oldGeometry);
   }
@@ -1548,11 +1564,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QQuickGraphsItem::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[69]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall69 call = reinterpret_cast<CuteQQuickGraphsBarsCall69>(taken[69]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[70]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall70 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall70>(taken[70]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickGraphsItem::event(event);
   }
@@ -1560,11 +1576,11 @@ public:
 
   //  void QQuickGraphsItem::handleWindowChanged()
   void handleWindowChanged() override {
-    if (taken[70]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall70 call = reinterpret_cast<CuteQQuickGraphsBarsCall70>(taken[70]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[71]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall71 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall71>(taken[71]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleWindowChanged();
   }
@@ -1574,22 +1590,22 @@ public:
   void itemChange(
       QQuickItem::ItemChange change,
       const QQuickItem::ItemChangeData &value) override {
-    if (taken[71]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall71 call = reinterpret_cast<CuteQQuickGraphsBarsCall71>(taken[71]);
-      call(this, static_cast<int>(change), &value, &handled);
-      if (handled) return;
+    if (taken[72]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall72 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall72>(taken[72]);
+      cuteCall(this, static_cast<int>(change), &value, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::itemChange(change, value);
   }
 
   //  void QQuickGraphsItem::updateWindowParameters()
   void updateWindowParameters() override {
-    if (taken[72]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall72 call = reinterpret_cast<CuteQQuickGraphsBarsCall72>(taken[72]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[73]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall73 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall73>(taken[73]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::updateWindowParameters();
   }
@@ -1597,11 +1613,11 @@ public:
   //  void QQuickGraphsItem::handleSelectionModeChange(QtGraphs3D::Selectio
   //      nFlags mode)
   void handleSelectionModeChange(QtGraphs3D::SelectionFlags mode) override {
-    if (taken[73]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall73 call = reinterpret_cast<CuteQQuickGraphsBarsCall73>(taken[73]);
-      call(this, static_cast<int>(mode.toInt()), &handled);
-      if (handled) return;
+    if (taken[74]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall74 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall74>(taken[74]);
+      cuteCall(this, static_cast<int>(mode.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleSelectionModeChange(mode);
   }
@@ -1611,11 +1627,11 @@ public:
   //      lity quality)
   void handleShadowQualityChange(
       QtGraphs3D::ShadowQuality quality) override {
-    if (taken[74]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall74 call = reinterpret_cast<CuteQQuickGraphsBarsCall74>(taken[74]);
-      call(this, static_cast<int>(quality), &handled);
-      if (handled) return;
+    if (taken[75]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall75 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall75>(taken[75]);
+      cuteCall(this, static_cast<int>(quality), &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleShadowQualityChange(quality);
   }
@@ -1624,11 +1640,11 @@ public:
   //      QQuickGraphsItem::handleSelectedElementChange(QtGraphs3D::Element
   //      Type type)
   void handleSelectedElementChange(QtGraphs3D::ElementType type) override {
-    if (taken[75]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall75 call = reinterpret_cast<CuteQQuickGraphsBarsCall75>(taken[75]);
-      call(this, static_cast<int>(type), &handled);
-      if (handled) return;
+    if (taken[76]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall76 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall76>(taken[76]);
+      cuteCall(this, static_cast<int>(type), &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleSelectedElementChange(type);
   }
@@ -1637,55 +1653,55 @@ public:
   //      izationHint hint)
   void handleOptimizationHintChange(
       QtGraphs3D::OptimizationHint hint) override {
-    if (taken[76]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall76 call = reinterpret_cast<CuteQQuickGraphsBarsCall76>(taken[76]);
-      call(this, static_cast<int>(hint), &handled);
-      if (handled) return;
+    if (taken[77]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall77 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall77>(taken[77]);
+      cuteCall(this, static_cast<int>(hint), &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleOptimizationHintChange(hint);
   }
 
   //  void QQuickGraphsItem::keyPressEvent(QKeyEvent *ev)
   void keyPressEvent(QKeyEvent *ev) override {
-    if (taken[77]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall77 call = reinterpret_cast<CuteQQuickGraphsBarsCall77>(taken[77]);
-      call(this, ev, &handled);
-      if (handled) return;
+    if (taken[78]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall78 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall78>(taken[78]);
+      cuteCall(this, ev, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::keyPressEvent(ev);
   }
 
   //  void QQuickGraphsItem::handleThemeTypeChange()
   void handleThemeTypeChange() override {
-    if (taken[78]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall78 call = reinterpret_cast<CuteQQuickGraphsBarsCall78>(taken[78]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[79]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall79 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall79>(taken[79]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleThemeTypeChange();
   }
 
   //  void QQuickGraphsItem::handleParentWidthChange()
   void handleParentWidthChange() override {
-    if (taken[79]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall79 call = reinterpret_cast<CuteQQuickGraphsBarsCall79>(taken[79]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[80]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall80 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall80>(taken[80]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleParentWidthChange();
   }
 
   //  void QQuickGraphsItem::handleParentHeightChange()
   void handleParentHeightChange() override {
-    if (taken[80]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall80 call = reinterpret_cast<CuteQQuickGraphsBarsCall80>(taken[80]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[81]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall81 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall81>(taken[81]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::handleParentHeightChange();
   }
@@ -1693,66 +1709,66 @@ public:
   //  void QQuickGraphsItem::updateShadowQuality(QtGraphs3D::ShadowQuality
   //      quality)
   void updateShadowQuality(QtGraphs3D::ShadowQuality quality) override {
-    if (taken[81]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall81 call = reinterpret_cast<CuteQQuickGraphsBarsCall81>(taken[81]);
-      call(this, static_cast<int>(quality), &handled);
-      if (handled) return;
+    if (taken[82]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall82 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall82>(taken[82]);
+      cuteCall(this, static_cast<int>(quality), &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::updateShadowQuality(quality);
   }
 
   //  void QQuickGraphsItem::updateSingleHighlightColor()
   void updateSingleHighlightColor() override {
-    if (taken[82]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall82 call = reinterpret_cast<CuteQQuickGraphsBarsCall82>(taken[82]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[83]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall83 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall83>(taken[83]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::updateSingleHighlightColor();
   }
 
   //  void QQuickGraphsItem::startRecordingRemovesAndInserts()
   void startRecordingRemovesAndInserts() override {
-    if (taken[83]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall83 call = reinterpret_cast<CuteQQuickGraphsBarsCall83>(taken[83]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[84]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall84 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall84>(taken[84]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickGraphsItem::startRecordingRemovesAndInserts();
   }
 
   //  bool QQuick3DViewport::isTextureProvider() const
   bool isTextureProvider() const override {
-    if (taken[84]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall84 call = reinterpret_cast<CuteQQuickGraphsBarsCall84>(taken[84]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[85]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall85 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall85>(taken[85]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuick3DViewport::isTextureProvider();
   }
 
   //  QSGTextureProvider *QQuick3DViewport::textureProvider() const
   QSGTextureProvider *textureProvider() const override {
-    if (taken[85]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall85 call = reinterpret_cast<CuteQQuickGraphsBarsCall85>(taken[85]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSGTextureProvider *>(given);
+    if (taken[86]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall86 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall86>(taken[86]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGTextureProvider *>(cuteGiven);
     }
     return QQuick3DViewport::textureProvider();
   }
 
   //  void QQuick3DViewport::releaseResources()
   void releaseResources() override {
-    if (taken[86]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall86 call = reinterpret_cast<CuteQQuickGraphsBarsCall86>(taken[86]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[87]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall87 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall87>(taken[87]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuick3DViewport::releaseResources();
   }
@@ -1762,44 +1778,44 @@ public:
   QSGNode *updatePaintNode(
       QSGNode *a0,
       QQuickItem::UpdatePaintNodeData *a1) override {
-    if (taken[87]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall87 call = reinterpret_cast<CuteQQuickGraphsBarsCall87>(taken[87]);
-      void * given = call(this, a0, a1, &handled);
-      if (handled) return static_cast<QSGNode *>(given);
+    if (taken[88]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall88 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall88>(taken[88]);
+      void * cuteGiven = cuteCall(this, a0, a1, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGNode *>(cuteGiven);
     }
     return QQuick3DViewport::updatePaintNode(a0, a1);
   }
 
   //  QRectF QQuickItem::boundingRect() const
   QRectF boundingRect() const override {
-    if (taken[88]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall88 call = reinterpret_cast<CuteQQuickGraphsBarsCall88>(taken[88]);
-      const QRectF * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[89]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall89 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall89>(taken[89]);
+      const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQuickItem::boundingRect();
   }
 
   //  QRectF QQuickItem::clipRect() const
   QRectF clipRect() const override {
-    if (taken[89]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall89 call = reinterpret_cast<CuteQQuickGraphsBarsCall89>(taken[89]);
-      const QRectF * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[90]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall90 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall90>(taken[90]);
+      const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQuickItem::clipRect();
   }
 
   //  bool QQuickItem::contains(const QPointF &point) const
   bool contains(const QPointF &point) const override {
-    if (taken[90]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall90 call = reinterpret_cast<CuteQQuickGraphsBarsCall90>(taken[90]);
-      bool given = call(this, &point, &handled);
-      if (handled) return given;
+    if (taken[91]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall91 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall91>(taken[91]);
+      bool cuteGiven = cuteCall(this, &point, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickItem::contains(point);
   }
@@ -1808,11 +1824,11 @@ public:
   //  QVariant QQuickItem::inputMethodQuery(Qt::InputMethodQuery query)
   //      const
   QVariant inputMethodQuery(Qt::InputMethodQuery query) const override {
-    if (taken[91]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall91 call = reinterpret_cast<CuteQQuickGraphsBarsCall91>(taken[91]);
-      const QVariant * given = call(this, static_cast<int>(query), &handled);
-      if (handled && given) return *given;
+    if (taken[92]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall92 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall92>(taken[92]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(query), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQuickItem::inputMethodQuery(query);
   }
@@ -1820,22 +1836,22 @@ public:
 
   //  void QQuickItem::classBegin()
   void classBegin() override {
-    if (taken[92]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall92 call = reinterpret_cast<CuteQQuickGraphsBarsCall92>(taken[92]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[93]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall93 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall93>(taken[93]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::classBegin();
   }
 
   //  void QQuickItem::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
-    if (taken[93]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall93 call = reinterpret_cast<CuteQQuickGraphsBarsCall93>(taken[93]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[94]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall94 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall94>(taken[94]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::keyReleaseEvent(event);
   }
@@ -1843,11 +1859,11 @@ public:
 #if QT_CONFIG(im)
   //  void QQuickItem::inputMethodEvent(QInputMethodEvent *a0)
   void inputMethodEvent(QInputMethodEvent *a0) override {
-    if (taken[94]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall94 call = reinterpret_cast<CuteQQuickGraphsBarsCall94>(taken[94]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[95]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall95 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall95>(taken[95]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::inputMethodEvent(a0);
   }
@@ -1855,88 +1871,88 @@ public:
 
   //  void QQuickItem::focusInEvent(QFocusEvent *a0)
   void focusInEvent(QFocusEvent *a0) override {
-    if (taken[95]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall95 call = reinterpret_cast<CuteQQuickGraphsBarsCall95>(taken[95]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[96]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall96 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall96>(taken[96]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::focusInEvent(a0);
   }
 
   //  void QQuickItem::focusOutEvent(QFocusEvent *a0)
   void focusOutEvent(QFocusEvent *a0) override {
-    if (taken[96]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall96 call = reinterpret_cast<CuteQQuickGraphsBarsCall96>(taken[96]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[97]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall97 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall97>(taken[97]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::focusOutEvent(a0);
   }
 
   //  void QQuickItem::mousePressEvent(QMouseEvent *event)
   void mousePressEvent(QMouseEvent *event) override {
-    if (taken[97]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall97 call = reinterpret_cast<CuteQQuickGraphsBarsCall97>(taken[97]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[98]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall98 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall98>(taken[98]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::mousePressEvent(event);
   }
 
   //  void QQuickItem::mouseMoveEvent(QMouseEvent *event)
   void mouseMoveEvent(QMouseEvent *event) override {
-    if (taken[98]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall98 call = reinterpret_cast<CuteQQuickGraphsBarsCall98>(taken[98]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[99]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall99 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall99>(taken[99]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::mouseMoveEvent(event);
   }
 
   //  void QQuickItem::mouseReleaseEvent(QMouseEvent *event)
   void mouseReleaseEvent(QMouseEvent *event) override {
-    if (taken[99]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall99 call = reinterpret_cast<CuteQQuickGraphsBarsCall99>(taken[99]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[100]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall100 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall100>(taken[100]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::mouseReleaseEvent(event);
   }
 
   //  void QQuickItem::mouseDoubleClickEvent(QMouseEvent *event)
   void mouseDoubleClickEvent(QMouseEvent *event) override {
-    if (taken[100]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall100 call = reinterpret_cast<CuteQQuickGraphsBarsCall100>(taken[100]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[101]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall101 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall101>(taken[101]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::mouseDoubleClickEvent(event);
   }
 
   //  void QQuickItem::mouseUngrabEvent()
   void mouseUngrabEvent() override {
-    if (taken[101]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall101 call = reinterpret_cast<CuteQQuickGraphsBarsCall101>(taken[101]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[102]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall102 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall102>(taken[102]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::mouseUngrabEvent();
   }
 
   //  void QQuickItem::touchUngrabEvent()
   void touchUngrabEvent() override {
-    if (taken[102]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall102 call = reinterpret_cast<CuteQQuickGraphsBarsCall102>(taken[102]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[103]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall103 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall103>(taken[103]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::touchUngrabEvent();
   }
@@ -1944,11 +1960,11 @@ public:
 #if QT_CONFIG(wheelevent)
   //  void QQuickItem::wheelEvent(QWheelEvent *event)
   void wheelEvent(QWheelEvent *event) override {
-    if (taken[103]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall103 call = reinterpret_cast<CuteQQuickGraphsBarsCall103>(taken[103]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[104]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall104 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall104>(taken[104]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::wheelEvent(event);
   }
@@ -1956,44 +1972,44 @@ public:
 
   //  void QQuickItem::touchEvent(QTouchEvent *event)
   void touchEvent(QTouchEvent *event) override {
-    if (taken[104]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall104 call = reinterpret_cast<CuteQQuickGraphsBarsCall104>(taken[104]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[105]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall105 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall105>(taken[105]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::touchEvent(event);
   }
 
   //  void QQuickItem::hoverEnterEvent(QHoverEvent *event)
   void hoverEnterEvent(QHoverEvent *event) override {
-    if (taken[105]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall105 call = reinterpret_cast<CuteQQuickGraphsBarsCall105>(taken[105]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[106]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall106 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall106>(taken[106]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::hoverEnterEvent(event);
   }
 
   //  void QQuickItem::hoverMoveEvent(QHoverEvent *event)
   void hoverMoveEvent(QHoverEvent *event) override {
-    if (taken[106]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall106 call = reinterpret_cast<CuteQQuickGraphsBarsCall106>(taken[106]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[107]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall107 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall107>(taken[107]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::hoverMoveEvent(event);
   }
 
   //  void QQuickItem::hoverLeaveEvent(QHoverEvent *event)
   void hoverLeaveEvent(QHoverEvent *event) override {
-    if (taken[107]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall107 call = reinterpret_cast<CuteQQuickGraphsBarsCall107>(taken[107]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[108]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall108 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall108>(taken[108]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::hoverLeaveEvent(event);
   }
@@ -2001,11 +2017,11 @@ public:
 #if QT_CONFIG(quick_draganddrop)
   //  void QQuickItem::dragEnterEvent(QDragEnterEvent *a0)
   void dragEnterEvent(QDragEnterEvent *a0) override {
-    if (taken[108]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall108 call = reinterpret_cast<CuteQQuickGraphsBarsCall108>(taken[108]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[109]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall109 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall109>(taken[109]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::dragEnterEvent(a0);
   }
@@ -2014,11 +2030,11 @@ public:
 #if QT_CONFIG(quick_draganddrop)
   //  void QQuickItem::dragMoveEvent(QDragMoveEvent *a0)
   void dragMoveEvent(QDragMoveEvent *a0) override {
-    if (taken[109]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall109 call = reinterpret_cast<CuteQQuickGraphsBarsCall109>(taken[109]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[110]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall110 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall110>(taken[110]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::dragMoveEvent(a0);
   }
@@ -2027,11 +2043,11 @@ public:
 #if QT_CONFIG(quick_draganddrop)
   //  void QQuickItem::dragLeaveEvent(QDragLeaveEvent *a0)
   void dragLeaveEvent(QDragLeaveEvent *a0) override {
-    if (taken[110]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall110 call = reinterpret_cast<CuteQQuickGraphsBarsCall110>(taken[110]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[111]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall111 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall111>(taken[111]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::dragLeaveEvent(a0);
   }
@@ -2040,11 +2056,11 @@ public:
 #if QT_CONFIG(quick_draganddrop)
   //  void QQuickItem::dropEvent(QDropEvent *a0)
   void dropEvent(QDropEvent *a0) override {
-    if (taken[111]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall111 call = reinterpret_cast<CuteQQuickGraphsBarsCall111>(taken[111]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[112]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall112 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall112>(taken[112]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::dropEvent(a0);
   }
@@ -2052,22 +2068,22 @@ public:
 
   //  bool QQuickItem::childMouseEventFilter(QQuickItem *a0, QEvent *a1)
   bool childMouseEventFilter(QQuickItem *a0, QEvent *a1) override {
-    if (taken[112]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall112 call = reinterpret_cast<CuteQQuickGraphsBarsCall112>(taken[112]);
-      bool given = call(this, a0, a1, &handled);
-      if (handled) return given;
+    if (taken[113]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall113 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall113>(taken[113]);
+      bool cuteGiven = cuteCall(this, a0, a1, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickItem::childMouseEventFilter(a0, a1);
   }
 
   //  void QQuickItem::updatePolish()
   void updatePolish() override {
-    if (taken[113]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall113 call = reinterpret_cast<CuteQQuickGraphsBarsCall113>(taken[113]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[114]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall114 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall114>(taken[114]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickItem::updatePolish();
   }
@@ -2075,11 +2091,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[114]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall114 call = reinterpret_cast<CuteQQuickGraphsBarsCall114>(taken[114]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[115]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall115 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall115>(taken[115]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -2088,11 +2104,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[115]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall115 call = reinterpret_cast<CuteQQuickGraphsBarsCall115>(taken[115]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[116]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall116 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall116>(taken[116]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -2101,11 +2117,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[116]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall116 call = reinterpret_cast<CuteQQuickGraphsBarsCall116>(taken[116]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[117]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall117 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall117>(taken[117]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -2114,11 +2130,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[117]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall117 call = reinterpret_cast<CuteQQuickGraphsBarsCall117>(taken[117]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[118]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall118 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall118>(taken[118]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -2127,11 +2143,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[118]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall118 call = reinterpret_cast<CuteQQuickGraphsBarsCall118>(taken[118]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[119]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall119 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall119>(taken[119]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -2140,15 +2156,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[119]) {
-      int handled = 0;
-      CuteQQuickGraphsBarsCall119 call = reinterpret_cast<CuteQQuickGraphsBarsCall119>(taken[119]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[120]) {
+      int cuteHandled = 0;
+      CuteQQuickGraphsBarsCall120 cuteCall = reinterpret_cast<CuteQQuickGraphsBarsCall120>(taken[120]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QQuickGraphsBars::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QQuickGraphsBars::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QQuickGraphsBars::metaObject() const
@@ -3269,6 +3328,13 @@ bool ritual_take_QQuickGraphsBars(
     const char *key,
     void *call) {
   return static_cast<CuteQQuickGraphsBars *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QQuickGraphsBars, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQuickGraphsBars() {
+  return &QQuickGraphsBars::staticMetaObject;
 }
 
 //  void QQuickGraphsBars::clearSelection()

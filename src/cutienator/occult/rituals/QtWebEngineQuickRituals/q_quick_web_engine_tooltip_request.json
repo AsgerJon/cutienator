@@ -37,6 +37,7 @@
     "ritual_take_QQuickWebEngineTooltipRequest": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWebEngineTooltipRequest": ["address"],
     "ritual_get_29QQuickWebEngineTooltipRequest10m_position": [
       "address", "address"
     ],

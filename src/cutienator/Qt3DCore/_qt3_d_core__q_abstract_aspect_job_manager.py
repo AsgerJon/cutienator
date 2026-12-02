@@ -65,8 +65,8 @@ class QAbstractAspectJobManager(QObject):
   ------------------
 
   3 of the 11 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -144,8 +144,8 @@ class QAbstractAspectJobManager(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QAbstractAspectJobManager'
 
-  #  A C++ Qt3DCore::QAbstractAspectJobManager Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ Qt3DCore::QAbstractAspectJobManager Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DCore_QAbstractAspectJobManager'
 
@@ -239,15 +239,15 @@ class QAbstractAspectJobManager(QObject):
     """
     Qt's
     'Qt3DCore::QAbstractAspectJobManager::QAbstractAspectJobManager(QObject
-    *p)': the class is abstract, so C++ cannot make one, and the C++ class of
-    ours does not fill in every function it leaves open.
+    *p)': the class is abstract, so C++ cannot make one, and the Cute++ class
+    does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'Qt3DCore.QAbstractAspectJobManager.__init__' has no cute function "
         "yet. Qt's "
         "'Qt3DCore::QAbstractAspectJobManager::QAbstractAspectJobManager(QOb"
         "ject *p)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+        "Cute++ class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -76,6 +76,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_BoxWhiskers": ["bool", "address", "chars", "address"],
+    "ritual_method_list_BoxWhiskers": ["address"],
     "ritual_own_ZN11BoxWhiskers15mousePressEventEP24QGraphicsSceneMouseEvent": [
       "nothing", "address", "address"
     ],

@@ -17,7 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QSysInfo
+from . import Qt, QSet, QSysInfo
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QByteArray, QByteArrayView
@@ -1152,3 +1152,15 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QSet<QUuid>': the set of QUuid, which 'QSet[QUuid]' gives. It is
+#  made here, so that there is one as soon as there can be a QUuid.
+QSet.createKind(
+    QUuid, 'value',
+    make='ritual_qset_make_QUuid',
+    add='ritual_qset_add_QUuid',
+    size='ritual_qset_size_QUuid',
+    at='ritual_qset_at_QUuid',
+    drop='ritual_qset_drop_QUuid',
+)

@@ -15,6 +15,7 @@
     "ritual_take_QMapQuickItemMatrix4x4": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QMapQuickItemMatrix4x4": ["address"],
     "ritual_own_ZNK22QMapQuickItemMatrix4x47applyToEP10QMatrix4x4": [
       "nothing", "address", "address"
     ],

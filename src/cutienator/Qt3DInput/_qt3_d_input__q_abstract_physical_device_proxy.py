@@ -291,9 +291,12 @@ class QAbstractPhysicalDeviceProxy(Qt3DInput.QAbstractPhysicalDevice):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList Qt3DInput::QAbstractPhysicalDeviceProxy::axisNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK9Qt3DInput28QAbstractPhysicalDeviceProxy9axisNamesEv',
-    )
+    ritual = 'ritual_ZNK9Qt3DInput28QAbstractPhysicalDeviceProxy9axisNamesEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK9Qt3DInput28QAbstractPhysicalDeviceProxy9axisNames'
+          'Ev')
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   def buttonNames(self) -> QStringList:
@@ -312,9 +315,13 @@ class QAbstractPhysicalDeviceProxy(Qt3DInput.QAbstractPhysicalDevice):
     """
     #  QStringList Qt3DInput::QAbstractPhysicalDeviceProxy::buttonNames()
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK9Qt3DInput28QAbstractPhysicalDeviceProxy11buttonNamesEv',
-    )
+    ritual = (
+        'ritual_ZNK9Qt3DInput28QAbstractPhysicalDeviceProxy11buttonNamesEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK9Qt3DInput28QAbstractPhysicalDeviceProxy11buttonNa'
+          'mesEv')
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(str)

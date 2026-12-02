@@ -52,6 +52,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QMqttConnection": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QMqttConnection": ["address"],
     "ritual_get_15QMqttConnection15m_transportType": ["int", "address"],
     "ritual_set_15QMqttConnection15m_transportType": [
       "nothing", "address", "int"

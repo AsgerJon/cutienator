@@ -80,6 +80,7 @@
     "ritual_take_QBluetoothSocketBasePrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QBluetoothSocketBasePrivate": ["address"],
     "ritual_get_27QBluetoothSocketBasePrivate6socket": ["int", "address"],
     "ritual_set_27QBluetoothSocketBasePrivate6socket": [
       "nothing", "address", "int"

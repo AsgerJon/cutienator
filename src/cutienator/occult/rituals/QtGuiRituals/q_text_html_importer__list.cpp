@@ -48,3 +48,49 @@ void ritual_set_17QTextHtmlImporter4List8listNode(
 }
 
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+
+//  QList<QTextHtmlImporter::List>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QTextHtmlImporter::List> *ritual_list_make_QTextHtmlImporter__List() {
+  return new QList<QTextHtmlImporter::List>();
+}
+
+//  void QList<QTextHtmlImporter::List>::append(const QTextHtmlImporter::List
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QTextHtmlImporter__List(
+    QList<QTextHtmlImporter::List> *self,
+    const QTextHtmlImporter::List *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QTextHtmlImporter::List>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QTextHtmlImporter__List(
+    const QList<QTextHtmlImporter::List> *self) {
+  return self->size();
+}
+
+//  const QTextHtmlImporter::List
+//      &QList<QTextHtmlImporter::List>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QTextHtmlImporter::List *ritual_list_at_QTextHtmlImporter__List(
+    const QList<QTextHtmlImporter::List> *self,
+    long long index) {
+  return new QTextHtmlImporter::List(self->at(index));
+}
+
+//  QList<QTextHtmlImporter::List>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QTextHtmlImporter__List(
+    QList<QTextHtmlImporter::List> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

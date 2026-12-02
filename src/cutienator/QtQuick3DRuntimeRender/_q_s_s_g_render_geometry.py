@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtQuick3DUtils import QSSGRenderComponentType, QSSGRenderDrawMode
 from ..QtQuick3DUtils import QSSGMesh
 from . import QSSGRenderGraphObject
 
@@ -49,15 +50,16 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
   -----------
 
   Every function of Qt's QSSGRenderGeometry that has a ritual and that Python
-  can call so far, 22 names in all: 'vertexBuffer', 'indexBuffer',
-  'attributeCount', 'attribute', 'boundsMin', 'boundsMax', 'stride',
-  'setVertexData', 'setIndexData', 'setStride', 'setBounds', 'addAttribute',
-  'addSubset', 'clear', 'clearAttributes', 'generationId', 'meshData',
-  'clearVertexAndIndex', 'clearTarget', 'setTargetData',
-  'addTargetAttribute', 'markDirty'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QSSGRenderGeometry that Python can
-  read are attributes, 4 in all: 'debugObjectName', 'm_generationId',
-  'm_meshData', 'm_bounds'; see the section 'NAMESPACE'.
+  can call so far, 24 names in all: 'vertexBuffer', 'indexBuffer',
+  'attributeCount', 'attribute', 'primitiveType', 'boundsMin', 'boundsMax',
+  'stride', 'setVertexData', 'setIndexData', 'setStride', 'setBounds',
+  'setPrimitiveType', 'addAttribute', 'addSubset', 'clear',
+  'clearAttributes', 'generationId', 'meshData', 'clearVertexAndIndex',
+  'clearTarget', 'setTargetData', 'addTargetAttribute', 'markDirty'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGRenderGeometry that Python can read are attributes, 4 in all:
+  'debugObjectName', 'm_generationId', 'm_meshData', 'm_bounds'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,17 +70,6 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
     what 'const QByteArray &QSSGRenderGeometry::vertexBuffer() const' takes.
   - Qt's 'QByteArray &QSSGRenderGeometry::indexBuffer()': takes in Python
     what 'const QByteArray &QSSGRenderGeometry::indexBuffer() const' takes.
-  - Qt's 'QSSGMesh::Mesh::DrawMode QSSGRenderGeometry::primitiveType()
-    const': gives the enum 'QSSGRenderDrawMode', whose class cannot be named
-    here.
-  - Qt's 'void QSSGRenderGeometry::setPrimitiveType(QSSGMesh::Mesh::DrawMode
-    type)': names the enum 'QSSGRenderDrawMode', whose class cannot be named
-    here.
-  - Qt's 'void
-    QSSGRenderGeometry::addAttribute(QSSGMesh::RuntimeMeshData::Attribute::
-    Semantic semantic, int offset, QSSGMesh::Mesh::ComponentType
-    componentType)': names the enum 'QSSGRenderComponentType', whose class
-    cannot be named here.
 
   What has no ritual
   ------------------
@@ -98,8 +89,8 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
     is as in C++.
   - Python never removes the C++ QSSGRenderGeometry.
   - Each name of Qt's QSSGRenderGeometry that has no cute function yet,
-    'primitiveType', 'setPrimitiveType', 'targetStride', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'targetStride', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The classes Qt writes inside QSSGRenderGeometry, each a class in here as
@@ -120,8 +111,8 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
 
     No function of Qt's QSSGRenderGeometry::Attribute yet. It can be made
     from Python, in 2 ways; see '__init__'. The data members of Qt's
-    QSSGRenderGeometry::Attribute that Python can read are attributes, 2 in
-    all: 'semantic', 'offset'; see the section 'NAMESPACE'.
+    QSSGRenderGeometry::Attribute that Python can read are attributes, 3 in
+    all: 'semantic', 'offset', 'componentType'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -129,9 +120,6 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
     - Qt's 'QSSGRenderGeometry::Attribute::~Attribute()': the destructor:
       Python removes its C++ QSSGRenderGeometry::Attribute by it, and has no
       other use for it.
-    - Qt's 'reads the data member QSSGMesh::Mesh::ComponentType
-      QSSGRenderGeometry::Attribute::componentType': gives the enum
-      'QSSGRenderComponentType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -177,6 +165,7 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
     #  refused.
     semantic = Field()
     offset = Field()
+    componentType = Field()
 
     #  Virtual Variables
 
@@ -205,6 +194,18 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
       return self.uglySide.call(
           'ritual_get_18QSSGRenderGeometry9Attribute6offset',
       )
+
+    @componentType.GET
+    def _getComponentType(self) -> QSSGRenderComponentType:
+      """
+      Reads Qt's data member 'QSSGMesh::Mesh::ComponentType
+      QSSGRenderGeometry::Attribute::componentType'.
+      """
+      #  reads the data member QSSGMesh::Mesh::ComponentType
+      #      QSSGRenderGeometry::Attribute::componentType
+      return QSSGRenderComponentType(self.uglySide.call(
+          'ritual_get_18QSSGRenderGeometry9Attribute13componentType',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,6 +242,22 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
       #  writes the data member int QSSGRenderGeometry::Attribute::offset
       self.uglySide.call(
           'ritual_set_18QSSGRenderGeometry9Attribute6offset', value,
+      )
+
+    @componentType.SET
+    def _setComponentType(self, value: QSSGRenderComponentType) -> None:
+      """
+      Writes Qt's data member 'QSSGMesh::Mesh::ComponentType
+      QSSGRenderGeometry::Attribute::componentType'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderComponentType):
+        raise TypeException('componentType', value, QSSGRenderComponentType)
+      #  writes the data member QSSGMesh::Mesh::ComponentType
+      #      QSSGRenderGeometry::Attribute::componentType
+      self.uglySide.call(
+          'ritual_set_18QSSGRenderGeometry9Attribute13componentType',
+          value.value,
       )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -711,6 +728,27 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
     )
     return QSSGRenderGeometry.Attribute._cuteOwning(address)
 
+  def primitiveType(self) -> QSSGRenderDrawMode:
+    """
+    Calls Qt's 'QSSGMesh::Mesh::DrawMode QSSGRenderGeometry::primitiveType()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendergeometry.html#primitiveType
+
+    Returns
+    -------
+
+    QSSGRenderDrawMode
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QSSGRenderDrawMode(number)' gives.
+    """
+    #  QSSGMesh::Mesh::DrawMode QSSGRenderGeometry::primitiveType() const
+    return QSSGRenderDrawMode(self.uglySide.call(
+        'ritual_ZNK18QSSGRenderGeometry13primitiveTypeEv',
+    ))
+
   def boundsMin(self) -> QVector3D:
     """
     Calls Qt's 'QVector3D QSSGRenderGeometry::boundsMin() const'.
@@ -933,6 +971,29 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
         self._valueOf(min), self._valueOf(max),
     )
 
+  @overload(QSSGRenderDrawMode)
+  def setPrimitiveType(self, type: QSSGRenderDrawMode) -> None:
+    """
+    Calls Qt's 'void
+    QSSGRenderGeometry::setPrimitiveType(QSSGMesh::Mesh::DrawMode type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendergeometry.html#setPrimitiveType
+
+    Parameters
+    ----------
+
+    type : QSSGRenderDrawMode
+      Passed on as its number.
+    """
+    #  void QSSGRenderGeometry::setPrimitiveType(QSSGMesh::Mesh::DrawMode
+    #      type)
+    self.uglySide.call(
+        'ritual_ZN18QSSGRenderGeometry16setPrimitiveTypeE18QSSGRenderDrawMo'
+        'de',
+        type.value,
+    )
+
   @overload(QByteArray)
   def setTargetData(self, data: QByteArray) -> None:
     """
@@ -1001,6 +1062,46 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(
+      QSSGMesh.RuntimeMeshData.Attribute.Semantic, int,
+      QSSGRenderComponentType,
+  )
+  def addAttribute(
+      self,
+      semantic: QSSGMesh.RuntimeMeshData.Attribute.Semantic,
+      offset: int,
+      componentType: QSSGRenderComponentType,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSSGRenderGeometry::addAttribute(QSSGMesh::RuntimeMeshData::Attribute::
+    Semantic semantic, int offset, QSSGMesh::Mesh::ComponentType
+    componentType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendergeometry.html#addAttribute
+
+    Parameters
+    ----------
+
+    semantic : QSSGMesh.RuntimeMeshData.Attribute.Semantic
+      Passed on as its number.
+
+    offset : int
+      Passed on as it is.
+
+    componentType : QSSGRenderComponentType
+      Passed on as its number.
+    """
+    #  void QSSGRenderGeometry::addAttribute(QSSGMesh::RuntimeMeshData::
+    #      Attribute::Semantic semantic, int offset,
+    #      QSSGMesh::Mesh::ComponentType componentType)
+    self.uglySide.call(
+        'ritual_ZN18QSSGRenderGeometry12addAttributeEN8QSSGMesh15RuntimeMes'
+        'hData9Attribute8SemanticEi23QSSGRenderComponentType',
+        semantic.value, offset, componentType.value,
+    )
 
   @overload(Attribute)
   def addAttribute(self, att: Attribute) -> None:
@@ -1185,33 +1286,6 @@ class QSSGRenderGeometry(QSSGRenderGraphObject):
     """
     #  void QSSGRenderGeometry::markDirty()
     self.uglySide.call('ritual_ZN18QSSGRenderGeometry9markDirtyEv')
-
-  @staticmethod
-  def primitiveType(*__, **_) -> Never:
-    """
-    Qt's 'QSSGMesh::Mesh::DrawMode QSSGRenderGeometry::primitiveType()
-    const': gives the enum 'QSSGRenderDrawMode', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderGeometry.primitiveType' has no cute function yet. Qt's "
-        "'QSSGMesh::Mesh::DrawMode QSSGRenderGeometry::primitiveType() "
-        "const': gives the enum 'QSSGRenderDrawMode', whose class cannot be "
-        "named here.")
-
-  @staticmethod
-  def setPrimitiveType(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderGeometry::setPrimitiveType(QSSGMesh::Mesh::DrawMode
-    type)': names the enum 'QSSGRenderDrawMode', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderGeometry.setPrimitiveType' has no cute function yet. "
-        "Qt's 'void "
-        "QSSGRenderGeometry::setPrimitiveType(QSSGMesh::Mesh::DrawMode "
-        "type)': names the enum 'QSSGRenderDrawMode', whose class cannot be "
-        "named here.")
 
   @staticmethod
   def targetStride(*__, **_) -> Never:

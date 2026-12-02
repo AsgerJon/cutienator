@@ -28,6 +28,7 @@
     "ritual_take_QQuick3DShaderUtilsShader": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DShaderUtilsShader": ["address"],
     "ritual_get_25QQuick3DShaderUtilsShader6shader": ["address", "address"],
     "ritual_set_25QQuick3DShaderUtilsShader6shader": [
       "nothing", "address", "address"

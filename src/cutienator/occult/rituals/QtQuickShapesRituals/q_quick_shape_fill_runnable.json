@@ -22,6 +22,7 @@
     "ritual_take_QQuickShapeFillRunnable": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickShapeFillRunnable": ["address"],
     "ritual_get_23QQuickShapeFillRunnable8orphaned": ["bool", "address"],
     "ritual_set_23QQuickShapeFillRunnable8orphaned": [
       "nothing", "address", "bool"

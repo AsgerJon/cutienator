@@ -65,8 +65,8 @@ class ChartItem(ChartElement):
   ------------------
 
   3 of the 11 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -306,14 +306,14 @@ class ChartItem(ChartElement):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'ChartItem::ChartItem(QAbstractSeriesPrivate *series, QGraphicsItem
-    *item)': the class is abstract, so C++ cannot make one, and the C++ class
-    of ours does not fill in every function it leaves open.
+    *item)': the class is abstract, so C++ cannot make one, and the Cute++
+    class does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'ChartItem.__init__' has no cute function yet. Qt's "
         "'ChartItem::ChartItem(QAbstractSeriesPrivate *series, "
         "QGraphicsItem *item)': the class is abstract, so C++ cannot make "
-        "one, and the C++ class of ours does not fill in every function it "
+        "one, and the Cute++ class does not fill in every function it "
         "leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

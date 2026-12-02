@@ -77,6 +77,7 @@
       "nothing", "address", "float"
     ],
     "ritual_take_Q3DCamera": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Q3DCamera": ["address"],
     "ritual_own_ZN9Q3DCamera14copyValuesFromERK9Q3DObject": [
       "nothing", "address", "address"
     ]

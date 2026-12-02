@@ -18,6 +18,9 @@
     "ritual_take_QSvgFeFlood": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK11QSvgFeFlood4typeEv": ["int", "address"],
     "ritual_get_11QSvgFeFlood7m_color": ["address", "address"],
-    "ritual_set_11QSvgFeFlood7m_color": ["nothing", "address", "address"]
+    "ritual_set_11QSvgFeFlood7m_color": ["nothing", "address", "address"],
+    "ritual_own_ZNK11QSvgFeFlood5applyERK4QMapI7QString6QImageEP8QPainterRK6QRectFSA_N5QtSvg9UnitTypesESC_": [
+      "address", "address", "address", "address", "address", "address", "unsigned int", "unsigned int"
+    ]
   }
 }

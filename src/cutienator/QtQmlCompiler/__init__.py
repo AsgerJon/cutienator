@@ -55,6 +55,11 @@ __all__ = (
     'QQmlJSStorageInitializer',
     'QQmlJSTypePropagator',
     'QQmlJSUtils',
+    'QQmlJSImporterFlag',
+    'QQmlJSImporterFlags',
+    'QQmlJSScopesByIdOption',
+    'QQmlJSScopesByIdOptions',
+    'ScriptBindingValueType',
     'QQmlJS',
     'QQmlSA',
 )
@@ -101,6 +106,11 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_qml_j_s_storage_initializer import QQmlJSStorageInitializer
   from ._q_qml_j_s_type_propagator import QQmlJSTypePropagator
   from ._q_qml_j_s_utils import QQmlJSUtils
+  from ._top_enums import QQmlJSImporterFlag
+  from ._top_enums import QQmlJSImporterFlags
+  from ._top_enums import QQmlJSScopesByIdOption
+  from ._top_enums import QQmlJSScopesByIdOptions
+  from ._top_enums import ScriptBindingValueType
   from . import QQmlJS
   from . import QQmlSA
 else:
@@ -146,6 +156,11 @@ else:
       'QQmlJSStorageInitializer': '_q_qml_j_s_storage_initializer',
       'QQmlJSTypePropagator': '_q_qml_j_s_type_propagator',
       'QQmlJSUtils': '_q_qml_j_s_utils',
+      'QQmlJSImporterFlag': '_top_enums',
+      'QQmlJSImporterFlags': '_top_enums',
+      'QQmlJSScopesByIdOption': '_top_enums',
+      'QQmlJSScopesByIdOptions': '_top_enums',
+      'ScriptBindingValueType': '_top_enums',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QQmlJS', 'QQmlSA',)
@@ -154,7 +169,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtQmlCompiler import QQmlJSUtils'. Python calls
+    as by 'from cutienator.QtQmlCompiler import ScriptBindingValueType'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

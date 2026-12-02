@@ -86,8 +86,8 @@ class QPlatformCapturableWindows(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformCapturableWindows'
 
-  #  A C++ QPlatformCapturableWindows Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QPlatformCapturableWindows Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlatformCapturableWindows'
 
@@ -97,10 +97,6 @@ class QPlatformCapturableWindows(CuteMixin, metaclass=MetaCute):
   #  refused, since Qt would never call what it wrote; see
   #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'windows': (
-          'QList<QCapturableWindow> QPlatformCapturableWindows::windows() '
-          'const',
-      ),
       'fromQWindow': (
           'q23::expected<QCapturableWindow, QString> '
           'QPlatformCapturableWindows::fromQWindow(QWindow *) const',
@@ -112,6 +108,11 @@ class QPlatformCapturableWindows(CuteMixin, metaclass=MetaCute):
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
   __virtual_functions__ = {
+      'windows': (
+          ('_ZNK26QPlatformCapturableWindows7windowsEv',
+           ('address', 'list', 'QList|QtMultimedia:QCapturableWindow'),
+           ()),
+      ),
       'isWindowValid': (
           ('_ZNK26QPlatformCapturableWindows13isWindowValidERK24QCapturable'
            'WindowPrivate',
@@ -149,9 +150,10 @@ class QPlatformCapturableWindows(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QCapturableWindow> QPlatformCapturableWindows::windows() const
-    address = self.uglySide.call(
-        'ritual_ZNK26QPlatformCapturableWindows7windowsEv',
-    )
+    ritual = 'ritual_ZNK26QPlatformCapturableWindows7windowsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK26QPlatformCapturableWindows7windowsEv'
+    address = self.uglySide.call(ritual)
     from . import QCapturableWindow
     return QList[QCapturableWindow]._cuteOwning(address)
 

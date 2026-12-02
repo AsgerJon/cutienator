@@ -88,6 +88,9 @@
     ],
     "ritual_set_24QRemoteObjectNodePrivate18dynamicTypeManager": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK24QRemoteObjectNodePrivate21remoteObjectAddressesEv": [
+      "address", "address"
     ]
   }
 }

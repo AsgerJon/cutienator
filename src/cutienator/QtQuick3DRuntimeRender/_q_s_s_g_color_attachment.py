@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from . import QSSGCommand
+from . import CommandType, QSSGCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QByteArray, QDebug
@@ -51,16 +51,13 @@ class QSSGColorAttachment(QSSGCommand):
 
   Every function of Qt's QSSGColorAttachment that has a ritual and that
   Python can call so far, 2 names in all: 'addDebug', 'format'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
   QSSGColorAttachment that Python can read are attributes, 1 in all:
   'm_name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGColorAttachment::QSSGColorAttachment(const QByteArray &name,
-    CommandType type)': names the enum 'CommandType', whose class cannot be
-    named here.
   - Qt's 'QSSGColorAttachment::~QSSGColorAttachment()': the destructor:
     Python removes its C++ QSSGColorAttachment by it, and has no other use
     for it.
@@ -214,6 +211,33 @@ class QSSGColorAttachment(QSSGCommand):
     self._noteCreation(QSSGColorAttachment, lambda: Rituals.call(
         'ritual_ZN19QSSGColorAttachmentC1ERK10QByteArray',
         self._valueOf(name),
+    ))
+
+  @overload(QByteArray, CommandType)
+  def __init__(self, name: QByteArray, type: CommandType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGColorAttachment::QSSGColorAttachment(const QByteArray &name,
+    CommandType type)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgcolorattachment.html#QSSGColorAttachment
+
+    Parameters
+    ----------
+
+    name : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    type : CommandType
+      Passed on as its number.
+    """
+    #  QSSGColorAttachment::QSSGColorAttachment(const QByteArray &name,
+    #      CommandType type)
+    self._noteCreation(QSSGColorAttachment, lambda: Rituals.call(
+        'ritual_ZN19QSSGColorAttachmentC1ERK10QByteArray11CommandType',
+        self._valueOf(name), type.value,
     ))
 
   @overload(THIS)

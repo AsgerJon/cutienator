@@ -34,6 +34,7 @@
     "ritual_take_QQmlExtensionPlugin": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlExtensionPlugin": ["address"],
     "ritual_own_ZN19QQmlExtensionPlugin15unregisterTypesEv": [
       "nothing", "address"
     ]

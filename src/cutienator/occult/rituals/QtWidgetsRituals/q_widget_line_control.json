@@ -325,6 +325,7 @@
     "ritual_take_QWidgetLineControl": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWidgetLineControl": ["address"],
     "ritual_own_ZN18QWidgetLineControl10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],

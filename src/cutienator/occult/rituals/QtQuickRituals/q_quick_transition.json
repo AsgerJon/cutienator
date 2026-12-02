@@ -51,6 +51,7 @@
     "ritual_ZN16QQuickTransition14enabledChangedEv": ["nothing", "address"],
     "ritual_ZN16QQuickTransition14runningChangedEv": ["nothing", "address"],
     "ritual_take_QQuickTransition": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickTransition": ["address"],
     "ritual_drop_QQuickTransition__QQmlListProperty_QQuickAbstractAnimation": [
       "nothing", "address"
     ]

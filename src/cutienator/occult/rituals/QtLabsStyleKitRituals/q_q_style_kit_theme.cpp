@@ -316,6 +316,13 @@ inline void QQStyleKitTheme::updateThemeFonts()
         m_effectiveFonts[i] = resolveFromFontChain(scope);
     }
 }
+
+//  from ../qtdeclarative/src/labs/stylekit/qqstylekittheme.cpp, line 125, as _ZNK15QQStyleKitTheme18fontForControlTypeEj
+inline QFont QQStyleKitTheme::fontForControlType(QQStyleKitExtendableControlType type) const
+{
+    const QQuickTheme::Scope scope = scopeForType(type);
+    return m_effectiveFonts[int(scope)];
+}
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QQStyleKitTheme may call these functions of it.

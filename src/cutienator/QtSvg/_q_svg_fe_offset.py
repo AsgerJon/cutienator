@@ -91,8 +91,8 @@ class QSvgFeOffset(QSvgFeFilterPrimitive):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgFeOffset'
 
-  #  A C++ QSvgFeOffset Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QSvgFeOffset Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSvgFeOffset'
 
@@ -212,9 +212,15 @@ class QSvgFeOffset(QSvgFeFilterPrimitive):
     #      QPainter *p, const QRectF &itemBounds, const QRectF &filterBounds,
     #      QtSvg::UnitTypes primitiveUnits, QtSvg::UnitTypes filterUnits)
     #      const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK12QSvgFeOffset5applyERK4QMapI7QString6QImageEP8QPainterR'
-        'K6QRectFSA_N5QtSvg9UnitTypesESC_',
+        'K6QRectFSA_N5QtSvg9UnitTypesESC_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK12QSvgFeOffset5applyERK4QMapI7QString6QImageEP8QPa'
+          'interRK6QRectFSA_N5QtSvg9UnitTypesESC_')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(sources), self._addressOf(p),
         self._valueOf(itemBounds), self._valueOf(filterBounds),
         primitiveUnits.value, filterUnits.value,

@@ -71,6 +71,95 @@ inline void HierarchicalEntityPicker::setLayerIds(const Qt3DCore::QNodeIdVector 
     m_layerFilterMode = mode;
 }
 }  // namespace Qt3DRender::Render::PickingUtils
+
+//  from ../qt3d/src/render/jobs/pickboundingvolumeutils.cpp, line 747, as _ZN10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker11collectHitsEPNS0_12NodeManagersEPNS0_6EntityE
+namespace Qt3DRender::Render::PickingUtils {
+using namespace Qt3DRender::RayCasting;
+inline bool HierarchicalEntityPicker::collectHits(NodeManagers *manager, Entity *root)
+{
+    m_hits.clear();
+    m_entities.clear();
+    m_entityToPriorityTable.clear();
+
+    QRayCastingService rayCasting;
+    struct EntityData {
+        Entity* entity;
+        bool hasObjectPicker;
+        int priority;
+    };
+    std::vector<EntityData> worklist;
+    worklist.push_back({root, !root->componentHandle<ObjectPicker>().isNull(), 0});
+
+    // Record all entities that satisfy layerFiltering. We can then check against
+    // that to see if a picked Entity also satisfies the layer filtering
+
+    // Note: PickBoundingVolumeJob filters against LayerFilter nodes (FG) whereas
+    // the RayCastingJob filters only against a set of Layers and a filter Mode
+    const bool hasLayerFilters = !m_layerFilterIds.empty();
+    const bool hasLayers = !m_layerIds.empty();
+    const bool hasLayerFiltering = hasLayerFilters || hasLayers;
+    std::vector<Entity *> layerFilterEntities;
+    FilterLayerEntityJob layerFilterJob;
+    layerFilterJob.setManager(manager);
+
+    if (hasLayerFilters) {
+        // Note: we expect UpdateEntityLayersJob was called beforehand to handle layer recursivness
+        // Filtering against LayerFilters (PickBoundingVolumeJob)
+        if (!m_layerFilterIds.empty()) {
+            layerFilterJob.setLayerFilters(m_layerFilterIds);
+            layerFilterJob.run();
+            layerFilterEntities = layerFilterJob.filteredEntities();
+        }
+    }
+
+    while (!worklist.empty()) {
+        EntityData current = worklist.back();
+        worklist.pop_back();
+
+        // first pick entry sub-scene-graph
+        QCollisionQueryResult::Hit queryResult =
+                rayCasting.query(m_ray, current.entity->worldBoundingVolumeWithChildren());
+        if (queryResult.m_distance < 0.f)
+            continue;
+
+        // if we get a hit, we check again for this specific entity
+        queryResult = rayCasting.query(m_ray, current.entity->worldBoundingVolume());
+
+        // Check Entity is in selected Layers if we have LayerIds or LayerFilterIds
+        // Note: it's not because a parent doesn't satisfy the layerFiltering that a child might not.
+        // Therefore we need to keep traversing children in all cases
+
+        // Are we filtering against layerIds (RayCastingJob)
+        if (hasLayers) {
+            // QLayerFilter::FilterMode and QAbstractRayCaster::FilterMode are the same
+            layerFilterJob.filterEntityAgainstLayers(current.entity, m_layerIds, static_cast<QLayerFilter::FilterMode>(m_layerFilterMode));
+            layerFilterEntities = layerFilterJob.filteredEntities();
+        }
+
+        const bool isInLayers = !hasLayerFiltering || Qt3DCore::contains(layerFilterEntities, current.entity);
+
+        if (isInLayers && queryResult.m_distance >= 0.f && (current.hasObjectPicker || !m_objectPickersRequired)) {
+            m_entities.push_back(current.entity);
+            m_hits.push_back(queryResult);
+            // Record entry for entity/priority
+            m_entityToPriorityTable.insert(current.entity->peerId(), current.priority);
+        }
+
+        // and pick children
+        const auto &childrenHandles = current.entity->childrenHandles();
+        for (const HEntity &handle : childrenHandles) {
+            Entity *child = manager->renderNodesManager()->data(handle);
+            if (child) {
+                ObjectPicker *childPicker = child->renderComponent<ObjectPicker>();
+                worklist.push_back({child, current.hasObjectPicker || childPicker,
+                                    (childPicker ? childPicker->priority() : current.priority)});
+            }
+        }
+    }
+
+    return !m_hits.empty();
+}
+}  // namespace Qt3DRender::Render::PickingUtils
 //  -----------------------------------------------------------------------
 
 //  Qt3DRender::Render::PickingUtils::HierarchicalEntityPicker::HierarchicalE

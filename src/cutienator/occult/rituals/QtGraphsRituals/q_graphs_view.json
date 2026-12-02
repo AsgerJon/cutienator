@@ -266,6 +266,7 @@
       "nothing", "address", "int", "address"
     ],
     "ritual_take_QGraphsView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGraphsView": ["address"],
     "ritual_own_ZN11QGraphsView17componentCompleteEv": [
       "nothing", "address"
     ],

@@ -59,6 +59,7 @@
     "ritual_take_QNativeInterface_Private_QWaylandWindow": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QNativeInterface_Private_QWaylandWindow": ["address"],
     "ritual_drop_QNativeInterface_Private_QWaylandWindow__std_any": [
       "nothing", "address"
     ]

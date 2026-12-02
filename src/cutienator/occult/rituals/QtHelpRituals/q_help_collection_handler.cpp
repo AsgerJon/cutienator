@@ -69,6 +69,7 @@
 //  of each file it comes from, as its own SPDX line has it:
 //    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
 //      GPL-3.0-only
+//    NOASSERTION
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
 
@@ -1828,6 +1829,111 @@ inline void QHelpCollectionHandler::execVacuum()
     m_query->exec("VACUUM"_L1);
     m_vacuumScheduled = false;
 }
+
+//  from ../qttools/src/assistant/help/qhelpcollectionhandler.cpp, line 1041, as local:qhelpcollectionhandler.cpp:prepareFilterQuery@1041
+static QString prepareFilterQuery(int attributesCount,
+                                  const QString &idTableName,
+                                  const QString &idColumnName,
+                                  const QString &filterTableName,
+                                  const QString &filterColumnName)
+{
+    if (!attributesCount)
+        return {};
+
+    QString filterQuery = " AND (%1.%2 IN ("_L1.arg(idTableName, idColumnName);
+
+    const QString filterQueryTemplate =
+        "SELECT %1.%2 "
+        "FROM %1, FilterAttributeTable "
+        "WHERE %1.FilterAttributeId = FilterAttributeTable.Id "
+        "AND FilterAttributeTable.Name = ?"_L1.arg(filterTableName, filterColumnName);
+
+    for (int i = 0; i < attributesCount; ++i) {
+        if (i > 0)
+            filterQuery.append(" INTERSECT "_L1);
+        filterQuery.append(filterQueryTemplate);
+    }
+
+    filterQuery.append(") OR NamespaceTable.Id IN ("_L1);
+
+    const QString optimizedFilterQueryTemplate =
+        "SELECT OptimizedFilterTable.NamespaceId "
+        "FROM OptimizedFilterTable, FilterAttributeTable "
+        "WHERE OptimizedFilterTable.FilterAttributeId = FilterAttributeTable.Id "
+        "AND FilterAttributeTable.Name = ?"_L1;
+
+    for (int i = 0; i < attributesCount; ++i) {
+        if (i > 0)
+            filterQuery.append(" INTERSECT "_L1);
+        filterQuery.append(optimizedFilterQueryTemplate);
+    }
+
+    filterQuery.append("))"_L1);
+
+    return filterQuery;
+}
+
+//  from ../qttools/src/assistant/help/qhelpcollectionhandler.cpp, line 1083, as local:qhelpcollectionhandler.cpp:bindFilterQuery@1083
+static void bindFilterQuery(QSqlQuery *query, int startingBindPos, const QStringList &filterAttributes)
+{
+    for (int i = 0; i < 2; ++i) {
+        for (int j = 0; j < filterAttributes.size(); j++) {
+            query->bindValue(i * filterAttributes.size() + j + startingBindPos,
+                             filterAttributes.at(j));
+        }
+    }
+}
+
+//  from ../qttools/src/assistant/help/qhelpcollectionhandler.cpp, line 1410, as local:qhelpcollectionhandler.cpp:getTitle
+static QString getTitle(const QByteArray &contents)
+{
+    if (!contents.size())
+        return {};
+
+    int depth = 0;
+    QString link;
+    QString title;
+
+    QDataStream s(contents);
+    s >> depth;
+    s >> link;
+    s >> title;
+
+    return title;
+}
+
+//  from ../qttools/src/assistant/help/qhelpcollectionhandler.cpp, line 2309, as local:qhelpcollectionhandler.cpp:IndexEntry
+struct IndexEntry
+{
+    QString title;
+    QUrl url;
+    QVersionNumber version;
+
+private:
+    friend bool comparesEqual(const IndexEntry &lhs, const IndexEntry &rhs) noexcept
+    {
+        return lhs.title == rhs.title && lhs.url == rhs.url && lhs.version == rhs.version;
+    }
+    Q_DECLARE_EQUALITY_COMPARABLE(IndexEntry)
+};
+
+//  from ../qttools/src/assistant/help/qhelpcollectionhandler.cpp, line 2323, as local:qhelpcollectionhandler.cpp:hasVersion
+static inline bool hasVersion(const IndexEntry &e)
+{
+    return !e.version.isNull();
+}
+
+//  from ../qttools/src/assistant/help/qhelpcollectionhandler.cpp, line 2328, as local:qhelpcollectionhandler.cpp:versionLessThan
+static bool versionLessThan(const IndexEntry &lhs, const IndexEntry &rhs)
+{
+    return lhs.version < rhs.version;
+}
+
+//  from ../qttools/src/assistant/help/qhelpcollectionhandler.cpp, line 2333, as local:qhelpcollectionhandler.cpp:toHelpLink
+static QHelpLink toHelpLink(const IndexEntry &e)
+{
+    return { e.url, e.title };
+}
 //  -----------------------------------------------------------------------
 
 //  A QHelpCollectionHandler that Python can take functions over in. Every QHelpCollectionHandler
@@ -1995,6 +2101,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QHelpCollectionHandler::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QHelpCollectionHandler::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QHelpCollectionHandler::metaObject() const
@@ -2451,6 +2600,13 @@ bool ritual_take_QHelpCollectionHandler(
     const char *key,
     void *call) {
   return static_cast<CuteQHelpCollectionHandler *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QHelpCollectionHandler, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QHelpCollectionHandler() {
+  return &QHelpCollectionHandler::staticMetaObject;
 }
 
 //  a QList<QHelpCollectionHandler::ContentsData> a ritual of

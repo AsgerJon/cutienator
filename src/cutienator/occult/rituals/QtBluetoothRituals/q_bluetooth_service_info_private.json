@@ -17,6 +17,7 @@
     "ritual_take_QBluetoothServiceInfoPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QBluetoothServiceInfoPrivate": ["address"],
     "ritual_get_28QBluetoothServiceInfoPrivate10deviceInfo": [
       "address", "address"
     ],

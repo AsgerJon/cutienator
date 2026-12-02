@@ -21,6 +21,7 @@
     ],
     "ritual_take_QRemoteObjectDynamicReplica": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QRemoteObjectDynamicReplica": ["address"]
   }
 }

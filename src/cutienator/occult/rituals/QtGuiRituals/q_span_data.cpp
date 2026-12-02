@@ -161,6 +161,61 @@ inline void QSpanData::init(QRasterBuffer *rb, const QRasterPaintEngine *pe)
     m12 = m13 = m21 = m23 = dx = dy = 0.0;
     clip = pe ? pe->d_func()->clip() : nullptr;
 }
+
+//  from src/gui/painting/qpaintengine_raster.cpp, line 4114, as local:qpaintengine_raster.cpp:qt_intersect_spans@4114
+static int qt_intersect_spans(QT_FT_Span *&spans, int numSpans,
+                              const QRect &clip)
+{
+    const int minx = clip.left();
+    const int miny = clip.top();
+    const int maxx = clip.right();
+    const int maxy = clip.bottom();
+
+    QT_FT_Span *end = spans + numSpans;
+    while (spans < end) {
+        if (spans->y >= miny)
+            break;
+        ++spans;
+    }
+
+    QT_FT_Span *s = spans;
+    while (s < end) {
+        if (s->y > maxy)
+            break;
+        if (s->x > maxx || s->x + s->len <= minx) {
+            s->len = 0;
+            ++s;
+            continue;
+        }
+        if (s->x < minx) {
+            s->len = qMin(s->len - (minx - s->x), maxx - minx + 1);
+            s->x = minx;
+        } else {
+            s->len = qMin(s->len, (maxx - s->x + 1));
+        }
+        ++s;
+    }
+
+    return s - spans;
+}
+
+//  from src/gui/painting/qpaintengine_raster.cpp, line 4151, as local:qpaintengine_raster.cpp:qt_span_fill_clipRect
+static void qt_span_fill_clipRect(int count, const QT_FT_Span *spans,
+                                  void *userData)
+{
+    QSpanData *fillData = reinterpret_cast<QSpanData *>(userData);
+    Q_ASSERT(fillData->blend && fillData->unclipped_blend);
+
+    Q_ASSERT(fillData->clip);
+    Q_ASSERT(!fillData->clip->clipRect.isEmpty());
+
+    QT_FT_Span *s = const_cast<QT_FT_Span *>(spans);
+    // hw: check if this const_cast<> is safe!!!
+    count = qt_intersect_spans(s, count,
+                               fillData->clip->clipRect);
+    if (count > 0)
+        fillData->unclipped_blend(count, s, fillData);
+}
 //  -----------------------------------------------------------------------
 
 //  QSpanData::QSpanData()

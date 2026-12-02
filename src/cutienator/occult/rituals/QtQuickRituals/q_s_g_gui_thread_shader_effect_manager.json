@@ -37,6 +37,7 @@
     "ritual_take_QSGGuiThreadShaderEffectManager": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGGuiThreadShaderEffectManager": ["address"],
     "ritual_ZN31QSGGuiThreadShaderEffectManagerC1Ev": ["address"]
   }
 }

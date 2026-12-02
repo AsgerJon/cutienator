@@ -89,6 +89,7 @@
     "ritual_take_QDeclarativePolylineMapItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativePolylineMapItem": ["address"],
     "ritual_own_ZN27QDeclarativePolylineMapItem6setMapEP18QDeclarativeGeoMapP7QGeoMap": [
       "nothing", "address", "address", "address"
     ],
@@ -124,6 +125,9 @@
     ],
     "ritual_set_27QDeclarativePolylineMapItem18m_updatingGeometry": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN27QDeclarativePolylineMapItem7setPathERK5QListI14QGeoCoordinateE": [
+      "nothing", "address", "address"
     ]
   }
 }

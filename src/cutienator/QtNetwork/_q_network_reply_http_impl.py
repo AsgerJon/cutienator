@@ -112,8 +112,8 @@ class QNetworkReplyHttpImpl(QNetworkReply):
       'readBufferFreed', 'startHttpRequestSynchronously', 'haveUploadData',
   )
 
-  #  A C++ QNetworkReplyHttpImpl Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QNetworkReplyHttpImpl Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QNetworkReplyHttpImpl'
 
@@ -404,11 +404,14 @@ class QNetworkReplyHttpImpl(QNetworkReply):
     """
     #  void QNetworkReplyHttpImpl::ignoreSslErrorsImplementation(const
     #      QList<QSslError> &errors)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN21QNetworkReplyHttpImpl29ignoreSslErrorsImplementationERK'
-        '5QListI9QSslErrorE',
-        self._valueOf(errors),
-    )
+        '5QListI9QSslErrorE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QNetworkReplyHttpImpl29ignoreSslErrorsImplementat'
+          'ionERK5QListI9QSslErrorE')
+    self.uglySide.call(ritual, self._valueOf(errors))
 
   @overload(QSslConfiguration)
   def sslConfigurationImplementation(

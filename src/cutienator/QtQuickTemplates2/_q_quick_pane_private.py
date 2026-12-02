@@ -100,7 +100,7 @@ class QQuickPanePrivate(QQuickControlPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickPanePrivate'
 
-  #  A C++ QQuickPanePrivate Python makes is of a C++ class of ours, in which
+  #  A C++ QQuickPanePrivate Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickPanePrivate'
@@ -117,9 +117,6 @@ class QQuickPanePrivate(QQuickControlPrivate):
           'QQmlListProperty<QQuickItem> '
           'QQuickPanePrivate::contentChildren()',
       ),
-      'contentChildItems': (
-          'QList<QQuickItem *> QQuickPanePrivate::contentChildItems() const',
-      ),
   }
 
   #  The functions Qt calls itself that QQuickPanePrivate is the first to
@@ -127,6 +124,11 @@ class QQuickPanePrivate(QQuickControlPrivate):
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'contentChildItems': (
+          ('_ZNK17QQuickPanePrivate17contentChildItemsEv',
+           ('address', 'list', 'QList|QtQuick:QQuickItem'),
+           ()),
+      ),
       'getFirstChild': (
           ('_ZNK17QQuickPanePrivate13getFirstChildEv',
            ('address', 'address', 'QtQuick:QQuickItem'),
@@ -221,9 +223,10 @@ class QQuickPanePrivate(QQuickControlPrivate):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QQuickItem *> QQuickPanePrivate::contentChildItems() const
-    address = self.uglySide.call(
-        'ritual_ZNK17QQuickPanePrivate17contentChildItemsEv',
-    )
+    ritual = 'ritual_ZNK17QQuickPanePrivate17contentChildItemsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QQuickPanePrivate17contentChildItemsEv'
+    address = self.uglySide.call(ritual)
     from ..QtQuick import QQuickItem
     return QList[QQuickItem]._cuteOwning(address)
 

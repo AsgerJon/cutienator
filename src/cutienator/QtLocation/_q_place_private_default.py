@@ -110,8 +110,8 @@ class QPlacePrivateDefault(QPlacePrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlacePrivateDefault'
 
-  #  A C++ QPlacePrivateDefault Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QPlacePrivateDefault Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlacePrivateDefault'
 
@@ -301,9 +301,10 @@ class QPlacePrivateDefault(QPlacePrivate):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QPlaceCategory> QPlacePrivateDefault::categories() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QPlacePrivateDefault10categoriesEv',
-    )
+    ritual = 'ritual_ZNK20QPlacePrivateDefault10categoriesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK20QPlacePrivateDefault10categoriesEv'
+    address = self.uglySide.call(ritual)
     from . import QPlaceCategory
     return QList[QPlaceCategory]._cuteOwning(address)
 
@@ -493,9 +494,10 @@ class QPlacePrivateDefault(QPlacePrivate):
     """
     #  QMap<QString, QPlaceAttribute>
     #      QPlacePrivateDefault::extendedAttributes() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QPlacePrivateDefault18extendedAttributesEv',
-    )
+    ritual = 'ritual_ZNK20QPlacePrivateDefault18extendedAttributesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK20QPlacePrivateDefault18extendedAttributesEv'
+    address = self.uglySide.call(ritual)
     from . import QPlaceAttribute
     return QMap[str, QPlaceAttribute]._cuteOwning(address)
 
@@ -686,11 +688,14 @@ class QPlacePrivateDefault(QPlacePrivate):
     """
     #  void QPlacePrivateDefault::setCategories(const QList<QPlaceCategory>
     #      &categories)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN20QPlacePrivateDefault13setCategoriesERK5QListI14QPlaceCa'
-        'tegoryE',
-        self._valueOf(categories),
-    )
+        'tegoryE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QPlacePrivateDefault13setCategoriesERK5QListI14QP'
+          'laceCategoryE')
+    self.uglySide.call(ritual, self._valueOf(categories))
 
   @overload(QGeoLocation)
   def setLocation(self, location: QGeoLocation) -> None:

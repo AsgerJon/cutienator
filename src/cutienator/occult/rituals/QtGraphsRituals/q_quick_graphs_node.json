@@ -155,6 +155,7 @@
       "nothing", "address"
     ],
     "ritual_take_QQuickGraphsNode": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickGraphsNode": ["address"],
     "ritual_own_ZN16QQuickGraphsNode17componentCompleteEv": [
       "nothing", "address"
     ],

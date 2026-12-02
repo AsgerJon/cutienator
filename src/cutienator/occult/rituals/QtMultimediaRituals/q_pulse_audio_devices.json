@@ -23,6 +23,7 @@
     "ritual_take_QPulseAudioDevices": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPulseAudioDevices": ["address"],
     "ritual_own_ZNK18QPulseAudioDevices11backendNameEv": [
       "address", "address"
     ],
@@ -32,6 +33,12 @@
     "ritual_get_18QPulseAudioDevices11pulseEngine": ["address", "address"],
     "ritual_set_18QPulseAudioDevices11pulseEngine": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK18QPulseAudioDevices15findAudioInputsEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK18QPulseAudioDevices16findAudioOutputsEv": [
+      "address", "address"
     ]
   }
 }

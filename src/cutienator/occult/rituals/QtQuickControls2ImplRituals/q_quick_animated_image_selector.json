@@ -19,6 +19,10 @@
     ],
     "ritual_take_QQuickAnimatedImageSelector": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QQuickAnimatedImageSelector": ["address"],
+    "ritual_own_ZNK27QQuickAnimatedImageSelector14fileExtensionsEv": [
+      "address", "address"
     ]
   }
 }

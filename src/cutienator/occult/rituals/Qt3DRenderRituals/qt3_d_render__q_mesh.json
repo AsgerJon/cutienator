@@ -41,6 +41,7 @@
     ],
     "ritual_ZN10Qt3DRender5QMesh6d_funcEv": ["address", "address"],
     "ritual_ZNK10Qt3DRender5QMesh6d_funcEv": ["address", "address"],
-    "ritual_take_Qt3DRender_QMesh": ["bool", "address", "chars", "address"]
+    "ritual_take_Qt3DRender_QMesh": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Qt3DRender_QMesh": ["address"]
   }
 }

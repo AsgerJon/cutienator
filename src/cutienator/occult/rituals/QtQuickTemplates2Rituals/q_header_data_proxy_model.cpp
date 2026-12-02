@@ -147,99 +147,117 @@ typedef bool (*CuteQHeaderDataProxyModelCall6)(const void *, const QModelIndex *
 typedef bool (*CuteQHeaderDataProxyModelCall7)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QVariant * (*CuteQHeaderDataProxyModelCall8)(const void *, int, int, int, int *);
+typedef const QHash<int, QByteArray> * (*CuteQHeaderDataProxyModelCall8)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQHeaderDataProxyModelCall9)(const void *, int, int, const QVariant *, int, int *);
+typedef const QVariant * (*CuteQHeaderDataProxyModelCall9)(const void *, int, int, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQHeaderDataProxyModelCall10)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQHeaderDataProxyModelCall10)(const void *, int, int, const QVariant *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQHeaderDataProxyModelCall11)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
+typedef const QMap<int, QVariant> * (*CuteQHeaderDataProxyModelCall11)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQHeaderDataProxyModelCall12)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQHeaderDataProxyModelCall12)(const void *, const QModelIndex *, const QMap<int, QVariant> *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef int (*CuteQHeaderDataProxyModelCall13)(const void *, int *);
+typedef bool (*CuteQHeaderDataProxyModelCall13)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef int (*CuteQHeaderDataProxyModelCall14)(const void *, int *);
+typedef const QList<QString> * (*CuteQHeaderDataProxyModelCall14)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQHeaderDataProxyModelCall15)(const void *, int, int, const QModelIndex *, int *);
+typedef void * (*CuteQHeaderDataProxyModelCall15)(const void *, const QList<QModelIndex> *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQHeaderDataProxyModelCall16)(const void *, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQHeaderDataProxyModelCall16)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQHeaderDataProxyModelCall17)(const void *, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQHeaderDataProxyModelCall17)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQHeaderDataProxyModelCall18)(const void *, int, int, const QModelIndex *, int *);
+typedef int (*CuteQHeaderDataProxyModelCall18)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQHeaderDataProxyModelCall19)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef int (*CuteQHeaderDataProxyModelCall19)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQHeaderDataProxyModelCall20)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef bool (*CuteQHeaderDataProxyModelCall20)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQHeaderDataProxyModelCall21)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQHeaderDataProxyModelCall21)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQHeaderDataProxyModelCall22)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQHeaderDataProxyModelCall22)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef int (*CuteQHeaderDataProxyModelCall23)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQHeaderDataProxyModelCall23)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQHeaderDataProxyModelCall24)(const void *, int, int, int *);
+typedef bool (*CuteQHeaderDataProxyModelCall24)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QModelIndex * (*CuteQHeaderDataProxyModelCall25)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQHeaderDataProxyModelCall25)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QSize * (*CuteQHeaderDataProxyModelCall26)(const void *, const QModelIndex *, int *);
+typedef void (*CuteQHeaderDataProxyModelCall26)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQHeaderDataProxyModelCall27)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
+typedef bool (*CuteQHeaderDataProxyModelCall27)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQHeaderDataProxyModelCall28)(const void *, int *);
+typedef int (*CuteQHeaderDataProxyModelCall28)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQHeaderDataProxyModelCall29)(const void *, int *);
+typedef void (*CuteQHeaderDataProxyModelCall29)(const void *, int, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQHeaderDataProxyModelCall30)(const void *, int *);
+typedef const QModelIndex * (*CuteQHeaderDataProxyModelCall30)(const void *, const QModelIndex *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef const QList<QModelIndex> * (*CuteQHeaderDataProxyModelCall31)(const void *, const QModelIndex *, int, const QVariant *, int, int, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef const QSize * (*CuteQHeaderDataProxyModelCall32)(const void *, const QModelIndex *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef void (*CuteQHeaderDataProxyModelCall33)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef bool (*CuteQHeaderDataProxyModelCall34)(const void *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef void (*CuteQHeaderDataProxyModelCall35)(const void *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef void (*CuteQHeaderDataProxyModelCall36)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQHeaderDataProxyModelCall31)(const void *, QEvent *, int *);
+typedef bool (*CuteQHeaderDataProxyModelCall37)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQHeaderDataProxyModelCall32)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQHeaderDataProxyModelCall38)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQHeaderDataProxyModelCall33)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQHeaderDataProxyModelCall39)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQHeaderDataProxyModelCall34)(const void *, QChildEvent *, int *);
+typedef void (*CuteQHeaderDataProxyModelCall40)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQHeaderDataProxyModelCall35)(const void *, QEvent *, int *);
+typedef void (*CuteQHeaderDataProxyModelCall41)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQHeaderDataProxyModelCall36)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQHeaderDataProxyModelCall42)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQHeaderDataProxyModelCall37)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQHeaderDataProxyModelCall43)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQHeaderDataProxyModel : public QHeaderDataProxyModel {
 public:
   using QHeaderDataProxyModel::QHeaderDataProxyModel;
-  void *taken[38] = {};
+  void *taken[44] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemmodel)
@@ -291,182 +309,218 @@ public:
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel10headerDataEiN2Qt11OrientationEi")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9roleNamesEv")) {
       taken[8] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13setHeaderDataEiN2Qt11OrientationERK8QVarianti")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel10headerDataEiN2Qt11OrientationEi")) {
       taken[9] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13setHeaderDataEiN2Qt11OrientationERK8QVarianti")) {
       taken[10] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8itemDataERK11QModelIndex")) {
       taken[11] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE")) {
       taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex")) {
       taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9mimeTypesEv")) {
       taken[14] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel10insertRowsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE")) {
       taken[15] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13insertColumnsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
       taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel10removeRowsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
       taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13removeColumnsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
       taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
       taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel10insertRowsEiiRK11QModelIndex")) {
       taken[20] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel9fetchMoreERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13insertColumnsEiiRK11QModelIndex")) {
       taken[21] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel12canFetchMoreERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel10removeRowsEiiRK11QModelIndex")) {
       taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5flagsERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13removeColumnsEiiRK11QModelIndex")) {
       taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel4sortEiN2Qt9SortOrderE")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i")) {
       taken[24] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i")) {
       taken[25] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel9fetchMoreERK11QModelIndex")) {
       taken[26] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel12canFetchMoreERK11QModelIndex")) {
       taken[27] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel6submitEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5flagsERK11QModelIndex")) {
       taken[28] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel6revertEv")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel4sortEiN2Qt9SortOrderE")) {
       taken[29] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel17resetInternalDataEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
       taken[30] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE")) {
+      taken[31] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
+      taken[32] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
+      taken[33] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel6submitEv")) {
+      taken[34] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel6revertEv")) {
+      taken[35] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel17resetInternalDataEv")) {
+      taken[36] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[31] = call;
+      taken[37] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[32] = call;
+      taken[38] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[33] = call;
+      taken[39] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[34] = call;
+      taken[40] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
-      taken[35] = call;
+      taken[41] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
-      taken[36] = call;
+      taken[42] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
-      taken[37] = call;
+      taken[43] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -481,10 +535,10 @@ public:
       int column,
       const QModelIndex &parent) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall0 call = reinterpret_cast<CuteQHeaderDataProxyModelCall0>(taken[0]);
-      const QModelIndex * given = call(this, row, column, &parent, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall0 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall0>(taken[0]);
+      const QModelIndex * cuteGiven = cuteCall(this, row, column, &parent, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QHeaderDataProxyModel::index(row, column, parent);
   }
@@ -495,10 +549,10 @@ public:
   //      const
   QModelIndex parent(const QModelIndex &child) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall1 call = reinterpret_cast<CuteQHeaderDataProxyModelCall1>(taken[1]);
-      const QModelIndex * given = call(this, &child, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall1 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall1>(taken[1]);
+      const QModelIndex * cuteGiven = cuteCall(this, &child, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QHeaderDataProxyModel::parent(child);
   }
@@ -512,10 +566,10 @@ public:
       int column,
       const QModelIndex &idx) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall2 call = reinterpret_cast<CuteQHeaderDataProxyModelCall2>(taken[2]);
-      const QModelIndex * given = call(this, row, column, &idx, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall2 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall2>(taken[2]);
+      const QModelIndex * cuteGiven = cuteCall(this, row, column, &idx, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QHeaderDataProxyModel::sibling(row, column, idx);
   }
@@ -525,10 +579,10 @@ public:
   //  int QHeaderDataProxyModel::rowCount(const QModelIndex &parent) const
   int rowCount(const QModelIndex &parent) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall3 call = reinterpret_cast<CuteQHeaderDataProxyModelCall3>(taken[3]);
-      int given = call(this, &parent, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall3 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QHeaderDataProxyModel::rowCount(parent);
   }
@@ -539,10 +593,10 @@ public:
   //      const
   int columnCount(const QModelIndex &parent) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall4 call = reinterpret_cast<CuteQHeaderDataProxyModelCall4>(taken[4]);
-      int given = call(this, &parent, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall4 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QHeaderDataProxyModel::columnCount(parent);
   }
@@ -553,10 +607,10 @@ public:
   //      role) const
   QVariant data(const QModelIndex &index, int role) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall5 call = reinterpret_cast<CuteQHeaderDataProxyModelCall5>(taken[5]);
-      const QVariant * given = call(this, &index, role, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall5 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall5>(taken[5]);
+      const QVariant * cuteGiven = cuteCall(this, &index, role, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QHeaderDataProxyModel::data(index, role);
   }
@@ -570,10 +624,10 @@ public:
       const QVariant &value,
       int role) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall6 call = reinterpret_cast<CuteQHeaderDataProxyModelCall6>(taken[6]);
-      bool given = call(this, &index, &value, role, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall6 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &index, &value, role, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QHeaderDataProxyModel::setData(index, value, role);
   }
@@ -584,12 +638,25 @@ public:
   //      const
   bool hasChildren(const QModelIndex &parent) const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall7 call = reinterpret_cast<CuteQHeaderDataProxyModelCall7>(taken[7]);
-      bool given = call(this, &parent, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall7 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QHeaderDataProxyModel::hasChildren(parent);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  QHash<int, QByteArray> QHeaderDataProxyModel::roleNames() const
+  QHash<int, QByteArray> roleNames() const override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall8 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall8>(taken[8]);
+      const QHash<int, QByteArray> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QHeaderDataProxyModel::roleNames();
   }
 #endif  // QT_CONFIG(itemmodel)
 
@@ -600,11 +667,11 @@ public:
       int section,
       Qt::Orientation orientation,
       int role) const override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall8 call = reinterpret_cast<CuteQHeaderDataProxyModelCall8>(taken[8]);
-      const QVariant * given = call(this, section, static_cast<int>(orientation), role, &handled);
-      if (handled && given) return *given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall9 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall9>(taken[9]);
+      const QVariant * cuteGiven = cuteCall(this, section, static_cast<int>(orientation), role, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractItemModel::headerData(section, orientation, role);
   }
@@ -618,26 +685,83 @@ public:
       Qt::Orientation orientation,
       const QVariant &value,
       int role) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall9 call = reinterpret_cast<CuteQHeaderDataProxyModelCall9>(taken[9]);
-      bool given = call(this, section, static_cast<int>(orientation), &value, role, &handled);
-      if (handled) return given;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall10 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, section, static_cast<int>(orientation), &value, role, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::setHeaderData(section, orientation, value, role);
   }
 #endif  // QT_CONFIG(itemmodel)
 
 #if QT_CONFIG(itemmodel)
+  //  QMap<int, QVariant> QAbstractItemModel::itemData(const QModelIndex
+  //      &index) const
+  QMap<int, QVariant> itemData(const QModelIndex &index) const override {
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall11 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall11>(taken[11]);
+      const QMap<int, QVariant> * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAbstractItemModel::itemData(index);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  bool QAbstractItemModel::setItemData(const QModelIndex &index, const
+  //      QMap<int, QVariant> &roles)
+  bool setItemData(
+      const QModelIndex &index,
+      const QMap<int, QVariant> &roles) override {
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall12 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, &index, &roles, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QAbstractItemModel::setItemData(index, roles);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
   //  bool QAbstractItemModel::clearItemData(const QModelIndex &index)
   bool clearItemData(const QModelIndex &index) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall10 call = reinterpret_cast<CuteQHeaderDataProxyModelCall10>(taken[10]);
-      bool given = call(this, &index, &handled);
-      if (handled) return given;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall13 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::clearItemData(index);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  QStringList QAbstractItemModel::mimeTypes() const
+  QStringList mimeTypes() const override {
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall14 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall14>(taken[14]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAbstractItemModel::mimeTypes();
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  QMimeData *QAbstractItemModel::mimeData(const QModelIndexList
+  //      &indexes) const
+  QMimeData *mimeData(const QModelIndexList &indexes) const override {
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall15 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall15>(taken[15]);
+      void * cuteGiven = cuteCall(this, &indexes, &cuteHandled);
+      if (cuteHandled) return static_cast<QMimeData *>(cuteGiven);
+    }
+    return QAbstractItemModel::mimeData(indexes);
   }
 #endif  // QT_CONFIG(itemmodel)
 
@@ -651,11 +775,11 @@ public:
       int row,
       int column,
       const QModelIndex &parent) const override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall11 call = reinterpret_cast<CuteQHeaderDataProxyModelCall11>(taken[11]);
-      bool given = call(this, data, static_cast<int>(action), row, column, &parent, &handled);
-      if (handled) return given;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall16 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall16>(taken[16]);
+      bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::canDropMimeData(data, action, row, column, parent);
   }
@@ -671,11 +795,11 @@ public:
       int row,
       int column,
       const QModelIndex &parent) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall12 call = reinterpret_cast<CuteQHeaderDataProxyModelCall12>(taken[12]);
-      bool given = call(this, data, static_cast<int>(action), row, column, &parent, &handled);
-      if (handled) return given;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall17 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall17>(taken[17]);
+      bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::dropMimeData(data, action, row, column, parent);
   }
@@ -684,11 +808,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  Qt::DropActions QAbstractItemModel::supportedDropActions() const
   Qt::DropActions supportedDropActions() const override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall13 call = reinterpret_cast<CuteQHeaderDataProxyModelCall13>(taken[13]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<Qt::DropAction>::fromInt(given);
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall18 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall18>(taken[18]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::DropAction>::fromInt(cuteGiven);
     }
     return QAbstractItemModel::supportedDropActions();
   }
@@ -697,11 +821,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  Qt::DropActions QAbstractItemModel::supportedDragActions() const
   Qt::DropActions supportedDragActions() const override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall14 call = reinterpret_cast<CuteQHeaderDataProxyModelCall14>(taken[14]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<Qt::DropAction>::fromInt(given);
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall19 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall19>(taken[19]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::DropAction>::fromInt(cuteGiven);
     }
     return QAbstractItemModel::supportedDragActions();
   }
@@ -711,11 +835,11 @@ public:
   //  bool QAbstractItemModel::insertRows(int row, int count, const
   //      QModelIndex &parent)
   bool insertRows(int row, int count, const QModelIndex &parent) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall15 call = reinterpret_cast<CuteQHeaderDataProxyModelCall15>(taken[15]);
-      bool given = call(this, row, count, &parent, &handled);
-      if (handled) return given;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall20 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall20>(taken[20]);
+      bool cuteGiven = cuteCall(this, row, count, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::insertRows(row, count, parent);
   }
@@ -728,11 +852,11 @@ public:
       int column,
       int count,
       const QModelIndex &parent) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall16 call = reinterpret_cast<CuteQHeaderDataProxyModelCall16>(taken[16]);
-      bool given = call(this, column, count, &parent, &handled);
-      if (handled) return given;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall21 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall21>(taken[21]);
+      bool cuteGiven = cuteCall(this, column, count, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::insertColumns(column, count, parent);
   }
@@ -742,11 +866,11 @@ public:
   //  bool QAbstractItemModel::removeRows(int row, int count, const
   //      QModelIndex &parent)
   bool removeRows(int row, int count, const QModelIndex &parent) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall17 call = reinterpret_cast<CuteQHeaderDataProxyModelCall17>(taken[17]);
-      bool given = call(this, row, count, &parent, &handled);
-      if (handled) return given;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall22 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall22>(taken[22]);
+      bool cuteGiven = cuteCall(this, row, count, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::removeRows(row, count, parent);
   }
@@ -759,11 +883,11 @@ public:
       int column,
       int count,
       const QModelIndex &parent) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall18 call = reinterpret_cast<CuteQHeaderDataProxyModelCall18>(taken[18]);
-      bool given = call(this, column, count, &parent, &handled);
-      if (handled) return given;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall23 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall23>(taken[23]);
+      bool cuteGiven = cuteCall(this, column, count, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::removeColumns(column, count, parent);
   }
@@ -779,11 +903,11 @@ public:
       int count,
       const QModelIndex &destinationParent,
       int destinationChild) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall19 call = reinterpret_cast<CuteQHeaderDataProxyModelCall19>(taken[19]);
-      bool given = call(this, &sourceParent, sourceRow, count, &destinationParent, destinationChild, &handled);
-      if (handled) return given;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall24 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall24>(taken[24]);
+      bool cuteGiven = cuteCall(this, &sourceParent, sourceRow, count, &destinationParent, destinationChild, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::moveRows(sourceParent, sourceRow, count, destinationParent, destinationChild);
   }
@@ -799,11 +923,11 @@ public:
       int count,
       const QModelIndex &destinationParent,
       int destinationChild) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall20 call = reinterpret_cast<CuteQHeaderDataProxyModelCall20>(taken[20]);
-      bool given = call(this, &sourceParent, sourceColumn, count, &destinationParent, destinationChild, &handled);
-      if (handled) return given;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall25 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall25>(taken[25]);
+      bool cuteGiven = cuteCall(this, &sourceParent, sourceColumn, count, &destinationParent, destinationChild, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::moveColumns(sourceParent, sourceColumn, count, destinationParent, destinationChild);
   }
@@ -812,11 +936,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::fetchMore(const QModelIndex &parent)
   void fetchMore(const QModelIndex &parent) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall21 call = reinterpret_cast<CuteQHeaderDataProxyModelCall21>(taken[21]);
-      call(this, &parent, &handled);
-      if (handled) return;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall26 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall26>(taken[26]);
+      cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::fetchMore(parent);
   }
@@ -826,11 +950,11 @@ public:
   //  bool QAbstractItemModel::canFetchMore(const QModelIndex &parent)
   //      const
   bool canFetchMore(const QModelIndex &parent) const override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall22 call = reinterpret_cast<CuteQHeaderDataProxyModelCall22>(taken[22]);
-      bool given = call(this, &parent, &handled);
-      if (handled) return given;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall27 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall27>(taken[27]);
+      bool cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::canFetchMore(parent);
   }
@@ -840,11 +964,11 @@ public:
   //  Qt::ItemFlags QAbstractItemModel::flags(const QModelIndex &index)
   //      const
   Qt::ItemFlags flags(const QModelIndex &index) const override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall23 call = reinterpret_cast<CuteQHeaderDataProxyModelCall23>(taken[23]);
-      int given = call(this, &index, &handled);
-      if (handled) return QFlags<Qt::ItemFlag>::fromInt(given);
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall28 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall28>(taken[28]);
+      int cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::ItemFlag>::fromInt(cuteGiven);
     }
     return QAbstractItemModel::flags(index);
   }
@@ -853,11 +977,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::sort(int column, Qt::SortOrder order)
   void sort(int column, Qt::SortOrder order) override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall24 call = reinterpret_cast<CuteQHeaderDataProxyModelCall24>(taken[24]);
-      call(this, column, static_cast<int>(order), &handled);
-      if (handled) return;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall29 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall29>(taken[29]);
+      cuteCall(this, column, static_cast<int>(order), &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::sort(column, order);
   }
@@ -866,24 +990,44 @@ public:
 #if QT_CONFIG(itemmodel)
   //  QModelIndex QAbstractItemModel::buddy(const QModelIndex &index) const
   QModelIndex buddy(const QModelIndex &index) const override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall25 call = reinterpret_cast<CuteQHeaderDataProxyModelCall25>(taken[25]);
-      const QModelIndex * given = call(this, &index, &handled);
-      if (handled && given) return *given;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall30 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall30>(taken[30]);
+      const QModelIndex * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractItemModel::buddy(index);
   }
 #endif  // QT_CONFIG(itemmodel)
 
 #if QT_CONFIG(itemmodel)
+  //  QModelIndexList QAbstractItemModel::match(const QModelIndex &start,
+  //      int role, const QVariant &value, int hits, Qt::MatchFlags flags)
+  //      const
+  QModelIndexList match(
+      const QModelIndex &start,
+      int role,
+      const QVariant &value,
+      int hits,
+      Qt::MatchFlags flags) const override {
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall31 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall31>(taken[31]);
+      const QList<QModelIndex> * cuteGiven = cuteCall(this, &start, role, &value, hits, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAbstractItemModel::match(start, role, value, hits, flags);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
   //  QSize QAbstractItemModel::span(const QModelIndex &index) const
   QSize span(const QModelIndex &index) const override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall26 call = reinterpret_cast<CuteQHeaderDataProxyModelCall26>(taken[26]);
-      const QSize * given = call(this, &index, &handled);
-      if (handled && given) return *given;
+    if (taken[32]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall32 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall32>(taken[32]);
+      const QSize * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractItemModel::span(index);
   }
@@ -895,11 +1039,11 @@ public:
   void multiData(
       const QModelIndex &index,
       QModelRoleDataSpan roleDataSpan) const override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall27 call = reinterpret_cast<CuteQHeaderDataProxyModelCall27>(taken[27]);
-      call(this, &index, &roleDataSpan, &handled);
-      if (handled) return;
+    if (taken[33]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall33 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall33>(taken[33]);
+      cuteCall(this, &index, &roleDataSpan, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::multiData(index, roleDataSpan);
   }
@@ -908,11 +1052,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  bool QAbstractItemModel::submit()
   bool submit() override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall28 call = reinterpret_cast<CuteQHeaderDataProxyModelCall28>(taken[28]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall34 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall34>(taken[34]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::submit();
   }
@@ -921,11 +1065,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::revert()
   void revert() override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall29 call = reinterpret_cast<CuteQHeaderDataProxyModelCall29>(taken[29]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[35]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall35 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall35>(taken[35]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::revert();
   }
@@ -934,11 +1078,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::resetInternalData()
   void resetInternalData() override {
-    if (taken[30]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall30 call = reinterpret_cast<CuteQHeaderDataProxyModelCall30>(taken[30]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[36]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall36 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall36>(taken[36]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::resetInternalData();
   }
@@ -947,11 +1091,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[31]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall31 call = reinterpret_cast<CuteQHeaderDataProxyModelCall31>(taken[31]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall37 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall37>(taken[37]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -960,11 +1104,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[32]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall32 call = reinterpret_cast<CuteQHeaderDataProxyModelCall32>(taken[32]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall38 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall38>(taken[38]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -973,11 +1117,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[33]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall33 call = reinterpret_cast<CuteQHeaderDataProxyModelCall33>(taken[33]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall39 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall39>(taken[39]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -986,11 +1130,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[34]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall34 call = reinterpret_cast<CuteQHeaderDataProxyModelCall34>(taken[34]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall40 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall40>(taken[40]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -999,11 +1143,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[35]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall35 call = reinterpret_cast<CuteQHeaderDataProxyModelCall35>(taken[35]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall41 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall41>(taken[41]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1012,11 +1156,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[36]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall36 call = reinterpret_cast<CuteQHeaderDataProxyModelCall36>(taken[36]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall42 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall42>(taken[42]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1025,15 +1169,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[37]) {
-      int handled = 0;
-      CuteQHeaderDataProxyModelCall37 call = reinterpret_cast<CuteQHeaderDataProxyModelCall37>(taken[37]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteQHeaderDataProxyModelCall43 cuteCall = reinterpret_cast<CuteQHeaderDataProxyModelCall43>(taken[43]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QHeaderDataProxyModel::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QHeaderDataProxyModel::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QHeaderDataProxyModel::metaObject() const
@@ -1228,6 +1415,13 @@ bool ritual_take_QHeaderDataProxyModel(
   return static_cast<CuteQHeaderDataProxyModel *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QHeaderDataProxyModel, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QHeaderDataProxyModel() {
+  return &QHeaderDataProxyModel::staticMetaObject;
+}
+
 //  QModelIndex QHeaderDataProxyModel::index(int row, int column, const
 //      QModelIndex &parent) const
 extern "C" Q_DECL_EXPORT
@@ -1358,6 +1552,22 @@ void ritual_set_21QHeaderDataProxyModel13m_orientation(
     QHeaderDataProxyModel *self,
     Qt::Orientation value) {
   self->m_orientation = value;
+}
+
+#endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_tableview)
+
+//  QHash<int, QByteArray> QHeaderDataProxyModel::roleNames() const
+extern "C" Q_DECL_EXPORT
+QHash<int, QByteArray> *ritual_own_ZNK21QHeaderDataProxyModel9roleNamesEv(
+    const QHeaderDataProxyModel *self) {
+  return new QHash<int, QByteArray>(
+      self->QHeaderDataProxyModel::roleNames());
 }
 
 #endif  // QT_CONFIG(quick_tableview)

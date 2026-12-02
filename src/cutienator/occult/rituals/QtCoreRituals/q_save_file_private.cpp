@@ -194,6 +194,23 @@ inline QSaveFilePrivate::~QSaveFilePrivate()
 {
 }
 #endif  // QT_CONFIG(temporaryfile)
+
+//  from src/corelib/io/qfiledevice.cpp, line 58, as _ZN18QFileDevicePrivate8setErrorEN11QFileDevice9FileErrorE7QString
+inline void QFileDevicePrivate::setError(QFileDevice::FileError err, QString errStr)
+{
+    error = err;
+    errorString = std::move(errStr);
+}
+
+//  from src/corelib/io/qsavefile.cpp, line 27, as _ZN16QSaveFilePrivateC1Ev
+#if QT_CONFIG(temporaryfile)
+inline QSaveFilePrivate::QSaveFilePrivate()
+    : writeError(QFileDevice::NoError),
+      useTemporaryFile(true),
+      directWriteFallback(false)
+{
+}
+#endif  // QT_CONFIG(temporaryfile)
 //  -----------------------------------------------------------------------
 
 //  A QSaveFilePrivate that Python can take functions over in. Every QSaveFilePrivate

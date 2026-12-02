@@ -33,6 +33,7 @@
       "address", "address"
     ],
     "ritual_take_QQuick3DItem2D": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DItem2D": ["address"],
     "ritual_own_ZN14QQuick3DItem2D7preSyncEv": ["nothing", "address"],
     "ritual_own_ZN14QQuick3DItem2D17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"

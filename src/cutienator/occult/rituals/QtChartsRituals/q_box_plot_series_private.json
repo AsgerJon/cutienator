@@ -101,6 +101,7 @@
     "ritual_take_QBoxPlotSeriesPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QBoxPlotSeriesPrivate": ["address"],
     "ritual_own_ZN21QBoxPlotSeriesPrivate18initializeGraphicsEP13QGraphicsItem": [
       "nothing", "address", "address"
     ],
@@ -151,6 +152,9 @@
     ],
     "ritual_own_ZN21QBoxPlotSeriesPrivate20initializeAnimationsE6QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve": [
       "nothing", "address", "int", "int", "address"
+    ],
+    "ritual_own_ZN21QBoxPlotSeriesPrivate19createLegendMarkersEP7QLegend": [
+      "address", "address", "address"
     ]
   }
 }

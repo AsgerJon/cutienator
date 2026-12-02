@@ -34,6 +34,13 @@
     ],
     "ritual_take_QRemoteObjectAbstractPersistedStore": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QRemoteObjectAbstractPersistedStore": ["address"],
+    "ritual_ZN35QRemoteObjectAbstractPersistedStoreC1EP7QObject": [
+      "address", "address"
+    ],
+    "ritual_ZN35QRemoteObjectAbstractPersistedStoreC1ER42QRemoteObjectAbstractPersistedStorePrivateP7QObject": [
+      "address", "address", "address"
     ]
   }
 }

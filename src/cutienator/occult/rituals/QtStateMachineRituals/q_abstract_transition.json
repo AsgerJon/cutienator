@@ -69,6 +69,7 @@
     "ritual_take_QAbstractTransition": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstractTransition": ["address"],
     "ritual_own_ZN19QAbstractTransition5eventEP6QEvent": [
       "bool", "address", "address"
     ],

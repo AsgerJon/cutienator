@@ -37,6 +37,7 @@
     "ritual_ZN17QSSGAssetImporter6importERK4QUrlRK11QJsonObjectRN13QSSGSceneDesc5SceneE": [
       "text", "address", "address", "address", "address"
     ],
-    "ritual_take_QSSGAssetImporter": ["bool", "address", "chars", "address"]
+    "ritual_take_QSSGAssetImporter": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSSGAssetImporter": ["address"]
   }
 }

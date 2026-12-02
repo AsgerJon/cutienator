@@ -321,6 +321,12 @@
     ],
     "ritual_own_ZN8QRhiNull14setVertexInputEP17QRhiCommandBufferiiPKSt4pairIP10QRhiBufferjES4_jNS0_11IndexFormatE": [
       "nothing", "address", "address", "int", "int", "address", "address", "unsigned int", "int"
+    ],
+    "ritual_own_ZNK8QRhiNull21supportedSampleCountsEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK8QRhiNull21supportedShadingRatesEi": [
+      "address", "address", "int"
     ]
   }
 }

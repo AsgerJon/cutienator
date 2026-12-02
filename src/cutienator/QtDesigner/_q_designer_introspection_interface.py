@@ -60,8 +60,8 @@ class QDesignerIntrospectionInterface(CuteMixin, metaclass=MetaCute):
   ------------------
 
   5 of the 7 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -162,15 +162,15 @@ class QDesignerIntrospectionInterface(CuteMixin, metaclass=MetaCute):
     """
     Qt's
     'QDesignerIntrospectionInterface::QDesignerIntrospectionInterface()': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    class is abstract, so C++ cannot make one, and the Cute++ class does not
+    fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QDesignerIntrospectionInterface.__init__' has no cute function "
         "yet. Qt's "
         "'QDesignerIntrospectionInterface::QDesignerIntrospectionInterface()"
-        "': the class is abstract, so C++ cannot make one, and the C++ "
-        "class of ours does not fill in every function it leaves open.")
+        "': the class is abstract, so C++ cannot make one, and the Cute++ "
+        "class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

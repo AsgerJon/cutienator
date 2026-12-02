@@ -2014,6 +2014,24 @@ inline void QHttpNetworkConnectionPrivate::emitProxyAuthenticationRequired(const
     copyCredentials(i, auth, true);
 }
 #endif  // !defined(QT_NO_NETWORKPROXY)
+
+//  from src/network/access/qhttpnetworkconnectionchannel.cpp, line 36, as local:qhttpnetworkconnectionchannel.cpp:keepAliveIdleOption
+static const char keepAliveIdleOption[] = "QT_QNAM_TCP_KEEPIDLE";
+
+//  from src/network/access/qhttpnetworkconnectionchannel.cpp, line 37, as local:qhttpnetworkconnectionchannel.cpp:keepAliveIntervalOption
+static const char keepAliveIntervalOption[] = "QT_QNAM_TCP_KEEPINTVL";
+
+//  from src/network/access/qhttpnetworkconnectionchannel.cpp, line 38, as local:qhttpnetworkconnectionchannel.cpp:keepAliveCountOption
+static const char keepAliveCountOption[] = "QT_QNAM_TCP_KEEPCNT";
+
+//  from src/network/access/qhttpnetworkconnectionchannel.cpp, line 39, as local:qhttpnetworkconnectionchannel.cpp:TCP_KEEPIDLE_DEF
+static const int TCP_KEEPIDLE_DEF = 60;
+
+//  from src/network/access/qhttpnetworkconnectionchannel.cpp, line 40, as local:qhttpnetworkconnectionchannel.cpp:TCP_KEEPINTVL_DEF
+static const int TCP_KEEPINTVL_DEF = 10;
+
+//  from src/network/access/qhttpnetworkconnectionchannel.cpp, line 41, as local:qhttpnetworkconnectionchannel.cpp:TCP_KEEPCNT_DEF
+static const int TCP_KEEPCNT_DEF = 5;
 //  -----------------------------------------------------------------------
 
 //  QHttpNetworkConnection *QHttpNetworkConnectionPrivate::q_func()

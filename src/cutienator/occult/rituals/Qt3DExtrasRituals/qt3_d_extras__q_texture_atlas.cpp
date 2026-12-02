@@ -38,6 +38,7 @@
 //  of each file it comes from, as its own SPDX line has it:
 //    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
 //      GPL-3.0-only
+//    NOASSERTION
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
 
@@ -571,6 +572,145 @@ inline int QTextureAtlas::imagePadding(TextureId id) const
     return (it != d->m_textures.cend()) ? it->padding : -1;
 }
 }  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qtextureatlas.cpp, line 112, as _ZN10Qt3DExtras22QTextureAtlasGeneratorclEv
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline Qt3DRender::QTextureDataPtr QTextureAtlasGenerator::operator()()
+{
+    Qt3DRender::QTextureImageDataPtr texImage = Qt3DRender::QTextureImageDataPtr::create();
+    texImage->setTarget(QOpenGLTexture::Target2D);
+    texImage->setWidth(m_data->width());
+    texImage->setHeight(m_data->height());
+    texImage->setDepth(1);
+    texImage->setFaces(1);
+    texImage->setLayers(1);
+    texImage->setMipLevels(1);
+    texImage->setFormat(static_cast<QOpenGLTexture::TextureFormat>(m_format));
+    texImage->setPixelFormat(m_pixelFormat);
+    texImage->setPixelType(QOpenGLTexture::UInt8);
+
+    const QByteArray bytes = m_data->createUpdatedImageData();
+    texImage->setData(bytes, 1);
+
+    Qt3DRender::QTextureDataPtr generatedData = Qt3DRender::QTextureDataPtr::create();
+    generatedData->setTarget(Qt3DRender::QAbstractTexture::Target2D);
+    generatedData->setFormat(m_format);
+    generatedData->setWidth(m_data->width());
+    generatedData->setHeight(m_data->height());
+    generatedData->setDepth(1);
+    generatedData->setLayers(1);
+    generatedData->addImageData(texImage);
+
+    return generatedData;
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qtextureatlas.cpp, line 141, as _ZNK10Qt3DExtras22QTextureAtlasGeneratoreqERKN10Qt3DRender17QTextureGeneratorE
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline bool QTextureAtlasGenerator::operator==(const QTextureGenerator &other) const
+{
+    const QTextureAtlasGenerator *otherFunctor = Qt3DCore::functor_cast<QTextureAtlasGenerator>(&other);
+    return (otherFunctor != nullptr
+            && otherFunctor->m_data == m_data
+            && otherFunctor->m_atlasId == m_atlasId
+            && otherFunctor->m_generation == m_generation);
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qtextureatlas.cpp, line 36, as _ZN10Qt3DExtras17QTextureAtlasData22createUpdatedImageDataEv
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline QByteArray QTextureAtlasData::createUpdatedImageData()
+{
+    m_mutex.lock();
+    const QList<Update> updates = std::move(m_updates);
+    m_mutex.unlock();
+
+    // copy sub-images into the actual texture image
+    for (const Update &update : updates) {
+        const QImage &image = update.image;
+
+        const int padding = update.textureInfo.padding;
+        const QRect imgRect = update.textureInfo.position;
+        const QRect alloc = imgRect.adjusted(-padding, -padding, padding, padding);
+
+        // bytes per pixel
+        if (image.depth() != m_image.depth()) {
+            qWarning() << "[QTextureAtlas] Image depth does not match. Original =" << m_image.depth() << ", Sub-Image =" << image.depth();
+            continue;
+        }
+        int bpp = image.depth() / 8;
+
+        // copy image contents into texture image
+        // use image border pixels to fill the padding region
+        for (int y = alloc.top(); y <= alloc.bottom(); y++) {
+            uchar *dstLine = m_image.scanLine(y);
+
+            uchar *dstPadL = &dstLine[bpp * alloc.left()];
+            uchar *dstPadR = &dstLine[bpp * imgRect.right()];
+            uchar *dstImg  = &dstLine[bpp * imgRect.left()];
+
+            // do padding with 0 in the upper/lower padding parts around the actual image
+            if (y < imgRect.top() || y > imgRect.bottom()) {
+                memset(dstPadL, 0, bpp * (imgRect.width() + 2 * padding));
+                continue;
+            }
+
+            // copy left and right padding pixels
+            memset(dstPadL, 0, bpp * padding);
+            memset(dstPadR, 0, bpp * padding);
+
+            // copy image scanline
+            const int ySrc = qBound(0, y - imgRect.top(), image.height()-1);
+            memcpy(dstImg, image.scanLine(ySrc), bpp * imgRect.width());
+        }
+    }
+
+    return QByteArray(reinterpret_cast<const char*>(m_image.constBits()), m_image.sizeInBytes());
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qtextureatlas.cpp, line 171, as _ZN10Qt3DExtras13QTextureAtlas8addImageERK6QImagei
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline QTextureAtlas::TextureId QTextureAtlas::addImage(const QImage &image, int padding)
+{
+    Q_D(QTextureAtlas);
+
+    // lazily create image and allocator to allow setWidth/setHeight after object construction
+    if (!d->m_allocator) {
+        Q_ASSERT(d->m_data.isNull());
+
+        d->m_allocator.reset(new AreaAllocator(QSize(width(), height())));
+        d->m_data = QTextureAtlasDataPtr::create(width(), height(), image.format());
+    }
+
+    const QSize allocSz = image.size() + QSize(2 * padding, 2 * padding);
+
+    // try to allocate space within image space
+    const QRect alloc = d->m_allocator->allocate(allocSz);
+    if (alloc.isEmpty())
+        return InvalidTexture;
+
+    const QRect imgRect = alloc.adjusted(padding, padding, -padding, -padding);
+    AtlasTexture tex;
+    tex.position = imgRect;
+    tex.padding = padding;
+
+    // store texture
+    TextureId id = d->m_currId++;
+    d->m_textures[id] = tex;
+    d->m_data->addImage(tex, image);
+
+    // update data functor
+    d->m_currGen++;
+    d->setDataFunctor(QTextureAtlasGeneratorPtr::create(d));
+
+    return id;
+}
+}  // namespace Qt3DExtras
 //  -----------------------------------------------------------------------
 
 //  A Qt3DExtras::QTextureAtlas that Python can take functions over in. Every Qt3DExtras::QTextureAtlas
@@ -738,6 +878,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : Qt3DExtras::QTextureAtlas::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return Qt3DExtras::QTextureAtlas::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *Qt3DExtras::QTextureAtlas::metaObject() const
@@ -877,4 +1060,11 @@ bool ritual_take_Qt3DExtras_QTextureAtlas(
     const char *key,
     void *call) {
   return static_cast<CuteQt3DExtras_QTextureAtlas *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for Qt3DExtras::QTextureAtlas, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_Qt3DExtras_QTextureAtlas() {
+  return &Qt3DExtras::QTextureAtlas::staticMetaObject;
 }

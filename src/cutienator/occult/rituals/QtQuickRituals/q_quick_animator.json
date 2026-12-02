@@ -62,6 +62,7 @@
       "nothing", "address", "double"
     ],
     "ritual_take_QQuickAnimator": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickAnimator": ["address"],
     "ritual_own_ZNK14QQuickAnimator14threadingModelEv": ["int", "address"],
     "ritual_own_ZN14QQuickAnimator10transitionER5QListI17QQuickStateActionERS0_I12QQmlPropertyEN23QQuickAbstractAnimation19TransitionDirectionEP7QObject": [
       "address", "address", "address", "address", "int", "address"

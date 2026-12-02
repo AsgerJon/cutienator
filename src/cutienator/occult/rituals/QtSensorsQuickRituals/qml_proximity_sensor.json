@@ -24,6 +24,7 @@
     "ritual_take_QmlProximitySensor": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QmlProximitySensor": ["address"],
     "ritual_own_ZNK18QmlProximitySensor6sensorEv": ["address", "address"],
     "ritual_own_ZNK18QmlProximitySensor13createReadingEv": [
       "address", "address"

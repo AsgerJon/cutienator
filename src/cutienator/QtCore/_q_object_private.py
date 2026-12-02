@@ -23,7 +23,8 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import Qt, QList, QMetaObject, QObjectData, QtPrivate
+from . import Qt, QtPrivate_6_12_0, QList, QMetaObject, QObjectData
+from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -66,19 +67,15 @@ class QObjectPrivate(QObjectData):
   'maybeSignalConnected', 'isDeclarativeSignalConnected', 'connectNotify',
   'disconnectNotify', 'reinitBindingStorageAfterThreadMove', 'connectImpl',
   'connect', 'disconnect', 'writeToDebugStream',
-  'getPropertyAdaptorSlotObject'. None can be made from Python: one comes out
-  of a function of another class that gives one back. The data members of
-  Qt's QObjectPrivate that Python can read are attributes, 1 in all:
-  'extraData'; see the section 'NAMESPACE'.
+  'getPropertyAdaptorSlotObject'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QObjectPrivate that Python can read
+  are attributes, 1 in all: 'extraData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QObject *QObjectPrivate::q_func() const': takes in Python
     what 'QObject *QObjectPrivate::q_func()' takes.
-  - Qt's 'QObjectPrivate::QObjectPrivate(decltype(QObjectPrivateVersion)
-    version)': names the enum 'QtPrivate_6_12_0', whose class cannot be named
-    here.
   - Qt's 'QObjectPrivate::~QObjectPrivate()': the destructor: Python never
     removes a C++ QObjectPrivate.
   - Qt's 'const QObjectPrivate *QObjectPrivate::get(const QObject *o)': takes
@@ -104,8 +101,8 @@ class QObjectPrivate(QObjectData):
     is as in C++.
   - Python never removes the C++ QObjectPrivate.
   - Each name of Qt's QObjectPrivate that has no cute function yet,
-    '__init__', 'flagsForDumping', 'removeConnection', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'flagsForDumping', 'removeConnection', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QObjectPrivate, each a class in here as in
@@ -2706,8 +2703,14 @@ class QObjectPrivate(QObjectData):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QObjectPrivate'
 
-  #  A C++ QObjectPrivate Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  What C++ makes a QObjectPrivate of, unasked, where a QObjectPrivate is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QObjectPrivate is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QtPrivate_6_12_0',)
+
+  #  A C++ QObjectPrivate Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QObjectPrivate'
 
@@ -3029,18 +3032,31 @@ class QObjectPrivate(QObjectData):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QtPrivate_6_12_0)
+  def __init__(
+      self,
+      version: QtPrivate_6_12_0 = QtPrivate_6_12_0.QObjectPrivateVersion,
+  ) -> None:
     """
-    Qt's 'QObjectPrivate::QObjectPrivate(decltype(QObjectPrivateVersion)
-    version)': names the enum 'QtPrivate_6_12_0', whose class cannot be named
-    here.
+    Notes what was given, for Qt's
+    'QObjectPrivate::QObjectPrivate(decltype(QObjectPrivateVersion)
+    version)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qobjectprivate.html#QObjectPrivate
+
+    Parameters
+    ----------
+
+    version : QtPrivate_6_12_0
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtPrivate_6_12_0.QObjectPrivateVersion.
     """
-    raise NotImplementedError(
-        "'QObjectPrivate.__init__' has no cute function yet. Qt's "
-        "'QObjectPrivate::QObjectPrivate(decltype(QObjectPrivateVersion) "
-        "version)': names the enum 'QtPrivate_6_12_0', whose class cannot "
-        "be named here.")
+    #  QObjectPrivate::QObjectPrivate(decltype(QObjectPrivateVersion)
+    #      version)
+    self._noteCreation(QObjectPrivate, lambda: Rituals.call(
+        'ritual_ZN14QObjectPrivateC1E16QtPrivate_6_12_0', version.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

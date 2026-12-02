@@ -22,7 +22,7 @@ from ..QtCore import QMap, QObject, QStringList
 from ..QtQuick3DAssetUtils import QSSGSceneDesc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDir, QJsonObject, QMetaObject, QUrl
 else:
@@ -52,8 +52,8 @@ class QSSGAssetImporter(QObject):
   Every function of Qt's QSSGAssetImporter that has a ritual and that Python
   can call so far, 9 names in all: 'metaObject', 'tr', 'name',
   'inputExtensions', 'outputExtension', 'type', 'importOptions',
-  'typeDescription', 'import_'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'typeDescription', 'import_'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +66,7 @@ class QSSGAssetImporter(QObject):
   What has no ritual
   ------------------
 
-  3 of the 15 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 15 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -84,9 +82,6 @@ class QSSGAssetImporter(QObject):
   - Qt tells when it has removed the C++ QSSGAssetImporter. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QSSGAssetImporter that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,20 +139,10 @@ class QSSGAssetImporter(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSSGAssetImporter'
 
-  #  A C++ QSSGAssetImporter Python makes is of a C++ class of ours, in which
+  #  A C++ QSSGAssetImporter Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSSGAssetImporter'
-
-  #  The functions Qt calls itself that QSSGAssetImporter is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'inputExtensions': (
-          'QStringList QSSGAssetImporter::inputExtensions() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QSSGAssetImporter is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -167,6 +152,11 @@ class QSSGAssetImporter(QObject):
       'name': (
           ('_ZNK17QSSGAssetImporter4nameEv',
            ('address', 'text', ''),
+           ()),
+      ),
+      'inputExtensions': (
+          ('_ZNK17QSSGAssetImporter15inputExtensionsEv',
+           ('address', 'list', 'QList|text'),
            ()),
       ),
       'outputExtension': (
@@ -251,9 +241,13 @@ class QSSGAssetImporter(QObject):
       The text Qt gave back.
     """
 
+  @abstract
   def inputExtensions(self) -> QStringList:
     """
-    Calls Qt's 'QStringList QSSGAssetImporter::inputExtensions() const'.
+    Qt's 'QStringList QSSGAssetImporter::inputExtensions() const', an
+    abstract method: a class built on QSSGAssetImporter writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgassetimporter.html#inputExtensions
@@ -264,11 +258,6 @@ class QSSGAssetImporter(QObject):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QSSGAssetImporter::inputExtensions() const
-    address = self.uglySide.call(
-        'ritual_ZNK17QSSGAssetImporter15inputExtensionsEv',
-    )
-    return QStringList._cuteOwning(address)
 
   @abstract
   def outputExtension(self) -> str:
@@ -357,18 +346,19 @@ class QSSGAssetImporter(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QSSGAssetImporter::QSSGAssetImporter()': the class is abstract, so
-    C++ cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QSSGAssetImporter::QSSGAssetImporter()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgassetimporter.html#QSSGAssetImporter
     """
-    raise NotImplementedError(
-        "'QSSGAssetImporter.__init__' has no cute function yet. Qt's "
-        "'QSSGAssetImporter::QSSGAssetImporter()': the class is abstract, "
-        "so C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+    #  QSSGAssetImporter::QSSGAssetImporter()
+    self._noteCreation(QSSGAssetImporter, lambda: Rituals.call(
+        'ritual_ZN17QSSGAssetImporterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

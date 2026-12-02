@@ -189,25 +189,31 @@ typedef QString * (*CuteQSvgStyleSelectorCall1)(const void *, const QCss::StyleS
 typedef bool (*CuteQSvgStyleSelectorCall2)(const void *, const QCss::StyleSelector::NodePtr *, int *);
 #endif  // !defined(QT_NO_CSSPARSER)
 #if !defined(QT_NO_CSSPARSER)
-typedef bool (*CuteQSvgStyleSelectorCall3)(const void *, const QCss::StyleSelector::NodePtr *, int *);
+typedef const QList<QString> * (*CuteQSvgStyleSelectorCall3)(const void *, const QCss::StyleSelector::NodePtr *, int *);
 #endif  // !defined(QT_NO_CSSPARSER)
 #if !defined(QT_NO_CSSPARSER)
-typedef const QCss::StyleSelector::NodePtr * (*CuteQSvgStyleSelectorCall4)(const void *, const QCss::StyleSelector::NodePtr *, int *);
+typedef const QList<QString> * (*CuteQSvgStyleSelectorCall4)(const void *, const QCss::StyleSelector::NodePtr *, int *);
 #endif  // !defined(QT_NO_CSSPARSER)
 #if !defined(QT_NO_CSSPARSER)
-typedef const QCss::StyleSelector::NodePtr * (*CuteQSvgStyleSelectorCall5)(const void *, const QCss::StyleSelector::NodePtr *, int *);
+typedef bool (*CuteQSvgStyleSelectorCall5)(const void *, const QCss::StyleSelector::NodePtr *, int *);
 #endif  // !defined(QT_NO_CSSPARSER)
 #if !defined(QT_NO_CSSPARSER)
 typedef const QCss::StyleSelector::NodePtr * (*CuteQSvgStyleSelectorCall6)(const void *, const QCss::StyleSelector::NodePtr *, int *);
 #endif  // !defined(QT_NO_CSSPARSER)
 #if !defined(QT_NO_CSSPARSER)
-typedef void (*CuteQSvgStyleSelectorCall7)(const void *, const QCss::StyleSelector::NodePtr *, int *);
+typedef const QCss::StyleSelector::NodePtr * (*CuteQSvgStyleSelectorCall7)(const void *, const QCss::StyleSelector::NodePtr *, int *);
+#endif  // !defined(QT_NO_CSSPARSER)
+#if !defined(QT_NO_CSSPARSER)
+typedef const QCss::StyleSelector::NodePtr * (*CuteQSvgStyleSelectorCall8)(const void *, const QCss::StyleSelector::NodePtr *, int *);
+#endif  // !defined(QT_NO_CSSPARSER)
+#if !defined(QT_NO_CSSPARSER)
+typedef void (*CuteQSvgStyleSelectorCall9)(const void *, const QCss::StyleSelector::NodePtr *, int *);
 #endif  // !defined(QT_NO_CSSPARSER)
 class CuteQSvgStyleSelector : public QSvgStyleSelector {
 public:
   using QSvgStyleSelector::QSvgStyleSelector;
   CuteQSvgStyleSelector(const QSvgStyleSelector & other) : QSvgStyleSelector(other) {}
-  void *taken[8] = {};
+  void *taken[10] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_CSSPARSER)
@@ -229,32 +235,44 @@ public:
     }
 #endif  // !defined(QT_NO_CSSPARSER)
 #if !defined(QT_NO_CSSPARSER)
-    if (!std::strcmp(key, "_ZNK4QCss13StyleSelector10isNullNodeENS0_7NodePtrE")) {
+    if (!std::strcmp(key, "_ZNK4QCss13StyleSelector7nodeIdsENS0_7NodePtrE")) {
       taken[3] = call;
       return true;
     }
 #endif  // !defined(QT_NO_CSSPARSER)
 #if !defined(QT_NO_CSSPARSER)
-    if (!std::strcmp(key, "_ZNK4QCss13StyleSelector10parentNodeENS0_7NodePtrE")) {
+    if (!std::strcmp(key, "_ZNK4QCss13StyleSelector9nodeNamesENS0_7NodePtrE")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_CSSPARSER)
 #if !defined(QT_NO_CSSPARSER)
-    if (!std::strcmp(key, "_ZNK4QCss13StyleSelector19previousSiblingNodeENS0_7NodePtrE")) {
+    if (!std::strcmp(key, "_ZNK4QCss13StyleSelector10isNullNodeENS0_7NodePtrE")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_CSSPARSER)
 #if !defined(QT_NO_CSSPARSER)
-    if (!std::strcmp(key, "_ZNK4QCss13StyleSelector13duplicateNodeENS0_7NodePtrE")) {
+    if (!std::strcmp(key, "_ZNK4QCss13StyleSelector10parentNodeENS0_7NodePtrE")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_CSSPARSER)
 #if !defined(QT_NO_CSSPARSER)
-    if (!std::strcmp(key, "_ZNK4QCss13StyleSelector8freeNodeENS0_7NodePtrE")) {
+    if (!std::strcmp(key, "_ZNK4QCss13StyleSelector19previousSiblingNodeENS0_7NodePtrE")) {
       taken[7] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_CSSPARSER)
+#if !defined(QT_NO_CSSPARSER)
+    if (!std::strcmp(key, "_ZNK4QCss13StyleSelector13duplicateNodeENS0_7NodePtrE")) {
+      taken[8] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_CSSPARSER)
+#if !defined(QT_NO_CSSPARSER)
+    if (!std::strcmp(key, "_ZNK4QCss13StyleSelector8freeNodeENS0_7NodePtrE")) {
+      taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_CSSPARSER)
@@ -268,10 +286,10 @@ public:
       QCss::StyleSelector::NodePtr node,
       const QString &nodeName) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSvgStyleSelectorCall0 call = reinterpret_cast<CuteQSvgStyleSelectorCall0>(taken[0]);
-      bool given = call(this, &node, &nodeName, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSvgStyleSelectorCall0 cuteCall = reinterpret_cast<CuteQSvgStyleSelectorCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &node, &nodeName, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSvgStyleSelector::nodeNameEquals(node, nodeName);
   }
@@ -284,13 +302,13 @@ public:
       QCss::StyleSelector::NodePtr node,
       const QCss::AttributeSelector &asel) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSvgStyleSelectorCall1 call = reinterpret_cast<CuteQSvgStyleSelectorCall1>(taken[1]);
-      QString * given = call(this, &node, &asel, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQSvgStyleSelectorCall1 cuteCall = reinterpret_cast<CuteQSvgStyleSelectorCall1>(taken[1]);
+      QString * cuteGiven = cuteCall(this, &node, &asel, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QSvgStyleSelector::attributeValue(node, asel);
@@ -301,23 +319,49 @@ public:
   //  bool QSvgStyleSelector::hasAttributes(NodePtr node) const
   bool hasAttributes(QCss::StyleSelector::NodePtr node) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSvgStyleSelectorCall2 call = reinterpret_cast<CuteQSvgStyleSelectorCall2>(taken[2]);
-      bool given = call(this, &node, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSvgStyleSelectorCall2 cuteCall = reinterpret_cast<CuteQSvgStyleSelectorCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &node, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSvgStyleSelector::hasAttributes(node);
   }
 #endif  // !defined(QT_NO_CSSPARSER)
 
 #if !defined(QT_NO_CSSPARSER)
+  //  QStringList QSvgStyleSelector::nodeIds(NodePtr node) const
+  QStringList nodeIds(QCss::StyleSelector::NodePtr node) const override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQSvgStyleSelectorCall3 cuteCall = reinterpret_cast<CuteQSvgStyleSelectorCall3>(taken[3]);
+      const QList<QString> * cuteGiven = cuteCall(this, &node, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QSvgStyleSelector::nodeIds(node);
+  }
+#endif  // !defined(QT_NO_CSSPARSER)
+
+#if !defined(QT_NO_CSSPARSER)
+  //  QStringList QSvgStyleSelector::nodeNames(NodePtr node) const
+  QStringList nodeNames(QCss::StyleSelector::NodePtr node) const override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQSvgStyleSelectorCall4 cuteCall = reinterpret_cast<CuteQSvgStyleSelectorCall4>(taken[4]);
+      const QList<QString> * cuteGiven = cuteCall(this, &node, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QSvgStyleSelector::nodeNames(node);
+  }
+#endif  // !defined(QT_NO_CSSPARSER)
+
+#if !defined(QT_NO_CSSPARSER)
   //  bool QSvgStyleSelector::isNullNode(NodePtr node) const
   bool isNullNode(QCss::StyleSelector::NodePtr node) const override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQSvgStyleSelectorCall3 call = reinterpret_cast<CuteQSvgStyleSelectorCall3>(taken[3]);
-      bool given = call(this, &node, &handled);
-      if (handled) return given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQSvgStyleSelectorCall5 cuteCall = reinterpret_cast<CuteQSvgStyleSelectorCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &node, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSvgStyleSelector::isNullNode(node);
   }
@@ -327,11 +371,11 @@ public:
   //  NodePtr QSvgStyleSelector::parentNode(NodePtr node) const
   QCss::StyleSelector::NodePtr parentNode(
       QCss::StyleSelector::NodePtr node) const override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQSvgStyleSelectorCall4 call = reinterpret_cast<CuteQSvgStyleSelectorCall4>(taken[4]);
-      const QCss::StyleSelector::NodePtr * given = call(this, &node, &handled);
-      if (handled && given) return *given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQSvgStyleSelectorCall6 cuteCall = reinterpret_cast<CuteQSvgStyleSelectorCall6>(taken[6]);
+      const QCss::StyleSelector::NodePtr * cuteGiven = cuteCall(this, &node, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSvgStyleSelector::parentNode(node);
   }
@@ -341,11 +385,11 @@ public:
   //  NodePtr QSvgStyleSelector::previousSiblingNode(NodePtr node) const
   QCss::StyleSelector::NodePtr previousSiblingNode(
       QCss::StyleSelector::NodePtr node) const override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQSvgStyleSelectorCall5 call = reinterpret_cast<CuteQSvgStyleSelectorCall5>(taken[5]);
-      const QCss::StyleSelector::NodePtr * given = call(this, &node, &handled);
-      if (handled && given) return *given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQSvgStyleSelectorCall7 cuteCall = reinterpret_cast<CuteQSvgStyleSelectorCall7>(taken[7]);
+      const QCss::StyleSelector::NodePtr * cuteGiven = cuteCall(this, &node, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSvgStyleSelector::previousSiblingNode(node);
   }
@@ -355,11 +399,11 @@ public:
   //  NodePtr QSvgStyleSelector::duplicateNode(NodePtr node) const
   QCss::StyleSelector::NodePtr duplicateNode(
       QCss::StyleSelector::NodePtr node) const override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQSvgStyleSelectorCall6 call = reinterpret_cast<CuteQSvgStyleSelectorCall6>(taken[6]);
-      const QCss::StyleSelector::NodePtr * given = call(this, &node, &handled);
-      if (handled && given) return *given;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQSvgStyleSelectorCall8 cuteCall = reinterpret_cast<CuteQSvgStyleSelectorCall8>(taken[8]);
+      const QCss::StyleSelector::NodePtr * cuteGiven = cuteCall(this, &node, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSvgStyleSelector::duplicateNode(node);
   }
@@ -368,11 +412,11 @@ public:
 #if !defined(QT_NO_CSSPARSER)
   //  void QSvgStyleSelector::freeNode(NodePtr node) const
   void freeNode(QCss::StyleSelector::NodePtr node) const override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQSvgStyleSelectorCall7 call = reinterpret_cast<CuteQSvgStyleSelectorCall7>(taken[7]);
-      call(this, &node, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQSvgStyleSelectorCall9 cuteCall = reinterpret_cast<CuteQSvgStyleSelectorCall9>(taken[9]);
+      cuteCall(this, &node, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSvgStyleSelector::freeNode(node);
   }
@@ -596,6 +640,30 @@ extern "C" Q_DECL_EXPORT
 QSvgStyleSelector *ritual_ZN17QSvgStyleSelectorC1ERKS_(
     const QSvgStyleSelector *other) {
   return new CuteQSvgStyleSelector(*other);
+}
+
+#endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(cssparser)
+
+//  QStringList QSvgStyleSelector::nodeIds(NodePtr node) const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK17QSvgStyleSelector7nodeIdsEN4QCss13StyleSelector7NodePtrE(
+    const QSvgStyleSelector *self,
+    const QCss::StyleSelector::NodePtr *node) {
+  return new QList<QString>(self->QSvgStyleSelector::nodeIds(*node));
+}
+
+//  QStringList QSvgStyleSelector::nodeNames(NodePtr node) const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK17QSvgStyleSelector9nodeNamesEN4QCss13StyleSelector7NodePtrE(
+    const QSvgStyleSelector *self,
+    const QCss::StyleSelector::NodePtr *node) {
+  return new QList<QString>(self->QSvgStyleSelector::nodeNames(*node));
 }
 
 #endif  // QT_CONFIG(cssparser)

@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QIODeviceBase, QObjectPrivate
+from . import QtPrivate_6_12_0, QIODeviceBase, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -51,23 +51,20 @@ class QIODevicePrivate(QObjectPrivate):
   'isSequential', 'isBufferEmpty', 'allWriteBuffersEmpty', 'seekBuffer',
   'setCurrentReadChannel', 'setCurrentWriteChannel', 'setReadChannelCount',
   'setWriteChannelCount', 'read', 'readLine', 'peek', 'skipByReading',
-  'skipLine', 'write', 'isWriteChunkCached'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's QIODevicePrivate that Python can read are attributes, 17 in
-  all: 'pos', 'devicePos', 'transactionPos', 'buffer', 'writeBuffer',
-  'currentWriteChunk', 'readChannelCount', 'writeChannelCount',
-  'currentReadChannel', 'currentWriteChannel', 'readBufferChunkSize',
-  'writeBufferChunkSize', 'errorString', 'openMode', 'transactionStarted',
-  'baseReadLineDataCalled', 'accessMode'; see the section 'NAMESPACE'.
+  'skipLine', 'write', 'isWriteChunkCached'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QIODevicePrivate that Python
+  can read are attributes, 17 in all: 'pos', 'devicePos', 'transactionPos',
+  'buffer', 'writeBuffer', 'currentWriteChunk', 'readChannelCount',
+  'writeChannelCount', 'currentReadChannel', 'currentWriteChannel',
+  'readBufferChunkSize', 'writeBufferChunkSize', 'errorString', 'openMode',
+  'transactionStarted', 'baseReadLineDataCalled', 'accessMode'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QIODevice *QIODevicePrivate::q_func() const': takes in Python
     what 'QIODevice *QIODevicePrivate::q_func()' takes.
-  - Qt's 'QIODevicePrivate::QIODevicePrivate(decltype(QObjectPrivateVersion)
-    version)': names the enum 'QtPrivate_6_12_0', whose class cannot be named
-    here.
   - Qt's 'QIODevicePrivate::~QIODevicePrivate()': the destructor: Python
     never removes a C++ QIODevicePrivate.
 
@@ -87,9 +84,6 @@ class QIODevicePrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QIODevicePrivate.
-  - Each name of Qt's QIODevicePrivate that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QIODevicePrivate, each a class in here as in
@@ -891,7 +885,13 @@ class QIODevicePrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QIODevicePrivate'
 
-  #  A C++ QIODevicePrivate Python makes is of a C++ class of ours, in which
+  #  What C++ makes a QIODevicePrivate of, unasked, where a QIODevicePrivate
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QIODevicePrivate is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QtPrivate_6_12_0',)
+
+  #  A C++ QIODevicePrivate Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QIODevicePrivate'
@@ -1495,18 +1495,32 @@ class QIODevicePrivate(QObjectPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QtPrivate_6_12_0)
+  def __init__(
+      self,
+      version: QtPrivate_6_12_0 = QtPrivate_6_12_0.QObjectPrivateVersion,
+  ) -> None:
     """
-    Qt's 'QIODevicePrivate::QIODevicePrivate(decltype(QObjectPrivateVersion)
-    version)': names the enum 'QtPrivate_6_12_0', whose class cannot be named
-    here.
+    Notes what was given, for Qt's
+    'QIODevicePrivate::QIODevicePrivate(decltype(QObjectPrivateVersion)
+    version)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qiodeviceprivate.html#QIODevicePrivate
+
+    Parameters
+    ----------
+
+    version : QtPrivate_6_12_0
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtPrivate_6_12_0.QObjectPrivateVersion.
     """
-    raise NotImplementedError(
-        "'QIODevicePrivate.__init__' has no cute function yet. Qt's "
-        "'QIODevicePrivate::QIODevicePrivate(decltype(QObjectPrivateVersion)"
-        " version)': names the enum 'QtPrivate_6_12_0', whose class cannot "
-        "be named here.")
+    #  QIODevicePrivate::QIODevicePrivate(decltype(QObjectPrivateVersion)
+    #      version)
+    self._noteCreation(QIODevicePrivate, lambda: Rituals.call(
+        'ritual_ZN16QIODevicePrivateC1E16QtPrivate_6_12_0', version.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -25,6 +25,7 @@
     ],
     "ritual_take_Qt3DRender_Render_Quick_Quick3DScene": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DRender_Render_Quick_Quick3DScene": ["address"]
   }
 }

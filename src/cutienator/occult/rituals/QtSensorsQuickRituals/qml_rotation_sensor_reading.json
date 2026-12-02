@@ -55,6 +55,7 @@
     "ritual_take_QmlRotationSensorReading": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QmlRotationSensorReading": ["address"],
     "ritual_own_ZNK24QmlRotationSensorReading7readingEv": [
       "address", "address"
     ],

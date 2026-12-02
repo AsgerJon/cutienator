@@ -38,6 +38,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QAudioOutput": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAudioOutput": ["address"],
     "ritual_callback_ZN12QAudioOutput21setDisconnectFunctionESt8functionIFvvEE": [
       "nothing", "address", "address", "address"
     ],

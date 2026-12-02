@@ -41,6 +41,7 @@
     "ritual_take_QOpenGLTimeMonitor": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QOpenGLTimeMonitor": ["address"],
     "ritual_drop_QOpenGLTimeMonitor__QList_GLuint": ["nothing", "address"],
     "ritual_drop_QOpenGLTimeMonitor__QList_GLuint64": ["nothing", "address"]
   }

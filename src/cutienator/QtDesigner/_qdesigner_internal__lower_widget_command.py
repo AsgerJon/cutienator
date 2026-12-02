@@ -82,9 +82,9 @@ class LowerWidgetCommand(qdesigner_internal.ChangeZOrderCommand):
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::LowerWidgetCommand'
 
-  #  A C++ qdesigner_internal::LowerWidgetCommand Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ qdesigner_internal::LowerWidgetCommand Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_qdesigner_internal_LowerWidgetCommand'
 
   #  Fallback Variables
@@ -135,10 +135,15 @@ class LowerWidgetCommand(qdesigner_internal.ChangeZOrderCommand):
     #  QWidgetList
     #      qdesigner_internal::LowerWidgetCommand::reorderWidget(const
     #      QWidgetList &list, QWidget *widget) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK18qdesigner_internal18LowerWidgetCommand13reorderWidgetE'
-        'RK5QListIP7QWidgetES3_',
-        self._valueOf(list), self._addressOf(widget),
+        'RK5QListIP7QWidgetES3_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18qdesigner_internal18LowerWidgetCommand13reorderW'
+          'idgetERK5QListIP7QWidgetES3_')
+    address = self.uglySide.call(
+        ritual, self._valueOf(list), self._addressOf(widget),
     )
     from ..QtWidgets import QWidget
     return QList[QWidget]._cuteOwning(address)

@@ -8,6 +8,273 @@
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetaobject.h>
 #include <cstring>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQmlWorkerScript/private/qtqmlworkerscriptglobal_p.h>
+#include <QtQmlWorkerScript/private/qquickworkerscript_p.h>
+#include <QtQml/private/qqmlengine_p.h>
+#include <QtQml/private/qqmlexpression_p.h>
+#include <QtQml/private/qjsvalue_p.h>
+#include <QtQml/private/qqmlscriptblob_p.h>
+#include <QtQml/private/qqmlscriptdata_p.h>
+#include <QtCore/qcoreevent.h>
+#include <QtCore/qcoreapplication.h>
+#include <QtCore/qdebug.h>
+#include <QtQml/qjsengine.h>
+#include <QtCore/qmutex.h>
+#include <QtCore/qwaitcondition.h>
+#include <QtCore/qfile.h>
+#include <QtCore/qdatetime.h>
+#include <QtQml/qqmlinfo.h>
+#include <QtQml/qqmlfile.h>
+#if QT_CONFIG(qml_network)
+#include <QtNetwork/qnetworkaccessmanager.h>
+#include <QtQml/qqmlnetworkaccessmanagerfactory.h>
+#endif
+#include <QtQmlWorkerScript/private/qv4serialize_p.h>
+#include <QtQml/private/qv4value_p.h>
+#include <QtQml/private/qv4functionobject_p.h>
+#include <QtQml/private/qv4script_p.h>
+#include <QtQml/private/qv4scopedvalue_p.h>
+#include <QtQml/private/qv4jscall_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtdeclarative/src/qmlworkerscript/qquickworkerscript.cpp, line 39, as local:qquickworkerscript.cpp:WorkerEventType
+enum class WorkerEventType
+{
+    Data = QEvent::User,
+    Load,
+    Remove,
+    Error,
+    Ready,
+    Destroy = QEvent::User + 100,
+};
+
+//  from ../qtdeclarative/src/qmlworkerscript/qquickworkerscript.cpp, line 94, as local:qquickworkerscript.cpp:WorkerErrorEvent
+class WorkerErrorEvent : public QEvent
+{
+public:
+    WorkerErrorEvent(const QQmlError &error)
+        : QEvent(QEvent::Type(WorkerEventType::Error)), m_error(error)
+    {}
+
+    QQmlError error() const { return m_error; }
+
+private:
+    QQmlError m_error;
+};
+
+//  from ../qtdeclarative/src/qmlworkerscript/qquickworkerscript.cpp, line 107, as local:qquickworkerscript.cpp:WorkerReadyEvent
+class WorkerReadyEvent : public QEvent
+{
+public:
+    WorkerReadyEvent() : QEvent(QEvent::Type(WorkerEventType::Ready)) {}
+};
+
+//  from ../qtdeclarative/src/qmlworkerscript/qquickworkerscript.cpp, line 113, as local:qquickworkerscript.cpp:WorkerDestroyEvent
+class WorkerDestroyEvent : public QEvent
+{
+public:
+    WorkerDestroyEvent() : QEvent(QEvent::Type(WorkerEventType::Destroy)) {}
+};
+
+//  from ../qtdeclarative/src/qmlworkerscript/qquickworkerscript.cpp, line 119, as local:qquickworkerscript.cpp:WorkerScript
+struct WorkerScript
+    : public QV4::ExecutionEngine::Deletable
+    , public QQmlNotifyingBlob::Callback
+#if QT_CONFIG(qml_network)
+    , public QQmlNetworkAccessManagerFactory
+#endif
+{
+    WorkerScript(QV4::ExecutionEngine *engine);
+    ~WorkerScript() = default;
+
+    QV4::ExecutionEngine *engine = nullptr;
+    QQuickWorkerScriptEnginePrivate *p = nullptr;
+    QQuickWorkerScript *owner = nullptr;
+
+#if QT_CONFIG(qml_network)
+    QNetworkAccessManager *create(QObject *parent) final;
+#endif
+
+    void ready(QQmlNotifyingBlob *blob) final;
+};
+
+//  from ../qtdeclarative/src/qmlworkerscript/qquickworkerscript.cpp, line 142, as local:qquickworkerscript.cpp:QQuickWorkerScriptEnginePrivate
+class QQuickWorkerScriptEnginePrivate : public QObject
+{
+    Q_OBJECT
+public:
+    QQuickWorkerScriptEnginePrivate(QQmlTypeLoader *typeLoader)
+        : m_typeLoader(typeLoader), m_nextId(0)
+    {
+    }
+
+    QQmlTypeLoader *m_typeLoader = nullptr;
+
+    QMutex m_lock;
+    QWaitCondition m_wait;
+
+    // ExecutionEngines are owned by the worker script and created and deleted
+    // in the worker thread. QQuickWorkerScript instances, however, belong to
+    // the main thread. They are only inserted as place holders when creating
+    // the worker script.
+    QHash<int, QBiPointer<QV4::ExecutionEngine, QQuickWorkerScript>> workers;
+
+    int m_nextId = 0;
+
+    static QV4::ReturnedValue method_sendMessage(const QV4::FunctionObject *, const QV4::Value *thisObject, const QV4::Value *argv, int argc);
+    QV4::ExecutionEngine *workerEngine(int id);
+
+    void reportScriptReady(WorkerScript *);
+    void reportScriptException(WorkerScript *, const QQmlError &error);
+
+signals:
+    void stopThread();
+
+protected:
+    bool event(QEvent *) override;
+
+private:
+    void processMessage(int id, const QByteArray &data);
+    void processLoad(int id, const QUrl &url);
+};
+
+//  from ../qtdeclarative/src/qmlworkerscript/qquickworkerscript.cpp, line 298, as local:qquickworkerscript.cpp:QQuickWorkerScriptEnginePrivate::reportScriptReady
+inline void QQuickWorkerScriptEnginePrivate::reportScriptReady(WorkerScript *script)
+{
+    QMutexLocker locker(&script->p->m_lock);
+    if (script->owner)
+        QCoreApplication::postEvent(script->owner, new WorkerReadyEvent);
+}
+
+//  from ../qtdeclarative/src/qmlworkerscript/qquickworkerscript.cpp, line 305, as local:qquickworkerscript.cpp:QQuickWorkerScriptEnginePrivate::reportScriptException
+inline void QQuickWorkerScriptEnginePrivate::reportScriptException(WorkerScript *script,
+                                                                  const QQmlError &error)
+{
+    QMutexLocker locker(&script->p->m_lock);
+    if (script->owner)
+        QCoreApplication::postEvent(script->owner, new WorkerErrorEvent(error));
+}
+
+//  from ../qtdeclarative/src/qmlworkerscript/qquickworkerscript.cpp, line 342, as local:qquickworkerscript.cpp:WorkerScript::WorkerScript
+inline WorkerScript::WorkerScript(QV4::ExecutionEngine *engine) : engine(engine)
+{
+    engine->initQmlGlobalObject();
+
+    QV4::Scope scope(engine);
+    QV4::ScopedObject api(scope, engine->newObject());
+    QV4::ScopedString sendMessageName(scope, engine->newString(QStringLiteral("sendMessage")));
+    QV4::ScopedFunctionObject sendMessage(
+                scope, QV4::FunctionObject::createBuiltinFunction(
+                    engine, sendMessageName,
+                    QQuickWorkerScriptEnginePrivate::method_sendMessage, 1));
+    api->put(sendMessageName, sendMessage);
+    QV4::ScopedString workerScriptName(scope, engine->newString(QStringLiteral("WorkerScript")));
+    engine->globalObject->put(workerScriptName, api);
+
+#if QT_CONFIG(qml_network)
+    engine->typeLoader()->setNetworkAccessManagerFactory(this);
+#endif // qml_network
+}
+
+//  from ../qtdeclarative/src/qmlworkerscript/qquickworkerscript.cpp, line 362, as local:qquickworkerscript.cpp:WorkerScript::ready
+inline void WorkerScript::ready(QQmlNotifyingBlob *scriptBlob)
+{
+    if (scriptBlob->isComplete()) {
+        const auto cu = engine->executableCompilationUnit(
+                static_cast<QQmlScriptBlob *>(scriptBlob)->scriptData()->compilationUnit());
+        if (cu->isESModule()) {
+            if (cu->instantiate())
+                cu->evaluate();
+        } else {
+            QV4::Function *vmFunction = cu->rootFunction();
+            QScopedValueRollback<QV4::Function *> savedGlobal(engine->globalCode, vmFunction);
+            vmFunction->call(engine->globalObject, nullptr, 0, engine->rootContext());
+        }
+
+        if (engine->hasException)
+            p->reportScriptException(this, engine->catchExceptionAsQmlError());
+
+    } else {
+        Q_ASSERT(scriptBlob->isError());
+
+        const QList<QQmlError> errors = scriptBlob->errors();
+        for (const QQmlError &error : errors) {
+            // Funnel this through SyntaxError to get the right output format.
+            engine->throwSyntaxError(
+                    error.description(), error.url().toString(), error.line(), error.column());
+            p->reportScriptException(this, engine->catchExceptionAsQmlError());
+        }
+    }
+
+    p->reportScriptReady(this);
+}
+
+//  from ../qtdeclarative/src/qmlworkerscript/qquickworkerscript.cpp, line 395, as local:qquickworkerscript.cpp:WorkerScript::create
+#if QT_CONFIG(qml_network)
+inline QNetworkAccessManager *WorkerScript::create(QObject *parent)
+{
+    return p->m_typeLoader->createNetworkAccessManager(parent);
+}
+#endif  // QT_CONFIG(qml_network)
+
+//  from ../qtdeclarative/src/qmlworkerscript/qquickworkerscript.cpp, line 438, as _ZN24QQuickWorkerScriptEngine3runEv
+inline void QQuickWorkerScriptEngine::run()
+{
+    {
+        QMutexLocker locker(&d->m_lock);
+        d->m_wait.wakeAll();
+    }
+
+    exec();
+
+    QMutexLocker locker(&d->m_lock);
+    for (auto it = d->workers.begin(), end = d->workers.end(); it != end; ++it) {
+        if (it->isT1())
+            delete it->asT1();
+    }
+
+    d->workers.clear();
+}
+
+//  from ../qtdeclarative/src/qmlworkerscript/qquickworkerscript.cpp, line 324, as _ZN24QQuickWorkerScriptEngineD1Ev
+inline QQuickWorkerScriptEngine::~QQuickWorkerScriptEngine()
+{
+    QCoreApplication::postEvent(d, new WorkerDestroyEvent);
+
+    //We have to force to cleanup the main thread's event queue here
+    //to make sure the main GUI release all pending locks/wait conditions which
+    //some worker script/agent are waiting for (QQmlListModelWorkerAgent::sync() for example).
+    while (!isFinished()) {
+        // We can't simply wait here, because the worker thread will not terminate
+        // until the main thread processes the last data event it generates
+        QCoreApplication::processEvents();
+        yieldCurrentThread();
+    }
+
+    delete d;
+}
+
+//  from ../qtdeclarative/src/qmlworkerscript/qquickworkerscript.cpp, line 401, as _ZN24QQuickWorkerScriptEngine20registerWorkerScriptEP18QQuickWorkerScript
+inline int QQuickWorkerScriptEngine::registerWorkerScript(QQuickWorkerScript *owner)
+{
+    const int id = d->m_nextId++;
+
+    QMutexLocker locker(&d->m_lock);
+    d->workers.insert(id, owner);
+
+    return id;
+}
+//  -----------------------------------------------------------------------
 
 //  A QQuickWorkerScriptEngine that Python can take functions over in. Every QQuickWorkerScriptEngine
 //  Python makes is one. Each function below asks the Python
@@ -190,6 +457,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QQuickWorkerScriptEngine::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QQuickWorkerScriptEngine::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QQuickWorkerScriptEngine::metaObject() const
@@ -233,6 +543,13 @@ bool ritual_take_QQuickWorkerScriptEngine(
     const char *key,
     void *call) {
   return static_cast<CuteQQuickWorkerScriptEngine *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QQuickWorkerScriptEngine, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQuickWorkerScriptEngine() {
+  return &QQuickWorkerScriptEngine::staticMetaObject;
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):

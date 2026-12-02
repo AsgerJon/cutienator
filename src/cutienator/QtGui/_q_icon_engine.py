@@ -422,8 +422,8 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QIconEngine'
 
-  #  A C++ QIconEngine Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QIconEngine Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QIconEngine'
 
@@ -432,10 +432,6 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
   #  of a program that writes one of them anew is refused, since Qt would
   #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'availableSizes': (
-          'QList<QSize> QIconEngine::availableSizes(QIcon::Mode, '
-          'QIcon::State)',
-      ),
       'virtual_hook': (
           'void QIconEngine::virtual_hook(int, void *)',
       ),
@@ -517,6 +513,14 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
            ('bool', 'number', ''),
            (
                ('address', 'address', 'QtCore:QDataStream'),
+           )),
+      ),
+      'availableSizes': (
+          ('_ZN11QIconEngine14availableSizesEN5QIcon4ModeENS0_5StateE',
+           ('address', 'list', 'QList|QtCore:QSize'),
+           (
+               ('int', 'enum', 'QtGui:QIcon.Mode'),
+               ('int', 'enum', 'QtGui:QIcon.State'),
            )),
       ),
       'iconName': (
@@ -938,10 +942,13 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     """
     #  QList<QSize> QIconEngine::availableSizes(QIcon::Mode mode,
     #      QIcon::State state)
-    address = self.uglySide.call(
-        'ritual_ZN11QIconEngine14availableSizesEN5QIcon4ModeENS0_5StateE',
-        mode.value, state.value,
-    )
+    ritual = (
+        'ritual_ZN11QIconEngine14availableSizesEN5QIcon4ModeENS0_5StateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN11QIconEngine14availableSizesEN5QIcon4ModeENS0_5Sta'
+          'teE')
+    address = self.uglySide.call(ritual, mode.value, state.value)
     from ..QtCore import QSize
     return QList[QSize]._cuteOwning(address)
 

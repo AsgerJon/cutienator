@@ -152,8 +152,8 @@ class QAbstractAspect(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QAbstractAspect'
 
-  #  A C++ Qt3DCore::QAbstractAspect Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ Qt3DCore::QAbstractAspect Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DCore_QAbstractAspect'
 
@@ -163,13 +163,6 @@ class QAbstractAspect(QObject):
   #  refused, since Qt would never call what it wrote; see
   #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'dependencies': (
-          'QStringList Qt3DCore::QAbstractAspect::dependencies() const',
-      ),
-      'executeCommand': (
-          'QVariant Qt3DCore::QAbstractAspect::executeCommand(const '
-          'QStringList &)',
-      ),
       'jobsToExecute': (
           'std::vector<QAspectJobPtr> '
           'Qt3DCore::QAbstractAspect::jobsToExecute(qint64)',
@@ -181,6 +174,19 @@ class QAbstractAspect(QObject):
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
   __virtual_functions__ = {
+      'dependencies': (
+          ('_ZNK8Qt3DCore15QAbstractAspect12dependenciesEv',
+           ('address', 'list', 'QList|text'),
+           ()),
+      ),
+      'executeCommand': (
+          ('_ZN8Qt3DCore15QAbstractAspect14executeCommandERK5QListI7QString'
+           'E',
+           ('address', 'value', 'QtCore:QVariant'),
+           (
+               ('address', 'list', 'QList|text'),
+           )),
+      ),
       'onRegistered': (
           ('_ZN8Qt3DCore15QAbstractAspect12onRegisteredEv',
            ('nothing', 'nothing', ''),
@@ -261,9 +267,10 @@ class QAbstractAspect(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList Qt3DCore::QAbstractAspect::dependencies() const
-    address = self.uglySide.call(
-        'ritual_ZNK8Qt3DCore15QAbstractAspect12dependenciesEv',
-    )
+    ritual = 'ritual_ZNK8Qt3DCore15QAbstractAspect12dependenciesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK8Qt3DCore15QAbstractAspect12dependenciesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   def rootEntityId(self) -> Qt3DCore.QNodeId:
@@ -431,11 +438,14 @@ class QAbstractAspect(QObject):
     """
     #  QVariant Qt3DCore::QAbstractAspect::executeCommand(const QStringList
     #      &args)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN8Qt3DCore15QAbstractAspect14executeCommandERK5QListI7QStr'
-        'ingE',
-        self._valueOf(args),
-    )
+        'ingE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN8Qt3DCore15QAbstractAspect14executeCommandERK5QList'
+          'I7QStringE')
+    address = self.uglySide.call(ritual, self._valueOf(args))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 

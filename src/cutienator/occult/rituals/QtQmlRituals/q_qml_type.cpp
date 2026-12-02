@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qqmltype_p.h, Qt 6.12.0. Changes made here are
 //  lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -667,5 +669,43 @@ void ritual_list_drop_QQmlType(QList<QQmlType> *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QQmlType__QQmlType_SingletonInstanceInfo_ConstPtr(
     QQmlType::SingletonInstanceInfo::ConstPtr *self) {
+  delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QQmlType>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QQmlType> *ritual_qset_make_QQmlType() {
+  return new QSet<QQmlType>();
+}
+
+//  void QSet<QQmlType>::insert(const QQmlType &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QQmlType(
+    QSet<QQmlType> *self,
+    const QQmlType *element) {
+  self->insert(*element);
+}
+
+//  qsizetype QSet<QQmlType>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QQmlType(const QSet<QQmlType> *self) {
+  return self->size();
+}
+
+//  const QQmlType &QSet<QQmlType>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QQmlType *ritual_qset_at_QQmlType(
+    const QSet<QQmlType> *self,
+    long long index) {
+  return new QQmlType(*std::next(self->cbegin(), index));
+}
+
+//  QSet<QQmlType>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QQmlType(QSet<QQmlType> *self) {
   delete self;
 }

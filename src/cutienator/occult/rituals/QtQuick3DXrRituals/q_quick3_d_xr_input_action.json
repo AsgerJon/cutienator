@@ -54,6 +54,7 @@
     "ritual_take_QQuick3DXrInputAction": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DXrInputAction": ["address"],
     "ritual_own_ZN21QQuick3DXrInputAction10classBeginEv": [
       "nothing", "address"
     ],

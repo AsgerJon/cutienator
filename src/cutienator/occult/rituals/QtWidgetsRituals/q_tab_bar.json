@@ -164,6 +164,7 @@
     "ritual_ZN7QTabBar6d_funcEv": ["address", "address"],
     "ritual_ZNK7QTabBar6d_funcEv": ["address", "address"],
     "ritual_take_QTabBar": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTabBar": ["address"],
     "ritual_own_ZNK7QTabBar8sizeHintEv": ["address", "address"],
     "ritual_own_ZNK7QTabBar15minimumSizeHintEv": ["address", "address"],
     "ritual_own_ZNK7QTabBar11tabSizeHintEi": ["address", "address", "int"],
@@ -212,6 +213,11 @@
     ],
     "ritual_own_ZNK7QTabBar15initStyleOptionEP15QStyleOptionTabi": [
       "nothing", "address", "address", "int"
-    ]
+    ],
+    "ritual_qset_make_QTabBar_ptr": ["address"],
+    "ritual_qset_add_QTabBar_ptr": ["nothing", "address", "address"],
+    "ritual_qset_size_QTabBar_ptr": ["long long", "address"],
+    "ritual_qset_at_QTabBar_ptr": ["address", "address", "long long"],
+    "ritual_qset_drop_QTabBar_ptr": ["nothing", "address"]
   }
 }

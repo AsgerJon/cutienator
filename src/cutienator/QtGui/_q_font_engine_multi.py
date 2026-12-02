@@ -160,7 +160,7 @@ class QFontEngineMulti(QFontEngine):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFontEngineMulti'
 
-  #  A C++ QFontEngineMulti Python makes is of a C++ class of ours, in which
+  #  A C++ QFontEngineMulti Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QFontEngineMulti'
@@ -575,9 +575,10 @@ class QFontEngineMulti(QFontEngine):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QFontVariableAxis> QFontEngineMulti::variableAxes() const
-    address = self.uglySide.call(
-        'ritual_ZNK16QFontEngineMulti12variableAxesEv',
-    )
+    ritual = 'ritual_ZNK16QFontEngineMulti12variableAxesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QFontEngineMulti12variableAxesEv'
+    address = self.uglySide.call(ritual)
     from . import QFontVariableAxis
     return QList[QFontVariableAxis]._cuteOwning(address)
 

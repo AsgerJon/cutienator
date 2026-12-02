@@ -22,6 +22,7 @@
     "ritual_ZN21QQmlImageProviderBaseC1Ev": ["address"],
     "ritual_take_QQmlImageProviderBase": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQmlImageProviderBase": ["address"]
   }
 }

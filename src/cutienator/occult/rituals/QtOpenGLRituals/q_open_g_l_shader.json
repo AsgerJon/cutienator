@@ -40,6 +40,7 @@
     "ritual_ZN13QOpenGLShader6d_funcEv": ["address", "address"],
     "ritual_ZNK13QOpenGLShader6d_funcEv": ["address", "address"],
     "ritual_take_QOpenGLShader": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QOpenGLShader": ["address"],
     "ritual_list_make_QOpenGLShader_ptr": ["address"],
     "ritual_list_add_QOpenGLShader_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QOpenGLShader_ptr": ["long long", "address"],

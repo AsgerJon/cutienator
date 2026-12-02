@@ -74,6 +74,7 @@
       "nothing", "long long", "int", "address", "address"
     ],
     "ritual_take_QTimer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTimer": ["address"],
     "ritual_own_ZN6QTimer10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],

@@ -19,7 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QList, QMap, QObject
+from ..QtCore import QList, QMap, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -52,9 +52,9 @@ class QRemoteObjectSourceIo(QObject):
   'serverAddress', 'handleConnection', 'onServerDisconnect', 'onServerRead',
   'serverRemoved'. None can be made from Python: one comes out of a function
   of another class that gives one back. The data members of Qt's
-  QRemoteObjectSourceIo that Python can read are attributes, 5 in all:
-  'm_sourceObjects', 'm_sourceRoots', 'm_rxName', 'm_rxArgs', 'm_address';
-  see the section 'NAMESPACE'.
+  QRemoteObjectSourceIo that Python can read are attributes, 6 in all:
+  'm_connections', 'm_sourceObjects', 'm_sourceRoots', 'm_rxName',
+  'm_rxArgs', 'm_address'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,8 +116,8 @@ class QRemoteObjectSourceIo(QObject):
       'remoteObjectAdded', 'remoteObjectRemoved', 'serverRemoved',
   )
 
-  #  A C++ QRemoteObjectSourceIo Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QRemoteObjectSourceIo Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRemoteObjectSourceIo'
 
@@ -131,6 +131,7 @@ class QRemoteObjectSourceIo(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_connections = Field()
   m_sourceObjects = Field()
   m_sourceRoots = Field()
   m_rxName = Field()
@@ -142,6 +143,22 @@ class QRemoteObjectSourceIo(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_connections.GET
+  def _getM_connections(self) -> QSet[QtROIoDeviceBase]:
+    """
+    Reads Qt's data member 'QSet<QtROIoDeviceBase *>
+    QRemoteObjectSourceIo::m_connections' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QRemoteObjectSourceIo. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QtROIoDeviceBase *>
+    #      QRemoteObjectSourceIo::m_connections
+    address = self.uglySide.call(
+        'ritual_get_21QRemoteObjectSourceIo13m_connections',
+    )
+    from . import QtROIoDeviceBase
+    return QSet[QtROIoDeviceBase]._cuteInside(address, self)
 
   @m_sourceObjects.GET
   def _getM_sourceObjects(self) -> QMap[str, QRemoteObjectSourceBase]:
@@ -258,6 +275,25 @@ class QRemoteObjectSourceIo(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_connections.SET
+  def _setM_connections(self, value: QSet[QtROIoDeviceBase]) -> None:
+    """
+    Writes Qt's data member 'QSet<QtROIoDeviceBase *>
+    QRemoteObjectSourceIo::m_connections'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QtROIoDeviceBase
+    if isinstance(value, (list, tuple)):
+      value = QSet[QtROIoDeviceBase](value)
+    if not isinstance(value, QSet[QtROIoDeviceBase]):
+      raise TypeException('m_connections', value, QSet[QtROIoDeviceBase])
+    #  writes the data member QSet<QtROIoDeviceBase *>
+    #      QRemoteObjectSourceIo::m_connections
+    self.uglySide.call(
+        'ritual_set_21QRemoteObjectSourceIo13m_connections',
+        self._valueOf(value),
+    )
 
   @m_sourceObjects.SET
   def _setM_sourceObjects(

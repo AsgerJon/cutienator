@@ -43,6 +43,7 @@
     "ritual_take_QObjectRegistryAttachedType": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QObjectRegistryAttachedType": ["address"],
     "ritual_own_ZN27QObjectRegistryAttachedType10classBeginEv": [
       "nothing", "address"
     ],

@@ -20,6 +20,11 @@
 #include <array>
 #include <QtCore/QDebug>
 #include <QtCore/QtNumeric>
+#include <QtPositioning/qgeosatelliteinfo.h>
+#include <QtPositioning/private/qgeosatelliteinfo_p.h>
+#include <QtCore/QHash>
+#include <QtCore/QDebug>
+#include <QtCore/QDataStream>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -136,6 +141,277 @@ inline bool QNmeaSatelliteInfoSourcePrivate::emitUpdated(QNmeaSatelliteInfoUpdat
     }
     return emitted;
 }
+
+//  from ../qtpositioning/src/positioning/qnmeasatelliteinfosource.cpp, line 75, as _ZN31QNmeaSatelliteInfoSourcePrivate15processNmeaDataER24QNmeaSatelliteInfoUpdate
+inline void QNmeaSatelliteInfoSourcePrivate::processNmeaData(QNmeaSatelliteInfoUpdate &updateInfo)
+{
+    char buf[1024];
+    qint64 size = m_device->readLine(buf, sizeof(buf));
+    if (size <= 0)
+        return;
+
+    QList<int> satInUse;
+    const auto satSystemType = m_source->parseSatellitesInUseFromNmea(QByteArrayView{buf,static_cast<qsizetype>(size)},
+                                                                      satInUse);
+    if (satSystemType != QGeoSatelliteInfo::Undefined) {
+        const bool res = updateInfo.setSatellitesInUse(satSystemType, satInUse);
+#if USE_SATELLITE_NMEA_PIMPL
+        if (res) {
+            updateInfo.gsa = QByteArray(buf, size);
+            auto &info = updateInfo.m_satellites[satSystemType];
+            if (!info.satellitesInUse.isEmpty()) {
+                for (auto &s : info.satellitesInUse) {
+                    static_cast<QGeoSatelliteInfoPrivateNmea *>(QGeoSatelliteInfoPrivate::get(s))
+                            ->nmeaSentences.append(updateInfo.gsa);
+                }
+                for (auto &s : info.satellitesInView) {
+                    static_cast<QGeoSatelliteInfoPrivateNmea *>(QGeoSatelliteInfoPrivate::get(s))
+                            ->nmeaSentences.append(updateInfo.gsa);
+                }
+            }
+        }
+#else
+        Q_UNUSED(res)
+#endif // USE_SATELLITE_NMEA_PIMPL
+    } else {
+        // Here we have the assumption that multiple parts of GSV sentence
+        // come one after another. At least this is how it should be.
+        auto systemType = QGeoSatelliteInfo::Undefined;
+        const auto parserStatus = m_source->parseSatelliteInfoFromNmea(
+                QByteArrayView{buf,static_cast<qsizetype>(size)}, updateInfo.m_satellitesInViewParsed, systemType);
+        if (parserStatus == QNmeaSatelliteInfoSource::PartiallyParsed) {
+            updateInfo.m_satellites[systemType].updatingGSV = true;
+#if USE_SATELLITE_NMEA_PIMPL
+            updateInfo.gsv.append(QByteArray(buf, size));
+#endif
+        } else if (parserStatus == QNmeaSatelliteInfoSource::FullyParsed) {
+#if USE_SATELLITE_NMEA_PIMPL
+            updateInfo.gsv.append(QByteArray(buf, size));
+            for (int i = 0; i < updateInfo.m_satellitesInViewParsed.size(); i++) {
+                const QGeoSatelliteInfo &s = updateInfo.m_satellitesInViewParsed.at(i);
+                QGeoSatelliteInfoPrivateNmea *pimpl =
+                        new QGeoSatelliteInfoPrivateNmea(*QGeoSatelliteInfoPrivate::get(s));
+                pimpl->nmeaSentences.append(updateInfo.gsa);
+                pimpl->nmeaSentences.append(updateInfo.gsv);
+                updateInfo.m_satellitesInViewParsed.replace(i, QGeoSatelliteInfo(*pimpl));
+            }
+            updateInfo.gsv.clear();
+#endif
+            updateInfo.setSatellitesInView(systemType, updateInfo.m_satellitesInViewParsed);
+        }
+    }
+}
+
+//  from ../qtpositioning/src/positioning/qgeosatelliteinfo.cpp, line 397, as _ZN24QGeoSatelliteInfoPrivate3getERK17QGeoSatelliteInfo
+inline QGeoSatelliteInfoPrivate *QGeoSatelliteInfoPrivate::get(const QGeoSatelliteInfo &info)
+{
+    return info.d.data();
+}
+
+//  from ../qtpositioning/src/positioning/qgeosatelliteinfo.cpp, line 378, as _ZN24QGeoSatelliteInfoPrivateC2ERKS_
+inline QGeoSatelliteInfoPrivate::QGeoSatelliteInfoPrivate(const QGeoSatelliteInfoPrivate &other)
+    : QSharedData(other)
+{
+    signal = other.signal;
+    satId = other.satId;
+    system = other.system;
+    doubleAttribs = other.doubleAttribs;
+}
+
+//  from ../qtpositioning/src/positioning/qgeosatelliteinfo.cpp, line 387, as _ZN24QGeoSatelliteInfoPrivateD2Ev
+inline QGeoSatelliteInfoPrivate::~QGeoSatelliteInfoPrivate() {}
+
+//  from ../qtpositioning/src/positioning/qnmeasatelliteinfosource.cpp, line 737, as _ZN24QNmeaSatelliteInfoUpdate18setSatellitesInUseEN17QGeoSatelliteInfo15SatelliteSystemERK5QListIiE
+inline bool QNmeaSatelliteInfoUpdate::setSatellitesInUse(QGeoSatelliteInfo::SatelliteSystem system,
+                                                  const QList<int> &inUse)
+{
+    if (system == QGeoSatelliteInfo::Undefined || system == QGeoSatelliteInfo::Multiple)
+        return false; // No way to determine satellite system
+
+    SatelliteInfo &info = m_satellites[system];
+    info.satellitesInUse.clear();
+
+    info.satellitesInUseReceived = true;
+    info.inUseIds = inUse;
+
+    if (info.updatingGSV) {
+        info.validInView = false;
+        m_validInView = false;
+        return false;
+    }
+
+    for (const auto id : inUse) {
+        bool found = false;
+        for (const auto &s : std::as_const(info.satellitesInView)) {
+            if (s.satelliteIdentifier() == id) {
+                info.satellitesInUse.append(s);
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            // satellites in use are not in view -> related GSV is not yet received
+            info.satellitesInView.clear();
+            info.validInView = false;
+            m_validInView = false;
+            return false;
+        }
+    }
+
+    info.inUseIds.clear(); // make sure we remove all obsolete cache
+
+    info.validInUse = true;
+    m_fresh = true;
+    m_validInUse = calculateValidInUse();
+
+    return true;
+}
+
+//  from ../qtpositioning/src/positioning/qnmeasatelliteinfosource.cpp, line 673, as _ZN24QNmeaSatelliteInfoUpdate19setSatellitesInViewEN17QGeoSatelliteInfo15SatelliteSystemERK5QListIS0_E
+inline void QNmeaSatelliteInfoUpdate::setSatellitesInView(QGeoSatelliteInfo::SatelliteSystem system,
+                                                   const QList<QGeoSatelliteInfo> &inView)
+{
+    auto &info = m_satellites[system];
+    info.updatingGSV = false;
+
+    info.satellitesInView = inView;
+    info.validInView = true;
+
+    if (!info.satellitesInUseReceived) {
+        // Normally a GSA message should come after a GSV message. If this flag
+        // is not set, we have received 2 consecutive GSV messages for this
+        // system without a GSA in between.
+        // This means that we could actually receive a $GNGSA empty message for
+        // this specific type. As it had no ids and GN talker id, we could not
+        // determine system type. This most probably means that we have no
+        // satellites in use for this system type.
+        // Clear satellites in use, if any.
+        info.satellitesInUse.clear();
+        info.inUseIds.clear();
+        info.validInUse = true;
+    }
+    info.satellitesInUseReceived = false;
+
+    if (info.satellitesInView.isEmpty()) {
+        // If we received an empty list of satellites in view, then the list of
+        // satellites in use will also be empty, so we would not be able to
+        // match it with correct system type in case of $GNGSA message. Clear
+        // the list in advance.
+        info.satellitesInUse.clear();
+        info.inUseIds.clear();
+        info.validInUse = true;
+    } else if (!info.inUseIds.isEmpty()) {
+        // We have some satellites in use cached. Check if we have received the
+        // proper GSV for them.
+        info.satellitesInUse.clear();
+        info.validInUse = false;
+        bool corrupt = false;
+        const auto inUseIds = std::exchange(info.inUseIds, {});
+        for (const auto id : inUseIds) {
+            bool found = false;
+            for (const auto &s : std::as_const(info.satellitesInView)) {
+                if (s.satelliteIdentifier() == id) {
+                    info.satellitesInUse.append(s);
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                // The previoulsy received GSA is incorrect or not related to
+                // this GSV
+                info.satellitesInUse.clear();
+                corrupt = true;
+                break;
+            }
+        }
+        info.validInUse = !corrupt;
+    }
+
+    m_validInUse = calculateValidInUse();
+    m_validInView = calculateValidInView();
+    m_fresh = true;
+}
+
+//  from ../qtpositioning/src/positioning/qnmeasatelliteinfosource.cpp, line 220, as _ZN31QNmeaSatelliteInfoSourcePrivate17emitPendingUpdateEv
+inline void QNmeaSatelliteInfoSourcePrivate::emitPendingUpdate()
+{
+    if (m_pendingUpdate.isValid() && m_pendingUpdate.isFresh()) {
+        m_updateTimeoutSent = false;
+        m_noUpdateLastInterval = false;
+        if (!emitUpdated(m_pendingUpdate, false))
+            m_noUpdateLastInterval = true;
+        // m_pendingUpdate.clear(); // Do not clear, it will be incrementally updated
+    } else { // invalid or not fresh update
+        if (m_noUpdateLastInterval && !m_updateTimeoutSent) {
+            m_updateTimeoutSent = true;
+            m_source->setError(QGeoSatelliteInfoSource::UpdateTimeoutError);
+        }
+        m_noUpdateLastInterval = true;
+    }
+}
+
+//  from ../qtpositioning/src/positioning/qnmeasatelliteinfosource.cpp, line 787, as _ZNK24QNmeaSatelliteInfoUpdate7isFreshEv
+inline bool QNmeaSatelliteInfoUpdate::isFresh() const
+{
+    return m_fresh;
+}
+
+//  from ../qtpositioning/src/positioning/qnmeasatelliteinfosource.cpp, line 805, as _ZNK24QNmeaSatelliteInfoUpdate7isValidEv
+inline bool QNmeaSatelliteInfoUpdate::isValid() const
+{
+    // GSV without GSA is valid. GSA with outdated but still matching GSV also valid.
+    return m_validInView || m_validInUse;
+}
+
+//  from ../qtpositioning/src/positioning/qnmeasatelliteinfosource.cpp, line 782, as _ZN24QNmeaSatelliteInfoUpdate7consumeEv
+inline void QNmeaSatelliteInfoUpdate::consume()
+{
+    m_fresh = false;
+}
+
+//  from ../qtpositioning/src/positioning/qnmeasatelliteinfosource.cpp, line 657, as _ZNK24QNmeaSatelliteInfoUpdate18allSatellitesInUseEv
+inline QList<QGeoSatelliteInfo> QNmeaSatelliteInfoUpdate::allSatellitesInUse() const
+{
+    QList<QGeoSatelliteInfo> result;
+    for (const auto &s : m_satellites)
+        result.append(s.satellitesInUse);
+    return result;
+}
+
+//  from ../qtpositioning/src/positioning/qnmeasatelliteinfosource.cpp, line 665, as _ZNK24QNmeaSatelliteInfoUpdate19allSatellitesInViewEv
+inline QList<QGeoSatelliteInfo> QNmeaSatelliteInfoUpdate::allSatellitesInView() const
+{
+    QList<QGeoSatelliteInfo> result;
+    for (const auto &s : m_satellites)
+        result.append(s.satellitesInView);
+    return result;
+}
+
+//  from ../qtpositioning/src/positioning/qnmeasatelliteinfosource.cpp, line 811, as _ZNK24QNmeaSatelliteInfoUpdate19calculateValidInUseEv
+inline bool QNmeaSatelliteInfoUpdate::calculateValidInUse() const
+{
+    for (const auto &s : m_satellites) {
+        if (!s.validInUse)
+            return false;
+    }
+    return true;
+}
+
+//  from ../qtpositioning/src/positioning/qnmeasatelliteinfosource.cpp, line 820, as _ZNK24QNmeaSatelliteInfoUpdate20calculateValidInViewEv
+inline bool QNmeaSatelliteInfoUpdate::calculateValidInView() const
+{
+    for (const auto &s : m_satellites) {
+        if (!s.validInView)
+            return false;
+    }
+    return true;
+}
+
+//  from ../qtpositioning/src/positioning/qnmeasatelliteinfosource.cpp, line 838, as _ZN28QNmeaSatelliteRealTimeReaderC1EP31QNmeaSatelliteInfoSourcePrivate
+inline QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(QNmeaSatelliteInfoSourcePrivate *sourcePrivate)
+    : QNmeaSatelliteReader(sourcePrivate)
+{
+}
 //  -----------------------------------------------------------------------
 
 //  A QNmeaSatelliteRealTimeReader that Python can take functions over in. Every QNmeaSatelliteRealTimeReader
@@ -190,4 +466,24 @@ bool ritual_take_QNmeaSatelliteRealTimeReader(
     const char *key,
     void *call) {
   return static_cast<CuteQNmeaSatelliteRealTimeReader *>(self)->take(key, call);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(QNmeaSatellite
+//      InfoSourcePrivate *sourcePrivate)
+extern "C" Q_DECL_EXPORT
+QNmeaSatelliteRealTimeReader *ritual_ZN28QNmeaSatelliteRealTimeReaderC1EP31QNmeaSatelliteInfoSourcePrivate(
+    QNmeaSatelliteInfoSourcePrivate *sourcePrivate) {
+  return new CuteQNmeaSatelliteRealTimeReader(sourcePrivate);
+}
+
+//  QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(const
+//      QNmeaSatelliteRealTimeReader &other)
+extern "C" Q_DECL_EXPORT
+QNmeaSatelliteRealTimeReader *ritual_ZN28QNmeaSatelliteRealTimeReaderC1ERKS_(
+    const QNmeaSatelliteRealTimeReader *other) {
+  return new CuteQNmeaSatelliteRealTimeReader(*other);
 }

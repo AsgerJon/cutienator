@@ -15,18 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
-
-from ..occult import Rituals
-from ..QtCore import QObject
 from . import QDeclarativePlaceContentModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
+  from typing import Never
 
 
 class QDeclarativePlaceImageModel(QDeclarativePlaceContentModel):
@@ -41,13 +33,14 @@ class QDeclarativePlaceImageModel(QDeclarativePlaceContentModel):
   What exists
   -----------
 
-  No function of Qt's QDeclarativePlaceImageModel yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  No function of Qt's QDeclarativePlaceImageModel yet. None can be made from
+  Python: one comes out of a function of another class that gives one back.
 
   What has no ritual
   ------------------
 
-  3 of the 4 functions Qt declares: 3 not a gap.
+  4 of the 4 functions Qt declares: 3 not a gap; 1 leans on
+  'QDeclarativePlaceImageModel.
 
   What to expect
   --------------
@@ -63,6 +56,9 @@ class QDeclarativePlaceImageModel(QDeclarativePlaceContentModel):
   - Qt tells when it has removed the C++ QDeclarativePlaceImageModel. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QDeclarativePlaceImageModel that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -77,9 +73,9 @@ class QDeclarativePlaceImageModel(QDeclarativePlaceContentModel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDeclarativePlaceImageModel'
 
-  #  A C++ QDeclarativePlaceImageModel Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QDeclarativePlaceImageModel Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDeclarativePlaceImageModel'
 
   #  Fallback Variables
@@ -110,31 +106,22 @@ class QDeclarativePlaceImageModel(QDeclarativePlaceContentModel):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  @overload(QObject)
-  @overload(NoneType)
-  def __init__(self, parent: Optional[QObject] = None) -> None:
+  @staticmethod
+  def __init__(*__, **_) -> Never:
     """
-    Notes what was given, for Qt's
-    'QDeclarativePlaceImageModel::QDeclarativePlaceImageModel(QObject
-    *parent)', which is called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qdeclarativeplaceimagemodel.html
-
-    Parameters
-    ----------
-
-    parent : Optional[QObject]
-      Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+    Qt's 'QDeclarativePlaceImageModel::QDeclarativePlaceImageModel(QObject
+    *parent)': leans on 'QDeclarativePlaceImageModel::staticMetaObject',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
-    #  QDeclarativePlaceImageModel::QDeclarativePlaceImageModel(QObject
-    #      *parent)
-    self._noteCreation(QDeclarativePlaceImageModel, lambda: Rituals.call(
-        'ritual_ZN27QDeclarativePlaceImageModelC1EP7QObject',
-        self._addressOf(parent, 'QObject'),
-    ))
+    raise NotImplementedError(
+        "'QDeclarativePlaceImageModel.__init__' has no cute function yet. "
+        "Qt's "
+        "'QDeclarativePlaceImageModel::QDeclarativePlaceImageModel(QObject "
+        "*parent)': leans on "
+        "'QDeclarativePlaceImageModel::staticMetaObject', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

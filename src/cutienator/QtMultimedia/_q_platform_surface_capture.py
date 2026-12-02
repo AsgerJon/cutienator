@@ -87,8 +87,8 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
   ------------------
 
   4 of the 27 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open; 1 a template.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open; 1 a template.
 
   What to expect
   --------------
@@ -547,14 +547,14 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
     """
     Qt's 'QPlatformSurfaceCapture::QPlatformSurfaceCapture(Source
     initialSource)': the class is abstract, so C++ cannot make one, and the
-    C++ class of ours does not fill in every function it leaves open.
+    Cute++ class does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QPlatformSurfaceCapture.__init__' has no cute function yet. Qt's "
         "'QPlatformSurfaceCapture::QPlatformSurfaceCapture(Source "
         "initialSource)': the class is abstract, so C++ cannot make one, "
-        "and the C++ class of ours does not fill in every function it "
-        "leaves open.")
+        "and the Cute++ class does not fill in every function it leaves "
+        "open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

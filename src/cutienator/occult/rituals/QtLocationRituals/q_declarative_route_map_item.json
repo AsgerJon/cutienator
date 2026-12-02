@@ -37,8 +37,12 @@
     "ritual_take_QDeclarativeRouteMapItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeRouteMapItem": ["address"],
     "ritual_get_24QDeclarativeRouteMapItem6route_": ["address", "address"],
     "ritual_set_24QDeclarativeRouteMapItem6route_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN24QDeclarativeRouteMapItem7setPathERK5QListI14QGeoCoordinateE": [
       "nothing", "address", "address"
     ]
   }

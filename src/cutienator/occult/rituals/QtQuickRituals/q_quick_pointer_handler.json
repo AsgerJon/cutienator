@@ -161,6 +161,7 @@
     "ritual_take_QQuickPointerHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickPointerHandler": ["address"],
     "ritual_own_ZN20QQuickPointerHandler10classBeginEv": [
       "nothing", "address"
     ],

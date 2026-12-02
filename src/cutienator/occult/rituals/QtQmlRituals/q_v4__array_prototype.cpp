@@ -7,6 +7,14 @@
 #include <QtQml/6.12.0/QtQml/private/qv4arrayobject_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQml/private/qv4arraydata_p.h>
+#include <QtQml/private/qv4object_p.h>
+#include <QtQml/private/qv4functionobject_p.h>
+#include <QtQml/private/qv4mm_p.h>
+#include <QtQml/private/qv4runtime_p.h>
+#include <QtQml/private/qv4argumentsobject_p.h>
+#include <QtQml/private/qv4string_p.h>
+#include <QtQml/private/qv4jscall_p.h>
 #include <QtQml/private/qv4arrayobject_p.h>
 #include <QtQml/private/qv4arrayiterator_p.h>
 #include <QtQml/private/qv4objectproto_p.h>
@@ -1109,6 +1117,112 @@ inline ReturnedValue ArrayPrototype::method_reduceRight(const FunctionObject *b,
 namespace QV4 {
 inline ReturnedValue ArrayPrototype::method_get_species(const FunctionObject *, const Value *thisObject, const Value *, int)
 {
+    return thisObject->asReturnedValue();
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4arraydata.cpp, line 596, as _ZNK3QV420ArrayElementLessThanclENS_5ValueES1_
+namespace QV4 {
+inline bool ArrayElementLessThan::operator()(Value v1, Value v2) const
+{
+    Scope scope(m_engine);
+
+    if (v1.isUndefined() || v1.isEmpty())
+        return false;
+    if (v2.isUndefined() || v2.isEmpty())
+        return true;
+    ScopedFunctionObject o(scope, m_comparefn);
+    if (o) {
+        Scope scope(o->engine());
+        ScopedValue result(scope);
+        JSCallArguments jsCallData(scope, 2);
+        jsCallData.args[0] = v1;
+        jsCallData.args[1] = v2;
+        result = o->call(jsCallData);
+        if (scope.hasException())
+            return false;
+
+        return result->toNumber() < 0;
+    }
+    ScopedString p1s(scope, v1.toString(scope.engine));
+    ScopedString p2s(scope, v2.toString(scope.engine));
+
+    if (!p1s)
+        return false;
+    if (!p2s)
+        return true;
+
+    return p1s->toQString() < p2s->toQString();
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4arrayobject.cpp, line 851, as _ZN3QV414ArrayPrototype11method_sortEPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue ArrayPrototype::method_sort(const FunctionObject *b, const Value *thisObject, const Value *argv, int argc)
+{
+    // Based on https://tc39.es/ecma262/#sec-array.prototype.sort
+
+    Scope scope(b);
+
+    ScopedValue comparefn(scope, argc ? argv[0] : Value::undefinedValue());
+
+    // 1. If comparefn is not undefined and IsCallable(comparefn) is false, throw a TypeError exception.
+    if (!comparefn->isUndefined() && !comparefn->isFunctionObject())
+        return scope.engine->throwTypeError(QStringLiteral("The provided comparison function is not callable."));
+
+    // 2. Let obj be ? ToObject(this value).
+    ScopedObject instance(scope, thisObject->toObject(scope.engine));
+    if (!instance)
+        RETURN_UNDEFINED();
+
+    // 3. Let len be ? LengthOfArrayLike(obj).
+    uint len = instance->getLength();
+
+    if (instance->arrayData() && instance->arrayData()->length()) {
+        ArrayData::sort(scope.engine, instance, comparefn, len);
+    } else {
+        // Generic implementation that does not require a populated
+        // ArrayData, this is used, for example, by `Sequences` which
+        // store their data in a different way.
+
+        // 5. Let sortedList be ? SortIndexedProperties(obj, len, SortCompare, skip-holes)
+        Value* sorted = scope.constructUndefined(scope.engine->safeForAllocLength(len));
+        CHECK_EXCEPTION();
+
+        uint written = 0;
+        for (uint index = 0; index < len; ++index) {
+            bool hasProperty = false;
+            auto element = instance->get(index, &hasProperty);
+
+            if (hasProperty) {
+                sorted[written] = element;
+                ++written;
+            }
+        }
+
+        std::stable_sort(sorted, sorted + written, ArrayElementLessThan(scope.engine, comparefn));
+
+        // [...]
+        // 8. Repeat, while j < itemCount,
+        //      a. Perform ? Set(obj, ! ToString(𝔽(j)), sortedList[j], true).
+        // [...]
+        for (uint index = 0; index < written; ++index) {
+            instance->setIndexed(index, sorted[index], QV4::Object::DoThrowOnRejection);
+            CHECK_EXCEPTION();
+        }
+
+        // [...]
+        // 10. Repeat, while j < len,
+        //      a. Perform ? DeletePropertyOrThrow(obj, ! ToString(𝔽(j))).
+        // [...]
+        while (written < len) {
+            if (!instance->deleteProperty(PropertyKey::fromArrayIndex(written)))
+                return scope.engine->throwTypeError();
+            ++written;
+        }
+    }
+
+    // 11. Return obj
     return thisObject->asReturnedValue();
 }
 }  // namespace QV4

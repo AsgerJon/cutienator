@@ -447,6 +447,637 @@ inline void QOpcUaGenericStructHandlerPrivate::processSubtypeOfKnownTypeRecursiv
     for (const auto &child : node->children())
         processSubtypeOfKnownTypeRecursive(child.get(), id);
 }
+
+//  from ../qtopcua/src/opcua/client/qopcuagenericstructhandlerprivate.cpp, line 50, as _ZNK33QOpcUaGenericStructHandlerPrivate6decodeERK21QOpcUaExtensionObjectRb
+inline QOpcUaGenericStructValue QOpcUaGenericStructHandlerPrivate::decode(const QOpcUaExtensionObject &extensionObject, bool &success) const
+{
+    const auto entry = m_structuresByEncodingId.constFind(extensionObject.encodingTypeId());
+    if (entry == m_structuresByEncodingId.constEnd()) {
+        qCWarning(lcGenericStructHandler) << "Failed to find description for" << extensionObject.encodingTypeId();
+        success = false;
+        return QOpcUaGenericStructValue();
+    }
+
+    qCDebug(lcGenericStructHandler) << "Decoding" << entry->name << entry.key();
+
+    auto data = extensionObject.encodedBody();
+    QOpcUaBinaryDataEncoding decoder(&data);
+
+    return decodeStructInternal(decoder, entry->nodeId, success, 0);
+}
+
+//  from ../qtopcua/src/opcua/client/qopcuagenericstructhandlerprivate.cpp, line 67, as _ZN33QOpcUaGenericStructHandlerPrivate6encodeERK24QOpcUaGenericStructValueR21QOpcUaExtensionObject
+inline bool QOpcUaGenericStructHandlerPrivate::encode(const QOpcUaGenericStructValue &value, QOpcUaExtensionObject &output)
+{
+    if (value.structureDefinition().fields().empty()) {
+        qCWarning(lcGenericStructHandler) << "The structure doesn't have any fields, unable to encode";
+        return false;
+    }
+
+    if (value.structureDefinition().defaultEncodingId().isEmpty()) {
+        qCWarning(lcGenericStructHandler) << "The struct doesn't have an encoding ID, unable to encode";
+        return false;
+    }
+
+    output.setEncodingTypeId(value.structureDefinition().defaultEncodingId());
+    output.setEncoding(QOpcUaExtensionObject::Encoding::ByteString);
+
+    QOpcUaBinaryDataEncoding encoder(output);
+    return encodeStructInternal(encoder, value);
+}
+
+//  from ../qtopcua/src/opcua/client/qopcuagenericstructhandlerprivate.cpp, line 165, as _ZNK33QOpcUaGenericStructHandlerPrivate20decodeStructInternalER24QOpcUaBinaryDataEncodingRK7QStringRbi
+inline QOpcUaGenericStructValue QOpcUaGenericStructHandlerPrivate::decodeStructInternal(QOpcUaBinaryDataEncoding &decoder,
+                                                                                 const QString &dataTypeId, bool &success,
+                                                                                 int currentDepth) const
+{
+    if (currentDepth > m_maxNestingLevel) {
+        qCWarning(lcGenericStructHandler) << "Maximum nesting level of" << m_maxNestingLevel << "exceeded";
+        success = false;
+        return QOpcUaGenericStructValue();
+    }
+
+    const auto entry = m_structuresByTypeId.constFind(dataTypeId);
+    if (entry == m_structuresByTypeId.constEnd()) {
+        qCWarning(lcGenericStructHandler) << "Failed to find description for" << dataTypeId;
+        success = false;
+        return QOpcUaGenericStructValue();
+    }
+
+    if (entry->isAbstract) {
+        qCWarning(lcGenericStructHandler) << "Decoding of abstract struct" << entry->name << "requested";
+        success = false;
+        return QOpcUaGenericStructValue();
+    }
+
+    if (entry->structureDefinition.fields().isEmpty()) {
+        qCWarning(lcGenericStructHandler) << "Missing fields information for struct" << entry->name;
+        success = false;
+        return QOpcUaGenericStructValue();
+    }
+
+    QOpcUaGenericStructValue result(entry->name, entry->nodeId, entry->structureDefinition);
+    auto &fields = result.fieldsRef();
+
+    const auto definitionFields = entry->structureDefinition.fields();
+
+    if (entry->structureDefinition.structureType() == QOpcUaStructureDefinition::StructureType::Structure) {
+        for (const auto &field : definitionFields) {
+            fields[field.name()] = decodeKnownTypesInternal(decoder, field.dataType(), field.valueRank(), success, currentDepth + 1);
+            if (!success) {
+                qCWarning(lcGenericStructHandler) << "Failed to decode struct field";
+                return QOpcUaGenericStructValue();
+            }
+        }
+    } else if (entry->structureDefinition.structureType() == QOpcUaStructureDefinition::StructureType::Union) {
+        auto switchField = decoder.decode<quint32>(success);
+        if (!success) {
+            qCWarning(lcGenericStructHandler) << "Failed to decode the union switch field";
+            return QOpcUaGenericStructValue();
+        }
+
+        if (!switchField)
+            return result; // Empty union, no need to continue processing
+
+        if (switchField > static_cast<quint32>(definitionFields.size())) {
+            qCWarning(lcGenericStructHandler) << "Union switch field out of bounds";
+            success = false;
+            return QOpcUaGenericStructValue();
+        }
+
+        qCDebug(lcGenericStructHandler) << "Decode union field with switch value" << switchField;
+
+        auto field = definitionFields.at(switchField - 1);
+
+        fields[field.name()] = decodeKnownTypesInternal(decoder, field.dataType(), field.valueRank() > 0, success, currentDepth + 1);
+        if (!success) {
+            qCWarning(lcGenericStructHandler) << "Failed to decode union content";
+            return QOpcUaGenericStructValue();
+        }
+    } else if (entry->structureDefinition.structureType() == QOpcUaStructureDefinition::StructureType::StructureWithOptionalFields) {
+        auto mask = decoder.decode<quint32>(success);
+        if (!success) {
+            qCWarning(lcGenericStructHandler) << "Failed to decode the optional fields mask";
+            return QOpcUaGenericStructValue();
+        }
+
+        int optionalFieldIndex = 0;
+        for (const auto &field : definitionFields) {
+            if (field.isOptional() && !(mask & (1 << optionalFieldIndex++)))
+                continue;
+
+            fields[field.name()] = decodeKnownTypesInternal(decoder, field.dataType(), field.valueRank() > 0, success, currentDepth + 1);
+            if (!success) {
+                qCWarning(lcGenericStructHandler) << "Failed to decode struct field";
+                return QOpcUaGenericStructValue();
+            }
+        }
+    }
+
+    return result;
+}
+
+//  from ../qtopcua/src/opcua/client/qopcuagenericstructhandlerprivate.cpp, line 255, as _ZNK33QOpcUaGenericStructHandlerPrivate24decodeKnownTypesInternalER24QOpcUaBinaryDataEncodingRK7QStringiRbi
+inline QVariant QOpcUaGenericStructHandlerPrivate::decodeKnownTypesInternal(QOpcUaBinaryDataEncoding &decoder, const QString &dataTypeId,
+                                                                     qint32 valueRank, bool &success, int currentDepth) const
+{
+    if (currentDepth > m_maxNestingLevel) {
+        qCWarning(lcGenericStructHandler) << "Maximum nesting level of" << m_maxNestingLevel << "exceeded";
+        success = false;
+        return QOpcUaGenericStructValue();
+    }
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Boolean))
+        return decodeArrayOrScalar<bool>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Byte))
+        return decodeArrayOrScalar<quint8>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::SByte))
+        return decodeArrayOrScalar<qint8>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::UInt16))
+        return decodeArrayOrScalar<quint16>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Int16))
+        return decodeArrayOrScalar<qint16>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::UInt32))
+        return decodeArrayOrScalar<quint32>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Int32))
+        return decodeArrayOrScalar<qint32>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::UInt64))
+        return decodeArrayOrScalar<quint64>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Int64))
+        return decodeArrayOrScalar<qint64>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Float))
+        return decodeArrayOrScalar<float>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Double))
+        return decodeArrayOrScalar<double>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::StatusCode))
+        return decodeArrayOrScalar<QOpcUa::UaStatusCode>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::DateTime))
+        return decodeArrayOrScalar<QDateTime>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::String))
+        return decodeArrayOrScalar<QString>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::NodeId))
+        return decodeArrayOrScalar<QString, QOpcUa::Types::NodeId>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::ByteString))
+        return decodeArrayOrScalar<QByteArray>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::XmlElement))
+        return decodeArrayOrScalar<QByteArray>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Guid))
+        return decodeArrayOrScalar<QUuid>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::QualifiedName))
+        return decodeArrayOrScalar<QOpcUaQualifiedName>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::LocalizedText))
+        return decodeArrayOrScalar<QOpcUaLocalizedText>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Range))
+        return decodeArrayOrScalar<QOpcUaRange>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::EUInformation))
+        return decodeArrayOrScalar<QOpcUaEUInformation>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::ComplexNumberType))
+        return decodeArrayOrScalar<QOpcUaComplexNumber>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::DoubleComplexNumberType))
+        return decodeArrayOrScalar<QOpcUaDoubleComplexNumber>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::AxisInformation))
+        return decodeArrayOrScalar<QOpcUaAxisInformation>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::XVType))
+        return decodeArrayOrScalar<QOpcUaXValue>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::ExpandedNodeId))
+        return decodeArrayOrScalar<QOpcUaExpandedNodeId>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Argument))
+        return decodeArrayOrScalar<QOpcUaArgument>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::StructureDefinition))
+        return decodeArrayOrScalar<QOpcUaStructureDefinition>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::StructureField))
+        return decodeArrayOrScalar<QOpcUaStructureField>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::EnumDefinition))
+        return decodeArrayOrScalar<QOpcUaEnumDefinition>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::EnumField))
+        return decodeArrayOrScalar<QOpcUaEnumField>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::DiagnosticInfo)) {
+        return decodeArrayOrScalar<QOpcUaDiagnosticInfo>(decoder, valueRank, success);
+    }
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::DataValue))
+        return decodeArrayOrScalar<QOpcUaDataValue>(decoder, valueRank, success);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::BaseDataType))
+        return decodeArrayOrScalar<QOpcUaVariant>(decoder, valueRank, success);
+
+    // Enumeration
+    const auto enumType = m_enumsByTypeId.constFind(dataTypeId);
+    if (enumType != m_enumsByTypeId.constEnd()) {
+        if (enumType->isAbstract) {
+            qCWarning(lcGenericStructHandler) << "Decoding abstract enum" << enumType->name << "requested";
+            success = false;
+            return QVariant();
+        }
+
+        const auto enumValue = decodeArrayOrScalar<qint32>(decoder, valueRank, success);
+        if (!success) {
+            qCWarning(lcGenericStructHandler) << "Failed to decode enum";
+            return QVariant();
+        }
+        return enumValue;
+    }
+
+    // Fallback for nested unknown structs
+    if (valueRank > 0) {
+        QList<quint32> arrayDimensions;
+        if (valueRank > 1) {
+            arrayDimensions = decoder.decodeArray<quint32>(success);
+
+            if (!success)
+                return QVariant();
+        }
+
+        const auto arrayLength = decoder.decode<qint32>(success);
+        if (!success)
+            return QVariant();
+
+        QList<QOpcUaGenericStructValue> result;
+        for (int i = 0; i < arrayLength; ++i) {
+            result.append(decodeStructInternal(decoder, dataTypeId, success, currentDepth + 1));
+            if (!success) {
+                qCWarning(lcGenericStructHandler) << "Failed to decode nested struct array";
+                return QVariant();
+            }
+        }
+
+        if (!arrayDimensions.isEmpty()) {
+            QVariantList data(result.constBegin(), result.constEnd());
+            return QOpcUaMultiDimensionalArray(data, arrayDimensions);
+        }
+
+        return QVariant::fromValue(result);
+    } else {
+        const auto result = decodeStructInternal(decoder, dataTypeId, success, currentDepth + 1);
+        if (!success) {
+            qCWarning(lcGenericStructHandler) << "Failed to decode nested struct";
+            return QVariant();
+        }
+        return result;
+    }
+
+    const auto superType = m_knownSubtypes.constFind(dataTypeId);
+    if (superType != m_knownSubtypes.constEnd())
+        return decodeKnownTypesInternal(decoder, superType.value(), valueRank, success, currentDepth + 1);
+
+    success = false;
+    return QVariant();
+}
+
+//  from ../qtopcua/src/opcua/client/qopcuagenericstructhandlerprivate.cpp, line 433, as _ZN33QOpcUaGenericStructHandlerPrivate20encodeStructInternalER24QOpcUaBinaryDataEncodingRK24QOpcUaGenericStructValue
+inline bool QOpcUaGenericStructHandlerPrivate::encodeStructInternal(QOpcUaBinaryDataEncoding &encoder, const QOpcUaGenericStructValue &value)
+{
+    const auto entry = m_structuresByTypeId.constFind(value.typeId());
+
+    if (entry == m_structuresByTypeId.constEnd()) {
+        qCWarning(lcGenericStructHandler) << "Failed to find description for" << value.typeId();
+        return false;
+    }
+
+    if (entry->isAbstract) {
+        qCWarning(lcGenericStructHandler) << "Decoding of abstract struct" << entry->name << "requested";
+        return false;
+    }
+
+    if (entry->structureDefinition.fields().isEmpty()) {
+        qCWarning(lcGenericStructHandler) << "Missing fields information for struct" << entry->name;
+        return false;
+    }
+
+    const auto definitionFields = value.structureDefinition().fields();
+
+    if (value.structureDefinition().structureType() == QOpcUaStructureDefinition::StructureType::Structure) {
+        for (const auto &field : definitionFields) {
+            if (!value.fields().contains(field.name())) {
+                qCWarning(lcGenericStructHandler) << "Field" << field.name() << "is missing, unable to encode struct";
+                return false;
+            }
+            const auto success = encodeKnownTypesInternal(encoder, value.fields().value(field.name()), field.valueRank(), field.dataType());
+            if (!success) {
+                qCWarning(lcGenericStructHandler) << "Failed to encode struct field" << field.name();
+                return false;
+            }
+        }
+
+        return true;
+    } else if (value.structureDefinition().structureType() == QOpcUaStructureDefinition::StructureType::StructureWithOptionalFields) {
+        quint32 mask = 0;
+        quint32 index = 0;
+        for (const auto &field : definitionFields) {
+            if (!field.isOptional())
+                continue;
+
+            if (value.fields().contains(field.name()))
+                mask |= (1 << index);
+
+            ++index;
+        }
+
+        auto success = encoder.encode<quint32>(mask);
+
+        if (!success) {
+            qCWarning(lcGenericStructHandler) << "Failed to encode optional fields mask";
+            return false;
+        }
+
+        for (const auto &field : definitionFields) {
+            if (!field.isOptional() && !value.fields().contains(field.name())) {
+                qCWarning(lcGenericStructHandler) << "Field" << field.name() << "is missing, unable to encode struct";
+                return false;
+            }
+
+            if (value.fields().contains(field.name())) {
+                const auto success = encodeKnownTypesInternal(encoder, value.fields().value(field.name()), field.valueRank(), field.dataType());
+                if (!success) {
+                    qCWarning(lcGenericStructHandler) << "Failed to encode struct field" << field.name();
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    } else if (value.structureDefinition().structureType() == QOpcUaStructureDefinition::StructureType::Union) {
+        if (value.fields().size() > 1) {
+            qCWarning(lcGenericStructHandler) << "Multiple union fields were specified, unable to encode";
+            return false;
+        }
+
+        if (value.fields().size() > 0) {
+            for (int i = 0; i < definitionFields.size(); ++i) {
+                if (definitionFields.at(i).name() == value.fields().keys().first()) {
+                    const auto success = encoder.encode<quint32>(1 << i);
+
+                    if (!success) {
+                        qCWarning(lcGenericStructHandler) << "Failed to encode union mask";
+                        return false;
+                    }
+
+                    return encodeKnownTypesInternal(encoder, value.fields().constKeyValueBegin()->second,
+                                                    definitionFields.at(i).valueRank(),
+                                                    definitionFields.at(i).dataType());
+                }
+            }
+
+            qCWarning(lcGenericStructHandler) << "Unknown union field" << value.fields().keys().first();
+            return false;
+        } else {
+            // An empty union consists only of the mask
+            return encoder.encode<quint32>(0);
+        }
+    } else {
+        qCWarning(lcGenericStructHandler) << "Encoding failed, unknown struct type encountered";
+        return false;
+    }
+
+    return false;
+}
+
+//  from ../qtopcua/src/opcua/client/qopcuagenericstructhandlerprivate.cpp, line 540, as _ZN33QOpcUaGenericStructHandlerPrivate24encodeKnownTypesInternalER24QOpcUaBinaryDataEncodingRK8QVariantiRK7QString
+inline bool QOpcUaGenericStructHandlerPrivate::encodeKnownTypesInternal(QOpcUaBinaryDataEncoding &encoder, const QVariant &value,
+                                                                 qint32 valueRank, const QString &dataTypeId)
+{
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Boolean))
+        return encodeArrayOrScalar<bool>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Byte))
+        return encodeArrayOrScalar<quint8>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::SByte))
+        return encodeArrayOrScalar<qint8>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::UInt16))
+        return encodeArrayOrScalar<quint16>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Int16))
+        return encodeArrayOrScalar<qint16>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::UInt32))
+        return encodeArrayOrScalar<quint32>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Int32))
+        return encodeArrayOrScalar<qint32>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::UInt64))
+        return encodeArrayOrScalar<quint64>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Int64))
+        return encodeArrayOrScalar<qint64>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Float))
+        return encodeArrayOrScalar<float>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Double))
+        return encodeArrayOrScalar<double>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::StatusCode))
+        return encodeArrayOrScalar<QOpcUa::UaStatusCode>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::DateTime))
+        return encodeArrayOrScalar<QDateTime>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::String))
+        return encodeArrayOrScalar<QString>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::NodeId))
+        return encodeArrayOrScalar<QString, QOpcUa::Types::NodeId>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::ByteString))
+        return encodeArrayOrScalar<QByteArray>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::XmlElement))
+        return encodeArrayOrScalar<QByteArray>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Guid))
+        return encodeArrayOrScalar<QUuid>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::QualifiedName))
+        return encodeArrayOrScalar<QOpcUaQualifiedName>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::LocalizedText))
+        return encodeArrayOrScalar<QOpcUaLocalizedText>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Range))
+        return encodeArrayOrScalar<QOpcUaRange>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::EUInformation))
+        return encodeArrayOrScalar<QOpcUaEUInformation>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::ComplexNumberType))
+        return encodeArrayOrScalar<QOpcUaComplexNumber>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::DoubleComplexNumberType))
+        return encodeArrayOrScalar<QOpcUaDoubleComplexNumber>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::AxisInformation))
+        return encodeArrayOrScalar<QOpcUaAxisInformation>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::XVType))
+        return encodeArrayOrScalar<QOpcUaXValue>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::ExpandedNodeId))
+        return encodeArrayOrScalar<QOpcUaExpandedNodeId>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::Argument))
+        return encodeArrayOrScalar<QOpcUaArgument>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::StructureDefinition))
+        return encodeArrayOrScalar<QOpcUaStructureDefinition>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::StructureField))
+        return encodeArrayOrScalar<QOpcUaStructureField>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::EnumDefinition))
+        return encodeArrayOrScalar<QOpcUaEnumDefinition>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::EnumField))
+        return encodeArrayOrScalar<QOpcUaEnumField>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::DiagnosticInfo)) {
+        return encodeArrayOrScalar<QOpcUaDiagnosticInfo>(encoder, valueRank, value);
+    }
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::DataValue))
+        return encodeArrayOrScalar<QOpcUaDataValue>(encoder, valueRank, value);
+
+    if (dataTypeId == QOpcUa::namespace0Id(QOpcUa::NodeIds::Namespace0::BaseDataType))
+        return encodeArrayOrScalar<QOpcUaVariant>(encoder, valueRank, value);
+
+    const auto enumType = m_enumsByTypeId.constFind(dataTypeId);
+    if (enumType != m_enumsByTypeId.constEnd()) {
+        if (enumType->isAbstract) {
+            qCWarning(lcGenericStructHandler) << "Encoding abstract enum" << enumType->name << "requested";
+            return false;
+        }
+
+        return encodeArrayOrScalar<qint32>(encoder, valueRank, value);
+    }
+
+    if (dataTypeKindForTypeId(dataTypeId) == QOpcUaGenericStructHandler::DataTypeKind::Struct) {
+        if (valueRank == -1) {
+            if (!value.canConvert<QOpcUaGenericStructValue>()) {
+                qCWarning(lcGenericStructHandler) << "Struct value expected for member, unable to encode";
+                return false;
+            }
+
+            const auto genericStruct = value.value<QOpcUaGenericStructValue>();
+
+            if (genericStruct.typeId() != dataTypeId) {
+                qCWarning(lcGenericStructHandler) << "Type mismatch for nested struct value, unable to encode";
+                return false;
+            }
+
+            return encodeStructInternal(encoder, genericStruct);
+        } else if (valueRank == 1) {
+            if (!value.canConvert<QList<QOpcUaGenericStructValue>>()) {
+                qCWarning(lcGenericStructHandler) << "Struct list value expected for member, unable to encode";
+                return false;
+            }
+
+            const auto data = value.value<QList<QOpcUaGenericStructValue>>();
+
+            auto success = encoder.encode<qint32>(data.size());
+
+            if (!success) {
+                qCWarning(lcGenericStructHandler) << "Failed to encode array length";
+                return false;
+            }
+
+            for (const auto &entry : data) {
+                success = encodeStructInternal(encoder, entry);
+
+                if (!success) {
+                    qCWarning(lcGenericStructHandler) << "Failed to encode struct into the array";
+                    return false;
+                }
+            }
+
+            return true;
+        } else if (valueRank > 1) {
+            if (!value.canConvert<QOpcUaMultiDimensionalArray>()) {
+                qCWarning(lcGenericStructHandler) << "QOpcUaMultiDimensionalArray value expected for member, unable to encode";
+                return false;
+            }
+
+            const auto array = value.value<QOpcUaMultiDimensionalArray>();
+
+            const auto valueArray = array.valueArray();
+
+            for (const auto &entry : valueArray) {
+                if (!entry.canConvert<QOpcUaGenericStructValue>()) {
+                    qCWarning(lcGenericStructHandler) << "QOpcUaMultiDimensionalArray value is expected to contain"
+                                                         << "a generic struct, unable to encode";
+                    return false;
+                }
+            }
+
+            auto success = encoder.encodeArray<quint32>(array.arrayDimensions());
+
+            if (!success) {
+                qCWarning(lcGenericStructHandler) << "Failed to encode array dimensions";
+                return false;
+            }
+
+            success = encoder.encode<qint32>(valueArray.size());
+
+            if (!success) {
+                qCWarning(lcGenericStructHandler) << "Failed to encode array length";
+                return false;
+            }
+
+            for (const auto &entry : valueArray) {
+                success = encodeStructInternal(encoder, entry.value<QOpcUaGenericStructValue>());
+
+                if (!success) {
+                    qCWarning(lcGenericStructHandler) << "Failed to encode struct into the array";
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        return false;
+    }
+
+    // Maybe this is a supertype of a built-in type
+    const auto superType = m_knownSubtypes.constFind(dataTypeId);
+    if (superType != m_knownSubtypes.constEnd())
+        return encodeKnownTypesInternal(encoder, value, valueRank, superType.value());
+
+    return false;
+}
 //  -----------------------------------------------------------------------
 
 //  QOpcUaGenericStructHandler *QOpcUaGenericStructHandlerPrivate::q_func()

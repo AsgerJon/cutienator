@@ -411,6 +411,27 @@ inline bool QQuickShaderEffectPrivate::sourceIsUnique(QQuickItem *source, Shader
     }
     return true;
 }
+
+//  from ../qtdeclarative/src/quick/items/qquickshadereffect.cpp, line 1205, as _ZN25QQuickShaderEffectPrivate17disconnectSignalsENS_6ShaderE
+inline void QQuickShaderEffectPrivate::disconnectSignals(Shader shaderType)
+{
+    Q_Q(QQuickShaderEffect);
+    for (auto *mapper : m_mappers[shaderType]) {
+        void *a = mapper;
+        if (mapper)
+            QObjectPrivate::disconnect(q, mapper->signalIndex(), &a);
+    }
+    for (const auto &vd : std::as_const(m_shaders[shaderType].varData)) {
+        if (vd.specialType == QSGShaderEffectNode::VariableData::Source) {
+            QQuickItem *source = qobject_cast<QQuickItem *>(qvariant_cast<QObject *>(vd.value));
+            if (source) {
+                if (q->window())
+                    QQuickItemPrivate::get(source)->derefWindow();
+                QObject::disconnect(m_destroyedConnections.take(source));
+            }
+        }
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  A QQuickShaderEffectPrivate that Python can take functions over in. Every QQuickShaderEffectPrivate

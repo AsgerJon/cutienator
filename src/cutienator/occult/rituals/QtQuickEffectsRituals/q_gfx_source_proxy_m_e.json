@@ -51,6 +51,7 @@
       "address", "address"
     ],
     "ritual_take_QGfxSourceProxyME": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGfxSourceProxyME": ["address"],
     "ritual_own_ZN17QGfxSourceProxyME12updatePolishEv": [
       "nothing", "address"
     ],

@@ -348,8 +348,8 @@ class QOpenGL2GradientCache(QOpenGLSharedResource):
   #  QOpenGL2GradientCache is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QOpenGLContext',)
 
-  #  A C++ QOpenGL2GradientCache Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QOpenGL2GradientCache Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QOpenGL2GradientCache'
 

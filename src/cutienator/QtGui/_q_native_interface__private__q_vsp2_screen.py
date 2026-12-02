@@ -58,8 +58,8 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
   ------------------
 
   5 of the 12 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -255,9 +255,9 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNativeInterface::Private::QVsp2Screen'
 
-  #  A C++ QNativeInterface::Private::QVsp2Screen Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ QNativeInterface::Private::QVsp2Screen Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QNativeInterface_Private_QVsp2Screen'
 
   #  The functions Qt calls itself that
@@ -424,15 +424,15 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QNativeInterface::Private::QVsp2Screen::QVsp2Screen()': the class
-    is abstract, so C++ cannot make one, and the C++ class of ours does not
-    fill in every function it leaves open.
+    is abstract, so C++ cannot make one, and the Cute++ class does not fill
+    in every function it leaves open.
     """
     raise NotImplementedError(
         "'QNativeInterface.Private.QVsp2Screen.__init__' has no cute "
         "function yet. Qt's "
         "'QNativeInterface::Private::QVsp2Screen::QVsp2Screen()': the class "
-        "is abstract, so C++ cannot make one, and the C++ class of ours "
-        "does not fill in every function it leaves open.")
+        "is abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

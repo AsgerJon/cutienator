@@ -62,6 +62,7 @@
     "ritual_take_QQmlSorterCompositor": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlSorterCompositor": ["address"],
     "ritual_own_ZNK20QQmlSorterCompositor7compareERK11QModelIndexS2_PK24QQmlSortFilterProxyModel": [
       "address", "address", "address", "address", "address"
     ],

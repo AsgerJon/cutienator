@@ -25,7 +25,7 @@ from ..QtCore import QDir, QList, QStringList
 from . import QDialog, QDialogPrivate, QFileDialog
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QModelIndex, QPoint, QUrl
   from ..QtGui import QAction, QKeyEvent, QPlatformDialogHelper
@@ -60,7 +60,7 @@ class QFileDialogPrivate(QDialogPrivate):
   -----------
 
   Every function of Qt's QFileDialogPrivate that has a ritual and that Python
-  can call so far, 80 names in all: 'q_func', 'platformFileDialogHelper',
+  can call so far, 81 names in all: 'q_func', 'platformFileDialogHelper',
   'createToolButtons', 'createMenuActions', 'createWidgets', 'init',
   'itemViewKeyboardEvent', 'getEnvironmentVariable', 'typedFiles',
   'userSelectedFiles', 'addDefaultSuffixToFiles', 'addDefaultSuffixToUrls',
@@ -68,7 +68,7 @@ class QFileDialogPrivate(QDialogPrivate):
   'updateFileNameLabel', 'updateFileTypeLabel', 'updateOkButtonText',
   'updateCancelButtonText', 'mapToSource', 'mapFromSource', 'rootPath',
   'lineEdit', 'maxNameLength', 'basename', 'filterForMode', 'currentView',
-  'toInternal', 'saveSettings', 'restoreFromSettings',
+  'toInternal', 'saveSettings', 'restoreFromSettings', 'restoreWidgetState',
   'setLastVisitedDirectory', 'retranslateWindowTitle', 'retranslateStrings',
   'emitFilesSelected', 'saveHistorySelection', 'goHome', 'pathChanged',
   'navigate', 'navigateBackward', 'navigateForward', 'navigateToParent',
@@ -96,8 +96,6 @@ class QFileDialogPrivate(QDialogPrivate):
 
   - Qt's 'const QFileDialog *QFileDialogPrivate::q_func() const': takes in
     Python what 'QFileDialog *QFileDialogPrivate::q_func()' takes.
-  - Qt's 'bool QFileDialogPrivate::restoreWidgetState(QStringList &history,
-    int splitterPosition)': names 'QStringList', which has no cute class yet.
   - Qt's 'QFileDialogPrivate::~QFileDialogPrivate()': the destructor: Python
     never removes a C++ QFileDialogPrivate.
 
@@ -119,8 +117,8 @@ class QFileDialogPrivate(QDialogPrivate):
     is as in C++.
   - Python never removes the C++ QFileDialogPrivate.
   - Each name of Qt's QFileDialogPrivate that has no cute function yet,
-    'restoreWidgetState', 'rootIndex', 'select', 'setRootIndex', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'rootIndex', 'select', 'setRootIndex', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QFileDialogPrivate, each a class in here as
@@ -445,8 +443,8 @@ class QFileDialogPrivate(QDialogPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFileDialogPrivate'
 
-  #  A C++ QFileDialogPrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QFileDialogPrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QFileDialogPrivate'
 
@@ -1735,6 +1733,44 @@ class QFileDialogPrivate(QDialogPrivate):
         'ritual_ZN18QFileDialogPrivate19restoreFromSettingsEv',
     )
 
+  @overload(QStringList, int)
+  def restoreWidgetState(
+      self,
+      history: QStringList,
+      splitterPosition: int,
+  ) -> Tuple[bool, QStringList]:
+    """
+    Calls Qt's 'bool QFileDialogPrivate::restoreWidgetState(QStringList
+    &history, int splitterPosition)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfiledialogprivate.html#restoreWidgetState
+
+    Parameters
+    ----------
+
+    history : QStringList
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    splitterPosition : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[bool, QStringList]
+      What Qt gave back. Then what Qt left in 'history'.
+    """
+    #  bool QFileDialogPrivate::restoreWidgetState(QStringList &history, int
+    #      splitterPosition)
+    given = self.uglySide.call(
+        'ritual_ZN18QFileDialogPrivate18restoreWidgetStateER5QListI7QString'
+        'Ei',
+        self._valueOf(history), splitterPosition,
+    )
+    return given, history
+
   def retranslateWindowTitle(self) -> None:
     """
     Calls Qt's 'void QFileDialogPrivate::retranslateWindowTitle()'.
@@ -2445,18 +2481,6 @@ class QFileDialogPrivate(QDialogPrivate):
         'ritual_ZN18QFileDialogPrivate17itemAlreadyExistsERK7QString',
         fileName,
     )
-
-  @staticmethod
-  def restoreWidgetState(*__, **_) -> Never:
-    """
-    Qt's 'bool QFileDialogPrivate::restoreWidgetState(QStringList &history,
-    int splitterPosition)': names 'QStringList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QFileDialogPrivate.restoreWidgetState' has no cute function yet. "
-        "Qt's 'bool QFileDialogPrivate::restoreWidgetState(QStringList "
-        "&history, int splitterPosition)': names 'QStringList', which has "
-        "no cute class yet.")
 
   @staticmethod
   def rootIndex(*__, **_) -> Never:

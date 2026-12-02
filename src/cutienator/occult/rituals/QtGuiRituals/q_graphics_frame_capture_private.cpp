@@ -53,13 +53,14 @@ typedef void (*CuteQGraphicsFrameCapturePrivateCall2)(const void *, int *);
 typedef void (*CuteQGraphicsFrameCapturePrivateCall3)(const void *, const QString *, int *);
 typedef void (*CuteQGraphicsFrameCapturePrivateCall4)(const void *, const QString *, int *);
 typedef QString * (*CuteQGraphicsFrameCapturePrivateCall5)(const void *, int *);
-typedef bool (*CuteQGraphicsFrameCapturePrivateCall6)(const void *, int *);
+typedef const QList<QString> * (*CuteQGraphicsFrameCapturePrivateCall6)(const void *, int *);
 typedef bool (*CuteQGraphicsFrameCapturePrivateCall7)(const void *, int *);
-typedef void (*CuteQGraphicsFrameCapturePrivateCall8)(const void *, int *);
+typedef bool (*CuteQGraphicsFrameCapturePrivateCall8)(const void *, int *);
+typedef void (*CuteQGraphicsFrameCapturePrivateCall9)(const void *, int *);
 class CuteQGraphicsFrameCapturePrivate : public QGraphicsFrameCapturePrivate {
 public:
   using QGraphicsFrameCapturePrivate::QGraphicsFrameCapturePrivate;
-  void *taken[9] = {};
+  void *taken[10] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN28QGraphicsFrameCapturePrivate6setRhiEP4QRhi")) {
@@ -86,16 +87,20 @@ public:
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QGraphicsFrameCapturePrivate11initializedEv")) {
+    if (!std::strcmp(key, "_ZNK28QGraphicsFrameCapturePrivate18capturedFilesNamesEv")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QGraphicsFrameCapturePrivate11isCapturingEv")) {
+    if (!std::strcmp(key, "_ZNK28QGraphicsFrameCapturePrivate11initializedEv")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QGraphicsFrameCapturePrivate11openCaptureEv")) {
+    if (!std::strcmp(key, "_ZNK28QGraphicsFrameCapturePrivate11isCapturingEv")) {
       taken[8] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN28QGraphicsFrameCapturePrivate11openCaptureEv")) {
+      taken[9] = call;
       return true;
     }
     return false;
@@ -104,30 +109,30 @@ public:
   //  void QGraphicsFrameCapturePrivate::setRhi(QRhi *rhi)
   void setRhi(QRhi *rhi) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGraphicsFrameCapturePrivateCall0 call = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall0>(taken[0]);
-      call(this, rhi, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsFrameCapturePrivateCall0 cuteCall = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall0>(taken[0]);
+      cuteCall(this, rhi, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QGraphicsFrameCapturePrivate::startCaptureFrame()
   void startCaptureFrame() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGraphicsFrameCapturePrivateCall1 call = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsFrameCapturePrivateCall1 cuteCall = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QGraphicsFrameCapturePrivate::endCaptureFrame()
   void endCaptureFrame() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGraphicsFrameCapturePrivateCall2 call = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsFrameCapturePrivateCall2 cuteCall = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -135,10 +140,10 @@ public:
   //      &path)
   void setCapturePath(const QString &path) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGraphicsFrameCapturePrivateCall3 call = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall3>(taken[3]);
-      call(this, &path, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsFrameCapturePrivateCall3 cuteCall = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall3>(taken[3]);
+      cuteCall(this, &path, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsFrameCapturePrivate::setCapturePath(path);
   }
@@ -147,10 +152,10 @@ public:
   //      &prefix)
   void setCapturePrefix(const QString &prefix) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGraphicsFrameCapturePrivateCall4 call = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall4>(taken[4]);
-      call(this, &prefix, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGraphicsFrameCapturePrivateCall4 cuteCall = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall4>(taken[4]);
+      cuteCall(this, &prefix, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsFrameCapturePrivate::setCapturePrefix(prefix);
   }
@@ -158,47 +163,58 @@ public:
   //  QString QGraphicsFrameCapturePrivate::capturedFileName() const
   QString capturedFileName() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGraphicsFrameCapturePrivateCall5 call = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall5>(taken[5]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQGraphicsFrameCapturePrivateCall5 cuteCall = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall5>(taken[5]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QGraphicsFrameCapturePrivate::capturedFileName();
   }
 
+  //  QStringList QGraphicsFrameCapturePrivate::capturedFilesNames() const
+  QStringList capturedFilesNames() const override {
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQGraphicsFrameCapturePrivateCall6 cuteCall = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall6>(taken[6]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QGraphicsFrameCapturePrivate::capturedFilesNames();
+  }
+
   //  bool QGraphicsFrameCapturePrivate::initialized() const
   bool initialized() const override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQGraphicsFrameCapturePrivateCall6 call = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall6>(taken[6]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQGraphicsFrameCapturePrivateCall7 cuteCall = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QGraphicsFrameCapturePrivate::isCapturing() const
   bool isCapturing() const override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQGraphicsFrameCapturePrivateCall7 call = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall7>(taken[7]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQGraphicsFrameCapturePrivateCall8 cuteCall = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QGraphicsFrameCapturePrivate::openCapture()
   void openCapture() override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQGraphicsFrameCapturePrivateCall8 call = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall8>(taken[8]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQGraphicsFrameCapturePrivateCall9 cuteCall = reinterpret_cast<CuteQGraphicsFrameCapturePrivateCall9>(taken[9]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };
@@ -442,6 +458,22 @@ void ritual_set_28QGraphicsFrameCapturePrivate20m_capturedFilesNames(
     QGraphicsFrameCapturePrivate *self,
     const QList<QString> *value) {
   self->m_capturedFilesNames = *value;
+}
+
+#endif  // QT_CONFIG(graphicsframecapture)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(graphicsframecapture)
+
+//  QStringList QGraphicsFrameCapturePrivate::capturedFilesNames() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK28QGraphicsFrameCapturePrivate18capturedFilesNamesEv(
+    const QGraphicsFrameCapturePrivate *self) {
+  return new QList<QString>(
+      self->QGraphicsFrameCapturePrivate::capturedFilesNames());
 }
 
 #endif  // QT_CONFIG(graphicsframecapture)

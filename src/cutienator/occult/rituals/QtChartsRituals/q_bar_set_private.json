@@ -65,6 +65,7 @@
       "nothing", "address", "int", "int"
     ],
     "ritual_take_QBarSetPrivate": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QBarSetPrivate": ["address"],
     "ritual_get_14QBarSetPrivate5q_ptr": ["address", "address"],
     "ritual_get_14QBarSetPrivate7m_label": ["text", "address"],
     "ritual_set_14QBarSetPrivate7m_label": ["nothing", "address", "text"],

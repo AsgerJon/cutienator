@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -46,9 +47,9 @@ class BatchRootInfo(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QSGBatchRenderer::BatchRootInfo yet. It can be made
   from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSGBatchRenderer::BatchRootInfo that Python can read are attributes, 4 in
-  all: 'parentRoot', 'lastOrder', 'firstOrder', 'availableOrders'; see the
-  section 'NAMESPACE'.
+  QSGBatchRenderer::BatchRootInfo that Python can read are attributes, 5 in
+  all: 'subRoots', 'parentRoot', 'lastOrder', 'firstOrder',
+  'availableOrders'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,6 +99,7 @@ class BatchRootInfo(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  subRoots = Field()
   parentRoot = Field()
   lastOrder = Field()
   firstOrder = Field()
@@ -108,6 +110,22 @@ class BatchRootInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @subRoots.GET
+  def _getSubRoots(self) -> QSet[QSGBatchRenderer.Node]:
+    """
+    Reads Qt's data member 'QSet<QSGBatchRenderer::Node *>
+    QSGBatchRenderer::BatchRootInfo::subRoots' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSGBatchRenderer::BatchRootInfo. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<Node *>
+    #      QSGBatchRenderer::BatchRootInfo::subRoots
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer13BatchRootInfo8subRoots',
+    )
+    return QSet[QSGBatchRenderer.Node]._cuteInside(address, self)
 
   @parentRoot.GET
   def _getParentRoot(self) -> Optional[QSGBatchRenderer.Node]:
@@ -157,6 +175,24 @@ class BatchRootInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @subRoots.SET
+  def _setSubRoots(self, value: QSet[QSGBatchRenderer.Node]) -> None:
+    """
+    Writes Qt's data member 'QSet<QSGBatchRenderer::Node *>
+    QSGBatchRenderer::BatchRootInfo::subRoots'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QSGBatchRenderer.Node](value)
+    if not isinstance(value, QSet[QSGBatchRenderer.Node]):
+      raise TypeException('subRoots', value, QSet[QSGBatchRenderer.Node])
+    #  writes the data member QSet<Node *>
+    #      QSGBatchRenderer::BatchRootInfo::subRoots
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer13BatchRootInfo8subRoots',
+        self._valueOf(value),
+    )
 
   @parentRoot.SET
   def _setParentRoot(self, value: QSGBatchRenderer.Node) -> None:

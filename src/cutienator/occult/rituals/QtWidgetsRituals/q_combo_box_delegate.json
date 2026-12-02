@@ -32,6 +32,7 @@
       "address", "address", "address", "address"
     ],
     "ritual_take_QComboBoxDelegate": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QComboBoxDelegate": ["address"],
     "ritual_own_ZNK17QComboBoxDelegate5paintEP8QPainterRK20QStyleOptionViewItemRK11QModelIndex": [
       "nothing", "address", "address", "address", "address"
     ],

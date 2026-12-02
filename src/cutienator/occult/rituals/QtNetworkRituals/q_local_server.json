@@ -56,6 +56,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QLocalServer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QLocalServer": ["address"],
     "ritual_own_ZNK12QLocalServer21hasPendingConnectionsEv": [
       "bool", "address"
     ],

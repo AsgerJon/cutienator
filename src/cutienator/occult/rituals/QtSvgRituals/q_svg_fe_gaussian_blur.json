@@ -37,6 +37,9 @@
     ],
     "ritual_set_18QSvgFeGaussianBlur10m_edgemode": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_own_ZNK18QSvgFeGaussianBlur5applyERK4QMapI7QString6QImageEP8QPainterRK6QRectFSA_N5QtSvg9UnitTypesESC_": [
+      "address", "address", "address", "address", "address", "address", "unsigned int", "unsigned int"
     ]
   }
 }

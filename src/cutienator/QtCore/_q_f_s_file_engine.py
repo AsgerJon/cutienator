@@ -26,11 +26,12 @@ from . import QList, QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QByteArray, QFSFileEnginePrivate, QFileInfo
+  from . import QByteArray, QDateTime, QFSFileEnginePrivate, QFileInfo
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDateTime = WAIT['QDateTime']
   QFSFileEnginePrivate = WAIT['QFSFileEnginePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -50,14 +51,15 @@ class QFSFileEngine(QAbstractFileEngine):
   -----------
 
   Every function of Qt's QFSFileEngine that has a ritual and that Python can
-  call so far, 38 names in all: 'd_func', 'open', 'close', 'flush',
+  call so far, 40 names in all: 'd_func', 'open', 'close', 'flush',
   'syncToDisk', 'size', 'pos', 'seek', 'isSequential', 'remove', 'copy',
   'rename', 'renameOverwrite', 'link', 'mkdir', 'rmdir', 'setSize',
   'caseSensitive', 'isRelativePath', 'fileFlags', 'setPermissions', 'id',
-  'fileName', 'ownerId', 'owner', 'setFileName', 'handle', 'read',
-  'readLine', 'write', 'cloneTo', 'isUnnamedFile', 'extension',
-  'supportsExtension', 'setCurrentPath', 'currentPath', 'drives',
-  'rename_helper'. It can be made from Python, in 3 ways; see '__init__'.
+  'fileName', 'ownerId', 'owner', 'setFileTime', 'fileTime', 'setFileName',
+  'handle', 'read', 'readLine', 'write', 'cloneTo', 'isUnnamedFile',
+  'extension', 'supportsExtension', 'setCurrentPath', 'currentPath',
+  'drives', 'rename_helper'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,10 +68,6 @@ class QFSFileEngine(QAbstractFileEngine):
     in Python what 'QFSFileEnginePrivate *QFSFileEngine::d_func()' takes.
   - Qt's 'QFSFileEngine::~QFSFileEngine()': the destructor: Python never
     removes a C++ QFSFileEngine.
-  - Qt's 'bool QFSFileEngine::setFileTime(const QDateTime &newDate,
-    QFile::FileTime time)': takes a type Python has no way to hand over yet.
-  - Qt's 'QDateTime QFSFileEngine::fileTime(QFile::FileTime time) const':
-    takes a type Python has no way to hand over yet.
   - Qt's 'void QFSFileEngine::setFileEntry(QFileSystemEntry &&entry)': takes
     a type Python has no way to hand over yet.
   - Qt's 'IteratorUniquePtr QFSFileEngine::beginEntryList(const QString
@@ -186,8 +184,8 @@ class QFSFileEngine(QAbstractFileEngine):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QFSFileEnginePrivate',)
 
-  #  A C++ QFSFileEngine Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QFSFileEngine Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QFSFileEngine'
 
@@ -481,6 +479,35 @@ class QFSFileEngine(QAbstractFileEngine):
           'wnerE')
     return self.uglySide.call(ritual, own.value)
 
+  @overload(QFileDevice.FileTime)
+  def fileTime(self, time: QFileDevice.FileTime) -> QDateTime:
+    """
+    Calls Qt's 'QDateTime QFSFileEngine::fileTime(QFile::FileTime time)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfsfileengine.html#fileTime
+
+    Parameters
+    ----------
+
+    time : QFileDevice.FileTime
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QDateTime
+      A new cute QDateTime around the copy Qt gave back. Python owns it.
+    """
+    #  QDateTime QFSFileEngine::fileTime(QFile::FileTime time) const
+    ritual = 'ritual_ZNK13QFSFileEngine8fileTimeEN11QFileDevice8FileTimeE'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK13QFSFileEngine8fileTimeEN11QFileDevice8FileTimeE')
+    address = self.uglySide.call(ritual, time.value)
+    from . import QDateTime
+    return QDateTime._cuteOwning(address)
+
   def handle(self) -> int:
     """
     Calls Qt's 'int QFSFileEngine::handle() const'.
@@ -574,6 +601,39 @@ class QFSFileEngine(QAbstractFileEngine):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13QFSFileEngine14setPermissionsEj'
     return self.uglySide.call(ritual, perms)
+
+  @overload(QDateTime, QFileDevice.FileTime)
+  def setFileTime(
+      self,
+      newDate: QDateTime,
+      time: QFileDevice.FileTime,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QFSFileEngine::setFileTime(const QDateTime &newDate,
+    QFile::FileTime time)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfsfileengine.html#setFileTime
+
+    Parameters
+    ----------
+
+    newDate : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+
+    time : QFileDevice.FileTime
+      Passed on as its number.
+    """
+    #  bool QFSFileEngine::setFileTime(const QDateTime &newDate,
+    #      QFile::FileTime time)
+    ritual = (
+        'ritual_ZN13QFSFileEngine11setFileTimeERK9QDateTimeN11QFileDevice8F'
+        'ileTimeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13QFSFileEngine11setFileTimeERK9QDateTimeN11QFileDe'
+          'vice8FileTimeE')
+    return self.uglySide.call(ritual, self._valueOf(newDate), time.value)
 
   @overload(str)
   def setFileName(self, file: str) -> None:

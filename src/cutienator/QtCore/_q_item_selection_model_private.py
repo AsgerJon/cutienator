@@ -75,7 +75,8 @@ class QItemSelectionModelPrivate(QObjectPrivate):
   - Qt's 'QItemSelectionModelPrivate::~QItemSelectionModelPrivate()': the
     destructor: Python never removes a C++ QItemSelectionModelPrivate.
   - Qt's 'void QItemSelectionModelPrivate::remove(QList<QItemSelectionRange>
-    &r)': names 'QList<QItemSelectionRange>', which has no cute class yet.
+    &r)': names a list of 'QItemSelectionRange', whose class has no rituals
+    of that list, so its cute class makes no kind of list of it.
 
   What to expect
   --------------
@@ -119,8 +120,8 @@ class QItemSelectionModelPrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QItemSelectionModelPrivate'
 
-  #  A C++ QItemSelectionModelPrivate Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QItemSelectionModelPrivate Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QItemSelectionModelPrivate'
 
@@ -929,11 +930,13 @@ class QItemSelectionModelPrivate(QObjectPrivate):
   def remove(*__, **_) -> Never:
     """
     Qt's 'void QItemSelectionModelPrivate::remove(QList<QItemSelectionRange>
-    &r)': names 'QList<QItemSelectionRange>', which has no cute class yet.
+    &r)': names a list of 'QItemSelectionRange', whose class has no rituals
+    of that list, so its cute class makes no kind of list of it.
     """
     raise NotImplementedError(
         "'QItemSelectionModelPrivate.remove' has no cute function yet. Qt's "
         "'void "
         "QItemSelectionModelPrivate::remove(QList<QItemSelectionRange> "
-        "&r)': names 'QList<QItemSelectionRange>', which has no cute class "
-        "yet.")
+        "&r)': names a list of 'QItemSelectionRange', whose class has no "
+        "rituals of that list, so its cute class makes no kind of list of "
+        "it.")

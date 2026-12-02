@@ -180,6 +180,7 @@
     "ritual_ZN16QHttp2Connection17readClientPrefaceEv": ["bool", "address"],
     "ritual_ZN16QHttp2ConnectionC1EP9QIODevice": ["address", "address"],
     "ritual_take_QHttp2Connection": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHttp2Connection": ["address"],
     "ritual_drop_QHttp2Connection__QH2Expected_QHttp2Stream_QHttp2Connection_CreateStreamError": [
       "nothing", "address"
     ],

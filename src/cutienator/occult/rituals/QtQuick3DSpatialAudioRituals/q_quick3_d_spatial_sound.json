@@ -120,6 +120,7 @@
     "ritual_take_QQuick3DSpatialSound": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DSpatialSound": ["address"],
     "ritual_own_ZN20QQuick3DSpatialSound17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],

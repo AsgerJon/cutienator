@@ -149,8 +149,8 @@ class QHeaderDataProxyModel(QAbstractItemModel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QHeaderDataProxyModel'
 
-  #  A C++ QHeaderDataProxyModel Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QHeaderDataProxyModel Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QHeaderDataProxyModel'
 
@@ -472,9 +472,10 @@ class QHeaderDataProxyModel(QAbstractItemModel):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> QHeaderDataProxyModel::roleNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QHeaderDataProxyModel9roleNamesEv',
-    )
+    ritual = 'ritual_ZNK21QHeaderDataProxyModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK21QHeaderDataProxyModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 

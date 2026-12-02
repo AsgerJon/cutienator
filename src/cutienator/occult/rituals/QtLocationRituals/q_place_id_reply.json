@@ -25,6 +25,7 @@
     "ritual_ZN13QPlaceIdReply6d_funcEv": ["address", "address"],
     "ritual_ZNK13QPlaceIdReply6d_funcEv": ["address", "address"],
     "ritual_take_QPlaceIdReply": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPlaceIdReply": ["address"],
     "ritual_own_ZNK13QPlaceIdReply4typeEv": ["int", "address"]
   }
 }

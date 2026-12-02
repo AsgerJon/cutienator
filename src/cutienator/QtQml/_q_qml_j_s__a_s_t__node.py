@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -225,7 +226,7 @@ class Node(QQmlJS.Managed):
   #  QQmlJS::AST::Node is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QQmlJS.MemoryPool',)
 
-  #  A C++ QQmlJS::AST::Node Python makes is of a C++ class of ours, in which
+  #  A C++ QQmlJS::AST::Node Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlJS_AST_Node'
@@ -681,3 +682,16 @@ class Node(QQmlJS.Managed):
       Passed on as the address of its C++ object. None is passed on as no
       object.
     """
+
+
+#  Qt's 'QSet<QQmlJS::AST::Node *>': the set of QQmlJS::AST::Node, which
+#  'QSet[Node]' gives. It is made here, so that there is one as soon as there
+#  can be a QQmlJS::AST::Node.
+QSet.createKind(
+    Node, 'address',
+    make='ritual_qset_make_QQmlJS__AST__Node_ptr',
+    add='ritual_qset_add_QQmlJS__AST__Node_ptr',
+    size='ritual_qset_size_QQmlJS__AST__Node_ptr',
+    at='ritual_qset_at_QQmlJS__AST__Node_ptr',
+    drop='ritual_qset_drop_QQmlJS__AST__Node_ptr',
+)

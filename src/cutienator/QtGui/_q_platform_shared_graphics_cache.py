@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QPoint, QSize
   from . import QImage
@@ -52,8 +52,8 @@ class QPlatformSharedGraphicsCache(QObject):
   'insertItems', 'releaseItems', 'endRequestBatch', 'requestBatchStarted',
   'textureIdForBuffer', 'referenceBuffer', 'dereferenceBuffer',
   'sizeOfBuffer', 'eglImageForBuffer', 'itemsMissing', 'itemsAvailable',
-  'itemsInvalidated', 'itemsUpdated'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'itemsInvalidated', 'itemsUpdated'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +66,7 @@ class QPlatformSharedGraphicsCache(QObject):
   What has no ritual
   ------------------
 
-  3 of the 23 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 23 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -84,9 +82,6 @@ class QPlatformSharedGraphicsCache(QObject):
   - Qt tells when it has removed the C++ QPlatformSharedGraphicsCache. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QPlatformSharedGraphicsCache that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QPlatformSharedGraphicsCache, each a class in
@@ -171,9 +166,9 @@ class QPlatformSharedGraphicsCache(QObject):
       'itemsMissing', 'itemsAvailable', 'itemsInvalidated', 'itemsUpdated',
   )
 
-  #  A C++ QPlatformSharedGraphicsCache Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QPlatformSharedGraphicsCache Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlatformSharedGraphicsCache'
 
   #  The functions Qt calls itself that QPlatformSharedGraphicsCache is the
@@ -182,18 +177,6 @@ class QPlatformSharedGraphicsCache(QObject):
   #  refused, since Qt would never call what it wrote; see
   #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'requestItems': (
-          'void QPlatformSharedGraphicsCache::requestItems(const '
-          'QByteArray &, const QList<quint32> &)',
-      ),
-      'insertItems': (
-          'void QPlatformSharedGraphicsCache::insertItems(const QByteArray '
-          '&, const QList<quint32> &, const QList<QImage> &)',
-      ),
-      'releaseItems': (
-          'void QPlatformSharedGraphicsCache::releaseItems(const '
-          'QByteArray &, const QList<quint32> &)',
-      ),
       'textureIdForBuffer': (
           'uint QPlatformSharedGraphicsCache::textureIdForBuffer(void *)',
       ),
@@ -231,6 +214,34 @@ class QPlatformSharedGraphicsCache(QObject):
                 'QtGui:QPlatformSharedGraphicsCache.BufferType'),
                ('int', 'enum',
                 'QtGui:QPlatformSharedGraphicsCache.PixelFormat'),
+           )),
+      ),
+      'requestItems': (
+          ('_ZN28QPlatformSharedGraphicsCache12requestItemsERK10QByteArrayR'
+           'K5QListIjE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+               ('address', 'list', 'QList|number:quint32'),
+           )),
+      ),
+      'insertItems': (
+          ('_ZN28QPlatformSharedGraphicsCache11insertItemsERK10QByteArrayRK'
+           '5QListIjERKS3_I6QImageE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+               ('address', 'list', 'QList|number:quint32'),
+               ('address', 'list', 'QList|QtGui:QImage'),
+           )),
+      ),
+      'releaseItems': (
+          ('_ZN28QPlatformSharedGraphicsCache12releaseItemsERK10QByteArrayR'
+           'K5QListIjE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+               ('address', 'list', 'QList|number:quint32'),
            )),
       ),
       'endRequestBatch': (
@@ -307,19 +318,31 @@ class QPlatformSharedGraphicsCache(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QPlatformSharedGraphicsCache::QPlatformSharedGraphicsCache(QObject
-    *parent)': the class is abstract, so C++ cannot make one, and the C++
-    class of ours does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QPlatformSharedGraphicsCache::QPlatformSharedGraphicsCache(QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QPlatformSharedGraphicsCache.__init__' has no cute function yet. "
-        "Qt's "
-        "'QPlatformSharedGraphicsCache::QPlatformSharedGraphicsCache(QObject"
-        " *parent)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+    #  QPlatformSharedGraphicsCache::QPlatformSharedGraphicsCache(QObject
+    #      *parent)
+    self._noteCreation(QPlatformSharedGraphicsCache, lambda: Rituals.call(
+        'ritual_ZN28QPlatformSharedGraphicsCacheC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -386,14 +409,18 @@ class QPlatformSharedGraphicsCache(QObject):
     """
 
   @overload(QByteArray, QList['quint32'])
+  @abstract
   def requestItems(
       self,
       cacheId: QByteArray,
       itemIds: QList['quint32'],
   ) -> None:
     """
-    Calls Qt's 'void QPlatformSharedGraphicsCache::requestItems(const
-    QByteArray &cacheId, const QList<quint32> &itemIds)'.
+    Qt's 'void QPlatformSharedGraphicsCache::requestItems(const QByteArray
+    &cacheId, const QList<quint32> &itemIds)', an abstract method: a class
+    built on QPlatformSharedGraphicsCache writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html#requestItems
@@ -410,15 +437,9 @@ class QPlatformSharedGraphicsCache(QObject):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QPlatformSharedGraphicsCache::requestItems(const QByteArray
-    #      &cacheId, const QList<quint32> &itemIds)
-    self.uglySide.call(
-        'ritual_ZN28QPlatformSharedGraphicsCache12requestItemsERK10QByteArr'
-        'ayRK5QListIjE',
-        self._valueOf(cacheId), self._valueOf(itemIds),
-    )
 
   @overload(QByteArray, QList['quint32'], QList[QImage])
+  @abstract
   def insertItems(
       self,
       cacheId: QByteArray,
@@ -426,9 +447,11 @@ class QPlatformSharedGraphicsCache(QObject):
       items: QList[QImage],
   ) -> None:
     """
-    Calls Qt's 'void QPlatformSharedGraphicsCache::insertItems(const
-    QByteArray &cacheId, const QList<quint32> &itemIds, const QList<QImage>
-    &items)'.
+    Qt's 'void QPlatformSharedGraphicsCache::insertItems(const QByteArray
+    &cacheId, const QList<quint32> &itemIds, const QList<QImage> &items)', an
+    abstract method: a class built on QPlatformSharedGraphicsCache writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html#insertItems
@@ -450,24 +473,20 @@ class QPlatformSharedGraphicsCache(QObject):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QPlatformSharedGraphicsCache::insertItems(const QByteArray
-    #      &cacheId, const QList<quint32> &itemIds, const QList<QImage>
-    #      &items)
-    self.uglySide.call(
-        'ritual_ZN28QPlatformSharedGraphicsCache11insertItemsERK10QByteArra'
-        'yRK5QListIjERKS3_I6QImageE',
-        self._valueOf(cacheId), self._valueOf(itemIds), self._valueOf(items),
-    )
 
   @overload(QByteArray, QList['quint32'])
+  @abstract
   def releaseItems(
       self,
       cacheId: QByteArray,
       itemIds: QList['quint32'],
   ) -> None:
     """
-    Calls Qt's 'void QPlatformSharedGraphicsCache::releaseItems(const
-    QByteArray &cacheId, const QList<quint32> &itemIds)'.
+    Qt's 'void QPlatformSharedGraphicsCache::releaseItems(const QByteArray
+    &cacheId, const QList<quint32> &itemIds)', an abstract method: a class
+    built on QPlatformSharedGraphicsCache writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformsharedgraphicscache.html#releaseItems
@@ -484,13 +503,6 @@ class QPlatformSharedGraphicsCache(QObject):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QPlatformSharedGraphicsCache::releaseItems(const QByteArray
-    #      &cacheId, const QList<quint32> &itemIds)
-    self.uglySide.call(
-        'ritual_ZN28QPlatformSharedGraphicsCache12releaseItemsERK10QByteArr'
-        'ayRK5QListIjE',
-        self._valueOf(cacheId), self._valueOf(itemIds),
-    )
 
   @abstract
   def endRequestBatch(self) -> None:

@@ -37,6 +37,7 @@
     "ritual_take_BoxWhiskersAnimation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_BoxWhiskersAnimation": ["address"],
     "ritual_own_ZNK20BoxWhiskersAnimation12interpolatedERK8QVariantS2_d": [
       "address", "address", "address", "address", "double"
     ],

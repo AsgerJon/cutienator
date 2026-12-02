@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QSOperator, QV4, QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -71,14 +71,15 @@ class Codegen(QQmlJS.AST.Visitor):
   'throwError', 'traverseOptionalChain', 'optionalChainFinalizer',
   'loadSubscriptForCall', 'generateThrowException'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QV4::Compiler::Codegen that Python can read are attributes, 23 in all:
+  QV4::Compiler::Codegen that Python can read are attributes, 24 in all:
   '_volatileMemoryLocations', '_module', '_returnAddress', '_context',
   '_functionContext', '_labelledStatement', 'jsUnitGenerator',
   'bytecodeGenerator', '_returnLabel', '_strictMode', 'useFastLookups',
   'requiresReturnValue', 'insideSwitch', 'inFormalParameterList',
   'functionEndsWithReturn', '_tailCallsAreAllowed', 'storeSourceLocations',
-  'm_optionalChainsStates', 'controlFlow', '_fileNameIsUrl', '_errorType',
-  '_error', '_interface'; see the section 'NAMESPACE'.
+  'm_seenOptionalChainNodes', 'm_optionalChainsStates', 'controlFlow',
+  '_fileNameIsUrl', '_errorType', '_error', '_interface'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -4364,6 +4365,7 @@ class Codegen(QQmlJS.AST.Visitor):
   functionEndsWithReturn = Field()
   _tailCallsAreAllowed = Field()
   storeSourceLocations = Field()
+  m_seenOptionalChainNodes = Field()
   m_optionalChainsStates = Field()
   controlFlow = Field()
   _fileNameIsUrl = Field()
@@ -4575,6 +4577,21 @@ class Codegen(QQmlJS.AST.Visitor):
     return self.uglySide.call(
         'ritual_get_3QV48Compiler7Codegen20storeSourceLocations',
     )
+
+  @m_seenOptionalChainNodes.GET
+  def _getM_seenOptionalChainNodes(self) -> QSet[QQmlJS.AST.Node]:
+    """
+    Reads Qt's data member 'QSet<QQmlJS::AST::Node *>
+    QV4::Compiler::Codegen::m_seenOptionalChainNodes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::Compiler::Codegen. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQmlJS::AST::Node *>
+    #      QV4::Compiler::Codegen::m_seenOptionalChainNodes
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler7Codegen24m_seenOptionalChainNodes',
+    )
+    return QSet[QQmlJS.AST.Node]._cuteInside(address, self)
 
   @m_optionalChainsStates.GET
   def _getM_optionalChainsStates(self) -> Optional[int]:
@@ -5057,6 +5074,28 @@ class Codegen(QQmlJS.AST.Visitor):
     #      QV4::Compiler::Codegen::storeSourceLocations
     self.uglySide.call(
         'ritual_set_3QV48Compiler7Codegen20storeSourceLocations', value,
+    )
+
+  @m_seenOptionalChainNodes.SET
+  def _setM_seenOptionalChainNodes(
+      self,
+      value: QSet[QQmlJS.AST.Node],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<QQmlJS::AST::Node *>
+    QV4::Compiler::Codegen::m_seenOptionalChainNodes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQmlJS.AST.Node](value)
+    if not isinstance(value, QSet[QQmlJS.AST.Node]):
+      raise TypeException(
+          'm_seenOptionalChainNodes', value, QSet[QQmlJS.AST.Node])
+    #  writes the data member QSet<QQmlJS::AST::Node *>
+    #      QV4::Compiler::Codegen::m_seenOptionalChainNodes
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler7Codegen24m_seenOptionalChainNodes',
+        self._valueOf(value),
     )
 
   @controlFlow.SET

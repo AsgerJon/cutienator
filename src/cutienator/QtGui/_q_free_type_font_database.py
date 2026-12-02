@@ -236,8 +236,8 @@ class QFreeTypeFontDatabase(QPlatformFontDatabase):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFreeTypeFontDatabase'
 
-  #  A C++ QFreeTypeFontDatabase Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QFreeTypeFontDatabase Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QFreeTypeFontDatabase'
 
@@ -524,9 +524,15 @@ class QFreeTypeFontDatabase(QPlatformFontDatabase):
     #  QStringList QFreeTypeFontDatabase::addApplicationFont(const QByteArray
     #      &fontData, const QString &fileName,
     #      QFontDatabasePrivate::ApplicationFont *applicationFont)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN21QFreeTypeFontDatabase18addApplicationFontERK10QByteArra'
-        'yRK7QStringPN20QFontDatabasePrivate15ApplicationFontE',
+        'yRK7QStringPN20QFontDatabasePrivate15ApplicationFontE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QFreeTypeFontDatabase18addApplicationFontERK10QBy'
+          'teArrayRK7QStringPN20QFontDatabasePrivate15ApplicationFontE')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(fontData), fileName, self._addressOf(applicationFont),
     )
     return QStringList._cuteOwning(address)

@@ -23,6 +23,7 @@
       "address", "address", "address", "int", "address"
     ],
     "ritual_get_11QUtf16Codec1e": ["int", "address"],
-    "ritual_set_11QUtf16Codec1e": ["nothing", "address", "int"]
+    "ritual_set_11QUtf16Codec1e": ["nothing", "address", "int"],
+    "ritual_own_ZNK11QUtf16Codec7aliasesEv": ["address", "address"]
   }
 }

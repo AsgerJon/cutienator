@@ -110,6 +110,7 @@
       "address", "address", "address"
     ],
     "ritual_take_AbstractDomain": ["bool", "address", "chars", "address"],
+    "ritual_method_list_AbstractDomain": ["address"],
     "ritual_own_ZN14AbstractDomain7setSizeERK6QSizeF": [
       "nothing", "address", "address"
     ],
@@ -154,6 +155,7 @@
     "ritual_get_14AbstractDomain10m_reverseX": ["bool", "address"],
     "ritual_set_14AbstractDomain10m_reverseX": ["nothing", "address", "bool"],
     "ritual_get_14AbstractDomain10m_reverseY": ["bool", "address"],
-    "ritual_set_14AbstractDomain10m_reverseY": ["nothing", "address", "bool"]
+    "ritual_set_14AbstractDomain10m_reverseY": ["nothing", "address", "bool"],
+    "ritual_ZN14AbstractDomainC1EP7QObject": ["address", "address"]
   }
 }

@@ -1702,6 +1702,269 @@ inline QSet<QWidget*> QDockAreaLayout::usedSeparatorWidgets() const
     return result;
 }
 #endif  // QT_CONFIG(tabbar)
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 892, as local:qdockarealayout.cpp:separatorMoveHelper
+static int separatorMoveHelper(QList<QLayoutStruct> &list, int index, int delta, int sep)
+{
+    // adjust sizes
+    int pos = -1;
+    for (int i = 0; i < list.size(); ++i) {
+        const QLayoutStruct &ls = list.at(i);
+        if (!ls.empty) {
+            pos = ls.pos;
+            break;
+        }
+    }
+    if (pos == -1)
+        return 0;
+
+    if (delta > 0) {
+        int growlimit = 0;
+        for (int i = 0; i<=index; ++i) {
+            const QLayoutStruct &ls = list.at(i);
+            if (ls.empty)
+                continue;
+            if (ls.maximumSize == QLAYOUTSIZE_MAX) {
+                growlimit = QLAYOUTSIZE_MAX;
+                break;
+            }
+            growlimit += ls.maximumSize - ls.size;
+        }
+        if (delta > growlimit)
+            delta = growlimit;
+
+        int d = 0;
+        for (int i = index + 1; d < delta && i < list.size(); ++i)
+            d += shrink(list[i], delta - d);
+        delta = d;
+        d = 0;
+        for (int i = index; d < delta && i >= 0; --i)
+            d += grow(list[i], delta - d);
+    } else if (delta < 0) {
+        int growlimit = 0;
+        for (int i = index + 1; i < list.size(); ++i) {
+            const QLayoutStruct &ls = list.at(i);
+            if (ls.empty)
+                continue;
+            if (ls.maximumSize == QLAYOUTSIZE_MAX) {
+                growlimit = QLAYOUTSIZE_MAX;
+                break;
+            }
+            growlimit += ls.maximumSize - ls.size;
+        }
+        if (-delta > growlimit)
+            delta = -growlimit;
+
+        int d = 0;
+        for (int i = index; d < -delta && i >= 0; --i)
+            d += shrink(list[i], -delta - d);
+        delta = -d;
+        d = 0;
+        for (int i = index + 1; d < -delta && i < list.size(); ++i)
+            d += grow(list[i], -delta - d);
+    }
+
+    // adjust positions
+    bool first = true;
+    for (int i = 0; i < list.size(); ++i) {
+        QLayoutStruct &ls = list[i];
+        if (ls.empty) {
+            ls.pos = pos + (first ? 0 : sep);
+            continue;
+        }
+        if (!first)
+            pos += sep;
+        ls.pos = pos;
+        pos += ls.size;
+        first = false;
+    }
+
+    return delta;
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1337, as _ZN19QDockAreaLayoutInfo4infoERK5QListIiE
+inline QDockAreaLayoutInfo *QDockAreaLayoutInfo::info(const QList<int> &path)
+{
+    int index = path.first();
+    if (index < 0)
+        index = -index - 1;
+    if (index >= item_list.size())
+        return this;
+    if (path.size() == 1 || item_list[index].subinfo == nullptr)
+        return this;
+    return item_list[index].subinfo->info(path.mid(1));
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1313, as _ZN19QDockAreaLayoutInfo4infoEP7QWidget
+inline QDockAreaLayoutInfo *QDockAreaLayoutInfo::info(QWidget *widget)
+{
+    for (int i = 0; i < item_list.size(); ++i) {
+        const QDockAreaLayoutItem &item = item_list.at(i);
+        if (item.skip())
+            continue;
+
+#if QT_CONFIG(tabbar)
+        if (tabbed && widget == tabBar)
+            return this;
+#endif
+
+        if (item.widgetItem != nullptr && item.widgetItem->widget() == widget)
+            return this;
+
+        if (item.subinfo != nullptr) {
+            if (QDockAreaLayoutInfo *result = item.subinfo->info(widget))
+                return result;
+        }
+    }
+
+    return nullptr;
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1040, as _ZN19QDockAreaLayoutInfo6removeERK5QListIiE
+inline void QDockAreaLayoutInfo::remove(const QList<int> &path)
+{
+    Q_ASSERT(!path.isEmpty());
+
+    if (path.size() > 1) {
+        const int index = path.first();
+        QDockAreaLayoutItem &item = item_list[index];
+        Q_ASSERT(item.subinfo != nullptr);
+        item.subinfo->remove(path.mid(1));
+        unnest(index);
+    } else {
+        int index = path.first();
+        item_list.removeAt(index);
+    }
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 162, as _ZN19QDockAreaLayoutItemaSERKS_
+inline QDockAreaLayoutItem
+    &QDockAreaLayoutItem::operator = (const QDockAreaLayoutItem &other)
+{
+    if (this == &other)
+        return *this;
+
+    widgetItem = other.widgetItem;
+    delete subinfo;
+    if (other.subinfo == nullptr)
+        subinfo = nullptr;
+    else
+        subinfo = new QDockAreaLayoutInfo(*other.subinfo);
+
+    delete placeHolderItem;
+    if (other.placeHolderItem == nullptr)
+        placeHolderItem = nullptr;
+    else
+        placeHolderItem = new QPlaceHolderItem(*other.placeHolderItem);
+
+    pos = other.pos;
+    size = other.size;
+    flags = other.flags;
+
+    return *this;
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1014, as _ZN19QDockAreaLayoutInfo6unnestEi
+inline void QDockAreaLayoutInfo::unnest(int index)
+{
+    QDockAreaLayoutItem &item = item_list[index];
+    if (item.subinfo == nullptr)
+        return;
+    if (item.subinfo->item_list.size() > 1)
+        return;
+
+    if (item.subinfo->item_list.size() == 0) {
+        item_list.removeAt(index);
+    } else if (item.subinfo->item_list.size() == 1) {
+        QDockAreaLayoutItem &child = item.subinfo->item_list.first();
+        if (child.widgetItem != nullptr) {
+            item.widgetItem = child.widgetItem;
+            delete item.subinfo;
+            item.subinfo = nullptr;
+        } else if (child.subinfo != nullptr) {
+            QDockAreaLayoutInfo *tmp = item.subinfo;
+            item.subinfo = child.subinfo;
+            child.subinfo = nullptr;
+            tmp->item_list.clear();
+            delete tmp;
+        }
+    }
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 2684, as _ZN15QDockAreaLayout4itemERK5QListIiE
+inline QDockAreaLayoutItem &QDockAreaLayout::item(const QList<int> &path)
+{
+    Q_ASSERT(!path.isEmpty());
+    const int index = path.first();
+    Q_ASSERT(index >= 0 && index < int(docks.size()));
+    return docks[index].item(path.mid(1));
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 2667, as _ZN15QDockAreaLayout4infoERK5QListIiE
+inline QDockAreaLayoutInfo *QDockAreaLayout::info(const QList<int> &path)
+{
+    Q_ASSERT(!path.isEmpty());
+    const int index = path.first();
+    Q_ASSERT(index >= 0 && index < int(docks.size()));
+
+    if (path.size() == 1)
+        return &docks[index];
+
+    return docks[index].info(path.mid(1));
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 2679, as _ZNK15QDockAreaLayout4infoERK5QListIiE
+inline const QDockAreaLayoutInfo *QDockAreaLayout::info(const QList<int> &path) const
+{
+    return const_cast<QDockAreaLayout*>(this)->info(path);
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 2657, as _ZN15QDockAreaLayout4infoEP7QWidget
+inline QDockAreaLayoutInfo *QDockAreaLayout::info(QWidget *widget)
+{
+    for (auto &dock : docks) {
+        if (QDockAreaLayoutInfo *result = dock.info(widget))
+            return result;
+    }
+
+    return nullptr;
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 2756, as _ZN15QDockAreaLayout6unplugERK5QListIiE
+inline QLayoutItem *QDockAreaLayout::unplug(const QList<int> &path)
+{
+    Q_ASSERT(!path.isEmpty());
+    const int index = path.first();
+    Q_ASSERT(index >= 0 && index < int(docks.size()));
+    return docks[index].unplug(path.mid(1));
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 2764, as _ZN15QDockAreaLayout6removeERK5QListIiE
+inline void QDockAreaLayout::remove(const QList<int> &path)
+{
+    Q_ASSERT(!path.isEmpty());
+    const int index = path.first();
+    Q_ASSERT(index >= 0 && index < int(docks.size()));
+    docks[index].remove(path.mid(1));
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 3527, as _ZN15QDockAreaLayout20deleteAllLayoutItemsEv
+inline void QDockAreaLayout::deleteAllLayoutItems()
+{
+    for (auto &dock : docks)
+        dock.deleteAllLayoutItems();
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 3567, as _ZN15QDockAreaLayout8keepSizeEP11QDockWidget
+inline void QDockAreaLayout::keepSize(QDockWidget *w)
+{
+    QList<int> path = indexOf(w);
+    if (path.isEmpty())
+        return;
+    QDockAreaLayoutItem &item = this->item(path);
+    if (item.size != -1)
+        item.flags |= QDockAreaLayoutItem::KeepSize;
+}
 //  -----------------------------------------------------------------------
 
 //  QDockAreaLayout::QDockAreaLayout(QMainWindow *win)

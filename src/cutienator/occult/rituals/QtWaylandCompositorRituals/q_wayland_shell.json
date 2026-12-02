@@ -31,6 +31,7 @@
     "ritual_ZN13QWaylandShellC1EP14QWaylandObjectR20QWaylandShellPrivate": [
       "address", "address", "address"
     ],
-    "ritual_take_QWaylandShell": ["bool", "address", "chars", "address"]
+    "ritual_take_QWaylandShell": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWaylandShell": ["address"]
   }
 }

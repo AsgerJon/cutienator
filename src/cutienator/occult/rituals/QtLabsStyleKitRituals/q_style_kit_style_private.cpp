@@ -911,6 +911,19 @@ inline QRect QStyleKitStylePrivate::getAlignedRectInContainer(const QRect &conta
 
     return r;
 }
+
+//  from ../qtdeclarative/src/labs/stylekit/widgets/qstylekitstyle.cpp, line 1391, as _ZNK21QStyleKitStylePrivate18drawStyledItemRectEPK28QQStyleKitDelegatePropertiesRK6QRectFP8QPainter
+inline void QStyleKitStylePrivate::drawStyledItemRect(const QQStyleKitDelegateProperties *props,
+                                               const QRectF &rect, QPainter *painter) const
+{
+    if (!props || !props->visible() || props->opacity() <= 0 || !rect.isValid())
+        return;
+
+    QPainterStateGuard stateGuard(painter);
+    if (!applyDelegateTransform(painter, props, rect))
+        return;
+    drawStyledItemContents(props, rect, painter);
+}
 //  -----------------------------------------------------------------------
 
 //  QStyleKitStyle *QStyleKitStylePrivate::q_func()

@@ -20,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from . import QSGAbstractRenderer, QSGMaterialShader, QSGNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -66,10 +67,11 @@ class QSGRenderer(QSGAbstractRenderer):
   'prepareInline', 'renderInline', 'preprocess', 'addNodesToPreprocess',
   'removeNodesToPreprocess'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QSGRenderer that Python can read are
-  attributes, 13 in all: 'm_current_model_view_matrix', 'm_current_opacity',
+  attributes, 15 in all: 'm_current_model_view_matrix', 'm_current_opacity',
   'm_current_determinant', 'm_device_pixel_ratio', 'm_context',
   'm_current_uniform_data', 'm_current_resource_update_batch', 'm_rhi',
-  'm_rt', 'm_node_updater', 'm_changed_emitted', 'm_is_rendering',
+  'm_rt', 'm_node_updater', 'm_nodes_to_preprocess',
+  'm_nodes_dont_preprocess', 'm_changed_emitted', 'm_is_rendering',
   'm_is_preprocessing'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -112,8 +114,8 @@ class QSGRenderer(QSGAbstractRenderer):
   #  see 'CuteSpace'.
   __implicit_from__ = ('QSGRenderContext',)
 
-  #  A C++ QSGRenderer Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QSGRenderer Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSGRenderer'
 
@@ -181,6 +183,8 @@ class QSGRenderer(QSGAbstractRenderer):
   m_rhi = Field()
   m_rt = Field()
   m_node_updater = Field()
+  m_nodes_to_preprocess = Field()
+  m_nodes_dont_preprocess = Field()
   m_changed_emitted = Field()
   m_is_rendering = Field()
   m_is_preprocessing = Field()
@@ -305,6 +309,36 @@ class QSGRenderer(QSGAbstractRenderer):
     address = self.uglySide.call('ritual_get_11QSGRenderer14m_node_updater')
     from . import QSGNodeUpdater
     return QSGNodeUpdater._cuteAt(address)
+
+  @m_nodes_to_preprocess.GET
+  def _getM_nodes_to_preprocess(self) -> QSet[QSGNode]:
+    """
+    Reads Qt's data member 'QSet<QSGNode *>
+    QSGRenderer::m_nodes_to_preprocess' in place: what it gives stands for
+    the member itself, and a change made through it changes this QSGRenderer.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QSGNode *>
+    #      QSGRenderer::m_nodes_to_preprocess
+    address = self.uglySide.call(
+        'ritual_get_11QSGRenderer21m_nodes_to_preprocess',
+    )
+    return QSet[QSGNode]._cuteInside(address, self)
+
+  @m_nodes_dont_preprocess.GET
+  def _getM_nodes_dont_preprocess(self) -> QSet[QSGNode]:
+    """
+    Reads Qt's data member 'QSet<QSGNode *>
+    QSGRenderer::m_nodes_dont_preprocess' in place: what it gives stands for
+    the member itself, and a change made through it changes this QSGRenderer.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QSGNode *>
+    #      QSGRenderer::m_nodes_dont_preprocess
+    address = self.uglySide.call(
+        'ritual_get_11QSGRenderer23m_nodes_dont_preprocess',
+    )
+    return QSet[QSGNode]._cuteInside(address, self)
 
   @m_changed_emitted.GET
   def _getM_changed_emitted(self) -> int:
@@ -760,6 +794,42 @@ class QSGRenderer(QSGAbstractRenderer):
     #  writes the data member QSGNodeUpdater * QSGRenderer::m_node_updater
     self.uglySide.call(
         'ritual_set_11QSGRenderer14m_node_updater', self._addressOf(value),
+    )
+
+  @m_nodes_to_preprocess.SET
+  def _setM_nodes_to_preprocess(self, value: QSet[QSGNode]) -> None:
+    """
+    Writes Qt's data member 'QSet<QSGNode *>
+    QSGRenderer::m_nodes_to_preprocess'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QSGNode](value)
+    if not isinstance(value, QSet[QSGNode]):
+      raise TypeException('m_nodes_to_preprocess', value, QSet[QSGNode])
+    #  writes the data member QSet<QSGNode *>
+    #      QSGRenderer::m_nodes_to_preprocess
+    self.uglySide.call(
+        'ritual_set_11QSGRenderer21m_nodes_to_preprocess',
+        self._valueOf(value),
+    )
+
+  @m_nodes_dont_preprocess.SET
+  def _setM_nodes_dont_preprocess(self, value: QSet[QSGNode]) -> None:
+    """
+    Writes Qt's data member 'QSet<QSGNode *>
+    QSGRenderer::m_nodes_dont_preprocess'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QSGNode](value)
+    if not isinstance(value, QSet[QSGNode]):
+      raise TypeException('m_nodes_dont_preprocess', value, QSet[QSGNode])
+    #  writes the data member QSet<QSGNode *>
+    #      QSGRenderer::m_nodes_dont_preprocess
+    self.uglySide.call(
+        'ritual_set_11QSGRenderer23m_nodes_dont_preprocess',
+        self._valueOf(value),
     )
 
   @m_changed_emitted.SET

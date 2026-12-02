@@ -146,6 +146,7 @@
     "ritual_ZN13QAbstractAxis12rangeChangedEdd": [
       "nothing", "address", "double", "double"
     ],
-    "ritual_take_QAbstractAxis": ["bool", "address", "chars", "address"]
+    "ritual_take_QAbstractAxis": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAbstractAxis": ["address"]
   }
 }

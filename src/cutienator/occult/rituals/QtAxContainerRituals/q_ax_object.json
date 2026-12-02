@@ -32,6 +32,7 @@
     ],
     "ritual_cast_QAxObject_QAxBase": ["address", "address"],
     "ritual_take_QAxObject": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAxObject": ["address"],
     "ritual_own_ZNK9QAxObject12classContextEv": ["unsigned long", "address"],
     "ritual_own_ZN9QAxObject15setClassContextEm": [
       "nothing", "address", "unsigned long"

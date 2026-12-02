@@ -23,6 +23,7 @@
     "ritual_take_QQmlAbstractProfilerAdapterFactory": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlAbstractProfilerAdapterFactory": ["address"],
     "ritual_ZN34QQmlAbstractProfilerAdapterFactoryC1Ev": ["address"]
   }
 }

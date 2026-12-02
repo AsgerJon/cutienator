@@ -86,9 +86,9 @@ class QQuickNinePatchImageSelector(QQuickImageSelector):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickNinePatchImageSelector'
 
-  #  A C++ QQuickNinePatchImageSelector Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QQuickNinePatchImageSelector Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickNinePatchImageSelector'
 
   #  Fallback Variables
@@ -140,9 +140,11 @@ class QQuickNinePatchImageSelector(QQuickImageSelector):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QQuickNinePatchImageSelector::fileExtensions() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QQuickNinePatchImageSelector14fileExtensionsEv',
-    )
+    ritual = 'ritual_ZNK28QQuickNinePatchImageSelector14fileExtensionsEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK28QQuickNinePatchImageSelector14fileExtensionsEv')
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

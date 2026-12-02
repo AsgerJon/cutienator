@@ -128,6 +128,13 @@ inline void DeclarativeCandlestickSeries::appendSeriesChildren(QQmlListProperty<
     Q_UNUSED(list);
     Q_UNUSED(element);
 }
+
+//  from ../qtcharts/src/chartsqml2/declarativecandlestickseries.cpp, line 76, as _ZN28DeclarativeCandlestickSeries14seriesChildrenEv
+inline QQmlListProperty<QObject> DeclarativeCandlestickSeries::seriesChildren()
+{
+    return QQmlListProperty<QObject>(this, 0, &DeclarativeCandlestickSeries::appendSeriesChildren,
+                                     0, 0, 0);
+}
 //  -----------------------------------------------------------------------
 
 //  const QMetaObject *DeclarativeCandlestickSeries::metaObject() const

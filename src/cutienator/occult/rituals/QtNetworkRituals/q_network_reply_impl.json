@@ -42,6 +42,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QNetworkReplyImpl": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QNetworkReplyImpl": ["address"],
     "ritual_own_ZNK17QNetworkReplyImpl14bytesAvailableEv": [
       "long long", "address"
     ],
@@ -61,6 +62,9 @@
       "nothing", "address"
     ],
     "ritual_own_ZNK17QNetworkReplyImpl30sslConfigurationImplementationER17QSslConfiguration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN17QNetworkReplyImpl29ignoreSslErrorsImplementationERK5QListI9QSslErrorE": [
       "nothing", "address", "address"
     ]
   }

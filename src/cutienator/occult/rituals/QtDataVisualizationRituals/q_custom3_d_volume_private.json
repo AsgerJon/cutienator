@@ -38,6 +38,7 @@
     "ritual_take_QCustom3DVolumePrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QCustom3DVolumePrivate": ["address"],
     "ritual_get_22QCustom3DVolumePrivate14m_textureWidth": ["int", "address"],
     "ritual_set_22QCustom3DVolumePrivate14m_textureWidth": [
       "nothing", "address", "int"

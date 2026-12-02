@@ -30,6 +30,7 @@
     "ritual_ZN12QWaylandDrag10cancelDragEv": ["nothing", "address"],
     "ritual_ZN12QWaylandDrag11iconChangedEv": ["nothing", "address"],
     "ritual_ZN12QWaylandDrag11dragStartedEv": ["nothing", "address"],
-    "ritual_take_QWaylandDrag": ["bool", "address", "chars", "address"]
+    "ritual_take_QWaylandDrag": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWaylandDrag": ["address"]
   }
 }

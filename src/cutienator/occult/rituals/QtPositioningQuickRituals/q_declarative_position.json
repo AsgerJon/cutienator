@@ -242,6 +242,7 @@
     "ritual_take_QDeclarativePosition": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativePosition": ["address"],
     "ritual_drop_QDeclarativePosition__QBindable_bool": [
       "nothing", "address"
     ],

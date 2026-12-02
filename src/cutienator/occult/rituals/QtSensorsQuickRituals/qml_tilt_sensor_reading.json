@@ -49,6 +49,7 @@
     "ritual_take_QmlTiltSensorReading": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QmlTiltSensorReading": ["address"],
     "ritual_own_ZNK20QmlTiltSensorReading7readingEv": ["address", "address"],
     "ritual_own_ZN20QmlTiltSensorReading13readingUpdateEv": [
       "nothing", "address"

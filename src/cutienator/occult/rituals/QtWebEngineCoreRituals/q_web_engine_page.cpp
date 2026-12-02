@@ -36,6 +36,7 @@
 //  This one is, and makes them free for the rituals to call.
 struct OwnQWebEnginePage : QWebEnginePage {
   using QWebEnginePage::createWindow;
+  using QWebEnginePage::chooseFiles;
   using QWebEnginePage::javaScriptAlert;
   using QWebEnginePage::javaScriptConfirm;
   using QWebEnginePage::javaScriptPrompt;
@@ -51,33 +52,34 @@ typedef void (*CuteQWebEnginePageCall0)(const void *, int, bool, int *);
 typedef bool (*CuteQWebEnginePageCall1)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 typedef void * (*CuteQWebEnginePageCall2)(const void *, int, int *);
-typedef void (*CuteQWebEnginePageCall3)(const void *, const QUrl *, const QString *, int *);
-typedef bool (*CuteQWebEnginePageCall4)(const void *, const QUrl *, const QString *, int *);
-typedef bool (*CuteQWebEnginePageCall5)(const void *, const QUrl *, const QString *, const QString *, QString *, int *);
-typedef void (*CuteQWebEnginePageCall6)(const void *, int, const QString *, int, const QString *, int *);
-typedef bool (*CuteQWebEnginePageCall7)(const void *, const QUrl *, int, bool, int *);
+typedef const QList<QString> * (*CuteQWebEnginePageCall3)(const void *, int, const QList<QString> *, const QList<QString> *, int *);
+typedef void (*CuteQWebEnginePageCall4)(const void *, const QUrl *, const QString *, int *);
+typedef bool (*CuteQWebEnginePageCall5)(const void *, const QUrl *, const QString *, int *);
+typedef bool (*CuteQWebEnginePageCall6)(const void *, const QUrl *, const QString *, const QString *, QString *, int *);
+typedef void (*CuteQWebEnginePageCall7)(const void *, int, const QString *, int, const QString *, int *);
+typedef bool (*CuteQWebEnginePageCall8)(const void *, const QUrl *, int, bool, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQWebEnginePageCall8)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQWebEnginePageCall9)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWebEnginePageCall9)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQWebEnginePageCall10)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWebEnginePageCall10)(const void *, QChildEvent *, int *);
+typedef void (*CuteQWebEnginePageCall11)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWebEnginePageCall11)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWebEnginePageCall12)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQWebEnginePageCall12)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQWebEnginePageCall13)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQWebEnginePageCall14)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQWebEnginePage : public QWebEnginePage {
 public:
   using QWebEnginePage::QWebEnginePage;
-  void *taken[14] = {};
+  void *taken[15] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN14QWebEnginePage13triggerActionENS_9WebActionEb")) {
@@ -94,59 +96,63 @@ public:
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWebEnginePage15javaScriptAlertERK4QUrlRK7QString")) {
+    if (!std::strcmp(key, "_ZN14QWebEnginePage11chooseFilesENS_17FileSelectionModeERK5QListI7QStringES5_")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWebEnginePage17javaScriptConfirmERK4QUrlRK7QString")) {
+    if (!std::strcmp(key, "_ZN14QWebEnginePage15javaScriptAlertERK4QUrlRK7QString")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWebEnginePage16javaScriptPromptERK4QUrlRK7QStringS5_PS3_")) {
+    if (!std::strcmp(key, "_ZN14QWebEnginePage17javaScriptConfirmERK4QUrlRK7QString")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWebEnginePage24javaScriptConsoleMessageENS_29JavaScriptConsoleMessageLevelERK7QStringiS3_")) {
+    if (!std::strcmp(key, "_ZN14QWebEnginePage16javaScriptPromptERK4QUrlRK7QStringS5_PS3_")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QWebEnginePage23acceptNavigationRequestERK4QUrlNS_14NavigationTypeEb")) {
+    if (!std::strcmp(key, "_ZN14QWebEnginePage24javaScriptConsoleMessageENS_29JavaScriptConsoleMessageLevelERK7QStringiS3_")) {
       taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN14QWebEnginePage23acceptNavigationRequestERK4QUrlNS_14NavigationTypeEb")) {
+      taken[8] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[8] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[13] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -158,10 +164,10 @@ public:
       QWebEnginePage::WebAction action,
       bool checked) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWebEnginePageCall0 call = reinterpret_cast<CuteQWebEnginePageCall0>(taken[0]);
-      call(this, static_cast<int>(action), checked, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWebEnginePageCall0 cuteCall = reinterpret_cast<CuteQWebEnginePageCall0>(taken[0]);
+      cuteCall(this, static_cast<int>(action), checked, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWebEnginePage::triggerAction(action, checked);
   }
@@ -170,10 +176,10 @@ public:
   //  bool QWebEnginePage::event(QEvent *a0)
   bool event(QEvent *a0) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWebEnginePageCall1 call = reinterpret_cast<CuteQWebEnginePageCall1>(taken[1]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWebEnginePageCall1 cuteCall = reinterpret_cast<CuteQWebEnginePageCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWebEnginePage::event(a0);
   }
@@ -182,12 +188,27 @@ public:
   //  QWebEnginePage *QWebEnginePage::createWindow(WebWindowType type)
   QWebEnginePage *createWindow(QWebEnginePage::WebWindowType type) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWebEnginePageCall2 call = reinterpret_cast<CuteQWebEnginePageCall2>(taken[2]);
-      void * given = call(this, static_cast<int>(type), &handled);
-      if (handled) return static_cast<QWebEnginePage *>(given);
+      int cuteHandled = 0;
+      CuteQWebEnginePageCall2 cuteCall = reinterpret_cast<CuteQWebEnginePageCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, static_cast<int>(type), &cuteHandled);
+      if (cuteHandled) return static_cast<QWebEnginePage *>(cuteGiven);
     }
     return QWebEnginePage::createWindow(type);
+  }
+
+  //  QStringList QWebEnginePage::chooseFiles(FileSelectionMode mode, const
+  //      QStringList &oldFiles, const QStringList &acceptedMimeTypes)
+  QStringList chooseFiles(
+      QWebEnginePage::FileSelectionMode mode,
+      const QStringList &oldFiles,
+      const QStringList &acceptedMimeTypes) override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQWebEnginePageCall3 cuteCall = reinterpret_cast<CuteQWebEnginePageCall3>(taken[3]);
+      const QList<QString> * cuteGiven = cuteCall(this, static_cast<int>(mode), &oldFiles, &acceptedMimeTypes, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QWebEnginePage::chooseFiles(mode, oldFiles, acceptedMimeTypes);
   }
 
   //  void QWebEnginePage::javaScriptAlert(const QUrl &securityOrigin,
@@ -195,11 +216,11 @@ public:
   void javaScriptAlert(
       const QUrl &securityOrigin,
       const QString &msg) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQWebEnginePageCall3 call = reinterpret_cast<CuteQWebEnginePageCall3>(taken[3]);
-      call(this, &securityOrigin, &msg, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQWebEnginePageCall4 cuteCall = reinterpret_cast<CuteQWebEnginePageCall4>(taken[4]);
+      cuteCall(this, &securityOrigin, &msg, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWebEnginePage::javaScriptAlert(securityOrigin, msg);
   }
@@ -209,11 +230,11 @@ public:
   bool javaScriptConfirm(
       const QUrl &securityOrigin,
       const QString &msg) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQWebEnginePageCall4 call = reinterpret_cast<CuteQWebEnginePageCall4>(taken[4]);
-      bool given = call(this, &securityOrigin, &msg, &handled);
-      if (handled) return given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQWebEnginePageCall5 cuteCall = reinterpret_cast<CuteQWebEnginePageCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &securityOrigin, &msg, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWebEnginePage::javaScriptConfirm(securityOrigin, msg);
   }
@@ -225,11 +246,11 @@ public:
       const QString &msg,
       const QString &defaultValue,
       QString *result) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQWebEnginePageCall5 call = reinterpret_cast<CuteQWebEnginePageCall5>(taken[5]);
-      bool given = call(this, &securityOrigin, &msg, &defaultValue, result, &handled);
-      if (handled) return given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQWebEnginePageCall6 cuteCall = reinterpret_cast<CuteQWebEnginePageCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &securityOrigin, &msg, &defaultValue, result, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWebEnginePage::javaScriptPrompt(securityOrigin, msg, defaultValue, result);
   }
@@ -242,11 +263,11 @@ public:
       const QString &message,
       int lineNumber,
       const QString &sourceID) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQWebEnginePageCall6 call = reinterpret_cast<CuteQWebEnginePageCall6>(taken[6]);
-      call(this, static_cast<int>(level), &message, lineNumber, &sourceID, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQWebEnginePageCall7 cuteCall = reinterpret_cast<CuteQWebEnginePageCall7>(taken[7]);
+      cuteCall(this, static_cast<int>(level), &message, lineNumber, &sourceID, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWebEnginePage::javaScriptConsoleMessage(level, message, lineNumber, sourceID);
   }
@@ -257,11 +278,11 @@ public:
       const QUrl &url,
       QWebEnginePage::NavigationType type,
       bool isMainFrame) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQWebEnginePageCall7 call = reinterpret_cast<CuteQWebEnginePageCall7>(taken[7]);
-      bool given = call(this, &url, static_cast<int>(type), isMainFrame, &handled);
-      if (handled) return given;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQWebEnginePageCall8 cuteCall = reinterpret_cast<CuteQWebEnginePageCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, &url, static_cast<int>(type), isMainFrame, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWebEnginePage::acceptNavigationRequest(url, type, isMainFrame);
   }
@@ -269,11 +290,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQWebEnginePageCall8 call = reinterpret_cast<CuteQWebEnginePageCall8>(taken[8]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQWebEnginePageCall9 cuteCall = reinterpret_cast<CuteQWebEnginePageCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -282,11 +303,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQWebEnginePageCall9 call = reinterpret_cast<CuteQWebEnginePageCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQWebEnginePageCall10 cuteCall = reinterpret_cast<CuteQWebEnginePageCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -295,11 +316,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQWebEnginePageCall10 call = reinterpret_cast<CuteQWebEnginePageCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQWebEnginePageCall11 cuteCall = reinterpret_cast<CuteQWebEnginePageCall11>(taken[11]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -308,11 +329,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQWebEnginePageCall11 call = reinterpret_cast<CuteQWebEnginePageCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQWebEnginePageCall12 cuteCall = reinterpret_cast<CuteQWebEnginePageCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -321,11 +342,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQWebEnginePageCall12 call = reinterpret_cast<CuteQWebEnginePageCall12>(taken[12]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQWebEnginePageCall13 cuteCall = reinterpret_cast<CuteQWebEnginePageCall13>(taken[13]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -334,15 +355,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQWebEnginePageCall13 call = reinterpret_cast<CuteQWebEnginePageCall13>(taken[13]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQWebEnginePageCall14 cuteCall = reinterpret_cast<CuteQWebEnginePageCall14>(taken[14]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QWebEnginePage::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QWebEnginePage::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QWebEnginePage::metaObject() const
@@ -1332,6 +1396,13 @@ bool ritual_take_QWebEnginePage(
   return static_cast<CuteQWebEnginePage *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QWebEnginePage, for the extra method lists
+//      of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWebEnginePage() {
+  return &QWebEnginePage::staticMetaObject;
+}
+
 //  void QWebEnginePage::triggerAction(WebAction action, bool checked)
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN14QWebEnginePage13triggerActionENS_9WebActionEb(
@@ -1435,4 +1506,23 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QWebEnginePage__std_optional_QWebEngineFrame(
     std::optional<QWebEngineFrame> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QStringList QWebEnginePage::chooseFiles(FileSelectionMode mode, const
+//      QStringList &oldFiles, const QStringList &acceptedMimeTypes)
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZN14QWebEnginePage11chooseFilesENS_17FileSelectionModeERK5QListI7QStringES5_(
+    QWebEnginePage *self,
+    QWebEnginePage::FileSelectionMode mode,
+    const QList<QString> *oldFiles,
+    const QList<QString> *acceptedMimeTypes) {
+  return new QList<QString>(
+      static_cast<OwnQWebEnginePage *>(self)->OwnQWebEnginePage::chooseFiles(
+          mode,
+          *oldFiles,
+          *acceptedMimeTypes));
 }

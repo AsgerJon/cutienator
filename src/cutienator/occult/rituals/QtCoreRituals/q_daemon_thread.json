@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN13QDaemonThreadC1EP7QObject": ["address", "address"],
     "ritual_ZN13QDaemonThreadD1Ev": ["nothing", "address"],
-    "ritual_take_QDaemonThread": ["bool", "address", "chars", "address"]
+    "ritual_take_QDaemonThread": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDaemonThread": ["address"]
   }
 }

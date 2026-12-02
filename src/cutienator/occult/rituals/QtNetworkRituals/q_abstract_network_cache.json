@@ -48,6 +48,7 @@
     "ritual_ZNK21QAbstractNetworkCache6d_funcEv": ["address", "address"],
     "ritual_take_QAbstractNetworkCache": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QAbstractNetworkCache": ["address"]
   }
 }

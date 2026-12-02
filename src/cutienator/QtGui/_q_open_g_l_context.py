@@ -15,7 +15,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,15 +51,15 @@ class QOpenGLContext(QObject):
   -----------
 
   Every function of Qt's QOpenGLContext that has a ritual and that Python can
-  call so far, 33 names in all: 'metaObject', 'tr', 'd_func', 'setFormat',
+  call so far, 34 names in all: 'metaObject', 'tr', 'd_func', 'setFormat',
   'setShareContext', 'setScreen', 'create', 'isValid', 'format',
   'shareContext', 'shareGroup', 'screen', 'defaultFramebufferObject',
   'makeCurrent', 'doneCurrent', 'swapBuffers', 'getProcAddress', 'surface',
   'currentContext', 'areSharing', 'handle', 'shareHandle', 'functions',
-  'extraFunctions', 'hasExtension', 'openGLModuleType', 'isOpenGLES',
-  'supportsThreadedOpenGL', 'globalShareContext', 'resolveInterface',
-  'aboutToBeDestroyed', 'textureFunctions', 'destroy'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'extraFunctions', 'extensions', 'hasExtension', 'openGLModuleType',
+  'isOpenGLES', 'supportsThreadedOpenGL', 'globalShareContext',
+  'resolveInterface', 'aboutToBeDestroyed', 'textureFunctions', 'destroy'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,8 +72,6 @@ class QOpenGLContext(QObject):
     in Python what 'QOpenGLContextPrivate *QOpenGLContext::d_func()' takes.
   - Qt's 'QOpenGLContext::~QOpenGLContext()': the destructor: Python never
     removes a C++ QOpenGLContext.
-  - Qt's 'QSet<QByteArray> QOpenGLContext::extensions() const': gives a type
-    Python has no way to take yet.
   - Qt's 'void QOpenGLContext::setTextureFunctions(QOpenGLTextureHelper
     *textureFuncs, std::function<void ()> destroyCallback)': takes a type
     Python has no way to hand over yet.
@@ -98,8 +96,8 @@ class QOpenGLContext(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QOpenGLContext that has no cute function yet,
-    'extensions', 'nativeInterface', 'setTextureFunctions', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'nativeInterface', 'setTextureFunctions', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpenGLContext, each a class in here as in
@@ -276,8 +274,8 @@ class QOpenGLContext(QObject):
   #  each a 'Signal'.
   __qt_signals__ = ('aboutToBeDestroyed',)
 
-  #  A C++ QOpenGLContext Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QOpenGLContext Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QOpenGLContext'
 
@@ -554,6 +552,23 @@ class QOpenGLContext(QObject):
     )
     from . import QOpenGLExtraFunctions
     return QOpenGLExtraFunctions._cuteAt(address)
+
+  def extensions(self) -> QSet[QByteArray]:
+    """
+    Calls Qt's 'QSet<QByteArray> QOpenGLContext::extensions() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglcontext.html#extensions
+
+    Returns
+    -------
+
+    QSet[QByteArray]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QByteArray> QOpenGLContext::extensions() const
+    address = self.uglySide.call('ritual_ZNK14QOpenGLContext10extensionsEv')
+    from ..QtCore import QByteArray
+    return QSet[QByteArray]._cuteOwning(address)
 
   @overload(QByteArray)
   def hasExtension(self, extension: QByteArray) -> bool:
@@ -864,17 +879,6 @@ class QOpenGLContext(QObject):
     """
     #  void QOpenGLContext::destroy()
     self.uglySide.call('ritual_ZN14QOpenGLContext7destroyEv')
-
-  @staticmethod
-  def extensions(*__, **_) -> Never:
-    """
-    Qt's 'QSet<QByteArray> QOpenGLContext::extensions() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLContext.extensions' has no cute function yet. Qt's "
-        "'QSet<QByteArray> QOpenGLContext::extensions() const': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def nativeInterface(*__, **_) -> Never:

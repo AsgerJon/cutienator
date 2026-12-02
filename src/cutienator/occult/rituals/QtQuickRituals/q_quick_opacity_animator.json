@@ -23,6 +23,7 @@
     "ritual_take_QQuickOpacityAnimator": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickOpacityAnimator": ["address"],
     "ritual_own_ZNK21QQuickOpacityAnimator9createJobEv": [
       "address", "address"
     ],

@@ -111,6 +111,7 @@
     "ritual_take_Qt3DCore_QTransform": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DCore_QTransform": ["address"],
     "ritual_list_make_Qt3DCore__QTransform_ptr": ["address"],
     "ritual_list_add_Qt3DCore__QTransform_ptr": [
       "nothing", "address", "address"

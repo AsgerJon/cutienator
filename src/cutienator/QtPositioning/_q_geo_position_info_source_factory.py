@@ -10,13 +10,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QObject, QVariant
   from . import QGeoAreaMonitorSource, QGeoPositionInfoSource
@@ -43,21 +44,14 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QGeoPositionInfoSourceFactory that has a ritual and
   that Python can call so far, 3 names in all: 'positionInfoSource',
-  'satelliteInfoSource', 'areaMonitor'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'satelliteInfoSource', 'areaMonitor'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGeoPositionInfoSourceFactory::~QGeoPositionInfoSourceFactory()':
     the destructor: Python never removes a C++ QGeoPositionInfoSourceFactory.
-
-  What has no ritual
-  ------------------
-
-  1 of the 5 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -70,9 +64,6 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGeoPositionInfoSourceFactory.
-  - Each name of Qt's QGeoPositionInfoSourceFactory that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -87,26 +78,42 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoPositionInfoSourceFactory'
 
+  #  A C++ QGeoPositionInfoSourceFactory Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QGeoPositionInfoSourceFactory'
+
   #  The functions Qt calls itself that QGeoPositionInfoSourceFactory is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  first to declare. A class of a program built on it can write one anew,
+  #  and Qt then calls that. For each name: the key C++ knows the function
+  #  by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'positionInfoSource': (
-          'QGeoPositionInfoSource '
-          '*QGeoPositionInfoSourceFactory::positionInfoSource(QObject *, '
-          'const QVariantMap &)',
+          ('_ZN29QGeoPositionInfoSourceFactory18positionInfoSourceEP7QObjec'
+           'tRK4QMapI7QString8QVariantE',
+           ('address', 'address', 'QtPositioning:QGeoPositionInfoSource'),
+           (
+               ('address', 'address', 'QtCore:QObject'),
+               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+           )),
       ),
       'satelliteInfoSource': (
-          'QGeoSatelliteInfoSource '
-          '*QGeoPositionInfoSourceFactory::satelliteInfoSource(QObject *, '
-          'const QVariantMap &)',
+          ('_ZN29QGeoPositionInfoSourceFactory19satelliteInfoSourceEP7QObje'
+           'ctRK4QMapI7QString8QVariantE',
+           ('address', 'address', 'QtPositioning:QGeoSatelliteInfoSource'),
+           (
+               ('address', 'address', 'QtCore:QObject'),
+               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+           )),
       ),
       'areaMonitor': (
-          'QGeoAreaMonitorSource '
-          '*QGeoPositionInfoSourceFactory::areaMonitor(QObject *, const '
-          'QVariantMap &)',
+          ('_ZN29QGeoPositionInfoSourceFactory11areaMonitorEP7QObjectRK4QMa'
+           'pI7QString8QVariantE',
+           ('address', 'address', 'QtPositioning:QGeoAreaMonitorSource'),
+           (
+               ('address', 'address', 'QtCore:QObject'),
+               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+           )),
       ),
   }
 
@@ -138,19 +145,20 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QGeoPositionInfoSourceFactory::QGeoPositionInfoSourceFactory()':
-    the class is abstract, so C++ cannot make one, and the C++ class of ours
-    does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QGeoPositionInfoSourceFactory::QGeoPositionInfoSourceFactory()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeopositioninfosourcefactory.html
     """
-    raise NotImplementedError(
-        "'QGeoPositionInfoSourceFactory.__init__' has no cute function yet. "
-        "Qt's "
-        "'QGeoPositionInfoSourceFactory::QGeoPositionInfoSourceFactory()': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+    #  QGeoPositionInfoSourceFactory::QGeoPositionInfoSourceFactory()
+    self._noteCreation(QGeoPositionInfoSourceFactory, lambda: Rituals.call(
+        'ritual_ZN29QGeoPositionInfoSourceFactoryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,15 +182,19 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
 
   @overload(QObject, QMap[str, QVariant])
   @overload(NoneType, QMap[str, QVariant])
+  @abstract
   def positionInfoSource(
       self,
       parent: Optional[QObject],
       parameters: QMap[str, QVariant],
   ) -> Optional[QGeoPositionInfoSource]:
     """
-    Calls Qt's 'QGeoPositionInfoSource
+    Qt's 'QGeoPositionInfoSource
     *QGeoPositionInfoSourceFactory::positionInfoSource(QObject *parent, const
-    QVariantMap &parameters)'.
+    QVariantMap &parameters)', an abstract method: a class built on
+    QGeoPositionInfoSourceFactory writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosourcefactory.html
@@ -206,28 +218,22 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QGeoPositionInfoSource
-    #      *QGeoPositionInfoSourceFactory::positionInfoSource(QObject
-    #      *parent, const QVariantMap &parameters)
-    address = self.uglySide.call(
-        'ritual_ZN29QGeoPositionInfoSourceFactory18positionInfoSourceEP7QOb'
-        'jectRK4QMapI7QString8QVariantE',
-        self._addressOf(parent, 'QObject'), self._valueOf(parameters),
-    )
-    from . import QGeoPositionInfoSource
-    return QGeoPositionInfoSource._cuteAt(address)
 
   @overload(QObject, QMap[str, QVariant])
   @overload(NoneType, QMap[str, QVariant])
+  @abstract
   def satelliteInfoSource(
       self,
       parent: Optional[QObject],
       parameters: QMap[str, QVariant],
   ) -> Optional[QGeoSatelliteInfoSource]:
     """
-    Calls Qt's 'QGeoSatelliteInfoSource
+    Qt's 'QGeoSatelliteInfoSource
     *QGeoPositionInfoSourceFactory::satelliteInfoSource(QObject *parent,
-    const QVariantMap &parameters)'.
+    const QVariantMap &parameters)', an abstract method: a class built on
+    QGeoPositionInfoSourceFactory writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosourcefactory.html
@@ -251,28 +257,22 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QGeoSatelliteInfoSource
-    #      *QGeoPositionInfoSourceFactory::satelliteInfoSource(QObject
-    #      *parent, const QVariantMap &parameters)
-    address = self.uglySide.call(
-        'ritual_ZN29QGeoPositionInfoSourceFactory19satelliteInfoSourceEP7QO'
-        'bjectRK4QMapI7QString8QVariantE',
-        self._addressOf(parent, 'QObject'), self._valueOf(parameters),
-    )
-    from . import QGeoSatelliteInfoSource
-    return QGeoSatelliteInfoSource._cuteAt(address)
 
   @overload(QObject, QMap[str, QVariant])
   @overload(NoneType, QMap[str, QVariant])
+  @abstract
   def areaMonitor(
       self,
       parent: Optional[QObject],
       parameters: QMap[str, QVariant],
   ) -> Optional[QGeoAreaMonitorSource]:
     """
-    Calls Qt's 'QGeoAreaMonitorSource
+    Qt's 'QGeoAreaMonitorSource
     *QGeoPositionInfoSourceFactory::areaMonitor(QObject *parent, const
-    QVariantMap &parameters)'.
+    QVariantMap &parameters)', an abstract method: a class built on
+    QGeoPositionInfoSourceFactory writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeopositioninfosourcefactory.html#areaMonitor
@@ -296,13 +296,3 @@ class QGeoPositionInfoSourceFactory(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QGeoAreaMonitorSource
-    #      *QGeoPositionInfoSourceFactory::areaMonitor(QObject *parent, const
-    #      QVariantMap &parameters)
-    address = self.uglySide.call(
-        'ritual_ZN29QGeoPositionInfoSourceFactory11areaMonitorEP7QObjectRK4'
-        'QMapI7QString8QVariantE',
-        self._addressOf(parent, 'QObject'), self._valueOf(parameters),
-    )
-    from . import QGeoAreaMonitorSource
-    return QGeoAreaMonitorSource._cuteAt(address)

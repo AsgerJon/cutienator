@@ -47,6 +47,7 @@
     "ritual_take_QPlatformGraphicsBuffer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlatformGraphicsBuffer": ["address"],
     "ritual_own_ZNK23QPlatformGraphicsBuffer13bindToTextureERK5QRect": [
       "bool", "address", "address"
     ],

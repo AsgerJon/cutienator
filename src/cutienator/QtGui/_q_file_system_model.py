@@ -14,11 +14,11 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QAbstractItemModel, QDir, QHash, QList, QObject
-from ..QtCore import QStringList
+from ..QtCore import Qt, QAbstractItemModel, QDir, QFileDevice, QHash, QList
+from ..QtCore import QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QDateTime, QEvent, QFileInfo, QMetaObject
   from ..QtCore import QMimeData, QModelIndex, QTimeZone, QTimerEvent
@@ -54,7 +54,7 @@ class QFileSystemModel(QAbstractItemModel):
   -----------
 
   Every function of Qt's QFileSystemModel that has a ritual and that Python
-  can call so far, 57 names in all: 'metaObject', 'tr', 'rootPathChanged',
+  can call so far, 58 names in all: 'metaObject', 'tr', 'rootPathChanged',
   'fileRenamed', 'directoryLoaded', 'index', 'parent', 'sibling',
   'hasChildren', 'canFetchMore', 'fetchMore', 'rowCount', 'columnCount',
   'myComputer', 'data', 'setData', 'headerData', 'flags', 'sort',
@@ -64,9 +64,9 @@ class QFileSystemModel(QAbstractItemModel):
   'resolveSymlinks', 'setReadOnly', 'isReadOnly', 'setNameFilterDisables',
   'nameFilterDisables', 'setNameFilters', 'nameFilters', 'setOption',
   'testOption', 'setOptions', 'options', 'filePath', 'isDir', 'size', 'type',
-  'lastModified', 'mkdir', 'rmdir', 'fileName', 'fileIcon', 'fileInfo',
-  'remove', 'timerEvent', 'event', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'lastModified', 'mkdir', 'rmdir', 'fileName', 'fileIcon', 'permissions',
+  'fileInfo', 'remove', 'timerEvent', 'event', 'd_func'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,8 +77,6 @@ class QFileSystemModel(QAbstractItemModel):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QFileSystemModel::~QFileSystemModel()': the destructor: Python
     never removes a C++ QFileSystemModel.
-  - Qt's 'QFile::Permissions QFileSystemModel::permissions(const QModelIndex
-    &index) const': gives a type Python has no way to take yet.
   - Qt's 'const QFileSystemModelPrivate *QFileSystemModel::d_func() const':
     takes in Python what 'QFileSystemModelPrivate
     *QFileSystemModel::d_func()' takes.
@@ -102,9 +100,6 @@ class QFileSystemModel(QAbstractItemModel):
   - Qt tells when it has removed the C++ QFileSystemModel. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QFileSystemModel that has no cute function yet,
-    'permissions', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QFileSystemModel, each a class in here as in
@@ -199,7 +194,7 @@ class QFileSystemModel(QAbstractItemModel):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QFileSystemModelPrivate',)
 
-  #  A C++ QFileSystemModel Python makes is of a C++ class of ours, in which
+  #  A C++ QFileSystemModel Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QFileSystemModel'
@@ -625,7 +620,10 @@ class QFileSystemModel(QAbstractItemModel):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QFileSystemModel::mimeTypes() const
-    address = self.uglySide.call('ritual_ZNK16QFileSystemModel9mimeTypesEv')
+    ritual = 'ritual_ZNK16QFileSystemModel9mimeTypesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QFileSystemModel9mimeTypesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(QList[QModelIndex])
@@ -653,10 +651,12 @@ class QFileSystemModel(QAbstractItemModel):
     """
     #  QMimeData *QFileSystemModel::mimeData(const QModelIndexList &indexes)
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK16QFileSystemModel8mimeDataERK5QListI11QModelIndexE',
-        self._valueOf(indexes),
-    )
+    ritual = 'ritual_ZNK16QFileSystemModel8mimeDataERK5QListI11QModelIndexE'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK16QFileSystemModel8mimeDataERK5QListI11QModelIndex'
+          'E')
+    address = self.uglySide.call(ritual, self._valueOf(indexes))
     from ..QtCore import QMimeData
     return QMimeData._cuteAt(address)
 
@@ -693,7 +693,10 @@ class QFileSystemModel(QAbstractItemModel):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> QFileSystemModel::roleNames() const
-    address = self.uglySide.call('ritual_ZNK16QFileSystemModel9roleNamesEv')
+    ritual = 'ritual_ZNK16QFileSystemModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QFileSystemModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 
@@ -1071,6 +1074,34 @@ class QFileSystemModel(QAbstractItemModel):
     )
     from . import QIcon
     return QIcon._cuteOwning(address)
+
+  @overload(QModelIndex)
+  def permissions(self, index: QModelIndex) -> QFileDevice.Permissions:
+    """
+    Calls Qt's 'QFile::Permissions QFileSystemModel::permissions(const
+    QModelIndex &index) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfilesystemmodel.html#permissions
+
+    Parameters
+    ----------
+
+    index : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QFileDevice.Permissions
+      The value standing for the combination Qt gave back.
+    """
+    #  QFile::Permissions QFileSystemModel::permissions(const QModelIndex
+    #      &index) const
+    return QFileDevice.Permissions(self.uglySide.call(
+        'ritual_ZNK16QFileSystemModel11permissionsERK11QModelIndex',
+        self._valueOf(index),
+    ))
 
   @overload(QModelIndex)
   def fileInfo(self, index: QModelIndex) -> QFileInfo:
@@ -1728,15 +1759,3 @@ class QFileSystemModel(QAbstractItemModel):
     address = self.uglySide.call('ritual_ZN16QFileSystemModel6d_funcEv')
     from . import QFileSystemModelPrivate
     return QFileSystemModelPrivate._cuteAt(address)
-
-  @staticmethod
-  def permissions(*__, **_) -> Never:
-    """
-    Qt's 'QFile::Permissions QFileSystemModel::permissions(const QModelIndex
-    &index) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFileSystemModel.permissions' has no cute function yet. Qt's "
-        "'QFile::Permissions QFileSystemModel::permissions(const "
-        "QModelIndex &index) const': gives a type Python has no way to take "
-        "yet.")

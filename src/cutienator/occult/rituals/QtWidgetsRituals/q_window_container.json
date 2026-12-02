@@ -49,6 +49,7 @@
       "bool", "address", "address", "address"
     ],
     "ritual_take_QWindowContainer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWindowContainer": ["address"],
     "ritual_own_ZNK16QWindowContainer15minimumSizeHintEv": [
       "address", "address"
     ],

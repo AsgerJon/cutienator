@@ -43,6 +43,7 @@
       "size_t"
     ],
     "ritual_take_QmlCompassReading": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QmlCompassReading": ["address"],
     "ritual_own_ZNK17QmlCompassReading7readingEv": ["address", "address"],
     "ritual_own_ZN17QmlCompassReading13readingUpdateEv": [
       "nothing", "address"

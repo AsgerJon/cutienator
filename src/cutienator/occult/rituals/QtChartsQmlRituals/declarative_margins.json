@@ -40,6 +40,7 @@
       "nothing", "address", "int", "int", "int", "int"
     ],
     "ritual_cast_DeclarativeMargins_QMargins": ["address", "address"],
-    "ritual_take_DeclarativeMargins": ["bool", "address", "chars", "address"]
+    "ritual_take_DeclarativeMargins": ["bool", "address", "chars", "address"],
+    "ritual_method_list_DeclarativeMargins": ["address"]
   }
 }

@@ -400,6 +400,13 @@ bool ritual_take_QRemoteObjectSource(
   return static_cast<CuteQRemoteObjectSource *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QRemoteObjectSource, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QRemoteObjectSource() {
+  return &QRemoteObjectSource::staticMetaObject;
+}
+
 //  bool QRemoteObjectSource::isRoot() const
 extern "C" Q_DECL_EXPORT
 bool ritual_own_ZNK19QRemoteObjectSource6isRootEv(

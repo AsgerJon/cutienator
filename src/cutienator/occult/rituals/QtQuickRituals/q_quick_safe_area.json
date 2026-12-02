@@ -59,6 +59,7 @@
       "address", "address"
     ],
     "ritual_take_QQuickSafeArea": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickSafeArea": ["address"],
     "ritual_own_ZN14QQuickSafeArea20itemTransformChangedEP10QQuickItemS1_": [
       "nothing", "address", "address", "address"
     ],

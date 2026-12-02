@@ -24,6 +24,10 @@
 #include <QtCore/QList>
 #include <QtCore/QStringList>
 #include <functional>   //for std::greater
+#include <QtWebSockets/private/qwebsocketprotocol_p.h>
+#include <QtCore/QString>
+#include <QtCore/QSet>
+#include <QtCore/QtEndian>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -167,6 +171,112 @@ inline QString QWebSocketHandshakeRequest::resourceName() const
 inline QString QWebSocketHandshakeRequest::host() const
 {
     return m_requestUrl.host();
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsocketprotocol.cpp, line 140, as _ZN18QWebSocketProtocol17versionFromStringE11QStringView
+inline QWebSocketProtocol::Version QWebSocketProtocol::versionFromString(QStringView versionString)
+{
+    bool ok = false;
+    Version version = VersionUnknown;
+    const int ver = versionString.toInt(&ok);
+    QSet<Version> supportedVersions;
+    supportedVersions << Version0 << Version4 << Version5 << Version6 << Version7 << Version8
+                      << Version13;
+    if (Q_LIKELY(ok) && (supportedVersions.contains(static_cast<Version>(ver))))
+        version = static_cast<Version>(ver);
+    return version;
+}
+
+//  from ../qtwebsockets/src/websockets/qwebsockethandshakerequest.cpp, line 198, as _ZN26QWebSocketHandshakeRequest13readHandshakeE14QByteArrayViewi
+inline void QWebSocketHandshakeRequest::readHandshake(QByteArrayView header, int maxHeaderLineLength)
+{
+    clear();
+    m_parser.setMaxHeaderFieldSize(maxHeaderLineLength);
+    QString requestLine = QString::fromLatin1(readLine(header, maxHeaderLineLength));
+    if (requestLine.isNull()) {
+        clear();
+        return;
+    }
+    const QStringList tokens = requestLine.split(QLatin1Char(' '), Qt::SkipEmptyParts);
+    if (Q_UNLIKELY(tokens.size() < 3)) {
+        clear();
+        return;
+    }
+    const QString verb(tokens.at(0));
+    const QString resourceName(tokens.at(1));
+    const QString httpProtocol(tokens.at(2));
+    bool conversionOk = false;
+    const float httpVersion = QStringView(httpProtocol).mid(5).toFloat(&conversionOk);
+
+    if (Q_UNLIKELY(!conversionOk)) {
+        clear();
+        return;
+    }
+
+    bool parsed = m_parser.parseHeaders(header);
+    if (!parsed) {
+        clear();
+        return;
+    }
+
+    m_requestUrl = QUrl::fromEncoded(resourceName.toLatin1());
+    QString host = QString::fromLatin1(m_parser.firstHeaderField("host"));
+    if (m_requestUrl.isRelative()) {
+        // see https://tools.ietf.org/html/rfc6455#page-17
+        // No. 4 item in "The requirements for this handshake"
+        m_requestUrl.setAuthority(host);
+        if (!m_requestUrl.userName().isNull()) { // If the username is null, the password must be too.
+            m_isValid = false;
+            clear();
+            return;
+        }
+    }
+    if (m_requestUrl.scheme().isEmpty()) {
+        const QString scheme =  isSecure() ? QStringLiteral("wss") : QStringLiteral("ws");
+        m_requestUrl.setScheme(scheme);
+    }
+
+    const QList<QByteArray> versionLines = m_parser.headerFieldValues("sec-websocket-version");
+    for (auto v = versionLines.begin(); v != versionLines.end(); ++v) {
+        for (const auto &version :
+             QString::fromLatin1(*v).tokenize(QStringLiteral(","), Qt::SkipEmptyParts)) {
+            bool ok = false;
+            (void)version.toUInt(&ok);
+            if (!ok) {
+                clear();
+                return;
+            }
+            const QWebSocketProtocol::Version ver =
+                    QWebSocketProtocol::versionFromString(version.trimmed());
+            m_versions << ver;
+        }
+    }
+    //sort in descending order
+    std::sort(m_versions.begin(), m_versions.end(), std::greater<QWebSocketProtocol::Version>());
+
+    m_key = QString::fromLatin1(m_parser.firstHeaderField("sec-websocket-key"));
+    const QByteArray upgrade = m_parser.firstHeaderField("upgrade");
+    QStringList connectionValues;
+    appendCommmaSeparatedLineToList(connectionValues, m_parser.firstHeaderField("connection"));
+
+    //optional headers
+    m_origin = QString::fromLatin1(m_parser.firstHeaderField("origin"));
+    const QList<QByteArray> protocolLines = m_parser.headerFieldValues("sec-websocket-protocol");
+    for (const QByteArray &pl : protocolLines)
+        appendCommmaSeparatedLineToList(m_protocols, pl);
+
+    const QList<QByteArray> extensionLines = m_parser.headerFieldValues("sec-websocket-extensions");
+    for (const QByteArray &el : extensionLines)
+        appendCommmaSeparatedLineToList(m_extensions, el);
+
+    //TODO: authentication field
+
+    m_isValid = !(m_requestUrl.host().isEmpty() || resourceName.isEmpty() || m_versions.isEmpty()
+                  || m_key.isEmpty() || verb != QStringLiteral("GET") || !conversionOk
+                  || httpVersion < 1.1f || upgrade.compare("websocket", Qt::CaseInsensitive) != 0
+                  || !connectionValues.contains(QStringLiteral("upgrade"), Qt::CaseInsensitive));
+    if (Q_UNLIKELY(!m_isValid))
+        clear();
 }
 //  -----------------------------------------------------------------------
 

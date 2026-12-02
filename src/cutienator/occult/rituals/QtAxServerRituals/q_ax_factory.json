@@ -57,6 +57,7 @@
     "ritual_Z15qax_startServerN10QAxFactory10ServerTypeE": ["bool", "int"],
     "ritual_Z14qax_stopServerv": ["bool"],
     "ritual_take_QAxFactory": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAxFactory": ["address"],
     "ritual_own_ZN10QAxFactory19createObjectWrapperEP7QObjectPP9IDispatch": [
       "bool", "address", "address", "address"
     ],

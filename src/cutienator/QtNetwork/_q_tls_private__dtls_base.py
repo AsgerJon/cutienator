@@ -18,11 +18,9 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QDtlsClientVerifier
+from . import QDtlsError, QDtlsClientVerifier
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QSslConfiguration
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,21 +38,16 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTlsPrivate::DtlsBase that has a ritual and that
-  Python can call so far, 6 names in all: 'errorString', 'clearDtlsError',
-  'setConfiguration', 'configuration', 'setCookieGeneratorParameters',
-  'cookieGeneratorParameters'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 8 names in all: 'setDtlsError', 'error',
+  'errorString', 'clearDtlsError', 'setConfiguration', 'configuration',
+  'setCookieGeneratorParameters', 'cookieGeneratorParameters'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QTlsPrivate::DtlsBase::~DtlsBase()': the destructor: Python never
     removes a C++ QTlsPrivate::DtlsBase.
-  - Qt's 'void QTlsPrivate::DtlsBase::setDtlsError(QDtlsError code, const
-    QString &description)': names the enum 'QDtlsError', whose class cannot
-    be named here.
-  - Qt's 'QDtlsError QTlsPrivate::DtlsBase::error() const': gives the enum
-    'QDtlsError', whose class cannot be named here.
 
   What to expect
   --------------
@@ -67,9 +60,6 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QTlsPrivate::DtlsBase.
-  - Each name of Qt's QTlsPrivate::DtlsBase that has no cute function yet,
-    'error', 'setDtlsError', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -84,30 +74,29 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTlsPrivate::DtlsBase'
 
-  #  A C++ QTlsPrivate::DtlsBase Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QTlsPrivate::DtlsBase Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTlsPrivate_DtlsBase'
-
-  #  The functions Qt calls itself that QTlsPrivate::DtlsBase is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'setDtlsError': (
-          'void QTlsPrivate::DtlsBase::setDtlsError(QDtlsError, const '
-          'QString &)',
-      ),
-      'error': (
-          'QDtlsError QTlsPrivate::DtlsBase::error() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QTlsPrivate::DtlsBase is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'setDtlsError': (
+          ('_ZN11QTlsPrivate8DtlsBase12setDtlsErrorE10QDtlsErrorRK7QString',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'enum', 'QtNetwork:QDtlsError'),
+               ('address', 'text', ''),
+           )),
+      ),
+      'error': (
+          ('_ZNK11QTlsPrivate8DtlsBase5errorEv',
+           ('int', 'enum', 'QtNetwork:QDtlsError'),
+           ()),
+      ),
       'errorString': (
           ('_ZNK11QTlsPrivate8DtlsBase11errorStringEv',
            ('address', 'text', ''),
@@ -159,6 +148,25 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @abstract
+  def error(self) -> QDtlsError:
+    """
+    Qt's 'QDtlsError QTlsPrivate::DtlsBase::error() const', an abstract
+    method: a class built on DtlsBase writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtlsprivate-dtlsbase.html#error
+
+    Returns
+    -------
+
+    QDtlsError
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QDtlsError(number)'
+      gives.
+    """
 
   @abstract
   def errorString(self) -> str:
@@ -221,6 +229,28 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDtlsError, str)
+  @abstract
+  def setDtlsError(self, code: QDtlsError, description: str) -> None:
+    """
+    Qt's 'void QTlsPrivate::DtlsBase::setDtlsError(QDtlsError code, const
+    QString &description)', an abstract method: a class built on DtlsBase
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtlsprivate-dtlsbase.html#setDtlsError
+
+    Parameters
+    ----------
+
+    code : QDtlsError
+      Passed on as its number.
+
+    description : str
+      Passed on as it is: a QString is made of it for the call.
+    """
 
   @overload(QSslConfiguration)
   @abstract
@@ -321,27 +351,3 @@ class DtlsBase(CuteMixin, metaclass=MetaCute):
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlsbase.html#clearDtlsError
     """
-
-  @staticmethod
-  def error(*__, **_) -> Never:
-    """
-    Qt's 'QDtlsError QTlsPrivate::DtlsBase::error() const': gives the enum
-    'QDtlsError', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QTlsPrivate.DtlsBase.error' has no cute function yet. Qt's "
-        "'QDtlsError QTlsPrivate::DtlsBase::error() const': gives the enum "
-        "'QDtlsError', whose class cannot be named here.")
-
-  @staticmethod
-  def setDtlsError(*__, **_) -> Never:
-    """
-    Qt's 'void QTlsPrivate::DtlsBase::setDtlsError(QDtlsError code, const
-    QString &description)': names the enum 'QDtlsError', whose class cannot
-    be named here.
-    """
-    raise NotImplementedError(
-        "'QTlsPrivate.DtlsBase.setDtlsError' has no cute function yet. Qt's "
-        "'void QTlsPrivate::DtlsBase::setDtlsError(QDtlsError code, const "
-        "QString &description)': names the enum 'QDtlsError', whose class "
-        "cannot be named here.")

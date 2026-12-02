@@ -148,6 +148,15 @@
     ],
     "ritual_set_12AxisRenderer14AxisProperties7logBase": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_list_make_AxisRenderer__AxisProperties": ["address"],
+    "ritual_list_add_AxisRenderer__AxisProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_AxisRenderer__AxisProperties": ["long long", "address"],
+    "ritual_list_at_AxisRenderer__AxisProperties": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_AxisRenderer__AxisProperties": ["nothing", "address"]
   }
 }

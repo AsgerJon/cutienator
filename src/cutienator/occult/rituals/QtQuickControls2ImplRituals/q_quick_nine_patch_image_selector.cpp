@@ -80,148 +80,177 @@ inline QQuickImageSelector::QQuickImageSelector(QObject *parent)
       m_cache(cacheSize() > 0)
 {
 }
+
+//  from ../qtdeclarative/src/quickcontrolsimpl/qquickimageselector.cpp, line 301, as _ZNK28QQuickNinePatchImageSelector14fileExtensionsEv
+inline QStringList QQuickNinePatchImageSelector::fileExtensions() const
+{
+    static const QStringList extensions = QStringList() << QStringLiteral("9.png") << QStringLiteral("png");
+    return extensions;
+}
 //  -----------------------------------------------------------------------
+
+//  Only a class built on QQuickNinePatchImageSelector may call these functions of it.
+//  This one is, and makes them free for the rituals to call.
+struct OwnQQuickNinePatchImageSelector : QQuickNinePatchImageSelector {
+  using QQuickNinePatchImageSelector::fileExtensions;
+};
 
 //  A QQuickNinePatchImageSelector that Python can take functions over in. Every QQuickNinePatchImageSelector
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef void (*CuteQQuickNinePatchImageSelectorCall0)(const void *, const QVariant *, int *);
-typedef void (*CuteQQuickNinePatchImageSelectorCall1)(const void *, const QQmlProperty *, int *);
-typedef void (*CuteQQuickNinePatchImageSelectorCall2)(const void *, int *);
+typedef const QList<QString> * (*CuteQQuickNinePatchImageSelectorCall0)(const void *, int *);
+typedef void (*CuteQQuickNinePatchImageSelectorCall1)(const void *, const QVariant *, int *);
+typedef void (*CuteQQuickNinePatchImageSelectorCall2)(const void *, const QQmlProperty *, int *);
 typedef void (*CuteQQuickNinePatchImageSelectorCall3)(const void *, int *);
-typedef bool (*CuteQQuickNinePatchImageSelectorCall4)(const void *, QUntypedBindable *, const QUntypedBindable *, int *);
+typedef void (*CuteQQuickNinePatchImageSelectorCall4)(const void *, int *);
+typedef bool (*CuteQQuickNinePatchImageSelectorCall5)(const void *, QUntypedBindable *, const QUntypedBindable *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickNinePatchImageSelectorCall5)(const void *, QEvent *, int *);
+typedef bool (*CuteQQuickNinePatchImageSelectorCall6)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickNinePatchImageSelectorCall6)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQQuickNinePatchImageSelectorCall7)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickNinePatchImageSelectorCall7)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQQuickNinePatchImageSelectorCall8)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickNinePatchImageSelectorCall8)(const void *, QChildEvent *, int *);
+typedef void (*CuteQQuickNinePatchImageSelectorCall9)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickNinePatchImageSelectorCall9)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickNinePatchImageSelectorCall10)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQuickNinePatchImageSelectorCall10)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQuickNinePatchImageSelectorCall11)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQuickNinePatchImageSelectorCall12)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQQuickNinePatchImageSelector : public QQuickNinePatchImageSelector {
 public:
   using QQuickNinePatchImageSelector::QQuickNinePatchImageSelector;
-  void *taken[12] = {};
+  void *taken[13] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN28QQmlPropertyValueInterceptor5writeERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK19QQuickImageSelector14fileExtensionsEv")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QQmlPropertyValueInterceptor9setTargetERK12QQmlProperty")) {
+    if (!std::strcmp(key, "_ZN28QQmlPropertyValueInterceptor5writeERK8QVariant")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQmlParserStatus10classBeginEv")) {
+    if (!std::strcmp(key, "_ZN28QQmlPropertyValueInterceptor9setTargetERK12QQmlProperty")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QQmlParserStatus17componentCompleteEv")) {
+    if (!std::strcmp(key, "_ZN16QQmlParserStatus10classBeginEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QQmlPropertyValueInterceptor8bindableEP16QUntypedBindableS0_")) {
+    if (!std::strcmp(key, "_ZN16QQmlParserStatus17componentCompleteEv")) {
       taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN28QQmlPropertyValueInterceptor8bindableEP16QUntypedBindableS0_")) {
+      taken[5] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[5] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[11] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
     return false;
   }
 
+  //  QStringList QQuickNinePatchImageSelector::fileExtensions() const
+  QStringList fileExtensions() const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQuickNinePatchImageSelectorCall0 cuteCall = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall0>(taken[0]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QQuickNinePatchImageSelector::fileExtensions();
+  }
+
   //  void QQuickImageSelector::write(const QVariant &value)
   void write(const QVariant &value) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQQuickNinePatchImageSelectorCall0 call = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall0>(taken[0]);
-      call(this, &value, &handled);
-      if (handled) return;
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQQuickNinePatchImageSelectorCall1 cuteCall = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall1>(taken[1]);
+      cuteCall(this, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickImageSelector::write(value);
   }
 
   //  void QQuickImageSelector::setTarget(const QQmlProperty &property)
   void setTarget(const QQmlProperty &property) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQQuickNinePatchImageSelectorCall1 call = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall1>(taken[1]);
-      call(this, &property, &handled);
-      if (handled) return;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQQuickNinePatchImageSelectorCall2 cuteCall = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall2>(taken[2]);
+      cuteCall(this, &property, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickImageSelector::setTarget(property);
   }
 
   //  void QQuickImageSelector::classBegin()
   void classBegin() override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQQuickNinePatchImageSelectorCall2 call = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQQuickNinePatchImageSelectorCall3 cuteCall = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickImageSelector::classBegin();
   }
 
   //  void QQuickImageSelector::componentComplete()
   void componentComplete() override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQQuickNinePatchImageSelectorCall3 call = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQQuickNinePatchImageSelectorCall4 cuteCall = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickImageSelector::componentComplete();
   }
@@ -231,11 +260,11 @@ public:
   bool bindable(
       QUntypedBindable *bindable,
       QUntypedBindable target) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQQuickNinePatchImageSelectorCall4 call = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall4>(taken[4]);
-      bool given = call(this, bindable, &target, &handled);
-      if (handled) return given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQQuickNinePatchImageSelectorCall5 cuteCall = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, bindable, &target, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQmlPropertyValueInterceptor::bindable(bindable, target);
   }
@@ -243,11 +272,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQQuickNinePatchImageSelectorCall5 call = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall5>(taken[5]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQQuickNinePatchImageSelectorCall6 cuteCall = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -256,11 +285,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQQuickNinePatchImageSelectorCall6 call = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall6>(taken[6]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQQuickNinePatchImageSelectorCall7 cuteCall = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -269,11 +298,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQQuickNinePatchImageSelectorCall7 call = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQQuickNinePatchImageSelectorCall8 cuteCall = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -282,11 +311,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQQuickNinePatchImageSelectorCall8 call = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQQuickNinePatchImageSelectorCall9 cuteCall = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -295,11 +324,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQQuickNinePatchImageSelectorCall9 call = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQQuickNinePatchImageSelectorCall10 cuteCall = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -308,11 +337,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQQuickNinePatchImageSelectorCall10 call = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQQuickNinePatchImageSelectorCall11 cuteCall = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall11>(taken[11]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -321,15 +350,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQQuickNinePatchImageSelectorCall11 call = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall11>(taken[11]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQQuickNinePatchImageSelectorCall12 cuteCall = reinterpret_cast<CuteQQuickNinePatchImageSelectorCall12>(taken[12]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QQuickNinePatchImageSelector::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QQuickNinePatchImageSelector::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QQuickNinePatchImageSelector::metaObject() const
@@ -373,4 +445,23 @@ bool ritual_take_QQuickNinePatchImageSelector(
     const char *key,
     void *call) {
   return static_cast<CuteQQuickNinePatchImageSelector *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QQuickNinePatchImageSelector, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQuickNinePatchImageSelector() {
+  return &QQuickNinePatchImageSelector::staticMetaObject;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QStringList QQuickNinePatchImageSelector::fileExtensions() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK28QQuickNinePatchImageSelector14fileExtensionsEv(
+    const QQuickNinePatchImageSelector *self) {
+  return new QList<QString>(
+      static_cast<const OwnQQuickNinePatchImageSelector *>(self)->OwnQQuickNinePatchImageSelector::fileExtensions());
 }

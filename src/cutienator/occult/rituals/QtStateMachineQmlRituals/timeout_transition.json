@@ -30,6 +30,7 @@
     ],
     "ritual_cast_TimeoutTransition_QQmlParserStatus": ["address", "address"],
     "ritual_take_TimeoutTransition": ["bool", "address", "chars", "address"],
+    "ritual_method_list_TimeoutTransition": ["address"],
     "ritual_own_ZN17TimeoutTransition10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN17TimeoutTransition17componentCompleteEv": [
       "nothing", "address"

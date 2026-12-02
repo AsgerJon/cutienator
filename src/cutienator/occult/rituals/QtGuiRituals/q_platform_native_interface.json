@@ -71,6 +71,7 @@
     "ritual_take_QPlatformNativeInterface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlatformNativeInterface": ["address"],
     "ritual_own_ZN24QPlatformNativeInterface28nativeResourceForIntegrationERK10QByteArray": [
       "address", "address", "address"
     ],
@@ -98,6 +99,9 @@
     "ritual_own_ZN24QPlatformNativeInterface17setWindowPropertyEP15QPlatformWindowRK7QStringRK8QVariant": [
       "nothing", "address", "address", "text", "address"
     ],
-    "ritual_ZN24QPlatformNativeInterfaceC1Ev": ["address"]
+    "ritual_ZN24QPlatformNativeInterfaceC1Ev": ["address"],
+    "ritual_own_ZNK24QPlatformNativeInterface16windowPropertiesEP15QPlatformWindow": [
+      "address", "address", "address"
+    ]
   }
 }

@@ -39,6 +39,7 @@
     "ritual_take_QQuick3DLightmapBaker": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DLightmapBaker": ["address"],
     "ritual_callback_ZN21QQuick3DLightmapBaker4bakeESt8functionIFvRK4QMapI7QString8QVariantEPNS_13BakingControlEEE": [
       "nothing", "address", "address", "address"
     ],

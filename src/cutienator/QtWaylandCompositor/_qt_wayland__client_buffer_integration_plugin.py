@@ -65,9 +65,9 @@ class ClientBufferIntegrationPlugin(QObject):
   ------------------
 
   4 of the 9 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open; 1 the compiler refuses its ritual as it would be
-  written here.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open; 1 the compiler refuses its ritual as it would be written
+  here.
 
   What to expect
   --------------
@@ -146,9 +146,9 @@ class ClientBufferIntegrationPlugin(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtWayland::ClientBufferIntegrationPlugin'
 
-  #  A C++ QtWayland::ClientBufferIntegrationPlugin Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ QtWayland::ClientBufferIntegrationPlugin Python makes is of a
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtWayland_ClientBufferIntegrationPlugin'
 
   #  The functions Qt calls itself that
@@ -221,14 +221,14 @@ class ClientBufferIntegrationPlugin(QObject):
     Qt's
     'QtWayland::ClientBufferIntegrationPlugin::ClientBufferIntegrationPlugin(
     QObject *parent)': the class is abstract, so C++ cannot make one, and the
-    C++ class of ours does not fill in every function it leaves open.
+    Cute++ class does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QtWayland.ClientBufferIntegrationPlugin.__init__' has no cute "
         "function yet. Qt's "
         "'QtWayland::ClientBufferIntegrationPlugin::ClientBufferIntegrationP"
         "lugin(QObject *parent)': the class is abstract, so C++ cannot make "
-        "one, and the C++ class of ours does not fill in every function it "
+        "one, and the Cute++ class does not fill in every function it "
         "leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -52,6 +52,7 @@
     "ritual_take_QGraphicsVideoItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGraphicsVideoItem": ["address"],
     "ritual_own_ZNK18QGraphicsVideoItem12boundingRectEv": [
       "address", "address"
     ],

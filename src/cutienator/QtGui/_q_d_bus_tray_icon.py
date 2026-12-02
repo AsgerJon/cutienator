@@ -19,6 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QSet
 from . import QPlatformSystemTrayIcon
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -60,12 +61,12 @@ class QDBusTrayIcon(QPlatformSystemTrayIcon):
   'actionInvoked', 'notificationClosed', 'watcherServiceRegistered',
   'tempIcon'. None can be made from Python: one comes out of a function of
   another class that gives one back. The data members of Qt's QDBusTrayIcon
-  that Python can read are attributes, 19 in all: 'm_dbusConnection',
+  that Python can read are attributes, 20 in all: 'm_dbusConnection',
   'm_adaptor', 'm_menuAdaptor', 'm_menu', 'm_notifier', 'm_instanceId',
   'm_category', 'm_defaultStatus', 'm_status', 'm_tooltip', 'm_messageTitle',
   'm_message', 'm_icon', 'm_tempIcon', 'm_iconName', 'm_attentionIcon',
-  'm_tempAttentionIcon', 'm_attentionIconName', 'm_registered'; see the
-  section 'NAMESPACE'.
+  'm_tempAttentionIcon', 'm_attentionIconName', 'm_registered',
+  'm_ownMessageIDs'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,8 +124,8 @@ class QDBusTrayIcon(QPlatformSystemTrayIcon):
       'attention', 'menuChanged',
   )
 
-  #  A C++ QDBusTrayIcon Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QDBusTrayIcon Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDBusTrayIcon'
 
@@ -157,6 +158,7 @@ class QDBusTrayIcon(QPlatformSystemTrayIcon):
   m_tempAttentionIcon = Field()
   m_attentionIconName = Field()
   m_registered = Field()
+  m_ownMessageIDs = Field()
 
   #  Virtual Variables
 
@@ -353,6 +355,20 @@ class QDBusTrayIcon(QPlatformSystemTrayIcon):
     """
     #  reads the data member bool QDBusTrayIcon::m_registered
     return self.uglySide.call('ritual_get_13QDBusTrayIcon12m_registered')
+
+  @m_ownMessageIDs.GET
+  def _getM_ownMessageIDs(self) -> QSet['quint32']:
+    """
+    Reads Qt's data member 'QSet<uint> QDBusTrayIcon::m_ownMessageIDs' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDBusTrayIcon. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSet<uint> QDBusTrayIcon::m_ownMessageIDs
+    address = self.uglySide.call(
+        'ritual_get_13QDBusTrayIcon15m_ownMessageIDs',
+    )
+    return QSet['quint32']._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -865,6 +881,21 @@ class QDBusTrayIcon(QPlatformSystemTrayIcon):
       raise TypeException('m_registered', value, bool)
     #  writes the data member bool QDBusTrayIcon::m_registered
     self.uglySide.call('ritual_set_13QDBusTrayIcon12m_registered', value)
+
+  @m_ownMessageIDs.SET
+  def _setM_ownMessageIDs(self, value: QSet['quint32']) -> None:
+    """
+    Writes Qt's data member 'QSet<uint> QDBusTrayIcon::m_ownMessageIDs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet['quint32'](value)
+    if not isinstance(value, QSet['quint32']):
+      raise TypeException('m_ownMessageIDs', value, QSet['quint32'])
+    #  writes the data member QSet<uint> QDBusTrayIcon::m_ownMessageIDs
+    self.uglySide.call(
+        'ritual_set_13QDBusTrayIcon15m_ownMessageIDs', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

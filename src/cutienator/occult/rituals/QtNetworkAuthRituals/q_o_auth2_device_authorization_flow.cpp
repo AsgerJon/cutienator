@@ -29,45 +29,63 @@ typedef bool (*CuteQOAuth2DeviceAuthorizationFlowCall1)(const void *, QEvent *, 
 #endif  // !defined(QT_NO_HTTP)
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_HTTP)
-typedef void * (*CuteQOAuth2DeviceAuthorizationFlowCall2)(const void *, const QUrl *, const QByteArray *, int *);
+typedef const QUrl * (*CuteQOAuth2DeviceAuthorizationFlowCall2)(const void *, const QUrl *, const QMap<QString, QVariant> *, int *);
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-typedef void * (*CuteQOAuth2DeviceAuthorizationFlowCall3)(const void *, const QUrl *, QHttpMultiPart *, int *);
+typedef void * (*CuteQOAuth2DeviceAuthorizationFlowCall3)(const void *, const QUrl *, const QMap<QString, QVariant> *, int *);
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-typedef void * (*CuteQOAuth2DeviceAuthorizationFlowCall4)(const void *, const QUrl *, const QByteArray *, int *);
+typedef void * (*CuteQOAuth2DeviceAuthorizationFlowCall4)(const void *, const QUrl *, const QMap<QString, QVariant> *, int *);
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-typedef void * (*CuteQOAuth2DeviceAuthorizationFlowCall5)(const void *, const QUrl *, QHttpMultiPart *, int *);
+typedef void * (*CuteQOAuth2DeviceAuthorizationFlowCall5)(const void *, const QUrl *, const QMap<QString, QVariant> *, int *);
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall6)(const void *, QNetworkRequest *, const QByteArray *, const QByteArray *, int *);
+typedef void * (*CuteQOAuth2DeviceAuthorizationFlowCall6)(const void *, const QUrl *, const QByteArray *, int *);
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall7)(const void *, const QUrl *, const QMultiMap<QString, QVariant> *, int *);
+typedef void * (*CuteQOAuth2DeviceAuthorizationFlowCall7)(const void *, const QUrl *, QHttpMultiPart *, int *);
+#endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+typedef void * (*CuteQOAuth2DeviceAuthorizationFlowCall8)(const void *, const QUrl *, const QMap<QString, QVariant> *, int *);
+#endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+typedef void * (*CuteQOAuth2DeviceAuthorizationFlowCall9)(const void *, const QUrl *, const QByteArray *, int *);
+#endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+typedef void * (*CuteQOAuth2DeviceAuthorizationFlowCall10)(const void *, const QUrl *, QHttpMultiPart *, int *);
+#endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+typedef void * (*CuteQOAuth2DeviceAuthorizationFlowCall11)(const void *, const QUrl *, const QMap<QString, QVariant> *, int *);
+#endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall12)(const void *, QNetworkRequest *, const QByteArray *, const QByteArray *, int *);
+#endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall13)(const void *, const QUrl *, const QMultiMap<QString, QVariant> *, int *);
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQOAuth2DeviceAuthorizationFlowCall8)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQOAuth2DeviceAuthorizationFlowCall14)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall9)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall15)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall10)(const void *, QChildEvent *, int *);
+typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall16)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall11)(const void *, QEvent *, int *);
+typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall17)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall12)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall18)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall13)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQOAuth2DeviceAuthorizationFlowCall19)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQOAuth2DeviceAuthorizationFlow : public QOAuth2DeviceAuthorizationFlow {
 public:
   using QOAuth2DeviceAuthorizationFlow::QOAuth2DeviceAuthorizationFlow;
-  void *taken[14] = {};
+  void *taken[20] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_HTTP)
@@ -85,74 +103,110 @@ public:
 #endif  // !defined(QT_NO_HTTP)
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_HTTP)
-    if (!std::strcmp(key, "_ZN15QAbstractOAuth24postERK4QUrlRK10QByteArray")) {
+    if (!std::strcmp(key, "_ZN15QAbstractOAuth222createAuthenticatedUrlERK4QUrlRK4QMapI7QString8QVariantE")) {
       taken[2] = call;
       return true;
     }
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-    if (!std::strcmp(key, "_ZN15QAbstractOAuth24postERK4QUrlP14QHttpMultiPart")) {
+    if (!std::strcmp(key, "_ZN14QAbstractOAuth4headERK4QUrlRK4QMapI7QString8QVariantE")) {
       taken[3] = call;
       return true;
     }
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-    if (!std::strcmp(key, "_ZN15QAbstractOAuth23putERK4QUrlRK10QByteArray")) {
+    if (!std::strcmp(key, "_ZN14QAbstractOAuth3getERK4QUrlRK4QMapI7QString8QVariantE")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-    if (!std::strcmp(key, "_ZN15QAbstractOAuth23putERK4QUrlP14QHttpMultiPart")) {
+    if (!std::strcmp(key, "_ZN14QAbstractOAuth4postERK4QUrlRK4QMapI7QString8QVariantE")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-    if (!std::strcmp(key, "_ZN14QAbstractOAuth14prepareRequestEP15QNetworkRequestRK10QByteArrayS4_")) {
+    if (!std::strcmp(key, "_ZN15QAbstractOAuth24postERK4QUrlRK10QByteArray")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_HTTP)
-    if (!std::strcmp(key, "_ZN14QAbstractOAuth26resourceOwnerAuthorizationERK4QUrlRK9QMultiMapI7QString8QVariantE")) {
+    if (!std::strcmp(key, "_ZN15QAbstractOAuth24postERK4QUrlP14QHttpMultiPart")) {
       taken[7] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+    if (!std::strcmp(key, "_ZN14QAbstractOAuth3putERK4QUrlRK4QMapI7QString8QVariantE")) {
+      taken[8] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+    if (!std::strcmp(key, "_ZN15QAbstractOAuth23putERK4QUrlRK10QByteArray")) {
+      taken[9] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+    if (!std::strcmp(key, "_ZN15QAbstractOAuth23putERK4QUrlP14QHttpMultiPart")) {
+      taken[10] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+    if (!std::strcmp(key, "_ZN14QAbstractOAuth14deleteResourceERK4QUrlRK4QMapI7QString8QVariantE")) {
+      taken[11] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+    if (!std::strcmp(key, "_ZN14QAbstractOAuth14prepareRequestEP15QNetworkRequestRK10QByteArrayS4_")) {
+      taken[12] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_HTTP)
+#if !defined(QT_NO_HTTP)
+    if (!std::strcmp(key, "_ZN14QAbstractOAuth26resourceOwnerAuthorizationERK4QUrlRK9QMultiMapI7QString8QVariantE")) {
+      taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_HTTP)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[8] = call;
+      taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[9] = call;
+      taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[10] = call;
+      taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
-      taken[11] = call;
+      taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
-      taken[12] = call;
+      taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
-      taken[13] = call;
+      taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -163,10 +217,10 @@ public:
   //  void QOAuth2DeviceAuthorizationFlow::grant()
   void grant() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall0 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall0 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QOAuth2DeviceAuthorizationFlow::grant();
   }
@@ -177,10 +231,10 @@ public:
   //  bool QOAuth2DeviceAuthorizationFlow::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall1 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall1 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QOAuth2DeviceAuthorizationFlow::event(event);
   }
@@ -188,14 +242,78 @@ public:
 #endif  // !defined(QT_NO_QOBJECT)
 
 #if !defined(QT_NO_HTTP)
+  //  QUrl QAbstractOAuth2::createAuthenticatedUrl(const QUrl &url, const
+  //      QVariantMap &parameters)
+  QUrl createAuthenticatedUrl(
+      const QUrl &url,
+      const QVariantMap &parameters) override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall2 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall2>(taken[2]);
+      const QUrl * cuteGiven = cuteCall(this, &url, &parameters, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAbstractOAuth2::createAuthenticatedUrl(url, parameters);
+  }
+#endif  // !defined(QT_NO_HTTP)
+
+#if !defined(QT_NO_HTTP)
+  //  QNetworkReply *QAbstractOAuth2::head(const QUrl &url, const
+  //      QVariantMap &parameters)
+  QNetworkReply *head(
+      const QUrl &url,
+      const QVariantMap &parameters) override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall3 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, &url, &parameters, &cuteHandled);
+      if (cuteHandled) return static_cast<QNetworkReply *>(cuteGiven);
+    }
+    return QAbstractOAuth2::head(url, parameters);
+  }
+#endif  // !defined(QT_NO_HTTP)
+
+#if !defined(QT_NO_HTTP)
+  //  QNetworkReply *QAbstractOAuth2::get(const QUrl &url, const
+  //      QVariantMap &parameters)
+  QNetworkReply *get(
+      const QUrl &url,
+      const QVariantMap &parameters) override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall4 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, &url, &parameters, &cuteHandled);
+      if (cuteHandled) return static_cast<QNetworkReply *>(cuteGiven);
+    }
+    return QAbstractOAuth2::get(url, parameters);
+  }
+#endif  // !defined(QT_NO_HTTP)
+
+#if !defined(QT_NO_HTTP)
+  //  QNetworkReply *QAbstractOAuth2::post(const QUrl &url, const
+  //      QVariantMap &parameters)
+  QNetworkReply *post(
+      const QUrl &url,
+      const QVariantMap &parameters) override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall5 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &url, &parameters, &cuteHandled);
+      if (cuteHandled) return static_cast<QNetworkReply *>(cuteGiven);
+    }
+    return QAbstractOAuth2::post(url, parameters);
+  }
+#endif  // !defined(QT_NO_HTTP)
+
+#if !defined(QT_NO_HTTP)
   //  QNetworkReply *QAbstractOAuth2::post(const QUrl &url, const
   //      QByteArray &data)
   QNetworkReply *post(const QUrl &url, const QByteArray &data) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall2 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall2>(taken[2]);
-      void * given = call(this, &url, &data, &handled);
-      if (handled) return static_cast<QNetworkReply *>(given);
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall6 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall6>(taken[6]);
+      void * cuteGiven = cuteCall(this, &url, &data, &cuteHandled);
+      if (cuteHandled) return static_cast<QNetworkReply *>(cuteGiven);
     }
     return QAbstractOAuth2::post(url, data);
   }
@@ -205,13 +323,29 @@ public:
   //  QNetworkReply *QAbstractOAuth2::post(const QUrl &url, QHttpMultiPart
   //      *multiPart)
   QNetworkReply *post(const QUrl &url, QHttpMultiPart *multiPart) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall3 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall3>(taken[3]);
-      void * given = call(this, &url, multiPart, &handled);
-      if (handled) return static_cast<QNetworkReply *>(given);
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall7 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall7>(taken[7]);
+      void * cuteGiven = cuteCall(this, &url, multiPart, &cuteHandled);
+      if (cuteHandled) return static_cast<QNetworkReply *>(cuteGiven);
     }
     return QAbstractOAuth2::post(url, multiPart);
+  }
+#endif  // !defined(QT_NO_HTTP)
+
+#if !defined(QT_NO_HTTP)
+  //  QNetworkReply *QAbstractOAuth2::put(const QUrl &url, const
+  //      QVariantMap &parameters)
+  QNetworkReply *put(
+      const QUrl &url,
+      const QVariantMap &parameters) override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall8 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall8>(taken[8]);
+      void * cuteGiven = cuteCall(this, &url, &parameters, &cuteHandled);
+      if (cuteHandled) return static_cast<QNetworkReply *>(cuteGiven);
+    }
+    return QAbstractOAuth2::put(url, parameters);
   }
 #endif  // !defined(QT_NO_HTTP)
 
@@ -219,11 +353,11 @@ public:
   //  QNetworkReply *QAbstractOAuth2::put(const QUrl &url, const QByteArray
   //      &data)
   QNetworkReply *put(const QUrl &url, const QByteArray &data) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall4 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall4>(taken[4]);
-      void * given = call(this, &url, &data, &handled);
-      if (handled) return static_cast<QNetworkReply *>(given);
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall9 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall9>(taken[9]);
+      void * cuteGiven = cuteCall(this, &url, &data, &cuteHandled);
+      if (cuteHandled) return static_cast<QNetworkReply *>(cuteGiven);
     }
     return QAbstractOAuth2::put(url, data);
   }
@@ -233,13 +367,29 @@ public:
   //  QNetworkReply *QAbstractOAuth2::put(const QUrl &url, QHttpMultiPart
   //      *multiPart)
   QNetworkReply *put(const QUrl &url, QHttpMultiPart *multiPart) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall5 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall5>(taken[5]);
-      void * given = call(this, &url, multiPart, &handled);
-      if (handled) return static_cast<QNetworkReply *>(given);
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall10 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall10>(taken[10]);
+      void * cuteGiven = cuteCall(this, &url, multiPart, &cuteHandled);
+      if (cuteHandled) return static_cast<QNetworkReply *>(cuteGiven);
     }
     return QAbstractOAuth2::put(url, multiPart);
+  }
+#endif  // !defined(QT_NO_HTTP)
+
+#if !defined(QT_NO_HTTP)
+  //  QNetworkReply *QAbstractOAuth2::deleteResource(const QUrl &url, const
+  //      QVariantMap &parameters)
+  QNetworkReply *deleteResource(
+      const QUrl &url,
+      const QVariantMap &parameters) override {
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall11 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall11>(taken[11]);
+      void * cuteGiven = cuteCall(this, &url, &parameters, &cuteHandled);
+      if (cuteHandled) return static_cast<QNetworkReply *>(cuteGiven);
+    }
+    return QAbstractOAuth2::deleteResource(url, parameters);
   }
 #endif  // !defined(QT_NO_HTTP)
 
@@ -250,11 +400,11 @@ public:
       QNetworkRequest *request,
       const QByteArray &verb,
       const QByteArray &body) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall6 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall6>(taken[6]);
-      call(this, request, &verb, &body, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall12 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall12>(taken[12]);
+      cuteCall(this, request, &verb, &body, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractOAuth2::prepareRequest(request, verb, body);
   }
@@ -266,11 +416,11 @@ public:
   void resourceOwnerAuthorization(
       const QUrl &url,
       const QMultiMap<QString, QVariant> &parameters) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall7 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall7>(taken[7]);
-      call(this, &url, &parameters, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall13 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall13>(taken[13]);
+      cuteCall(this, &url, &parameters, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractOAuth::resourceOwnerAuthorization(url, parameters);
   }
@@ -279,11 +429,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall8 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall8>(taken[8]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall14 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -292,11 +442,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall9 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall15 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall15>(taken[15]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -305,11 +455,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall10 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall16 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall16>(taken[16]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -318,11 +468,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall11 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall17 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall17>(taken[17]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -331,11 +481,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall12 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall12>(taken[12]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall18 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall18>(taken[18]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -344,15 +494,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQOAuth2DeviceAuthorizationFlowCall13 call = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall13>(taken[13]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowCall19 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowCall19>(taken[19]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QOAuth2DeviceAuthorizationFlow::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QOAuth2DeviceAuthorizationFlow::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QOAuth2DeviceAuthorizationFlow::metaObject() const
@@ -575,6 +768,13 @@ bool ritual_take_QOAuth2DeviceAuthorizationFlow(
     const char *key,
     void *call) {
   return static_cast<CuteQOAuth2DeviceAuthorizationFlow *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QOAuth2DeviceAuthorizationFlow, for the
+//      extra method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QOAuth2DeviceAuthorizationFlow() {
+  return &QOAuth2DeviceAuthorizationFlow::staticMetaObject;
 }
 
 //  void QOAuth2DeviceAuthorizationFlow::grant()

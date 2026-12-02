@@ -73,6 +73,7 @@
     "ritual_take_QQuickWindowContainer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWindowContainer": ["address"],
     "ritual_own_ZN21QQuickWindowContainer10classBeginEv": [
       "nothing", "address"
     ],

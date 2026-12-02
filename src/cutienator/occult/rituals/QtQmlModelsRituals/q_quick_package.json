@@ -30,6 +30,7 @@
       "address", "address"
     ],
     "ritual_take_QQuickPackage": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickPackage": ["address"],
     "ritual_drop_QQuickPackage__QQmlListProperty_QObject": [
       "nothing", "address"
     ]

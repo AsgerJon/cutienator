@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/private/qrhimetal_p.h, Qt 6.12.0. Changes made here
 //  are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtGui/qtguiglobal.h>
 #include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(metal)
@@ -360,6 +362,50 @@ void ritual_set_15QMetalSwapChain1d(
     QMetalSwapChain *self,
     QMetalSwapChainData *value) {
   self->d = value;
+}
+
+#endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(metal)
+
+//  QSet<QMetalSwapChain *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QMetalSwapChain *> *ritual_qset_make_QMetalSwapChain_ptr() {
+  return new QSet<QMetalSwapChain *>();
+}
+
+//  void QSet<QMetalSwapChain *>::insert(const QMetalSwapChain * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QMetalSwapChain_ptr(
+    QSet<QMetalSwapChain *> *self,
+    QMetalSwapChain *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QMetalSwapChain *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QMetalSwapChain_ptr(
+    const QSet<QMetalSwapChain *> *self) {
+  return self->size();
+}
+
+//  const QMetalSwapChain * &QSet<QMetalSwapChain
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QMetalSwapChain *ritual_qset_at_QMetalSwapChain_ptr(
+    const QSet<QMetalSwapChain *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QMetalSwapChain *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QMetalSwapChain_ptr(QSet<QMetalSwapChain *> *self) {
+  delete self;
 }
 
 #endif  // QT_CONFIG(metal)

@@ -13,23 +13,39 @@
 //  A QQsbIODeviceCollection that Python can take functions over in. Every QQsbIODeviceCollection
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef const QQsbCollection::Entry * (*CuteQQsbIODeviceCollectionCall0)(const void *, const QByteArray *, const QQsbCollection::EntryDesc *, int *);
-typedef bool (*CuteQQsbIODeviceCollectionCall1)(const void *, const QQsbCollection::Entry *, QQsbCollection::EntryDesc *, int *);
+typedef const QSet<QQsbCollection::Entry> * (*CuteQQsbIODeviceCollectionCall0)(const void *, int *);
+typedef const QQsbCollection::Entry * (*CuteQQsbIODeviceCollectionCall1)(const void *, const QByteArray *, const QQsbCollection::EntryDesc *, int *);
+typedef bool (*CuteQQsbIODeviceCollectionCall2)(const void *, const QQsbCollection::Entry *, QQsbCollection::EntryDesc *, int *);
 class CuteQQsbIODeviceCollection : public QQsbIODeviceCollection {
 public:
   using QQsbIODeviceCollection::QQsbIODeviceCollection;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN14QQsbCollection8addEntryERK10QByteArrayRKNS_9EntryDescE")) {
+    if (!std::strcmp(key, "_ZNK14QQsbCollection16availableEntriesEv")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QQsbCollection12extractEntryENS_5EntryERNS_9EntryDescE")) {
+    if (!std::strcmp(key, "_ZN14QQsbCollection8addEntryERK10QByteArrayRKNS_9EntryDescE")) {
       taken[1] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZN14QQsbCollection12extractEntryENS_5EntryERNS_9EntryDescE")) {
+      taken[2] = call;
+      return true;
+    }
     return false;
+  }
+
+  //  EntryMap QQsbIODeviceCollection::availableEntries() const
+  QQsbCollection::EntryMap availableEntries() const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQsbIODeviceCollectionCall0 cuteCall = reinterpret_cast<CuteQQsbIODeviceCollectionCall0>(taken[0]);
+      const QSet<QQsbCollection::Entry> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QQsbIODeviceCollection::availableEntries();
   }
 
   //  Entry QQsbIODeviceCollection::addEntry(const QByteArray &key, const
@@ -37,11 +53,11 @@ public:
   QQsbCollection::Entry addEntry(
       const QByteArray &key,
       const QQsbCollection::EntryDesc &entryDesc) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQQsbIODeviceCollectionCall0 call = reinterpret_cast<CuteQQsbIODeviceCollectionCall0>(taken[0]);
-      const QQsbCollection::Entry * given = call(this, &key, &entryDesc, &handled);
-      if (handled && given) return *given;
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQQsbIODeviceCollectionCall1 cuteCall = reinterpret_cast<CuteQQsbIODeviceCollectionCall1>(taken[1]);
+      const QQsbCollection::Entry * cuteGiven = cuteCall(this, &key, &entryDesc, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQsbIODeviceCollection::addEntry(key, entryDesc);
   }
@@ -51,11 +67,11 @@ public:
   bool extractEntry(
       QQsbCollection::Entry entry,
       QQsbCollection::EntryDesc &entryDesc) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQQsbIODeviceCollectionCall1 call = reinterpret_cast<CuteQQsbIODeviceCollectionCall1>(taken[1]);
-      bool given = call(this, &entry, &entryDesc, &handled);
-      if (handled) return given;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQQsbIODeviceCollectionCall2 cuteCall = reinterpret_cast<CuteQQsbIODeviceCollectionCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &entry, &entryDesc, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQsbIODeviceCollection::extractEntry(entry, entryDesc);
   }
@@ -227,4 +243,16 @@ bool ritual_own_ZN22QQsbIODeviceCollection12extractEntryEN14QQsbCollection5Entry
     const QQsbCollection::Entry *entry,
     QQsbCollection::EntryDesc *entryDesc) {
   return self->QQsbIODeviceCollection::extractEntry(*entry, *entryDesc);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  EntryMap QQsbIODeviceCollection::availableEntries() const
+extern "C" Q_DECL_EXPORT
+QSet<QQsbCollection::Entry> *ritual_own_ZNK22QQsbIODeviceCollection16availableEntriesEv(
+    const QQsbIODeviceCollection *self) {
+  return new QSet<QQsbCollection::Entry>(
+      self->QQsbIODeviceCollection::availableEntries());
 }

@@ -33,6 +33,7 @@
     "ritual_take_QObjectCleanupHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QObjectCleanupHandler": ["address"],
     "ritual_get_21QObjectCleanupHandler14cleanupObjects": [
       "address", "address"
     ],

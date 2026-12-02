@@ -16,6 +16,7 @@
       "text", "chars", "chars", "int"
     ],
     "ritual_ZN16QQuickCheckLabelC1EP10QQuickItem": ["address", "address"],
-    "ritual_take_QQuickCheckLabel": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickCheckLabel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickCheckLabel": ["address"]
   }
 }

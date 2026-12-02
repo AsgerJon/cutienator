@@ -60,16 +60,17 @@ typedef bool (*CuteQTestFontEngineCall38)(const void *, const QTransform *, int 
 typedef int (*CuteQTestFontEngineCall39)(const void *, int *);
 typedef int (*CuteQTestFontEngineCall40)(const void *, int, int *);
 typedef void * (*CuteQTestFontEngineCall41)(const void *, int *);
-typedef QString * (*CuteQTestFontEngineCall42)(const void *, glyph_t, int *);
-typedef glyph_t (*CuteQTestFontEngineCall43)(const void *, const QLatin1String *, int *);
-typedef bool (*CuteQTestFontEngineCall44)(const void *, int *);
-typedef bool (*CuteQTestFontEngineCall45)(const void *, int, int *);
-typedef void (*CuteQTestFontEngineCall46)(const void *, int, int *);
-typedef void (*CuteQTestFontEngineCall47)(const void *, int *);
+typedef const QList<QFontVariableAxis> * (*CuteQTestFontEngineCall42)(const void *, int *);
+typedef QString * (*CuteQTestFontEngineCall43)(const void *, glyph_t, int *);
+typedef glyph_t (*CuteQTestFontEngineCall44)(const void *, const QLatin1String *, int *);
+typedef bool (*CuteQTestFontEngineCall45)(const void *, int *);
+typedef bool (*CuteQTestFontEngineCall46)(const void *, int, int *);
+typedef void (*CuteQTestFontEngineCall47)(const void *, int, int *);
+typedef void (*CuteQTestFontEngineCall48)(const void *, int *);
 class CuteQTestFontEngine : public QTestFontEngine {
 public:
   using QTestFontEngine::QTestFontEngine;
-  void *taken[48] = {};
+  void *taken[49] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QFontEngine10glyphIndexEj")) {
@@ -240,28 +241,32 @@ public:
       taken[41] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QFontEngine9glyphNameEj")) {
+    if (!std::strcmp(key, "_ZNK11QFontEngine12variableAxesEv")) {
       taken[42] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QFontEngine9findGlyphE13QLatin1String")) {
+    if (!std::strcmp(key, "_ZNK11QFontEngine9glyphNameEj")) {
       taken[43] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QFontEngine25hasUnreliableGlyphOutlineEv")) {
+    if (!std::strcmp(key, "_ZNK11QFontEngine9findGlyphE13QLatin1String")) {
       taken[44] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QFontEngine29expectsGammaCorrectedBlendingENS_11GlyphFormatE")) {
+    if (!std::strcmp(key, "_ZNK11QFontEngine25hasUnreliableGlyphOutlineEv")) {
       taken[45] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QFontEngine19setDefaultHintStyleENS_9HintStyleE")) {
+    if (!std::strcmp(key, "_ZNK11QFontEngine29expectsGammaCorrectedBlendingENS_11GlyphFormatE")) {
       taken[46] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QFontEngine23initializeHeightMetricsEv")) {
+    if (!std::strcmp(key, "_ZN11QFontEngine19setDefaultHintStyleENS_9HintStyleE")) {
       taken[47] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK11QFontEngine23initializeHeightMetricsEv")) {
+      taken[48] = call;
       return true;
     }
     return false;
@@ -270,10 +275,10 @@ public:
   //  glyph_t QFontEngineBox::glyphIndex(uint ucs4) const
   glyph_t glyphIndex(uint ucs4) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTestFontEngineCall0 call = reinterpret_cast<CuteQTestFontEngineCall0>(taken[0]);
-      glyph_t given = call(this, ucs4, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall0 cuteCall = reinterpret_cast<CuteQTestFontEngineCall0>(taken[0]);
+      glyph_t cuteGiven = cuteCall(this, ucs4, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontEngineBox::glyphIndex(ucs4);
   }
@@ -284,10 +289,10 @@ public:
       QGlyphLayout *a0,
       QFontEngine::ShaperFlags a1) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQTestFontEngineCall1 call = reinterpret_cast<CuteQTestFontEngineCall1>(taken[1]);
-      call(this, a0, static_cast<int>(a1.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall1 cuteCall = reinterpret_cast<CuteQTestFontEngineCall1>(taken[1]);
+      cuteCall(this, a0, static_cast<int>(a1.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QFontEngineBox::recalcAdvances(a0, a1);
   }
@@ -302,10 +307,10 @@ public:
       QPainterPath *path,
       QTextItem::RenderFlags flags) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQTestFontEngineCall2 call = reinterpret_cast<CuteQTestFontEngineCall2>(taken[2]);
-      call(this, x, y, &glyphs, path, static_cast<int>(flags.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall2 cuteCall = reinterpret_cast<CuteQTestFontEngineCall2>(taken[2]);
+      cuteCall(this, x, y, &glyphs, path, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QFontEngineBox::addOutlineToPath(x, y, glyphs, path, flags);
   }
@@ -314,10 +319,10 @@ public:
   //      &glyphs)
   glyph_metrics_t boundingBox(const QGlyphLayout &glyphs) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQTestFontEngineCall3 call = reinterpret_cast<CuteQTestFontEngineCall3>(taken[3]);
-      const glyph_metrics_t * given = call(this, &glyphs, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall3 cuteCall = reinterpret_cast<CuteQTestFontEngineCall3>(taken[3]);
+      const glyph_metrics_t * cuteGiven = cuteCall(this, &glyphs, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngineBox::boundingBox(glyphs);
   }
@@ -325,10 +330,10 @@ public:
   //  glyph_metrics_t QFontEngineBox::boundingBox(glyph_t glyph)
   glyph_metrics_t boundingBox(glyph_t glyph) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQTestFontEngineCall4 call = reinterpret_cast<CuteQTestFontEngineCall4>(taken[4]);
-      const glyph_metrics_t * given = call(this, glyph, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall4 cuteCall = reinterpret_cast<CuteQTestFontEngineCall4>(taken[4]);
+      const glyph_metrics_t * cuteGiven = cuteCall(this, glyph, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngineBox::boundingBox(glyph);
   }
@@ -336,10 +341,10 @@ public:
   //  QFontEngine *QFontEngineBox::cloneWithSize(qreal pixelSize) const
   QFontEngine *cloneWithSize(qreal pixelSize) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQTestFontEngineCall5 call = reinterpret_cast<CuteQTestFontEngineCall5>(taken[5]);
-      void * given = call(this, pixelSize, &handled);
-      if (handled) return static_cast<QFontEngine *>(given);
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall5 cuteCall = reinterpret_cast<CuteQTestFontEngineCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, pixelSize, &cuteHandled);
+      if (cuteHandled) return static_cast<QFontEngine *>(cuteGiven);
     }
     return QFontEngineBox::cloneWithSize(pixelSize);
   }
@@ -347,10 +352,10 @@ public:
   //  QFixed QFontEngineBox::emSquareSize() const
   QFixed emSquareSize() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQTestFontEngineCall6 call = reinterpret_cast<CuteQTestFontEngineCall6>(taken[6]);
-      const QFixed * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall6 cuteCall = reinterpret_cast<CuteQTestFontEngineCall6>(taken[6]);
+      const QFixed * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngineBox::emSquareSize();
   }
@@ -358,10 +363,10 @@ public:
   //  QFixed QFontEngineBox::ascent() const
   QFixed ascent() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQTestFontEngineCall7 call = reinterpret_cast<CuteQTestFontEngineCall7>(taken[7]);
-      const QFixed * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall7 cuteCall = reinterpret_cast<CuteQTestFontEngineCall7>(taken[7]);
+      const QFixed * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngineBox::ascent();
   }
@@ -369,10 +374,10 @@ public:
   //  QFixed QFontEngineBox::capHeight() const
   QFixed capHeight() const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQTestFontEngineCall8 call = reinterpret_cast<CuteQTestFontEngineCall8>(taken[8]);
-      const QFixed * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall8 cuteCall = reinterpret_cast<CuteQTestFontEngineCall8>(taken[8]);
+      const QFixed * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngineBox::capHeight();
   }
@@ -380,10 +385,10 @@ public:
   //  QFixed QFontEngineBox::descent() const
   QFixed descent() const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQTestFontEngineCall9 call = reinterpret_cast<CuteQTestFontEngineCall9>(taken[9]);
-      const QFixed * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall9 cuteCall = reinterpret_cast<CuteQTestFontEngineCall9>(taken[9]);
+      const QFixed * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngineBox::descent();
   }
@@ -391,10 +396,10 @@ public:
   //  QFixed QFontEngineBox::leading() const
   QFixed leading() const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQTestFontEngineCall10 call = reinterpret_cast<CuteQTestFontEngineCall10>(taken[10]);
-      const QFixed * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall10 cuteCall = reinterpret_cast<CuteQTestFontEngineCall10>(taken[10]);
+      const QFixed * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngineBox::leading();
   }
@@ -402,10 +407,10 @@ public:
   //  qreal QFontEngineBox::maxCharWidth() const
   qreal maxCharWidth() const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQTestFontEngineCall11 call = reinterpret_cast<CuteQTestFontEngineCall11>(taken[11]);
-      qreal given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall11 cuteCall = reinterpret_cast<CuteQTestFontEngineCall11>(taken[11]);
+      qreal cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontEngineBox::maxCharWidth();
   }
@@ -413,10 +418,10 @@ public:
   //  qreal QFontEngineBox::minLeftBearing() const
   qreal minLeftBearing() const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQTestFontEngineCall12 call = reinterpret_cast<CuteQTestFontEngineCall12>(taken[12]);
-      qreal given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall12 cuteCall = reinterpret_cast<CuteQTestFontEngineCall12>(taken[12]);
+      qreal cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontEngineBox::minLeftBearing();
   }
@@ -424,10 +429,10 @@ public:
   //  qreal QFontEngineBox::minRightBearing() const
   qreal minRightBearing() const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQTestFontEngineCall13 call = reinterpret_cast<CuteQTestFontEngineCall13>(taken[13]);
-      qreal given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall13 cuteCall = reinterpret_cast<CuteQTestFontEngineCall13>(taken[13]);
+      qreal cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontEngineBox::minRightBearing();
   }
@@ -435,10 +440,10 @@ public:
   //  QImage QFontEngineBox::alphaMapForGlyph(glyph_t a0)
   QImage alphaMapForGlyph(glyph_t a0) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQTestFontEngineCall14 call = reinterpret_cast<CuteQTestFontEngineCall14>(taken[14]);
-      const QImage * given = call(this, a0, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall14 cuteCall = reinterpret_cast<CuteQTestFontEngineCall14>(taken[14]);
+      const QImage * cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngineBox::alphaMapForGlyph(a0);
   }
@@ -446,10 +451,10 @@ public:
   //  bool QFontEngineBox::canRender(const QChar *string, int len) const
   bool canRender(const QChar *string, int len) const override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQTestFontEngineCall15 call = reinterpret_cast<CuteQTestFontEngineCall15>(taken[15]);
-      bool given = call(this, string, len, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall15 cuteCall = reinterpret_cast<CuteQTestFontEngineCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, string, len, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontEngineBox::canRender(string, len);
   }
@@ -457,10 +462,10 @@ public:
   //  Properties QFontEngine::properties() const
   QFontEngine::Properties properties() const override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQTestFontEngineCall16 call = reinterpret_cast<CuteQTestFontEngineCall16>(taken[16]);
-      const QFontEngine::Properties * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall16 cuteCall = reinterpret_cast<CuteQTestFontEngineCall16>(taken[16]);
+      const QFontEngine::Properties * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngine::properties();
   }
@@ -472,10 +477,10 @@ public:
       QPainterPath *path,
       glyph_metrics_t *metrics) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQTestFontEngineCall17 call = reinterpret_cast<CuteQTestFontEngineCall17>(taken[17]);
-      call(this, glyph, path, metrics, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall17 cuteCall = reinterpret_cast<CuteQTestFontEngineCall17>(taken[17]);
+      cuteCall(this, glyph, path, metrics, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFontEngine::getUnscaledGlyph(glyph, path, metrics);
   }
@@ -483,10 +488,10 @@ public:
   //  FaceId QFontEngine::faceId() const
   QFontEngine::FaceId faceId() const override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQTestFontEngineCall18 call = reinterpret_cast<CuteQTestFontEngineCall18>(taken[18]);
-      const QFontEngine::FaceId * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall18 cuteCall = reinterpret_cast<CuteQTestFontEngineCall18>(taken[18]);
+      const QFontEngine::FaceId * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngine::faceId();
   }
@@ -494,10 +499,10 @@ public:
   //  int QFontEngine::synthesized() const
   int synthesized() const override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQTestFontEngineCall19 call = reinterpret_cast<CuteQTestFontEngineCall19>(taken[19]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall19 cuteCall = reinterpret_cast<CuteQTestFontEngineCall19>(taken[19]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontEngine::synthesized();
   }
@@ -505,10 +510,10 @@ public:
   //  bool QFontEngine::supportsHorizontalSubPixelPositions() const
   bool supportsHorizontalSubPixelPositions() const override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQTestFontEngineCall20 call = reinterpret_cast<CuteQTestFontEngineCall20>(taken[20]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall20 cuteCall = reinterpret_cast<CuteQTestFontEngineCall20>(taken[20]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontEngine::supportsHorizontalSubPixelPositions();
   }
@@ -516,10 +521,10 @@ public:
   //  bool QFontEngine::supportsVerticalSubPixelPositions() const
   bool supportsVerticalSubPixelPositions() const override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQTestFontEngineCall21 call = reinterpret_cast<CuteQTestFontEngineCall21>(taken[21]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall21 cuteCall = reinterpret_cast<CuteQTestFontEngineCall21>(taken[21]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontEngine::supportsVerticalSubPixelPositions();
   }
@@ -529,10 +534,10 @@ public:
   QFixedPoint subPixelPositionFor(
       const QFixedPoint &position) const override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQTestFontEngineCall22 call = reinterpret_cast<CuteQTestFontEngineCall22>(taken[22]);
-      const QFixedPoint * given = call(this, &position, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall22 cuteCall = reinterpret_cast<CuteQTestFontEngineCall22>(taken[22]);
+      const QFixedPoint * cuteGiven = cuteCall(this, &position, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngine::subPixelPositionFor(position);
   }
@@ -542,10 +547,10 @@ public:
       QGlyphLayout *a0,
       QFontEngine::ShaperFlags a1) const override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQTestFontEngineCall23 call = reinterpret_cast<CuteQTestFontEngineCall23>(taken[23]);
-      call(this, a0, static_cast<int>(a1.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall23 cuteCall = reinterpret_cast<CuteQTestFontEngineCall23>(taken[23]);
+      cuteCall(this, a0, static_cast<int>(a1.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QFontEngine::doKerning(a0, a1);
   }
@@ -556,10 +561,10 @@ public:
       glyph_t glyph,
       const QFixedPoint &subPixelPosition) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQTestFontEngineCall24 call = reinterpret_cast<CuteQTestFontEngineCall24>(taken[24]);
-      const QImage * given = call(this, glyph, &subPixelPosition, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall24 cuteCall = reinterpret_cast<CuteQTestFontEngineCall24>(taken[24]);
+      const QImage * cuteGiven = cuteCall(this, glyph, &subPixelPosition, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngine::alphaMapForGlyph(glyph, subPixelPosition);
   }
@@ -567,10 +572,10 @@ public:
   //  QImage QFontEngine::alphaMapForGlyph(glyph_t a0, const QTransform &t)
   QImage alphaMapForGlyph(glyph_t a0, const QTransform &t) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQTestFontEngineCall25 call = reinterpret_cast<CuteQTestFontEngineCall25>(taken[25]);
-      const QImage * given = call(this, a0, &t, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall25 cuteCall = reinterpret_cast<CuteQTestFontEngineCall25>(taken[25]);
+      const QImage * cuteGiven = cuteCall(this, a0, &t, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngine::alphaMapForGlyph(a0, t);
   }
@@ -582,10 +587,10 @@ public:
       const QFixedPoint &subPixelPosition,
       const QTransform &t) override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQTestFontEngineCall26 call = reinterpret_cast<CuteQTestFontEngineCall26>(taken[26]);
-      const QImage * given = call(this, a0, &subPixelPosition, &t, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall26 cuteCall = reinterpret_cast<CuteQTestFontEngineCall26>(taken[26]);
+      const QImage * cuteGiven = cuteCall(this, a0, &subPixelPosition, &t, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngine::alphaMapForGlyph(a0, subPixelPosition, t);
   }
@@ -597,10 +602,10 @@ public:
       const QFixedPoint &subPixelPosition,
       const QTransform &t) override {
     if (taken[27]) {
-      int handled = 0;
-      CuteQTestFontEngineCall27 call = reinterpret_cast<CuteQTestFontEngineCall27>(taken[27]);
-      const QImage * given = call(this, a0, &subPixelPosition, &t, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall27 cuteCall = reinterpret_cast<CuteQTestFontEngineCall27>(taken[27]);
+      const QImage * cuteGiven = cuteCall(this, a0, &subPixelPosition, &t, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngine::alphaRGBMapForGlyph(a0, subPixelPosition, t);
   }
@@ -613,10 +618,10 @@ public:
       const QTransform &t,
       const QColor &color) override {
     if (taken[28]) {
-      int handled = 0;
-      CuteQTestFontEngineCall28 call = reinterpret_cast<CuteQTestFontEngineCall28>(taken[28]);
-      const QImage * given = call(this, a0, &subPixelPosition, &t, &color, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall28 cuteCall = reinterpret_cast<CuteQTestFontEngineCall28>(taken[28]);
+      const QImage * cuteGiven = cuteCall(this, a0, &subPixelPosition, &t, &color, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngine::bitmapForGlyph(a0, subPixelPosition, t, color);
   }
@@ -629,10 +634,10 @@ public:
       QFontEngine::GlyphFormat neededFormat,
       const QTransform &t) override {
     if (taken[29]) {
-      int handled = 0;
-      CuteQTestFontEngineCall29 call = reinterpret_cast<CuteQTestFontEngineCall29>(taken[29]);
-      void * given = call(this, glyph, &subPixelPosition, static_cast<int>(neededFormat), &t, &handled);
-      if (handled) return static_cast<QFontEngine::Glyph *>(given);
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall29 cuteCall = reinterpret_cast<CuteQTestFontEngineCall29>(taken[29]);
+      void * cuteGiven = cuteCall(this, glyph, &subPixelPosition, static_cast<int>(neededFormat), &t, &cuteHandled);
+      if (cuteHandled) return static_cast<QFontEngine::Glyph *>(cuteGiven);
     }
     return QFontEngine::glyphData(glyph, subPixelPosition, neededFormat, t);
   }
@@ -640,10 +645,10 @@ public:
   //  bool QFontEngine::hasInternalCaching() const
   bool hasInternalCaching() const override {
     if (taken[30]) {
-      int handled = 0;
-      CuteQTestFontEngineCall30 call = reinterpret_cast<CuteQTestFontEngineCall30>(taken[30]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall30 cuteCall = reinterpret_cast<CuteQTestFontEngineCall30>(taken[30]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontEngine::hasInternalCaching();
   }
@@ -656,10 +661,10 @@ public:
       const QTransform &matrix,
       QFontEngine::GlyphFormat a3) override {
     if (taken[31]) {
-      int handled = 0;
-      CuteQTestFontEngineCall31 call = reinterpret_cast<CuteQTestFontEngineCall31>(taken[31]);
-      const glyph_metrics_t * given = call(this, glyph, &a1, &matrix, static_cast<int>(a3), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall31 cuteCall = reinterpret_cast<CuteQTestFontEngineCall31>(taken[31]);
+      const glyph_metrics_t * cuteGiven = cuteCall(this, glyph, &a1, &matrix, static_cast<int>(a3), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngine::alphaMapBoundingBox(glyph, a1, matrix, a3);
   }
@@ -667,10 +672,10 @@ public:
   //  void QFontEngine::removeGlyphFromCache(glyph_t a0)
   void removeGlyphFromCache(glyph_t a0) override {
     if (taken[32]) {
-      int handled = 0;
-      CuteQTestFontEngineCall32 call = reinterpret_cast<CuteQTestFontEngineCall32>(taken[32]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall32 cuteCall = reinterpret_cast<CuteQTestFontEngineCall32>(taken[32]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFontEngine::removeGlyphFromCache(a0);
   }
@@ -681,10 +686,10 @@ public:
       glyph_t glyph,
       const QTransform &matrix) override {
     if (taken[33]) {
-      int handled = 0;
-      CuteQTestFontEngineCall33 call = reinterpret_cast<CuteQTestFontEngineCall33>(taken[33]);
-      const glyph_metrics_t * given = call(this, glyph, &matrix, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall33 cuteCall = reinterpret_cast<CuteQTestFontEngineCall33>(taken[33]);
+      const glyph_metrics_t * cuteGiven = cuteCall(this, glyph, &matrix, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngine::boundingBox(glyph, matrix);
   }
@@ -692,10 +697,10 @@ public:
   //  QFixed QFontEngine::xHeight() const
   QFixed xHeight() const override {
     if (taken[34]) {
-      int handled = 0;
-      CuteQTestFontEngineCall34 call = reinterpret_cast<CuteQTestFontEngineCall34>(taken[34]);
-      const QFixed * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall34 cuteCall = reinterpret_cast<CuteQTestFontEngineCall34>(taken[34]);
+      const QFixed * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngine::xHeight();
   }
@@ -703,10 +708,10 @@ public:
   //  QFixed QFontEngine::averageCharWidth() const
   QFixed averageCharWidth() const override {
     if (taken[35]) {
-      int handled = 0;
-      CuteQTestFontEngineCall35 call = reinterpret_cast<CuteQTestFontEngineCall35>(taken[35]);
-      const QFixed * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall35 cuteCall = reinterpret_cast<CuteQTestFontEngineCall35>(taken[35]);
+      const QFixed * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngine::averageCharWidth();
   }
@@ -714,10 +719,10 @@ public:
   //  QFixed QFontEngine::lineThickness() const
   QFixed lineThickness() const override {
     if (taken[36]) {
-      int handled = 0;
-      CuteQTestFontEngineCall36 call = reinterpret_cast<CuteQTestFontEngineCall36>(taken[36]);
-      const QFixed * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall36 cuteCall = reinterpret_cast<CuteQTestFontEngineCall36>(taken[36]);
+      const QFixed * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngine::lineThickness();
   }
@@ -725,10 +730,10 @@ public:
   //  QFixed QFontEngine::underlinePosition() const
   QFixed underlinePosition() const override {
     if (taken[37]) {
-      int handled = 0;
-      CuteQTestFontEngineCall37 call = reinterpret_cast<CuteQTestFontEngineCall37>(taken[37]);
-      const QFixed * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall37 cuteCall = reinterpret_cast<CuteQTestFontEngineCall37>(taken[37]);
+      const QFixed * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontEngine::underlinePosition();
   }
@@ -737,10 +742,10 @@ public:
   //      const
   bool supportsTransformation(const QTransform &transform) const override {
     if (taken[38]) {
-      int handled = 0;
-      CuteQTestFontEngineCall38 call = reinterpret_cast<CuteQTestFontEngineCall38>(taken[38]);
-      bool given = call(this, &transform, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall38 cuteCall = reinterpret_cast<CuteQTestFontEngineCall38>(taken[38]);
+      bool cuteGiven = cuteCall(this, &transform, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontEngine::supportsTransformation(transform);
   }
@@ -748,10 +753,10 @@ public:
   //  int QFontEngine::glyphCount() const
   int glyphCount() const override {
     if (taken[39]) {
-      int handled = 0;
-      CuteQTestFontEngineCall39 call = reinterpret_cast<CuteQTestFontEngineCall39>(taken[39]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall39 cuteCall = reinterpret_cast<CuteQTestFontEngineCall39>(taken[39]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontEngine::glyphCount();
   }
@@ -759,10 +764,10 @@ public:
   //  int QFontEngine::glyphMargin(GlyphFormat format)
   int glyphMargin(QFontEngine::GlyphFormat format) override {
     if (taken[40]) {
-      int handled = 0;
-      CuteQTestFontEngineCall40 call = reinterpret_cast<CuteQTestFontEngineCall40>(taken[40]);
-      int given = call(this, static_cast<int>(format), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall40 cuteCall = reinterpret_cast<CuteQTestFontEngineCall40>(taken[40]);
+      int cuteGiven = cuteCall(this, static_cast<int>(format), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontEngine::glyphMargin(format);
   }
@@ -770,24 +775,35 @@ public:
   //  Qt::HANDLE QFontEngine::handle() const
   Qt::HANDLE handle() const override {
     if (taken[41]) {
-      int handled = 0;
-      CuteQTestFontEngineCall41 call = reinterpret_cast<CuteQTestFontEngineCall41>(taken[41]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<Qt::HANDLE>(given);
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall41 cuteCall = reinterpret_cast<CuteQTestFontEngineCall41>(taken[41]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt::HANDLE>(cuteGiven);
     }
     return QFontEngine::handle();
   }
 
+  //  QList<QFontVariableAxis> QFontEngine::variableAxes() const
+  QList<QFontVariableAxis> variableAxes() const override {
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall42 cuteCall = reinterpret_cast<CuteQTestFontEngineCall42>(taken[42]);
+      const QList<QFontVariableAxis> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QFontEngine::variableAxes();
+  }
+
   //  QString QFontEngine::glyphName(glyph_t index) const
   QString glyphName(glyph_t index) const override {
-    if (taken[42]) {
-      int handled = 0;
-      CuteQTestFontEngineCall42 call = reinterpret_cast<CuteQTestFontEngineCall42>(taken[42]);
-      QString * given = call(this, index, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall43 cuteCall = reinterpret_cast<CuteQTestFontEngineCall43>(taken[43]);
+      QString * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QFontEngine::glyphName(index);
@@ -795,22 +811,22 @@ public:
 
   //  glyph_t QFontEngine::findGlyph(QLatin1StringView name) const
   glyph_t findGlyph(QLatin1StringView name) const override {
-    if (taken[43]) {
-      int handled = 0;
-      CuteQTestFontEngineCall43 call = reinterpret_cast<CuteQTestFontEngineCall43>(taken[43]);
-      glyph_t given = call(this, &name, &handled);
-      if (handled) return given;
+    if (taken[44]) {
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall44 cuteCall = reinterpret_cast<CuteQTestFontEngineCall44>(taken[44]);
+      glyph_t cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontEngine::findGlyph(name);
   }
 
   //  bool QFontEngine::hasUnreliableGlyphOutline() const
   bool hasUnreliableGlyphOutline() const override {
-    if (taken[44]) {
-      int handled = 0;
-      CuteQTestFontEngineCall44 call = reinterpret_cast<CuteQTestFontEngineCall44>(taken[44]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[45]) {
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall45 cuteCall = reinterpret_cast<CuteQTestFontEngineCall45>(taken[45]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontEngine::hasUnreliableGlyphOutline();
   }
@@ -820,33 +836,33 @@ public:
   //      at format) const
   bool expectsGammaCorrectedBlending(
       QFontEngine::GlyphFormat format) const override {
-    if (taken[45]) {
-      int handled = 0;
-      CuteQTestFontEngineCall45 call = reinterpret_cast<CuteQTestFontEngineCall45>(taken[45]);
-      bool given = call(this, static_cast<int>(format), &handled);
-      if (handled) return given;
+    if (taken[46]) {
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall46 cuteCall = reinterpret_cast<CuteQTestFontEngineCall46>(taken[46]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(format), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontEngine::expectsGammaCorrectedBlending(format);
   }
 
   //  void QFontEngine::setDefaultHintStyle(HintStyle a0)
   void setDefaultHintStyle(QFontEngine::HintStyle a0) override {
-    if (taken[46]) {
-      int handled = 0;
-      CuteQTestFontEngineCall46 call = reinterpret_cast<CuteQTestFontEngineCall46>(taken[46]);
-      call(this, static_cast<int>(a0), &handled);
-      if (handled) return;
+    if (taken[47]) {
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall47 cuteCall = reinterpret_cast<CuteQTestFontEngineCall47>(taken[47]);
+      cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return;
     }
     QFontEngine::setDefaultHintStyle(a0);
   }
 
   //  void QFontEngine::initializeHeightMetrics() const
   void initializeHeightMetrics() const override {
-    if (taken[47]) {
-      int handled = 0;
-      CuteQTestFontEngineCall47 call = reinterpret_cast<CuteQTestFontEngineCall47>(taken[47]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[48]) {
+      int cuteHandled = 0;
+      CuteQTestFontEngineCall48 cuteCall = reinterpret_cast<CuteQTestFontEngineCall48>(taken[48]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFontEngine::initializeHeightMetrics();
   }

@@ -53,6 +53,9 @@
     ],
     "ritual_ZNK8Qt3DCore6QScene20entitiesForComponentENS_7QNodeIdE": [
       "address", "address", "address"
+    ],
+    "ritual_own_ZNK8Qt3DCore6QScene11lookupNodesERK5QListINS_7QNodeIdEE": [
+      "address", "address", "address"
     ]
   }
 }

@@ -71,6 +71,7 @@
     ],
     "ritual_ZN7QThread19currentThreadIdImplEv": ["address"],
     "ritual_take_QThread": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QThread": ["address"],
     "ritual_own_ZN7QThread5eventEP6QEvent": ["bool", "address", "address"],
     "ritual_own_ZN7QThread3runEv": ["nothing", "address"]
   }

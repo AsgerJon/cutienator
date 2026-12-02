@@ -187,6 +187,15 @@
     ],
     "ritual_set_19QCommonListViewBase18batchSavedDeltaSeg": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN19QCommonListViewBaseC1EP9QListViewP16QListViewPrivate": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZNK19QCommonListViewBase23horizontalScrollToValueEiN17QAbstractItemView10ScrollHintEbbRK5QRectS4_": [
+      "int", "address", "int", "int", "bool", "bool", "address", "address"
+    ],
+    "ritual_own_ZNK19QCommonListViewBase21verticalScrollToValueEiN17QAbstractItemView10ScrollHintEbbRK5QRectS4_": [
+      "int", "address", "int", "int", "bool", "bool", "address", "address"
     ]
   }
 }

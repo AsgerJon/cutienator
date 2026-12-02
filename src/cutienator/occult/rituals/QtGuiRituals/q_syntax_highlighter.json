@@ -58,6 +58,7 @@
       "address", "address"
     ],
     "ritual_ZNK18QSyntaxHighlighter12currentBlockEv": ["address", "address"],
-    "ritual_take_QSyntaxHighlighter": ["bool", "address", "chars", "address"]
+    "ritual_take_QSyntaxHighlighter": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSyntaxHighlighter": ["address"]
   }
 }

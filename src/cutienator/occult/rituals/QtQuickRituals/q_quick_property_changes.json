@@ -80,6 +80,8 @@
     ],
     "ritual_take_QQuickPropertyChanges": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickPropertyChanges": ["address"],
+    "ritual_own_ZN21QQuickPropertyChanges7actionsEv": ["address", "address"]
   }
 }

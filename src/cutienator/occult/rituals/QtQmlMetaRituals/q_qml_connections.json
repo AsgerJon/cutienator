@@ -48,6 +48,7 @@
     ],
     "ritual_cast_QQmlConnections_QQmlParserStatus": ["address", "address"],
     "ritual_take_QQmlConnections": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlConnections": ["address"],
     "ritual_own_ZN15QQmlConnections10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN15QQmlConnections17componentCompleteEv": [
       "nothing", "address"

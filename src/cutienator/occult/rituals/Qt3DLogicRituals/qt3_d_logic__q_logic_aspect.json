@@ -35,6 +35,7 @@
     "ritual_take_Qt3DLogic_QLogicAspect": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DLogic_QLogicAspect": ["address"],
     "ritual_own_ZN9Qt3DLogic12QLogicAspect12onRegisteredEv": [
       "nothing", "address"
     ],

@@ -45,6 +45,7 @@
     "ritual_ZN9QCheckBox6d_funcEv": ["address", "address"],
     "ritual_ZNK9QCheckBox6d_funcEv": ["address", "address"],
     "ritual_take_QCheckBox": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCheckBox": ["address"],
     "ritual_own_ZNK9QCheckBox8sizeHintEv": ["address", "address"],
     "ritual_own_ZNK9QCheckBox15minimumSizeHintEv": ["address", "address"],
     "ritual_own_ZN9QCheckBox5eventEP6QEvent": ["bool", "address", "address"],

@@ -58,6 +58,7 @@
     "ritual_take_QScxmlNullDataModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QScxmlNullDataModel": ["address"],
     "ritual_own_ZN19QScxmlNullDataModel13setScxmlEventERK11QScxmlEvent": [
       "nothing", "address", "address"
     ],
@@ -69,6 +70,9 @@
     ],
     "ritual_own_ZN19QScxmlNullDataModel16setScxmlPropertyERK7QStringRK8QVariantS2_": [
       "bool", "address", "text", "address", "text"
+    ],
+    "ritual_own_ZN19QScxmlNullDataModel5setupERK4QMapI7QString8QVariantE": [
+      "bool", "address", "address"
     ]
   }
 }

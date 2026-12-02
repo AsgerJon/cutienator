@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QQmlDebugConnector
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QIODevice, QMetaObject
 else:
@@ -47,9 +47,8 @@ class QQmlDebugServer(QQmlDebugConnector):
   -----------
 
   Every function of Qt's QQmlDebugServer that has a ritual and that Python
-  can call so far, 3 names in all: 'metaObject', 'tr', 'setDevice'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  can call so far, 3 names in all: 'metaObject', 'tr', 'setDevice'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +63,7 @@ class QQmlDebugServer(QQmlDebugConnector):
   What has no ritual
   ------------------
 
-  3 of the 9 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 9 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -82,9 +79,6 @@ class QQmlDebugServer(QQmlDebugConnector):
   - Qt tells when it has removed the C++ QQmlDebugServer. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlDebugServer that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,8 +136,8 @@ class QQmlDebugServer(QQmlDebugConnector):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlDebugServer'
 
-  #  A C++ QQmlDebugServer Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QQmlDebugServer Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlDebugServer'
 
@@ -227,18 +221,19 @@ class QQmlDebugServer(QQmlDebugConnector):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QQmlDebugServer::QQmlDebugServer()': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QQmlDebugServer::QQmlDebugServer()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldebugserver.html#QQmlDebugServer
     """
-    raise NotImplementedError(
-        "'QQmlDebugServer.__init__' has no cute function yet. Qt's "
-        "'QQmlDebugServer::QQmlDebugServer()': the class is abstract, so "
-        "C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+    #  QQmlDebugServer::QQmlDebugServer()
+    self._noteCreation(QQmlDebugServer, lambda: Rituals.call(
+        'ritual_ZN15QQmlDebugServerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

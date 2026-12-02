@@ -21,20 +21,23 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
+from ..QtWidgets import QGraphicsItem
 from . import ChartItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QRectF
   from ..QtGui import QPainter
   from ..QtWidgets import QStyleOptionGraphicsItem, QWidget
-  from . import BarAnimation, ChartAnimation, QAbstractSeries, QBarSet
+  from . import BarAnimation, ChartAnimation, QAbstractBarSeries
+  from . import QAbstractSeries, QBarSet
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   BarAnimation = WAIT['BarAnimation']
+  QAbstractBarSeries = WAIT['QAbstractBarSeries']
   QAbstractSeries = WAIT['QtCharts:QAbstractSeries']
   QBarSet = WAIT['QtCharts:QBarSet']
   QPainter = WAIT['QPainter']
@@ -70,13 +73,13 @@ class AbstractBarChartItem(ChartItem):
   'handleBarValueRemove', 'handleSeriesAdded', 'handleSeriesRemoved',
   'positionLabelsVertical', 'createLabelItems', 'handleSetStructureChange',
   'generateLabelText', 'updateBarItems', 'markLabelsDirty',
-  'calculateSeriesPositionAdjustmentAndWidth'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's AbstractBarChartItem that Python can read are attributes,
-  13 in all: 'm_rect', 'm_layout', 'm_animation', 'm_series',
-  'm_firstCategory', 'm_lastCategory', 'm_categoryCount', 'm_oldSize',
-  'm_labelItemsMissing', 'm_orientation', 'm_resetAnimation',
-  'm_seriesPosAdjustment', 'm_seriesWidth'; see the section 'NAMESPACE'.
+  'calculateSeriesPositionAdjustmentAndWidth'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's AbstractBarChartItem that
+  Python can read are attributes, 13 in all: 'm_rect', 'm_layout',
+  'm_animation', 'm_series', 'm_firstCategory', 'm_lastCategory',
+  'm_categoryCount', 'm_oldSize', 'm_labelItemsMissing', 'm_orientation',
+  'm_resetAnimation', 'm_seriesPosAdjustment', 'm_seriesWidth'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,9 +94,7 @@ class AbstractBarChartItem(ChartItem):
   What has no ritual
   ------------------
 
-  3 of the 40 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 40 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -109,9 +110,6 @@ class AbstractBarChartItem(ChartItem):
   - Qt tells when it has removed the C++ AbstractBarChartItem. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's AbstractBarChartItem that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,29 +167,27 @@ class AbstractBarChartItem(ChartItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'AbstractBarChartItem'
 
-  #  A C++ AbstractBarChartItem Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  What C++ makes a AbstractBarChartItem of, unasked, where a
+  #  AbstractBarChartItem is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  AbstractBarChartItem is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractBarSeries',)
+
+  #  A C++ AbstractBarChartItem Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_AbstractBarChartItem'
-
-  #  The functions Qt calls itself that AbstractBarChartItem is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'calculateLayout': (
-          'QList<QRectF> AbstractBarChartItem::calculateLayout()',
-      ),
-      'applyLayout': (
-          'void AbstractBarChartItem::applyLayout(const QList<QRectF> &)',
-      ),
-  }
 
   #  The functions Qt calls itself that AbstractBarChartItem is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'calculateLayout': (
+          ('_ZN20AbstractBarChartItem15calculateLayoutEv',
+           ('address', 'list', 'QList|QtCore:QRectF'),
+           ()),
+      ),
       'initializeLayout': (
           ('_ZN20AbstractBarChartItem16initializeLayoutEiiib',
            ('nothing', 'nothing', ''),
@@ -200,6 +196,13 @@ class AbstractBarChartItem(ChartItem):
                ('int', 'number', ''),
                ('int', 'number', ''),
                ('bool', 'number', ''),
+           )),
+      ),
+      'applyLayout': (
+          ('_ZN20AbstractBarChartItem11applyLayoutERK5QListI6QRectFE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtCore:QRectF'),
            )),
       ),
       'setAnimation': (
@@ -750,20 +753,43 @@ class AbstractBarChartItem(ChartItem):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QAbstractBarSeries)
+  @overload(NoneType)
+  @overload(QAbstractBarSeries, QGraphicsItem)
+  @overload(QAbstractBarSeries, NoneType)
+  @overload(NoneType, QGraphicsItem)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      series: Optional[QAbstractBarSeries],
+      item: Optional[QGraphicsItem] = None,
+  ) -> None:
     """
-    Qt's 'AbstractBarChartItem::AbstractBarChartItem(QAbstractBarSeries
-    *series, QGraphicsItem *item)': the class is abstract, so C++ cannot make
-    one, and the C++ class of ours does not fill in every function it leaves
-    open.
+    Notes what was given, for Qt's
+    'AbstractBarChartItem::AbstractBarChartItem(QAbstractBarSeries *series,
+    QGraphicsItem *item)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/abstractbarchartitem.html#AbstractBarChartItem
+
+    Parameters
+    ----------
+
+    series : Optional[QAbstractBarSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    item : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'AbstractBarChartItem.__init__' has no cute function yet. Qt's "
-        "'AbstractBarChartItem::AbstractBarChartItem(QAbstractBarSeries "
-        "*series, QGraphicsItem *item)': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  AbstractBarChartItem::AbstractBarChartItem(QAbstractBarSeries *series,
+    #      QGraphicsItem *item)
+    self._noteCreation(AbstractBarChartItem, lambda: Rituals.call(
+        'ritual_ZN20AbstractBarChartItemC1EP18QAbstractBarSeriesP13QGraphic'
+        'sItem',
+        self._addressOf(series), self._addressOf(item, 'QGraphicsItem'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -835,9 +861,13 @@ class AbstractBarChartItem(ChartItem):
         self._addressOf(widget),
     )
 
+  @abstract
   def calculateLayout(self) -> QList[QRectF]:
     """
-    Calls Qt's 'QList<QRectF> AbstractBarChartItem::calculateLayout()'.
+    Qt's 'QList<QRectF> AbstractBarChartItem::calculateLayout()', an abstract
+    method: a class built on AbstractBarChartItem writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstractbarchartitem.html#calculateLayout
@@ -848,12 +878,6 @@ class AbstractBarChartItem(ChartItem):
     QList[QRectF]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QRectF> AbstractBarChartItem::calculateLayout()
-    address = self.uglySide.call(
-        'ritual_ZN20AbstractBarChartItem15calculateLayoutEv',
-    )
-    from ..QtCore import QRectF
-    return QList[QRectF]._cuteOwning(address)
 
   def initializeFullLayout(self) -> None:
     """
@@ -919,10 +943,12 @@ class AbstractBarChartItem(ChartItem):
       an element does not fit.
     """
     #  void AbstractBarChartItem::applyLayout(const QList<QRectF> &layout)
-    self.uglySide.call(
-        'ritual_ZN20AbstractBarChartItem11applyLayoutERK5QListI6QRectFE',
-        self._valueOf(layout),
-    )
+    ritual = 'ritual_ZN20AbstractBarChartItem11applyLayoutERK5QListI6QRectFE'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20AbstractBarChartItem11applyLayoutERK5QListI6QRect'
+          'FE')
+    self.uglySide.call(ritual, self._valueOf(layout))
 
   def resetAnimation(self) -> None:
     """

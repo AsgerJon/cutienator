@@ -36,6 +36,7 @@
       "size_t"
     ],
     "ritual_take_QmlSensorReading": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QmlSensorReading": ["address"],
     "ritual_drop_QmlSensorReading__QBindable_quint64": ["nothing", "address"]
   }
 }

@@ -130,6 +130,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QSurface3DSeries": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSurface3DSeries": ["address"],
     "ritual_list_make_QSurface3DSeries_ptr": ["address"],
     "ritual_list_add_QSurface3DSeries_ptr": [
       "nothing", "address", "address"

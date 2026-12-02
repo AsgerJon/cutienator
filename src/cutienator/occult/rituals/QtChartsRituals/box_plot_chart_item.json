@@ -55,6 +55,7 @@
       "bool", "address", "address", "int"
     ],
     "ritual_take_BoxPlotChartItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_BoxPlotChartItem": ["address"],
     "ritual_own_ZN16BoxPlotChartItem5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget": [
       "nothing", "address", "address", "address", "address"
     ],
@@ -87,6 +88,9 @@
     "ritual_get_16BoxPlotChartItem14m_boundingRect": ["address", "address"],
     "ritual_set_16BoxPlotChartItem14m_boundingRect": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN16BoxPlotChartItem15calculateLayoutEv": [
+      "address", "address"
     ]
   }
 }

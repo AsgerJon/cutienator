@@ -50,6 +50,7 @@
     "ritual_take_qdesigner_internal_NewActionDialog": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_NewActionDialog": ["address"],
     "ritual_get_18qdesigner_internal15NewActionDialog14m_actionEditor": [
       "address", "address"
     ],

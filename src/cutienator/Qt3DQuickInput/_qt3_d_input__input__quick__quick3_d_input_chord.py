@@ -144,8 +144,8 @@ class Quick3DInputChord(QObject):
   __qt_class__ = 'Qt3DInput::Input::Quick::Quick3DInputChord'
 
   #  A C++ Qt3DInput::Input::Quick::Quick3DInputChord Python makes is of a
-  #  C++ class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DInput_Input_Quick_Quick3DInputChord'
 
   #  Fallback Variables

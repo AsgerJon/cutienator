@@ -86,8 +86,8 @@ class Quick3DParameterPrivate(Qt3DRender.QParameterPrivate):
   __qt_class__ = 'Qt3DRender::Render::Quick::Quick3DParameterPrivate'
 
   #  A C++ Qt3DRender::Render::Quick::Quick3DParameterPrivate Python makes is
-  #  of a C++ class of ours, in which Python can take functions over. This
-  #  ritual hands one over; see 'CuteMixin._takeOver'.
+  #  of a Cute++ class, in which Python can take functions over. This ritual
+  #  hands one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_Render_Quick_Quick3DParameterPrivate'
 
   #  Fallback Variables

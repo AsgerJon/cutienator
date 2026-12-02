@@ -76,6 +76,11 @@
     "ritual_ZN12QVkSwapChain14createOrResizeEv": ["bool", "address"],
     "ritual_own_ZN12QVkSwapChain17isFormatSupportedEN13QRhiSwapChain6FormatE": [
       "bool", "address", "int"
-    ]
+    ],
+    "ritual_qset_make_QVkSwapChain_ptr": ["address"],
+    "ritual_qset_add_QVkSwapChain_ptr": ["nothing", "address", "address"],
+    "ritual_qset_size_QVkSwapChain_ptr": ["long long", "address"],
+    "ritual_qset_at_QVkSwapChain_ptr": ["address", "address", "long long"],
+    "ritual_qset_drop_QVkSwapChain_ptr": ["nothing", "address"]
   }
 }

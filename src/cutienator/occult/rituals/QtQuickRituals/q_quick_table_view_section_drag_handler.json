@@ -50,6 +50,7 @@
     "ritual_take_QQuickTableViewSectionDragHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickTableViewSectionDragHandler": ["address"],
     "ritual_get_33QQuickTableViewSectionDragHandler8m_source": [
       "int", "address"
     ],

@@ -69,6 +69,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QQuickWebView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickWebView": ["address"],
     "ritual_own_ZN13QQuickWebView10classBeginEv": ["nothing", "address"],
     "ritual_get_13QQuickWebView9m_webView": ["address", "address"],
     "ritual_set_13QQuickWebView9m_webView": ["nothing", "address", "address"],

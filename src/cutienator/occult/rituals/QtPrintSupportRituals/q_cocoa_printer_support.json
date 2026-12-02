@@ -35,6 +35,9 @@
       "text", "address"
     ],
     "ritual_drop_QCocoaPrinterSupport__QPrintDevice": ["nothing", "address"],
-    "ritual_ZN20QCocoaPrinterSupportC1ERKS_": ["address", "address"]
+    "ritual_ZN20QCocoaPrinterSupportC1ERKS_": ["address", "address"],
+    "ritual_own_ZNK20QCocoaPrinterSupport23availablePrintDeviceIdsEv": [
+      "address", "address"
+    ]
   }
 }

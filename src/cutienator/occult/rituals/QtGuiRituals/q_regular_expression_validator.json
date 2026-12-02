@@ -44,6 +44,7 @@
     "ritual_take_QRegularExpressionValidator": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QRegularExpressionValidator": ["address"],
     "ritual_own_ZNK27QRegularExpressionValidator8validateER7QStringRi": [
       "int", "address", "address", "address"
     ]

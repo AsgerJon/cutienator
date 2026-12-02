@@ -1,7 +1,7 @@
-"""Every item cutienator misses, in one set of buckets: the measure of
-bin/dev_tooling/missing_ledger.md.
+"""Every item cutienator misses, sorted into gap categories: the
+measure of bin/dev_tooling/missing_ledger.md.
 
-  python bucket_all.py PACKAGE STUBS_TSV [UNSORTED_OUT]
+  python gap_categories.py PACKAGE STUBS_TSV [UNSORTED_OUT]
 
 PACKAGE is src/cutienator; STUBS_TSV what count_stubs.py, beside this
 file, writes as its DETAIL. Three kinds of items are counted, public
@@ -17,7 +17,7 @@ private' is private):
 - a whole class with no cute class, a stand-in ('UnsupportedMeta').
 
 Prints one table; UNSORTED_OUT, when given, gets every item that fell
-into no bucket but 'other', to sort further.
+into no gap category but 'other', to sort further.
 """
 from __future__ import annotations
 
@@ -75,7 +75,7 @@ KINDS = (
     ('Other templates with no cute class', r'<|\bQMatrix\dx\d\b'),
 )
 OTHER_CLASS = 'Other classes with no cute class yet'
-ENUM_BUCKET = (
+ENUM_CATEGORY = (
     'Enums with no class to name them, or of a class the generator fails '
     'to name')
 VIRTUAL_UNSORTED = (
@@ -95,7 +95,7 @@ REASONS = (
      r'^a template: a pattern'),
     ('Abstract classes whose abstract methods cannot all be handed over:'
      ' no constructor', r'^the class is abstract'),
-    (ENUM_BUCKET,
+    (ENUM_CATEGORY,
      r'enum .*whose class cannot be named|list of the enum .* which no '
      r'class declares'),
     ('C++ iterators', r'an iterator of C\+\+'),
@@ -108,7 +108,7 @@ REASONS = (
      r'value of .* which Python cannot own|not equally wide on every '
      r'system'),
 )
-#  Reasons that name a type: bucketed by the kind of that type.
+#  Reasons that name a type: sorted by the kind of that type.
 NAMED = (
     r"^(?:names|gives) '(?P<type>[^']*)', which has no cute class yet",
     r'^takes or gives a type that cannot be passed yet: (?P<type>.*)\.$',
@@ -118,10 +118,10 @@ GIVES = r'^gives a type Python has no way to take yet'
 
 
 def kindOf(text: str) -> str:
-  """The bucket of the kind of a C++ type, or of the first of several
-  types that has one."""
+  """The gap category of the kind of a C++ type, or of the first of
+  several types that has one."""
   if re.search(ENUMS_UNNAMED, text):
-    return ENUM_BUCKET
+    return ENUM_CATEGORY
   for name, pattern in KINDS:
     if re.search(pattern, text):
       return name
@@ -153,8 +153,8 @@ def givenType(func: str) -> str:
   return head.rsplit(' ', 1)[0] if ' ' in head else ''
 
 
-def bucketOfStub(func: str, info: str) -> str:
-  """The bucket of one stubbed function, by its reason."""
+def categoryOfStub(func: str, info: str) -> str:
+  """The gap category of one stubbed function, by its reason."""
   for name, pattern in REASONS:
     if re.search(pattern, info):
       return name
@@ -173,9 +173,9 @@ def bucketOfStub(func: str, info: str) -> str:
   return 'Unsorted: ' + info[:60]
 
 
-def bucketOfVirtual(written: str) -> str:
-  """The bucket of one function Qt calls itself that Python cannot take
-  over, by the first of its types that has a kind."""
+def categoryOfVirtual(written: str) -> str:
+  """The gap category of one function Qt calls itself that Python cannot
+  take over, by the first of its types that has a kind."""
   for text in (*splitArguments(written), givenType(written)):
     kind = kindOf(text)
     if kind != OTHER_CLASS:
@@ -195,10 +195,10 @@ def main() -> None:
   unsorted = []
   for line in open(stubsPath):
     pub, _, path, func, info = line.rstrip('\n').split('\t')
-    bucket = bucketOfStub(func, info)
-    counts[bucket][0 if pub == 'pub' else 1] += 1
-    if bucket.endswith(OTHER_CLASS) or 'Unsorted' in bucket:
-      unsorted.append('%s\t%s\t%s\t%s' % (bucket, path, func, info))
+    category = categoryOfStub(func, info)
+    counts[category][0 if pub == 'pub' else 1] += 1
+    if category.endswith(OTHER_CLASS) or 'Unsorted' in category:
+      unsorted.append('%s\t%s\t%s\t%s' % (category, path, func, info))
   for part in sorted(os.listdir(package)):
     folder = os.path.join(package, part)
     if not part.startswith('Qt') or not os.path.isdir(folder):
@@ -217,10 +217,10 @@ def main() -> None:
           r'^( *)__virtual_left_out__ = (\{.*?\n\1\})', text, re.M | re.S):
         for written in ast.literal_eval(block.group(2)).values():
           for one in written:
-            bucket = bucketOfVirtual(one)
-            counts[bucket][side] += 1
-            if bucket == VIRTUAL_UNSORTED:
-              unsorted.append('%s\t%s\t%s' % (bucket, path, one))
+            category = categoryOfVirtual(one)
+            counts[category][side] += 1
+            if category == VIRTUAL_UNSORTED:
+              unsorted.append('%s\t%s\t%s' % (category, path, one))
   rows = sorted(counts.items(), key=lambda item: -sum(item[1]))
   width = max(len(name) for name, _ in rows)
   print('%-*s %8s %8s %8s' % (width, 'Missing', 'Public', 'Private',

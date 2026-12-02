@@ -60,6 +60,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_take_Q3DInputHandler": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Q3DInputHandler": ["address"],
     "ritual_own_ZN15Q3DInputHandler15mousePressEventEP11QMouseEventRK6QPoint": [
       "nothing", "address", "address", "address"
     ],

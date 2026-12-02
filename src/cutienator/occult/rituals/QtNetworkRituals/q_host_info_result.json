@@ -26,6 +26,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN15QHostInfoResultC1EPS_": ["address", "address"],
-    "ritual_take_QHostInfoResult": ["bool", "address", "chars", "address"]
+    "ritual_take_QHostInfoResult": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHostInfoResult": ["address"]
   }
 }

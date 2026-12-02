@@ -133,6 +133,10 @@
     ],
     "ritual_take_QDesignerFormWindowManagerInterface": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QDesignerFormWindowManagerInterface": ["address"],
+    "ritual_ZN35QDesignerFormWindowManagerInterfaceC1EP7QObject": [
+      "address", "address"
     ]
   }
 }

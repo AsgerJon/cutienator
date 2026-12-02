@@ -60,6 +60,7 @@
     "ritual_take_QQmlGadgetPtrWrapper": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlGadgetPtrWrapper": ["address"],
     "ritual_get_20QQmlGadgetPtrWrapper11m_gadgetPtr": ["address", "address"],
     "ritual_set_20QQmlGadgetPtrWrapper11m_gadgetPtr": [
       "nothing", "address", "address"

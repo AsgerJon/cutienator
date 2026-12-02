@@ -66,8 +66,8 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
   ------------------
 
   4 of the 20 functions Qt declares: 2 not a gap; 2 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -144,8 +144,8 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractEventDispatcherV2'
 
-  #  A C++ QAbstractEventDispatcherV2 Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractEventDispatcherV2 Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractEventDispatcherV2'
 
@@ -336,24 +336,23 @@ class QAbstractEventDispatcherV2(QAbstractEventDispatcher):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QAbstractEventDispatcherV2::QAbstractEventDispatcherV2(QObject
-      *parent)': the class is abstract, so C++ cannot make one, and the C++
-      class of ours does not fill in every function it leaves open.
+      *parent)': the class is abstract, so C++ cannot make one, and the
+      Cute++ class does not fill in every function it leaves open.
     - Qt's 'QAbstractEventDispatcherV2::QAbstractEventDispatcherV2(
       QAbstractEventDispatcherPrivate &a0, QObject *parent)': the class is
-      abstract, so C++ cannot make one, and the C++ class of ours does not
-      fill in every function it leaves open.
+      abstract, so C++ cannot make one, and the Cute++ class does not fill in
+      every function it leaves open.
     """
     raise NotImplementedError(
         "'QAbstractEventDispatcherV2.__init__' has no cute function yet. "
         "Qt's "
         "'QAbstractEventDispatcherV2::QAbstractEventDispatcherV2(QObject "
         "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open. "
-        "Qt's "
+        "Cute++ class does not fill in every function it leaves open. Qt's "
         "'QAbstractEventDispatcherV2::QAbstractEventDispatcherV2(QAbstractEv"
         "entDispatcherPrivate &a0, QObject *parent)': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+        "abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

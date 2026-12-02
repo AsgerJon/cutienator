@@ -115,6 +115,7 @@
     ],
     "ritual_cast_QAbstractSeries_QQmlParserStatus": ["address", "address"],
     "ritual_take_QAbstractSeries": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAbstractSeries": ["address"],
     "ritual_own_ZN15QAbstractSeries10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN15QAbstractSeries17componentCompleteEv": [
       "nothing", "address"

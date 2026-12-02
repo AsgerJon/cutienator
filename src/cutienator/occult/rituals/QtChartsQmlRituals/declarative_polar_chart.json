@@ -23,6 +23,7 @@
     "ritual_ZN21DeclarativePolarChartD1Ev": ["nothing", "address"],
     "ritual_take_DeclarativePolarChart": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_DeclarativePolarChart": ["address"]
   }
 }

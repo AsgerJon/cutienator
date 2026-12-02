@@ -12,3 +12,45 @@ extern "C" Q_DECL_EXPORT
 QLottieFreeFormShape::VertexInfo *ritual_ZN20QLottieFreeFormShape10VertexInfoC1Ev() {
   return new QLottieFreeFormShape::VertexInfo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QLottieFreeFormShape::VertexInfo>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QLottieFreeFormShape::VertexInfo> *ritual_list_make_QLottieFreeFormShape__VertexInfo() {
+  return new QList<QLottieFreeFormShape::VertexInfo>();
+}
+
+//  void QList<QLottieFreeFormShape::VertexInfo>::append(const
+//      QLottieFreeFormShape::VertexInfo &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QLottieFreeFormShape__VertexInfo(
+    QList<QLottieFreeFormShape::VertexInfo> *self,
+    const QLottieFreeFormShape::VertexInfo *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QLottieFreeFormShape::VertexInfo>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QLottieFreeFormShape__VertexInfo(
+    const QList<QLottieFreeFormShape::VertexInfo> *self) {
+  return self->size();
+}
+
+//  const QLottieFreeFormShape::VertexInfo
+//      &QList<QLottieFreeFormShape::VertexInfo>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QLottieFreeFormShape::VertexInfo *ritual_list_at_QLottieFreeFormShape__VertexInfo(
+    const QList<QLottieFreeFormShape::VertexInfo> *self,
+    long long index) {
+  return new QLottieFreeFormShape::VertexInfo(self->at(index));
+}
+
+//  QList<QLottieFreeFormShape::VertexInfo>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QLottieFreeFormShape__VertexInfo(
+    QList<QLottieFreeFormShape::VertexInfo> *self) {
+  delete self;
+}

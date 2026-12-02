@@ -151,8 +151,8 @@ class QPlatformNativeInterface(QObject):
   #  makes each a 'Signal'.
   __qt_signals__ = ('windowPropertyChanged',)
 
-  #  A C++ QPlatformNativeInterface Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QPlatformNativeInterface Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlatformNativeInterface'
 
@@ -217,11 +217,6 @@ class QPlatformNativeInterface(QObject):
           'QPlatformNativeInterface::platformFunction(const QByteArray &) '
           'const',
       ),
-      'windowProperties': (
-          'QVariantMap '
-          'QPlatformNativeInterface::windowProperties(QPlatformWindow *) '
-          'const',
-      ),
   }
 
   #  The functions Qt calls itself that QPlatformNativeInterface is the first
@@ -229,6 +224,14 @@ class QPlatformNativeInterface(QObject):
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'windowProperties': (
+          ('_ZNK24QPlatformNativeInterface16windowPropertiesEP15QPlatformWi'
+           'ndow',
+           ('address', 'map', 'QMap|str|QtCore:QVariant'),
+           (
+               ('address', 'address', 'QtGui:QPlatformWindow'),
+           )),
+      ),
       'windowProperty': (
           ('_ZNK24QPlatformNativeInterface14windowPropertyEP15QPlatformWind'
            'owRK7QString',
@@ -353,11 +356,14 @@ class QPlatformNativeInterface(QObject):
     """
     #  QVariantMap QPlatformNativeInterface::windowProperties(QPlatformWindow
     #      *window) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK24QPlatformNativeInterface16windowPropertiesEP15QPlatfor'
-        'mWindow',
-        self._addressOf(window),
-    )
+        'mWindow')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK24QPlatformNativeInterface16windowPropertiesEP15QP'
+          'latformWindow')
+    address = self.uglySide.call(ritual, self._addressOf(window))
     from ..QtCore import QVariant
     return QMap[str, QVariant]._cuteOwning(address)
 

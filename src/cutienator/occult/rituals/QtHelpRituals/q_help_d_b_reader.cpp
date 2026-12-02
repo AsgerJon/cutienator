@@ -47,6 +47,7 @@
 //  of each file it comes from, as its own SPDX line has it:
 //    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
 //      GPL-3.0-only
+//    NOASSERTION
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
 
@@ -462,6 +463,184 @@ inline bool QHelpDBReader::initDB()
     }
     return true;
 }
+
+//  from ../qttools/src/assistant/help/qhelpdbreader.cpp, line 181, as local:qhelpdbreader.cpp:filterDataCount
+static int filterDataCount(QSqlQuery *query, const QString &tableName)
+{
+    query->exec(QString::fromLatin1("SELECT COUNT(*) FROM"
+                                    "(SELECT DISTINCT * FROM %1)").arg(tableName));
+    query->next();
+    return query->value(0).toInt();
+}
+
+//  from ../qttools/src/assistant/help/qhelpdbreader.cpp, line 189, as _ZNK13QHelpDBReader10indexTableEv
+inline QHelpDBReader::IndexTable QHelpDBReader::indexTable() const
+{
+    IndexTable table;
+    if (!m_query)
+        return table;
+
+    QMap<int, QString> attributeIds;
+    m_query->exec("SELECT DISTINCT Id, Name FROM FilterAttributeTable ORDER BY Id"_L1);
+    while (m_query->next())
+        attributeIds.insert(m_query->value(0).toInt(), m_query->value(1).toString());
+
+    // Maybe some are unused and specified erroneously in the named filter only,
+    // like it was in case of qtlocation.qch <= qt 5.9
+    QList<int> usedAttributeIds;
+    for (auto it = attributeIds.cbegin(), end = attributeIds.cend(); it != end; ++it) {
+        const int attributeId = it.key();
+        if (isAttributeUsed(m_query.get(), "IndexFilterTable"_L1, attributeId)
+            || isAttributeUsed(m_query.get(), "ContentsFilterTable"_L1, attributeId)
+            || isAttributeUsed(m_query.get(), "FileFilterTable"_L1, attributeId)) {
+            usedAttributeIds.append(attributeId);
+        }
+    }
+
+    bool legacy = false;
+    m_query->exec("SELECT * FROM pragma_table_info('IndexTable') WHERE name='ContextName'"_L1);
+    if (m_query->next())
+        legacy = true;
+
+    const QString identifierColumnName = legacy ? "ContextName"_L1 : "Identifier"_L1;
+    const int usedAttributeCount = usedAttributeIds.size();
+
+    QMap<int, IndexItem> idToIndexItem;
+    m_query->exec(QString::fromLatin1("SELECT Name, %1, FileId, Anchor, Id "
+                                      "FROM IndexTable "
+                                      "ORDER BY Id").arg(identifierColumnName));
+    while (m_query->next()) {
+        IndexItem indexItem;
+        indexItem.name       = m_query->value(0).toString();
+        indexItem.identifier = m_query->value(1).toString();
+        indexItem.fileId     = m_query->value(2).toInt();
+        indexItem.anchor     = m_query->value(3).toString();
+        const int indexId    = m_query->value(4).toInt();
+
+        idToIndexItem.insert(indexId, indexItem);
+    }
+
+    QMap<int, FileItem> idToFileItem;
+    QMap<int, int> originalFileIdToNewFileId;
+
+    int filesCount = 0;
+    m_query->exec(
+        "SELECT "
+            "FileNameTable.FileId, "
+            "FileNameTable.Name, "
+            "FileNameTable.Title "
+        "FROM FileNameTable, FolderTable "
+        "WHERE FileNameTable.FolderId = FolderTable.Id "
+        "ORDER BY FileId"_L1);
+    while (m_query->next()) {
+        const int fileId = m_query->value(0).toInt();
+        FileItem fileItem;
+        fileItem.name   = m_query->value(1).toString();
+        fileItem.title  = m_query->value(2).toString();
+
+        idToFileItem.insert(fileId, fileItem);
+        originalFileIdToNewFileId.insert(fileId, filesCount);
+        ++filesCount;
+    }
+
+    QMap<int, ContentsItem> idToContentsItem;
+
+    m_query->exec("SELECT Data, Id FROM ContentsTable ORDER BY Id"_L1);
+    while (m_query->next()) {
+        ContentsItem contentsItem;
+        contentsItem.data    = m_query->value(0).toByteArray();
+        const int contentsId = m_query->value(1).toInt();
+
+        idToContentsItem.insert(contentsId, contentsItem);
+    }
+
+    bool optimized = true;
+
+    if (usedAttributeCount) {
+        // May optimize only when all usedAttributes are attached to every
+        // index and file. It means the number of rows in the
+        // IndexTable multiplied by number of used attributes
+        // must equal the number of rows inside IndexFilterTable
+        // (yes, we have a combinatorial explosion of data in IndexFilterTable,
+        // which we want to optimize). The same with FileNameTable and
+        // FileFilterTable.
+
+        const bool mayOptimizeIndexTable = filterDataCount(m_query.get(), "IndexFilterTable"_L1)
+                == idToIndexItem.size() * usedAttributeCount;
+        const bool mayOptimizeFileTable = filterDataCount(m_query.get(), "FileFilterTable"_L1)
+                == idToFileItem.size() * usedAttributeCount;
+        const bool mayOptimizeContentsTable =
+                filterDataCount(m_query.get(), "ContentsFilterTable"_L1)
+                == idToContentsItem.size() * usedAttributeCount;
+        optimized = mayOptimizeIndexTable && mayOptimizeFileTable && mayOptimizeContentsTable;
+
+        if (!optimized) {
+            m_query->exec(
+                "SELECT "
+                    "IndexFilterTable.IndexId, "
+                    "FilterAttributeTable.Name "
+                "FROM "
+                    "IndexFilterTable, "
+                    "FilterAttributeTable "
+                "WHERE "
+                    "IndexFilterTable.FilterAttributeId = FilterAttributeTable.Id"_L1);
+            while (m_query->next()) {
+                const int indexId = m_query->value(0).toInt();
+                auto it = idToIndexItem.find(indexId);
+                if (it != idToIndexItem.end())
+                    it.value().filterAttributes.append(m_query->value(1).toString());
+            }
+
+            m_query->exec(
+                "SELECT "
+                    "FileFilterTable.FileId, "
+                    "FilterAttributeTable.Name "
+                "FROM "
+                    "FileFilterTable, "
+                    "FilterAttributeTable "
+                "WHERE "
+                    "FileFilterTable.FilterAttributeId = FilterAttributeTable.Id"_L1);
+            while (m_query->next()) {
+                const int fileId = m_query->value(0).toInt();
+                auto it = idToFileItem.find(fileId);
+                if (it != idToFileItem.end())
+                    it.value().filterAttributes.append(m_query->value(1).toString());
+            }
+
+            m_query->exec(
+                "SELECT "
+                    "ContentsFilterTable.ContentsId, "
+                    "FilterAttributeTable.Name "
+                "FROM "
+                    "ContentsFilterTable, "
+                    "FilterAttributeTable "
+                "WHERE "
+                    "ContentsFilterTable.FilterAttributeId = FilterAttributeTable.Id"_L1);
+            while (m_query->next()) {
+                const int contentsId = m_query->value(0).toInt();
+                auto it = idToContentsItem.find(contentsId);
+                if (it != idToContentsItem.end())
+                    it.value().filterAttributes.append(m_query->value(1).toString());
+            }
+        }
+    }
+
+    // reindex fileId references
+    for (auto it = idToIndexItem.cbegin(), end = idToIndexItem.cend(); it != end; ++it) {
+        IndexItem item = it.value();
+        item.fileId = originalFileIdToNewFileId.value(item.fileId);
+        table.indexItems.append(item);
+    }
+
+    table.fileItems = idToFileItem.values();
+    table.contentsItems = idToContentsItem.values();
+
+    if (optimized) {
+        for (int attributeId : std::as_const(usedAttributeIds))
+            table.usedFilterAttributes.append(attributeIds.value(attributeId));
+    }
+    return table;
+}
 //  -----------------------------------------------------------------------
 
 //  A QHelpDBReader that Python can take functions over in. Every QHelpDBReader
@@ -629,6 +808,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QHelpDBReader::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QHelpDBReader::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QHelpDBReader::metaObject() const
@@ -797,6 +1019,13 @@ bool ritual_take_QHelpDBReader(
     const char *key,
     void *call) {
   return static_cast<CuteQHelpDBReader *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QHelpDBReader, for the extra method lists
+//      of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QHelpDBReader() {
+  return &QHelpDBReader::staticMetaObject;
 }
 
 //  a QList<QStringList> a ritual of QHelpDBReader gave

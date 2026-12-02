@@ -66,6 +66,7 @@
     "ritual_take_QNmeaSatelliteInfoSource": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QNmeaSatelliteInfoSource": ["address"],
     "ritual_own_ZN24QNmeaSatelliteInfoSource17setUpdateIntervalEi": [
       "nothing", "address", "int"
     ],

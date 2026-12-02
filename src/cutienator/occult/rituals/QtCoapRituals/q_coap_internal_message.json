@@ -58,6 +58,7 @@
     "ritual_take_QCoapInternalMessage": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QCoapInternalMessage": ["address"],
     "ritual_own_ZN20QCoapInternalMessage9addOptionERK11QCoapOption": [
       "nothing", "address", "address"
     ],

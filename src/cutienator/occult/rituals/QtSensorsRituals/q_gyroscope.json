@@ -15,6 +15,7 @@
     "ritual_ZN10QGyroscopeC1EP7QObject": ["address", "address"],
     "ritual_ZN10QGyroscopeD1Ev": ["nothing", "address"],
     "ritual_ZNK10QGyroscope7readingEv": ["address", "address"],
-    "ritual_take_QGyroscope": ["bool", "address", "chars", "address"]
+    "ritual_take_QGyroscope": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGyroscope": ["address"]
   }
 }

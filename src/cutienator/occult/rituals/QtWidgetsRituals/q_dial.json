@@ -46,6 +46,7 @@
     "ritual_ZN5QDial6d_funcEv": ["address", "address"],
     "ritual_ZNK5QDial6d_funcEv": ["address", "address"],
     "ritual_take_QDial": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDial": ["address"],
     "ritual_own_ZNK5QDial8sizeHintEv": ["address", "address"],
     "ritual_own_ZNK5QDial15minimumSizeHintEv": ["address", "address"],
     "ritual_own_ZN5QDial5eventEP6QEvent": ["bool", "address", "address"],

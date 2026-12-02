@@ -260,9 +260,9 @@ class QDesignerTaskMenu(QObject, QDesignerTaskMenuExtension):
           'ritual_cast_qdesigner_internal_QDesignerTaskMenu_QDesignerTaskMenuExtension',
   }
 
-  #  A C++ qdesigner_internal::QDesignerTaskMenu Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ qdesigner_internal::QDesignerTaskMenu Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_qdesigner_internal_QDesignerTaskMenu'
 
   #  Fallback Variables
@@ -338,9 +338,13 @@ class QDesignerTaskMenu(QObject, QDesignerTaskMenuExtension):
     """
     #  QList<QAction *> qdesigner_internal::QDesignerTaskMenu::taskActions()
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal17QDesignerTaskMenu11taskActionsEv',
-    )
+    ritual = (
+        'ritual_ZNK18qdesigner_internal17QDesignerTaskMenu11taskActionsEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18qdesigner_internal17QDesignerTaskMenu11taskActio'
+          'nsEv')
+    address = self.uglySide.call(ritual)
     from ..QtGui import QAction
     return QList[QAction]._cuteOwning(address)
 

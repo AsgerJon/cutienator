@@ -1,0 +1,543 @@
+"""
+QSet stands for the sets of Qt.
+"""
+#  Apache-2.0 license
+#  Copyright (c) 2026 Asger Jon Vistisen
+from __future__ import annotations
+
+import importlib
+from typing import TYPE_CHECKING
+
+from worktoy.dispatch import overload
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any, Dict, Iterator, Optional
+
+
+class QSet(CuteMixin, metaclass=MetaCute):
+  """
+  The sets of Qt. Qt has one class of set for each thing a set can
+  hold, and so has cutienator: 'QSet[QUrl]' is the class of the sets of
+  QUrl, which C++ writes 'QSet<QUrl>'. A set is made and read as 'QList'
+  makes and reads a list, and as a set of Python reads: no element
+  twice, and no places.
+
+    urls = QSet[QUrl]({QUrl('a'), QUrl('b')})
+    len(urls), QUrl('a') in urls
+    for url in urls: ...
+    urls.insert(QUrl('c'))
+
+  This file is written by hand: Qt's QSet is a pattern for classes and
+  no class the dev tooling reads.
+
+  Terms
+  -----
+
+  - A kind is one class of set: the sets of QUrl are one kind, the sets
+    of QString another. C++ has compiled code for the kinds its own
+    functions hand around, and for no others.
+  - The class of a kind is a cute class built on this one, standing in
+    front of one C++ set of that kind.
+
+  Where the kinds come from
+  -------------------------
+
+  As those of 'QList' do. The class of a kind that holds a class of Qt
+  is completed at the end of the file of that class, by 'createKind',
+  and made there unless a class body named it before by the name alone.
+  The set of text is 'QSet[str]', and the sets of numbers 'QSet[int]',
+  'QSet[float]' and, by the name Qt writes the number by, as
+  'QSet['quint32']': these are made here as they are first asked for,
+  and their rituals are QtCore's, written by hand ('q_set_of_text.cpp'
+  and 'q_set_of_numbers.cpp').
+
+  What to expect
+  --------------
+
+  - A set holds its own kind and nothing else. An element of another
+    class is refused with 'TypeError', on the line that hands it over.
+  - 'QSet[...]' with something Qt has no set of raises 'TypeError'.
+  - A function of Qt that takes a set takes a set, frozenset, list or
+    tuple of Python as well: the set of Qt is made from it, every
+    element checked, and the call is refused when one does not fit.
+  - A function of Qt that gives a set gives an object of the class of
+    its kind, a copy Python owns: changing it changes nothing in Qt.
+  - 'len', 'for' and 'in' read it. 'in' compares each element with
+    '==' in Python; Qt's own 'contains' asks the hash of the element,
+    which only the class of the element knows in C++.
+  - A set has no places, but its rituals reach an element by the place
+    its iteration reaches it at, stepping there from the start: going
+    through a set of n elements takes some n * n / 2 steps in C++.
+  """
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Class Variables
+  #  In the class of a kind: the name of what a set of the kind holds,
+  #  as 'QUrl'; that class, once its file is brought in; how one element
+  #  crosses to C++ ('value', 'address', 'text', 'enum' or 'number'); and
+  #  the rituals of the set, under 'make', 'add', 'size', 'at' and
+  #  'drop'. None in 'QSet' itself.
+  __element_name__: Optional[str] = None
+  __element_class__: Optional[type] = None
+  __element_crossing__: Optional[str] = None
+  __set_rituals__: Optional[Dict[str, str]] = None
+  #  On 'QSet' itself: the class of each kind collected so far, under
+  #  the name of what the kind holds.
+  __set_kinds__: Optional[Dict[str, type]] = None
+  #  The kinds of set of numbers, under each name Qt writes the number
+  #  by, as for 'QList'; see 'QList.__number_names__'.
+  __number_names__ = {
+      'int': 'int', 'qint32': 'int', 'int32_t': 'int', 'GLint': 'int',
+      'GLsizei': 'int',
+      'qreal': 'qreal', 'double': 'qreal', 'GLdouble': 'qreal',
+      'float': 'float', 'GLfloat': 'float',
+      'uint': 'quint32', 'unsigned int': 'quint32', 'quint32': 'quint32',
+      'uint32_t': 'quint32', 'QRgb': 'quint32', 'GLuint': 'quint32',
+      'GLenum': 'quint32', 'glyph_t': 'quint32',
+      'qint64': 'qint64', 'qlonglong': 'qint64', 'long long': 'qint64',
+      'quint64': 'quint64', 'qulonglong': 'quint64',
+      'unsigned long long': 'quint64',
+      'qsizetype': 'qsizetype', 'qptrdiff': 'qsizetype',
+      'short': 'qint16', 'qint16': 'qint16', 'int16_t': 'qint16',
+      'GLshort': 'qint16',
+      'ushort': 'quint16', 'unsigned short': 'quint16',
+      'quint16': 'quint16', 'uint16_t': 'quint16', 'GLushort': 'quint16',
+      'uchar': 'quint8', 'unsigned char': 'quint8', 'quint8': 'quint8',
+      'uint8_t': 'quint8', 'GLubyte': 'quint8',
+      'qint8': 'qint8', 'signed char': 'qint8', 'int8_t': 'qint8',
+      'bool': 'bool',
+  }
+  #  For each kind of number: the C++ name it has in 'QSet<...>', the
+  #  name of its class in Python, and the classes of Python it takes for
+  #  an element.
+  __number_kinds__ = {
+      'int': ('int', 'QSet[int]', (int,)),
+      'qreal': ('qreal', 'QSet[float]', (float, int)),
+      'float': ('float', "QSet['float']", (float, int)),
+      'quint32': ('quint32', "QSet['quint32']", (int,)),
+      'qint64': ('qint64', "QSet['qint64']", (int,)),
+      'quint64': ('quint64', "QSet['quint64']", (int,)),
+      'qsizetype': ('qsizetype', "QSet['qsizetype']", (int,)),
+      'qint16': ('qint16', "QSet['qint16']", (int,)),
+      'quint16': ('quint16', "QSet['quint16']", (int,)),
+      'quint8': ('quint8', "QSet['quint8']", (int,)),
+      'qint8': ('qint8', "QSet['qint8']", (int,)),
+      'bool': ('bool', "QSet['bool']", (bool,)),
+  }
+  #  The class of Python that stands for one kind of number: 'int' for
+  #  Qt's 'int', 'float' for its 'qreal'.
+  __python_numbers__ = {int: 'int', float: 'qreal'}
+  #  The roles of the rituals of a set.
+  __set_roles__ = ('make', 'add', 'size', 'at', 'drop')
+
+  #  Fallback Variables
+
+  #  Private Variables
+  #  What a set was made of, kept until its C++ set is made.
+  __kept_elements__: Optional[list] = None
+
+  #  Public Variables
+
+  #  Virtual Variables
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _findKey(element: Any) -> Optional[str]:
+    """Gives the name a kind of set is kept under, by what it holds, as
+    'QList._findKey' gives it for a list."""
+    if isinstance(element, WAIT):
+      return element.getWaitingName()
+    if not isinstance(element, type):
+      return None
+    qtClass = element.__dict__.get('__qt_class__', None)
+    if isinstance(qtClass, str):
+      return qtClass.replace('::', '.')
+    if element.__module__ != 'builtins':
+      return element.__qualname__
+    return element.__name__
+
+  @classmethod
+  def _getKinds(cls) -> Dict[str, type]:
+    """Gives the classes of the kinds collected so far, each under the
+    name of what it holds. Kept on 'QSet' itself."""
+    if QSet.__set_kinds__ is None:
+      type.__setattr__(QSet, '__set_kinds__', dict())
+    return QSet.__set_kinds__
+
+  @classmethod
+  def _getKind(cls) -> type:
+    """
+    Gives the class of the kind a class of sets is of.
+
+    Raises
+    ------
+
+    TypeError
+      The class is 'QSet' itself, which is of no kind.
+    """
+    for one in cls.__mro__:
+      if one.__dict__.get('__element_name__', None) is not None:
+        return one
+    infoSpec = """A set is of one kind, as QSet[QUrl]({...}). 'QSet'
+    alone says nothing of what the set holds."""
+    raise TypeError(' '.join(infoSpec.split()))
+
+  @classmethod
+  def _getMadeKind(cls) -> type:
+    """
+    Gives the class of the kind a class of sets is of, completed, as
+    'QList._getMadeKind' does: the file of the class it holds is brought
+    in, which completes the kind at its end.
+
+    Raises
+    ------
+
+    TypeError
+      The class is 'QSet' itself, or Qt has no set of the class.
+    """
+    kind = cls._getKind()
+    if kind.__element_class__ is None:
+      words = kind.__element_name__.rpartition(':')[2].split('.')
+      for partName in Rituals.getComponents():
+        found = importlib.import_module('..%s' % partName, __package__)
+        try:
+          for word in words:
+            found = getattr(found, word)
+        except AttributeError:
+          continue
+        break
+    if kind.__element_class__ is None:
+      infoSpec = """Qt has no set of '%s' that cutienator knows."""
+      raise TypeError(infoSpec % kind.__element_name__)
+    return kind
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def __class_getitem__(cls, element: Any) -> Any:
+    """
+    Gives the class of the sets of one kind: 'QSet[QUrl]'.
+
+    Parameters
+    ----------
+
+    element : Any
+      What the sets hold: a cute class or enum, 'str' for text, 'int' or
+      'float' for Qt's 'int' or 'qreal', or the name Qt writes any other
+      number by, as 'quint32'. Or a 'WAIT' for a class that is not
+      brought in yet.
+
+    Raises
+    ------
+
+    TypeError
+      Qt has no set of 'element' that cutienator knows, or the class
+      subscripted is the class of a kind already.
+    """
+    if cls is not QSet:
+      infoSpec = """'%s' is the class of one kind of set already."""
+      raise TypeError(infoSpec % cls.__name__)
+    infoSpec = """Qt has no set of '%s' that cutienator knows."""
+    if element is str:
+      return cls._getTextKind()
+    if isinstance(element, str):
+      if element not in cls.__number_names__:
+        raise TypeError(infoSpec % element)
+      return cls._getNumberKind(cls.__number_names__[element])
+    if isinstance(element, type) and element in cls.__python_numbers__:
+      return cls._getNumberKind(cls.__python_numbers__[element])
+    late = isinstance(element, WAIT)
+    name = cls._findKey(element)
+    if name is None:
+      raise TypeError(infoSpec % (element,))
+    kinds = cls._getKinds()
+    if name not in kinds and late:
+      kinds[name] = cls._createNamedKind(name)
+    try:
+      kind = kinds[name]
+    except KeyError:
+      raise TypeError(infoSpec % name) from None
+    if not late and kind.__element_class__ is not element:
+      #  Another class of the same name, as one of a program.
+      raise TypeError(infoSpec % name)
+    return kind
+
+  @classmethod
+  def __cast_as__(cls, value: Any) -> Any:
+    """
+    Says what a signature naming one kind of set takes in the place of
+    a set of that kind: a set, frozenset, list or tuple of Python whose
+    every element fits.
+
+    Returns
+    -------
+
+    Any
+      A new set of the kind made of the elements, or 'NotImplemented'
+      for anything else, and for one with an element the kind does not
+      hold.
+    """
+    if cls.__element_name__ is None:
+      return NotImplemented
+    if not isinstance(value, (set, frozenset, list, tuple)):
+      return NotImplemented
+    try:
+      return cls(value)
+    except TypeError:
+      return NotImplemented
+
+  def __len__(self) -> int:
+    """Gives how many elements the set holds."""
+    return self.size()
+
+  def __iter__(self) -> Iterator:
+    """Gives the elements, in the order Qt's iteration of the set has
+    them."""
+    ritual = self._getMadeKind().__set_rituals__['at']
+    for index in range(self.size()):
+      yield self._takeBack(self.uglySide.call(ritual, index))
+
+  def __contains__(self, element: Any) -> bool:
+    """Says whether an element equal to the one given is in the set."""
+    return any(held == element for held in self)
+
+  def __str__(self) -> str:
+    """Shows the set as it is made: its kind and its elements."""
+    shown = ', '.join(str(element) for element in self)
+    return '%s({%s})' % (self._getKind().__name__, shown)
+
+  __repr__ = __str__
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @classmethod
+  def _createPlainKind(
+      cls,
+      key: str,
+      cppName: str,
+      pythonName: str,
+      stem: str,
+      taken: tuple,
+      crossing: str,
+  ) -> type:
+    """Gives the class of the sets of text or of one kind of number,
+    making it at the first call. Its rituals are QtCore's."""
+    kinds = cls._getKinds()
+    try:
+      return kinds[key]
+    except KeyError:
+      pass
+    space = dict(
+        __qt_class__='QSet<%s>' % cppName, __element_name__=key,
+        __element_class__=taken[0], __element_crossing__=crossing,
+        __number_classes__=taken,
+        __set_rituals__={
+            role: 'ritual_qset_%s_%s' % (role, stem)
+            for role in cls.__set_roles__},
+        __delete_ritual__='ritual_qset_drop_%s' % stem,
+    )
+    kind = type(cls)(pythonName, (cls,), space)
+    kinds[key] = kind
+    return kind
+
+  @classmethod
+  def _getTextKind(cls) -> type:
+    """Gives the class of the sets of text, Qt's 'QSet<QString>'."""
+    return cls._createPlainKind(
+        'str', 'QString', 'QSet[str]', 'QString', (str,), 'text')
+
+  @classmethod
+  def _getNumberKind(cls, kindName: str) -> type:
+    """Gives the class of the sets of one kind of number, as 'int' or
+    'quint32'."""
+    cppName, pythonName, taken = cls.__number_kinds__[kindName]
+    return cls._createPlainKind(
+        'number %s' % kindName, cppName, pythonName, kindName, taken,
+        'number')
+
+  @classmethod
+  def _createNamedKind(cls, name: str) -> type:
+    """Makes the class of the sets of one kind by the name of the class
+    it holds alone. 'createKind' completes it."""
+    space = dict(__qt_class__='QSet<%s>' % name, __element_name__=name)
+    return type(cls)('QSet[%s]' % name, (cls,), space)
+
+  @classmethod
+  def createKind(
+      cls,
+      element: type,
+      crossing: str,
+      name: Optional[str] = None,
+      **rituals: str,
+  ) -> type:
+    """
+    Completes the class of the sets of one kind, making it first when no
+    class body named it yet. The class files the dev tooling writes call
+    this at their end, for a class some set of Qt holds.
+
+    Parameters
+    ----------
+
+    element : type
+      The cute class or enum the sets hold.
+
+    crossing : str
+      How one element crosses to C++: 'value' for a copy, 'address' for
+      the address of an object, 'enum' for the number of a member.
+
+    name : Optional[str]
+      The name Qt has for the kind. Without one the class is named as
+      it is asked for: 'QSet[QUrl]'.
+
+    **rituals : str
+      The rituals of the set: 'make', 'add', 'size', 'at' and 'drop'.
+
+    Returns
+    -------
+
+    type
+      The class of the kind, which 'QSet[element]' gives.
+    """
+    kinds = cls._getKinds()
+    key = cls._findKey(element)
+    try:
+      kind = kinds[key]
+    except KeyError:
+      kind = cls._createNamedKind(key)
+      kinds[key] = kind
+    type.__setattr__(kind, '__element_class__', element)
+    type.__setattr__(kind, '__element_crossing__', crossing)
+    type.__setattr__(kind, '__set_rituals__', rituals)
+    type.__setattr__(kind, '__delete_ritual__', rituals['drop'])
+    if name is not None:
+      type.__setattr__(kind, '__name__', name)
+      type.__setattr__(kind, '__qualname__', name)
+    return kind
+
+  @classmethod
+  def _cuteOwning(cls, address: int) -> Any:
+    """Gives a new set around a C++ set a ritual made for Python,
+    completing the kind first if need be."""
+    cls._getMadeKind()
+    return super()._cuteOwning(address)
+
+  @overload()
+  def __init__(self) -> None:
+    """Makes an empty set. The C++ set is made at the first use."""
+    kind = self._getMadeKind()
+    make = kind.__set_rituals__['make']
+    self._noteCreation(kind, lambda: Rituals.call(make))
+
+  @overload(set)
+  @overload(frozenset)
+  @overload(list)
+  @overload(tuple)
+  def __init__(self, elements: Any) -> None:
+    """
+    Makes a set of the elements of a set, frozenset, list or tuple of
+    Python. Each is checked here, on the line that makes the set. The
+    C++ set is made at the first use; Qt keeps one of elements it finds
+    equal.
+
+    Raises
+    ------
+
+    TypeError
+      An element is not of what the kind holds.
+    """
+    kind = self._getMadeKind()
+    rituals = kind.__set_rituals__
+    handed = [self._handOver(element) for element in elements]
+
+    def create() -> int:
+      """Makes the C++ set and adds each element."""
+      address = Rituals.call(rituals['make'])
+      for one in handed:
+        Rituals.call(rituals['add'], address, one)
+      self.__kept_elements__ = None
+      return address
+
+    #  What was handed over for an element is the address of its C++
+    #  object, so the elements are kept until the C++ set is made.
+    self.__kept_elements__ = [*elements]
+    self._noteCreation(kind, create)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def _handOver(self, element: Any) -> Any:
+    """
+    Turns an element into what the rituals of the set take in its place,
+    and refuses one the kind does not hold.
+
+    Raises
+    ------
+
+    TypeError
+      The element is not of what the kind holds.
+    """
+    kind = self._getMadeKind()
+    wanted, crossing = kind.__element_class__, kind.__element_crossing__
+    taken = kind.__dict__.get('__number_classes__', None) or (wanted,)
+    if not isinstance(element, taken):
+      infoSpec = """A '%s' holds '%s' and nothing else, but was handed
+      '%s'."""
+      info = infoSpec % (
+          kind.__name__, wanted.__name__, type(element).__name__)
+      raise TypeError(' '.join(info.split()))
+    if crossing == 'value':
+      return CuteMixin._valueOf(element)
+    if crossing == 'address':
+      return CuteMixin._addressOf(element)
+    if crossing == 'enum':
+      return element.value
+    return element
+
+  def _takeBack(self, given: Any) -> Any:
+    """Turns what a ritual of the set gives for an element into the
+    element, as 'QList._takeBack' does."""
+    kind = self._getMadeKind()
+    wanted, crossing = kind.__element_class__, kind.__element_crossing__
+    if crossing == 'value':
+      return wanted._cuteOwning(given)
+    if crossing == 'address':
+      return wanted._cuteAt(given)
+    if crossing == 'enum':
+      return wanted(given)
+    return given
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def size(self) -> int:
+    """Calls Qt's 'qsizetype QSet::size() const'."""
+    return self.uglySide.call(self._getMadeKind().__set_rituals__['size'])
+
+  def insert(self, element: Any) -> None:
+    """
+    Calls Qt's 'QSet::iterator QSet::insert(const T &value)', giving
+    nothing back: Qt's iterator has no meaning in Python.
+
+    Raises
+    ------
+
+    TypeError
+      The element is not of what the kind holds.
+    """
+    ritual = self._getMadeKind().__set_rituals__['add']
+    self.uglySide.call(ritual, self._handOver(element))

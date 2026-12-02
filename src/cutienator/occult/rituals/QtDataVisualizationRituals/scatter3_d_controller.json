@@ -83,6 +83,7 @@
     "ritual_take_Scatter3DController": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Scatter3DController": ["address"],
     "ritual_own_ZN19Scatter3DController16initializeOpenGLEv": [
       "nothing", "address"
     ],
@@ -147,6 +148,9 @@
     ],
     "ritual_set_19Scatter3DController25m_recordInsertsAndRemoves": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN19Scatter3DController17scatterSeriesListEv": [
+      "address", "address"
     ]
   }
 }

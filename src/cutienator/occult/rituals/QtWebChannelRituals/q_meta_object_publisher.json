@@ -149,6 +149,7 @@
     "ritual_take_QMetaObjectPublisher": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QMetaObjectPublisher": ["address"],
     "ritual_own_ZN20QMetaObjectPublisher10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],

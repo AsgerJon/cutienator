@@ -29,7 +29,7 @@ from . import QQuickGraphsItem
 from ..QtQuick3D import QQuick3DViewport
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint, QPointF, QSizeF, QUrl
   from ..QtGui import QColor, QImage, QVector3D
@@ -75,7 +75,7 @@ class QQuickGraphsBars(QQuickGraphsItem):
   -----------
 
   Every function of Qt's QQuickGraphsBars that has a ritual and that Python
-  can call so far, 126 names in all: 'metaObject', 'tr', 'rowAxis',
+  can call so far, 127 names in all: 'metaObject', 'tr', 'rowAxis',
   'setRowAxis', 'valueAxis', 'setValueAxis', 'columnAxis', 'setColumnAxis',
   'setMultiSeriesUniform', 'isMultiSeriesUniform', 'setBarThickness',
   'barThickness', 'setBarSpacing', 'barSpacing', 'setBarSpacingRelative',
@@ -110,16 +110,17 @@ class QQuickGraphsBars(QQuickGraphsItem):
   'barSeriesMarginChanged', 'meshFileNameChanged', 'primarySeriesChanged',
   'selectedSeriesChanged', 'floorLevelChanged', 'sliceImageChanged',
   'calculateHeightAdjustment', 'calculateSeriesStartPosition',
-  'connectSeries', 'disconnectSeries', 'createDataItem', 'getMeshFileName',
-  'fixMeshFileName', 'updateBarVisuality', 'updateBarPositions',
-  'updateBarHeightParameters', 'updateBarVisuals', 'updateItemMaterial',
-  'updateMaterialProperties', 'removeBarModels', 'deleteBarModels',
-  'deleteBarItemHolders', 'createTexture', 'updateSelectedBar', 'isSelected',
-  'resetClickedStatus', 'removeSlicedBarModels', 'createBarItemHolders',
-  'updateBarSpecs', 'updateBarSeriesMargin', 'adjustSelectionPosition'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickGraphsBars that Python can read are attributes, 58 in all:
-  'm_changeTracker', 'm_changedItems', 'm_changedRows', 'm_primarySeries',
+  'connectSeries', 'disconnectSeries', 'generateBars', 'createDataItem',
+  'getMeshFileName', 'fixMeshFileName', 'updateBarVisuality',
+  'updateBarPositions', 'updateBarHeightParameters', 'updateBarVisuals',
+  'updateItemMaterial', 'updateMaterialProperties', 'removeBarModels',
+  'deleteBarModels', 'deleteBarItemHolders', 'createTexture',
+  'updateSelectedBar', 'isSelected', 'resetClickedStatus',
+  'removeSlicedBarModels', 'createBarItemHolders', 'updateBarSpecs',
+  'updateBarSeriesMargin', 'adjustSelectionPosition'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's QQuickGraphsBars
+  that Python can read are attributes, 58 in all: 'm_changeTracker',
+  'm_changedItems', 'm_changedRows', 'm_primarySeries',
   'm_isMultiSeriesUniform', 'm_isBarSpecRelative', 'm_barThicknessRatio',
   'm_barSpacing', 'm_floorLevel', 'm_barSeriesMargin', 'm_cachedRowCount',
   'm_cachedColumnCount', 'm_minRow', 'm_maxRow', 'm_minCol', 'm_maxCol',
@@ -148,9 +149,6 @@ class QQuickGraphsBars(QQuickGraphsItem):
     never removes a C++ QQuickGraphsBars.
   - Qt's 'QQmlListProperty<QBar3DSeries> QQuickGraphsBars::seriesList()':
     gives a type Python has no way to take yet.
-  - Qt's 'void QQuickGraphsBars::generateBars(QList<QBar3DSeries *>
-    &barSeriesList)': names 'QList<QBar3DSeries *>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -171,9 +169,6 @@ class QQuickGraphsBars(QQuickGraphsItem):
   - Qt tells when it has removed the C++ QQuickGraphsBars. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickGraphsBars that has no cute function yet,
-    'generateBars', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickGraphsBars, each a class in here as in
@@ -1398,7 +1393,7 @@ class QQuickGraphsBars(QQuickGraphsItem):
       'sliceImageChanged',
   )
 
-  #  A C++ QQuickGraphsBars Python makes is of a C++ class of ours, in which
+  #  A C++ QQuickGraphsBars Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickGraphsBars'
@@ -5090,6 +5085,38 @@ class QQuickGraphsBars(QQuickGraphsItem):
         self._addressOf(series),
     )
 
+  @overload(QList[QBar3DSeries])
+  def generateBars(
+      self,
+      barSeriesList: QList[QBar3DSeries],
+  ) -> QList[QBar3DSeries]:
+    """
+    Calls Qt's 'void QQuickGraphsBars::generateBars(QList<QBar3DSeries *>
+    &barSeriesList)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickgraphsbars.html#generateBars
+
+    Parameters
+    ----------
+
+    barSeriesList : QList[QBar3DSeries]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[QBar3DSeries]
+      What Qt left in 'barSeriesList', in that order.
+    """
+    #  void QQuickGraphsBars::generateBars(QList<QBar3DSeries *>
+    #      &barSeriesList)
+    self.uglySide.call(
+        'ritual_ZN16QQuickGraphsBars12generateBarsER5QListIP12QBar3DSeriesE',
+        self._valueOf(barSeriesList),
+    )
+    return barSeriesList
+
   @overload(QQuick3DNode, QAbstract3DSeries)
   @overload(QQuick3DNode, NoneType)
   @overload(NoneType, QAbstract3DSeries)
@@ -5684,16 +5711,3 @@ class QQuickGraphsBars(QQuickGraphsItem):
         'Bar3DSeries',
         self._addressOf(pos), self._addressOf(series),
     )
-
-  @staticmethod
-  def generateBars(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickGraphsBars::generateBars(QList<QBar3DSeries *>
-    &barSeriesList)': names 'QList<QBar3DSeries *>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickGraphsBars.generateBars' has no cute function yet. Qt's "
-        "'void QQuickGraphsBars::generateBars(QList<QBar3DSeries *> "
-        "&barSeriesList)': names 'QList<QBar3DSeries *>', which has no cute "
-        "class yet.")

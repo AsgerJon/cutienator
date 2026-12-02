@@ -32,6 +32,7 @@
     "ritual_take_QRemoteObjectRegistryHost": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QRemoteObjectRegistryHost": ["address"],
     "ritual_own_ZN25QRemoteObjectRegistryHost14setRegistryUrlERK4QUrl": [
       "bool", "address", "address"
     ]

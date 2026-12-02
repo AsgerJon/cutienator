@@ -212,6 +212,62 @@ inline void QQuick3DXrItem::setPixelsPerUnit(qreal newPixelsPerUnit)
 
     emit pixelsPerUnitChanged();
 }
+
+//  from ../qtquick3d/src/xr/quick3dxr/qquick3dxritem.cpp, line 234, as _ZNK14QQuick3DXrItem11contentItemEv
+inline QQuickItem *QQuick3DXrItem::contentItem() const
+{
+    Q_D(const QQuick3DXrItem);
+    return d->m_contentItem;
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/qquick3dxritem.cpp, line 261, as _ZNK14QQuick3DXrItem13pixelsPerUnitEv
+inline qreal QQuick3DXrItem::pixelsPerUnit() const
+{
+    Q_D(const QQuick3DXrItem);
+    return d->m_pixelsPerUnit;
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/qquick3dxritem.cpp, line 292, as _ZNK14QQuick3DXrItem19manualPixelsPerUnitEv
+inline bool QQuick3DXrItem::manualPixelsPerUnit() const
+{
+    Q_D(const QQuick3DXrItem);
+    return d->m_manualPixelsPerUnit;
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/qquick3dxritem.cpp, line 315, as _ZNK14QQuick3DXrItem5widthEv
+inline qreal QQuick3DXrItem::width() const
+{
+    Q_D(const QQuick3DXrItem);
+    return d->m_width;
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/qquick3dxritem.cpp, line 339, as _ZNK14QQuick3DXrItem6heightEv
+inline qreal QQuick3DXrItem::height() const
+{
+    Q_D(const QQuick3DXrItem);
+    return d->m_height;
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/qquick3dxritem.cpp, line 364, as _ZNK14QQuick3DXrItem5colorEv
+inline QColor QQuick3DXrItem::color() const
+{
+    Q_D(const QQuick3DXrItem);
+    return d->m_color;
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/qquick3dxritem.cpp, line 389, as _ZNK14QQuick3DXrItem15automaticHeightEv
+inline bool QQuick3DXrItem::automaticHeight() const
+{
+    Q_D(const QQuick3DXrItem);
+    return d->m_automaticHeight;
+}
+
+//  from ../qtquick3d/src/xr/quick3dxr/qquick3dxritem.cpp, line 417, as _ZNK14QQuick3DXrItem14automaticWidthEv
+inline bool QQuick3DXrItem::automaticWidth() const
+{
+    Q_D(const QQuick3DXrItem);
+    return d->m_automaticWidth;
+}
 //  -----------------------------------------------------------------------
 
 //  A QQuick3DXrItem that Python can take functions over in. Every QQuick3DXrItem
@@ -480,6 +536,49 @@ public:
     QObject::customEvent(event);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QQuick3DXrItem::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QQuick3DXrItem::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QQuick3DXrItem::metaObject() const
@@ -761,6 +860,13 @@ bool ritual_take_QQuick3DXrItem(
     const char *key,
     void *call) {
   return static_cast<CuteQQuick3DXrItem *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QQuick3DXrItem, for the extra method lists
+//      of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQuick3DXrItem() {
+  return &QQuick3DXrItem::staticMetaObject;
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):

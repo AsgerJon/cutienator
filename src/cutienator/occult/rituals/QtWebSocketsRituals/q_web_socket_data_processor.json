@@ -81,6 +81,7 @@
     "ritual_take_QWebSocketDataProcessor": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWebSocketDataProcessor": ["address"],
     "ritual_get_23QWebSocketDataProcessor14m_isFinalFrame": [
       "bool", "address"
     ],

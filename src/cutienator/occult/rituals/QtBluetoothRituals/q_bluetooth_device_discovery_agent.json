@@ -76,6 +76,7 @@
     "ritual_take_QBluetoothDeviceDiscoveryAgent": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QBluetoothDeviceDiscoveryAgent": ["address"],
     "ritual_get_30QBluetoothDeviceDiscoveryAgent5d_ptr": [
       "address", "address"
     ],

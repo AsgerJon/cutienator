@@ -639,6 +639,209 @@ inline qreal QWingedEdge::delta(int vertex, int a, int b) const
     else
         return result;
 }
+
+//  from src/gui/painting/qpathclipper.cpp, line 41, as local:qpathclipper.cpp:comparePoints
+static inline bool comparePoints(const QPointF &a, const QPointF &b)
+{
+    return fuzzyIsNull(a.x() - b.x())
+           && fuzzyIsNull(a.y() - b.y());
+}
+
+//  from src/gui/painting/qpathclipper.cpp, line 79, as local:qpathclipper.cpp:QIntersectionFinder::linesIntersect
+inline bool QIntersectionFinder::linesIntersect(const QLineF &a, const QLineF &b) const
+{
+    const QPointF p1 = a.p1();
+    const QPointF p2 = a.p2();
+
+    const QPointF q1 = b.p1();
+    const QPointF q2 = b.p2();
+
+    if (comparePoints(p1, p2) || comparePoints(q1, q2))
+        return false;
+
+    const bool p1_equals_q1 = comparePoints(p1, q1);
+    const bool p2_equals_q2 = comparePoints(p2, q2);
+
+    if (p1_equals_q1 && p2_equals_q2)
+        return true;
+
+    const bool p1_equals_q2 = comparePoints(p1, q2);
+    const bool p2_equals_q1 = comparePoints(p2, q1);
+
+    if (p1_equals_q2 && p2_equals_q1)
+        return true;
+
+    const QPointF pDelta = p2 - p1;
+    const QPointF qDelta = q2 - q1;
+
+    const qreal par = pDelta.x() * qDelta.y() - pDelta.y() * qDelta.x();
+
+    if (qFuzzyIsNull(par)) {
+        const QPointF normal(-pDelta.y(), pDelta.x());
+
+        // coinciding?
+        if (qFuzzyIsNull(dot(normal, q1 - p1))) {
+            const qreal dp = dot(pDelta, pDelta);
+
+            const qreal tq1 = dot(pDelta, q1 - p1);
+            const qreal tq2 = dot(pDelta, q2 - p1);
+
+            if ((tq1 > 0 && tq1 < dp) || (tq2 > 0 && tq2 < dp))
+                return true;
+
+            const qreal dq = dot(qDelta, qDelta);
+
+            const qreal tp1 = dot(qDelta, p1 - q1);
+            const qreal tp2 = dot(qDelta, p2 - q1);
+
+            if ((tp1 > 0 && tp1 < dq) || (tp2 > 0 && tp2 < dq))
+                return true;
+        }
+
+        return false;
+    }
+
+    const qreal invPar = 1 / par;
+
+    const qreal tp = (qDelta.y() * (q1.x() - p1.x()) -
+                      qDelta.x() * (q1.y() - p1.y())) * invPar;
+
+    if (tp < 0 || tp > 1)
+        return false;
+
+    const qreal tq = (pDelta.y() * (q1.x() - p1.x()) -
+                      pDelta.x() * (q1.y() - p1.y())) * invPar;
+
+    return tq >= 0 && tq <= 1;
+}
+
+//  from src/gui/painting/qpathclipper.cpp, line 277, as local:qpathclipper.cpp:coordinate
+namespace {
+static inline qreal coordinate(const QPointF &pos, int axis)
+{
+    return axis == 0 ? pos.x() : pos.y();
+}
+}  // namespace
+
+//  from src/gui/painting/qpathclipper.cpp, line 634, as local:qpathclipper.cpp:QKdPointTree::build
+inline int QKdPointTree::build(int begin, int end, int depth)
+{
+    Q_ASSERT(end > begin);
+
+    const qreal pivot = component(m_segments->pointAt(m_nodes.at(begin).point), depth & 1);
+
+    int first = begin + 1;
+    int last = end - 1;
+
+    while (first <= last) {
+        const qreal value = component(m_segments->pointAt(m_nodes.at(first).point), depth & 1);
+
+        if (value < pivot)
+            ++first;
+        else {
+            qSwap(m_nodes.at(first), m_nodes.at(last));
+            --last;
+        }
+    }
+
+    if (last != begin)
+        qSwap(m_nodes.at(last), m_nodes.at(begin));
+
+    if (last > begin)
+        m_nodes.at(last).left = &m_nodes.at(build(begin, last, depth + 1));
+    else
+        m_nodes.at(last).left = nullptr;
+
+    if (last + 1 < end)
+        m_nodes.at(last).right = &m_nodes.at(build(last + 1, end, depth + 1));
+    else
+        m_nodes.at(last).right = nullptr;
+
+    return last;
+}
+
+//  from src/gui/painting/qpathclipper.cpp, line 856, as local:qpathclipper.cpp:isLine
+static bool isLine(const QBezier &bezier)
+{
+    const bool equal_1_2 = comparePoints(bezier.pt1(), bezier.pt2());
+    const bool equal_2_3 = comparePoints(bezier.pt2(), bezier.pt3());
+    const bool equal_3_4 = comparePoints(bezier.pt3(), bezier.pt4());
+
+    // point?
+    if (equal_1_2 && equal_2_3 && equal_3_4)
+        return true;
+
+    if (comparePoints(bezier.pt1(), bezier.pt4()))
+        return equal_1_2 || equal_3_4;
+
+    return (equal_1_2 && equal_3_4) || (equal_1_2 && equal_2_3) || (equal_2_3 && equal_3_4);
+}
+
+//  from src/gui/painting/qpathclipper.cpp, line 1253, as local:qpathclipper.cpp:addLineTo
+static void addLineTo(QPainterPath &path, const QPointF &point)
+{
+    const int elementCount = path.elementCount();
+    if (elementCount >= 2) {
+        const QPainterPath::Element &middle = path.elementAt(elementCount - 1);
+        if (middle.type == QPainterPath::LineToElement) {
+            const QPointF first = path.elementAt(elementCount - 2);
+            const QPointF d1 = point - first;
+            const QPointF d2 = middle - first;
+
+            const QPointF p(-d1.y(), d1.x());
+
+            if (qFuzzyIsNull(dot(p, d2))) {
+                path.setElementPositionAt(elementCount - 1, point.x(), point.y());
+                return;
+            }
+        }
+    }
+
+    path.lineTo(point);
+}
+
+//  from src/gui/painting/qpathclipper.cpp, line 1275, as local:qpathclipper.cpp:add
+static void add(QPainterPath &path, const QWingedEdge &list, int edge, QPathEdge::Traversal traversal)
+{
+    QWingedEdge::TraversalStatus status;
+    status.edge = edge;
+    status.traversal = traversal;
+    status.direction = QPathEdge::Forward;
+
+    path.moveTo(*list.vertex(list.edge(edge)->first));
+
+    do {
+        const QPathEdge *ep = list.edge(status.edge);
+
+        addLineTo(path, *list.vertex(ep->vertex(status.direction)));
+
+        if (status.traversal == QPathEdge::LeftTraversal)
+            ep->flag &= ~16;
+        else
+            ep->flag &= ~32;
+
+        status = list.next(status);
+    } while (status.edge != edge);
+}
+
+//  from src/gui/painting/qpathclipper.cpp, line 1313, as _ZNK11QWingedEdge6toPathEv
+inline QPainterPath QWingedEdge::toPath() const
+{
+    QPainterPath path;
+
+    for (int i = 0; i < edgeCount(); ++i) {
+        const QPathEdge *ep = edge(i);
+
+        if (ep->flag & 16) {
+            add(path, *this, i, QPathEdge::LeftTraversal);
+        }
+
+        if (ep->flag & 32)
+            add(path, *this, i, QPathEdge::RightTraversal);
+    }
+
+    return path;
+}
 //  -----------------------------------------------------------------------
 
 //  QWingedEdge::QWingedEdge()

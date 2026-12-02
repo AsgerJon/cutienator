@@ -84,6 +84,7 @@
     "ritual_ZN13QQuickOverlay6d_funcEv": ["address", "address"],
     "ritual_ZNK13QQuickOverlay6d_funcEv": ["address", "address"],
     "ritual_take_QQuickOverlay": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickOverlay": ["address"],
     "ritual_own_ZN13QQuickOverlay10itemChangeEN10QQuickItem10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
     ],

@@ -63,6 +63,7 @@
     "ritual_take_QQuickSpriteEngine": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickSpriteEngine": ["address"],
     "ritual_own_ZN18QQuickSpriteEngine7restartEi": [
       "nothing", "address", "int"
     ],

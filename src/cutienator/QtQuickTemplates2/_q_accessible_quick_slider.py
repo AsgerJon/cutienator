@@ -113,9 +113,10 @@ class QAccessibleQuickSlider(QAccessibleQuickControl):
     """
     #  QList<QAccessible::Attribute> QAccessibleQuickSlider::attributeKeys()
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK22QAccessibleQuickSlider13attributeKeysEv',
-    )
+    ritual = 'ritual_ZNK22QAccessibleQuickSlider13attributeKeysEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK22QAccessibleQuickSlider13attributeKeysEv'
+    address = self.uglySide.call(ritual)
     return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)

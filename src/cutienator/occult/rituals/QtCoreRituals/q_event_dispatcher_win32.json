@@ -47,6 +47,7 @@
     "ritual_take_QEventDispatcherWin32": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QEventDispatcherWin32": ["address"],
     "ritual_own_ZN21QEventDispatcherWin3213processEventsE6QFlagsIN10QEventLoop17ProcessEventsFlagEE": [
       "bool", "address", "int"
     ],

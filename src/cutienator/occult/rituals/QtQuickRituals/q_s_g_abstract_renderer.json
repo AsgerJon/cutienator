@@ -92,6 +92,7 @@
     "ritual_take_QSGAbstractRenderer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGAbstractRenderer": ["address"],
     "ritual_own_ZN19QSGAbstractRenderer18prepareSceneInlineEv": [
       "nothing", "address"
     ],

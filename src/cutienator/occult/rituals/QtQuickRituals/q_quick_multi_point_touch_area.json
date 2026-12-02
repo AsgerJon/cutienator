@@ -138,6 +138,7 @@
     "ritual_take_QQuickMultiPointTouchArea": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickMultiPointTouchArea": ["address"],
     "ritual_own_ZN25QQuickMultiPointTouchArea10touchEventEP11QTouchEvent": [
       "nothing", "address", "address"
     ],

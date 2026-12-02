@@ -29,6 +29,7 @@
     "ritual_take_qdesigner_internal_SelectSignalDialog": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_SelectSignalDialog": ["address"],
     "ritual_get_18qdesigner_internal18SelectSignalDialog4m_ui": [
       "address", "address"
     ],

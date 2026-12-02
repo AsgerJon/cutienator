@@ -148,6 +148,7 @@
     "ritual_take_QQuickBasePositioner": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickBasePositioner": ["address"],
     "ritual_own_ZN20QQuickBasePositioner17componentCompleteEv": [
       "nothing", "address"
     ],

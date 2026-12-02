@@ -51,6 +51,7 @@
       "nothing", "address", "text"
     ],
     "ritual_take_QGeoTiledMapReply": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGeoTiledMapReply": ["address"],
     "ritual_own_ZN17QGeoTiledMapReply5abortEv": ["nothing", "address"],
     "ritual_get_17QGeoTiledMapReply5d_ptr": ["address", "address"],
     "ritual_set_17QGeoTiledMapReply5d_ptr": ["nothing", "address", "address"]

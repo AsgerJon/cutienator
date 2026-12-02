@@ -65,6 +65,7 @@
     "ritual_ZN15QQuickPinchArea6d_funcEv": ["address", "address"],
     "ritual_ZNK15QQuickPinchArea6d_funcEv": ["address", "address"],
     "ritual_take_QQuickPinchArea": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickPinchArea": ["address"],
     "ritual_own_ZN15QQuickPinchArea21childMouseEventFilterEP10QQuickItemP6QEvent": [
       "bool", "address", "address", "address"
     ],

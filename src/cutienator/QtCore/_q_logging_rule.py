@@ -19,12 +19,17 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteFlags, MetaCute
+from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
-from . import QList
+from . import QtMsgType, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from . import QLatin1String
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QLatin1String = WAIT['QLatin1String']
 
 
 class QLoggingRule(CuteMixin, metaclass=MetaCute):
@@ -40,17 +45,14 @@ class QLoggingRule(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLoggingRule that has a ritual and that Python can
-  call so far, 1 name in all: 'parse'. It can be made from Python, in 3 ways;
-  see '__init__'. The data members of Qt's QLoggingRule that Python can read
-  are attributes, 4 in all: 'category', 'messageType', 'flags', 'enabled';
-  see the section 'NAMESPACE'.
+  call so far, 2 names in all: 'pass_', 'parse'. It can be made from Python,
+  in 3 ways; see '__init__'. The data members of Qt's QLoggingRule that
+  Python can read are attributes, 4 in all: 'category', 'messageType',
+  'flags', 'enabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'int QLoggingRule::pass(QLatin1StringView categoryName, QtMsgType
-    type) const': names the enum 'QtMsgType', whose class cannot be named
-    here.
   - Qt's 'QLoggingRule::~QLoggingRule()': the destructor: Python removes its
     C++ QLoggingRule by it, and has no other use for it.
 
@@ -66,9 +68,6 @@ class QLoggingRule(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLoggingRule back gives a copy the ritual made for
     Python, in a new cute QLoggingRule.
-  - Each name of Qt's QLoggingRule that has no cute function yet, 'pass_',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QLoggingRule, each a class in here as in C++,
@@ -158,6 +157,31 @@ class QLoggingRule(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member bool QLoggingRule::enabled
     return self.uglySide.call('ritual_get_12QLoggingRule7enabled')
+
+  @overload(QLatin1String, QtMsgType)
+  def pass_(self, categoryName: QLatin1String, type: QtMsgType) -> int:
+    """
+    Calls Qt's 'int QLoggingRule::pass(QLatin1StringView categoryName,
+    QtMsgType type) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qloggingrule.html#pass
+
+    Parameters
+    ----------
+
+    categoryName : QLatin1String
+      Passed on as a value: Qt reads the C++ QLatin1String, which stays
+      Python's own.
+
+    type : QtMsgType
+      Passed on as its number.
+    """
+    #  int QLoggingRule::pass(QLatin1StringView categoryName, QtMsgType type)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK12QLoggingRule4passE13QLatin1String9QtMsgType',
+        self._valueOf(categoryName), type.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -322,19 +346,6 @@ class QLoggingRule(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN12QLoggingRule5parseE11QStringView', pattern,
     )
-
-  @staticmethod
-  def pass_(*__, **_) -> Never:
-    """
-    Qt's 'int QLoggingRule::pass(QLatin1StringView categoryName, QtMsgType
-    type) const': names the enum 'QtMsgType', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QLoggingRule.pass_' has no cute function yet. Qt's 'int "
-        "QLoggingRule::pass(QLatin1StringView categoryName, QtMsgType type) "
-        "const': names the enum 'QtMsgType', whose class cannot be named "
-        "here.")
 
 
 #  Qt's 'QList<QLoggingRule>': the list of QLoggingRule, which

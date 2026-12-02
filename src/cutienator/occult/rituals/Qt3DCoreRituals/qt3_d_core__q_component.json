@@ -38,6 +38,7 @@
     "ritual_take_Qt3DCore_QComponent": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DCore_QComponent": ["address"],
     "ritual_drop_Qt3DCore_QComponent__QList_Qt3DCore_QEntity": [
       "nothing", "address"
     ],

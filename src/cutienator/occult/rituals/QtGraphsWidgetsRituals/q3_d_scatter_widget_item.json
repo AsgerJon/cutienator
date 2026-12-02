@@ -76,6 +76,7 @@
     "ritual_take_Q3DScatterWidgetItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Q3DScatterWidgetItem": ["address"],
     "ritual_own_ZN20Q3DScatterWidgetItem5eventEP6QEvent": [
       "bool", "address", "address"
     ]

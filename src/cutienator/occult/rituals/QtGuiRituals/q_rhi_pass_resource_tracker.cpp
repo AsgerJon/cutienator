@@ -98,6 +98,91 @@ inline QRhiPassResourceTracker::TextureStage QRhiPassResourceTracker::toPassTrac
 
     Q_UNREACHABLE_RETURN(QRhiPassResourceTracker::TexVertexStage);
 }
+
+//  from src/gui/rhi/qrhi.cpp, line 12099, as local:qrhi.cpp:earlierStage
+static inline QRhiPassResourceTracker::BufferStage earlierStage(QRhiPassResourceTracker::BufferStage a,
+                                                                QRhiPassResourceTracker::BufferStage b)
+{
+    return QRhiPassResourceTracker::BufferStage(qMin(int(a), int(b)));
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 12132, as local:qrhi.cpp:earlierStage@12132
+static inline QRhiPassResourceTracker::TextureStage earlierStage(QRhiPassResourceTracker::TextureStage a,
+                                                                 QRhiPassResourceTracker::TextureStage b)
+{
+    return QRhiPassResourceTracker::TextureStage(qMin(int(a), int(b)));
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 12138, as local:qrhi.cpp:isImageLoadStore
+static inline bool isImageLoadStore(QRhiPassResourceTracker::TextureAccess access)
+{
+    return access == QRhiPassResourceTracker::TexStorageLoad
+            || access == QRhiPassResourceTracker::TexStorageStore
+            || access == QRhiPassResourceTracker::TexStorageLoadStore;
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 12105, as _ZN23QRhiPassResourceTracker14registerBufferEP10QRhiBufferiPNS_12BufferAccessEPNS_11BufferStageERKNS_10UsageStateE
+inline void QRhiPassResourceTracker::registerBuffer(QRhiBuffer *buf, int slot, BufferAccess *access, BufferStage *stage,
+                                             const UsageState &state)
+{
+    auto it = m_buffers.find(buf);
+    if (it != m_buffers.end()) {
+        Buffer &b = it->second;
+        if (Q_UNLIKELY(b.access != *access)) {
+            const QByteArray name = buf->name();
+            qWarning("Buffer %p (%s) used with different accesses within the same pass, this is not allowed.",
+                     buf, name.constData());
+            return;
+        }
+        if (b.stage != *stage) {
+            b.stage = earlierStage(b.stage, *stage);
+            *stage = b.stage;
+        }
+        return;
+    }
+
+    Buffer b;
+    b.slot = slot;
+    b.access = *access;
+    b.stage = *stage;
+    b.stateAtPassBegin = state; // first use -> initial state
+    m_buffers.insert(buf, b);
+}
+
+//  from src/gui/rhi/qrhi.cpp, line 12145, as _ZN23QRhiPassResourceTracker15registerTextureEP11QRhiTexturePNS_13TextureAccessEPNS_12TextureStageERKNS_10UsageStateE
+inline void QRhiPassResourceTracker::registerTexture(QRhiTexture *tex, TextureAccess *access, TextureStage *stage,
+                                              const UsageState &state)
+{
+    auto it = m_textures.find(tex);
+    if (it != m_textures.end()) {
+        Texture &t = it->second;
+        if (t.access != *access) {
+            // Different subresources of a texture may be used for both load
+            // and store in the same pass. (think reading from one mip level
+            // and writing to another one in a compute shader) This we can
+            // handle by treating the entire resource as read-write.
+            if (Q_LIKELY(isImageLoadStore(t.access) && isImageLoadStore(*access))) {
+                t.access = QRhiPassResourceTracker::TexStorageLoadStore;
+                *access = t.access;
+            } else {
+                const QByteArray name = tex->name();
+                qWarning("Texture %p (%s) used with different accesses within the same pass, this is not allowed.",
+                         tex, name.constData());
+            }
+        }
+        if (t.stage != *stage) {
+            t.stage = earlierStage(t.stage, *stage);
+            *stage = t.stage;
+        }
+        return;
+    }
+
+    Texture t;
+    t.access = *access;
+    t.stage = *stage;
+    t.stateAtPassBegin = state; // first use -> initial state
+    m_textures.insert(tex, t);
+}
 //  -----------------------------------------------------------------------
 
 //  bool QRhiPassResourceTracker::isEmpty() const

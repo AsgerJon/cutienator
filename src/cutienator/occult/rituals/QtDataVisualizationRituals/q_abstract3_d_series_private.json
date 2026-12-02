@@ -94,6 +94,7 @@
     "ritual_take_QAbstract3DSeriesPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstract3DSeriesPrivate": ["address"],
     "ritual_own_ZN24QAbstract3DSeriesPrivate12setDataProxyEP18QAbstractDataProxy": [
       "nothing", "address", "address"
     ],

@@ -21,6 +21,7 @@
     "ritual_ZN17QQuickPathElementC1EP7QObject": ["address", "address"],
     "ritual_ZN17QQuickPathElement7changedEv": ["nothing", "address"],
     "ritual_take_QQuickPathElement": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickPathElement": ["address"],
     "ritual_list_make_QQuickPathElement_ptr": ["address"],
     "ritual_list_add_QQuickPathElement_ptr": [
       "nothing", "address", "address"

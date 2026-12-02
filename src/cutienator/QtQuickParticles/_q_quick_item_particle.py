@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QMetaObject, QObject
+from ..QtCore import QList, QMetaObject, QObject, QSet
 from ..QtQuick import QQuickItem
 from . import QQuickParticlePainter
 
@@ -62,9 +62,9 @@ class QQuickItemParticle(QQuickParticlePainter):
   'clockShouldUpdate', 'updateClock', 'reconnectSystem', 'reconnectParent',
   'processDeletables', 'tick'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQuickItemParticle that Python can
-  read are attributes, 11 in all: 'm_managed', 'm_fade', 'm_pendingItems',
-  'm_lastT', 'm_activeCount', 'm_delegate', 'clock',
-  'm_systemRunStateConnection', 'm_systemPauseStateConnection',
+  read are attributes, 13 in all: 'm_deletables', 'm_managed', 'm_fade',
+  'm_pendingItems', 'm_stasis', 'm_lastT', 'm_activeCount', 'm_delegate',
+  'clock', 'm_systemRunStateConnection', 'm_systemPauseStateConnection',
   'm_systemEnabledStateConnection', 'm_parentEnabledStateConnection'; see the
   section 'NAMESPACE'.
 
@@ -197,8 +197,8 @@ class QQuickItemParticle(QQuickParticlePainter):
   #  each a 'Signal'.
   __qt_signals__ = ('fadeChanged', 'delegateChanged')
 
-  #  A C++ QQuickItemParticle Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickItemParticle Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickItemParticle'
 
@@ -212,9 +212,11 @@ class QQuickItemParticle(QQuickParticlePainter):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_deletables = Field()
   m_managed = Field()
   m_fade = Field()
   m_pendingItems = Field()
+  m_stasis = Field()
   m_lastT = Field()
   m_activeCount = Field()
   m_delegate = Field()
@@ -229,6 +231,21 @@ class QQuickItemParticle(QQuickParticlePainter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_deletables.GET
+  def _getM_deletables(self) -> QSet[QQuickItem]:
+    """
+    Reads Qt's data member 'QSet<QQuickItem *>
+    QQuickItemParticle::m_deletables' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickItemParticle. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQuickItem *>
+    #      QQuickItemParticle::m_deletables
+    address = self.uglySide.call(
+        'ritual_get_18QQuickItemParticle12m_deletables',
+    )
+    return QSet[QQuickItem]._cuteInside(address, self)
 
   @m_managed.GET
   def _getM_managed(self) -> QList[QQuickItem]:
@@ -265,6 +282,18 @@ class QQuickItemParticle(QQuickParticlePainter):
         'ritual_get_18QQuickItemParticle14m_pendingItems',
     )
     return QList[QQuickItem]._cuteInside(address, self)
+
+  @m_stasis.GET
+  def _getM_stasis(self) -> QSet[QQuickItem]:
+    """
+    Reads Qt's data member 'QSet<QQuickItem *> QQuickItemParticle::m_stasis'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickItemParticle. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSet<QQuickItem *> QQuickItemParticle::m_stasis
+    address = self.uglySide.call('ritual_get_18QQuickItemParticle8m_stasis')
+    return QSet[QQuickItem]._cuteInside(address, self)
 
   @m_lastT.GET
   def _getM_lastT(self) -> float:
@@ -427,6 +456,24 @@ class QQuickItemParticle(QQuickParticlePainter):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_deletables.SET
+  def _setM_deletables(self, value: QSet[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuickItem *>
+    QQuickItemParticle::m_deletables'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuickItem](value)
+    if not isinstance(value, QSet[QQuickItem]):
+      raise TypeException('m_deletables', value, QSet[QQuickItem])
+    #  writes the data member QSet<QQuickItem *>
+    #      QQuickItemParticle::m_deletables
+    self.uglySide.call(
+        'ritual_set_18QQuickItemParticle12m_deletables',
+        self._valueOf(value),
+    )
+
   @m_managed.SET
   def _setM_managed(self, value: QList[QQuickItem]) -> None:
     """
@@ -471,6 +518,22 @@ class QQuickItemParticle(QQuickParticlePainter):
     self.uglySide.call(
         'ritual_set_18QQuickItemParticle14m_pendingItems',
         self._valueOf(value),
+    )
+
+  @m_stasis.SET
+  def _setM_stasis(self, value: QSet[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuickItem *>
+    QQuickItemParticle::m_stasis'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuickItem](value)
+    if not isinstance(value, QSet[QQuickItem]):
+      raise TypeException('m_stasis', value, QSet[QQuickItem])
+    #  writes the data member QSet<QQuickItem *> QQuickItemParticle::m_stasis
+    self.uglySide.call(
+        'ritual_set_18QQuickItemParticle8m_stasis', self._valueOf(value),
     )
 
   @m_lastT.SET

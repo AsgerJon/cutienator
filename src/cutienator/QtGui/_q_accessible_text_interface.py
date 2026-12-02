@@ -52,8 +52,8 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
   ------------------
 
   5 of the 22 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -83,8 +83,8 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAccessibleTextInterface'
 
-  #  A C++ QAccessibleTextInterface Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAccessibleTextInterface Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAccessibleTextInterface'
 
@@ -552,14 +552,14 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QAccessibleTextInterface::QAccessibleTextInterface()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    abstract, so C++ cannot make one, and the Cute++ class does not fill in
+    every function it leaves open.
     """
     raise NotImplementedError(
         "'QAccessibleTextInterface.__init__' has no cute function yet. Qt's "
         "'QAccessibleTextInterface::QAccessibleTextInterface()': the class "
-        "is abstract, so C++ cannot make one, and the C++ class of ours "
-        "does not fill in every function it leaves open.")
+        "is abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

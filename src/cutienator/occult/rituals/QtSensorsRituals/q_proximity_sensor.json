@@ -18,6 +18,7 @@
     "ritual_ZN16QProximitySensorC1EP7QObject": ["address", "address"],
     "ritual_ZN16QProximitySensorD1Ev": ["nothing", "address"],
     "ritual_ZNK16QProximitySensor7readingEv": ["address", "address"],
-    "ritual_take_QProximitySensor": ["bool", "address", "chars", "address"]
+    "ritual_take_QProximitySensor": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QProximitySensor": ["address"]
   }
 }

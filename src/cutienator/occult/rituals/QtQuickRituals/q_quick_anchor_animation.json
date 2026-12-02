@@ -41,6 +41,7 @@
     "ritual_take_QQuickAnchorAnimation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickAnchorAnimation": ["address"],
     "ritual_drop_QQuickAnchorAnimation__QQmlListProperty_QQuickItem": [
       "nothing", "address"
     ],

@@ -34,6 +34,7 @@
     "ritual_take_QQuickRotationAnimator": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickRotationAnimator": ["address"],
     "ritual_own_ZNK22QQuickRotationAnimator9createJobEv": [
       "address", "address"
     ],

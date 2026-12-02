@@ -72,6 +72,7 @@
     "ritual_ZN15QSpline3DSeriesC1ER22QSpline3DSeriesPrivateP7QObject": [
       "address", "address", "address"
     ],
-    "ritual_take_QSpline3DSeries": ["bool", "address", "chars", "address"]
+    "ritual_take_QSpline3DSeries": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSpline3DSeries": ["address"]
   }
 }

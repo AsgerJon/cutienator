@@ -164,31 +164,10 @@ class QPlaceManagerEngine(QObject):
       'dataChanged',
   )
 
-  #  A C++ QPlaceManagerEngine Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QPlaceManagerEngine Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlaceManagerEngine'
-
-  #  The functions Qt calls itself that QPlaceManagerEngine is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'childCategoryIds': (
-          'QStringList QPlaceManagerEngine::childCategoryIds(const QString '
-          '&) const',
-      ),
-      'childCategories': (
-          'QList<QPlaceCategory> '
-          'QPlaceManagerEngine::childCategories(const QString &) const',
-      ),
-      'locales': (
-          'QList<QLocale> QPlaceManagerEngine::locales() const',
-      ),
-      'setLocales': (
-          'void QPlaceManagerEngine::setLocales(const QList<QLocale> &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QPlaceManagerEngine is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -267,11 +246,37 @@ class QPlaceManagerEngine(QObject):
                ('address', 'text', ''),
            )),
       ),
+      'childCategoryIds': (
+          ('_ZNK19QPlaceManagerEngine16childCategoryIdsERK7QString',
+           ('address', 'list', 'QList|text'),
+           (
+               ('address', 'text', ''),
+           )),
+      ),
       'category': (
           ('_ZNK19QPlaceManagerEngine8categoryERK7QString',
            ('address', 'value', 'QtLocation:QPlaceCategory'),
            (
                ('address', 'text', ''),
+           )),
+      ),
+      'childCategories': (
+          ('_ZNK19QPlaceManagerEngine15childCategoriesERK7QString',
+           ('address', 'list', 'QList|QtLocation:QPlaceCategory'),
+           (
+               ('address', 'text', ''),
+           )),
+      ),
+      'locales': (
+          ('_ZNK19QPlaceManagerEngine7localesEv',
+           ('address', 'list', 'QList|QtCore:QLocale'),
+           ()),
+      ),
+      'setLocales': (
+          ('_ZN19QPlaceManagerEngine10setLocalesERK5QListI7QLocaleE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtCore:QLocale'),
            )),
       ),
       'constructIconUrl': (
@@ -432,10 +437,11 @@ class QPlaceManagerEngine(QObject):
     """
     #  QStringList QPlaceManagerEngine::childCategoryIds(const QString
     #      &categoryId) const
-    address = self.uglySide.call(
-        'ritual_ZNK19QPlaceManagerEngine16childCategoryIdsERK7QString',
-        categoryId,
-    )
+    ritual = 'ritual_ZNK19QPlaceManagerEngine16childCategoryIdsERK7QString'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QPlaceManagerEngine16childCategoryIdsERK7QString')
+    address = self.uglySide.call(ritual, categoryId)
     return QStringList._cuteOwning(address)
 
   @overload(str)
@@ -490,10 +496,11 @@ class QPlaceManagerEngine(QObject):
     """
     #  QList<QPlaceCategory> QPlaceManagerEngine::childCategories(const
     #      QString &parentId) const
-    address = self.uglySide.call(
-        'ritual_ZNK19QPlaceManagerEngine15childCategoriesERK7QString',
-        parentId,
-    )
+    ritual = 'ritual_ZNK19QPlaceManagerEngine15childCategoriesERK7QString'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QPlaceManagerEngine15childCategoriesERK7QString')
+    address = self.uglySide.call(ritual, parentId)
     from . import QPlaceCategory
     return QList[QPlaceCategory]._cuteOwning(address)
 
@@ -510,7 +517,10 @@ class QPlaceManagerEngine(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QLocale> QPlaceManagerEngine::locales() const
-    address = self.uglySide.call('ritual_ZNK19QPlaceManagerEngine7localesEv')
+    ritual = 'ritual_ZNK19QPlaceManagerEngine7localesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK19QPlaceManagerEngine7localesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QLocale
     return QList[QLocale]._cuteOwning(address)
 
@@ -643,10 +653,12 @@ class QPlaceManagerEngine(QObject):
       an element does not fit.
     """
     #  void QPlaceManagerEngine::setLocales(const QList<QLocale> &locales)
-    self.uglySide.call(
-        'ritual_ZN19QPlaceManagerEngine10setLocalesERK5QListI7QLocaleE',
-        self._valueOf(locales),
-    )
+    ritual = 'ritual_ZN19QPlaceManagerEngine10setLocalesERK5QListI7QLocaleE'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QPlaceManagerEngine10setLocalesERK5QListI7QLocale'
+          'E')
+    self.uglySide.call(ritual, self._valueOf(locales))
 
   @overload(str)
   def setManagerName(self, managerName: str) -> None:

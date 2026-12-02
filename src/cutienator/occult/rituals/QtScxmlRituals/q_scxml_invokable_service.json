@@ -34,6 +34,7 @@
     "ritual_take_QScxmlInvokableService": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QScxmlInvokableService": ["address"],
     "ritual_list_make_QScxmlInvokableService_ptr": ["address"],
     "ritual_list_add_QScxmlInvokableService_ptr": [
       "nothing", "address", "address"

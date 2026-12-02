@@ -45,6 +45,7 @@
     "ritual_take_QmlAmbientLightSensorReading": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QmlAmbientLightSensorReading": ["address"],
     "ritual_own_ZNK28QmlAmbientLightSensorReading7readingEv": [
       "address", "address"
     ],

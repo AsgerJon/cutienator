@@ -29,6 +29,7 @@
     "ritual_take_QKeyEventTransition": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QKeyEventTransition": ["address"],
     "ritual_own_ZN19QKeyEventTransition9eventTestEP6QEvent": [
       "bool", "address", "address"
     ],

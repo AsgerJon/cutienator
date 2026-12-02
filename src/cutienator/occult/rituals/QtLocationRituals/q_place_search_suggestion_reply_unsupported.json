@@ -22,6 +22,7 @@
     ],
     "ritual_take_QPlaceSearchSuggestionReplyUnsupported": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QPlaceSearchSuggestionReplyUnsupported": ["address"]
   }
 }

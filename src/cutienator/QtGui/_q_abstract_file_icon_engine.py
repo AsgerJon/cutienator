@@ -56,8 +56,8 @@ class QAbstractFileIconEngine(QPixmapIconEngine):
   ------------------
 
   2 of the 10 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open; 1 a template.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open; 1 a template.
 
   What to expect
   --------------
@@ -232,14 +232,14 @@ class QAbstractFileIconEngine(QPixmapIconEngine):
     """
     Qt's 'QAbstractFileIconEngine::QAbstractFileIconEngine(const QFileInfo
     &info, QPlatformTheme::IconOptions opts)': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    cannot make one, and the Cute++ class does not fill in every function it
+    leaves open.
     """
     raise NotImplementedError(
         "'QAbstractFileIconEngine.__init__' has no cute function yet. Qt's "
         "'QAbstractFileIconEngine::QAbstractFileIconEngine(const QFileInfo "
         "&info, QPlatformTheme::IconOptions opts)': the class is abstract, "
-        "so C++ cannot make one, and the C++ class of ours does not fill in "
+        "so C++ cannot make one, and the Cute++ class does not fill in "
         "every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -22,6 +22,7 @@
     "ritual_ZN15QV4DebugServiceC1EfP7QObject": [
       "address", "float", "address"
     ],
-    "ritual_take_QV4DebugService": ["bool", "address", "chars", "address"]
+    "ritual_take_QV4DebugService": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QV4DebugService": ["address"]
   }
 }

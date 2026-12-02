@@ -88,6 +88,7 @@
     "ritual_ZN16QQmlXmlListModel11deleteReplyEv": ["nothing", "address"],
     "ritual_cast_QQmlXmlListModel_QQmlParserStatus": ["address", "address"],
     "ritual_take_QQmlXmlListModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlXmlListModel": ["address"],
     "ritual_own_ZNK16QQmlXmlListModel5indexEiiRK11QModelIndex": [
       "address", "address", "int", "int", "address"
     ],
@@ -155,6 +156,7 @@
     "ritual_get_16QQmlXmlListModel13m_highestRole": ["int", "address"],
     "ritual_set_16QQmlXmlListModel13m_highestRole": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_own_ZNK16QQmlXmlListModel9roleNamesEv": ["address", "address"]
   }
 }

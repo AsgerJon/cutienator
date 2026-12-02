@@ -81,8 +81,8 @@ class QBluetoothSocketBasePrivate(QObject):
   ------------------
 
   4 of the 29 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open; 1 leans on 'QBluetoothSocketBasePrivate.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open; 1 leans on 'QBluetoothSocketBasePrivate.
 
   What to expect
   --------------
@@ -115,9 +115,9 @@ class QBluetoothSocketBasePrivate(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QBluetoothSocketBasePrivate'
 
-  #  A C++ QBluetoothSocketBasePrivate Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QBluetoothSocketBasePrivate Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QBluetoothSocketBasePrivate'
 
   #  The functions Qt calls itself that QBluetoothSocketBasePrivate is the
@@ -862,15 +862,15 @@ class QBluetoothSocketBasePrivate(QObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QBluetoothSocketBasePrivate::QBluetoothSocketBasePrivate(QObject
-    *parent)': the class is abstract, so C++ cannot make one, and the C++
-    class of ours does not fill in every function it leaves open.
+    *parent)': the class is abstract, so C++ cannot make one, and the Cute++
+    class does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QBluetoothSocketBasePrivate.__init__' has no cute function yet. "
         "Qt's "
         "'QBluetoothSocketBasePrivate::QBluetoothSocketBasePrivate(QObject "
         "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+        "Cute++ class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

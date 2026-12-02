@@ -78,6 +78,7 @@
     "ritual_take_QSGAbstractSoftwareRenderer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGAbstractSoftwareRenderer": ["address"],
     "ritual_own_ZN27QSGAbstractSoftwareRenderer11nodeChangedEP7QSGNode6QFlagsINS0_13DirtyStateBitEE": [
       "nothing", "address", "address", "int"
     ],

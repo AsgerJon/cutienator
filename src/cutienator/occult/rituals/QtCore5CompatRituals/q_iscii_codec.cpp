@@ -196,6 +196,74 @@ inline int QIsciiCodec::mibEnum() const
 inline QIsciiCodec::~QIsciiCodec()
 {
 }
+
+//  from ../qt5compat/src/core5/codecs/qisciicodec.cpp, line 154, as _ZNK11QIsciiCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE
+inline QByteArray QIsciiCodec::convertFromUnicode(const QChar *uc, int len, ConverterState *state) const
+{
+    char replacement = '?';
+    bool halant = false;
+    if (state) {
+        if (state->flags & ConvertInvalidToNull)
+            replacement = 0;
+        halant = state->state_data[0];
+    }
+    int invalid = 0;
+
+    QByteArray result(2 * len, QT_PREPEND_NAMESPACE(Qt::Uninitialized)); // worst case
+
+    uchar *ch = reinterpret_cast<uchar *>(result.data());
+
+    const int base = codecs[idx].base;
+
+    for (int i =0; i < len; ++i) {
+        const ushort codePoint = uc[i].unicode();
+
+        /* The low 7 bits of ISCII is plain ASCII. However, we go all the
+         * way up to 0xA0 such that we can roundtrip with convertToUnicode()'s
+         * behavior. */
+        if(codePoint < 0xA0) {
+            *ch++ = static_cast<uchar>(codePoint);
+            continue;
+        }
+
+        const int pos = codePoint - base;
+        if (pos > 0 && pos < 0x80) {
+            uchar iscii = uni_to_iscii_table[pos];
+            if (iscii > 0x80) {
+                *ch++ = iscii;
+            } else if (iscii) {
+                Q_ASSERT((2 * iscii) < (sizeof(uni_to_iscii_pairs) / sizeof(uni_to_iscii_pairs[0])));
+                const uchar *pair = uni_to_iscii_pairs + 2*iscii;
+                *ch++ = *pair++;
+                *ch++ = *pair++;
+            } else {
+                *ch++ = replacement;
+                ++invalid;
+            }
+        } else {
+            if (uc[i].unicode() == 0x200c) { // ZWNJ
+                if (halant)
+                    // Consonant Halant ZWNJ -> Consonant Halant Halant
+                    *ch++ = 0xe8;
+            } else if (uc[i].unicode() == 0x200d) { // ZWJ
+                if (halant)
+                    // Consonant Halant ZWJ -> Consonant Halant Nukta
+                    *ch++ = 0xe9;
+            } else {
+                *ch++ = replacement;
+                ++invalid;
+            }
+        }
+        halant = (pos == 0x4d);
+    }
+    result.truncate(ch - (uchar *)result.data());
+
+    if (state) {
+        state->invalidChars += invalid;
+        state->state_data[0] = halant;
+    }
+    return result;
+}
 //  -----------------------------------------------------------------------
 
 //  A QIsciiCodec that Python can take functions over in. Every QIsciiCodec
@@ -216,10 +284,13 @@ typedef int (*CuteQIsciiCodecCall1)(const void *, int *);
 typedef const QByteArray * (*CuteQIsciiCodecCall2)(const void *, const QChar *, int, QTextCodec::ConverterState *, int *);
 #endif  // QT_CONFIG(codecs)
 #endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+typedef const QList<QByteArray> * (*CuteQIsciiCodecCall3)(const void *, int *);
+#endif  // QT_CONFIG(textcodec)
 class CuteQIsciiCodec : public QIsciiCodec {
 public:
   using QIsciiCodec::QIsciiCodec;
-  void *taken[3] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(textcodec)
@@ -246,6 +317,12 @@ public:
     }
 #endif  // QT_CONFIG(codecs)
 #endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+    if (!std::strcmp(key, "_ZNK10QTextCodec7aliasesEv")) {
+      taken[3] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(textcodec)
     return false;
   }
 
@@ -254,10 +331,10 @@ public:
   //  QByteArray QIsciiCodec::name() const
   QByteArray name() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQIsciiCodecCall0 call = reinterpret_cast<CuteQIsciiCodecCall0>(taken[0]);
-      const QByteArray * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQIsciiCodecCall0 cuteCall = reinterpret_cast<CuteQIsciiCodecCall0>(taken[0]);
+      const QByteArray * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QIsciiCodec::name();
   }
@@ -269,10 +346,10 @@ public:
   //  int QIsciiCodec::mibEnum() const
   int mibEnum() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQIsciiCodecCall1 call = reinterpret_cast<CuteQIsciiCodecCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQIsciiCodecCall1 cuteCall = reinterpret_cast<CuteQIsciiCodecCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIsciiCodec::mibEnum();
   }
@@ -288,14 +365,27 @@ public:
       int a1,
       QTextCodec::ConverterState *a2) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQIsciiCodecCall2 call = reinterpret_cast<CuteQIsciiCodecCall2>(taken[2]);
-      const QByteArray * given = call(this, a0, a1, a2, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQIsciiCodecCall2 cuteCall = reinterpret_cast<CuteQIsciiCodecCall2>(taken[2]);
+      const QByteArray * cuteGiven = cuteCall(this, a0, a1, a2, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QIsciiCodec::convertFromUnicode(a0, a1, a2);
   }
 #endif  // QT_CONFIG(codecs)
+#endif  // QT_CONFIG(textcodec)
+
+#if QT_CONFIG(textcodec)
+  //  QList<QByteArray> QTextCodec::aliases() const
+  QList<QByteArray> aliases() const override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQIsciiCodecCall3 cuteCall = reinterpret_cast<CuteQIsciiCodecCall3>(taken[3]);
+      const QList<QByteArray> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QTextCodec::aliases();
+  }
 #endif  // QT_CONFIG(textcodec)
 };
 
@@ -381,6 +471,33 @@ int ritual_get_11QIsciiCodec3idx(QIsciiCodec *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_set_11QIsciiCodec3idx(QIsciiCodec *self, int value) {
   self->idx = value;
+}
+
+#endif  // QT_CONFIG(codecs)
+#endif  // QT_CONFIG(codecs) && QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(codecs) && QT_CONFIG(textcodec)
+#if QT_CONFIG(codecs)
+
+//  QIsciiCodec::QIsciiCodec(int i)
+extern "C" Q_DECL_EXPORT
+QIsciiCodec *ritual_ZN11QIsciiCodecC1Ei(int i) {
+  return new CuteQIsciiCodec(i);
+}
+
+//  QByteArray QIsciiCodec::convertFromUnicode(const QChar *a0, int a1,
+//      ConverterState *a2) const
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_own_ZNK11QIsciiCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE(
+    const QIsciiCodec *self,
+    const QChar *a0,
+    int a1,
+    QTextCodec::ConverterState *a2) {
+  return new QByteArray(self->QIsciiCodec::convertFromUnicode(a0, a1, a2));
 }
 
 #endif  // QT_CONFIG(codecs)

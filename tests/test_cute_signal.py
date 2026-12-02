@@ -271,14 +271,12 @@ class TestCuteSignal(BaseTest):
       self.Counter.bare.connect(7)
 
   def test_unknown_type_refused(self) -> None:
-    """A type a signal cannot hand over is refused when the object is
-    made."""
-
-    class Odd(self.QObject):
-      odd = Signal(list)
-
+    """A type a signal cannot hand over is refused by the class
+    statement, which makes the extra method list of the class."""
     with self.assertRaises(TypeError):
-      Odd().objectName()
+
+      class Odd(self.QObject):
+        odd = Signal(list)
 
   def test_object_gone(self) -> None:
     """A tied signal of an object Python let go of refuses."""
@@ -514,12 +512,60 @@ class TestCuteSignal(BaseTest):
     self.assertEqual(
         self.QObject.objectNameChanged.getClassSlots(Thrice), ('named',))
 
-  def test_signals_added_once(self) -> None:
-    """A second meta-object of its own is refused."""
-    counter = self.Counter()
-    counter.objectName()
-    with self.assertRaises(RuntimeError):
-      Signal._addSignals(counter, {'changed': self.Counter.changed})
+  def test_one_list_for_each_class(self) -> None:
+    """One extra method list for each class, made with the class; a
+    subclass builds its own on its parent's, as moc does; an object
+    that is no Cute++ object is refused; where Qt's library hides the
+    method list a list is built on, the first object gives it."""
+    from cutienator.occult import Rituals
+    held = Signal.__class_lists__[self.Counter]
+    first, second = self.Counter(), self.Counter()
+    first.objectName()
+    second.objectName()
+    self.assertIs(Signal._indexesOf(first), Signal._indexesOf(second))
+    index = Signal._indexesOf(first)[('changed', 0)]
+    #  A Python 'int' crosses as Qt's 'qlonglong'; see '_typeNameOf'.
+    self.assertEqual(
+        first.metaObject().indexOfSignal('changed(qlonglong)'), index)
+
+    class Louder(self.Counter):
+      shouted = Signal(str)
+
+    self.assertIn(Louder, Signal.__class_lists__)
+    louder = Louder()
+    louder.objectName()
+    self.assertEqual(Signal._indexesOf(louder)[('changed', 0)], index)
+    self.assertGreater(Signal._indexesOf(louder)[('shouted', 0)], index)
+    self.assertIs(Signal.__class_lists__[self.Counter], held)
+    louder.shouted.connect(self._note)
+    louder.shouted.emit('hey')
+    self.assertEqual(self.seen, [('hey',)])
+    real = Rituals.call
+
+    def refusing(name: str, *args: Any) -> Any:
+      if name == 'ritual_cute_set_class_meta':
+        return False
+      return real(name, *args)
+
+    with mock.patch.object(Rituals, 'call', refusing):
+      with self.assertRaises(RuntimeError):
+        self.Counter().objectName()
+
+    def lacking(partName: str, name: str, *args: Any) -> Any:
+      raise NotImplementedError(name)
+
+    with mock.patch.object(Rituals, 'callFrom', lacking):
+
+      class Lacking(self.QObject):
+        lost = Signal(int)
+
+    self.assertIsInstance(
+        Signal.__class_lists__[Lacking], NotImplementedError)
+    lacked = Lacking()
+    lacked.objectName()
+    self.assertEqual(
+        lacked.metaObject().indexOfSignal('lost(qlonglong)'),
+        Signal._indexesOf(lacked)[('lost', 0)])
 
   def test_built_again_keeps_signal(self) -> None:
     """A function built anew at the name of a signal goes into it."""

@@ -167,20 +167,23 @@ class QDeclarativePolylineMapItem(QDeclarativeGeoMapItemBase):
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('pathChanged',)
 
-  #  A C++ QDeclarativePolylineMapItem Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QDeclarativePolylineMapItem Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDeclarativePolylineMapItem'
 
   #  The functions Qt calls itself that QDeclarativePolylineMapItem is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  first to declare. A class of a program built on it can write one anew,
+  #  and Qt then calls that. For each name: the key C++ knows the function
+  #  by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'setPath': (
-          'void QDeclarativePolylineMapItem::setPath(const '
-          'QList<QGeoCoordinate> &)',
+          ('_ZN27QDeclarativePolylineMapItem7setPathERK5QListI14QGeoCoordin'
+           'ateE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtPositioning:QGeoCoordinate'),
+           )),
       ),
   }
 
@@ -454,11 +457,14 @@ class QDeclarativePolylineMapItem(QDeclarativeGeoMapItemBase):
     """
     #  void QDeclarativePolylineMapItem::setPath(const QList<QGeoCoordinate>
     #      &value)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN27QDeclarativePolylineMapItem7setPathERK5QListI14QGeoCoor'
-        'dinateE',
-        self._valueOf(value),
-    )
+        'dinateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN27QDeclarativePolylineMapItem7setPathERK5QListI14QG'
+          'eoCoordinateE')
+    self.uglySide.call(ritual, self._valueOf(value))
 
   @overload(QGeoPath)
   def setPath(self, path: QGeoPath) -> None:

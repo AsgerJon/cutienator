@@ -68,6 +68,9 @@
     ],
     "ritual_own_ZNK11QIconEngine5writeER11QDataStream": [
       "bool", "address", "address"
+    ],
+    "ritual_own_ZN11QIconEngine14availableSizesEN5QIcon4ModeENS0_5StateE": [
+      "address", "address", "int", "int"
     ]
   }
 }

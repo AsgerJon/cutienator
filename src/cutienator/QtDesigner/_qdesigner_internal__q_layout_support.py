@@ -436,8 +436,8 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
           'ritual_cast_qdesigner_internal_QLayoutSupport_QDesignerLayoutDecorationExtension',
   }
 
-  #  A C++ qdesigner_internal::QLayoutSupport Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ qdesigner_internal::QLayoutSupport Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_qdesigner_internal_QLayoutSupport'
 
@@ -812,10 +812,13 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
     """
     #  QWidgetList qdesigner_internal::QLayoutSupport::widgets(QLayout
     #      *layout) const
-    address = self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal14QLayoutSupport7widgetsEP7QLayout',
-        self._addressOf(layout),
-    )
+    ritual = (
+        'ritual_ZNK18qdesigner_internal14QLayoutSupport7widgetsEP7QLayout')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18qdesigner_internal14QLayoutSupport7widgetsEP7QLa'
+          'yout')
+    address = self.uglySide.call(ritual, self._addressOf(layout))
     from ..QtWidgets import QWidget
     return QList[QWidget]._cuteOwning(address)
 

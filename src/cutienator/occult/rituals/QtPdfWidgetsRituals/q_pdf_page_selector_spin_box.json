@@ -34,6 +34,7 @@
     "ritual_take_QPdfPageSelectorSpinBox": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPdfPageSelectorSpinBox": ["address"],
     "ritual_own_ZNK23QPdfPageSelectorSpinBox13valueFromTextERK7QString": [
       "int", "address", "text"
     ],

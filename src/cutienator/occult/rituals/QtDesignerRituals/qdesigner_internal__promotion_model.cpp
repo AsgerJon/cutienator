@@ -34,6 +34,7 @@
 //  Copyright (C) The Qt Company Ltd. It stays under the license
 //  of each file it comes from, as its own SPDX line has it:
 //    LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+//    NOASSERTION
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
 
@@ -227,6 +228,77 @@ inline void PromotionModel::initializeHeaders() {
         horizontalLabels += tr("Global include");
         horizontalLabels += tr("Usage");
         setHorizontalHeaderLabels (horizontalLabels);
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/promotionmodel.cpp, line 24, as local:promotionmodel.cpp:modelRow
+namespace {
+inline StandardItemList modelRow() {
+        StandardItemList rc;
+        for (int i = 0; i < NumColumns; i++) {
+            rc.push_back(new QStandardItem());
+        }
+        return rc;
+    }
+}  // namespace
+
+//  from ../qttools/src/designer/src/lib/shared/promotionmodel.cpp, line 33, as local:promotionmodel.cpp:baseModelRow
+namespace {
+inline StandardItemList baseModelRow(const QDesignerWidgetDataBaseItemInterface *dbItem) {
+        StandardItemList rc =  modelRow();
+
+        rc[ClassNameColumn]->setText(dbItem->name());
+        for (int i = 0; i < NumColumns; i++) {
+            rc[i]->setFlags(Qt::ItemIsEnabled);
+        }
+        return rc;
+    }
+}  // namespace
+
+//  from ../qttools/src/designer/src/lib/shared/promotionmodel.cpp, line 44, as local:promotionmodel.cpp:promotedModelRow
+namespace {
+inline StandardItemList promotedModelRow(QDesignerWidgetDataBaseItemInterface *baseItem,
+                                      QDesignerWidgetDataBaseItemInterface *dbItem,
+                                      bool referenced)
+    {
+        qdesigner_internal::PromotionModel::ModelData data;
+        data.baseItem = baseItem;
+        data.promotedItem = dbItem;
+        data.referenced = referenced;
+
+        const QVariant userData = QVariant::fromValue(data);
+
+        StandardItemList rc =  modelRow();
+        // name
+        rc[ClassNameColumn]->setText(dbItem->name());
+        rc[ClassNameColumn]->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled|Qt::ItemIsEditable);
+        rc[ClassNameColumn]->setData(userData);
+        // header
+        const qdesigner_internal::IncludeSpecification spec = qdesigner_internal::includeSpecification(dbItem->includeFile());
+        rc[IncludeFileColumn]->setText(spec.first);
+        rc[IncludeFileColumn]->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled|Qt::ItemIsEditable);
+        rc[IncludeFileColumn]->setData(userData);
+        // global include
+        rc[IncludeTypeColumn]->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled|Qt::ItemIsEditable|Qt::ItemIsUserCheckable);
+        rc[IncludeTypeColumn]->setData(userData);
+        rc[IncludeTypeColumn]->setCheckState(spec.second == qdesigner_internal::IncludeGlobal ? Qt::Checked : Qt::Unchecked);
+        // referenced
+        rc[ReferencedColumn]->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled);
+        rc[ClassNameColumn]->setData(userData);
+        if (!referenced) {
+            //: Usage of promoted widgets
+            static const QString notUsed = QCoreApplication::translate("PromotionModel", "Not used");
+            rc[ReferencedColumn]->setText(notUsed);
+        }
+        return rc;
+    }
+}  // namespace
+
+//  from ../qttools/src/designer/src/lib/shared/promotionmodel.cpp, line 164, as _ZNK18qdesigner_internal14PromotionModel12indexOfClassERK7QString
+namespace qdesigner_internal {
+inline QModelIndex PromotionModel::indexOfClass(const QString &className) const {
+        const StandardItemList matches = findItems (className, Qt::MatchFixedString|Qt::MatchCaseSensitive|Qt::MatchRecursive);
+        return matches.isEmpty() ? QModelIndex() : indexFromItem (matches.constFirst());
     }
 }  // namespace qdesigner_internal
 //  -----------------------------------------------------------------------

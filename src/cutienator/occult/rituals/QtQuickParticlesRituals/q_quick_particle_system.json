@@ -128,6 +128,7 @@
     "ritual_take_QQuickParticleSystem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickParticleSystem": ["address"],
     "ritual_own_ZNK20QQuickParticleSystem8durationEv": ["int", "address"],
     "ritual_own_ZN20QQuickParticleSystem17componentCompleteEv": [
       "nothing", "address"

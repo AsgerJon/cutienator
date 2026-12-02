@@ -91,6 +91,7 @@
     "ritual_ZNK10QListModel20supportedDragActionsEv": ["int", "address"],
     "ritual_ZNK10QListModel16internalMimeDataEv": ["address", "address"],
     "ritual_take_QListModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QListModel": ["address"],
     "ritual_own_ZNK10QListModel8rowCountERK11QModelIndex": [
       "int", "address", "address"
     ],
@@ -134,6 +135,13 @@
     "ritual_get_10QListModel13cachedIndexes": ["address", "address"],
     "ritual_set_10QListModel13cachedIndexes": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK10QListModel8itemDataERK11QModelIndex": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZNK10QListModel9mimeTypesEv": ["address", "address"],
+    "ritual_own_ZNK10QListModel8mimeDataERK5QListI11QModelIndexE": [
+      "address", "address", "address"
     ]
   }
 }

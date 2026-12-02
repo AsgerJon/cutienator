@@ -21,7 +21,7 @@ from ..occult import Rituals
 from ..QtCore import QHash, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
   from . import QJSEngine, QQmlDebugService
@@ -53,8 +53,8 @@ class QQmlDebugConnector(QObject):
   can call so far, 15 names in all: 'metaObject', 'tr', 'setPluginKey',
   'setServices', 'instance', 'dataStreamVersion', 'blockingMode', 'service',
   'addEngine', 'removeEngine', 'hasEngine', 'addService', 'removeService',
-  'open', 'commandLineArguments'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'open', 'commandLineArguments'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +67,7 @@ class QQmlDebugConnector(QObject):
   What has no ritual
   ------------------
 
-  4 of the 21 functions Qt declares: 2 not a gap; 1 a template; 1 the class
-  is abstract, so C++ cannot make one, and the C++ class of ours does not
-  fill in every function it leaves open.
+  3 of the 21 functions Qt declares: 2 not a gap; 1 a template.
 
   What to expect
   --------------
@@ -85,9 +83,6 @@ class QQmlDebugConnector(QObject):
   - Qt tells when it has removed the C++ QQmlDebugConnector. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlDebugConnector that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,20 +232,10 @@ class QQmlDebugConnector(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlDebugConnector'
 
-  #  A C++ QQmlDebugConnector Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQmlDebugConnector Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlDebugConnector'
-
-  #  The functions Qt calls itself that QQmlDebugConnector is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'open': (
-          'bool QQmlDebugConnector::open(const QVariantHash &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QQmlDebugConnector is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -304,6 +289,13 @@ class QQmlDebugConnector(QObject):
            ('bool', 'number', ''),
            (
                ('address', 'text', ''),
+           )),
+      ),
+      'open': (
+          ('_ZN18QQmlDebugConnector4openERK5QHashI7QString8QVariantE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'map', 'QHash|str|QtCore:QVariant'),
            )),
       ),
   }
@@ -413,18 +405,20 @@ class QQmlDebugConnector(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QQmlDebugConnector::QQmlDebugConnector()': the class is abstract,
-    so C++ cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's
+    'QQmlDebugConnector::QQmlDebugConnector()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldebugconnector.html#QQmlDebugConnector
     """
-    raise NotImplementedError(
-        "'QQmlDebugConnector.__init__' has no cute function yet. Qt's "
-        "'QQmlDebugConnector::QQmlDebugConnector()': the class is abstract, "
-        "so C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+    #  QQmlDebugConnector::QQmlDebugConnector()
+    self._noteCreation(QQmlDebugConnector, lambda: Rituals.call(
+        'ritual_ZN18QQmlDebugConnectorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -533,32 +527,22 @@ class QQmlDebugConnector(QObject):
       Passed on as it is: a QString is made of it for the call.
     """
 
-  @overload()
   @overload(QHash[str, QVariant])
-  def open(
-      self,
-      configuration: Optional[QHash[str, QVariant]] = None,
-  ) -> bool:
+  @abstract
+  def open(self, configuration: QHash[str, QVariant]) -> bool:
     """
-    Calls Qt's 'bool QQmlDebugConnector::open(const QVariantHash
-    &configuration)'.
+    Qt's 'bool QQmlDebugConnector::open(const QVariantHash &configuration)',
+    an abstract method: a class built on QQmlDebugConnector writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qqmldebugconnector.html#open
 
     Parameters
     ----------
 
-    configuration : Optional[QHash[str, QVariant]]
+    configuration : QHash[str, QVariant]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit. May be left out, as in Qt: a new 'QHash[str,
-      QVariant]()' is then passed on.
+      a value does not fit.
     """
-    #  bool QQmlDebugConnector::open(const QVariantHash &configuration)
-    if configuration is None:
-      from ..QtCore import QVariant
-      configuration = QHash[str, QVariant]()
-    return self.uglySide.call(
-        'ritual_ZN18QQmlDebugConnector4openERK5QHashI7QString8QVariantE',
-        self._valueOf(configuration),
-    )

@@ -58,6 +58,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QAudioSink": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAudioSink": ["address"],
     "ritual_get_10QAudioSink1d": ["address", "address"],
     "ritual_set_10QAudioSink1d": ["nothing", "address", "address"]
   }

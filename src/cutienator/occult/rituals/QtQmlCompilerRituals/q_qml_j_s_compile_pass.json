@@ -863,6 +863,9 @@
     "ritual_get_17QQmlJSCompilePass10m_function": ["address", "address"],
     "ritual_set_17QQmlJSCompilePass10m_function": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN17QQmlJSCompilePassC1EPKN3QV48Compiler15JSUnitGeneratorEPK18QQmlJSTypeResolverP12QQmlJSLoggerRK8QFlatMapIiNS_10BasicBlockESt4lessIiE5QListIiESE_ISB_EERKSA_IiNS_21InstructionAnnotationESD_SF_SE_ISK_EE": [
+      "address", "address", "address", "address", "address", "address"
     ]
   }
 }

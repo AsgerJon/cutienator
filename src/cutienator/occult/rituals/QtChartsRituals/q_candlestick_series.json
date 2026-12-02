@@ -142,6 +142,7 @@
     "ritual_take_QCandlestickSeries": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QCandlestickSeries": ["address"],
     "ritual_own_ZNK18QCandlestickSeries4typeEv": ["int", "address"]
   }
 }

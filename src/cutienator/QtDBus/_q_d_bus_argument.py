@@ -88,27 +88,27 @@ class QDBusArgument(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDBusArgument &QDBusArgument::operator<<(qulonglong arg)': takes in
     Python what 'QDBusArgument &QDBusArgument::operator<<(uchar arg)' takes.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(uchar &arg) const':
-    an operator taking a number or text to change.
+    an operator taking a number, text or list to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(bool &arg) const':
-    an operator taking a number or text to change.
+    an operator taking a number, text or list to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(short &arg) const':
-    an operator taking a number or text to change.
+    an operator taking a number, text or list to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(ushort &arg) const':
-    an operator taking a number or text to change.
+    an operator taking a number, text or list to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(int &arg) const': an
-    operator taking a number or text to change.
+    operator taking a number, text or list to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(uint &arg) const':
-    an operator taking a number or text to change.
+    an operator taking a number, text or list to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(qlonglong &arg)
-    const': an operator taking a number or text to change.
+    const': an operator taking a number, text or list to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(qulonglong &arg)
-    const': an operator taking a number or text to change.
+    const': an operator taking a number, text or list to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(double &arg) const':
-    an operator taking a number or text to change.
+    an operator taking a number, text or list to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(QString &arg)
-    const': an operator taking a number or text to change.
+    const': an operator taking a number, text or list to change.
   - Qt's 'const QDBusArgument &QDBusArgument::operator>>(QStringList &arg)
-    const': names 'QStringList', which has no cute class yet.
+    const': an operator taking a number, text or list to change.
   - Qt's 'void QDBusArgument::beginStructure() const': takes in Python what
     'void QDBusArgument::beginStructure()' takes.
   - Qt's 'void QDBusArgument::endStructure() const': takes in Python what

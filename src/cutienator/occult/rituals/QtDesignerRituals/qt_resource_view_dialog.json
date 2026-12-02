@@ -35,6 +35,7 @@
     "ritual_ZNK20QtResourceViewDialog6d_funcEv": ["address", "address"],
     "ritual_take_QtResourceViewDialog": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QtResourceViewDialog": ["address"]
   }
 }

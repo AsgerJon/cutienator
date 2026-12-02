@@ -23,6 +23,7 @@
     ],
     "ritual_take_QQmlEngineControlService": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQmlEngineControlService": ["address"]
   }
 }

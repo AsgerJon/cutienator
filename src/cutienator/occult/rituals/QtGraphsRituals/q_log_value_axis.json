@@ -98,6 +98,7 @@
     "ritual_ZN13QLogValueAxis6d_funcEv": ["address", "address"],
     "ritual_ZNK13QLogValueAxis6d_funcEv": ["address", "address"],
     "ritual_take_QLogValueAxis": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QLogValueAxis": ["address"],
     "ritual_own_ZN13QLogValueAxis5eventEP6QEvent": [
       "bool", "address", "address"
     ],

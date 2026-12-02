@@ -52,6 +52,7 @@
     "ritual_ZN10QSslServer6d_funcEv": ["address", "address"],
     "ritual_ZNK10QSslServer6d_funcEv": ["address", "address"],
     "ritual_take_QSslServer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSslServer": ["address"],
     "ritual_own_ZN10QSslServer18incomingConnectionEx": [
       "nothing", "address", "long long"
     ]

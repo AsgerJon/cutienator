@@ -66,6 +66,78 @@ inline quint32 QKtxHandler::decode(quint32 val) const
 {
     return inverseEndian ? qbswap<quint32>(val) : val;
 }
+
+//  from src/gui/util/qktxhandler.cpp, line 25, as local:qktxhandler.cpp:platformEndianIdentifier
+static const quint32 platformEndianIdentifier = 0x04030201;
+
+//  from src/gui/util/qktxhandler.cpp, line 26, as local:qktxhandler.cpp:inversePlatformEndianIdentifier
+static const quint32 inversePlatformEndianIdentifier = 0x01020304;
+
+//  from src/gui/util/qktxhandler.cpp, line 28, as local:qktxhandler.cpp:KTXHeader
+struct KTXHeader {
+    quint8 identifier[KTX_IDENTIFIER_LENGTH]; // Must match ktxIdentifier
+    quint32 endianness; // Either platformEndianIdentifier or inversePlatformEndianIdentifier, other values not allowed.
+    quint32 glType;
+    quint32 glTypeSize;
+    quint32 glFormat;
+    quint32 glInternalFormat;
+    quint32 glBaseInternalFormat;
+    quint32 pixelWidth;
+    quint32 pixelHeight;
+    quint32 pixelDepth;
+    quint32 numberOfArrayElements;
+    quint32 numberOfFaces;
+    quint32 numberOfMipmapLevels;
+    quint32 bytesOfKeyValueData;
+};
+
+//  from src/gui/util/qktxhandler.cpp, line 45, as local:qktxhandler.cpp:qktxh_headerSize
+static constexpr quint32 qktxh_headerSize = sizeof(KTXHeader);
+
+//  from src/gui/util/qktxhandler.cpp, line 76, as local:qktxhandler.cpp:nearestMultipleOf4
+static const std::optional<quint32> nearestMultipleOf4(quint32 value)
+{
+    constexpr quint32 rounding = 4;
+    quint32 result = 0;
+    if (qAddOverflow(value, rounding - 1, &result))
+        return std::nullopt;
+    result &= ~(rounding - 1);
+    return result;
+}
+
+//  from src/gui/util/qktxhandler.cpp, line 237, as _ZN11QKtxHandler11checkHeaderERK9KTXHeader
+inline bool QKtxHandler::checkHeader(const KTXHeader &header)
+{
+    if (header.endianness != platformEndianIdentifier && header.endianness != inversePlatformEndianIdentifier)
+        return false;
+    inverseEndian = (header.endianness == inversePlatformEndianIdentifier);
+#ifdef KTX_DEBUG
+    QMetaEnum tfme = QMetaEnum::fromType<QOpenGLTexture::TextureFormat>();
+    QMetaEnum ptme = QMetaEnum::fromType<QOpenGLTexture::PixelType>();
+    qDebug("Header of %s:", logName().constData());
+    qDebug("  glType: 0x%x (%s)", decode(header.glType), ptme.valueToKey(decode(header.glType)));
+    qDebug("  glTypeSize: %u", decode(header.glTypeSize));
+    qDebug("  glFormat: 0x%x (%s)", decode(header.glFormat),
+           tfme.valueToKey(decode(header.glFormat)));
+    qDebug("  glInternalFormat: 0x%x (%s)", decode(header.glInternalFormat),
+           tfme.valueToKey(decode(header.glInternalFormat)));
+    qDebug("  glBaseInternalFormat: 0x%x (%s)", decode(header.glBaseInternalFormat),
+           tfme.valueToKey(decode(header.glBaseInternalFormat)));
+    qDebug("  pixelWidth: %u", decode(header.pixelWidth));
+    qDebug("  pixelHeight: %u", decode(header.pixelHeight));
+    qDebug("  pixelDepth: %u", decode(header.pixelDepth));
+    qDebug("  numberOfArrayElements: %u", decode(header.numberOfArrayElements));
+    qDebug("  numberOfFaces: %u", decode(header.numberOfFaces));
+    qDebug("  numberOfMipmapLevels: %u", decode(header.numberOfMipmapLevels));
+    qDebug("  bytesOfKeyValueData: %u", decode(header.bytesOfKeyValueData));
+#endif
+    const bool isCompressedImage = decode(header.glType) == 0 && decode(header.glFormat) == 0
+            && decode(header.pixelDepth) == 0;
+    const bool isCubeMap = decode(header.numberOfFaces) == 6;
+    const bool is2D = decode(header.pixelDepth) == 0 && decode(header.numberOfArrayElements) == 0;
+
+    return is2D && (isCubeMap || isCompressedImage);
+}
 //  -----------------------------------------------------------------------
 
 //  A QKtxHandler that Python can take functions over in. Every QKtxHandler

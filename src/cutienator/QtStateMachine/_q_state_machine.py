@@ -17,7 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QEvent, QList, QObject
+from ..QtCore import QEvent, QList, QObject, QSet
 from . import QAbstractState, QState
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -47,15 +47,15 @@ class QStateMachine(QState):
   -----------
 
   Every function of Qt's QStateMachine that has a ritual and that Python can
-  call so far, 33 names in all: 'metaObject', 'tr', 'addState',
+  call so far, 34 names in all: 'metaObject', 'tr', 'addState',
   'removeState', 'error', 'errorString', 'clearError', 'isRunning',
   'isAnimated', 'setAnimated', 'addDefaultAnimation', 'defaultAnimations',
   'removeDefaultAnimation', 'globalRestorePolicy', 'setGlobalRestorePolicy',
-  'postEvent', 'postDelayedEvent', 'cancelDelayedEvent', 'eventFilter',
-  'start', 'stop', 'setRunning', 'started', 'stopped', 'runningChanged',
-  'onEntry', 'onExit', 'beginSelectTransitions', 'endSelectTransitions',
-  'beginMicrostep', 'endMicrostep', 'event', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'postEvent', 'postDelayedEvent', 'cancelDelayedEvent', 'configuration',
+  'eventFilter', 'start', 'stop', 'setRunning', 'started', 'stopped',
+  'runningChanged', 'onEntry', 'onExit', 'beginSelectTransitions',
+  'endSelectTransitions', 'beginMicrostep', 'endMicrostep', 'event',
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,8 +77,6 @@ class QStateMachine(QState):
     QStateMachine::bindableGlobalRestorePolicy()': gives a binding of Qt's
     properties, 'QBindable<QState::RestorePolicy>', which has no cute class:
     the property is read and written by its own getter and setter.
-  - Qt's 'QSet<QAbstractState *> QStateMachine::configuration() const': gives
-    a type Python has no way to take yet.
   - Qt's 'int QStateMachine::postDelayedEvent(QEvent *event,
     std::chrono::milliseconds delay)': takes in Python what 'int
     QStateMachine::postDelayedEvent(QEvent *event, int delay)' takes.
@@ -108,8 +106,8 @@ class QStateMachine(QState):
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QStateMachine that has no cute function yet,
     'bindableAnimated', 'bindableErrorString', 'bindableGlobalRestorePolicy',
-    'configuration', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QStateMachine, each a class in here as in
@@ -201,9 +199,9 @@ class QStateMachine(QState):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QStateMachine::SignalEvent'
 
-    #  A C++ QStateMachine::SignalEvent Python makes is of a C++ class of
-    #  ours, in which Python can take functions over. This ritual hands one
-    #  over; see 'CuteMixin._takeOver'.
+    #  A C++ QStateMachine::SignalEvent Python makes is of a Cute++ class, in
+    #  which Python can take functions over. This ritual hands one over; see
+    #  'CuteMixin._takeOver'.
     __take_ritual__ = 'ritual_take_QStateMachine_SignalEvent'
 
     #  Qt's '~QStateMachine::SignalEvent()'. Naming it makes this a value
@@ -550,9 +548,9 @@ class QStateMachine(QState):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QStateMachine::WrappedEvent'
 
-    #  A C++ QStateMachine::WrappedEvent Python makes is of a C++ class of
-    #  ours, in which Python can take functions over. This ritual hands one
-    #  over; see 'CuteMixin._takeOver'.
+    #  A C++ QStateMachine::WrappedEvent Python makes is of a Cute++ class,
+    #  in which Python can take functions over. This ritual hands one over;
+    #  see 'CuteMixin._takeOver'.
     __take_ritual__ = 'ritual_take_QStateMachine_WrappedEvent'
 
     #  Qt's '~QStateMachine::WrappedEvent()'. Naming it makes this a value
@@ -843,8 +841,8 @@ class QStateMachine(QState):
   #  a 'Signal'.
   __qt_signals__ = ('started', 'stopped', 'runningChanged')
 
-  #  A C++ QStateMachine Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QStateMachine Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QStateMachine'
 
@@ -1005,6 +1003,24 @@ class QStateMachine(QState):
     return QState.RestorePolicy(self.uglySide.call(
         'ritual_ZNK13QStateMachine19globalRestorePolicyEv',
     ))
+
+  def configuration(self) -> QSet[QAbstractState]:
+    """
+    Calls Qt's 'QSet<QAbstractState *> QStateMachine::configuration() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstatemachine.html#configuration
+
+    Returns
+    -------
+
+    QSet[QAbstractState]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QAbstractState *> QStateMachine::configuration() const
+    address = self.uglySide.call(
+        'ritual_ZNK13QStateMachine13configurationEv',
+    )
+    return QSet[QAbstractState]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1639,14 +1655,3 @@ class QStateMachine(QState):
         "Qt's properties, 'QBindable<QState::RestorePolicy>', which has no "
         "cute class: the property is read and written by its own getter and "
         "setter.")
-
-  @staticmethod
-  def configuration(*__, **_) -> Never:
-    """
-    Qt's 'QSet<QAbstractState *> QStateMachine::configuration() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QStateMachine.configuration' has no cute function yet. Qt's "
-        "'QSet<QAbstractState *> QStateMachine::configuration() const': "
-        "gives a type Python has no way to take yet.")

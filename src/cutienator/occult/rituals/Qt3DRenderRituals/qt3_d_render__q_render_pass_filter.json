@@ -51,6 +51,7 @@
     "ritual_take_Qt3DRender_QRenderPassFilter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_QRenderPassFilter": ["address"],
     "ritual_drop_Qt3DRender_QRenderPassFilter__QList_Qt3DRender_QFilterKey": [
       "nothing", "address"
     ],

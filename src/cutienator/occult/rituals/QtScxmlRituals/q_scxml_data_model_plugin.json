@@ -23,6 +23,7 @@
     "ritual_take_QScxmlDataModelPlugin": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QScxmlDataModelPlugin": ["address"],
     "ritual_own_ZNK21QScxmlDataModelPlugin20createScxmlDataModelEv": [
       "address", "address"
     ],

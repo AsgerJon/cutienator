@@ -74,6 +74,12 @@
     "ritual_get_19QAccessibleMenuItem8m_action": ["address", "address"],
     "ritual_set_19QAccessibleMenuItem8m_action": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK19QAccessibleMenuItem11actionNamesEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK19QAccessibleMenuItem20keyBindingsForActionERK7QString": [
+      "address", "address", "text"
     ]
   }
 }

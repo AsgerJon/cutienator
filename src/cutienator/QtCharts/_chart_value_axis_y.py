@@ -151,8 +151,8 @@ class ChartValueAxisY(VerticalAxis):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QValueAxis',)
 
-  #  A C++ ChartValueAxisY Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ ChartValueAxisY Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_ChartValueAxisY'
 
@@ -251,9 +251,10 @@ class ChartValueAxisY(VerticalAxis):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<qreal> ChartValueAxisY::calculateLayout() const
-    address = self.uglySide.call(
-        'ritual_ZNK15ChartValueAxisY15calculateLayoutEv',
-    )
+    ritual = 'ritual_ZNK15ChartValueAxisY15calculateLayoutEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15ChartValueAxisY15calculateLayoutEv'
+    address = self.uglySide.call(ritual)
     return QList[float]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

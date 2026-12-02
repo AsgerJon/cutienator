@@ -38,6 +38,7 @@
     "ritual_ZNK19QDtlsClientVerifier6d_funcEv": ["address", "address"],
     "ritual_take_QDtlsClientVerifier": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QDtlsClientVerifier": ["address"]
   }
 }

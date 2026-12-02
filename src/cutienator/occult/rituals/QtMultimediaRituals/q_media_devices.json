@@ -30,6 +30,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QMediaDevices": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QMediaDevices": ["address"],
     "ritual_own_ZN13QMediaDevices13connectNotifyERK11QMetaMethod": [
       "nothing", "address", "address"
     ]

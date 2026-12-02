@@ -66,6 +66,7 @@
     "ritual_ZN8QWebView5eventEP6QEvent": ["bool", "address", "address"],
     "ritual_ZN8QWebViewC1EN15QWebViewFactory4HintE": ["address", "int"],
     "ritual_take_QWebView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWebView": ["address"],
     "ritual_own_ZN8QWebView5eventEP6QEvent": ["bool", "address", "address"]
   }
 }

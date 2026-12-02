@@ -19,11 +19,11 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QObject, QSet
 from . import QGeoMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtQuick import QQuickWindow, QSGNode
@@ -56,11 +56,11 @@ class QGeoTiledMap(QGeoMap):
   -----------
 
   Every function of Qt's QGeoTiledMap that has a ritual and that Python can
-  call so far, 14 names in all: 'metaObject', 'tr', 'd_func', 'tileCache',
+  call so far, 15 names in all: 'metaObject', 'tr', 'd_func', 'tileCache',
   'requestManager', 'updateTile', 'setPrefetchStyle', 'prefetchData',
   'clearData', 'capabilities', 'setCopyrightVisible', 'clearScene',
-  'updateSceneGraph', 'handleTileVersionChanged'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  'updateSceneGraph', 'evaluateCopyrights', 'handleTileVersionChanged'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,8 +73,6 @@ class QGeoTiledMap(QGeoMap):
     Python what 'QGeoTiledMapPrivate *QGeoTiledMap::d_func()' takes.
   - Qt's 'QGeoTiledMap::~QGeoTiledMap()': the destructor: Python never
     removes a C++ QGeoTiledMap.
-  - Qt's 'void QGeoTiledMap::evaluateCopyrights(const QSet<QGeoTileSpec>
-    &visibleTiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -95,9 +93,6 @@ class QGeoTiledMap(QGeoMap):
   - Qt tells when it has removed the C++ QGeoTiledMap. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QGeoTiledMap that has no cute function yet,
-    'evaluateCopyrights', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   #  The enums Qt writes inside QGeoTiledMap, each a class in here as in C++,
@@ -168,21 +163,10 @@ class QGeoTiledMap(QGeoMap):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoTiledMap'
 
-  #  A C++ QGeoTiledMap Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QGeoTiledMap Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGeoTiledMap'
-
-  #  The functions Qt calls itself that QGeoTiledMap is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'evaluateCopyrights': (
-          'void QGeoTiledMap::evaluateCopyrights(const QSet<QGeoTileSpec> '
-          '&)',
-      ),
-  }
 
   #  The functions Qt calls itself that QGeoTiledMap is the first to declare.
   #  A class of a program built on it can write one anew, and Qt then calls
@@ -194,6 +178,13 @@ class QGeoTiledMap(QGeoMap):
            ('nothing', 'nothing', ''),
            (
                ('int', 'number', ''),
+           )),
+      ),
+      'evaluateCopyrights': (
+          ('_ZN12QGeoTiledMap18evaluateCopyrightsERK4QSetI12QGeoTileSpecE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QSet|QtLocation:QGeoTileSpec'),
            )),
       ),
   }
@@ -562,6 +553,34 @@ class QGeoTiledMap(QGeoMap):
     from ..QtQuick import QSGNode
     return QSGNode._cuteAt(address)
 
+  @overload(QSet[QGeoTileSpec])
+  def evaluateCopyrights(self, visibleTiles: QSet[QGeoTileSpec]) -> None:
+    """
+    Calls Qt's 'void QGeoTiledMap::evaluateCopyrights(const
+    QSet<QGeoTileSpec> &visibleTiles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotiledmap.html#evaluateCopyrights
+
+    Parameters
+    ----------
+
+    visibleTiles : QSet[QGeoTileSpec]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QGeoTiledMap::evaluateCopyrights(const QSet<QGeoTileSpec>
+    #      &visibleTiles)
+    ritual = (
+        'ritual_ZN12QGeoTiledMap18evaluateCopyrightsERK4QSetI12QGeoTileSpec'
+        'E')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN12QGeoTiledMap18evaluateCopyrightsERK4QSetI12QGeoTi'
+          'leSpecE')
+    self.uglySide.call(ritual, self._valueOf(visibleTiles))
+
   def handleTileVersionChanged(self) -> None:
     """
     Calls Qt's 'void QGeoTiledMap::handleTileVersionChanged()'.
@@ -571,15 +590,3 @@ class QGeoTiledMap(QGeoMap):
     """
     #  void QGeoTiledMap::handleTileVersionChanged()
     self.uglySide.call('ritual_ZN12QGeoTiledMap24handleTileVersionChangedEv')
-
-  @staticmethod
-  def evaluateCopyrights(*__, **_) -> Never:
-    """
-    Qt's 'void QGeoTiledMap::evaluateCopyrights(const QSet<QGeoTileSpec>
-    &visibleTiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGeoTiledMap.evaluateCopyrights' has no cute function yet. Qt's "
-        "'void QGeoTiledMap::evaluateCopyrights(const QSet<QGeoTileSpec> "
-        "&visibleTiles)': names 'QSet<QGeoTileSpec>', which has no cute "
-        "class yet.")

@@ -71,210 +71,226 @@ inline QQuickStateActionEvent::~QQuickStateActionEvent()
 //  A QQuickStateChangeScript that Python can take functions over in. Every QQuickStateChangeScript
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef int (*CuteQQuickStateChangeScriptCall0)(const void *, int *);
-typedef void (*CuteQQuickStateChangeScriptCall1)(const void *, int *);
-typedef bool (*CuteQQuickStateChangeScriptCall2)(const void *, int *);
-typedef void (*CuteQQuickStateChangeScriptCall3)(const void *, int *);
+typedef const QList<QQuickStateAction> * (*CuteQQuickStateChangeScriptCall0)(const void *, int *);
+typedef int (*CuteQQuickStateChangeScriptCall1)(const void *, int *);
+typedef void (*CuteQQuickStateChangeScriptCall2)(const void *, int *);
+typedef bool (*CuteQQuickStateChangeScriptCall3)(const void *, int *);
 typedef void (*CuteQQuickStateChangeScriptCall4)(const void *, int *);
-typedef bool (*CuteQQuickStateChangeScriptCall5)(const void *, int *);
-typedef void (*CuteQQuickStateChangeScriptCall6)(const void *, QQuickStateActionEvent *, int *);
-typedef bool (*CuteQQuickStateChangeScriptCall7)(const void *, int *);
-typedef void (*CuteQQuickStateChangeScriptCall8)(const void *, int *);
+typedef void (*CuteQQuickStateChangeScriptCall5)(const void *, int *);
+typedef bool (*CuteQQuickStateChangeScriptCall6)(const void *, int *);
+typedef void (*CuteQQuickStateChangeScriptCall7)(const void *, QQuickStateActionEvent *, int *);
+typedef bool (*CuteQQuickStateChangeScriptCall8)(const void *, int *);
 typedef void (*CuteQQuickStateChangeScriptCall9)(const void *, int *);
 typedef void (*CuteQQuickStateChangeScriptCall10)(const void *, int *);
-typedef bool (*CuteQQuickStateChangeScriptCall11)(const void *, int *);
-typedef void (*CuteQQuickStateChangeScriptCall12)(const void *, int *);
-typedef bool (*CuteQQuickStateChangeScriptCall13)(const void *, QQuickStateActionEvent *, int *);
+typedef void (*CuteQQuickStateChangeScriptCall11)(const void *, int *);
+typedef bool (*CuteQQuickStateChangeScriptCall12)(const void *, int *);
+typedef void (*CuteQQuickStateChangeScriptCall13)(const void *, int *);
+typedef bool (*CuteQQuickStateChangeScriptCall14)(const void *, QQuickStateActionEvent *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickStateChangeScriptCall14)(const void *, QEvent *, int *);
+typedef bool (*CuteQQuickStateChangeScriptCall15)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickStateChangeScriptCall15)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQQuickStateChangeScriptCall16)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickStateChangeScriptCall16)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQQuickStateChangeScriptCall17)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickStateChangeScriptCall17)(const void *, QChildEvent *, int *);
+typedef void (*CuteQQuickStateChangeScriptCall18)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickStateChangeScriptCall18)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickStateChangeScriptCall19)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQuickStateChangeScriptCall19)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQuickStateChangeScriptCall20)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQuickStateChangeScriptCall21)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQQuickStateChangeScript : public QQuickStateChangeScript {
 public:
   using QQuickStateChangeScript::QQuickStateChangeScript;
-  void *taken[21] = {};
+  void *taken[22] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK22QQuickStateActionEvent4typeEv")) {
+    if (!std::strcmp(key, "_ZN20QQuickStateOperation7actionsEv")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent7executeEv")) {
+    if (!std::strcmp(key, "_ZNK22QQuickStateActionEvent4typeEv")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent12isReversableEv")) {
+    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent7executeEv")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent7reverseEv")) {
+    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent12isReversableEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent13saveOriginalsEv")) {
+    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent7reverseEv")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent9needsCopyEv")) {
+    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent13saveOriginalsEv")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent13copyOriginalsEPS_")) {
+    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent9needsCopyEv")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent12isRewindableEv")) {
+    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent13copyOriginalsEPS_")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent6rewindEv")) {
+    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent12isRewindableEv")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent17saveCurrentValuesEv")) {
+    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent6rewindEv")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent16saveTargetValuesEv")) {
+    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent17saveCurrentValuesEv")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent15changesBindingsEv")) {
+    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent16saveTargetValuesEv")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent13clearBindingsEv")) {
+    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent15changesBindingsEv")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent11mayOverrideEPS_")) {
+    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent13clearBindingsEv")) {
       taken[13] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN22QQuickStateActionEvent11mayOverrideEPS_")) {
+      taken[14] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[14] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[20] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[21] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
     return false;
   }
 
+  //  ActionList QQuickStateChangeScript::actions()
+  QQuickStateOperation::ActionList actions() override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall0 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall0>(taken[0]);
+      const QList<QQuickStateAction> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QQuickStateChangeScript::actions();
+  }
+
   //  EventType QQuickStateChangeScript::type() const
   QQuickStateActionEvent::EventType type() const override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall0 call = reinterpret_cast<CuteQQuickStateChangeScriptCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QQuickStateActionEvent::EventType>(given);
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall1 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QQuickStateActionEvent::EventType>(cuteGiven);
     }
     return QQuickStateChangeScript::type();
   }
 
   //  void QQuickStateChangeScript::execute()
   void execute() override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall1 call = reinterpret_cast<CuteQQuickStateChangeScriptCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall2 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickStateChangeScript::execute();
   }
 
   //  bool QQuickStateActionEvent::isReversable()
   bool isReversable() override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall2 call = reinterpret_cast<CuteQQuickStateChangeScriptCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall3 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickStateActionEvent::isReversable();
   }
 
   //  void QQuickStateActionEvent::reverse()
   void reverse() override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall3 call = reinterpret_cast<CuteQQuickStateChangeScriptCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall4 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickStateActionEvent::reverse();
   }
 
   //  void QQuickStateActionEvent::saveOriginals()
   void saveOriginals() override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall4 call = reinterpret_cast<CuteQQuickStateChangeScriptCall4>(taken[4]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall5 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickStateActionEvent::saveOriginals();
   }
 
   //  bool QQuickStateActionEvent::needsCopy()
   bool needsCopy() override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall5 call = reinterpret_cast<CuteQQuickStateChangeScriptCall5>(taken[5]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall6 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickStateActionEvent::needsCopy();
   }
@@ -282,77 +298,77 @@ public:
   //  void QQuickStateActionEvent::copyOriginals(QQuickStateActionEvent
   //      *a0)
   void copyOriginals(QQuickStateActionEvent *a0) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall6 call = reinterpret_cast<CuteQQuickStateChangeScriptCall6>(taken[6]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall7 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall7>(taken[7]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickStateActionEvent::copyOriginals(a0);
   }
 
   //  bool QQuickStateActionEvent::isRewindable()
   bool isRewindable() override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall7 call = reinterpret_cast<CuteQQuickStateChangeScriptCall7>(taken[7]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall8 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickStateActionEvent::isRewindable();
   }
 
   //  void QQuickStateActionEvent::rewind()
   void rewind() override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall8 call = reinterpret_cast<CuteQQuickStateChangeScriptCall8>(taken[8]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall9 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall9>(taken[9]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickStateActionEvent::rewind();
   }
 
   //  void QQuickStateActionEvent::saveCurrentValues()
   void saveCurrentValues() override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall9 call = reinterpret_cast<CuteQQuickStateChangeScriptCall9>(taken[9]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall10 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall10>(taken[10]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickStateActionEvent::saveCurrentValues();
   }
 
   //  void QQuickStateActionEvent::saveTargetValues()
   void saveTargetValues() override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall10 call = reinterpret_cast<CuteQQuickStateChangeScriptCall10>(taken[10]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall11 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall11>(taken[11]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickStateActionEvent::saveTargetValues();
   }
 
   //  bool QQuickStateActionEvent::changesBindings()
   bool changesBindings() override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall11 call = reinterpret_cast<CuteQQuickStateChangeScriptCall11>(taken[11]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall12 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickStateActionEvent::changesBindings();
   }
 
   //  void QQuickStateActionEvent::clearBindings()
   void clearBindings() override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall12 call = reinterpret_cast<CuteQQuickStateChangeScriptCall12>(taken[12]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall13 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall13>(taken[13]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickStateActionEvent::clearBindings();
   }
@@ -360,11 +376,11 @@ public:
   //  bool QQuickStateActionEvent::mayOverride(QQuickStateActionEvent
   //      *other)
   bool mayOverride(QQuickStateActionEvent *other) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall13 call = reinterpret_cast<CuteQQuickStateChangeScriptCall13>(taken[13]);
-      bool given = call(this, other, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall14 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, other, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickStateActionEvent::mayOverride(other);
   }
@@ -372,11 +388,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall14 call = reinterpret_cast<CuteQQuickStateChangeScriptCall14>(taken[14]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall15 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -385,11 +401,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall15 call = reinterpret_cast<CuteQQuickStateChangeScriptCall15>(taken[15]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall16 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall16>(taken[16]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -398,11 +414,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall16 call = reinterpret_cast<CuteQQuickStateChangeScriptCall16>(taken[16]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall17 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall17>(taken[17]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -411,11 +427,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall17 call = reinterpret_cast<CuteQQuickStateChangeScriptCall17>(taken[17]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall18 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall18>(taken[18]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -424,11 +440,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall18 call = reinterpret_cast<CuteQQuickStateChangeScriptCall18>(taken[18]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall19 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall19>(taken[19]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -437,11 +453,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall19 call = reinterpret_cast<CuteQQuickStateChangeScriptCall19>(taken[19]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall20 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall20>(taken[20]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -450,15 +466,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQQuickStateChangeScriptCall20 call = reinterpret_cast<CuteQQuickStateChangeScriptCall20>(taken[20]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQQuickStateChangeScriptCall21 cuteCall = reinterpret_cast<CuteQQuickStateChangeScriptCall21>(taken[21]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QQuickStateChangeScript::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QQuickStateChangeScript::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QQuickStateChangeScript::metaObject() const
@@ -586,6 +645,13 @@ bool ritual_take_QQuickStateChangeScript(
   return static_cast<CuteQQuickStateChangeScript *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QQuickStateChangeScript, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQuickStateChangeScript() {
+  return &QQuickStateChangeScript::staticMetaObject;
+}
+
 //  EventType QQuickStateChangeScript::type() const
 extern "C" Q_DECL_EXPORT
 QQuickStateActionEvent::EventType ritual_own_ZNK23QQuickStateChangeScript4typeEv(
@@ -598,4 +664,16 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN23QQuickStateChangeScript7executeEv(
     QQuickStateChangeScript *self) {
   self->QQuickStateChangeScript::execute();
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  ActionList QQuickStateChangeScript::actions()
+extern "C" Q_DECL_EXPORT
+QList<QQuickStateAction> *ritual_own_ZN23QQuickStateChangeScript7actionsEv(
+    QQuickStateChangeScript *self) {
+  return new QList<QQuickStateAction>(
+      self->QQuickStateChangeScript::actions());
 }

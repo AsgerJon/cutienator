@@ -338,6 +338,7 @@
     "ritual_take_QQuickWebEngineView": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWebEngineView": ["address"],
     "ritual_own_ZN19QQuickWebEngineView17componentCompleteEv": [
       "nothing", "address"
     ],

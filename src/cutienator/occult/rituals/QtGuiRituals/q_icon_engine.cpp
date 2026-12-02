@@ -20,15 +20,16 @@ typedef QString * (*CuteQIconEngineCall5)(const void *, int *);
 typedef void * (*CuteQIconEngineCall6)(const void *, int *);
 typedef bool (*CuteQIconEngineCall7)(const void *, QDataStream *, int *);
 typedef bool (*CuteQIconEngineCall8)(const void *, QDataStream *, int *);
-typedef QString * (*CuteQIconEngineCall9)(const void *, int *);
-typedef bool (*CuteQIconEngineCall10)(const void *, int *);
-typedef const QPixmap * (*CuteQIconEngineCall11)(const void *, const QSize *, int, int, qreal, int *);
-typedef void (*CuteQIconEngineCall12)(const void *, int, void *, int *);
+typedef const QList<QSize> * (*CuteQIconEngineCall9)(const void *, int, int, int *);
+typedef QString * (*CuteQIconEngineCall10)(const void *, int *);
+typedef bool (*CuteQIconEngineCall11)(const void *, int *);
+typedef const QPixmap * (*CuteQIconEngineCall12)(const void *, const QSize *, int, int, qreal, int *);
+typedef void (*CuteQIconEngineCall13)(const void *, int, void *, int *);
 class CuteQIconEngine : public QIconEngine {
 public:
   using QIconEngine::QIconEngine;
   CuteQIconEngine(const QIconEngine & other) : QIconEngine(other) {}
-  void *taken[13] = {};
+  void *taken[14] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN11QIconEngine5paintEP8QPainterRK5QRectN5QIcon4ModeENS5_5StateE")) {
@@ -67,20 +68,24 @@ public:
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QIconEngine8iconNameEv")) {
+    if (!std::strcmp(key, "_ZN11QIconEngine14availableSizesEN5QIcon4ModeENS0_5StateE")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QIconEngine6isNullEv")) {
+    if (!std::strcmp(key, "_ZN11QIconEngine8iconNameEv")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QIconEngine12scaledPixmapERK5QSizeN5QIcon4ModeENS3_5StateEd")) {
+    if (!std::strcmp(key, "_ZN11QIconEngine6isNullEv")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QIconEngine12virtual_hookEiPv")) {
+    if (!std::strcmp(key, "_ZN11QIconEngine12scaledPixmapERK5QSizeN5QIcon4ModeENS3_5StateEd")) {
       taken[12] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN11QIconEngine12virtual_hookEiPv")) {
+      taken[13] = call;
       return true;
     }
     return false;
@@ -94,10 +99,10 @@ public:
       QIcon::Mode mode,
       QIcon::State state) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQIconEngineCall0 call = reinterpret_cast<CuteQIconEngineCall0>(taken[0]);
-      call(this, painter, &rect, static_cast<int>(mode), static_cast<int>(state), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQIconEngineCall0 cuteCall = reinterpret_cast<CuteQIconEngineCall0>(taken[0]);
+      cuteCall(this, painter, &rect, static_cast<int>(mode), static_cast<int>(state), &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -108,10 +113,10 @@ public:
       QIcon::Mode mode,
       QIcon::State state) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQIconEngineCall1 call = reinterpret_cast<CuteQIconEngineCall1>(taken[1]);
-      const QSize * given = call(this, &size, static_cast<int>(mode), static_cast<int>(state), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQIconEngineCall1 cuteCall = reinterpret_cast<CuteQIconEngineCall1>(taken[1]);
+      const QSize * cuteGiven = cuteCall(this, &size, static_cast<int>(mode), static_cast<int>(state), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QIconEngine::actualSize(size, mode, state);
   }
@@ -123,10 +128,10 @@ public:
       QIcon::Mode mode,
       QIcon::State state) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQIconEngineCall2 call = reinterpret_cast<CuteQIconEngineCall2>(taken[2]);
-      const QPixmap * given = call(this, &size, static_cast<int>(mode), static_cast<int>(state), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQIconEngineCall2 cuteCall = reinterpret_cast<CuteQIconEngineCall2>(taken[2]);
+      const QPixmap * cuteGiven = cuteCall(this, &size, static_cast<int>(mode), static_cast<int>(state), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QIconEngine::pixmap(size, mode, state);
   }
@@ -138,10 +143,10 @@ public:
       QIcon::Mode mode,
       QIcon::State state) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQIconEngineCall3 call = reinterpret_cast<CuteQIconEngineCall3>(taken[3]);
-      call(this, &pixmap, static_cast<int>(mode), static_cast<int>(state), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQIconEngineCall3 cuteCall = reinterpret_cast<CuteQIconEngineCall3>(taken[3]);
+      cuteCall(this, &pixmap, static_cast<int>(mode), static_cast<int>(state), &cuteHandled);
+      if (cuteHandled) return;
     }
     QIconEngine::addPixmap(pixmap, mode, state);
   }
@@ -154,10 +159,10 @@ public:
       QIcon::Mode mode,
       QIcon::State state) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQIconEngineCall4 call = reinterpret_cast<CuteQIconEngineCall4>(taken[4]);
-      call(this, &fileName, &size, static_cast<int>(mode), static_cast<int>(state), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQIconEngineCall4 cuteCall = reinterpret_cast<CuteQIconEngineCall4>(taken[4]);
+      cuteCall(this, &fileName, &size, static_cast<int>(mode), static_cast<int>(state), &cuteHandled);
+      if (cuteHandled) return;
     }
     QIconEngine::addFile(fileName, size, mode, state);
   }
@@ -165,13 +170,13 @@ public:
   //  QString QIconEngine::key() const
   QString key() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQIconEngineCall5 call = reinterpret_cast<CuteQIconEngineCall5>(taken[5]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQIconEngineCall5 cuteCall = reinterpret_cast<CuteQIconEngineCall5>(taken[5]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QIconEngine::key();
@@ -180,10 +185,10 @@ public:
   //  QIconEngine *QIconEngine::clone() const
   QIconEngine *clone() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQIconEngineCall6 call = reinterpret_cast<CuteQIconEngineCall6>(taken[6]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QIconEngine *>(given);
+      int cuteHandled = 0;
+      CuteQIconEngineCall6 cuteCall = reinterpret_cast<CuteQIconEngineCall6>(taken[6]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QIconEngine *>(cuteGiven);
     }
     return nullptr;
   }
@@ -191,10 +196,10 @@ public:
   //  bool QIconEngine::read(QDataStream &in)
   bool read(QDataStream &in) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQIconEngineCall7 call = reinterpret_cast<CuteQIconEngineCall7>(taken[7]);
-      bool given = call(this, &in, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQIconEngineCall7 cuteCall = reinterpret_cast<CuteQIconEngineCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &in, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIconEngine::read(in);
   }
@@ -202,24 +207,38 @@ public:
   //  bool QIconEngine::write(QDataStream &out) const
   bool write(QDataStream &out) const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQIconEngineCall8 call = reinterpret_cast<CuteQIconEngineCall8>(taken[8]);
-      bool given = call(this, &out, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQIconEngineCall8 cuteCall = reinterpret_cast<CuteQIconEngineCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, &out, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIconEngine::write(out);
   }
 
+  //  QList<QSize> QIconEngine::availableSizes(QIcon::Mode mode,
+  //      QIcon::State state)
+  QList<QSize> availableSizes(
+      QIcon::Mode mode,
+      QIcon::State state) override {
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQIconEngineCall9 cuteCall = reinterpret_cast<CuteQIconEngineCall9>(taken[9]);
+      const QList<QSize> * cuteGiven = cuteCall(this, static_cast<int>(mode), static_cast<int>(state), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QIconEngine::availableSizes(mode, state);
+  }
+
   //  QString QIconEngine::iconName()
   QString iconName() override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQIconEngineCall9 call = reinterpret_cast<CuteQIconEngineCall9>(taken[9]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQIconEngineCall10 cuteCall = reinterpret_cast<CuteQIconEngineCall10>(taken[10]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QIconEngine::iconName();
@@ -227,11 +246,11 @@ public:
 
   //  bool QIconEngine::isNull()
   bool isNull() override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQIconEngineCall10 call = reinterpret_cast<CuteQIconEngineCall10>(taken[10]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQIconEngineCall11 cuteCall = reinterpret_cast<CuteQIconEngineCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIconEngine::isNull();
   }
@@ -243,22 +262,22 @@ public:
       QIcon::Mode mode,
       QIcon::State state,
       qreal scale) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQIconEngineCall11 call = reinterpret_cast<CuteQIconEngineCall11>(taken[11]);
-      const QPixmap * given = call(this, &size, static_cast<int>(mode), static_cast<int>(state), scale, &handled);
-      if (handled && given) return *given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQIconEngineCall12 cuteCall = reinterpret_cast<CuteQIconEngineCall12>(taken[12]);
+      const QPixmap * cuteGiven = cuteCall(this, &size, static_cast<int>(mode), static_cast<int>(state), scale, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QIconEngine::scaledPixmap(size, mode, state, scale);
   }
 
   //  void QIconEngine::virtual_hook(int id, void *data)
   void virtual_hook(int id, void *data) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQIconEngineCall12 call = reinterpret_cast<CuteQIconEngineCall12>(taken[12]);
-      call(this, id, data, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQIconEngineCall13 cuteCall = reinterpret_cast<CuteQIconEngineCall13>(taken[13]);
+      cuteCall(this, id, data, &cuteHandled);
+      if (cuteHandled) return;
     }
     QIconEngine::virtual_hook(id, data);
   }
@@ -527,4 +546,18 @@ bool ritual_own_ZNK11QIconEngine5writeER11QDataStream(
     const QIconEngine *self,
     QDataStream *out) {
   return self->QIconEngine::write(*out);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QSize> QIconEngine::availableSizes(QIcon::Mode mode, QIcon::State
+//      state)
+extern "C" Q_DECL_EXPORT
+QList<QSize> *ritual_own_ZN11QIconEngine14availableSizesEN5QIcon4ModeENS0_5StateE(
+    QIconEngine *self,
+    QIcon::Mode mode,
+    QIcon::State state) {
+  return new QList<QSize>(self->QIconEngine::availableSizes(mode, state));
 }

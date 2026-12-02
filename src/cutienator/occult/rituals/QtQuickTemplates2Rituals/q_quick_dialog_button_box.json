@@ -141,6 +141,7 @@
     "ritual_take_QQuickDialogButtonBox": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickDialogButtonBox": ["address"],
     "ritual_own_ZN21QQuickDialogButtonBox12updatePolishEv": [
       "nothing", "address"
     ],

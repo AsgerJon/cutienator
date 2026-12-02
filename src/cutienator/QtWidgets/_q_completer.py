@@ -180,20 +180,10 @@ class QCompleter(QObject):
   #  'CuteSpace'.
   __implicit_from__ = ('QAbstractItemModel', 'QObject',)
 
-  #  A C++ QCompleter Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QCompleter Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QCompleter'
-
-  #  The functions Qt calls itself that QCompleter is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'splitPath': (
-          'QStringList QCompleter::splitPath(const QString &) const',
-      ),
-  }
 
   #  The functions Qt calls itself that QCompleter is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
@@ -205,6 +195,13 @@ class QCompleter(QObject):
            ('address', 'text', ''),
            (
                ('address', 'value', 'QtCore:QModelIndex'),
+           )),
+      ),
+      'splitPath': (
+          ('_ZNK10QCompleter9splitPathERK7QString',
+           ('address', 'list', 'QList|text'),
+           (
+               ('address', 'text', ''),
            )),
       ),
   }
@@ -534,9 +531,10 @@ class QCompleter(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QCompleter::splitPath(const QString &path) const
-    address = self.uglySide.call(
-        'ritual_ZNK10QCompleter9splitPathERK7QString', path,
-    )
+    ritual = 'ritual_ZNK10QCompleter9splitPathERK7QString'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK10QCompleter9splitPathERK7QString'
+    address = self.uglySide.call(ritual, path)
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

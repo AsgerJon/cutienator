@@ -50,6 +50,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_take_QGeoTileFetcher": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGeoTileFetcher": ["address"],
     "ritual_own_ZN15QGeoTileFetcher10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],

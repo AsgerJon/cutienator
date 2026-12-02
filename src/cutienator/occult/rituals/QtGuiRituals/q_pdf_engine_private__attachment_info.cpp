@@ -70,3 +70,49 @@ void ritual_set_17QPdfEnginePrivate14AttachmentInfo8mimeType(
 }
 
 #endif  // !defined(QT_NO_PDF)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_PDF)
+
+//  QList<QPdfEnginePrivate::AttachmentInfo>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QPdfEnginePrivate::AttachmentInfo> *ritual_list_make_QPdfEnginePrivate__AttachmentInfo() {
+  return new QList<QPdfEnginePrivate::AttachmentInfo>();
+}
+
+//  void QList<QPdfEnginePrivate::AttachmentInfo>::append(const
+//      QPdfEnginePrivate::AttachmentInfo &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QPdfEnginePrivate__AttachmentInfo(
+    QList<QPdfEnginePrivate::AttachmentInfo> *self,
+    const QPdfEnginePrivate::AttachmentInfo *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QPdfEnginePrivate::AttachmentInfo>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QPdfEnginePrivate__AttachmentInfo(
+    const QList<QPdfEnginePrivate::AttachmentInfo> *self) {
+  return self->size();
+}
+
+//  const QPdfEnginePrivate::AttachmentInfo
+//      &QList<QPdfEnginePrivate::AttachmentInfo>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QPdfEnginePrivate::AttachmentInfo *ritual_list_at_QPdfEnginePrivate__AttachmentInfo(
+    const QList<QPdfEnginePrivate::AttachmentInfo> *self,
+    long long index) {
+  return new QPdfEnginePrivate::AttachmentInfo(self->at(index));
+}
+
+//  QList<QPdfEnginePrivate::AttachmentInfo>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QPdfEnginePrivate__AttachmentInfo(
+    QList<QPdfEnginePrivate::AttachmentInfo> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_PDF)

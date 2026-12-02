@@ -51,6 +51,7 @@
     "ritual_ZN10QBasicDrag16exitDndEventLoopEv": ["nothing", "address"],
     "ritual_cast_QBasicDrag_QObject": ["address", "address"],
     "ritual_take_QBasicDrag": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QBasicDrag": ["address"],
     "ritual_own_ZN10QBasicDrag4dragEP5QDrag": ["int", "address", "address"],
     "ritual_own_ZN10QBasicDrag10cancelDragEv": ["nothing", "address"],
     "ritual_own_ZN10QBasicDrag11eventFilterEP7QObjectP6QEvent": [

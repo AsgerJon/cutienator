@@ -45,6 +45,7 @@
     "ritual_take_QQuickParentAnimation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickParentAnimation": ["address"],
     "ritual_own_ZN21QQuickParentAnimation10transitionER5QListI17QQuickStateActionERS0_I12QQmlPropertyEN23QQuickAbstractAnimation19TransitionDirectionEP7QObject": [
       "address", "address", "address", "address", "int", "address"
     ]

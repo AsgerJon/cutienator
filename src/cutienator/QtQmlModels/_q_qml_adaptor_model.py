@@ -159,9 +159,9 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QQmlAdaptorModel::Accessors'
 
-    #  A C++ QQmlAdaptorModel::Accessors Python makes is of a C++ class of
-    #  ours, in which Python can take functions over. This ritual hands one
-    #  over; see 'CuteMixin._takeOver'.
+    #  A C++ QQmlAdaptorModel::Accessors Python makes is of a Cute++ class,
+    #  in which Python can take functions over. This ritual hands one over;
+    #  see 'CuteMixin._takeOver'.
     __take_ritual__ = 'ritual_take_QQmlAdaptorModel_Accessors'
 
     #  The functions Qt calls itself that QQmlAdaptorModel::Accessors is the
@@ -193,12 +193,6 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
             'QQmlAdaptorModel &, const QList<QQmlDelegateModelItem *> &, '
             'int, int, const QList<int> &) const',
         ),
-        'replaceWatchedRoles': (
-            'void '
-            'QQmlAdaptorModel::Accessors::replaceWatchedRoles(QQmlAdaptorMo'
-            'del &, const QList<QByteArray> &, const QList<QByteArray> &) '
-            'const',
-        ),
         'parentModelIndex': (
             'QVariant QQmlAdaptorModel::Accessors::parentModelIndex(const '
             'QQmlAdaptorModel &) const',
@@ -223,6 +217,16 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
              ('nothing', 'nothing', ''),
              (
                  ('address', 'address', 'QtQmlModels:QQmlAdaptorModel'),
+             )),
+        ),
+        'replaceWatchedRoles': (
+            ('_ZNK16QQmlAdaptorModel9Accessors19replaceWatchedRolesERS_RK5Q'
+             'ListI10QByteArrayES6_',
+             ('nothing', 'nothing', ''),
+             (
+                 ('address', 'address', 'QtQmlModels:QQmlAdaptorModel'),
+                 ('address', 'list', 'QList|QtCore:QByteArray'),
+                 ('address', 'list', 'QList|QtCore:QByteArray'),
              )),
         ),
         'fetchMore': (
@@ -407,10 +411,15 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       #  bool QQmlAdaptorModel::Accessors::notify(const QQmlAdaptorModel &a0,
       #      const QList<QQmlDelegateModelItem *> &a1, int a2, int a3, const
       #      QList<int> &a4) const
-      return self._callAs(
-          'QQmlAdaptorModel::Accessors',
+      ritual = (
           'ritual_ZNK16QQmlAdaptorModel9Accessors6notifyERKS_RK5QListIP21QQ'
-          'mlDelegateModelItemEiiRKS3_IiE',
+          'mlDelegateModelItemEiiRKS3_IiE')
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZNK16QQmlAdaptorModel9Accessors6notifyERKS_RK5QList'
+            'IP21QQmlDelegateModelItemEiiRKS3_IiE')
+      return self._callAs(
+          'QQmlAdaptorModel::Accessors', ritual,
           self._addressOf(a0), self._valueOf(a1), a2, a3, self._valueOf(a4),
       )
 
@@ -643,10 +652,15 @@ class QQmlAdaptorModel(CuteMixin, metaclass=MetaCute):
       #  void QQmlAdaptorModel::Accessors::replaceWatchedRoles(
       #      QQmlAdaptorModel &a0, const QList<QByteArray> &a1, const
       #      QList<QByteArray> &a2) const
-      self._callAs(
-          'QQmlAdaptorModel::Accessors',
+      ritual = (
           'ritual_ZNK16QQmlAdaptorModel9Accessors19replaceWatchedRolesERS_R'
-          'K5QListI10QByteArrayES6_',
+          'K5QListI10QByteArrayES6_')
+      if self.uglySide.isOurs():
+        ritual = (
+            'ritual_own_ZNK16QQmlAdaptorModel9Accessors19replaceWatchedRole'
+            'sERS_RK5QListI10QByteArrayES6_')
+      self._callAs(
+          'QQmlAdaptorModel::Accessors', ritual,
           self._addressOf(a0), self._valueOf(a1), self._valueOf(a2),
       )
 

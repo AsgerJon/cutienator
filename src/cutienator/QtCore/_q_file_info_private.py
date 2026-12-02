@@ -20,12 +20,12 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import QAbstractFileEngine, QSharedData
+from . import QAbstractFileEngine, QFileDevice, QSharedData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QFileInfo
+  from . import QDateTime, QFileInfo
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,18 +53,16 @@ class QFileInfoPrivate(QSharedData):
   -----------
 
   Every function of Qt's QFileInfoPrivate that has a ritual and that Python
-  can call so far, 6 names in all: 'get', 'clearFlags', 'clear',
-  'getFileFlags', 'getCachedFlag', 'setCachedFlag'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QFileInfoPrivate
-  that Python can read are attributes, 7 in all: 'fileEntry', 'metaData',
-  'cachedFlags', 'isDefaultConstructed', 'cache_enabled', 'fileFlags',
-  'fileSize'; see the section 'NAMESPACE'.
+  can call so far, 7 names in all: 'get', 'clearFlags', 'clear',
+  'getFileFlags', 'getFileTime', 'getCachedFlag', 'setCachedFlag'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QFileInfoPrivate that Python can read are attributes, 7 in all:
+  'fileEntry', 'metaData', 'cachedFlags', 'isDefaultConstructed',
+  'cache_enabled', 'fileFlags', 'fileSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDateTime &QFileInfoPrivate::getFileTime(QFile::FileTime a0)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'QFileInfoPrivate::~QFileInfoPrivate()': the destructor: Python
     removes its C++ QFileInfoPrivate by it, and has no other use for it.
 
@@ -87,8 +85,8 @@ class QFileInfoPrivate(QSharedData):
   - A function giving a QFileInfoPrivate back gives a copy the ritual made
     for Python, in a new cute QFileInfoPrivate.
   - Each name of Qt's QFileInfoPrivate that has no cute function yet,
-    'checkAttribute', 'getFileName', 'getFileOwner', 'getFileTime', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'checkAttribute', 'getFileName', 'getFileOwner', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,6 +250,38 @@ class QFileInfoPrivate(QSharedData):
         'eEngine8FileFlagEE',
         request.value,
     )
+
+  @overload(QFileDevice.FileTime)
+  def getFileTime(
+      self,
+      request: QFileDevice.FileTime,
+  ) -> Optional[QDateTime]:
+    """
+    Calls Qt's 'QDateTime &QFileInfoPrivate::getFileTime(QFile::FileTime a0)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfileinfoprivate.html#getFileTime
+
+    Parameters
+    ----------
+
+    request : QFileDevice.FileTime
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QDateTime]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QDateTime &QFileInfoPrivate::getFileTime(QFile::FileTime a0) const
+    address = self.uglySide.call(
+        'ritual_ZNK16QFileInfoPrivate11getFileTimeEN11QFileDevice8FileTimeE',
+        request.value,
+    )
+    from . import QDateTime
+    return QDateTime._cuteAt(address)
 
   @overload(int)
   def getCachedFlag(self, c: int) -> bool:
@@ -475,14 +505,3 @@ class QFileInfoPrivate(QSharedData):
         "QFlags<QFileSystemMetaData::MetaDataFlag>)', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
-
-  @staticmethod
-  def getFileTime(*__, **_) -> Never:
-    """
-    Qt's 'QDateTime &QFileInfoPrivate::getFileTime(QFile::FileTime a0)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QFileInfoPrivate.getFileTime' has no cute function yet. Qt's "
-        "'QDateTime &QFileInfoPrivate::getFileTime(QFile::FileTime a0) "
-        "const': takes a type Python has no way to hand over yet.")

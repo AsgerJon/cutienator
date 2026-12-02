@@ -157,8 +157,8 @@ class TouchSelectionMenuWidget(QWidget):
     __qt_class__ = 'QtWebEngineWidgetUI::TouchSelectionMenuWidget::TouchButton'
 
     #  A C++ QtWebEngineWidgetUI::TouchSelectionMenuWidget::TouchButton
-    #  Python makes is of a C++ class of ours, in which Python can take
-    #  functions over. This ritual hands one over; see 'CuteMixin._takeOver'.
+    #  Python makes is of a Cute++ class, in which Python can take functions
+    #  over. This ritual hands one over; see 'CuteMixin._takeOver'.
     __take_ritual__ = 'ritual_take_QtWebEngineWidgetUI_TouchSelectionMenuWidget_TouchButton'
 
     #  Fallback Variables
@@ -282,8 +282,8 @@ class TouchSelectionMenuWidget(QWidget):
   __qt_class__ = 'QtWebEngineWidgetUI::TouchSelectionMenuWidget'
 
   #  A C++ QtWebEngineWidgetUI::TouchSelectionMenuWidget Python makes is of a
-  #  C++ class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtWebEngineWidgetUI_TouchSelectionMenuWidget'
 
   #  Fallback Variables

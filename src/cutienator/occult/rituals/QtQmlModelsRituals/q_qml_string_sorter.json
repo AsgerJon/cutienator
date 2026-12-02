@@ -49,6 +49,7 @@
     "ritual_ZN16QQmlStringSorter6d_funcEv": ["address", "address"],
     "ritual_ZNK16QQmlStringSorter6d_funcEv": ["address", "address"],
     "ritual_take_QQmlStringSorter": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlStringSorter": ["address"],
     "ritual_own_ZNK16QQmlStringSorter7compareERK11QModelIndexS2_PK24QQmlSortFilterProxyModel": [
       "address", "address", "address", "address", "address"
     ]

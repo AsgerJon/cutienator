@@ -71,6 +71,7 @@
     "ritual_take_QRemoteObjectReplicaImplementation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QRemoteObjectReplicaImplementation": ["address"],
     "ritual_own_ZNK34QRemoteObjectReplicaImplementation13isInitializedEv": [
       "bool", "address"
     ],

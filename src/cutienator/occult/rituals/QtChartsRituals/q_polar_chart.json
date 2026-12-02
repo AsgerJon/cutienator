@@ -25,6 +25,7 @@
     "ritual_ZN11QPolarChart20axisPolarOrientationEP13QAbstractAxis": [
       "int", "address"
     ],
-    "ritual_take_QPolarChart": ["bool", "address", "chars", "address"]
+    "ritual_take_QPolarChart": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPolarChart": ["address"]
   }
 }

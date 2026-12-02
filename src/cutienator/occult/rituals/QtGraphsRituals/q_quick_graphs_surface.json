@@ -317,6 +317,7 @@
     "ritual_take_QQuickGraphsSurface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickGraphsSurface": ["address"],
     "ritual_own_ZN19QQuickGraphsSurface14clearSelectionEv": [
       "nothing", "address"
     ],

@@ -74,6 +74,10 @@
     ],
     "ritual_set_4QCss13StyleSelector19nameCaseSensitivity": [
       "nothing", "address", "int"
+    ],
+    "ritual_ZN4QCss13StyleSelectorC1Ev": ["address"],
+    "ritual_own_ZNK4QCss13StyleSelector7nodeIdsENS0_7NodePtrE": [
+      "address", "address", "address"
     ]
   }
 }

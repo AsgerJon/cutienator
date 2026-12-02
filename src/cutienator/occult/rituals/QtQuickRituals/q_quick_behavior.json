@@ -53,6 +53,7 @@
     ],
     "ritual_cast_QQuickBehavior_QQmlFinalizerHook": ["address", "address"],
     "ritual_take_QQuickBehavior": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickBehavior": ["address"],
     "ritual_own_ZN14QQuickBehavior9setTargetERK12QQmlProperty": [
       "nothing", "address", "address"
     ],

@@ -44,6 +44,7 @@
     "ritual_take_QAbstract3DGraphPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstract3DGraphPrivate": ["address"],
     "ritual_get_23QAbstract3DGraphPrivate5q_ptr": ["address", "address"],
     "ritual_set_23QAbstract3DGraphPrivate5q_ptr": [
       "nothing", "address", "address"

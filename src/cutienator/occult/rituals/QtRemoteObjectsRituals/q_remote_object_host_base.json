@@ -54,6 +54,7 @@
     "ritual_take_QRemoteObjectHostBase": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QRemoteObjectHostBase": ["address"],
     "ritual_own_ZN21QRemoteObjectHostBase7setNameERK7QString": [
       "nothing", "address", "text"
     ],

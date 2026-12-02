@@ -21,15 +21,22 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtQuick3DUtils import QSSGRenderTextureCoordOp
+from ..QtQuick3DUtils import QSSGRenderTextureFilterOp
 from . import QSSGCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from ..QtCore import QDebug
+  from ..QtCore import QByteArray, QDebug
+  from ..QtQuick3DUtils import QSSGRenderTextureFormat
+  from . import QSSGAllocateBufferFlags
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QDebug = WAIT['QDebug']
+  QSSGAllocateBufferFlags = WAIT['QSSGAllocateBufferFlags']
+  QSSGRenderTextureFormat = WAIT['QSSGRenderTextureFormat']
 
 
 class QSSGAllocateBuffer(QSSGCommand):
@@ -49,26 +56,16 @@ class QSSGAllocateBuffer(QSSGCommand):
 
   Every function of Qt's QSSGAllocateBuffer that has a ritual and that Python
   can call so far, 1 name in all: 'addDebug'. It can be made from Python, in
-  2 ways; see '__init__'. The data members of Qt's QSSGAllocateBuffer that
-  Python can read are attributes, 4 in all: 'm_name', 'm_format',
-  'm_sizeMultiplier', 'm_bufferFlags'; see the section 'NAMESPACE'.
+  3 ways; see '__init__'. The data members of Qt's QSSGAllocateBuffer that
+  Python can read are attributes, 6 in all: 'm_name', 'm_format',
+  'm_filterOp', 'm_texCoordOp', 'm_sizeMultiplier', 'm_bufferFlags'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGAllocateBuffer::QSSGAllocateBuffer(const QByteArray &inName,
-    QSSGRenderTextureFormat inFormat, QSSGRenderTextureFilterOp inFilterOp,
-    QSSGRenderTextureCoordOp inCoordOp, float inMultiplier,
-    QSSGAllocateBufferFlags inFlags)': names the enum
-    'QSSGRenderTextureFilterOp', whose class cannot be named here.
   - Qt's 'QSSGAllocateBuffer::~QSSGAllocateBuffer()': the destructor: Python
     removes its C++ QSSGAllocateBuffer by it, and has no other use for it.
-  - Qt's 'reads the data member QSSGRenderTextureFilterOp
-    QSSGAllocateBuffer::m_filterOp': gives the enum
-    'QSSGRenderTextureFilterOp', whose class cannot be named here.
-  - Qt's 'reads the data member QSSGRenderTextureCoordOp
-    QSSGAllocateBuffer::m_texCoordOp': gives the enum
-    'QSSGRenderTextureCoordOp', whose class cannot be named here.
 
   What to expect
   --------------
@@ -113,6 +110,8 @@ class QSSGAllocateBuffer(QSSGCommand):
   #  changed has no function writing it, and writing it is refused.
   m_name = Field()
   m_format = Field()
+  m_filterOp = Field()
+  m_texCoordOp = Field()
   m_sizeMultiplier = Field()
   m_bufferFlags = Field()
 
@@ -148,6 +147,30 @@ class QSSGAllocateBuffer(QSSGCommand):
     address = self.uglySide.call('ritual_get_18QSSGAllocateBuffer8m_format')
     from ..QtQuick3DUtils import QSSGRenderTextureFormat
     return QSSGRenderTextureFormat._cuteInside(address, self)
+
+  @m_filterOp.GET
+  def _getM_filterOp(self) -> QSSGRenderTextureFilterOp:
+    """
+    Reads Qt's data member 'QSSGRenderTextureFilterOp
+    QSSGAllocateBuffer::m_filterOp'.
+    """
+    #  reads the data member QSSGRenderTextureFilterOp
+    #      QSSGAllocateBuffer::m_filterOp
+    return QSSGRenderTextureFilterOp(self.uglySide.call(
+        'ritual_get_18QSSGAllocateBuffer10m_filterOp',
+    ))
+
+  @m_texCoordOp.GET
+  def _getM_texCoordOp(self) -> QSSGRenderTextureCoordOp:
+    """
+    Reads Qt's data member 'QSSGRenderTextureCoordOp
+    QSSGAllocateBuffer::m_texCoordOp'.
+    """
+    #  reads the data member QSSGRenderTextureCoordOp
+    #      QSSGAllocateBuffer::m_texCoordOp
+    return QSSGRenderTextureCoordOp(self.uglySide.call(
+        'ritual_get_18QSSGAllocateBuffer12m_texCoordOp',
+    ))
 
   @m_sizeMultiplier.GET
   def _getM_sizeMultiplier(self) -> float:
@@ -207,6 +230,36 @@ class QSSGAllocateBuffer(QSSGCommand):
     #      QSSGAllocateBuffer::m_format
     self.uglySide.call(
         'ritual_set_18QSSGAllocateBuffer8m_format', self._valueOf(value),
+    )
+
+  @m_filterOp.SET
+  def _setM_filterOp(self, value: QSSGRenderTextureFilterOp) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureFilterOp
+    QSSGAllocateBuffer::m_filterOp'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderTextureFilterOp):
+      raise TypeException('m_filterOp', value, QSSGRenderTextureFilterOp)
+    #  writes the data member QSSGRenderTextureFilterOp
+    #      QSSGAllocateBuffer::m_filterOp
+    self.uglySide.call(
+        'ritual_set_18QSSGAllocateBuffer10m_filterOp', value.value,
+    )
+
+  @m_texCoordOp.SET
+  def _setM_texCoordOp(self, value: QSSGRenderTextureCoordOp) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureCoordOp
+    QSSGAllocateBuffer::m_texCoordOp'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderTextureCoordOp):
+      raise TypeException('m_texCoordOp', value, QSSGRenderTextureCoordOp)
+    #  writes the data member QSSGRenderTextureCoordOp
+    #      QSSGAllocateBuffer::m_texCoordOp
+    self.uglySide.call(
+        'ritual_set_18QSSGAllocateBuffer12m_texCoordOp', value.value,
     )
 
   @m_sizeMultiplier.SET
@@ -276,6 +329,65 @@ class QSSGAllocateBuffer(QSSGCommand):
     #  QSSGAllocateBuffer::QSSGAllocateBuffer()
     self._noteCreation(QSSGAllocateBuffer, lambda: Rituals.call(
         'ritual_ZN18QSSGAllocateBufferC1Ev',
+    ))
+
+  @overload(
+      QByteArray, QSSGRenderTextureFormat, QSSGRenderTextureFilterOp,
+      QSSGRenderTextureCoordOp, float, QSSGAllocateBufferFlags,
+  )
+  def __init__(
+      self,
+      inName: QByteArray,
+      inFormat: QSSGRenderTextureFormat,
+      inFilterOp: QSSGRenderTextureFilterOp,
+      inCoordOp: QSSGRenderTextureCoordOp,
+      inMultiplier: float,
+      inFlags: QSSGAllocateBufferFlags,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGAllocateBuffer::QSSGAllocateBuffer(const QByteArray &inName,
+    QSSGRenderTextureFormat inFormat, QSSGRenderTextureFilterOp inFilterOp,
+    QSSGRenderTextureCoordOp inCoordOp, float inMultiplier,
+    QSSGAllocateBufferFlags inFlags)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgallocatebuffer.html#QSSGAllocateBuffer
+
+    Parameters
+    ----------
+
+    inName : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    inFormat : QSSGRenderTextureFormat
+      Passed on as a value: Qt reads the C++ QSSGRenderTextureFormat, which
+      stays Python's own.
+
+    inFilterOp : QSSGRenderTextureFilterOp
+      Passed on as its number.
+
+    inCoordOp : QSSGRenderTextureCoordOp
+      Passed on as its number.
+
+    inMultiplier : float
+      Passed on as it is.
+
+    inFlags : QSSGAllocateBufferFlags
+      Passed on as a value: Qt reads the C++ QSSGAllocateBufferFlags, which
+      stays Python's own.
+    """
+    #  QSSGAllocateBuffer::QSSGAllocateBuffer(const QByteArray &inName,
+    #      QSSGRenderTextureFormat inFormat, QSSGRenderTextureFilterOp
+    #      inFilterOp, QSSGRenderTextureCoordOp inCoordOp, float
+    #      inMultiplier, QSSGAllocateBufferFlags inFlags)
+    self._noteCreation(QSSGAllocateBuffer, lambda: Rituals.call(
+        'ritual_ZN18QSSGAllocateBufferC1ERK10QByteArray23QSSGRenderTextureF'
+        'ormat25QSSGRenderTextureFilterOp24QSSGRenderTextureCoordOpf23QSSGA'
+        'llocateBufferFlags',
+        self._valueOf(inName), self._valueOf(inFormat), inFilterOp.value,
+        inCoordOp.value, inMultiplier, self._valueOf(inFlags),
     ))
 
   @overload(THIS)

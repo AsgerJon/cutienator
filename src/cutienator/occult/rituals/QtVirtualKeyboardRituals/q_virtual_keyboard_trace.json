@@ -84,6 +84,7 @@
     "ritual_take_QVirtualKeyboardTrace": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QVirtualKeyboardTrace": ["address"],
     "ritual_own_ZN21QVirtualKeyboardTrace10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],

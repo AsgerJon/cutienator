@@ -23,6 +23,7 @@ from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 from ..QtQml import QQmlParserStatus
+from ..QtQuickDialogs2Utils import QQuickDialogType
 from ..QtQuickTemplates2 import QQuickPopup
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -66,11 +67,11 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
   'modalityChanged', 'visibleChanged', 'resultChanged', 'popupTypeChanged',
   'classBegin', 'componentComplete', 'create', 'destroy', 'useNativeDialog',
   'onCreate', 'onShow', 'onHide', 'dialogCode', 'findParentItem',
-  'windowForOpen', 'deferredOpen'. None can be made from Python: one comes
-  out of a function of another class that gives one back. The data members of
-  Qt's QQuickAbstractDialog that Python can read are attributes, 12 in all:
-  'm_result', 'm_parentWindow', 'm_title', 'm_flags', 'm_modality', 'm_data',
-  'm_popupType', 'm_visibleRequested', 'm_visible', 'm_complete',
+  'windowForOpen', 'deferredOpen'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQuickAbstractDialog that Python can
+  read are attributes, 13 in all: 'm_result', 'm_parentWindow', 'm_title',
+  'm_flags', 'm_modality', 'm_type', 'm_data', 'm_popupType',
+  'm_visibleRequested', 'm_visible', 'm_complete',
   'm_parentWindowExplicitlySet', 'm_firstShow'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -82,16 +83,10 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQuickAbstractDialog::qt_qmlMarker_anonymous()': one of Qt's
     own inner workings.
-  - Qt's 'QQuickAbstractDialog::QQuickAbstractDialog(QQuickDialogType type,
-    QObject *parent)': names the enum 'QQuickDialogType', whose class cannot
-    be named here.
   - Qt's 'QQuickAbstractDialog::~QQuickAbstractDialog()': the destructor:
     Python never removes a C++ QQuickAbstractDialog.
   - Qt's 'QQmlListProperty<QObject> QQuickAbstractDialog::data()': gives a
     type Python has no way to take yet.
-  - Qt's 'reads the data member QQuickDialogType
-    QQuickAbstractDialog::m_type': gives the enum 'QQuickDialogType', whose
-    class cannot be named here.
 
   What has no ritual
   ------------------
@@ -113,8 +108,8 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickAbstractDialog that has no cute function yet,
-    '__init__', 'data', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'data', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QQuickAbstractDialog, each a class in here as
@@ -219,8 +214,8 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
           'ritual_cast_QQuickAbstractDialog_QQmlParserStatus',
   }
 
-  #  A C++ QQuickAbstractDialog Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickAbstractDialog Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickAbstractDialog'
 
@@ -294,6 +289,7 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
   m_title = Field()
   m_flags = Field()
   m_modality = Field()
+  m_type = Field()
   m_data = Field()
   m_popupType = Field()
   m_visibleRequested = Field()
@@ -356,6 +352,16 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
     #      QQuickAbstractDialog::m_modality
     return Qt.WindowModality(self.uglySide.call(
         'ritual_get_20QQuickAbstractDialog10m_modality',
+    ))
+
+  @m_type.GET
+  def _getM_type(self) -> QQuickDialogType:
+    """
+    Reads Qt's data member 'QQuickDialogType QQuickAbstractDialog::m_type'.
+    """
+    #  reads the data member QQuickDialogType QQuickAbstractDialog::m_type
+    return QQuickDialogType(self.uglySide.call(
+        'ritual_get_20QQuickAbstractDialog6m_type',
     ))
 
   @m_data.GET
@@ -720,6 +726,19 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
         'ritual_set_20QQuickAbstractDialog10m_modality', value.value,
     )
 
+  @m_type.SET
+  def _setM_type(self, value: QQuickDialogType) -> None:
+    """
+    Writes Qt's data member 'QQuickDialogType QQuickAbstractDialog::m_type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickDialogType):
+      raise TypeException('m_type', value, QQuickDialogType)
+    #  writes the data member QQuickDialogType QQuickAbstractDialog::m_type
+    self.uglySide.call(
+        'ritual_set_20QQuickAbstractDialog6m_type', value.value,
+    )
+
   @m_data.SET
   def _setM_data(self, value: QList[QObject]) -> None:
     """
@@ -968,18 +987,38 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QQuickDialogType)
+  @overload(QQuickDialogType, QObject)
+  @overload(QQuickDialogType, NoneType)
+  def __init__(
+      self,
+      type: QQuickDialogType,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QQuickAbstractDialog::QQuickAbstractDialog(QQuickDialogType type,
-    QObject *parent)': names the enum 'QQuickDialogType', whose class cannot
-    be named here.
+    Notes what was given, for Qt's
+    'QQuickAbstractDialog::QQuickAbstractDialog(QQuickDialogType type,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickabstractdialog.html#QQuickAbstractDialog
+
+    Parameters
+    ----------
+
+    type : QQuickDialogType
+      Passed on as its number.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QQuickAbstractDialog.__init__' has no cute function yet. Qt's "
-        "'QQuickAbstractDialog::QQuickAbstractDialog(QQuickDialogType type, "
-        "QObject *parent)': names the enum 'QQuickDialogType', whose class "
-        "cannot be named here.")
+    #  QQuickAbstractDialog::QQuickAbstractDialog(QQuickDialogType type,
+    #      QObject *parent)
+    self._noteCreation(QQuickAbstractDialog, lambda: Rituals.call(
+        'ritual_ZN20QQuickAbstractDialogC1E16QQuickDialogTypeP7QObject',
+        type.value, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

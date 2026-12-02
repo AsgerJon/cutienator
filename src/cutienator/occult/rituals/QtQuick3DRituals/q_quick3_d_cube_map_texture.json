@@ -23,6 +23,7 @@
     "ritual_ZN22QQuick3DCubeMapTextureD1Ev": ["nothing", "address"],
     "ritual_take_QQuick3DCubeMapTexture": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuick3DCubeMapTexture": ["address"]
   }
 }

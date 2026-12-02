@@ -97,3 +97,49 @@ void ritual_set_14QQuickShortcut8Shortcut11keySequence(
 }
 
 #endif  // QT_CONFIG(shortcut)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(shortcut)
+
+//  QList<QQuickShortcut::Shortcut>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickShortcut::Shortcut> *ritual_list_make_QQuickShortcut__Shortcut() {
+  return new QList<QQuickShortcut::Shortcut>();
+}
+
+//  void QList<QQuickShortcut::Shortcut>::append(const
+//      QQuickShortcut::Shortcut &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickShortcut__Shortcut(
+    QList<QQuickShortcut::Shortcut> *self,
+    const QQuickShortcut::Shortcut *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickShortcut::Shortcut>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickShortcut__Shortcut(
+    const QList<QQuickShortcut::Shortcut> *self) {
+  return self->size();
+}
+
+//  const QQuickShortcut::Shortcut
+//      &QList<QQuickShortcut::Shortcut>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickShortcut::Shortcut *ritual_list_at_QQuickShortcut__Shortcut(
+    const QList<QQuickShortcut::Shortcut> *self,
+    long long index) {
+  return new QQuickShortcut::Shortcut(self->at(index));
+}
+
+//  QList<QQuickShortcut::Shortcut>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickShortcut__Shortcut(
+    QList<QQuickShortcut::Shortcut> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(shortcut)

@@ -28,6 +28,7 @@
     "ritual_take_QAbstractDataProxyPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstractDataProxyPrivate": ["address"],
     "ritual_own_ZN25QAbstractDataProxyPrivate9setSeriesEP17QAbstract3DSeries": [
       "nothing", "address", "address"
     ],

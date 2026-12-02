@@ -1,5 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qbytearray.h, Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qbytearrayview.h>
 #include <QtCore/qchar.h>
@@ -2281,5 +2282,43 @@ QByteArray::FromBase64Result *ritual_map_get_QMap_int_QByteArray(
 //  QMap<int, QByteArray::FromBase64Result>: ~QMap()
 extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QMap_int_QByteArray(QMap<int, QByteArray::FromBase64Result> *self) {
+  delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QByteArray>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QByteArray> *ritual_qset_make_QByteArray() {
+  return new QSet<QByteArray>();
+}
+
+//  void QSet<QByteArray>::insert(const QByteArray &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QByteArray(
+    QSet<QByteArray> *self,
+    const QByteArray *element) {
+  self->insert(*element);
+}
+
+//  qsizetype QSet<QByteArray>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QByteArray(const QSet<QByteArray> *self) {
+  return self->size();
+}
+
+//  const QByteArray &QSet<QByteArray>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_qset_at_QByteArray(
+    const QSet<QByteArray> *self,
+    long long index) {
+  return new QByteArray(*std::next(self->cbegin(), index));
+}
+
+//  QSet<QByteArray>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QByteArray(QSet<QByteArray> *self) {
   delete self;
 }

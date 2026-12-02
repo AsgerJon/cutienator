@@ -353,10 +353,13 @@ class HandwritingGestureRecognizer(QtVirtualKeyboard.GestureRecognizer):
     #  QVariantMap
     #      QtVirtualKeyboard::HandwritingGestureRecognizer::recognize(const
     #      QList<QVirtualKeyboardTrace *> traceList)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN17QtVirtualKeyboard28HandwritingGestureRecognizer9recogni'
-        'zeE5QListIP21QVirtualKeyboardTraceE',
-        self._valueOf(traceList),
-    )
+        'zeE5QListIP21QVirtualKeyboardTraceE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QtVirtualKeyboard28HandwritingGestureRecognizer9r'
+          'ecognizeE5QListIP21QVirtualKeyboardTraceE')
+    address = self.uglySide.call(ritual, self._valueOf(traceList))
     from ..QtCore import QVariant
     return QMap[str, QVariant]._cuteOwning(address)

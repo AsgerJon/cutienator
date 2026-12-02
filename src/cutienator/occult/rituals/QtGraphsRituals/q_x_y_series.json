@@ -163,6 +163,7 @@
     "ritual_ZN9QXYSeries6d_funcEv": ["address", "address"],
     "ritual_ZNK9QXYSeries6d_funcEv": ["address", "address"],
     "ritual_take_QXYSeries": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QXYSeries": ["address"],
     "ritual_drop_QXYSeries__QList_qsizetype": ["nothing", "address"]
   }
 }

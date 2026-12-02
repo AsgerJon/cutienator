@@ -15,11 +15,10 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList, QMetaMethod
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray
 
 
@@ -39,24 +38,16 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
   'signalParameterNames', 'methodParameterCount', 'methodParameterType',
   'methodSignature', 'methodType', 'methodParameterNames',
   'propertyIndexFromSignal', 'propertyRawIndexFromSignal', 'objectSignature',
-  'isDynamic', 'isAdapterSignal', 'isAdapterMethod', 'isAdapterProperty'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's SourceApiMap that Python can
-  read are attributes, 2 in all: 'm_models', 'm_subclasses'; see the section
-  'NAMESPACE'.
+  'isDynamic', 'isAdapterSignal', 'isAdapterMethod', 'isAdapterProperty'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  SourceApiMap that Python can read are attributes, 2 in all: 'm_models',
+  'm_subclasses'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'SourceApiMap::~SourceApiMap()': the destructor: Python never
     removes a C++ SourceApiMap.
-
-  What has no ritual
-  ------------------
-
-  1 of the 30 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -69,9 +60,6 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ SourceApiMap.
-  - Each name of Qt's SourceApiMap that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -86,23 +74,10 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'SourceApiMap'
 
-  #  A C++ SourceApiMap Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ SourceApiMap Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_SourceApiMap'
-
-  #  The functions Qt calls itself that SourceApiMap is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'signalParameterNames': (
-          'QByteArrayList SourceApiMap::signalParameterNames(int) const',
-      ),
-      'methodParameterNames': (
-          'QByteArrayList SourceApiMap::methodParameterNames(int) const',
-      ),
-  }
 
   #  The functions Qt calls itself that SourceApiMap is the first to declare.
   #  A class of a program built on it can write one anew, and Qt then calls
@@ -199,6 +174,13 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
                ('int', 'number', ''),
            )),
       ),
+      'signalParameterNames': (
+          ('_ZNK12SourceApiMap20signalParameterNamesEi',
+           ('address', 'list', 'QList|QtCore:QByteArray'),
+           (
+               ('int', 'number', ''),
+           )),
+      ),
       'methodParameterCount': (
           ('_ZNK12SourceApiMap20methodParameterCountEi',
            ('int', 'number', ''),
@@ -224,6 +206,13 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
       'methodType': (
           ('_ZNK12SourceApiMap10methodTypeEi',
            ('int', 'enum', 'QtCore:QMetaMethod.MethodType'),
+           (
+               ('int', 'number', ''),
+           )),
+      ),
+      'methodParameterNames': (
+          ('_ZNK12SourceApiMap20methodParameterNamesEi',
+           ('address', 'list', 'QList|QtCore:QByteArray'),
            (
                ('int', 'number', ''),
            )),
@@ -579,10 +568,13 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(int)
+  @abstract
   def signalParameterNames(self, index: int) -> QList[QByteArray]:
     """
-    Calls Qt's 'QByteArrayList SourceApiMap::signalParameterNames(int index)
-    const'.
+    Qt's 'QByteArrayList SourceApiMap::signalParameterNames(int index)
+    const', an abstract method: a class built on SourceApiMap writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#signalParameterNames
@@ -599,12 +591,6 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     QList[QByteArray]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QByteArrayList SourceApiMap::signalParameterNames(int index) const
-    address = self.uglySide.call(
-        'ritual_ZNK12SourceApiMap20signalParameterNamesEi', index,
-    )
-    from ..QtCore import QByteArray
-    return QList[QByteArray]._cuteOwning(address)
 
   @overload(int)
   @abstract
@@ -698,10 +684,13 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(int)
+  @abstract
   def methodParameterNames(self, index: int) -> QList[QByteArray]:
     """
-    Calls Qt's 'QByteArrayList SourceApiMap::methodParameterNames(int index)
-    const'.
+    Qt's 'QByteArrayList SourceApiMap::methodParameterNames(int index)
+    const', an abstract method: a class built on SourceApiMap writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/sourceapimap.html#methodParameterNames
@@ -718,12 +707,6 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
     QList[QByteArray]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QByteArrayList SourceApiMap::methodParameterNames(int index) const
-    address = self.uglySide.call(
-        'ritual_ZNK12SourceApiMap20methodParameterNamesEi', index,
-    )
-    from ..QtCore import QByteArray
-    return QList[QByteArray]._cuteOwning(address)
 
   @overload(int)
   @abstract
@@ -899,18 +882,18 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'SourceApiMap::SourceApiMap()': the class is abstract, so C++ cannot
-    make one, and the C++ class of ours does not fill in every function it
-    leaves open.
+    Notes what was given, for Qt's 'SourceApiMap::SourceApiMap()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/sourceapimap.html#SourceApiMap
     """
-    raise NotImplementedError(
-        "'SourceApiMap.__init__' has no cute function yet. Qt's "
-        "'SourceApiMap::SourceApiMap()': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  SourceApiMap::SourceApiMap()
+    self._noteCreation(SourceApiMap, lambda: Rituals.call(
+        'ritual_ZN12SourceApiMapC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

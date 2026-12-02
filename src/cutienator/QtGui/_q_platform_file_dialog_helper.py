@@ -71,8 +71,8 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
   ------------------
 
   3 of the 26 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -186,17 +186,6 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
   )
 
   #  The functions Qt calls itself that QPlatformFileDialogHelper is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'selectedFiles': (
-          'QList<QUrl> QPlatformFileDialogHelper::selectedFiles() const',
-      ),
-  }
-
-  #  The functions Qt calls itself that QPlatformFileDialogHelper is the
   #  first to declare. A class of a program built on it can write one anew,
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
@@ -224,6 +213,11 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
            (
                ('address', 'value', 'QtCore:QUrl'),
            )),
+      ),
+      'selectedFiles': (
+          ('_ZNK25QPlatformFileDialogHelper13selectedFilesEv',
+           ('address', 'list', 'QList|QtCore:QUrl'),
+           ()),
       ),
       'setFilter': (
           ('_ZN25QPlatformFileDialogHelper9setFilterEv',
@@ -327,10 +321,13 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
       A new cute QUrl around the copy Qt gave back. Python owns it.
     """
 
+  @abstract
   def selectedFiles(self) -> QList[QUrl]:
     """
-    Calls Qt's 'QList<QUrl> QPlatformFileDialogHelper::selectedFiles()
-    const'.
+    Qt's 'QList<QUrl> QPlatformFileDialogHelper::selectedFiles() const', an
+    abstract method: a class built on QPlatformFileDialogHelper writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformfiledialoghelper.html#selectedFiles
@@ -341,12 +338,6 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
     QList[QUrl]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QUrl> QPlatformFileDialogHelper::selectedFiles() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QPlatformFileDialogHelper13selectedFilesEv',
-    )
-    from ..QtCore import QUrl
-    return QList[QUrl]._cuteOwning(address)
 
   def selectedMimeTypeFilter(self) -> str:
     """
@@ -464,14 +455,14 @@ class QPlatformFileDialogHelper(QPlatformDialogHelper):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QPlatformFileDialogHelper::QPlatformFileDialogHelper()': the class
-    is abstract, so C++ cannot make one, and the C++ class of ours does not
-    fill in every function it leaves open.
+    is abstract, so C++ cannot make one, and the Cute++ class does not fill
+    in every function it leaves open.
     """
     raise NotImplementedError(
         "'QPlatformFileDialogHelper.__init__' has no cute function yet. "
         "Qt's 'QPlatformFileDialogHelper::QPlatformFileDialogHelper()': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+        "class is abstract, so C++ cannot make one, and the Cute++ class "
+        "does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

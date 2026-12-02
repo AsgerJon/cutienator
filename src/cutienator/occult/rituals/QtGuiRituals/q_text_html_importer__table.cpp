@@ -92,3 +92,49 @@ void ritual_set_17QTextHtmlImporter5Table10lastIndent(
 }
 
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+
+//  QList<QTextHtmlImporter::Table>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QTextHtmlImporter::Table> *ritual_list_make_QTextHtmlImporter__Table() {
+  return new QList<QTextHtmlImporter::Table>();
+}
+
+//  void QList<QTextHtmlImporter::Table>::append(const
+//      QTextHtmlImporter::Table &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QTextHtmlImporter__Table(
+    QList<QTextHtmlImporter::Table> *self,
+    const QTextHtmlImporter::Table *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QTextHtmlImporter::Table>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QTextHtmlImporter__Table(
+    const QList<QTextHtmlImporter::Table> *self) {
+  return self->size();
+}
+
+//  const QTextHtmlImporter::Table
+//      &QList<QTextHtmlImporter::Table>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QTextHtmlImporter::Table *ritual_list_at_QTextHtmlImporter__Table(
+    const QList<QTextHtmlImporter::Table> *self,
+    long long index) {
+  return new QTextHtmlImporter::Table(self->at(index));
+}
+
+//  QList<QTextHtmlImporter::Table>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QTextHtmlImporter__Table(
+    QList<QTextHtmlImporter::Table> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

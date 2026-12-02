@@ -53,6 +53,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QQuick3DMaterial": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DMaterial": ["address"],
     "ritual_own_ZN16QQuick3DMaterial17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],

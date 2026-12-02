@@ -27,6 +27,7 @@
     "ritual_ZN14QScatterSeries6d_funcEv": ["address", "address"],
     "ritual_ZNK14QScatterSeries6d_funcEv": ["address", "address"],
     "ritual_take_QScatterSeries": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QScatterSeries": ["address"],
     "ritual_own_ZNK14QScatterSeries4typeEv": ["int", "address"],
     "ritual_own_ZN14QScatterSeries17componentCompleteEv": [
       "nothing", "address"

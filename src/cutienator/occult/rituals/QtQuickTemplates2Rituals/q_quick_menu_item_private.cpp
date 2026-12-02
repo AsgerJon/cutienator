@@ -108,6 +108,19 @@ inline void QQuickMenuItemPrivate::cancelArrow()
     Q_Q(QQuickAbstractButton);
     quickCancelDeferred(q, arrowName());
 }
+
+//  from ../qtdeclarative/src/quicktemplates/qquickmenuitem.cpp, line 151, as _ZN21QQuickMenuItemPrivate12executeArrowEb
+inline void QQuickMenuItemPrivate::executeArrow(bool complete)
+{
+    Q_Q(QQuickMenuItem);
+    if (arrow.wasExecuted())
+        return;
+
+    if (!arrow || complete)
+        quickBeginDeferred(q, arrowName(), arrow);
+    if (complete)
+        quickCompleteDeferred(q, arrowName(), arrow);
+}
 //  -----------------------------------------------------------------------
 
 //  A QQuickMenuItemPrivate that Python can take functions over in. Every QQuickMenuItemPrivate

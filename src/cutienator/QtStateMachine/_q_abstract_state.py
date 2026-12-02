@@ -13,7 +13,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -153,8 +153,8 @@ class QAbstractState(QObject):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QState',)
 
-  #  A C++ QAbstractState Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractState Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractState'
 
@@ -452,4 +452,17 @@ QList.createKind(
     size='ritual_list_size_QAbstractState_ptr',
     at='ritual_list_at_QAbstractState_ptr',
     drop='ritual_list_drop_QAbstractState_ptr',
+)
+
+
+#  Qt's 'QSet<QAbstractState *>': the set of QAbstractState, which
+#  'QSet[QAbstractState]' gives. It is made here, so that there is one as
+#  soon as there can be a QAbstractState.
+QSet.createKind(
+    QAbstractState, 'address',
+    make='ritual_qset_make_QAbstractState_ptr',
+    add='ritual_qset_add_QAbstractState_ptr',
+    size='ritual_qset_size_QAbstractState_ptr',
+    at='ritual_qset_at_QAbstractState_ptr',
+    drop='ritual_qset_drop_QAbstractState_ptr',
 )

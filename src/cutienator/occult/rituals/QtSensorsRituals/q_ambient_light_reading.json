@@ -27,6 +27,7 @@
     "ritual_take_QAmbientLightReading": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAmbientLightReading": ["address"],
     "ritual_own_ZN20QAmbientLightReading14copyValuesFromEP14QSensorReading": [
       "nothing", "address", "address"
     ]

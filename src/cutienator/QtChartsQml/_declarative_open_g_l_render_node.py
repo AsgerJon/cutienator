@@ -31,10 +31,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QMetaObject, QRectF, QSize
   from ..QtGui import QMouseEvent
   from ..QtCharts import QXYSeries
+  from . import MouseEventResponse
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  MouseEventResponse = WAIT['MouseEventResponse']
   QMouseEvent = WAIT['QMouseEvent']
   QRectF = WAIT['QRectF']
   QSize = WAIT['QSize']
@@ -62,21 +64,21 @@ class DeclarativeOpenGLRenderNode(QObject, DeclarativeAbstractRenderNode, QOpenG
   -----------
 
   Every function of Qt's DeclarativeOpenGLRenderNode that has a ritual and
-  that Python can call so far, 15 names in all: 'metaObject', 'initGL',
+  that Python can call so far, 16 names in all: 'metaObject', 'initGL',
   'textureSize', 'setTextureSize', 'setRect', 'setAntialiasing',
-  'addMouseEvents', 'render', 'renderGL', 'renderSelection', 'renderVisual',
-  'recreateFBO', 'cleanXYSeriesResources', 'handleMouseEvents',
-  'findSeriesAtEvent'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  DeclarativeOpenGLRenderNode that Python can read are attributes, 26 in all:
-  'm_texture', 'm_imageNode', 'm_window', 'm_textureOptions',
-  'm_textureSize', 'm_recreateFbo', 'm_fbo', 'm_resolvedFbo',
-  'm_selectionFbo', 'm_program', 'm_shaderAttribLoc', 'm_colorUniformLoc',
-  'm_minUniformLoc', 'm_deltaUniformLoc', 'm_pointSizeUniformLoc',
-  'm_matrixUniformLoc', 'm_renderNeeded', 'm_rect', 'm_antialiasing',
-  'm_mouseEvents', 'm_mouseEventResponses', 'm_selectionRenderNeeded',
-  'm_mousePressPos', 'm_mousePressed', 'm_lastPressSeries',
-  'm_lastHoverSeries'; see the section 'NAMESPACE'.
+  'addMouseEvents', 'takeMouseEventResponses', 'render', 'renderGL',
+  'renderSelection', 'renderVisual', 'recreateFBO', 'cleanXYSeriesResources',
+  'handleMouseEvents', 'findSeriesAtEvent'. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's DeclarativeOpenGLRenderNode that Python can read are
+  attributes, 26 in all: 'm_texture', 'm_imageNode', 'm_window',
+  'm_textureOptions', 'm_textureSize', 'm_recreateFbo', 'm_fbo',
+  'm_resolvedFbo', 'm_selectionFbo', 'm_program', 'm_shaderAttribLoc',
+  'm_colorUniformLoc', 'm_minUniformLoc', 'm_deltaUniformLoc',
+  'm_pointSizeUniformLoc', 'm_matrixUniformLoc', 'm_renderNeeded', 'm_rect',
+  'm_antialiasing', 'm_mouseEvents', 'm_mouseEventResponses',
+  'm_selectionRenderNeeded', 'm_mousePressPos', 'm_mousePressed',
+  'm_lastPressSeries', 'm_lastHoverSeries'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,9 +92,6 @@ class DeclarativeOpenGLRenderNode(QObject, DeclarativeAbstractRenderNode, QOpenG
   - Qt's 'void DeclarativeOpenGLRenderNode::setSeriesData(bool mapDirty,
     const GLXYDataMap &dataMap)': names 'GLXYDataMap', which has no cute
     class yet.
-  - Qt's 'void DeclarativeOpenGLRenderNode::takeMouseEventResponses(
-    QList<MouseEventResponse> &responses)': names
-    'QList<MouseEventResponse>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -142,9 +141,9 @@ class DeclarativeOpenGLRenderNode(QObject, DeclarativeAbstractRenderNode, QOpenG
           'ritual_cast_DeclarativeOpenGLRenderNode_QOpenGLFunctions',
   }
 
-  #  A C++ DeclarativeOpenGLRenderNode Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ DeclarativeOpenGLRenderNode Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_DeclarativeOpenGLRenderNode'
 
   #  Fallback Variables
@@ -1159,11 +1158,51 @@ class DeclarativeOpenGLRenderNode(QObject, DeclarativeAbstractRenderNode, QOpenG
     """
     #  void DeclarativeOpenGLRenderNode::addMouseEvents(const
     #      QList<QMouseEvent *> &events)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN27DeclarativeOpenGLRenderNode14addMouseEventsERK5QListIP1'
-        '1QMouseEventE',
-        self._valueOf(events),
-    )
+        '1QMouseEventE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN27DeclarativeOpenGLRenderNode14addMouseEventsERK5QL'
+          'istIP11QMouseEventE')
+    self.uglySide.call(ritual, self._valueOf(events))
+
+  @overload(QList[MouseEventResponse])
+  def takeMouseEventResponses(
+      self,
+      responses: QList[MouseEventResponse],
+  ) -> QList[MouseEventResponse]:
+    """
+    Calls Qt's 'void DeclarativeOpenGLRenderNode::takeMouseEventResponses(
+    QList<MouseEventResponse> &responses)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/declarativeopenglrendernode.html
+
+    Parameters
+    ----------
+
+    responses : QList[MouseEventResponse]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[MouseEventResponse]
+      What Qt left in 'responses', in that order.
+    """
+    #  void DeclarativeOpenGLRenderNode::takeMouseEventResponses(
+    #      QList<MouseEventResponse> &responses)
+    ritual = (
+        'ritual_ZN27DeclarativeOpenGLRenderNode23takeMouseEventResponsesER5'
+        'QListI18MouseEventResponseE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN27DeclarativeOpenGLRenderNode23takeMouseEventRespon'
+          'sesER5QListI18MouseEventResponseE')
+    self.uglySide.call(ritual, self._valueOf(responses))
+    return responses
 
   def render(self) -> None:
     """

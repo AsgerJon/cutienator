@@ -82,6 +82,7 @@
     "ritual_take_QTransposeProxyModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QTransposeProxyModel": ["address"],
     "ritual_own_ZN20QTransposeProxyModel14setSourceModelEP18QAbstractItemModel": [
       "nothing", "address", "address"
     ],
@@ -132,6 +133,12 @@
     ],
     "ritual_own_ZN20QTransposeProxyModel4sortEiN2Qt9SortOrderE": [
       "nothing", "address", "int", "int"
+    ],
+    "ritual_own_ZN20QTransposeProxyModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_own_ZNK20QTransposeProxyModel8itemDataERK11QModelIndex": [
+      "address", "address", "address"
     ]
   }
 }

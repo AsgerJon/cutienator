@@ -25,6 +25,7 @@
     "ritual_ZNK15ChartColorAxisY15calculateLayoutEv": ["address", "address"],
     "ritual_ZN15ChartColorAxisY14updateGeometryEv": ["nothing", "address"],
     "ritual_take_ChartColorAxisY": ["bool", "address", "chars", "address"],
+    "ritual_method_list_ChartColorAxisY": ["address"],
     "ritual_own_ZNK15ChartColorAxisY8sizeHintEN2Qt8SizeHintERK6QSizeF": [
       "address", "address", "int", "address"
     ],
@@ -33,6 +34,9 @@
     ],
     "ritual_drop_ChartColorAxisY__QList_qreal": ["nothing", "address"],
     "ritual_get_15ChartColorAxisY6m_axis": ["address", "address"],
-    "ritual_set_15ChartColorAxisY6m_axis": ["nothing", "address", "address"]
+    "ritual_set_15ChartColorAxisY6m_axis": ["nothing", "address", "address"],
+    "ritual_own_ZNK15ChartColorAxisY15calculateLayoutEv": [
+      "address", "address"
+    ]
   }
 }

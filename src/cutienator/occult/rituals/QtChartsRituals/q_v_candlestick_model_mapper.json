@@ -81,6 +81,7 @@
     "ritual_take_QVCandlestickModelMapper": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QVCandlestickModelMapper": ["address"],
     "ritual_own_ZNK24QVCandlestickModelMapper11orientationEv": [
       "int", "address"
     ]

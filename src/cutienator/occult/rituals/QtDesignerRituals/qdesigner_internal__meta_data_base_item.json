@@ -97,6 +97,12 @@
     ],
     "ritual_set_18qdesigner_internal16MetaDataBaseItem13m_fakeSignals": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK18qdesigner_internal16MetaDataBaseItem8tabOrderEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZN18qdesigner_internal16MetaDataBaseItem11setTabOrderERK5QListIP7QWidgetE": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -148,8 +148,8 @@ class MetaDataBase(QDesignerMetaDataBaseInterface):
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::MetaDataBase'
 
-  #  A C++ qdesigner_internal::MetaDataBase Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
+  #  A C++ qdesigner_internal::MetaDataBase Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_qdesigner_internal_MetaDataBase'
 
@@ -341,9 +341,10 @@ class MetaDataBase(QDesignerMetaDataBaseInterface):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QObjectList qdesigner_internal::MetaDataBase::objects() const
-    address = self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal12MetaDataBase7objectsEv',
-    )
+    ritual = 'ritual_ZNK18qdesigner_internal12MetaDataBase7objectsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK18qdesigner_internal12MetaDataBase7objectsEv'
+    address = self.uglySide.call(ritual)
     return QList[QObject]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

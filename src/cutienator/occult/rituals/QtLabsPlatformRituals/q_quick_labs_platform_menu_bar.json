@@ -60,6 +60,7 @@
     "ritual_take_QQuickLabsPlatformMenuBar": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickLabsPlatformMenuBar": ["address"],
     "ritual_own_ZN25QQuickLabsPlatformMenuBar10classBeginEv": [
       "nothing", "address"
     ],

@@ -27,10 +27,6 @@
 //  of each file it comes from, as its own SPDX line has it:
 //    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
 //      GPL-3.0-only
-//  Qt's REUSE.toml puts the code of qtsciicodec.cpp also under
-//    BSD-2-Clause
-//  for those who first wrote it:
-//    Copyright (C) 2000 Hans Petter Bieker.
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
 
@@ -184,6 +180,277 @@ inline int QTsciiCodec::mibEnum() const
 inline QTsciiCodec::~QTsciiCodec()
 {
 }
+
+//  from ../qt5compat/src/core5/codecs/qtsciicodec.cpp, line 276, as local:qtsciicodec.cpp:TsToUn
+static const ushort TsToUn [][3] = {
+    // Starting at 0x80
+    {0x0BE6, 0x0000, 0x0000},
+    {0x0BE7, 0x0000, 0x0000},
+    {0x0000, 0x0000, 0x0000}, // not covered in the unicode document
+    {0x0B9C, 0x0000, 0x0000},
+    {0x0BB7, 0x0000, 0x0000},
+    {0x0BB8, 0x0000, 0x0000},
+    {0x0BB9, 0x0000, 0x0000},
+    {0x0BE7, 0x0BB7, 0x0000},
+    {0x0B9C, 0x0BCD, 0x0000},
+    {0x0BB7, 0x0BCD, 0x0000},
+    {0x0BB8, 0x0BCD, 0x0000},
+    {0x0BB9, 0x0BCD, 0x0000},
+    {0x0BE7, 0x0BB7, 0x0B82},
+    {0x0BE8, 0x0000, 0x0000},
+    {0x0BE9, 0x0000, 0x0000},
+    {0x0BEA, 0x0000, 0x0000},
+    {0x0BEB, 0x0000, 0x0000},
+    {0x2018, 0x0000, 0x0000},
+    {0x2019, 0x0000, 0x0000},
+    {0x201C, 0x0000, 0x0000}, // double quote left
+    {0x201C, 0x0000, 0x0000}, // double quote right
+    {0x0BEC, 0x0000, 0x0000},
+    {0x0BED, 0x0000, 0x0000},
+    {0x0BEE, 0x0000, 0x0000},
+    {0x0BEF, 0x0000, 0x0000},
+    {0x0B99, 0x0BC1, 0x0000},
+    {0x0B9E, 0x0BC1, 0x0000},
+    {0x0B99, 0x0BC2, 0x0000},
+    {0x0B9E, 0x0BC2, 0x0000},
+    {0x0BF0, 0x0000, 0x0000},
+    {0x0BF1, 0x0000, 0x0000},
+    {0x0BF2, 0x0000, 0x0000},
+    {0x00A0, 0x0000, 0x0000},
+    {0x0BBE, 0x0000, 0x0000},
+    {0x0BBF, 0x0000, 0x0000},
+    {0x0BC0, 0x0000, 0x0000},
+    {0x0BC1, 0x0000, 0x0000},
+    {0x0BC2, 0x0000, 0x0000},
+    {0x0BC6, 0x0000, 0x0000},
+    {0x0BC7, 0x0000, 0x0000},
+    {0x0BC8, 0x0000, 0x0000},
+    {0x00A9, 0x0000, 0x0000},
+    {0x0BCC, 0x0000, 0x0000},
+    {0x0B85, 0x0000, 0x0000},
+    {0x0B86, 0x0000, 0x0000},
+    {0x0B87, 0x0000, 0x0000},
+    {0x0B88, 0x0000, 0x0000},
+    {0x0B89, 0x0000, 0x0000},
+    {0x0B8A, 0x0000, 0x0000},
+    {0x0B8E, 0x0000, 0x0000},
+    {0x0B8F, 0x0000, 0x0000},
+    {0x0B90, 0x0000, 0x0000},
+    {0x0B92, 0x0000, 0x0000},
+    {0x0B93, 0x0000, 0x0000},
+    {0x0B94, 0x0000, 0x0000},
+    {0x0B83, 0x0000, 0x0000},
+    {0x0B95, 0x0000, 0x0000},
+    {0x0B99, 0x0000, 0x0000},
+    {0x0B9A, 0x0000, 0x0000},
+    {0x0B9E, 0x0000, 0x0000},
+    {0x0B9F, 0x0000, 0x0000},
+    {0x0BA3, 0x0000, 0x0000},
+    {0x0BA4, 0x0000, 0x0000},
+    {0x0BA8, 0x0000, 0x0000},
+    {0x0BAA, 0x0000, 0x0000},
+    {0x0BAE, 0x0000, 0x0000},
+    {0x0BAF, 0x0000, 0x0000},
+    {0x0BB0, 0x0000, 0x0000},
+    {0x0BB2, 0x0000, 0x0000},
+    {0x0BB5, 0x0000, 0x0000},
+    {0x0BB4, 0x0000, 0x0000},
+    {0x0BB3, 0x0000, 0x0000},
+    {0x0BB1, 0x0000, 0x0000},
+    {0x0BA9, 0x0000, 0x0000},
+    {0x0B9F, 0x0BBF, 0x0000},
+    {0x0B9F, 0x0BC0, 0x0000},
+    {0x0B95, 0x0BC1, 0x0000},
+    {0x0B9A, 0x0BC1, 0x0000},
+    {0x0B9F, 0x0BC1, 0x0000},
+    {0x0BA3, 0x0BC1, 0x0000},
+    {0x0BA4, 0x0BC1, 0x0000},
+    {0x0BA8, 0x0BC1, 0x0000},
+    {0x0BAA, 0x0BC1, 0x0000},
+    {0x0BAE, 0x0BC1, 0x0000},
+    {0x0BAF, 0x0BC1, 0x0000},
+    {0x0BB0, 0x0BC1, 0x0000},
+    {0x0BB2, 0x0BC1, 0x0000},
+    {0x0BB5, 0x0BC1, 0x0000},
+    {0x0BB4, 0x0BC1, 0x0000},
+    {0x0BB3, 0x0BC1, 0x0000},
+    {0x0BB1, 0x0BC1, 0x0000},
+    {0x0BA9, 0x0BC1, 0x0000},
+    {0x0B95, 0x0BC2, 0x0000},
+    {0x0B9A, 0x0BC2, 0x0000},
+    {0x0B9F, 0x0BC2, 0x0000},
+    {0x0BA3, 0x0BC2, 0x0000},
+    {0x0BA4, 0x0BC2, 0x0000},
+    {0x0BA8, 0x0BC2, 0x0000},
+    {0x0BAA, 0x0BC2, 0x0000},
+    {0x0BAE, 0x0BC2, 0x0000},
+    {0x0BAF, 0x0BC2, 0x0000},
+    {0x0BB0, 0x0BC2, 0x0000},
+    {0x0BB2, 0x0BC2, 0x0000},
+    {0x0BB5, 0x0BC2, 0x0000},
+    {0x0BB4, 0x0BC2, 0x0000},
+    {0x0BB3, 0x0BC2, 0x0000},
+    {0x0BB1, 0x0BC2, 0x0000},
+    {0x0BA9, 0x0BC2, 0x0000},
+    {0x0B95, 0x0BCD, 0x0000},
+    {0x0B99, 0x0BCD, 0x0000},
+    {0x0B9A, 0x0BCD, 0x0000},
+    {0x0B9E, 0x0BCD, 0x0000},
+    {0x0B9F, 0x0BCD, 0x0000},
+    {0x0BA3, 0x0BCD, 0x0000},
+    {0x0BA4, 0x0BCD, 0x0000},
+    {0x0BA8, 0x0BCD, 0x0000},
+    {0x0BAA, 0x0BCD, 0x0000},
+    {0x0BAE, 0x0BCD, 0x0000},
+    {0x0BAF, 0x0BCD, 0x0000},
+    {0x0BB0, 0x0BCD, 0x0000},
+    {0x0BB2, 0x0BCD, 0x0000},
+    {0x0BB5, 0x0BCD, 0x0000},
+    {0x0BB4, 0x0BCD, 0x0000},
+    {0x0BB3, 0x0BCD, 0x0000},
+    {0x0BB1, 0x0BCD, 0x0000},
+    {0x0BA9, 0x0BCD, 0x0000},
+    {0x0000, 0x0000, 0x0000},
+    {0x0000, 0x0000, 0x0000}
+};
+
+//  from ../qt5compat/src/core5/codecs/qtsciicodec.cpp, line 408, as local:qtsciicodec.cpp:cmp
+static int cmp(const ushort *s1, const ushort *s2, size_t len)
+{
+    int diff = 0;
+
+    while (len-- && (diff = *s1++ - *s2++) == 0)
+        ;
+
+    return diff;
+}
+
+//  from ../qt5compat/src/core5/codecs/qtsciicodec.cpp, line 418, as local:qtsciicodec.cpp:qt_UnicodeToTSCII
+static unsigned char qt_UnicodeToTSCII(ushort u1, ushort u2, ushort u3)
+{
+    ushort s[3];
+    s[0] = u1;
+    s[1] = u2;
+    s[2] = u3;
+
+    int a = 0;  // start pos
+    int b = UnToTsLast; // end pos
+
+    // do a binary search for the composed unicode in the list
+    while (a <= b) {
+        int w = (a + b) / 2;
+        int j = cmp(UnToTs[w], s, 3);
+
+        if (j == 0)
+            // found it
+            return UnToTs[w][3];
+
+        if (j < 0)
+            a = w + 1;
+        else
+            b = w - 1;
+    }
+
+    return 0;
+}
+
+//  from ../qt5compat/src/core5/codecs/qtsciicodec.cpp, line 446, as local:qtsciicodec.cpp:qt_TSCIIToUnicode
+static unsigned int qt_TSCIIToUnicode(uint code, uint *s)
+{
+    int len = 0;
+    for (int i = 0; i < 3; i++) {
+        uint u = TsToUn[code & 0x7f][i];
+        s[i] = u;
+        if (s[i]) len = i + 1;
+    }
+
+    return len;
+}
+
+//  from ../qt5compat/src/core5/codecs/qtsciicodec.cpp, line 83, as _ZNK11QTsciiCodec16convertToUnicodeEPKciPN20QStringConverterBase5StateE
+inline QString QTsciiCodec::convertToUnicode(const char* chars, int len, ConverterState *state) const
+{
+    QChar replacement = QChar::ReplacementCharacter;
+    if (state) {
+        if (state->flags & ConvertInvalidToNull)
+            replacement = QChar::Null;
+    }
+    int invalid = 0;
+
+    QString result;
+    for (int i = 0; i < len; i++) {
+        uchar ch = chars[i];
+        if (ch < 0x80) {
+            // ASCII
+            result += QLatin1Char(ch);
+        } else if (IsTSCIIChar(ch)) {
+            // TSCII
+            uint s[3];
+            uint u = qt_TSCIIToUnicode(ch, s);
+            uint *p = s;
+            while (u--) {
+                uint c = *p++;
+                if (c)
+                    result += QChar(c);
+                else {
+                    result += replacement;
+                    ++invalid;
+                }
+            }
+        } else {
+            // Invalid
+            result += replacement;
+            ++invalid;
+        }
+    }
+
+    if (state) {
+        state->invalidChars += invalid;
+    }
+    return result;
+}
+
+//  from ../qt5compat/src/core5/codecs/qtsciicodec.cpp, line 36, as _ZNK11QTsciiCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE
+inline QByteArray QTsciiCodec::convertFromUnicode(const QChar *uc, int len, ConverterState *state) const
+{
+    char replacement = '?';
+    if (state) {
+        if (state->flags & ConvertInvalidToNull)
+            replacement = 0;
+    }
+    int invalid = 0;
+
+    QByteArray rstr(len, QT_PREPEND_NAMESPACE(Qt::Uninitialized));
+    uchar* cursor = (uchar*)rstr.data();
+    for (int i = 0; i < len; i++) {
+        QChar ch = uc[i];
+        uchar j;
+        if (ch.row() == 0x00 && ch.cell() < 0x80) {
+            // ASCII
+            j = ch.cell();
+        } else if ((i < len - 2) && (j = qt_UnicodeToTSCII(uc[i].unicode(),
+                                                           uc[i + 1].unicode(),
+                                                           uc[i + 2].unicode()))) {
+            // We have to check the combined chars first!
+            i += 2;
+        } else if ((i < len - 1) && (j = qt_UnicodeToTSCII(uc[i].unicode(),
+                                                           uc[i + 1].unicode(), 0))) {
+            i++;
+        } else if ((j = qt_UnicodeToTSCII(uc[i].unicode(), 0, 0))) {
+        } else {
+            // Error
+            j = replacement;
+            ++invalid;
+        }
+        *cursor++ = j;
+    }
+    rstr.resize(cursor - (const uchar*)rstr.constData());
+
+    if (state) {
+        state->invalidChars += invalid;
+    }
+    return rstr;
+}
 //  -----------------------------------------------------------------------
 
 //  A QTsciiCodec that Python can take functions over in. Every QTsciiCodec
@@ -204,10 +471,13 @@ typedef int (*CuteQTsciiCodecCall1)(const void *, int *);
 typedef const QByteArray * (*CuteQTsciiCodecCall2)(const void *, const QChar *, int, QTextCodec::ConverterState *, int *);
 #endif  // QT_CONFIG(codecs)
 #endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+typedef const QList<QByteArray> * (*CuteQTsciiCodecCall3)(const void *, int *);
+#endif  // QT_CONFIG(textcodec)
 class CuteQTsciiCodec : public QTsciiCodec {
 public:
   using QTsciiCodec::QTsciiCodec;
-  void *taken[3] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(textcodec)
@@ -234,6 +504,12 @@ public:
     }
 #endif  // QT_CONFIG(codecs)
 #endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+    if (!std::strcmp(key, "_ZNK10QTextCodec7aliasesEv")) {
+      taken[3] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(textcodec)
     return false;
   }
 
@@ -242,10 +518,10 @@ public:
   //  QByteArray QTsciiCodec::name() const
   QByteArray name() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTsciiCodecCall0 call = reinterpret_cast<CuteQTsciiCodecCall0>(taken[0]);
-      const QByteArray * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTsciiCodecCall0 cuteCall = reinterpret_cast<CuteQTsciiCodecCall0>(taken[0]);
+      const QByteArray * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QTsciiCodec::name();
   }
@@ -257,10 +533,10 @@ public:
   //  int QTsciiCodec::mibEnum() const
   int mibEnum() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQTsciiCodecCall1 call = reinterpret_cast<CuteQTsciiCodecCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTsciiCodecCall1 cuteCall = reinterpret_cast<CuteQTsciiCodecCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTsciiCodec::mibEnum();
   }
@@ -276,14 +552,27 @@ public:
       int a1,
       QTextCodec::ConverterState *a2) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQTsciiCodecCall2 call = reinterpret_cast<CuteQTsciiCodecCall2>(taken[2]);
-      const QByteArray * given = call(this, a0, a1, a2, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTsciiCodecCall2 cuteCall = reinterpret_cast<CuteQTsciiCodecCall2>(taken[2]);
+      const QByteArray * cuteGiven = cuteCall(this, a0, a1, a2, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QTsciiCodec::convertFromUnicode(a0, a1, a2);
   }
 #endif  // QT_CONFIG(codecs)
+#endif  // QT_CONFIG(textcodec)
+
+#if QT_CONFIG(textcodec)
+  //  QList<QByteArray> QTextCodec::aliases() const
+  QList<QByteArray> aliases() const override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQTsciiCodecCall3 cuteCall = reinterpret_cast<CuteQTsciiCodecCall3>(taken[3]);
+      const QList<QByteArray> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QTextCodec::aliases();
+  }
 #endif  // QT_CONFIG(textcodec)
 };
 
@@ -347,6 +636,27 @@ QByteArray *ritual_own_ZNK11QTsciiCodec4nameEv(const QTsciiCodec *self) {
 extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK11QTsciiCodec7mibEnumEv(const QTsciiCodec *self) {
   return self->QTsciiCodec::mibEnum();
+}
+
+#endif  // QT_CONFIG(codecs)
+#endif  // QT_CONFIG(codecs) && QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(codecs) && QT_CONFIG(textcodec)
+#if QT_CONFIG(codecs)
+
+//  QByteArray QTsciiCodec::convertFromUnicode(const QChar *a0, int a1,
+//      ConverterState *a2) const
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_own_ZNK11QTsciiCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE(
+    const QTsciiCodec *self,
+    const QChar *a0,
+    int a1,
+    QTextCodec::ConverterState *a2) {
+  return new QByteArray(self->QTsciiCodec::convertFromUnicode(a0, a1, a2));
 }
 
 #endif  // QT_CONFIG(codecs)

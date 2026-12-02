@@ -181,8 +181,8 @@ class QQuickContext2DTexture(QObject):
     __qt_class__ = 'QQuickContext2DTexture::CanvasChangeEvent'
 
     #  A C++ QQuickContext2DTexture::CanvasChangeEvent Python makes is of a
-    #  C++ class of ours, in which Python can take functions over. This
-    #  ritual hands one over; see 'CuteMixin._takeOver'.
+    #  Cute++ class, in which Python can take functions over. This ritual
+    #  hands one over; see 'CuteMixin._takeOver'.
     __take_ritual__ = 'ritual_take_QQuickContext2DTexture_CanvasChangeEvent'
 
     #  Qt's '~QQuickContext2DTexture::CanvasChangeEvent()'. Naming it makes
@@ -615,9 +615,9 @@ class QQuickContext2DTexture(QObject):
     #  it; see 'CuteSpace'.
     __implicit_from__ = ('QQuickContext2DCommandBuffer',)
 
-    #  A C++ QQuickContext2DTexture::PaintEvent Python makes is of a C++
-    #  class of ours, in which Python can take functions over. This ritual
-    #  hands one over; see 'CuteMixin._takeOver'.
+    #  A C++ QQuickContext2DTexture::PaintEvent Python makes is of a Cute++
+    #  class, in which Python can take functions over. This ritual hands one
+    #  over; see 'CuteMixin._takeOver'.
     __take_ritual__ = 'ritual_take_QQuickContext2DTexture_PaintEvent'
 
     #  Qt's '~QQuickContext2DTexture::PaintEvent()'. Naming it makes this a
@@ -827,8 +827,8 @@ class QQuickContext2DTexture(QObject):
   #  makes each a 'Signal'.
   __qt_signals__ = ('textureChanged',)
 
-  #  A C++ QQuickContext2DTexture Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickContext2DTexture Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickContext2DTexture'
 

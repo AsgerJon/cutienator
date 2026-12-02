@@ -40,8 +40,8 @@ class QQuickImageProviderPrivate(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QQuickImageProviderPrivate yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQuickImageProviderPrivate that Python can read are attributes, 2 in all:
-  'flags', 'isProviderWithOptions'; see the section 'NAMESPACE'.
+  QQuickImageProviderPrivate that Python can read are attributes, 3 in all:
+  'type', 'flags', 'isProviderWithOptions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,6 +49,9 @@ class QQuickImageProviderPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuickImageProviderPrivate::~QQuickImageProviderPrivate()': the
     destructor: Python removes its C++ QQuickImageProviderPrivate by it, and
     has no other use for it.
+  - Qt's 'writes the data member QQuickImageProvider::ImageType
+    QQuickImageProviderPrivate::type': names the enum
+    'QQuickImageProvider::ImageType', whose class cannot be named here.
 
   What to expect
   --------------
@@ -91,6 +94,7 @@ class QQuickImageProviderPrivate(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  type = Field()
   flags = Field()
   isProviderWithOptions = Field()
 
@@ -99,6 +103,18 @@ class QQuickImageProviderPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.GET
+  def _getType(self) -> QQmlImageProviderBase.ImageType:
+    """
+    Reads Qt's data member 'QQuickImageProvider::ImageType
+    QQuickImageProviderPrivate::type'.
+    """
+    #  reads the data member QQuickImageProvider::ImageType
+    #      QQuickImageProviderPrivate::type
+    return QQmlImageProviderBase.ImageType(self.uglySide.call(
+        'ritual_get_26QQuickImageProviderPrivate4type',
+    ))
 
   @flags.GET
   def _getFlags(self) -> QQmlImageProviderBase.Flags:

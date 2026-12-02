@@ -41,18 +41,33 @@ typedef void (*CuteQPlatformSessionManagerCall6)(const void *, int, int *);
 typedef int (*CuteQPlatformSessionManagerCall7)(const void *, int *);
 #endif  // !defined(QT_NO_SESSIONMANAGER)
 #if !defined(QT_NO_SESSIONMANAGER)
-typedef void (*CuteQPlatformSessionManagerCall8)(const void *, const QString *, const QString *, int *);
+typedef void (*CuteQPlatformSessionManagerCall8)(const void *, const QList<QString> *, int *);
 #endif  // !defined(QT_NO_SESSIONMANAGER)
 #if !defined(QT_NO_SESSIONMANAGER)
-typedef bool (*CuteQPlatformSessionManagerCall9)(const void *, int *);
+typedef const QList<QString> * (*CuteQPlatformSessionManagerCall9)(const void *, int *);
 #endif  // !defined(QT_NO_SESSIONMANAGER)
 #if !defined(QT_NO_SESSIONMANAGER)
-typedef void (*CuteQPlatformSessionManagerCall10)(const void *, int *);
+typedef void (*CuteQPlatformSessionManagerCall10)(const void *, const QList<QString> *, int *);
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+#if !defined(QT_NO_SESSIONMANAGER)
+typedef const QList<QString> * (*CuteQPlatformSessionManagerCall11)(const void *, int *);
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+#if !defined(QT_NO_SESSIONMANAGER)
+typedef void (*CuteQPlatformSessionManagerCall12)(const void *, const QString *, const QString *, int *);
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+#if !defined(QT_NO_SESSIONMANAGER)
+typedef void (*CuteQPlatformSessionManagerCall13)(const void *, const QString *, const QList<QString> *, int *);
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+#if !defined(QT_NO_SESSIONMANAGER)
+typedef bool (*CuteQPlatformSessionManagerCall14)(const void *, int *);
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+#if !defined(QT_NO_SESSIONMANAGER)
+typedef void (*CuteQPlatformSessionManagerCall15)(const void *, int *);
 #endif  // !defined(QT_NO_SESSIONMANAGER)
 class CuteQPlatformSessionManager : public QPlatformSessionManager {
 public:
   using QPlatformSessionManager::QPlatformSessionManager;
-  void *taken[11] = {};
+  void *taken[16] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_SESSIONMANAGER)
@@ -104,20 +119,50 @@ public:
     }
 #endif  // !defined(QT_NO_SESSIONMANAGER)
 #if !defined(QT_NO_SESSIONMANAGER)
-    if (!std::strcmp(key, "_ZN23QPlatformSessionManager18setManagerPropertyERK7QStringS2_")) {
+    if (!std::strcmp(key, "_ZN23QPlatformSessionManager17setRestartCommandERK5QListI7QStringE")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_SESSIONMANAGER)
 #if !defined(QT_NO_SESSIONMANAGER)
-    if (!std::strcmp(key, "_ZNK23QPlatformSessionManager8isPhase2Ev")) {
+    if (!std::strcmp(key, "_ZNK23QPlatformSessionManager14restartCommandEv")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_SESSIONMANAGER)
 #if !defined(QT_NO_SESSIONMANAGER)
-    if (!std::strcmp(key, "_ZN23QPlatformSessionManager13requestPhase2Ev")) {
+    if (!std::strcmp(key, "_ZN23QPlatformSessionManager17setDiscardCommandERK5QListI7QStringE")) {
       taken[10] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+#if !defined(QT_NO_SESSIONMANAGER)
+    if (!std::strcmp(key, "_ZNK23QPlatformSessionManager14discardCommandEv")) {
+      taken[11] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+#if !defined(QT_NO_SESSIONMANAGER)
+    if (!std::strcmp(key, "_ZN23QPlatformSessionManager18setManagerPropertyERK7QStringS2_")) {
+      taken[12] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+#if !defined(QT_NO_SESSIONMANAGER)
+    if (!std::strcmp(key, "_ZN23QPlatformSessionManager18setManagerPropertyERK7QStringRK5QListIS0_E")) {
+      taken[13] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+#if !defined(QT_NO_SESSIONMANAGER)
+    if (!std::strcmp(key, "_ZNK23QPlatformSessionManager8isPhase2Ev")) {
+      taken[14] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+#if !defined(QT_NO_SESSIONMANAGER)
+    if (!std::strcmp(key, "_ZN23QPlatformSessionManager13requestPhase2Ev")) {
+      taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_SESSIONMANAGER)
@@ -128,13 +173,13 @@ public:
   //  QString QPlatformSessionManager::sessionId() const
   QString sessionId() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPlatformSessionManagerCall0 call = reinterpret_cast<CuteQPlatformSessionManagerCall0>(taken[0]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall0 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QPlatformSessionManager::sessionId();
@@ -145,13 +190,13 @@ public:
   //  QString QPlatformSessionManager::sessionKey() const
   QString sessionKey() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPlatformSessionManagerCall1 call = reinterpret_cast<CuteQPlatformSessionManagerCall1>(taken[1]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall1 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall1>(taken[1]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QPlatformSessionManager::sessionKey();
@@ -162,10 +207,10 @@ public:
   //  bool QPlatformSessionManager::allowsInteraction()
   bool allowsInteraction() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPlatformSessionManagerCall2 call = reinterpret_cast<CuteQPlatformSessionManagerCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall2 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlatformSessionManager::allowsInteraction();
   }
@@ -175,10 +220,10 @@ public:
   //  bool QPlatformSessionManager::allowsErrorInteraction()
   bool allowsErrorInteraction() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPlatformSessionManagerCall3 call = reinterpret_cast<CuteQPlatformSessionManagerCall3>(taken[3]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall3 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlatformSessionManager::allowsErrorInteraction();
   }
@@ -188,10 +233,10 @@ public:
   //  void QPlatformSessionManager::release()
   void release() override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQPlatformSessionManagerCall4 call = reinterpret_cast<CuteQPlatformSessionManagerCall4>(taken[4]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall4 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformSessionManager::release();
   }
@@ -201,10 +246,10 @@ public:
   //  void QPlatformSessionManager::cancel()
   void cancel() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQPlatformSessionManagerCall5 call = reinterpret_cast<CuteQPlatformSessionManagerCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall5 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformSessionManager::cancel();
   }
@@ -216,10 +261,10 @@ public:
   //      int restartHint)
   void setRestartHint(QSessionManager::RestartHint restartHint) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQPlatformSessionManagerCall6 call = reinterpret_cast<CuteQPlatformSessionManagerCall6>(taken[6]);
-      call(this, static_cast<int>(restartHint), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall6 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall6>(taken[6]);
+      cuteCall(this, static_cast<int>(restartHint), &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformSessionManager::setRestartHint(restartHint);
   }
@@ -230,12 +275,66 @@ public:
   //      const
   QSessionManager::RestartHint restartHint() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQPlatformSessionManagerCall7 call = reinterpret_cast<CuteQPlatformSessionManagerCall7>(taken[7]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QSessionManager::RestartHint>(given);
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall7 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall7>(taken[7]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSessionManager::RestartHint>(cuteGiven);
     }
     return QPlatformSessionManager::restartHint();
+  }
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+
+#if !defined(QT_NO_SESSIONMANAGER)
+  //  void QPlatformSessionManager::setRestartCommand(const QStringList
+  //      &command)
+  void setRestartCommand(const QStringList &command) override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall8 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall8>(taken[8]);
+      cuteCall(this, &command, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QPlatformSessionManager::setRestartCommand(command);
+  }
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+
+#if !defined(QT_NO_SESSIONMANAGER)
+  //  QStringList QPlatformSessionManager::restartCommand() const
+  QStringList restartCommand() const override {
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall9 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall9>(taken[9]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPlatformSessionManager::restartCommand();
+  }
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+
+#if !defined(QT_NO_SESSIONMANAGER)
+  //  void QPlatformSessionManager::setDiscardCommand(const QStringList
+  //      &command)
+  void setDiscardCommand(const QStringList &command) override {
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall10 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall10>(taken[10]);
+      cuteCall(this, &command, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QPlatformSessionManager::setDiscardCommand(command);
+  }
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+
+#if !defined(QT_NO_SESSIONMANAGER)
+  //  QStringList QPlatformSessionManager::discardCommand() const
+  QStringList discardCommand() const override {
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall11 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall11>(taken[11]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPlatformSessionManager::discardCommand();
   }
 #endif  // !defined(QT_NO_SESSIONMANAGER)
 
@@ -245,11 +344,27 @@ public:
   void setManagerProperty(
       const QString &name,
       const QString &value) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQPlatformSessionManagerCall8 call = reinterpret_cast<CuteQPlatformSessionManagerCall8>(taken[8]);
-      call(this, &name, &value, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall12 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall12>(taken[12]);
+      cuteCall(this, &name, &value, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QPlatformSessionManager::setManagerProperty(name, value);
+  }
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+
+#if !defined(QT_NO_SESSIONMANAGER)
+  //  void QPlatformSessionManager::setManagerProperty(const QString &name,
+  //      const QStringList &value)
+  void setManagerProperty(
+      const QString &name,
+      const QStringList &value) override {
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall13 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall13>(taken[13]);
+      cuteCall(this, &name, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformSessionManager::setManagerProperty(name, value);
   }
@@ -258,11 +373,11 @@ public:
 #if !defined(QT_NO_SESSIONMANAGER)
   //  bool QPlatformSessionManager::isPhase2() const
   bool isPhase2() const override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQPlatformSessionManagerCall9 call = reinterpret_cast<CuteQPlatformSessionManagerCall9>(taken[9]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall14 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlatformSessionManager::isPhase2();
   }
@@ -271,11 +386,11 @@ public:
 #if !defined(QT_NO_SESSIONMANAGER)
   //  void QPlatformSessionManager::requestPhase2()
   void requestPhase2() override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQPlatformSessionManagerCall10 call = reinterpret_cast<CuteQPlatformSessionManagerCall10>(taken[10]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQPlatformSessionManagerCall15 cuteCall = reinterpret_cast<CuteQPlatformSessionManagerCall15>(taken[15]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformSessionManager::requestPhase2();
   }
@@ -614,6 +729,56 @@ void ritual_set_23QPlatformSessionManager13m_restartHint(
     QPlatformSessionManager *self,
     QSessionManager::RestartHint value) {
   self->m_restartHint = value;
+}
+
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_SESSIONMANAGER)
+
+//  void QPlatformSessionManager::setRestartCommand(const QStringList
+//      &command)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN23QPlatformSessionManager17setRestartCommandERK5QListI7QStringE(
+    QPlatformSessionManager *self,
+    const QList<QString> *command) {
+  self->QPlatformSessionManager::setRestartCommand(*command);
+}
+
+//  QStringList QPlatformSessionManager::restartCommand() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK23QPlatformSessionManager14restartCommandEv(
+    const QPlatformSessionManager *self) {
+  return new QList<QString>(self->QPlatformSessionManager::restartCommand());
+}
+
+//  void QPlatformSessionManager::setDiscardCommand(const QStringList
+//      &command)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN23QPlatformSessionManager17setDiscardCommandERK5QListI7QStringE(
+    QPlatformSessionManager *self,
+    const QList<QString> *command) {
+  self->QPlatformSessionManager::setDiscardCommand(*command);
+}
+
+//  QStringList QPlatformSessionManager::discardCommand() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK23QPlatformSessionManager14discardCommandEv(
+    const QPlatformSessionManager *self) {
+  return new QList<QString>(self->QPlatformSessionManager::discardCommand());
+}
+
+//  void QPlatformSessionManager::setManagerProperty(const QString &name,
+//      const QStringList &value)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN23QPlatformSessionManager18setManagerPropertyERK7QStringRK5QListIS0_E(
+    QPlatformSessionManager *self,
+    const QString *name,
+    const QList<QString> *value) {
+  self->QPlatformSessionManager::setManagerProperty(*name, *value);
 }
 
 #endif  // !defined(QT_NO_SESSIONMANAGER)

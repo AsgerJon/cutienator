@@ -88,6 +88,20 @@ inline void QQuickDayOfWeekRow::paddingChange(const QMarginsF &newPadding, const
     if (isComponentComplete())
         d->resizeItems();
 }
+
+//  from ../qtdeclarative/src/quicktemplates/qquickdayofweekrow.cpp, line 81, as _ZNK18QQuickDayOfWeekRow6sourceEv
+inline QVariant QQuickDayOfWeekRow::source() const
+{
+    Q_D(const QQuickDayOfWeekRow);
+    return d->source;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickdayofweekrow.cpp, line 129, as _ZNK18QQuickDayOfWeekRow8delegateEv
+inline QQmlComponent *QQuickDayOfWeekRow::delegate() const
+{
+    Q_D(const QQuickDayOfWeekRow);
+    return d->delegate;
+}
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QQuickDayOfWeekRow may call these functions of it.

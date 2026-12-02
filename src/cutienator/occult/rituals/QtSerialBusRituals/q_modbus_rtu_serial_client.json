@@ -41,6 +41,7 @@
     "ritual_take_QModbusRtuSerialClient": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QModbusRtuSerialClient": ["address"],
     "ritual_own_ZN22QModbusRtuSerialClient5closeEv": ["nothing", "address"],
     "ritual_own_ZN22QModbusRtuSerialClient4openEv": ["bool", "address"]
   }

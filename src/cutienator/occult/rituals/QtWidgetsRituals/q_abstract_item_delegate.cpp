@@ -44,31 +44,34 @@ typedef bool (*CuteQAbstractItemDelegateCall7)(const void *, QEvent *, QAbstract
 #if QT_CONFIG(itemviews)
 typedef bool (*CuteQAbstractItemDelegateCall8)(const void *, QHelpEvent *, QAbstractItemView *, const QStyleOptionViewItem *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+typedef const QList<int> * (*CuteQAbstractItemDelegateCall9)(const void *, int *);
+#endif  // QT_CONFIG(itemviews)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQAbstractItemDelegateCall9)(const void *, QEvent *, int *);
+typedef bool (*CuteQAbstractItemDelegateCall10)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQAbstractItemDelegateCall10)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQAbstractItemDelegateCall11)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractItemDelegateCall11)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQAbstractItemDelegateCall12)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractItemDelegateCall12)(const void *, QChildEvent *, int *);
+typedef void (*CuteQAbstractItemDelegateCall13)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractItemDelegateCall13)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractItemDelegateCall14)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQAbstractItemDelegateCall14)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQAbstractItemDelegateCall15)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQAbstractItemDelegateCall16)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQAbstractItemDelegate : public QAbstractItemDelegate {
 public:
   using QAbstractItemDelegate::QAbstractItemDelegate;
-  void *taken[16] = {};
+  void *taken[17] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemviews)
@@ -125,45 +128,51 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+#if QT_CONFIG(itemviews)
+    if (!std::strcmp(key, "_ZNK21QAbstractItemDelegate13paintingRolesEv")) {
       taken[9] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
+#endif  // QT_CONFIG(itemviews)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[15] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -178,10 +187,10 @@ public:
       const QStyleOptionViewItem &option,
       const QModelIndex &index) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall0 call = reinterpret_cast<CuteQAbstractItemDelegateCall0>(taken[0]);
-      call(this, painter, &option, &index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall0 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall0>(taken[0]);
+      cuteCall(this, painter, &option, &index, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(itemviews)
@@ -193,12 +202,12 @@ public:
       const QStyleOptionViewItem &option,
       const QModelIndex &index) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall1 call = reinterpret_cast<CuteQAbstractItemDelegateCall1>(taken[1]);
-      const QSize * given = call(this, &option, &index, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall1 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall1>(taken[1]);
+      const QSize * cuteGiven = cuteCall(this, &option, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QSize();
   }
 #endif  // QT_CONFIG(itemviews)
 
@@ -210,10 +219,10 @@ public:
       const QStyleOptionViewItem &option,
       const QModelIndex &index) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall2 call = reinterpret_cast<CuteQAbstractItemDelegateCall2>(taken[2]);
-      void * given = call(this, parent, &option, &index, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall2 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, parent, &option, &index, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
     return QAbstractItemDelegate::createEditor(parent, option, index);
   }
@@ -226,10 +235,10 @@ public:
       QWidget *editor,
       const QModelIndex &index) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall3 call = reinterpret_cast<CuteQAbstractItemDelegateCall3>(taken[3]);
-      call(this, editor, &index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall3 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall3>(taken[3]);
+      cuteCall(this, editor, &index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemDelegate::destroyEditor(editor, index);
   }
@@ -242,10 +251,10 @@ public:
       QWidget *editor,
       const QModelIndex &index) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall4 call = reinterpret_cast<CuteQAbstractItemDelegateCall4>(taken[4]);
-      call(this, editor, &index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall4 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall4>(taken[4]);
+      cuteCall(this, editor, &index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemDelegate::setEditorData(editor, index);
   }
@@ -259,10 +268,10 @@ public:
       QAbstractItemModel *model,
       const QModelIndex &index) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall5 call = reinterpret_cast<CuteQAbstractItemDelegateCall5>(taken[5]);
-      call(this, editor, model, &index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall5 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall5>(taken[5]);
+      cuteCall(this, editor, model, &index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemDelegate::setModelData(editor, model, index);
   }
@@ -277,10 +286,10 @@ public:
       const QStyleOptionViewItem &option,
       const QModelIndex &index) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall6 call = reinterpret_cast<CuteQAbstractItemDelegateCall6>(taken[6]);
-      call(this, editor, &option, &index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall6 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall6>(taken[6]);
+      cuteCall(this, editor, &option, &index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemDelegate::updateEditorGeometry(editor, option, index);
   }
@@ -296,10 +305,10 @@ public:
       const QStyleOptionViewItem &option,
       const QModelIndex &index) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall7 call = reinterpret_cast<CuteQAbstractItemDelegateCall7>(taken[7]);
-      bool given = call(this, event, model, &option, &index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall7 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, event, model, &option, &index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemDelegate::editorEvent(event, model, option, index);
   }
@@ -315,23 +324,36 @@ public:
       const QStyleOptionViewItem &option,
       const QModelIndex &index) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall8 call = reinterpret_cast<CuteQAbstractItemDelegateCall8>(taken[8]);
-      bool given = call(this, event, view, &option, &index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall8 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, event, view, &option, &index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemDelegate::helpEvent(event, view, option, index);
+  }
+#endif  // QT_CONFIG(itemviews)
+
+#if QT_CONFIG(itemviews)
+  //  QList<int> QAbstractItemDelegate::paintingRoles() const
+  QList<int> paintingRoles() const override {
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall9 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall9>(taken[9]);
+      const QList<int> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAbstractItemDelegate::paintingRoles();
   }
 #endif  // QT_CONFIG(itemviews)
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall9 call = reinterpret_cast<CuteQAbstractItemDelegateCall9>(taken[9]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall10 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -340,11 +362,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall10 call = reinterpret_cast<CuteQAbstractItemDelegateCall10>(taken[10]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall11 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -353,11 +375,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall11 call = reinterpret_cast<CuteQAbstractItemDelegateCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall12 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -366,11 +388,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall12 call = reinterpret_cast<CuteQAbstractItemDelegateCall12>(taken[12]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall13 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall13>(taken[13]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -379,11 +401,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall13 call = reinterpret_cast<CuteQAbstractItemDelegateCall13>(taken[13]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall14 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall14>(taken[14]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -392,11 +414,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall14 call = reinterpret_cast<CuteQAbstractItemDelegateCall14>(taken[14]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall15 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall15>(taken[15]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -405,15 +427,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQAbstractItemDelegateCall15 call = reinterpret_cast<CuteQAbstractItemDelegateCall15>(taken[15]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQAbstractItemDelegateCall16 cuteCall = reinterpret_cast<CuteQAbstractItemDelegateCall16>(taken[16]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QAbstractItemDelegate::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QAbstractItemDelegate::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QAbstractItemDelegate::metaObject() const
@@ -639,6 +704,13 @@ bool ritual_take_QAbstractItemDelegate(
   return static_cast<CuteQAbstractItemDelegate *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QAbstractItemDelegate, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QAbstractItemDelegate() {
+  return &QAbstractItemDelegate::staticMetaObject;
+}
+
 //  QWidget *QAbstractItemDelegate::createEditor(QWidget *parent, const
 //      QStyleOptionViewItem &option, const QModelIndex &index) const
 extern "C" Q_DECL_EXPORT
@@ -729,6 +801,23 @@ bool ritual_own_ZN21QAbstractItemDelegate9helpEventEP10QHelpEventP17QAbstractIte
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QAbstractItemDelegate__QList_int(QList<int> *self) {
   delete self;
+}
+
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+
+//  QList<int> QAbstractItemDelegate::paintingRoles() const
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_own_ZNK21QAbstractItemDelegate13paintingRolesEv(
+    const QAbstractItemDelegate *self) {
+  return new QList<int>(self->QAbstractItemDelegate::paintingRoles());
 }
 
 #endif  // QT_CONFIG(itemviews)

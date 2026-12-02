@@ -75,6 +75,9 @@ __all__ = (
     'QCanvasPainterItemRenderer',
     'QCanvasPainterWidget',
     'QCanvasGradientStops',
+    'QCCommand',
+    'QCTextureFormat',
+    'QCanvasBrushType',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -139,6 +142,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_canvas_painter_item_renderer import QCanvasPainterItemRenderer
   from ._q_canvas_painter_widget import QCanvasPainterWidget
   from ._q_canvas_gradient_stop import QCanvasGradientStops
+  from ._top_enums import QCCommand
+  from ._top_enums import QCTextureFormat
+  from ._top_enums import QCanvasBrushType
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
@@ -202,13 +208,16 @@ else:
       'QCanvasPainterItemRenderer': '_q_canvas_painter_item_renderer',
       'QCanvasPainterWidget': '_q_canvas_painter_widget',
       'QCanvasGradientStops': '_q_canvas_gradient_stop',
+      'QCCommand': '_top_enums',
+      'QCTextureFormat': '_top_enums',
+      'QCanvasBrushType': '_top_enums',
   }
 
 
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtCanvasPainter import QCanvasGradientStops'. Python calls
+    as by 'from cutienator.QtCanvasPainter import QCanvasBrushType'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

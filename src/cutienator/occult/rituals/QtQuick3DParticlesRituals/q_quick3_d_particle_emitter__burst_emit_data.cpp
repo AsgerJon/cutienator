@@ -96,3 +96,45 @@ void ritual_set_23QQuick3DParticleEmitter13BurstEmitData13prevBurstTime(
     int value) {
   self->prevBurstTime = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQuick3DParticleEmitter::BurstEmitData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleEmitter::BurstEmitData> *ritual_list_make_QQuick3DParticleEmitter__BurstEmitData() {
+  return new QList<QQuick3DParticleEmitter::BurstEmitData>();
+}
+
+//  void QList<QQuick3DParticleEmitter::BurstEmitData>::append(const
+//      QQuick3DParticleEmitter::BurstEmitData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DParticleEmitter__BurstEmitData(
+    QList<QQuick3DParticleEmitter::BurstEmitData> *self,
+    const QQuick3DParticleEmitter::BurstEmitData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuick3DParticleEmitter::BurstEmitData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DParticleEmitter__BurstEmitData(
+    const QList<QQuick3DParticleEmitter::BurstEmitData> *self) {
+  return self->size();
+}
+
+//  const QQuick3DParticleEmitter::BurstEmitData
+//      &QList<QQuick3DParticleEmitter::BurstEmitData>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleEmitter::BurstEmitData *ritual_list_at_QQuick3DParticleEmitter__BurstEmitData(
+    const QList<QQuick3DParticleEmitter::BurstEmitData> *self,
+    long long index) {
+  return new QQuick3DParticleEmitter::BurstEmitData(self->at(index));
+}
+
+//  QList<QQuick3DParticleEmitter::BurstEmitData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DParticleEmitter__BurstEmitData(
+    QList<QQuick3DParticleEmitter::BurstEmitData> *self) {
+  delete self;
+}

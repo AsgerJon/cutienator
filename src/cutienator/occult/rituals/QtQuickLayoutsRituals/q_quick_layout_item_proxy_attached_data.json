@@ -44,6 +44,7 @@
     "ritual_take_QQuickLayoutItemProxyAttachedData": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickLayoutItemProxyAttachedData": ["address"],
     "ritual_drop_QQuickLayoutItemProxyAttachedData__QQmlListProperty_QQuickLayoutItemProxy": [
       "nothing", "address"
     ],

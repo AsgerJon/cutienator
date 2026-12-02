@@ -393,6 +393,88 @@ inline QCoapOption QCoapInternalRequest::uriHostOption(const QUrl &uri) const
 
     return QCoapOption(QCoapOption::UriHost, uri.host());
 }
+
+//  from ../qtcoap/src/coap/qcoapinternalrequest.cpp, line 125, as _ZNK20QCoapInternalRequest12toQByteArrayEv
+inline QByteArray QCoapInternalRequest::toQByteArray() const
+{
+    Q_D(const QCoapInternalRequest);
+    QByteArray pdu;
+
+    // Insert header
+    appendByte(&pdu, (d->message.version()                   << 6)  // CoAP version
+                   | (static_cast<quint8>(d->message.type()) << 4)  // Message type
+                   |  d->message.token().size());                 // Token Length
+    appendByte(&pdu,  static_cast<quint8>(d->method) & 0xFF);       // Method code
+    appendByte(&pdu, (d->message.messageId() >> 8)   & 0xFF);       // Message ID
+    appendByte(&pdu,  d->message.messageId()         & 0xFF);
+
+    // Insert Token
+    pdu.append(d->message.token());
+
+    // Insert Options
+    if (!d->message.options().isEmpty()) {
+        const auto options = d->message.options();
+
+        // Options should be sorted in order of their option numbers
+        Q_ASSERT(std::is_sorted(d->message.options().cbegin(), d->message.options().cend(),
+                                [](const QCoapOption &a, const QCoapOption &b) -> bool {
+                                    return a.name() < b.name();
+                 }));
+
+        quint8 lastOptionNumber = 0;
+        for (const QCoapOption &option : std::as_const(options)) {
+
+            quint16 optionDelta = static_cast<quint16>(option.name()) - lastOptionNumber;
+            bool isOptionDeltaExtended = false;
+            quint8 optionDeltaExtended = 0;
+
+            // Delta value > 12 : special values
+            if (optionDelta > 268) {
+                optionDeltaExtended = static_cast<quint8>(optionDelta - 269);
+                optionDelta = 14;
+                isOptionDeltaExtended = true;
+            } else if (optionDelta > 12) {
+                optionDeltaExtended = static_cast<quint8>(optionDelta - 13);
+                optionDelta = 13;
+                isOptionDeltaExtended = true;
+            }
+
+            quint16 optionLength = static_cast<quint16>(option.length());
+            bool isOptionLengthExtended = false;
+            quint8 optionLengthExtended = 0;
+
+            // Length > 12 : special values
+            if (optionLength > 268) {
+                optionLengthExtended = static_cast<quint8>(optionLength - 269);
+                optionLength = 14;
+                isOptionLengthExtended = true;
+            } else if (optionLength > 12) {
+                optionLengthExtended = static_cast<quint8>(optionLength - 13);
+                optionLength = 13;
+                isOptionLengthExtended = true;
+            }
+
+            appendByte(&pdu, (optionDelta << 4) | (optionLength & 0x0F));
+
+            if (isOptionDeltaExtended)
+                appendByte(&pdu, optionDeltaExtended);
+            if (isOptionLengthExtended)
+                appendByte(&pdu, optionLengthExtended);
+
+            pdu.append(option.opaqueValue());
+
+            lastOptionNumber = option.name();
+        }
+    }
+
+    // Insert Payload
+    if (!d->message.payload().isEmpty()) {
+        appendByte(&pdu, 0xFF);
+        pdu.append(d->message.payload());
+    }
+
+    return pdu;
+}
 //  -----------------------------------------------------------------------
 
 //  const QMetaObject *QCoapInternalRequest::metaObject() const

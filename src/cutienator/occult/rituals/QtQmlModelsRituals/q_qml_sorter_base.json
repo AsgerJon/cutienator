@@ -32,6 +32,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QQmlSorterBase": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlSorterBase": ["address"],
     "ritual_own_ZN14QQmlSorterBase6updateEPK24QQmlSortFilterProxyModel": [
       "nothing", "address", "address"
     ],

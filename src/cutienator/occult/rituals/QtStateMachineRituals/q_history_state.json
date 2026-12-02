@@ -57,6 +57,7 @@
     "ritual_ZN13QHistoryState6d_funcEv": ["address", "address"],
     "ritual_ZNK13QHistoryState6d_funcEv": ["address", "address"],
     "ritual_take_QHistoryState": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHistoryState": ["address"],
     "ritual_own_ZN13QHistoryState7onEntryEP6QEvent": [
       "nothing", "address", "address"
     ],

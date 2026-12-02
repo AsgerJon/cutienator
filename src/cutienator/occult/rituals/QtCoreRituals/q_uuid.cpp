@@ -2,6 +2,8 @@
 //  QtCore/quuid.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by hand,
 //  instances of templates of the class: 2. Kept as it is when the generator
 //  runs again.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtCore/quuid.h>
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
@@ -294,4 +296,38 @@ ushort ritual_get_5QUuid5data3(QUuid *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_set_5QUuid5data3(QUuid *self, ushort value) {
   self->data3 = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QUuid>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QUuid> *ritual_qset_make_QUuid() {
+  return new QSet<QUuid>();
+}
+
+//  void QSet<QUuid>::insert(const QUuid &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QUuid(QSet<QUuid> *self, const QUuid *element) {
+  self->insert(*element);
+}
+
+//  qsizetype QSet<QUuid>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QUuid(const QSet<QUuid> *self) {
+  return self->size();
+}
+
+//  const QUuid &QSet<QUuid>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QUuid *ritual_qset_at_QUuid(const QSet<QUuid> *self, long long index) {
+  return new QUuid(*std::next(self->cbegin(), index));
+}
+
+//  QSet<QUuid>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QUuid(QSet<QUuid> *self) {
+  delete self;
 }

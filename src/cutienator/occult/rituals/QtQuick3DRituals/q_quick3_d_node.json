@@ -135,6 +135,7 @@
     "ritual_ZN12QQuick3DNode6d_funcEv": ["address", "address"],
     "ritual_ZNK12QQuick3DNode6d_funcEv": ["address", "address"],
     "ritual_take_QQuick3DNode": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DNode": ["address"],
     "ritual_own_ZN12QQuick3DNode12markAllDirtyEv": ["nothing", "address"],
     "ritual_own_ZN12QQuick3DNode13connectNotifyERK11QMetaMethod": [
       "nothing", "address", "address"
@@ -155,6 +156,11 @@
     "ritual_list_add_QQuick3DNode_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QQuick3DNode_ptr": ["long long", "address"],
     "ritual_list_at_QQuick3DNode_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_QQuick3DNode_ptr": ["nothing", "address"]
+    "ritual_list_drop_QQuick3DNode_ptr": ["nothing", "address"],
+    "ritual_qset_make_QQuick3DNode_ptr": ["address"],
+    "ritual_qset_add_QQuick3DNode_ptr": ["nothing", "address", "address"],
+    "ritual_qset_size_QQuick3DNode_ptr": ["long long", "address"],
+    "ritual_qset_at_QQuick3DNode_ptr": ["address", "address", "long long"],
+    "ritual_qset_drop_QQuick3DNode_ptr": ["nothing", "address"]
   }
 }

@@ -73,8 +73,8 @@ class QScxmlDataModel(QObject):
   ------------------
 
   4 of the 27 functions Qt declares: 2 not a gap; 2 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -122,7 +122,7 @@ class QScxmlDataModel(QObject):
     ------------------
 
     3 of the 5 functions Qt declares: 2 forbidden; 1 the class is abstract,
-    so C++ cannot make one, and the C++ class of ours does not fill in every
+    so C++ cannot make one, and the Cute++ class does not fill in every
     function it leaves open.
 
     What to expect
@@ -196,14 +196,14 @@ class QScxmlDataModel(QObject):
     def __init__(*__, **_) -> Never:
       """
       Qt's 'QScxmlDataModel::ForeachLoopBody::ForeachLoopBody()': the class
-      is abstract, so C++ cannot make one, and the C++ class of ours does not
-      fill in every function it leaves open.
+      is abstract, so C++ cannot make one, and the Cute++ class does not fill
+      in every function it leaves open.
       """
       raise NotImplementedError(
           "'QScxmlDataModel.ForeachLoopBody.__init__' has no cute function "
           "yet. Qt's 'QScxmlDataModel::ForeachLoopBody::ForeachLoopBody()': "
-          "the class is abstract, so C++ cannot make one, and the C++ class "
-          "of ours does not fill in every function it leaves open.")
+          "the class is abstract, so C++ cannot make one, and the Cute++ "
+          "class does not fill in every function it leaves open.")
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,8 +335,8 @@ class QScxmlDataModel(QObject):
   #  each a 'Signal'.
   __qt_signals__ = ('stateMachineChanged',)
 
-  #  A C++ QScxmlDataModel Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QScxmlDataModel Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QScxmlDataModel'
 
@@ -345,9 +345,6 @@ class QScxmlDataModel(QObject):
   #  A class of a program that writes one of them anew is refused, since Qt
   #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'setup': (
-          'bool QScxmlDataModel::setup(const QVariantMap &)',
-      ),
       'evaluateToString': (
           'QString '
           'QScxmlDataModel::evaluateToString(QScxmlExecutableContent::Evalu'
@@ -390,6 +387,13 @@ class QScxmlDataModel(QObject):
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'setup': (
+          ('_ZN15QScxmlDataModel5setupERK4QMapI7QString8QVariantE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+           )),
+      ),
       'setScxmlEvent': (
           ('_ZN15QScxmlDataModel13setScxmlEventERK11QScxmlEvent',
            ('nothing', 'nothing', ''),
@@ -612,21 +616,21 @@ class QScxmlDataModel(QObject):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QScxmlDataModel::QScxmlDataModel(QObject *parent)': the class is
-      abstract, so C++ cannot make one, and the C++ class of ours does not
-      fill in every function it leaves open.
+      abstract, so C++ cannot make one, and the Cute++ class does not fill in
+      every function it leaves open.
     - Qt's 'QScxmlDataModel::QScxmlDataModel(QScxmlDataModelPrivate &dd,
       QObject *parent)': the class is abstract, so C++ cannot make one, and
-      the C++ class of ours does not fill in every function it leaves open.
+      the Cute++ class does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QScxmlDataModel.__init__' has no cute function yet. Qt's "
         "'QScxmlDataModel::QScxmlDataModel(QObject *parent)': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open. Qt's "
+        "abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open. Qt's "
         "'QScxmlDataModel::QScxmlDataModel(QScxmlDataModelPrivate &dd, "
         "QObject *parent)': the class is abstract, so C++ cannot make one, "
-        "and the C++ class of ours does not fill in every function it "
-        "leaves open.")
+        "and the Cute++ class does not fill in every function it leaves "
+        "open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -667,10 +671,13 @@ class QScxmlDataModel(QObject):
     return QScxmlDataModelPrivate._cuteAt(address)
 
   @overload(QMap[str, QVariant])
+  @abstract
   def setup(self, initialDataValues: QMap[str, QVariant]) -> bool:
     """
-    Calls Qt's 'bool QScxmlDataModel::setup(const QVariantMap
-    &initialDataValues)'.
+    Qt's 'bool QScxmlDataModel::setup(const QVariantMap &initialDataValues)',
+    an abstract method: a class built on QScxmlDataModel writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qscxmldatamodel.html#setup
 
@@ -682,11 +689,6 @@ class QScxmlDataModel(QObject):
       own. A dict of Python is made into one first, and refused when a key or
       a value does not fit.
     """
-    #  bool QScxmlDataModel::setup(const QVariantMap &initialDataValues)
-    return self.uglySide.call(
-        'ritual_ZN15QScxmlDataModel5setupERK4QMapI7QString8QVariantE',
-        self._valueOf(initialDataValues),
-    )
 
   @overload(int)
   def evaluateToString(self, id: int) -> Tuple[str, bool]:

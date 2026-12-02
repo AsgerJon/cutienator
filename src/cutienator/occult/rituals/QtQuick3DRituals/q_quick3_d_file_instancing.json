@@ -52,6 +52,7 @@
     "ritual_take_QQuick3DFileInstancing": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DFileInstancing": ["address"],
     "ritual_get_22QQuick3DFileInstancing15m_instanceCount": [
       "int", "address"
     ],

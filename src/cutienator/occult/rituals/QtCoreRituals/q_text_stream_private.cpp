@@ -687,6 +687,19 @@ inline void QTextStreamPrivate::flushWriteBuffer()
     if (!flushed || bytesWritten != qint64(data.size()))
         status = QTextStream::WriteFailed;
 }
+
+//  from src/corelib/serialization/qtextstream.cpp, line 763, as _ZN18QTextStreamPrivate12writePaddingEx
+inline void QTextStreamPrivate::writePadding(qsizetype len)
+{
+    if (string) {
+        // ### What about seek()??
+        string->resize(string->size() + len, params.padChar);
+    } else {
+        writeBuffer.resize(writeBuffer.size() + len, params.padChar);
+        if (writeBuffer.size() > QTEXTSTREAM_BUFFERSIZE)
+            flushWriteBuffer();
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  QTextStream *QTextStreamPrivate::q_func()

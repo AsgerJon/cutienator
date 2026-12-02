@@ -33,6 +33,7 @@
     ],
     "ritual_take_QQuickHeaderViewBase": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickHeaderViewBase": ["address"]
   }
 }

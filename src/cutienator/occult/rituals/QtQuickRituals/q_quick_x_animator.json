@@ -19,6 +19,7 @@
     "ritual_ZNK15QQuickXAnimator9createJobEv": ["address", "address"],
     "ritual_ZNK15QQuickXAnimator12propertyNameEv": ["text", "address"],
     "ritual_take_QQuickXAnimator": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickXAnimator": ["address"],
     "ritual_own_ZNK15QQuickXAnimator9createJobEv": ["address", "address"],
     "ritual_own_ZNK15QQuickXAnimator12propertyNameEv": ["text", "address"]
   }

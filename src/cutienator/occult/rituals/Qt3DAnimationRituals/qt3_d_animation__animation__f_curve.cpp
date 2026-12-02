@@ -312,6 +312,218 @@ inline void FCurve::setFromQChannelComponent(const QChannelComponent &qcc)
     // back so they do not interset.
 }
 }  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/bezierevaluator.cpp, line 15, as local:bezierevaluator.cpp:qCbrt
+#if defined(Q_OS_LINUX)
+namespace {
+inline double qCbrt(double x)
+{
+    // Android is just broken and doesn't define cbrt in std namespace
+#if defined(Q_OS_ANDROID)
+    if (x > 0.0)
+        return std::pow(x, 1.0 / 3.0);
+    else if (x < 0.0)
+        return -std::pow(-x, 1.0 / 3.0);
+    else
+        return 0.0;
+#else
+    return std::cbrt(x);
+#endif
+}
+}  // namespace
+#endif  // defined(Q_OS_LINUX)
+
+//  from ../qt3d/src/animation/backend/bezierevaluator.cpp, line 145, as _ZN13Qt3DAnimation9Animation15BezierEvaluator14findCubicRootsEPKfPf
+namespace Qt3DAnimation::Animation {
+inline int BezierEvaluator::findCubicRoots(const float coeffs[4], float roots[3])
+{
+    const float a = coeffs[3];
+    const float b = coeffs[2];
+    const float c = coeffs[1];
+    const float d = coeffs[0];
+
+    // Simple cases with linear, quadratic or invalid equations
+    if (almostZero(a)) {
+        if (almostZero(b)) {
+            if (almostZero(c))
+                return 0;
+
+            roots[0] = -d / c;
+            return 1;
+        }
+        const float discriminant = c * c - 4.f * b * d;
+        if (discriminant < 0.f)
+            return 0;
+
+        if (discriminant == 0.f) {
+            roots[0] = -c / (2.f * b);
+            return 1;
+        }
+
+        roots[0] = (-c + std::sqrt(discriminant)) / (2.f * b);
+        roots[1] = (-c - std::sqrt(discriminant)) / (2.f * b);
+        return 2;
+    }
+
+    // See https://en.wikipedia.org/wiki/Cubic_function#General_solution_to_the_cubic_equation_with_real_coefficients
+    // for a description. We depress the general cubic to a form that can more easily be solved. Solve it and then
+    // substitue the results back to get the roots of the original cubic.
+    int numberOfRoots = 0;
+    const double oneThird = 1.0 / 3.0;
+    const double piByThree = M_PI / 3.0;
+
+    // Put cubic into normal format: x^3 + Ax^2 + Bx + C = 0
+    const double A = double(b / a);
+    const double B = double(c / a);
+    const double C = double(d / a);
+
+    // Substitute x = y - A/3 to eliminate quadratic term (depressed form):
+    // x^3 + px + q = 0
+    const double Asq = A * A;
+    const double p = oneThird * (-oneThird * Asq + B);
+    const double q = 1.0 / 2.0 * (2.0 / 27.0 * A * Asq - oneThird * A * B + C);
+
+    // Use Cardano's formula
+    const double pCubed = p * p * p;
+    const double discriminant = q * q + pCubed;
+
+    if (almostZero(discriminant, 1e-6f)) {
+        if (qIsNull(q)) {
+            // One repeated triple root
+            roots[0] = 0.0;
+            numberOfRoots = 1;
+        } else {
+            // One single and one double root
+            double u = qCbrt(-q);
+            roots[0] = 2.0 * u;
+            roots[1] = -u;
+            numberOfRoots = 2;
+        }
+    } else if (discriminant < 0) {
+        // Three real solutions
+        double phi = oneThird * std::acos(-q / std::sqrt(-pCubed));
+        double t = 2.0 * std::sqrt(-p);
+
+        roots[0] =  t * std::cos(phi);
+        roots[1] = -t * std::cos(phi + piByThree);
+        roots[2] = -t * std::cos(phi - piByThree);
+        numberOfRoots = 3;
+    } else {
+        // One real solution
+        double sqrtDisc = std::sqrt(discriminant);
+        double u = qCbrt(sqrtDisc - q);
+        double v = -qCbrt(sqrtDisc + q);
+
+        roots[0] = u + v;
+        numberOfRoots = 1;
+    }
+
+    // Substitute back in
+    const double sub = oneThird * A;
+    for (int i = 0; i < numberOfRoots; ++i) {
+        roots[i] -= sub;
+        // Take care of cases where we are close to zero or one
+        if (almostZero(roots[i], 1e-6f))
+            roots[i] = 0.f;
+        if (almostZero(roots[i] - 1.f, 1e-6f))
+            roots[i] = 1.f;
+    }
+
+    return numberOfRoots;
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/fcurve.cpp, line 21, as _ZNK13Qt3DAnimation9Animation6FCurve14evaluateAtTimeEf
+namespace Qt3DAnimation::Animation {
+inline float FCurve::evaluateAtTime(float localTime) const
+{
+    return evaluateAtTime(localTime, lowerKeyframeBound(localTime));
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/fcurve.cpp, line 27, as _ZNK13Qt3DAnimation9Animation6FCurve14evaluateAtTimeEfi
+namespace Qt3DAnimation::Animation {
+inline float FCurve::evaluateAtTime(float localTime, int lowerBound) const
+{
+    // TODO: Implement extrapolation beyond first/last keyframes
+    if (localTime < m_localTimes.first()) {
+        return m_keyframes.first().value;
+    } else if (localTime > m_localTimes.last()) {
+        return m_keyframes.last().value;
+    } else {
+        // Find keyframes that sandwich the requested localTime
+        if (lowerBound < 0) // only one keyframe
+            return m_keyframes.first().value;
+
+        const float t0 = m_localTimes[lowerBound];
+        const float t1 = m_localTimes[lowerBound + 1];
+        const Keyframe &keyframe0(m_keyframes[lowerBound]);
+        const Keyframe &keyframe1(m_keyframes[lowerBound + 1]);
+
+        switch (keyframe0.interpolation) {
+        case QKeyFrame::ConstantInterpolation:
+            return keyframe0.value;
+        case QKeyFrame::LinearInterpolation:
+            if (localTime >= t0 && localTime <= t1 && t1 > t0) {
+                float t = (localTime - t0) / (t1 - t0);
+                return (1 - t) * keyframe0.value + t * keyframe1.value;
+            }
+            break;
+        case QKeyFrame::BezierInterpolation:
+        {
+            BezierEvaluator evaluator(t0, keyframe0, t1, keyframe1);
+            return evaluator.valueForTime(localTime);
+        }
+        default:
+            qWarning("Unknown interpolation type %d", keyframe0.interpolation);
+            break;
+        }
+    }
+
+    return m_keyframes.first().value;
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/fcurve.cpp, line 67, as _ZNK13Qt3DAnimation9Animation6FCurve21evaluateAtTimeAsSlerpEfifff
+namespace Qt3DAnimation::Animation {
+inline float FCurve::evaluateAtTimeAsSlerp(float localTime, int lowerBound, float halfTheta, float sinHalfTheta, float reverseQ1) const
+{
+    // TODO: Implement extrapolation beyond first/last keyframes
+    if (localTime < m_localTimes.first())
+        return m_keyframes.first().value;
+
+    if (localTime > m_localTimes.last())
+        return m_keyframes.last().value;
+    // Find keyframes that sandwich the requested localTime
+    if (lowerBound < 0) // only one keyframe
+        return m_keyframes.first().value;
+
+    const float t0 = m_localTimes[lowerBound];
+    const float t1 = m_localTimes[lowerBound + 1];
+    const Keyframe &keyframe0(m_keyframes[lowerBound]);
+    const Keyframe &keyframe1(m_keyframes[lowerBound + 1]);
+
+    switch (keyframe0.interpolation) {
+    case QKeyFrame::ConstantInterpolation:
+        return keyframe0.value;
+    case QKeyFrame::LinearInterpolation:
+        if (localTime >= t0 && localTime <= t1 && t1 > t0) {
+            const auto t = (localTime - t0) / (t1 - t0);
+
+            const auto A = std::sin((1.0f-t) * halfTheta) / sinHalfTheta;
+            const auto B = std::sin(t * halfTheta) / sinHalfTheta;
+            return A * keyframe0.value + reverseQ1 * B * keyframe1.value;
+        }
+        break;
+    case QKeyFrame::BezierInterpolation:
+        // TODO implement a proper slerp bezier interpolation
+        BezierEvaluator evaluator(t0, keyframe0, t1, keyframe1);
+        return evaluator.valueForTime(localTime);
+    }
+
+    return m_keyframes.first().value;
+}
+}  // namespace Qt3DAnimation::Animation
 //  -----------------------------------------------------------------------
 
 //  Qt3DAnimation::Animation::FCurve::FCurve()

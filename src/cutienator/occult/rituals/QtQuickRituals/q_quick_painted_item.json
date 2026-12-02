@@ -110,6 +110,7 @@
     "ritual_ZN17QQuickPaintedItem6d_funcEv": ["address", "address"],
     "ritual_ZNK17QQuickPaintedItem6d_funcEv": ["address", "address"],
     "ritual_take_QQuickPaintedItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickPaintedItem": ["address"],
     "ritual_own_ZNK17QQuickPaintedItem17isTextureProviderEv": [
       "bool", "address"
     ],

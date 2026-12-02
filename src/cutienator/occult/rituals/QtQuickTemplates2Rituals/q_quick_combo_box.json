@@ -228,6 +228,7 @@
     "ritual_ZN14QQuickComboBox6d_funcEv": ["address", "address"],
     "ritual_ZNK14QQuickComboBox6d_funcEv": ["address", "address"],
     "ritual_take_QQuickComboBox": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickComboBox": ["address"],
     "ritual_own_ZN14QQuickComboBox11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
     ],

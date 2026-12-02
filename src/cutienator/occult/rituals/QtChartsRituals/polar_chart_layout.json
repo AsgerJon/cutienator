@@ -15,6 +15,12 @@
     "ritual_ZNK16PolarChartLayout21calculateAxisGeometryERK6QRectFRK5QListIP16ChartAxisElementEb": [
       "address", "address", "address", "address", "bool"
     ],
-    "ritual_take_PolarChartLayout": ["bool", "address", "chars", "address"]
+    "ritual_take_PolarChartLayout": ["bool", "address", "chars", "address"],
+    "ritual_own_ZNK16PolarChartLayout20calculateAxisMinimumERK6QRectFRK5QListIP16ChartAxisElementE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK16PolarChartLayout21calculateAxisGeometryERK6QRectFRK5QListIP16ChartAxisElementEb": [
+      "address", "address", "address", "address", "bool"
+    ]
   }
 }

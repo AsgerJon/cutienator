@@ -162,12 +162,14 @@ class QQuickStateOperation(QObject):
   __implicit_from__ = ('QObject', 'QObjectPrivate',)
 
   #  The functions Qt calls itself that QQuickStateOperation is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
       'actions': (
-          'ActionList QQuickStateOperation::actions()',
+          ('_ZN20QQuickStateOperation7actionsEv',
+           ('address', 'list', 'QList|QtQuick:QQuickStateAction'),
+           ()),
       ),
   }
 
@@ -352,7 +354,10 @@ class QQuickStateOperation(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  ActionList QQuickStateOperation::actions()
-    address = self.uglySide.call('ritual_ZN20QQuickStateOperation7actionsEv')
+    ritual = 'ritual_ZN20QQuickStateOperation7actionsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN20QQuickStateOperation7actionsEv'
+    address = self.uglySide.call(ritual)
     from . import QQuickStateAction
     return QList[QQuickStateAction]._cuteOwning(address)
 

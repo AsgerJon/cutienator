@@ -26,6 +26,7 @@
     "ritual_take_BarItemModelHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_BarItemModelHandler": ["address"],
     "ritual_own_ZN19BarItemModelHandler12resolveModelEv": [
       "nothing", "address"
     ],
@@ -82,6 +83,9 @@
     ],
     "ritual_set_19BarItemModelHandler21m_haveRotationPattern": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN19BarItemModelHandler17handleDataChangedERK11QModelIndexS2_RK5QListIiE": [
+      "nothing", "address", "address", "address", "address"
     ]
   }
 }

@@ -36,6 +36,7 @@
     ],
     "ritual_take_QQmlAbstractDelegateComponent": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQmlAbstractDelegateComponent": ["address"]
   }
 }

@@ -165,30 +165,28 @@ class QTreeWidget(QTreeView):
       'currentItemChanged', 'itemSelectionChanged',
   )
 
-  #  A C++ QTreeWidget Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QTreeWidget Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTreeWidget'
-
-  #  The functions Qt calls itself that QTreeWidget is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'mimeTypes': (
-          'QStringList QTreeWidget::mimeTypes() const',
-      ),
-      'mimeData': (
-          'QMimeData *QTreeWidget::mimeData(const QList<QTreeWidgetItem *> '
-          '&) const',
-      ),
-  }
 
   #  The functions Qt calls itself that QTreeWidget is the first to declare.
   #  A class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
   #  and what it takes.
   __virtual_functions__ = {
+      'mimeTypes': (
+          ('_ZNK11QTreeWidget9mimeTypesEv',
+           ('address', 'list', 'QList|text'),
+           ()),
+      ),
+      'mimeData': (
+          ('_ZNK11QTreeWidget8mimeDataERK5QListIP15QTreeWidgetItemE',
+           ('address', 'address', 'QtCore:QMimeData'),
+           (
+               ('address', 'list', 'QList|QtWidgets:QTreeWidgetItem'),
+           )),
+      ),
       'dropMimeData': (
           ('_ZN11QTreeWidget12dropMimeDataEP15QTreeWidgetItemiPK9QMimeDataN'
            '2Qt10DropActionE',
@@ -768,7 +766,10 @@ class QTreeWidget(QTreeView):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QTreeWidget::mimeTypes() const
-    address = self.uglySide.call('ritual_ZNK11QTreeWidget9mimeTypesEv')
+    ritual = 'ritual_ZNK11QTreeWidget9mimeTypesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QTreeWidget9mimeTypesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(QList[QTreeWidgetItem])
@@ -796,10 +797,12 @@ class QTreeWidget(QTreeView):
     """
     #  QMimeData *QTreeWidget::mimeData(const QList<QTreeWidgetItem *>
     #      &items) const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTreeWidget8mimeDataERK5QListIP15QTreeWidgetItemE',
-        self._valueOf(items),
-    )
+    ritual = 'ritual_ZNK11QTreeWidget8mimeDataERK5QListIP15QTreeWidgetItemE'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK11QTreeWidget8mimeDataERK5QListIP15QTreeWidgetItem'
+          'E')
+    address = self.uglySide.call(ritual, self._valueOf(items))
     from ..QtCore import QMimeData
     return QMimeData._cuteAt(address)
 

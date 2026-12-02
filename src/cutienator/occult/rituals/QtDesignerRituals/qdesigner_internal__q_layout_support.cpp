@@ -31,42 +31,43 @@ typedef int (*Cuteqdesigner_internal_QLayoutSupportCall2)(const void *, const QP
 typedef int (*Cuteqdesigner_internal_QLayoutSupportCall3)(const void *, QWidget *, int *);
 typedef int (*Cuteqdesigner_internal_QLayoutSupportCall4)(const void *, QLayoutItem *, int *);
 typedef void (*Cuteqdesigner_internal_QLayoutSupportCall5)(const void *, const QPoint *, int, int *);
-typedef void (*Cuteqdesigner_internal_QLayoutSupportCall6)(const void *, int, int *);
-typedef void (*Cuteqdesigner_internal_QLayoutSupportCall7)(const void *, int, int, int, int *);
-typedef const QRect * (*Cuteqdesigner_internal_QLayoutSupportCall8)(const void *, int, int *);
-typedef bool (*Cuteqdesigner_internal_QLayoutSupportCall9)(const void *, int, int *);
-typedef const QRect * (*Cuteqdesigner_internal_QLayoutSupportCall10)(const void *, int, int *);
+typedef const QList<QWidget *> * (*Cuteqdesigner_internal_QLayoutSupportCall6)(const void *, QLayout *, int *);
+typedef void (*Cuteqdesigner_internal_QLayoutSupportCall7)(const void *, int, int *);
+typedef void (*Cuteqdesigner_internal_QLayoutSupportCall8)(const void *, int, int, int, int *);
+typedef const QRect * (*Cuteqdesigner_internal_QLayoutSupportCall9)(const void *, int, int *);
+typedef bool (*Cuteqdesigner_internal_QLayoutSupportCall10)(const void *, int, int *);
+typedef const QRect * (*Cuteqdesigner_internal_QLayoutSupportCall11)(const void *, int, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*Cuteqdesigner_internal_QLayoutSupportCall11)(const void *, QEvent *, int *);
+typedef bool (*Cuteqdesigner_internal_QLayoutSupportCall12)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*Cuteqdesigner_internal_QLayoutSupportCall12)(const void *, QObject *, QEvent *, int *);
+typedef bool (*Cuteqdesigner_internal_QLayoutSupportCall13)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_QLayoutSupportCall13)(const void *, QTimerEvent *, int *);
+typedef void (*Cuteqdesigner_internal_QLayoutSupportCall14)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_QLayoutSupportCall14)(const void *, QChildEvent *, int *);
+typedef void (*Cuteqdesigner_internal_QLayoutSupportCall15)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_QLayoutSupportCall15)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_QLayoutSupportCall16)(const void *, const QMetaMethod *, int *);
+typedef void (*Cuteqdesigner_internal_QLayoutSupportCall16)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*Cuteqdesigner_internal_QLayoutSupportCall17)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_QLayoutSupportCall18)(const void *, QWidget *, const QPair<int, int> *, int *);
-typedef void (*Cuteqdesigner_internal_QLayoutSupportCall19)(const void *, QWidget *, int *);
-typedef void (*Cuteqdesigner_internal_QLayoutSupportCall20)(const void *, int, int *);
+#if !defined(QT_NO_QOBJECT)
+typedef void (*Cuteqdesigner_internal_QLayoutSupportCall18)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+typedef void (*Cuteqdesigner_internal_QLayoutSupportCall19)(const void *, QWidget *, const QPair<int, int> *, int *);
+typedef void (*Cuteqdesigner_internal_QLayoutSupportCall20)(const void *, QWidget *, int *);
 typedef void (*Cuteqdesigner_internal_QLayoutSupportCall21)(const void *, int, int *);
-typedef void (*Cuteqdesigner_internal_QLayoutSupportCall22)(const void *, int *);
-typedef int (*Cuteqdesigner_internal_QLayoutSupportCall23)(const void *, int, int, int *);
+typedef void (*Cuteqdesigner_internal_QLayoutSupportCall22)(const void *, int, int *);
+typedef void (*Cuteqdesigner_internal_QLayoutSupportCall23)(const void *, int *);
+typedef int (*Cuteqdesigner_internal_QLayoutSupportCall24)(const void *, int, int, int *);
 class Cuteqdesigner_internal_QLayoutSupport : public qdesigner_internal::QLayoutSupport {
 public:
   using qdesigner_internal::QLayoutSupport::QLayoutSupport;
-  void *taken[24] = {};
+  void *taken[25] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension12currentIndexEv")) {
@@ -93,90 +94,94 @@ public:
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18qdesigner_internal14QLayoutSupport38setCurrentCellFromIndicatorOnEmptyCellEi")) {
+    if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension7widgetsEP7QLayout")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18qdesigner_internal14QLayoutSupport27setCurrentCellFromIndicatorEN2Qt11OrientationEii")) {
+    if (!std::strcmp(key, "_ZN18qdesigner_internal14QLayoutSupport38setCurrentCellFromIndicatorOnEmptyCellEi")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK18qdesigner_internal14QLayoutSupport16extendedGeometryEi")) {
+    if (!std::strcmp(key, "_ZN18qdesigner_internal14QLayoutSupport27setCurrentCellFromIndicatorEN2Qt11OrientationEii")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK18qdesigner_internal14QLayoutSupport28supportsIndicatorOrientationEN2Qt11OrientationE")) {
+    if (!std::strcmp(key, "_ZNK18qdesigner_internal14QLayoutSupport16extendedGeometryEi")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension8itemInfoEi")) {
+    if (!std::strcmp(key, "_ZNK18qdesigner_internal14QLayoutSupport28supportsIndicatorOrientationEN2Qt11OrientationE")) {
       taken[10] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension8itemInfoEi")) {
+      taken[11] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[11] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12insertWidgetEP7QWidgetRKSt4pairIiiE")) {
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12removeWidgetEP7QWidget")) {
+#endif  // !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12insertWidgetEP7QWidgetRKSt4pairIiiE")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension9insertRowEi")) {
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12removeWidgetEP7QWidget")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12insertColumnEi")) {
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension9insertRowEi")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension8simplifyEv")) {
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension12insertColumnEi")) {
       taken[22] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension10findItemAtEii")) {
+    if (!std::strcmp(key, "_ZN34QDesignerLayoutDecorationExtension8simplifyEv")) {
       taken[23] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK34QDesignerLayoutDecorationExtension10findItemAtEii")) {
+      taken[24] = call;
       return true;
     }
     return false;
@@ -185,10 +190,10 @@ public:
   //  int qdesigner_internal::QLayoutSupport::currentIndex() const
   int currentIndex() const override {
     if (taken[0]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall0 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall0 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return qdesigner_internal::QLayoutSupport::currentIndex();
   }
@@ -197,10 +202,10 @@ public:
   //      const
   QDesignerLayoutDecorationExtension::InsertMode currentInsertMode() const override {
     if (taken[1]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall1 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QDesignerLayoutDecorationExtension::InsertMode>(given);
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall1 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QDesignerLayoutDecorationExtension::InsertMode>(cuteGiven);
     }
     return qdesigner_internal::QLayoutSupport::currentInsertMode();
   }
@@ -209,10 +214,10 @@ public:
   //      const
   int findItemAt(const QPoint &pos) const override {
     if (taken[2]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall2 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall2>(taken[2]);
-      int given = call(this, &pos, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall2 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, &pos, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return qdesigner_internal::QLayoutSupport::findItemAt(pos);
   }
@@ -221,10 +226,10 @@ public:
   //      const
   int indexOf(QWidget *widget) const override {
     if (taken[3]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall3 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall3>(taken[3]);
-      int given = call(this, widget, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall3 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, widget, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return qdesigner_internal::QLayoutSupport::indexOf(widget);
   }
@@ -233,10 +238,10 @@ public:
   //      const
   int indexOf(QLayoutItem *item) const override {
     if (taken[4]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall4 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall4>(taken[4]);
-      int given = call(this, item, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall4 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return qdesigner_internal::QLayoutSupport::indexOf(item);
   }
@@ -245,22 +250,34 @@ public:
   //      &pos, int index)
   void adjustIndicator(const QPoint &pos, int index) override {
     if (taken[5]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall5 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall5>(taken[5]);
-      call(this, &pos, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall5 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall5>(taken[5]);
+      cuteCall(this, &pos, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::QLayoutSupport::adjustIndicator(pos, index);
+  }
+
+  //  QWidgetList qdesigner_internal::QLayoutSupport::widgets(QLayout
+  //      *layout) const
+  QWidgetList widgets(QLayout *layout) const override {
+    if (taken[6]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall6 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall6>(taken[6]);
+      const QList<QWidget *> * cuteGiven = cuteCall(this, layout, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return qdesigner_internal::QLayoutSupport::widgets(layout);
   }
 
   //  void qdesigner_internal::QLayoutSupport::setCurrentCellFromIndicatorO
   //      nEmptyCell(int index)
   void setCurrentCellFromIndicatorOnEmptyCell(int index) override {
-    if (taken[6]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall6 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall6>(taken[6]);
-      call(this, index, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall7 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall7>(taken[7]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -270,22 +287,22 @@ public:
       Qt::Orientation indicatorOrientation,
       int index,
       int increment) override {
-    if (taken[7]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall7 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall7>(taken[7]);
-      call(this, static_cast<int>(indicatorOrientation), index, increment, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall8 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall8>(taken[8]);
+      cuteCall(this, static_cast<int>(indicatorOrientation), index, increment, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QRect qdesigner_internal::QLayoutSupport::extendedGeometry(int index)
   //      const
   QRect extendedGeometry(int index) const override {
-    if (taken[8]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall8 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall8>(taken[8]);
-      const QRect * given = call(this, index, &handled);
-      if (handled && given) return *given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall9 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall9>(taken[9]);
+      const QRect * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QRect();
   }
@@ -294,22 +311,22 @@ public:
   //      (Qt::Orientation indicatorOrientation) const
   bool supportsIndicatorOrientation(
       Qt::Orientation indicatorOrientation) const override {
-    if (taken[9]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall9 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall9>(taken[9]);
-      bool given = call(this, static_cast<int>(indicatorOrientation), &handled);
-      if (handled) return given;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall10 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(indicatorOrientation), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return bool();
   }
 
   //  QRect qdesigner_internal::QLayoutSupport::itemInfo(int index) const
   QRect itemInfo(int index) const override {
-    if (taken[10]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall10 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall10>(taken[10]);
-      const QRect * given = call(this, index, &handled);
-      if (handled && given) return *given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall11 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall11>(taken[11]);
+      const QRect * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return qdesigner_internal::QLayoutSupport::itemInfo(index);
   }
@@ -317,11 +334,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[11]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall11 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall11>(taken[11]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall12 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -330,11 +347,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[12]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall12 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall12>(taken[12]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall13 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -343,11 +360,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[13]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall13 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall13>(taken[13]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall14 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall14>(taken[14]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -356,11 +373,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[14]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall14 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall14>(taken[14]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall15 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall15>(taken[15]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -369,11 +386,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[15]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall15 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall15>(taken[15]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall16 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall16>(taken[16]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -382,11 +399,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[16]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall16 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall16>(taken[16]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall17 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall17>(taken[17]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -395,11 +412,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[17]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall17 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall17>(taken[17]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall18 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall18>(taken[18]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -408,65 +425,108 @@ public:
   //  void QDesignerLayoutDecorationExtension::insertWidget(QWidget
   //      *widget, const QPair<int, int> &cell)
   void insertWidget(QWidget *widget, const QPair<int, int> &cell) override {
-    if (taken[18]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall18 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall18>(taken[18]);
-      call(this, widget, &cell, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall19 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall19>(taken[19]);
+      cuteCall(this, widget, &cell, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QDesignerLayoutDecorationExtension::removeWidget(QWidget
   //      *widget)
   void removeWidget(QWidget *widget) override {
-    if (taken[19]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall19 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall19>(taken[19]);
-      call(this, widget, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall20 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall20>(taken[20]);
+      cuteCall(this, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QDesignerLayoutDecorationExtension::insertRow(int row)
   void insertRow(int row) override {
-    if (taken[20]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall20 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall20>(taken[20]);
-      call(this, row, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall21 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall21>(taken[21]);
+      cuteCall(this, row, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QDesignerLayoutDecorationExtension::insertColumn(int column)
   void insertColumn(int column) override {
-    if (taken[21]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall21 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall21>(taken[21]);
-      call(this, column, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall22 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall22>(taken[22]);
+      cuteCall(this, column, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QDesignerLayoutDecorationExtension::simplify()
   void simplify() override {
-    if (taken[22]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall22 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall22>(taken[22]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall23 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall23>(taken[23]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  int QDesignerLayoutDecorationExtension::findItemAt(int row, int
   //      column) const
   int findItemAt(int row, int column) const override {
-    if (taken[23]) {
-      int handled = 0;
-      Cuteqdesigner_internal_QLayoutSupportCall23 call = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall23>(taken[23]);
-      int given = call(this, row, column, &handled);
-      if (handled) return given;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QLayoutSupportCall24 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QLayoutSupportCall24>(taken[24]);
+      int cuteGiven = cuteCall(this, row, column, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return int();
+  }
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : qdesigner_internal::QLayoutSupport::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return qdesigner_internal::QLayoutSupport::qt_metacall(cuteKind, cuteIndex, cuteArguments);
   }
 };
 
@@ -793,6 +853,13 @@ bool ritual_take_qdesigner_internal_QLayoutSupport(
   return static_cast<Cuteqdesigner_internal_QLayoutSupport *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for qdesigner_internal::QLayoutSupport, for the
+//      extra method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_qdesigner_internal_QLayoutSupport() {
+  return &qdesigner_internal::QLayoutSupport::staticMetaObject;
+}
+
 //  int qdesigner_internal::QLayoutSupport::currentIndex() const
 extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK18qdesigner_internal14QLayoutSupport12currentIndexEv(
@@ -949,4 +1016,19 @@ qdesigner_internal::QLayoutSupport *ritual_ZN18qdesigner_internal14QLayoutSuppor
       widget,
       helper,
       parent);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QWidgetList qdesigner_internal::QLayoutSupport::widgets(QLayout *layout)
+//      const
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_own_ZNK18qdesigner_internal14QLayoutSupport7widgetsEP7QLayout(
+    const qdesigner_internal::QLayoutSupport *self,
+    QLayout *layout) {
+  return new QList<QWidget *>(
+      self->qdesigner_internal::QLayoutSupport::widgets(
+          layout));
 }

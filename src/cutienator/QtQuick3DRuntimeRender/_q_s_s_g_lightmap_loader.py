@@ -19,9 +19,13 @@ from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QMap
+from . import QSSGLightmapIODataTag
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from ..QtCore import QByteArray, QVariant
 
 
 class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
@@ -32,9 +36,11 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGLightmapLoader yet. It can be made from Python, in
-  1 way; see '__init__'. The data members of Qt's QSSGLightmapLoader that
-  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  Every function of Qt's QSSGLightmapLoader that has a ritual and that Python
+  can call so far, 4 names in all: 'readF32Image', 'readU32Image',
+  'readData', 'readMap'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QSSGLightmapLoader that Python can
+  read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,18 +52,6 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
     which has no cute class yet.
   - Qt's 'QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const
     QString &path)': gives a type Python has no way to take yet.
-  - Qt's 'QByteArray QSSGLightmapLoader::readF32Image(const QString &key,
-    QSSGLightmapIODataTag tag) const': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
-  - Qt's 'QByteArray QSSGLightmapLoader::readU32Image(const QString &key,
-    QSSGLightmapIODataTag tag) const': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
-  - Qt's 'QByteArray QSSGLightmapLoader::readData(const QString &key,
-    QSSGLightmapIODataTag tag) const': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
-  - Qt's 'QVariantMap QSSGLightmapLoader::readMap(const QString &key,
-    QSSGLightmapIODataTag tag) const': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
   - Qt's 'QList<std::pair<QString, QSSGLightmapIODataTag>>
     QSSGLightmapLoader::getKeys() const': gives a type Python has no way to
     take yet.
@@ -86,8 +80,7 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGLightmapLoader.
   - Each name of Qt's QSSGLightmapLoader that has no cute function yet,
-    'createTexture', 'getKeys', 'open', 'readData', 'readF32Image',
-    'readMap', 'readU32Image', holds a function that raises
+    'createTexture', 'getKeys', 'open', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -130,6 +123,144 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
     #  reads the data member struct QSSGLightmapIOPrivate *
     #      QSSGLightmapLoader::d
     return self.uglySide.call('ritual_get_18QSSGLightmapLoader1d')
+
+  @overload(str, QSSGLightmapIODataTag)
+  def readF32Image(self, key: str, tag: QSSGLightmapIODataTag) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QSSGLightmapLoader::readF32Image(const QString
+    &key, QSSGLightmapIODataTag tag) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglightmaploader.html#readF32Image
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    tag : QSSGLightmapIODataTag
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QSSGLightmapLoader::readF32Image(const QString &key,
+    #      QSSGLightmapIODataTag tag) const
+    address = self.uglySide.call(
+        'ritual_ZNK18QSSGLightmapLoader12readF32ImageERK7QString21QSSGLight'
+        'mapIODataTag',
+        key, tag.value,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  @overload(str, QSSGLightmapIODataTag)
+  def readU32Image(self, key: str, tag: QSSGLightmapIODataTag) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QSSGLightmapLoader::readU32Image(const QString
+    &key, QSSGLightmapIODataTag tag) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglightmaploader.html#readU32Image
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    tag : QSSGLightmapIODataTag
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QSSGLightmapLoader::readU32Image(const QString &key,
+    #      QSSGLightmapIODataTag tag) const
+    address = self.uglySide.call(
+        'ritual_ZNK18QSSGLightmapLoader12readU32ImageERK7QString21QSSGLight'
+        'mapIODataTag',
+        key, tag.value,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  @overload(str, QSSGLightmapIODataTag)
+  def readData(self, key: str, tag: QSSGLightmapIODataTag) -> QByteArray:
+    """
+    Calls Qt's 'QByteArray QSSGLightmapLoader::readData(const QString &key,
+    QSSGLightmapIODataTag tag) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssglightmaploader.html#readData
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    tag : QSSGLightmapIODataTag
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QByteArray
+      A new cute QByteArray around the copy Qt gave back. Python owns it.
+    """
+    #  QByteArray QSSGLightmapLoader::readData(const QString &key,
+    #      QSSGLightmapIODataTag tag) const
+    address = self.uglySide.call(
+        'ritual_ZNK18QSSGLightmapLoader8readDataERK7QString21QSSGLightmapIO'
+        'DataTag',
+        key, tag.value,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
+
+  @overload(str, QSSGLightmapIODataTag)
+  def readMap(
+      self,
+      key: str,
+      tag: QSSGLightmapIODataTag,
+  ) -> QMap[str, QVariant]:
+    """
+    Calls Qt's 'QVariantMap QSSGLightmapLoader::readMap(const QString &key,
+    QSSGLightmapIODataTag tag) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssglightmaploader.html#readMap
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    tag : QSSGLightmapIODataTag
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QMap[str, QVariant]
+      A new cute map around the copy Qt gave back. Python owns it.
+    """
+    #  QVariantMap QSSGLightmapLoader::readMap(const QString &key,
+    #      QSSGLightmapIODataTag tag) const
+    address = self.uglySide.call(
+        'ritual_ZNK18QSSGLightmapLoader7readMapERK7QString21QSSGLightmapIOD'
+        'ataTag',
+        key, tag.value,
+    )
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,55 +357,3 @@ class QSSGLightmapLoader(CuteMixin, metaclass=MetaCute):
         "'QSharedPointer<QIODevice>', which has no cute class yet. Qt's "
         "'QSharedPointer<QSSGLightmapLoader> QSSGLightmapLoader::open(const "
         "QString &path)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def readData(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QSSGLightmapLoader::readData(const QString &key,
-    QSSGLightmapIODataTag tag) const': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGLightmapLoader.readData' has no cute function yet. Qt's "
-        "'QByteArray QSSGLightmapLoader::readData(const QString &key, "
-        "QSSGLightmapIODataTag tag) const': names the enum "
-        "'QSSGLightmapIODataTag', whose class cannot be named here.")
-
-  @staticmethod
-  def readF32Image(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QSSGLightmapLoader::readF32Image(const QString &key,
-    QSSGLightmapIODataTag tag) const': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGLightmapLoader.readF32Image' has no cute function yet. Qt's "
-        "'QByteArray QSSGLightmapLoader::readF32Image(const QString &key, "
-        "QSSGLightmapIODataTag tag) const': names the enum "
-        "'QSSGLightmapIODataTag', whose class cannot be named here.")
-
-  @staticmethod
-  def readMap(*__, **_) -> Never:
-    """
-    Qt's 'QVariantMap QSSGLightmapLoader::readMap(const QString &key,
-    QSSGLightmapIODataTag tag) const': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGLightmapLoader.readMap' has no cute function yet. Qt's "
-        "'QVariantMap QSSGLightmapLoader::readMap(const QString &key, "
-        "QSSGLightmapIODataTag tag) const': names the enum "
-        "'QSSGLightmapIODataTag', whose class cannot be named here.")
-
-  @staticmethod
-  def readU32Image(*__, **_) -> Never:
-    """
-    Qt's 'QByteArray QSSGLightmapLoader::readU32Image(const QString &key,
-    QSSGLightmapIODataTag tag) const': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGLightmapLoader.readU32Image' has no cute function yet. Qt's "
-        "'QByteArray QSSGLightmapLoader::readU32Image(const QString &key, "
-        "QSSGLightmapIODataTag tag) const': names the enum "
-        "'QSSGLightmapIODataTag', whose class cannot be named here.")

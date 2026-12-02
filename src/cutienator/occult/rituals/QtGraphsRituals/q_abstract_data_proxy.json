@@ -28,6 +28,7 @@
     ],
     "ritual_ZN18QAbstractDataProxyD1Ev": ["nothing", "address"],
     "ritual_ZNK18QAbstractDataProxy4typeEv": ["int", "address"],
-    "ritual_take_QAbstractDataProxy": ["bool", "address", "chars", "address"]
+    "ritual_take_QAbstractDataProxy": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAbstractDataProxy": ["address"]
   }
 }

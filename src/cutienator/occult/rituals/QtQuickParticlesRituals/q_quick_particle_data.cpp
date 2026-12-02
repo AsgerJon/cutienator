@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuickParticl
 //  es/6.12.0/QtQuickParticles/private/qquickparticlesystem_p.h, Qt 6.12.0.
 //  Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQuickParticles/6.12.0/QtQuickParticles/private/qtquickparticlesglobal_p.h>
 #include <QtQuickParticles/QtQuickParticles>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -786,4 +788,46 @@ void ritual_set_18QQuickParticleData6update(
     QQuickParticleData *self,
     float value) {
   self->update = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QQuickParticleData *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QQuickParticleData *> *ritual_qset_make_QQuickParticleData_ptr() {
+  return new QSet<QQuickParticleData *>();
+}
+
+//  void QSet<QQuickParticleData *>::insert(const QQuickParticleData *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QQuickParticleData_ptr(
+    QSet<QQuickParticleData *> *self,
+    QQuickParticleData *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QQuickParticleData *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QQuickParticleData_ptr(
+    const QSet<QQuickParticleData *> *self) {
+  return self->size();
+}
+
+//  const QQuickParticleData * &QSet<QQuickParticleData
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QQuickParticleData *ritual_qset_at_QQuickParticleData_ptr(
+    const QSet<QQuickParticleData *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QQuickParticleData *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QQuickParticleData_ptr(
+    QSet<QQuickParticleData *> *self) {
+  delete self;
 }

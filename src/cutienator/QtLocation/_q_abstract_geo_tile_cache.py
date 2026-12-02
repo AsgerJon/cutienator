@@ -77,8 +77,8 @@ class QAbstractGeoTileCache(QObject):
   ------------------
 
   3 of the 33 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -217,8 +217,8 @@ class QAbstractGeoTileCache(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractGeoTileCache'
 
-  #  A C++ QAbstractGeoTileCache Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractGeoTileCache Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractGeoTileCache'
 
@@ -719,14 +719,14 @@ class QAbstractGeoTileCache(QObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QAbstractGeoTileCache::QAbstractGeoTileCache(QObject *parent)': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    class is abstract, so C++ cannot make one, and the Cute++ class does not
+    fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QAbstractGeoTileCache.__init__' has no cute function yet. Qt's "
         "'QAbstractGeoTileCache::QAbstractGeoTileCache(QObject *parent)': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+        "the class is abstract, so C++ cannot make one, and the Cute++ "
+        "class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

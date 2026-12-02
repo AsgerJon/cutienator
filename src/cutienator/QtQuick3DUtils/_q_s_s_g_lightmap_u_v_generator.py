@@ -17,11 +17,20 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QSSGRenderComponentType
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from ..QtCore import QByteArray
+  from . import QSSGLightmapUVGeneratorResult
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
 
 
 class QSSGLightmapUVGenerator(CuteMixin, metaclass=MetaCute):
@@ -36,17 +45,13 @@ class QSSGLightmapUVGenerator(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGLightmapUVGenerator yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Every function of Qt's QSSGLightmapUVGenerator that has a ritual and that
+  Python can call so far, 1 name in all: 'run'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGLightmapUVGeneratorResult QSSGLightmapUVGenerator::run(const
-    QByteArray &positions, const QByteArray &normals, const QByteArray &uv0,
-    const QByteArray &index, QSSGMesh::Mesh::ComponentType
-    indexComponentType, float texelsPerUnit)': names the enum
-    'QSSGRenderComponentType', whose class cannot be named here.
   - Qt's 'QSSGLightmapUVGenerator::~QSSGLightmapUVGenerator()': the
     destructor: Python removes its C++ QSSGLightmapUVGenerator by it, and has
     no other use for it.
@@ -69,8 +74,8 @@ class QSSGLightmapUVGenerator(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGLightmapUVGenerator back gives a copy the ritual
     made for Python, in a new cute QSSGLightmapUVGenerator.
   - Each name of Qt's QSSGLightmapUVGenerator that has no cute function yet,
-    'remap', 'run', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'remap', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,6 +193,72 @@ class QSSGLightmapUVGenerator(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(
+      QByteArray, QByteArray, QByteArray, QByteArray,
+      QSSGRenderComponentType, float,
+  )
+  def run(
+      self,
+      positions: QByteArray,
+      normals: QByteArray,
+      uv0: QByteArray,
+      index: QByteArray,
+      indexComponentType: QSSGRenderComponentType,
+      texelsPerUnit: float,
+  ) -> QSSGLightmapUVGeneratorResult:
+    """
+    Calls Qt's 'QSSGLightmapUVGeneratorResult
+    QSSGLightmapUVGenerator::run(const QByteArray &positions, const
+    QByteArray &normals, const QByteArray &uv0, const QByteArray &index,
+    QSSGMesh::Mesh::ComponentType indexComponentType, float texelsPerUnit)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssglightmapuvgenerator.html#run
+
+    Parameters
+    ----------
+
+    positions : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    normals : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    uv0 : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    index : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    indexComponentType : QSSGRenderComponentType
+      Passed on as its number.
+
+    texelsPerUnit : float
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QSSGLightmapUVGeneratorResult
+      A new cute QSSGLightmapUVGeneratorResult around the copy Qt gave back.
+      Python owns it.
+    """
+    #  QSSGLightmapUVGeneratorResult QSSGLightmapUVGenerator::run(const
+    #      QByteArray &positions, const QByteArray &normals, const QByteArray
+    #      &uv0, const QByteArray &index, QSSGMesh::Mesh::ComponentType
+    #      indexComponentType, float texelsPerUnit)
+    address = self.uglySide.call(
+        'ritual_ZN23QSSGLightmapUVGenerator3runERK10QByteArrayS2_S2_S2_23QS'
+        'SGRenderComponentTypef',
+        self._valueOf(positions), self._valueOf(normals), self._valueOf(uv0),
+        self._valueOf(index), indexComponentType.value, texelsPerUnit,
+    )
+    from . import QSSGLightmapUVGeneratorResult
+    return QSSGLightmapUVGeneratorResult._cuteOwning(address)
+
   @staticmethod
   def remap(*__, **_) -> Never:
     """
@@ -198,20 +269,3 @@ class QSSGLightmapUVGenerator(CuteMixin, metaclass=MetaCute):
         "'QSSGLightmapUVGenerator.remap' has no cute function yet. Qt's "
         "'QSSGLightmapUVGenerator::remap': a template: a pattern and no "
         "single function.")
-
-  @staticmethod
-  def run(*__, **_) -> Never:
-    """
-    Qt's 'QSSGLightmapUVGeneratorResult QSSGLightmapUVGenerator::run(const
-    QByteArray &positions, const QByteArray &normals, const QByteArray &uv0,
-    const QByteArray &index, QSSGMesh::Mesh::ComponentType
-    indexComponentType, float texelsPerUnit)': names the enum
-    'QSSGRenderComponentType', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGLightmapUVGenerator.run' has no cute function yet. Qt's "
-        "'QSSGLightmapUVGeneratorResult QSSGLightmapUVGenerator::run(const "
-        "QByteArray &positions, const QByteArray &normals, const QByteArray "
-        "&uv0, const QByteArray &index, QSSGMesh::Mesh::ComponentType "
-        "indexComponentType, float texelsPerUnit)': names the enum "
-        "'QSSGRenderComponentType', whose class cannot be named here.")

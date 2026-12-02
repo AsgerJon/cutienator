@@ -1470,20 +1470,10 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       'gridLineTypeChanged',
   )
 
-  #  A C++ QQuickGraphsItem Python makes is of a C++ class of ours, in which
+  #  A C++ QQuickGraphsItem Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickGraphsItem'
-
-  #  The functions Qt calls itself that QQuickGraphsItem is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'axes': (
-          'QList<QAbstract3DAxis *> QQuickGraphsItem::axes() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QQuickGraphsItem is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -1671,6 +1661,11 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
            (
                ('address', 'address', 'QtGraphs:QAbstract3DAxis'),
            )),
+      ),
+      'axes': (
+          ('_ZNK16QQuickGraphsItem4axesEv',
+           ('address', 'list', 'QList|QtGraphs:QAbstract3DAxis'),
+           ()),
       ),
       'setRenderingMode': (
           ('_ZN16QQuickGraphsItem16setRenderingModeEN10QtGraphs3D13Renderin'
@@ -3816,7 +3811,10 @@ class QQuickGraphsItem(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QAbstract3DAxis *> QQuickGraphsItem::axes() const
-    address = self.uglySide.call('ritual_ZNK16QQuickGraphsItem4axesEv')
+    ritual = 'ritual_ZNK16QQuickGraphsItem4axesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QQuickGraphsItem4axesEv'
+    address = self.uglySide.call(ritual)
     return QList[QAbstract3DAxis]._cuteOwning(address)
 
   def renderingMode(self) -> QtGraphs3D.RenderingMode:

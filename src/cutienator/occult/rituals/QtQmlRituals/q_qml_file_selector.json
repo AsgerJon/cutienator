@@ -28,6 +28,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN16QQmlFileSelector3getEP10QQmlEngine": ["address", "address"],
-    "ritual_take_QQmlFileSelector": ["bool", "address", "chars", "address"]
+    "ritual_take_QQmlFileSelector": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlFileSelector": ["address"]
   }
 }

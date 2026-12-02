@@ -24,6 +24,7 @@
     "ritual_take_QmlOrientationSensor": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QmlOrientationSensor": ["address"],
     "ritual_own_ZNK20QmlOrientationSensor6sensorEv": ["address", "address"],
     "ritual_own_ZNK20QmlOrientationSensor13createReadingEv": [
       "address", "address"

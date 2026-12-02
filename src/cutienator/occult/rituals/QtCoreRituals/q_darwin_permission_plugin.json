@@ -24,6 +24,7 @@
     "ritual_take_QDarwinPermissionPlugin": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDarwinPermissionPlugin": ["address"],
     "ritual_own_ZN23QDarwinPermissionPlugin15checkPermissionERK11QPermission": [
       "int", "address", "address"
     ]

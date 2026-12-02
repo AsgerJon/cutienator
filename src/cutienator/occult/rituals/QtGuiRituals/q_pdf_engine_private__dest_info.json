@@ -19,6 +19,15 @@
     "ritual_get_17QPdfEnginePrivate8DestInfo6coords": ["address", "address"],
     "ritual_set_17QPdfEnginePrivate8DestInfo6coords": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_list_make_QPdfEnginePrivate__DestInfo": ["address"],
+    "ritual_list_add_QPdfEnginePrivate__DestInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QPdfEnginePrivate__DestInfo": ["long long", "address"],
+    "ritual_list_at_QPdfEnginePrivate__DestInfo": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QPdfEnginePrivate__DestInfo": ["nothing", "address"]
   }
 }

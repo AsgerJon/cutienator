@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QRhi, QRhiBuffer, QRhiCommandBuffer, QRhiImplementation
 from . import QRhiRenderBuffer, QRhiSampler, QRhiTexture
 from . import QRhiTextureRenderTarget
@@ -92,8 +92,8 @@ class QRhiMetal(QRhiImplementation):
   'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
   'setPipelineCacheData'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QRhiMetal that Python can read are attributes, 9 in all: 'rhiFlags',
-  'importedDevice', 'importedCmdQueue', 'currentSwapChain',
+  QRhiMetal that Python can read are attributes, 10 in all: 'rhiFlags',
+  'importedDevice', 'importedCmdQueue', 'currentSwapChain', 'swapchains',
   'nativeHandlesStruct', 'driverInfoStruct', 'osMajor', 'osMinor', 'd'; see
   the section 'NAMESPACE'.
 
@@ -976,8 +976,8 @@ class QRhiMetal(QRhiImplementation):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRhiMetal'
 
-  #  A C++ QRhiMetal Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QRhiMetal Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRhiMetal'
 
@@ -995,6 +995,7 @@ class QRhiMetal(QRhiImplementation):
   importedDevice = Field()
   importedCmdQueue = Field()
   currentSwapChain = Field()
+  swapchains = Field()
   nativeHandlesStruct = Field()
   driverInfoStruct = Field()
   osMajor = Field()
@@ -1040,6 +1041,19 @@ class QRhiMetal(QRhiImplementation):
     address = self.uglySide.call('ritual_get_9QRhiMetal16currentSwapChain')
     from . import QMetalSwapChain
     return QMetalSwapChain._cuteAt(address)
+
+  @swapchains.GET
+  def _getSwapchains(self) -> QSet[QMetalSwapChain]:
+    """
+    Reads Qt's data member 'QSet<QMetalSwapChain *> QRhiMetal::swapchains' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRhiMetal. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<QMetalSwapChain *> QRhiMetal::swapchains
+    address = self.uglySide.call('ritual_get_9QRhiMetal10swapchains')
+    from . import QMetalSwapChain
+    return QSet[QMetalSwapChain]._cuteInside(address, self)
 
   @nativeHandlesStruct.GET
   def _getNativeHandlesStruct(self) -> QRhiMetalNativeHandles:
@@ -1343,6 +1357,22 @@ class QRhiMetal(QRhiImplementation):
     #  writes the data member QMetalSwapChain * QRhiMetal::currentSwapChain
     self.uglySide.call(
         'ritual_set_9QRhiMetal16currentSwapChain', self._addressOf(value),
+    )
+
+  @swapchains.SET
+  def _setSwapchains(self, value: QSet[QMetalSwapChain]) -> None:
+    """
+    Writes Qt's data member 'QSet<QMetalSwapChain *> QRhiMetal::swapchains'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMetalSwapChain
+    if isinstance(value, (list, tuple)):
+      value = QSet[QMetalSwapChain](value)
+    if not isinstance(value, QSet[QMetalSwapChain]):
+      raise TypeException('swapchains', value, QSet[QMetalSwapChain])
+    #  writes the data member QSet<QMetalSwapChain *> QRhiMetal::swapchains
+    self.uglySide.call(
+        'ritual_set_9QRhiMetal10swapchains', self._valueOf(value),
     )
 
   @nativeHandlesStruct.SET

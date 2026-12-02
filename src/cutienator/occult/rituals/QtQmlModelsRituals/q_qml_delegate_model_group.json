@@ -74,6 +74,7 @@
     "ritual_ZNK22QQmlDelegateModelGroup6d_funcEv": ["address", "address"],
     "ritual_take_QQmlDelegateModelGroup": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQmlDelegateModelGroup": ["address"]
   }
 }

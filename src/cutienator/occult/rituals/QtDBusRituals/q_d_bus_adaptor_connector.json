@@ -25,6 +25,7 @@
     "ritual_take_QDBusAdaptorConnector": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDBusAdaptorConnector": ["address"],
     "ritual_get_21QDBusAdaptorConnector8adaptors": ["address", "address"],
     "ritual_set_21QDBusAdaptorConnector8adaptors": [
       "nothing", "address", "address"

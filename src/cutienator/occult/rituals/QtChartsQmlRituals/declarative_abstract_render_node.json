@@ -28,6 +28,7 @@
     ],
     "ritual_take_DeclarativeAbstractRenderNode": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN29DeclarativeAbstractRenderNodeC1Ev": ["address"]
   }
 }

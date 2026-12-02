@@ -49,6 +49,7 @@
     "ritual_take_QSurface3DSeriesPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSurface3DSeriesPrivate": ["address"],
     "ritual_own_ZN23QSurface3DSeriesPrivate12setDataProxyEP18QAbstractDataProxy": [
       "nothing", "address", "address"
     ],

@@ -21,18 +21,20 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap
+from ..QtCore import QMap, QSet
 from . import QAbstractOAuth, QAbstractOAuth2, QAbstractOAuthPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QDateTime, QLatin1String, QObject, QUrl, QVariant
+  from ..QtCore import QByteArray, QDateTime, QLatin1String, QObject, QUrl
+  from ..QtCore import QVariant
   from ..QtNetwork import QNetworkRequest
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QDateTime = WAIT['QDateTime']
   QLatin1String = WAIT['QLatin1String']
   QNetworkRequest = WAIT['QNetworkRequest']
@@ -58,19 +60,21 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   -----------
 
   Every function of Qt's QAbstractOAuth2Private that has a ritual and that
-  Python can call so far, 14 names in all: 'q_func', 'setExpiresAt',
-  'generateRandomState', 'generateNonce', 'createRequest',
-  'authorizationShouldIncludeNonce', 'setIdToken', '_q_tokenRequestFailed',
-  'handleRfcErrorResponseIfPresent', 'createRefreshRequestAndBody',
-  'logAuthorizationStageWarning', 'logTokenStageWarning',
-  'callNetworkRequestModifier', 'verifyThreadAffinity'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QAbstractOAuth2Private that Python can read are
-  attributes, 18 in all: 'clientIdentifierSharedKey', 'state', 'userAgent',
-  'responseType', 'bearerFormat', 'expiresAtUtc', 'refreshToken',
-  'refreshLeadTime', 'legacyScope', 'legacyScopeWasSetByUser', 'autoRefresh',
-  'nonceMode', 'nonce', 'idToken', 'tokenType', 'tokenUrl', 'tokenLifetime',
-  'sslConfiguration'; see the section 'NAMESPACE'.
+  Python can call so far, 16 names in all: 'q_func', 'setExpiresAt',
+  'setGrantedScopeTokens', 'joinedScope', 'generateRandomState',
+  'generateNonce', 'createRequest', 'authorizationShouldIncludeNonce',
+  'setIdToken', '_q_tokenRequestFailed', 'handleRfcErrorResponseIfPresent',
+  'createRefreshRequestAndBody', 'logAuthorizationStageWarning',
+  'logTokenStageWarning', 'callNetworkRequestModifier',
+  'verifyThreadAffinity'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QAbstractOAuth2Private that Python can read are attributes, 20 in all:
+  'clientIdentifierSharedKey', 'requestedScopeTokens', 'grantedScopeTokens',
+  'state', 'userAgent', 'responseType', 'bearerFormat', 'expiresAtUtc',
+  'refreshToken', 'refreshLeadTime', 'legacyScope',
+  'legacyScopeWasSetByUser', 'autoRefresh', 'nonceMode', 'nonce', 'idToken',
+  'tokenType', 'tokenUrl', 'tokenLifetime', 'sslConfiguration'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,11 +88,6 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     'std::pair<QString, QString>', which has no cute class yet.
   - Qt's 'QAbstractOAuth2Private::~QAbstractOAuth2Private()': the destructor:
     Python never removes a C++ QAbstractOAuth2Private.
-  - Qt's 'void QAbstractOAuth2Private::setGrantedScopeTokens(const
-    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
-    class yet.
-  - Qt's 'QString QAbstractOAuth2Private::joinedScope(const QSet<QByteArray>
-    &scopeTokens)': names 'QSet<QByteArray>', which has no cute class yet.
   - Qt's 'writes the data member std::chrono::seconds
     QAbstractOAuth2Private::refreshLeadTime': a data member of a type Python
     has no way to hand over yet.
@@ -117,9 +116,8 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   - Each name of Qt's QAbstractOAuth2Private that has no cute function yet,
     '__init__', '_q_tokenRequestFinished', 'checkRequestedScopeTokenValid',
     'checkRequestedScopeTokensValid', 'initializeRefreshHandling',
-    'joinedScope', 'setGrantedScopeTokens', 'splitScope',
-    'updateRefreshTimer', 'warnOnInvalidScopeToken', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'splitScope', 'updateRefreshTimer', 'warnOnInvalidScopeToken', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QAbstractOAuth2Private, each a class in
@@ -469,6 +467,38 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
+  @overload(QSet[QByteArray])
+  def joinedScope(scopeTokens: QSet[QByteArray]) -> str:
+    """
+    Calls Qt's 'QString QAbstractOAuth2Private::joinedScope(const
+    QSet<QByteArray> &scopeTokens)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth2private.html#joinedScope
+
+    Parameters
+    ----------
+
+    scopeTokens : QSet[QByteArray]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+
+    Returns
+    -------
+
+    str
+      The text Qt gave back.
+    """
+    #  QString QAbstractOAuth2Private::joinedScope(const QSet<QByteArray>
+    #      &scopeTokens)
+    return Rituals.call(
+        'ritual_ZN22QAbstractOAuth2Private11joinedScopeERK4QSetI10QByteArra'
+        'yE',
+        CuteMixin._valueOf(scopeTokens),
+    )
+
+  @staticmethod
   def generateRandomState() -> str:
     """
     Calls Qt's 'QString QAbstractOAuth2Private::generateRandomState()'.
@@ -512,8 +542,8 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractOAuth2Private'
 
-  #  A C++ QAbstractOAuth2Private Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractOAuth2Private Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractOAuth2Private'
 
@@ -528,6 +558,8 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   clientIdentifierSharedKey = Field()
+  requestedScopeTokens = Field()
+  grantedScopeTokens = Field()
   state = Field()
   userAgent = Field()
   responseType = Field()
@@ -563,6 +595,38 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     return self.uglySide.call(
         'ritual_get_22QAbstractOAuth2Private25clientIdentifierSharedKey',
     )
+
+  @requestedScopeTokens.GET
+  def _getRequestedScopeTokens(self) -> QSet[QByteArray]:
+    """
+    Reads Qt's data member 'QSet<QByteArray>
+    QAbstractOAuth2Private::requestedScopeTokens' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QAbstractOAuth2Private. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QByteArray>
+    #      QAbstractOAuth2Private::requestedScopeTokens
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private20requestedScopeTokens',
+    )
+    from ..QtCore import QByteArray
+    return QSet[QByteArray]._cuteInside(address, self)
+
+  @grantedScopeTokens.GET
+  def _getGrantedScopeTokens(self) -> QSet[QByteArray]:
+    """
+    Reads Qt's data member 'QSet<QByteArray>
+    QAbstractOAuth2Private::grantedScopeTokens' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QAbstractOAuth2Private. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QByteArray>
+    #      QAbstractOAuth2Private::grantedScopeTokens
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractOAuth2Private18grantedScopeTokens',
+    )
+    from ..QtCore import QByteArray
+    return QSet[QByteArray]._cuteInside(address, self)
 
   @state.GET
   def _getState(self) -> str:
@@ -785,6 +849,44 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
         value,
     )
 
+  @requestedScopeTokens.SET
+  def _setRequestedScopeTokens(self, value: QSet[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QSet<QByteArray>
+    QAbstractOAuth2Private::requestedScopeTokens'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QSet[QByteArray](value)
+    if not isinstance(value, QSet[QByteArray]):
+      raise TypeException('requestedScopeTokens', value, QSet[QByteArray])
+    #  writes the data member QSet<QByteArray>
+    #      QAbstractOAuth2Private::requestedScopeTokens
+    self.uglySide.call(
+        'ritual_set_22QAbstractOAuth2Private20requestedScopeTokens',
+        self._valueOf(value),
+    )
+
+  @grantedScopeTokens.SET
+  def _setGrantedScopeTokens(self, value: QSet[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QSet<QByteArray>
+    QAbstractOAuth2Private::grantedScopeTokens'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QSet[QByteArray](value)
+    if not isinstance(value, QSet[QByteArray]):
+      raise TypeException('grantedScopeTokens', value, QSet[QByteArray])
+    #  writes the data member QSet<QByteArray>
+    #      QAbstractOAuth2Private::grantedScopeTokens
+    self.uglySide.call(
+        'ritual_set_22QAbstractOAuth2Private18grantedScopeTokens',
+        self._valueOf(value),
+    )
+
   @state.SET
   def _setState(self, value: str) -> None:
     """
@@ -990,6 +1092,31 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
     self.uglySide.call(
         'ritual_ZN22QAbstractOAuth2Private12setExpiresAtERK9QDateTime',
         self._valueOf(expiration),
+    )
+
+  @overload(QSet[QByteArray])
+  def setGrantedScopeTokens(self, tokens: QSet[QByteArray]) -> None:
+    """
+    Calls Qt's 'void QAbstractOAuth2Private::setGrantedScopeTokens(const
+    QSet<QByteArray> &tokens)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractoauth2private.html#setGrantedScopeTokens
+
+    Parameters
+    ----------
+
+    tokens : QSet[QByteArray]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QAbstractOAuth2Private::setGrantedScopeTokens(const
+    #      QSet<QByteArray> &tokens)
+    self.uglySide.call(
+        'ritual_ZN22QAbstractOAuth2Private21setGrantedScopeTokensERK4QSetI1'
+        '0QByteArrayE',
+        self._valueOf(tokens),
     )
 
   @overload(str)
@@ -1419,32 +1546,6 @@ class QAbstractOAuth2Private(QAbstractOAuthPrivate):
         "'QAbstractOAuth2Private::updateRefreshTimer(bool)', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")
-
-  @staticmethod
-  def joinedScope(*__, **_) -> Never:
-    """
-    Qt's 'QString QAbstractOAuth2Private::joinedScope(const QSet<QByteArray>
-    &scopeTokens)': names 'QSet<QByteArray>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractOAuth2Private.joinedScope' has no cute function yet. "
-        "Qt's 'QString QAbstractOAuth2Private::joinedScope(const "
-        "QSet<QByteArray> &scopeTokens)': names 'QSet<QByteArray>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def setGrantedScopeTokens(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractOAuth2Private::setGrantedScopeTokens(const
-    QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractOAuth2Private.setGrantedScopeTokens' has no cute "
-        "function yet. Qt's 'void "
-        "QAbstractOAuth2Private::setGrantedScopeTokens(const "
-        "QSet<QByteArray> &tokens)': names 'QSet<QByteArray>', which has no "
-        "cute class yet.")
 
   @staticmethod
   def splitScope(*__, **_) -> Never:

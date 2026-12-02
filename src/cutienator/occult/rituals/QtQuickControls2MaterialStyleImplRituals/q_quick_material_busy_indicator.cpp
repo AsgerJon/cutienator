@@ -142,6 +142,98 @@ inline int QQuickMaterialBusyIndicator::elapsed() const
 {
     return m_elapsed;
 }
+
+//  from ../qtdeclarative/src/quickcontrols/material/impl/qquickmaterialbusyindicator.cpp, line 32, as local:qquickmaterialbusyindicator.cpp:TargetRotation
+static const int TargetRotation = 720;
+
+//  from ../qtdeclarative/src/quickcontrols/material/impl/qquickmaterialbusyindicator.cpp, line 33, as local:qquickmaterialbusyindicator.cpp:OneDegree
+static const int OneDegree = 16;
+
+//  from ../qtdeclarative/src/quickcontrols/material/impl/qquickmaterialbusyindicator.cpp, line 34, as local:qquickmaterialbusyindicator.cpp:MinSweepSpan
+static const qreal MinSweepSpan = 10 * OneDegree;
+
+//  from ../qtdeclarative/src/quickcontrols/material/impl/qquickmaterialbusyindicator.cpp, line 35, as local:qquickmaterialbusyindicator.cpp:MaxSweepSpan
+static const qreal MaxSweepSpan = 300 * OneDegree;
+
+//  from ../qtdeclarative/src/quickcontrols/material/impl/qquickmaterialbusyindicator.cpp, line 74, as local:qquickmaterialbusyindicator.cpp:QQuickMaterialBusyIndicatorNode::updateCurrentTime
+inline void QQuickMaterialBusyIndicatorNode::updateCurrentTime(int time)
+{
+    const qreal w = m_width;
+    const qreal h = m_height;
+    const qreal size = qMin(w, h);
+    const qreal dx = (w - size) / 2;
+    const qreal dy = (h - size) / 2;
+
+    QImage image(size * m_devicePixelRatio, size * m_devicePixelRatio, QImage::Format_ARGB32_Premultiplied);
+    image.fill(Qt::transparent);
+
+    QPainter painter(&image);
+    painter.setRenderHint(QPainter::Antialiasing);
+
+    QPen pen;
+    QSGImageNode *textureNode = static_cast<QSGImageNode *>(firstChild());
+    pen.setColor(m_color);
+    pen.setWidth(qCeil(size / 12) * m_devicePixelRatio);
+    painter.setPen(pen);
+
+    const qreal percentageComplete = time / qreal(RotationAnimationDuration);
+    const qreal spanPercentageComplete = (time % SpanAnimationDuration) / qreal(SpanAnimationDuration);
+    const int iteration = time / SpanAnimationDuration;
+    int startAngle = 0;
+    int endAngle = 0;
+
+    if (iteration % 2 == 0) {
+        if (m_lastStartAngle > 360 * OneDegree)
+            m_lastStartAngle -= 360 * OneDegree;
+
+        // The start angle is only affected by the rotation animation for the "grow" phase.
+        startAngle = m_lastStartAngle;
+        QEasingCurve angleCurve(QEasingCurve::OutQuad);
+        const qreal percentage = angleCurve.valueForProgress(spanPercentageComplete);
+        endAngle = m_lastStartAngle + MinSweepSpan + percentage * (MaxSweepSpan - MinSweepSpan);
+        m_lastEndAngle = endAngle;
+    } else {
+        // Both the start angle *and* the span are affected by the "shrink" phase.
+        QEasingCurve angleCurve(QEasingCurve::InQuad);
+        const qreal percentage = angleCurve.valueForProgress(spanPercentageComplete);
+        startAngle = m_lastEndAngle - MaxSweepSpan + percentage * (MaxSweepSpan - MinSweepSpan);
+        endAngle = m_lastEndAngle;
+        m_lastStartAngle = startAngle;
+    }
+
+    const int halfPen = pen.width() / 2;
+    const QRectF arcBounds = QRectF(halfPen, halfPen,
+                                    m_devicePixelRatio * size - pen.width(),
+                                    m_devicePixelRatio * size - pen.width());
+    // The current angle of the rotation animation.
+    const qreal rotation = OneDegree * percentageComplete * -TargetRotation;
+    startAngle -= rotation;
+    endAngle -= rotation;
+    const int angleSpan = endAngle - startAngle;
+    painter.drawArc(arcBounds, -startAngle, -angleSpan);
+    painter.end();
+
+    textureNode->setRect(QRectF(dx, dy, size, size));
+    textureNode->setTexture(window()->createTextureFromImage(image));
+}
+
+//  from ../qtdeclarative/src/quickcontrols/material/impl/qquickmaterialbusyindicator.cpp, line 204, as _ZN27QQuickMaterialBusyIndicator15updatePaintNodeEP7QSGNodePN10QQuickItem19UpdatePaintNodeDataE
+inline QSGNode *QQuickMaterialBusyIndicator::updatePaintNode(QSGNode *oldNode, UpdatePaintNodeData *)
+{
+    QQuickMaterialBusyIndicatorNode *node = static_cast<QQuickMaterialBusyIndicatorNode *>(oldNode);
+    if (isRunning() && width() > 0 && height() > 0) {
+        if (!node) {
+            node = new QQuickMaterialBusyIndicatorNode(this);
+            node->start();
+        }
+        node->sync(this);
+    } else {
+        m_elapsed = node ? node->currentTime() : 0;
+        delete node;
+        node = nullptr;
+    }
+    return node;
+}
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QQuickMaterialBusyIndicator may call these functions of it.

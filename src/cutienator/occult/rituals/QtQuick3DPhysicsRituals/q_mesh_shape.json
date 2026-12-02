@@ -37,6 +37,7 @@
     ],
     "ritual_ZN10QMeshShape19updatePhysXGeometryEv": ["nothing", "address"],
     "ritual_take_QMeshShape": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QMeshShape": ["address"],
     "ritual_own_ZN10QMeshShape16getPhysXGeometryEv": ["address", "address"],
     "ritual_ZN10QMeshShapeC1Ev": ["address"],
     "ritual_get_10QMeshShape12m_dirtyPhysx": ["bool", "address"],

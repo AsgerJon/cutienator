@@ -37,6 +37,7 @@
     ],
     "ritual_ZN16QQnxNativeServer14onSourceClosedEv": ["nothing", "address"],
     "ritual_take_QQnxNativeServer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQnxNativeServer": ["address"],
     "ritual_drop_QQnxNativeServer__QSharedPointer_QIOQnxSource": [
       "nothing", "address"
     ]

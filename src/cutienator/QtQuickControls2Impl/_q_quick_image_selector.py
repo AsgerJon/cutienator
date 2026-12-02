@@ -123,12 +123,14 @@ class QQuickImageSelector(QObject, QQmlParserStatus, QQmlPropertyValueIntercepto
   }
 
   #  The functions Qt calls itself that QQuickImageSelector is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
       'fileExtensions': (
-          'QStringList QQuickImageSelector::fileExtensions() const',
+          ('_ZNK19QQuickImageSelector14fileExtensionsEv',
+           ('address', 'list', 'QList|text'),
+           ()),
       ),
   }
 
@@ -380,9 +382,10 @@ class QQuickImageSelector(QObject, QQmlParserStatus, QQmlPropertyValueIntercepto
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QQuickImageSelector::fileExtensions() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QQuickImageSelector14fileExtensionsEv',
-    )
+    ritual = 'ritual_ZNK19QQuickImageSelector14fileExtensionsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK19QQuickImageSelector14fileExtensionsEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   def cacheKey(self) -> str:

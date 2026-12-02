@@ -25,6 +25,7 @@
     ],
     "ritual_take_qdesigner_internal_SpecialMenuAction": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_qdesigner_internal_SpecialMenuAction": ["address"]
   }
 }

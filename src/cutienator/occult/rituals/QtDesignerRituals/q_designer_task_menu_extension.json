@@ -16,6 +16,7 @@
     ],
     "ritual_own_ZNK26QDesignerTaskMenuExtension19preferredEditActionEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN26QDesignerTaskMenuExtensionC1Ev": ["address"]
   }
 }

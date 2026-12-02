@@ -90,6 +90,7 @@
     "ritual_take_Qt3DCore_Quick_Quick3DNodeInstantiator": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DCore_Quick_Quick3DNodeInstantiator": ["address"],
     "ritual_cast_Qt3DCore_Quick_Quick3DNodeInstantiator_QQmlParserStatus": [
       "address", "address"
     ],

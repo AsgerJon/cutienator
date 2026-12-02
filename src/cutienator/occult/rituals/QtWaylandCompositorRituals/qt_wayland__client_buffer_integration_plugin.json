@@ -23,6 +23,7 @@
     ],
     "ritual_take_QtWayland_ClientBufferIntegrationPlugin": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QtWayland_ClientBufferIntegrationPlugin": ["address"]
   }
 }

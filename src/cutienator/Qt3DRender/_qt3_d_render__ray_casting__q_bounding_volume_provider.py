@@ -15,12 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import abstract, overload
+
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from . import Qt3DRender
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class QBoundingVolumeProvider(CuteMixin, metaclass=MetaCute):
@@ -34,8 +34,7 @@ class QBoundingVolumeProvider(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DRender::RayCasting::QBoundingVolumeProvider that
   has a ritual and that Python can call so far, 1 name in all:
-  'boundingVolumes'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'boundingVolumes'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,13 +42,6 @@ class QBoundingVolumeProvider(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::RayCasting::QBoundingVolumeProvider::
     ~QBoundingVolumeProvider()': the destructor: Python never removes a C++
     Qt3DRender::RayCasting::QBoundingVolumeProvider.
-
-  What has no ritual
-  ------------------
-
-  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -63,9 +55,6 @@ class QBoundingVolumeProvider(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++
     Qt3DRender::RayCasting::QBoundingVolumeProvider.
-  - Each name of Qt's Qt3DRender::RayCasting::QBoundingVolumeProvider that
-    has no cute function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -80,16 +69,23 @@ class QBoundingVolumeProvider(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::RayCasting::QBoundingVolumeProvider'
 
+  #  A C++ Qt3DRender::RayCasting::QBoundingVolumeProvider Python makes is of
+  #  a Cute++ class, in which Python can take functions over. This ritual
+  #  hands one over; see 'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_Qt3DRender_RayCasting_QBoundingVolumeProvider'
+
   #  The functions Qt calls itself that
-  #  Qt3DRender::RayCasting::QBoundingVolumeProvider is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  Qt3DRender::RayCasting::QBoundingVolumeProvider is the first to declare.
+  #  A class of a program built on it can write one anew, and Qt then calls
+  #  that. For each name: the key C++ knows the function by, what it gives,
+  #  and what it takes.
+  __virtual_functions__ = {
       'boundingVolumes': (
-          'QList<QBoundingVolume *> '
-          'Qt3DRender::RayCasting::QBoundingVolumeProvider::boundingVolumes'
-          '() const',
+          ('_ZNK10Qt3DRender10RayCasting23QBoundingVolumeProvider15bounding'
+           'VolumesEv',
+           ('address', 'list',
+            'QList|Qt3DRender:Qt3DRender.RayCasting.QBoundingVolume'),
+           ()),
       ),
   }
 
@@ -105,11 +101,14 @@ class QBoundingVolumeProvider(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def boundingVolumes(self) -> QList[Qt3DRender.RayCasting.QBoundingVolume]:
     """
-    Calls Qt's 'QList<QBoundingVolume *>
+    Qt's 'QList<QBoundingVolume *>
     Qt3DRender::RayCasting::QBoundingVolumeProvider::boundingVolumes()
-    const'.
+    const', an abstract method: a class built on QBoundingVolumeProvider
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-raycasting-qboundingvolumeprovider.html
@@ -120,14 +119,6 @@ class QBoundingVolumeProvider(CuteMixin, metaclass=MetaCute):
     QList[Qt3DRender.RayCasting.QBoundingVolume]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QBoundingVolume *>
-    #      Qt3DRender::RayCasting::QBoundingVolumeProvider::boundingVolumes()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender10RayCasting23QBoundingVolumeProvider15bound'
-        'ingVolumesEv',
-    )
-    return QList[Qt3DRender.RayCasting.QBoundingVolume]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,20 +136,21 @@ class QBoundingVolumeProvider(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'Qt3DRender::RayCasting::QBoundingVolumeProvider::
-    QBoundingVolumeProvider()': the class is abstract, so C++ cannot make
-    one, and the C++ class of ours does not fill in every function it leaves
-    open.
+    Notes what was given, for Qt's
+    'Qt3DRender::RayCasting::QBoundingVolumeProvider::
+    QBoundingVolumeProvider()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-raycasting-qboundingvolumeprovider.html
     """
-    raise NotImplementedError(
-        "'Qt3DRender.RayCasting.QBoundingVolumeProvider.__init__' has no "
-        "cute function yet. Qt's "
-        "'Qt3DRender::RayCasting::QBoundingVolumeProvider::QBoundingVolumePr"
-        "ovider()': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+    #  Qt3DRender::RayCasting::QBoundingVolumeProvider::
+    #      QBoundingVolumeProvider()
+    self._noteCreation(QBoundingVolumeProvider, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender10RayCasting23QBoundingVolumeProviderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

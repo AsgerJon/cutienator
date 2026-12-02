@@ -30,6 +30,11 @@
     "ritual_get_12QRhiResource12m_objectName": ["address", "address"],
     "ritual_set_12QRhiResource12m_objectName": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_qset_make_QRhiResource_ptr": ["address"],
+    "ritual_qset_add_QRhiResource_ptr": ["nothing", "address", "address"],
+    "ritual_qset_size_QRhiResource_ptr": ["long long", "address"],
+    "ritual_qset_at_QRhiResource_ptr": ["address", "address", "long long"],
+    "ritual_qset_drop_QRhiResource_ptr": ["nothing", "address"]
   }
 }

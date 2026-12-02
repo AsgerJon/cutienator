@@ -79,6 +79,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QQuick3DRepeater": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DRepeater": ["address"],
     "ritual_own_ZN16QQuick3DRepeater17componentCompleteEv": [
       "nothing", "address"
     ],

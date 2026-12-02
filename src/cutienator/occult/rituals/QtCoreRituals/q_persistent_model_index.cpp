@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qabstractitemmodel.h, Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
@@ -433,6 +435,54 @@ void ritual_set_21QPersistentModelIndex1d(
     QPersistentModelIndex *self,
     QPersistentModelIndexData *value) {
   self->d = value;
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  QSet<QPersistentModelIndex>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QPersistentModelIndex> *ritual_qset_make_QPersistentModelIndex() {
+  return new QSet<QPersistentModelIndex>();
+}
+
+//  void QSet<QPersistentModelIndex>::insert(const QPersistentModelIndex
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QPersistentModelIndex(
+    QSet<QPersistentModelIndex> *self,
+    const QPersistentModelIndex *element) {
+  self->insert(*element);
+}
+
+//  qsizetype QSet<QPersistentModelIndex>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QPersistentModelIndex(
+    const QSet<QPersistentModelIndex> *self) {
+  return self->size();
+}
+
+//  const QPersistentModelIndex
+//      &QSet<QPersistentModelIndex>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_qset_at_QPersistentModelIndex(
+    const QSet<QPersistentModelIndex> *self,
+    long long index) {
+  return new QPersistentModelIndex(*std::next(self->cbegin(), index));
+}
+
+//  QSet<QPersistentModelIndex>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QPersistentModelIndex(
+    QSet<QPersistentModelIndex> *self) {
+  delete self;
 }
 
 #endif  // QT_CONFIG(itemmodel)

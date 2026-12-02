@@ -20,6 +20,7 @@
     "ritual_ZNK17QmlHumiditySensor6sensorEv": ["address", "address"],
     "ritual_ZNK17QmlHumiditySensor13createReadingEv": ["address", "address"],
     "ritual_take_QmlHumiditySensor": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QmlHumiditySensor": ["address"],
     "ritual_own_ZNK17QmlHumiditySensor6sensorEv": ["address", "address"],
     "ritual_own_ZNK17QmlHumiditySensor13createReadingEv": [
       "address", "address"

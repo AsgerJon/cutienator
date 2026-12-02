@@ -147,9 +147,9 @@ class QQuick3DTextureDataFrontend(CuteMixin, metaclass=MetaCute):
       'textureDataChanged', 'widthChanged', 'heightChanged',
   )
 
-  #  A C++ QQuick3DTextureDataFrontend Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QQuick3DTextureDataFrontend Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuick3DTextureDataFrontend'
 
   #  Fallback Variables

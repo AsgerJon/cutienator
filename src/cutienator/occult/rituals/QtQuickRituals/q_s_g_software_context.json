@@ -66,6 +66,7 @@
     "ritual_take_QSGSoftwareContext": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGSoftwareContext": ["address"],
     "ritual_own_ZN18QSGSoftwareContext19createRenderContextEv": [
       "address", "address"
     ],

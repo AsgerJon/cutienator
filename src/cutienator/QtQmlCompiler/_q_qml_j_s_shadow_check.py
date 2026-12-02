@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from ..QtQml import QV4
 from . import QQmlJSCompilePass
 
@@ -61,8 +61,8 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
   'checkShadowing', 'checkResettable', 'checkBaseType'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QQmlJSShadowCheck that Python can read are
-  attributes, 3 in all: 'm_resettableStores', 'm_baseTypes', 'm_state'; see
-  the section 'NAMESPACE'.
+  attributes, 4 in all: 'm_resettableStores', 'm_baseTypes',
+  'm_adjustedTypes', 'm_state'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -363,7 +363,7 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlJSShadowCheck'
 
-  #  A C++ QQmlJSShadowCheck Python makes is of a C++ class of ours, in which
+  #  A C++ QQmlJSShadowCheck Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlJSShadowCheck'
@@ -380,6 +380,7 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
   #  changed has no function writing it, and writing it is refused.
   m_resettableStores = Field()
   m_baseTypes = Field()
+  m_adjustedTypes = Field()
   m_state = Field()
 
   #  Virtual Variables
@@ -418,6 +419,22 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
     )
     from . import QQmlJSRegisterContent
     return QList[QQmlJSRegisterContent]._cuteInside(address, self)
+
+  @m_adjustedTypes.GET
+  def _getM_adjustedTypes(self) -> QSet[QQmlJSRegisterContent]:
+    """
+    Reads Qt's data member 'QSet<QQmlJSRegisterContent>
+    QQmlJSShadowCheck::m_adjustedTypes' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJSShadowCheck. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQmlJSRegisterContent>
+    #      QQmlJSShadowCheck::m_adjustedTypes
+    address = self.uglySide.call(
+        'ritual_get_17QQmlJSShadowCheck15m_adjustedTypes',
+    )
+    from . import QQmlJSRegisterContent
+    return QSet[QQmlJSRegisterContent]._cuteInside(address, self)
 
   @m_state.GET
   def _getM_state(self) -> QQmlJSCompilePass.State:
@@ -470,6 +487,26 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
     #      QQmlJSShadowCheck::m_baseTypes
     self.uglySide.call(
         'ritual_set_17QQmlJSShadowCheck11m_baseTypes', self._valueOf(value),
+    )
+
+  @m_adjustedTypes.SET
+  def _setM_adjustedTypes(self, value: QSet[QQmlJSRegisterContent]) -> None:
+    """
+    Writes Qt's data member 'QSet<QQmlJSRegisterContent>
+    QQmlJSShadowCheck::m_adjustedTypes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlJSRegisterContent
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQmlJSRegisterContent](value)
+    if not isinstance(value, QSet[QQmlJSRegisterContent]):
+      raise TypeException(
+          'm_adjustedTypes', value, QSet[QQmlJSRegisterContent])
+    #  writes the data member QSet<QQmlJSRegisterContent>
+    #      QQmlJSShadowCheck::m_adjustedTypes
+    self.uglySide.call(
+        'ritual_set_17QQmlJSShadowCheck15m_adjustedTypes',
+        self._valueOf(value),
     )
 
   @m_state.SET

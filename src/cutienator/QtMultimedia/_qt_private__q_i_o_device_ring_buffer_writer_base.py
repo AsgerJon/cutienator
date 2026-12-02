@@ -45,8 +45,8 @@ class QIODeviceRingBufferWriterBase(QIODevice):
   ------------------
 
   1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -132,14 +132,14 @@ class QIODeviceRingBufferWriterBase(QIODevice):
     Qt's
     'QtPrivate::QIODeviceRingBufferWriterBase::QIODeviceRingBufferWriterBase(
     QObject *parent)': the class is abstract, so C++ cannot make one, and the
-    C++ class of ours does not fill in every function it leaves open.
+    Cute++ class does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QtPrivate.QIODeviceRingBufferWriterBase.__init__' has no cute "
         "function yet. Qt's "
         "'QtPrivate::QIODeviceRingBufferWriterBase::QIODeviceRingBufferWrite"
         "rBase(QObject *parent)': the class is abstract, so C++ cannot make "
-        "one, and the C++ class of ours does not fill in every function it "
+        "one, and the Cute++ class does not fill in every function it "
         "leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

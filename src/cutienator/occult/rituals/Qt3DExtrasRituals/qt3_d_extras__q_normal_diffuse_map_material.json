@@ -88,6 +88,7 @@
     ],
     "ritual_take_Qt3DExtras_QNormalDiffuseMapMaterial": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DExtras_QNormalDiffuseMapMaterial": ["address"]
   }
 }

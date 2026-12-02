@@ -21,6 +21,8 @@
     ],
     "ritual_take_QPlatformThemePlugin": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QPlatformThemePlugin": ["address"],
+    "ritual_ZN20QPlatformThemePluginC1EP7QObject": ["address", "address"]
   }
 }

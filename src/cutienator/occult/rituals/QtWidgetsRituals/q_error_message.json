@@ -28,6 +28,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QErrorMessage": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QErrorMessage": ["address"],
     "ritual_own_ZN13QErrorMessage4doneEi": ["nothing", "address", "int"],
     "ritual_own_ZN13QErrorMessage11changeEventEP6QEvent": [
       "nothing", "address", "address"

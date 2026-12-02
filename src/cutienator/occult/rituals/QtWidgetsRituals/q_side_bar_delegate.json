@@ -10,6 +10,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_take_QSideBarDelegate": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSideBarDelegate": ["address"],
     "ritual_own_ZNK16QSideBarDelegate15initStyleOptionEP20QStyleOptionViewItemRK11QModelIndex": [
       "nothing", "address", "address", "address"
     ]

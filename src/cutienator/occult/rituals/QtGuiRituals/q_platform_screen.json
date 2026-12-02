@@ -116,6 +116,10 @@
     "ritual_drop_QPlatformScreen__QDpi": ["nothing", "address"],
     "ritual_drop_QPlatformScreen__QList_QPlatformScreen_Mode": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_own_ZNK15QPlatformScreen15virtualSiblingsEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK15QPlatformScreen5modesEv": ["address", "address"]
   }
 }

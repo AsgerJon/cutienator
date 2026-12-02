@@ -71,6 +71,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QDBusTrayIcon": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDBusTrayIcon": ["address"],
     "ritual_own_ZNK13QDBusTrayIcon16supportsMessagesEv": ["bool", "address"],
     "ritual_own_ZNK13QDBusTrayIcon8geometryEv": ["address", "address"],
     "ritual_get_13QDBusTrayIcon16m_dbusConnection": ["address", "address"],

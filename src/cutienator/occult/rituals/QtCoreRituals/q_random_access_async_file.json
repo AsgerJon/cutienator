@@ -50,6 +50,7 @@
     "ritual_ZNK22QRandomAccessAsyncFile6d_funcEv": ["address", "address"],
     "ritual_take_QRandomAccessAsyncFile": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QRandomAccessAsyncFile": ["address"]
   }
 }

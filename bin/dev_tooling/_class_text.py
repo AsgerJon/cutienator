@@ -410,7 +410,8 @@ class ClassText:
       #  A ritual of our own making stands for no function Qt declares,
       #  and one that runs just the class's own function for one that
       #  has a ritual already.
-      ours = ('cast', 'take', 'own', 'list', 'map', 'drop', 'field')
+      ours = ('cast', 'take', 'own', 'list', 'map', 'drop', 'field',
+              'method list')
       declared = [
           plan for plan in written
           if plan['kind'] not in ours and not plan.get('listedFrom')]
@@ -997,6 +998,9 @@ class ClassText:
       name = parameter['name']
       if parameter['kind'] == 'held':
         lines.append('    %s = Rituals.holdText(%s)' % (name, name))
+      elif parameter['kind'] == 'filled':
+        #  A list of Python was made a cute list by the signature.
+        continue
       elif parameter.get('hidden'):
         lines.append('    %s = %s()' % (name, parameter['maker']))
       else:
@@ -1030,10 +1034,11 @@ class ClassText:
       called, leading = 'self._callAs', "'%s'" % viewer.getClassName()
     named = ''
     if function.get('ownRitual'):
-      #  C++ looks this function up in the object. In an object of ours
-      #  that leads to the Python function a class of the program wrote
-      #  in its place, which may be the very one calling this. So for
-      #  such an object just the class's own function is run.
+      #  C++ looks this function up in the object. In an object of a
+      #  Cute++ class that leads to the Python function a class of the
+      #  program wrote in its place, which may be the very one calling
+      #  this. So for such an object just the class's own function is
+      #  run.
       named = 'ritual'
       for indent, ritual in (('    ', ritualName), (
           '      ', function['ownRitual'])):
@@ -1126,6 +1131,8 @@ class ClassText:
       for parameter in changed:
         if parameter['kind'] == 'held':
           left.append('Rituals.releaseText(%s)' % parameter['name'])
+        elif parameter['kind'] == 'filled':
+          left.append(parameter['name'])
         else:
           left.append('%s.value' % parameter['name'])
       lines.extend(self._writeReturn(left))
@@ -1150,10 +1157,10 @@ class ClassText:
 
   @staticmethod
   def _findChanged(function: Record) -> List[Record]:
-    """Gives the parameters whose number or text Qt may change, which
-    the function gives back after its result, in order."""
+    """Gives the parameters whose number, text or list Qt may change,
+    which the function gives back after its result, in order."""
     return [p for p in function['parameters']
-            if p['kind'] in ('changed', 'held')]
+            if p['kind'] in ('changed', 'held', 'filled')]
 
   def _findGivenAnnotation(self, function: Record) -> str:
     """Gives the annotation of what a function gives back: its result,
@@ -1223,7 +1230,7 @@ class ClassText:
     for plan in generator.getWritten():
       if plan['kind'] != 'take':
         continue
-      infoSpec = """A C++ %s Python makes is of a C++ class of ours, in
+      infoSpec = """A C++ %s Python makes is of a Cute++ class, in
       which Python can take functions over. This ritual hands one over;
       see 'CuteMixin._takeOver'."""
       lines.append('')
@@ -1235,7 +1242,7 @@ class ClassText:
         continue
       shapes = [function['gives'], *function['takes']]
       wheres = [
-          viewer.getCuteName(what).findWhere(how) for _, how, what in shapes]
+          viewer.findHandedWhere(how, what) for _, how, what in shapes]
       if any(where is None for where in wheres):
         continue
       turned = [(s[0], s[1], w) for s, w in zip(shapes, wheres)]
@@ -1585,14 +1592,16 @@ class ClassText:
       #  The compiler refused a ritual of the kind: no kind is made, and
       #  no function names it; see 'ClassGenerator._hasListRituals'.
       return []
-    infoSpec = """Qt's '%s': the list of %s, which 'QList[%s]' gives.
-    It is made here, so that there is one as soon as there can be a
-    %s.""" % (listed['listType'], shownName, element, shownName)
+    container = listed.get('container', 'QList')
+    infoSpec = """Qt's '%s': the %s of %s, which '%s[%s]' gives. It is
+    made here, so that there is one as soon as there can be a %s.""" % (
+        listed['listType'], 'set' if container == 'QSet' else 'list',
+        shownName, container, element, shownName)
     if names:
       infoSpec = """%s Qt has a name of its own for it.""" % infoSpec
     lines = self._wrapWords(infoSpec, '%s#  ' % indent)
-    lines.append('%s%sQList.createKind(' % (indent, ''.join(
-        '%s = ' % name for name in names)))
+    lines.append('%s%s%s.createKind(' % (indent, ''.join(
+        '%s = ' % name for name in names), container))
     lines.append("%s    %s, '%s'," % (indent, element, listed['crossing']))
     if names:
       lines.append("%s    name='%s'," % (indent, names[0]))

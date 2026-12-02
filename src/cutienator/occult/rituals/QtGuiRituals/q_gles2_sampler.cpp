@@ -93,6 +93,54 @@ inline QGles2Sampler::~QGles2Sampler()
 {
     destroy();
 }
+
+//  from src/gui/rhi/qrhigles2.cpp, line 3223, as local:qrhigles2.cpp:toGlTextureCompareFunc
+static inline GLenum toGlTextureCompareFunc(QRhiSampler::CompareOp op)
+{
+    switch (op) {
+    case QRhiSampler::Never:
+        return GL_NEVER;
+    case QRhiSampler::Less:
+        return GL_LESS;
+    case QRhiSampler::Equal:
+        return GL_EQUAL;
+    case QRhiSampler::LessOrEqual:
+        return GL_LEQUAL;
+    case QRhiSampler::Greater:
+        return GL_GREATER;
+    case QRhiSampler::NotEqual:
+        return GL_NOTEQUAL;
+    case QRhiSampler::GreaterOrEqual:
+        return GL_GEQUAL;
+    case QRhiSampler::Always:
+        return GL_ALWAYS;
+    default:
+        Q_UNREACHABLE_RETURN(GL_NEVER);
+    }
+}
+
+//  from src/gui/rhi/qrhigles2.cpp, line 6446, as _ZN13QGles2Sampler6createEv
+inline bool QGles2Sampler::create()
+{
+    d.glminfilter = toGlMinFilter(m_minFilter, m_mipmapMode);
+    d.glmagfilter = toGlMagFilter(m_magFilter);
+    d.glwraps = toGlWrapMode(m_addressU);
+    d.glwrapt = toGlWrapMode(m_addressV);
+    d.glwrapr = toGlWrapMode(m_addressW);
+    d.gltexcomparefunc = toGlTextureCompareFunc(m_compareOp);
+
+    generation += 1;
+    QRHI_RES_RHI(QRhiGles2);
+    rhiD->registerResource(this, false);
+    return true;
+}
+
+//  from src/gui/rhi/qrhigles2.cpp, line 6428, as _ZN13QGles2SamplerC1EP18QRhiImplementationN11QRhiSampler6FilterES3_S3_NS2_11AddressModeES4_S4_
+inline QGles2Sampler::QGles2Sampler(QRhiImplementation *rhi, Filter magFilter, Filter minFilter, Filter mipmapMode,
+                             AddressMode u, AddressMode v, AddressMode w)
+    : QRhiSampler(rhi, magFilter, minFilter, mipmapMode, u, v, w)
+{
+}
 //  -----------------------------------------------------------------------
 
 //  A QGles2Sampler that Python can take functions over in. Every QGles2Sampler
@@ -224,6 +272,36 @@ void ritual_set_13QGles2Sampler10generation(
     QGles2Sampler *self,
     uint value) {
   self->generation = value;
+}
+
+#endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(opengl)
+
+//  QGles2Sampler::QGles2Sampler(QRhiImplementation *rhi, Filter magFilter,
+//      Filter minFilter, Filter mipmapMode, AddressMode u, AddressMode v,
+//      AddressMode w)
+extern "C" Q_DECL_EXPORT
+QGles2Sampler *ritual_ZN13QGles2SamplerC1EP18QRhiImplementationN11QRhiSampler6FilterES3_S3_NS2_11AddressModeES4_S4_(
+    QRhiImplementation *rhi,
+    QRhiSampler::Filter magFilter,
+    QRhiSampler::Filter minFilter,
+    QRhiSampler::Filter mipmapMode,
+    QRhiSampler::AddressMode u,
+    QRhiSampler::AddressMode v,
+    QRhiSampler::AddressMode w) {
+  return new CuteQGles2Sampler(
+      rhi,
+      magFilter,
+      minFilter,
+      mipmapMode,
+      u,
+      v,
+      w);
 }
 
 #endif  // QT_CONFIG(opengl)

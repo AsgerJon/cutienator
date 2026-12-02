@@ -148,6 +148,7 @@
     ],
     "ritual_ZN12QMediaPlayer6d_funcEv": ["address", "address"],
     "ritual_ZNK12QMediaPlayer6d_funcEv": ["address", "address"],
-    "ritual_take_QMediaPlayer": ["bool", "address", "chars", "address"]
+    "ritual_take_QMediaPlayer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QMediaPlayer": ["address"]
   }
 }

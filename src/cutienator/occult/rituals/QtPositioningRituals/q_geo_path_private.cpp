@@ -26,18 +26,19 @@ typedef qsizetype (*CuteQGeoPathPrivateCall8)(const void *, int *);
 typedef const QGeoCoordinate * (*CuteQGeoPathPrivateCall9)(const void *, qsizetype, int *);
 typedef bool (*CuteQGeoPathPrivateCall10)(const void *, const QGeoCoordinate *, int *);
 typedef void (*CuteQGeoPathPrivateCall11)(const void *, double, double, int *);
-typedef void (*CuteQGeoPathPrivateCall12)(const void *, int *);
-typedef void (*CuteQGeoPathPrivateCall13)(const void *, const QGeoCoordinate *, int *);
-typedef void (*CuteQGeoPathPrivateCall14)(const void *, qsizetype, const QGeoCoordinate *, int *);
+typedef void (*CuteQGeoPathPrivateCall12)(const void *, const QList<QGeoCoordinate> *, int *);
+typedef void (*CuteQGeoPathPrivateCall13)(const void *, int *);
+typedef void (*CuteQGeoPathPrivateCall14)(const void *, const QGeoCoordinate *, int *);
 typedef void (*CuteQGeoPathPrivateCall15)(const void *, qsizetype, const QGeoCoordinate *, int *);
-typedef void (*CuteQGeoPathPrivateCall16)(const void *, const QGeoCoordinate *, int *);
-typedef void (*CuteQGeoPathPrivateCall17)(const void *, qsizetype, int *);
-typedef void (*CuteQGeoPathPrivateCall18)(const void *, int *);
+typedef void (*CuteQGeoPathPrivateCall16)(const void *, qsizetype, const QGeoCoordinate *, int *);
+typedef void (*CuteQGeoPathPrivateCall17)(const void *, const QGeoCoordinate *, int *);
+typedef void (*CuteQGeoPathPrivateCall18)(const void *, qsizetype, int *);
+typedef void (*CuteQGeoPathPrivateCall19)(const void *, int *);
 class CuteQGeoPathPrivate : public QGeoPathPrivate {
 public:
   using QGeoPathPrivate::QGeoPathPrivate;
   CuteQGeoPathPrivate(const QGeoPathPrivate & other) : QGeoPathPrivate(other) {}
-  void *taken[19] = {};
+  void *taken[20] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK16QGeoShapePrivate5cloneEv")) {
@@ -88,32 +89,36 @@ public:
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN19QGeoPathPrivateBase9clearPathEv")) {
+    if (!std::strcmp(key, "_ZN19QGeoPathPrivateBase7setPathERK5QListI14QGeoCoordinateE")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN19QGeoPathPrivateBase13addCoordinateERK14QGeoCoordinate")) {
+    if (!std::strcmp(key, "_ZN19QGeoPathPrivateBase9clearPathEv")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN19QGeoPathPrivateBase16insertCoordinateExRK14QGeoCoordinate")) {
+    if (!std::strcmp(key, "_ZN19QGeoPathPrivateBase13addCoordinateERK14QGeoCoordinate")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN19QGeoPathPrivateBase17replaceCoordinateExRK14QGeoCoordinate")) {
+    if (!std::strcmp(key, "_ZN19QGeoPathPrivateBase16insertCoordinateExRK14QGeoCoordinate")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN19QGeoPathPrivateBase16removeCoordinateERK14QGeoCoordinate")) {
+    if (!std::strcmp(key, "_ZN19QGeoPathPrivateBase17replaceCoordinateExRK14QGeoCoordinate")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN19QGeoPathPrivateBase16removeCoordinateEx")) {
+    if (!std::strcmp(key, "_ZN19QGeoPathPrivateBase16removeCoordinateERK14QGeoCoordinate")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN19QGeoPathPrivateBase9markDirtyEv")) {
+    if (!std::strcmp(key, "_ZN19QGeoPathPrivateBase16removeCoordinateEx")) {
       taken[18] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN19QGeoPathPrivateBase9markDirtyEv")) {
+      taken[19] = call;
       return true;
     }
     return false;
@@ -122,10 +127,10 @@ public:
   //  QGeoShapePrivate *QGeoPathPrivate::clone() const
   QGeoShapePrivate *clone() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall0 call = reinterpret_cast<CuteQGeoPathPrivateCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QGeoShapePrivate *>(given);
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall0 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QGeoShapePrivate *>(cuteGiven);
     }
     return QGeoPathPrivate::clone();
   }
@@ -134,10 +139,10 @@ public:
   //      const
   bool contains(const QGeoCoordinate &coordinate) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall1 call = reinterpret_cast<CuteQGeoPathPrivateCall1>(taken[1]);
-      bool given = call(this, &coordinate, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall1 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &coordinate, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGeoPathPrivate::contains(coordinate);
   }
@@ -145,10 +150,10 @@ public:
   //  size_t QGeoPathPrivate::hash(size_t seed) const
   size_t hash(size_t seed) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall2 call = reinterpret_cast<CuteQGeoPathPrivateCall2>(taken[2]);
-      size_t given = call(this, seed, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall2 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall2>(taken[2]);
+      size_t cuteGiven = cuteCall(this, seed, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGeoPathPrivate::hash(seed);
   }
@@ -156,10 +161,10 @@ public:
   //  bool QGeoPathPrivateBase::isValid() const
   bool isValid() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall3 call = reinterpret_cast<CuteQGeoPathPrivateCall3>(taken[3]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall3 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGeoPathPrivateBase::isValid();
   }
@@ -167,10 +172,10 @@ public:
   //  bool QGeoPathPrivateBase::isEmpty() const
   bool isEmpty() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall4 call = reinterpret_cast<CuteQGeoPathPrivateCall4>(taken[4]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall4 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGeoPathPrivateBase::isEmpty();
   }
@@ -178,10 +183,10 @@ public:
   //  QGeoCoordinate QGeoPathPrivateBase::center() const
   QGeoCoordinate center() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall5 call = reinterpret_cast<CuteQGeoPathPrivateCall5>(taken[5]);
-      const QGeoCoordinate * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall5 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall5>(taken[5]);
+      const QGeoCoordinate * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGeoPathPrivateBase::center();
   }
@@ -189,10 +194,10 @@ public:
   //  QGeoRectangle QGeoPathPrivateBase::boundingGeoRectangle() const
   QGeoRectangle boundingGeoRectangle() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall6 call = reinterpret_cast<CuteQGeoPathPrivateCall6>(taken[6]);
-      const QGeoRectangle * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall6 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall6>(taken[6]);
+      const QGeoRectangle * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGeoPathPrivateBase::boundingGeoRectangle();
   }
@@ -201,10 +206,10 @@ public:
   //      indexTo) const
   double length(qsizetype indexFrom, qsizetype indexTo) const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall7 call = reinterpret_cast<CuteQGeoPathPrivateCall7>(taken[7]);
-      double given = call(this, indexFrom, indexTo, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall7 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall7>(taken[7]);
+      double cuteGiven = cuteCall(this, indexFrom, indexTo, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGeoPathPrivateBase::length(indexFrom, indexTo);
   }
@@ -212,10 +217,10 @@ public:
   //  qsizetype QGeoPathPrivateBase::size() const
   qsizetype size() const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall8 call = reinterpret_cast<CuteQGeoPathPrivateCall8>(taken[8]);
-      qsizetype given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall8 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall8>(taken[8]);
+      qsizetype cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGeoPathPrivateBase::size();
   }
@@ -224,10 +229,10 @@ public:
   //      const
   QGeoCoordinate coordinateAt(qsizetype index) const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall9 call = reinterpret_cast<CuteQGeoPathPrivateCall9>(taken[9]);
-      const QGeoCoordinate * given = call(this, index, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall9 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall9>(taken[9]);
+      const QGeoCoordinate * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGeoPathPrivateBase::coordinateAt(index);
   }
@@ -236,10 +241,10 @@ public:
   //      &coordinate) const
   bool containsCoordinate(const QGeoCoordinate &coordinate) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall10 call = reinterpret_cast<CuteQGeoPathPrivateCall10>(taken[10]);
-      bool given = call(this, &coordinate, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall10 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, &coordinate, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGeoPathPrivateBase::containsCoordinate(coordinate);
   }
@@ -248,21 +253,32 @@ public:
   //      degreesLongitude)
   void translate(double degreesLatitude, double degreesLongitude) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall11 call = reinterpret_cast<CuteQGeoPathPrivateCall11>(taken[11]);
-      call(this, degreesLatitude, degreesLongitude, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall11 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall11>(taken[11]);
+      cuteCall(this, degreesLatitude, degreesLongitude, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGeoPathPrivateBase::translate(degreesLatitude, degreesLongitude);
   }
 
+  //  void QGeoPathPrivateBase::setPath(const QList<QGeoCoordinate> &path)
+  void setPath(const QList<QGeoCoordinate> &path) override {
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall12 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall12>(taken[12]);
+      cuteCall(this, &path, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QGeoPathPrivateBase::setPath(path);
+  }
+
   //  void QGeoPathPrivateBase::clearPath()
   void clearPath() override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall12 call = reinterpret_cast<CuteQGeoPathPrivateCall12>(taken[12]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall13 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall13>(taken[13]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGeoPathPrivateBase::clearPath();
   }
@@ -270,11 +286,11 @@ public:
   //  void QGeoPathPrivateBase::addCoordinate(const QGeoCoordinate
   //      &coordinate)
   void addCoordinate(const QGeoCoordinate &coordinate) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall13 call = reinterpret_cast<CuteQGeoPathPrivateCall13>(taken[13]);
-      call(this, &coordinate, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall14 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall14>(taken[14]);
+      cuteCall(this, &coordinate, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGeoPathPrivateBase::addCoordinate(coordinate);
   }
@@ -284,11 +300,11 @@ public:
   void insertCoordinate(
       qsizetype index,
       const QGeoCoordinate &coordinate) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall14 call = reinterpret_cast<CuteQGeoPathPrivateCall14>(taken[14]);
-      call(this, index, &coordinate, &handled);
-      if (handled) return;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall15 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall15>(taken[15]);
+      cuteCall(this, index, &coordinate, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGeoPathPrivateBase::insertCoordinate(index, coordinate);
   }
@@ -298,11 +314,11 @@ public:
   void replaceCoordinate(
       qsizetype index,
       const QGeoCoordinate &coordinate) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall15 call = reinterpret_cast<CuteQGeoPathPrivateCall15>(taken[15]);
-      call(this, index, &coordinate, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall16 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall16>(taken[16]);
+      cuteCall(this, index, &coordinate, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGeoPathPrivateBase::replaceCoordinate(index, coordinate);
   }
@@ -310,33 +326,33 @@ public:
   //  void QGeoPathPrivateBase::removeCoordinate(const QGeoCoordinate
   //      &coordinate)
   void removeCoordinate(const QGeoCoordinate &coordinate) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall16 call = reinterpret_cast<CuteQGeoPathPrivateCall16>(taken[16]);
-      call(this, &coordinate, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall17 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall17>(taken[17]);
+      cuteCall(this, &coordinate, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGeoPathPrivateBase::removeCoordinate(coordinate);
   }
 
   //  void QGeoPathPrivateBase::removeCoordinate(qsizetype index)
   void removeCoordinate(qsizetype index) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall17 call = reinterpret_cast<CuteQGeoPathPrivateCall17>(taken[17]);
-      call(this, index, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall18 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall18>(taken[18]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGeoPathPrivateBase::removeCoordinate(index);
   }
 
   //  void QGeoPathPrivateBase::markDirty()
   void markDirty() override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQGeoPathPrivateCall18 call = reinterpret_cast<CuteQGeoPathPrivateCall18>(taken[18]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQGeoPathPrivateCall19 cuteCall = reinterpret_cast<CuteQGeoPathPrivateCall19>(taken[19]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGeoPathPrivateBase::markDirty();
   }

@@ -22,6 +22,10 @@
     ],
     "ritual_take_QtVirtualKeyboard_GestureRecognizer": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QtVirtualKeyboard_GestureRecognizer": ["address"],
+    "ritual_ZN17QtVirtualKeyboard17GestureRecognizerC1EP7QObject": [
+      "address", "address"
     ]
   }
 }

@@ -76,8 +76,8 @@ class SequentialAnchorData(QtGraphicsAnchorLayout.AnchorData):
   __qt_class__ = 'QtGraphicsAnchorLayout::SequentialAnchorData'
 
   #  A C++ QtGraphicsAnchorLayout::SequentialAnchorData Python makes is of a
-  #  C++ class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtGraphicsAnchorLayout_SequentialAnchorData'
 
   #  Fallback Variables

@@ -45,6 +45,7 @@
     "ritual_take_QAbstractObjectRegistryRef": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstractObjectRegistryRef": ["address"],
     "ritual_own_ZN26QAbstractObjectRegistryRef5eventEP6QEvent": [
       "bool", "address", "address"
     ],

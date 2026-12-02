@@ -180,6 +180,7 @@
     "ritual_ZN10QSslSocket6d_funcEv": ["address", "address"],
     "ritual_ZNK10QSslSocket6d_funcEv": ["address", "address"],
     "ritual_take_QSslSocket": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSslSocket": ["address"],
     "ritual_own_ZN10QSslSocket6resumeEv": ["nothing", "address"],
     "ritual_own_ZN10QSslSocket19setSocketDescriptorExN15QAbstractSocket11SocketStateE6QFlagsIN13QIODeviceBase12OpenModeFlagEE": [
       "bool", "address", "long long", "int", "int"

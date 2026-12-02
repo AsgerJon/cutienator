@@ -30,6 +30,7 @@
     "ritual_take_QQuickWebEngineSingleton": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWebEngineSingleton": ["address"],
     "ritual_ZN24QQuickWebEngineSingletonC1Ev": ["address"]
   }
 }

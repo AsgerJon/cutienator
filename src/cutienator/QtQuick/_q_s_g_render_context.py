@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QObject, QSet
 from ..QtGui import QFont, QFontEngine
 from . import QSGRendererInterface
 
@@ -77,8 +77,8 @@ class QSGRenderContext(QObject):
   'initialized', 'invalidated', 'releaseCachedResourcesRequested',
   'textureFactoryDestroyed'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QSGRenderContext that Python can read
-  are attributes, 1 in all: 'm_staleGlyphCaches'; see the section
-  'NAMESPACE'.
+  are attributes, 2 in all: 'm_texturesToDelete', 'm_staleGlyphCaches'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -688,7 +688,7 @@ class QSGRenderContext(QObject):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QSGContext',)
 
-  #  A C++ QSGRenderContext Python makes is of a C++ class of ours, in which
+  #  A C++ QSGRenderContext Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSGRenderContext'
@@ -832,6 +832,7 @@ class QSGRenderContext(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_texturesToDelete = Field()
   m_staleGlyphCaches = Field()
 
   #  Virtual Variables
@@ -839,6 +840,22 @@ class QSGRenderContext(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texturesToDelete.GET
+  def _getM_texturesToDelete(self) -> QSet[QSGTexture]:
+    """
+    Reads Qt's data member 'QSet<QSGTexture *>
+    QSGRenderContext::m_texturesToDelete' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSGRenderContext. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QSGTexture *>
+    #      QSGRenderContext::m_texturesToDelete
+    address = self.uglySide.call(
+        'ritual_get_16QSGRenderContext18m_texturesToDelete',
+    )
+    from . import QSGTexture
+    return QSet[QSGTexture]._cuteInside(address, self)
 
   @m_staleGlyphCaches.GET
   def _getM_staleGlyphCaches(self) -> QList[QSGDistanceFieldGlyphCache]:
@@ -1016,6 +1033,25 @@ class QSGRenderContext(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texturesToDelete.SET
+  def _setM_texturesToDelete(self, value: QSet[QSGTexture]) -> None:
+    """
+    Writes Qt's data member 'QSet<QSGTexture *>
+    QSGRenderContext::m_texturesToDelete'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSGTexture
+    if isinstance(value, (list, tuple)):
+      value = QSet[QSGTexture](value)
+    if not isinstance(value, QSet[QSGTexture]):
+      raise TypeException('m_texturesToDelete', value, QSet[QSGTexture])
+    #  writes the data member QSet<QSGTexture *>
+    #      QSGRenderContext::m_texturesToDelete
+    self.uglySide.call(
+        'ritual_set_16QSGRenderContext18m_texturesToDelete',
+        self._valueOf(value),
+    )
 
   @m_staleGlyphCaches.SET
   def _setM_staleGlyphCaches(
@@ -1586,3 +1622,16 @@ class QSGRenderContext(QObject):
         'ritual_ZN16QSGRenderContext23textureFactoryDestroyedEP7QObject',
         self._addressOf(o, 'QObject'),
     )
+
+
+#  Qt's 'QSet<QSGRenderContext *>': the set of QSGRenderContext, which
+#  'QSet[QSGRenderContext]' gives. It is made here, so that there is one as
+#  soon as there can be a QSGRenderContext.
+QSet.createKind(
+    QSGRenderContext, 'address',
+    make='ritual_qset_make_QSGRenderContext_ptr',
+    add='ritual_qset_add_QSGRenderContext_ptr',
+    size='ritual_qset_size_QSGRenderContext_ptr',
+    at='ritual_qset_at_QSGRenderContext_ptr',
+    drop='ritual_qset_drop_QSGRenderContext_ptr',
+)

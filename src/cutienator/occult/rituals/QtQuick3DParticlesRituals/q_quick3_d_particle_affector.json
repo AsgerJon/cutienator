@@ -90,6 +90,7 @@
     "ritual_take_QQuick3DParticleAffector": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DParticleAffector": ["address"],
     "ritual_own_ZN24QQuick3DParticleAffector17componentCompleteEv": [
       "nothing", "address"
     ],

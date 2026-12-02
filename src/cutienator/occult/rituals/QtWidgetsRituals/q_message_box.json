@@ -193,6 +193,7 @@
     "ritual_ZN11QMessageBox6d_funcEv": ["address", "address"],
     "ritual_ZNK11QMessageBox6d_funcEv": ["address", "address"],
     "ritual_take_QMessageBox": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QMessageBox": ["address"],
     "ritual_own_ZN11QMessageBox5eventEP6QEvent": [
       "bool", "address", "address"
     ],

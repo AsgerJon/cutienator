@@ -458,6 +458,146 @@ inline QRect QQuickCanvasItem::tiledRect(const QRectF &window, const QSize &tile
 
     return QRect(h1 * tw, v1 * th, htiles * tw, vtiles * th);
 }
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 1003, as _ZN16QQuickCanvasItem9loadImageERK4QUrl6QSizeF
+inline void QQuickCanvasItem::loadImage(const QUrl& url, QSizeF sourceSize)
+{
+    Q_D(QQuickCanvasItem);
+    QUrl fullPathUrl = d->baseUrl.resolved(url);
+    if (!d->pixmaps.contains(fullPathUrl)) {
+        QQuickPixmap* pix = new QQuickPixmap();
+        QQmlRefPointer<QQuickCanvasPixmap> canvasPix;
+        canvasPix.adopt(new QQuickCanvasPixmap(pix));
+        d->pixmaps.insert(fullPathUrl, canvasPix);
+
+        pix->load(qmlEngine(this)
+                , fullPathUrl
+                , QRect()
+                , sourceSize.toSize()
+                , QQuickPixmap::Cache | QQuickPixmap::Asynchronous);
+        if (pix->isLoading())
+            pix->connectFinished(this, SIGNAL(imageLoaded()));
+    }
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 47, as _ZN18QQuickCanvasPixmapC1EP12QQuickPixmap
+inline QQuickCanvasPixmap::QQuickCanvasPixmap(QQuickPixmap *pixmap)
+    : m_pixmap(pixmap)
+{
+
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 266, as _ZN16QQuickCanvasItemD1Ev
+inline QQuickCanvasItem::~QQuickCanvasItem()
+{
+    Q_D(QQuickCanvasItem);
+    delete d->context;
+    if (d->textureProvider)
+        QQuickWindowQObjectCleanupJob::schedule(window(), d->textureProvider);
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 280, as _ZNK16QQuickCanvasItem11isAvailableEv
+inline bool QQuickCanvasItem::isAvailable() const
+{
+    return d_func()->available;
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 300, as _ZNK16QQuickCanvasItem11contextTypeEv
+inline QString QQuickCanvasItem::contextType() const
+{
+    return d_func()->contextType;
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 334, as _ZNK16QQuickCanvasItem7contextEv
+inline QJSValue QQuickCanvasItem::context() const
+{
+    Q_D(const QQuickCanvasItem);
+    return d->context ? QJSValuePrivate::fromReturnedValue(d->context->v4value()) : QJSValue();
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 354, as _ZNK16QQuickCanvasItem10canvasSizeEv
+inline QSizeF QQuickCanvasItem::canvasSize() const
+{
+    Q_D(const QQuickCanvasItem);
+    return d->canvasSize;
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 390, as _ZNK16QQuickCanvasItem8tileSizeEv
+inline QSize QQuickCanvasItem::tileSize() const
+{
+    Q_D(const QQuickCanvasItem);
+    return d->tileSize;
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 460, as _ZNK16QQuickCanvasItem12renderTargetEv
+inline QQuickCanvasItem::RenderTarget QQuickCanvasItem::renderTarget() const
+{
+    Q_D(const QQuickCanvasItem);
+    return d->renderTarget;
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 503, as _ZNK16QQuickCanvasItem14renderStrategyEv
+inline QQuickCanvasItem::RenderStrategy QQuickCanvasItem::renderStrategy() const
+{
+    return d_func()->renderStrategy;
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 521, as _ZNK16QQuickCanvasItem10rawContextEv
+inline QQuickCanvasContext* QQuickCanvasItem::rawContext() const
+{
+    return d_func()->context;
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 956, as _ZNK16QQuickCanvasItem4saveERK7QStringRK6QSizeF
+inline bool QQuickCanvasItem::save(const QString &filename, const QSizeF &imageSize) const
+{
+    Q_D(const QQuickCanvasItem);
+    QString localFile = filename;
+    if (QDir::isRelativePath(filename)) {
+        QUrl url;
+        url.setPath(filename); // `filename` may contain # or % characters
+        localFile = d->baseUrl.resolved(url).toLocalFile();
+    }
+    return toImage(QRectF(QPointF(0, 0), imageSize)).save(localFile);
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 968, as _ZN16QQuickCanvasItem12loadedPixmapERK4QUrl6QSizeF
+inline QQmlRefPointer<QQuickCanvasPixmap> QQuickCanvasItem::loadedPixmap(const QUrl& url, QSizeF sourceSize)
+{
+    Q_D(QQuickCanvasItem);
+    QUrl fullPathUrl = d->baseUrl.resolved(url);
+    if (!d->pixmaps.contains(fullPathUrl)) {
+        loadImage(url, sourceSize);
+    }
+    return d->pixmaps.value(fullPathUrl);
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 1073, as _ZNK16QQuickCanvasItem13isImageLoadedERK4QUrl
+inline bool QQuickCanvasItem::isImageLoaded(const QUrl& url) const
+{
+    Q_D(const QQuickCanvasItem);
+    QUrl fullPathUrl = d->baseUrl.resolved(url);
+    return d->pixmaps.contains(fullPathUrl)
+        && d->pixmaps.value(fullPathUrl)->pixmap()->isReady();
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 1060, as _ZNK16QQuickCanvasItem14isImageLoadingERK4QUrl
+inline bool QQuickCanvasItem::isImageLoading(const QUrl& url) const
+{
+    Q_D(const QQuickCanvasItem);
+    QUrl fullPathUrl = d->baseUrl.resolved(url);
+    return d->pixmaps.contains(fullPathUrl)
+        && d->pixmaps.value(fullPathUrl)->pixmap()->isLoading();
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 1046, as _ZNK16QQuickCanvasItem12isImageErrorERK4QUrl
+inline bool QQuickCanvasItem::isImageError(const QUrl& url) const
+{
+    Q_D(const QQuickCanvasItem);
+    QUrl fullPathUrl = d->baseUrl.resolved(url);
+    return d->pixmaps.contains(fullPathUrl)
+        && d->pixmaps.value(fullPathUrl)->pixmap()->isError();
+}
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QQuickCanvasItem may call these functions of it.
@@ -1284,6 +1424,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QQuickCanvasItem::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QQuickCanvasItem::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QQuickCanvasItem::metaObject() const
@@ -2008,6 +2191,13 @@ bool ritual_take_QQuickCanvasItem(
     const char *key,
     void *call) {
   return static_cast<CuteQQuickCanvasItem *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QQuickCanvasItem, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQuickCanvasItem() {
+  return &QQuickCanvasItem::staticMetaObject;
 }
 
 //  bool QQuickCanvasItem::isTextureProvider() const

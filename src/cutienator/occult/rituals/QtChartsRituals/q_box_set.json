@@ -45,6 +45,7 @@
     "ritual_ZN7QBoxSet12valueChangedEi": ["nothing", "address", "int"],
     "ritual_ZN7QBoxSet7clearedEv": ["nothing", "address"],
     "ritual_take_QBoxSet": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QBoxSet": ["address"],
     "ritual_list_make_QBoxSet_ptr": ["address"],
     "ritual_list_add_QBoxSet_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QBoxSet_ptr": ["long long", "address"],

@@ -79,6 +79,9 @@
     ],
     "ritual_set_36QDeclarativePolygonMapItemPrivateCPU13m_painterPath": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN36QDeclarativePolygonMapItemPrivateCPUC1ER26QDeclarativePolygonMapItem": [
+      "address", "address"
     ]
   }
 }

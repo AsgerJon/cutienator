@@ -148,6 +148,7 @@
       "bool", "address", "address"
     ],
     "ritual_take_QQuickTextControl": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickTextControl": ["address"],
     "ritual_own_ZNK17QQuickTextControl7hitTestERK7QPointFN2Qt15HitTestAccuracyE": [
       "int", "address", "address", "int"
     ],

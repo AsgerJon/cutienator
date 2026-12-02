@@ -42,6 +42,7 @@
     "ritual_ZN8QSGLayer15updateRequestedEv": ["nothing", "address"],
     "ritual_ZN8QSGLayer24scheduledUpdateCompletedEv": ["nothing", "address"],
     "ritual_ZN8QSGLayerC1ER17QSGTexturePrivate": ["address", "address"],
-    "ritual_take_QSGLayer": ["bool", "address", "chars", "address"]
+    "ritual_take_QSGLayer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSGLayer": ["address"]
   }
 }

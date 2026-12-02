@@ -116,6 +116,7 @@
     "ritual_take_QDeclarativeGeoMapItemBase": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeGeoMapItemBase": ["address"],
     "ritual_own_ZN26QDeclarativeGeoMapItemBase6setMapEP18QDeclarativeGeoMapP7QGeoMap": [
       "nothing", "address", "address", "address"
     ],

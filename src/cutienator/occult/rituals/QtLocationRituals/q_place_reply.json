@@ -33,6 +33,7 @@
       "nothing", "address", "int", "text"
     ],
     "ritual_take_QPlaceReply": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPlaceReply": ["address"],
     "ritual_own_ZNK11QPlaceReply4typeEv": ["int", "address"],
     "ritual_own_ZN11QPlaceReply5abortEv": ["nothing", "address"],
     "ritual_get_11QPlaceReply5d_ptr": ["address", "address"],

@@ -16,6 +16,7 @@
       "nothing", "address", "int"
     ],
     "ritual_ZNK4Line11orientationEv": ["int", "address"],
-    "ritual_take_Line": ["bool", "address", "chars", "address"]
+    "ritual_take_Line": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Line": ["address"]
   }
 }

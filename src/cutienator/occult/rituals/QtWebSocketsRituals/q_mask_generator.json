@@ -9,6 +9,7 @@
     "ritual_ZN14QMaskGeneratorD1Ev": ["nothing", "address"],
     "ritual_ZN14QMaskGenerator4seedEv": ["bool", "address"],
     "ritual_ZN14QMaskGenerator8nextMaskEv": ["unsigned int", "address"],
-    "ritual_take_QMaskGenerator": ["bool", "address", "chars", "address"]
+    "ritual_take_QMaskGenerator": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QMaskGenerator": ["address"]
   }
 }

@@ -88,6 +88,7 @@
     "ritual_take_QOpcUaHistoryReadResponseImpl": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QOpcUaHistoryReadResponseImpl": ["address"],
     "ritual_get_29QOpcUaHistoryReadResponseImpl7m_state": [
       "unsigned int", "address"
     ],

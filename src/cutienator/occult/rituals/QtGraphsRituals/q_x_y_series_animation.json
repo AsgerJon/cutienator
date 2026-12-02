@@ -32,6 +32,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QXYSeriesAnimation": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QXYSeriesAnimation": ["address"],
     "ritual_get_18QXYSeriesAnimation23m_currentTransitionType": [
       "int", "address"
     ],

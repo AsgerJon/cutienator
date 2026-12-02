@@ -58,6 +58,7 @@ __all__ = (
     'QModbusRtuSerialClient',
     'QModbusTcpClient',
     'QModbusTcpServer',
+    'Coil',
     'Diagnostics',
     'EncapsulatedInterfaceTransport',
     'QtCanBus',
@@ -108,6 +109,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_modbus_rtu_serial_client import QModbusRtuSerialClient
   from ._q_modbus_tcp_client import QModbusTcpClient
   from ._q_modbus_tcp_server import QModbusTcpServer
+  from ._top_enums import Coil
   from . import Diagnostics
   from . import EncapsulatedInterfaceTransport
   from . import QtCanBus
@@ -157,6 +159,7 @@ else:
       'QModbusRtuSerialClient': '_q_modbus_rtu_serial_client',
       'QModbusTcpClient': '_q_modbus_tcp_client',
       'QModbusTcpServer': '_q_modbus_tcp_server',
+      'Coil': '_top_enums',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('Diagnostics', 'EncapsulatedInterfaceTransport', 'QtCanBus',)
@@ -165,7 +168,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtSerialBus import QModbusTcpServer'. Python calls
+    as by 'from cutienator.QtSerialBus import Coil'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

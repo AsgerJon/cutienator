@@ -357,9 +357,9 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
       'dataChanged', 'incrementalChanged',
   )
 
-  #  A C++ QDeclarativeSearchResultModel Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QDeclarativeSearchResultModel Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDeclarativeSearchResultModel'
 
   #  Fallback Variables
@@ -796,9 +796,10 @@ class QDeclarativeSearchResultModel(QDeclarativeSearchModelBase):
     """
     #  QHash<int, QByteArray> QDeclarativeSearchResultModel::roleNames()
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK29QDeclarativeSearchResultModel9roleNamesEv',
-    )
+    ritual = 'ritual_ZNK29QDeclarativeSearchResultModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK29QDeclarativeSearchResultModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 

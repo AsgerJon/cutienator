@@ -261,6 +261,7 @@
     "ritual_take_QSortFilterProxyModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSortFilterProxyModel": ["address"],
     "ritual_own_ZN21QSortFilterProxyModel14setSourceModelEP18QAbstractItemModel": [
       "nothing", "address", "address"
     ],
@@ -362,6 +363,15 @@
     ],
     "ritual_drop_QSortFilterProxyModel__QBindable_bool": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK21QSortFilterProxyModel8mimeDataERK5QListI11QModelIndexE": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZNK21QSortFilterProxyModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE": [
+      "address", "address", "address", "int", "address", "int", "int"
+    ],
+    "ritual_own_ZNK21QSortFilterProxyModel9mimeTypesEv": [
+      "address", "address"
     ]
   }
 }

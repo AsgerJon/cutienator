@@ -83,6 +83,7 @@
     ],
     "ritual_take_QNearFieldTargetPrivateImpl": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QNearFieldTargetPrivateImpl": ["address"]
   }
 }

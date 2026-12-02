@@ -38,6 +38,7 @@
     "ritual_take_qdesigner_internal_PlainTextEditorDialog": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_PlainTextEditorDialog": ["address"],
     "ritual_get_18qdesigner_internal21PlainTextEditorDialog8m_editor": [
       "address", "address"
     ],

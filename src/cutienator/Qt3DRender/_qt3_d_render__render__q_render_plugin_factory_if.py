@@ -142,20 +142,25 @@ class QRenderPluginFactoryIf(QObject):
   __qt_class__ = 'Qt3DRender::Render::QRenderPluginFactoryIf'
 
   #  A C++ Qt3DRender::Render::QRenderPluginFactoryIf Python makes is of a
-  #  C++ class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_Render_QRenderPluginFactoryIf'
 
   #  The functions Qt calls itself that
-  #  Qt3DRender::Render::QRenderPluginFactoryIf is the first to declare and
-  #  that cannot be handed to Python yet, each as Qt declares it. A class of
-  #  a program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  Qt3DRender::Render::QRenderPluginFactoryIf is the first to declare. A
+  #  class of a program built on it can write one anew, and Qt then calls
+  #  that. For each name: the key C++ knows the function by, what it gives,
+  #  and what it takes.
+  __virtual_functions__ = {
       'create': (
-          'QRenderPlugin '
-          '*Qt3DRender::Render::QRenderPluginFactoryIf::create(const '
-          'QString &, const QStringList &)',
+          ('_ZN10Qt3DRender6Render22QRenderPluginFactoryIf6createERK7QStrin'
+           'gRK5QListIS2_E',
+           ('address', 'address',
+            'Qt3DRender:Qt3DRender.Render.QRenderPlugin'),
+           (
+               ('address', 'text', ''),
+               ('address', 'list', 'QList|text'),
+           )),
       ),
   }
 
@@ -292,9 +297,12 @@ class QRenderPluginFactoryIf(QObject):
     #  QRenderPlugin
     #      *Qt3DRender::Render::QRenderPluginFactoryIf::create(const QString
     #      &key, const QStringList &paramList)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN10Qt3DRender6Render22QRenderPluginFactoryIf6createERK7QSt'
-        'ringRK5QListIS2_E',
-        key, self._valueOf(paramList),
-    )
+        'ringRK5QListIS2_E')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN10Qt3DRender6Render22QRenderPluginFactoryIf6createE'
+          'RK7QStringRK5QListIS2_E')
+    address = self.uglySide.call(ritual, key, self._valueOf(paramList))
     return Qt3DRender.Render.QRenderPlugin._cuteAt(address)

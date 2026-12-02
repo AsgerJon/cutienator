@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QSSGShaderGeneratorStage, QSSGShaderGeneratorStageFlags
 from . import QSSGRenderShaderMetadata
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,24 +50,16 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGShaderResourceMergeContext that has a ritual and
-  that Python can call so far, 3 names in all: 'registerSampler',
-  'registerImage', 'registerUniformMember'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's
-  QSSGShaderResourceMergeContext that Python can read are attributes, 3 in
-  all: 'm_nextFreeResourceBinding', 'm_nextFreeImageBinding', 'viewCount';
-  see the section 'NAMESPACE'.
+  that Python can call so far, 5 names in all: 'registerInput',
+  'registerOutput', 'registerSampler', 'registerImage',
+  'registerUniformMember'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QSSGShaderResourceMergeContext that
+  Python can read are attributes, 3 in all: 'm_nextFreeResourceBinding',
+  'm_nextFreeImageBinding', 'viewCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void
-    QSSGShaderResourceMergeContext::registerInput(QSSGShaderGeneratorStage
-    stage, const QByteArray &type, const QByteArray &name, bool flat)': names
-    the enum 'QSSGShaderGeneratorStage', whose class cannot be named here.
-  - Qt's 'void
-    QSSGShaderResourceMergeContext::registerOutput(QSSGShaderGeneratorStage
-    stage, const QByteArray &type, const QByteArray &name, bool flat)': names
-    the enum 'QSSGShaderGeneratorStage', whose class cannot be named here.
   - Qt's 'QSSGShaderResourceMergeContext::~QSSGShaderResourceMergeContext()':
     the destructor: Python removes its C++ QSSGShaderResourceMergeContext by
     it, and has no other use for it.
@@ -90,9 +83,8 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGShaderResourceMergeContext back gives a copy the
     ritual made for Python, in a new cute QSSGShaderResourceMergeContext.
   - Each name of Qt's QSSGShaderResourceMergeContext that has no cute
-    function yet, 'rearrangeResources', 'registerInput', 'registerOutput',
-    'setAdditionalBufferAmount', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, 'rearrangeResources', 'setAdditionalBufferAmount', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QSSGShaderResourceMergeContext, each a
@@ -672,8 +664,8 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     No function of Qt's QSSGShaderResourceMergeContext::InOutVar yet. It can
     be made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QSSGShaderResourceMergeContext::InOutVar that Python can read are
-    attributes, 5 in all: 'type', 'name', 'location', 'output', 'flat'; see
-    the section 'NAMESPACE'.
+    attributes, 7 in all: 'stageOutputFrom', 'stagesInputIn', 'type', 'name',
+    'location', 'output', 'flat'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -682,12 +674,6 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QSSGShaderResourceMergeContext::InOutVar by it, and has no other use
       for it.
-    - Qt's 'reads the data member QSSGShaderGeneratorStageFlags
-      QSSGShaderResourceMergeContext::InOutVar::stageOutputFrom': gives the
-      enum 'QSSGShaderGeneratorStage', whose class cannot be named here.
-    - Qt's 'reads the data member QSSGShaderGeneratorStageFlags
-      QSSGShaderResourceMergeContext::InOutVar::stagesInputIn': gives the
-      enum 'QSSGShaderGeneratorStage', whose class cannot be named here.
 
     What to expect
     --------------
@@ -734,6 +720,8 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     #  member itself, so a change made through it changes this object, as in
     #  C++. One that cannot be changed has no function writing it, and
     #  writing it is refused.
+    stageOutputFrom = Field()
+    stagesInputIn = Field()
     type = Field()
     name = Field()
     location = Field()
@@ -745,6 +733,32 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @stageOutputFrom.GET
+    def _getStageOutputFrom(self) -> QSSGShaderGeneratorStageFlags:
+      """
+      Reads Qt's data member 'QSSGShaderGeneratorStageFlags
+      QSSGShaderResourceMergeContext::InOutVar::stageOutputFrom'.
+      """
+      #  reads the data member QSSGShaderGeneratorStageFlags
+      #      QSSGShaderResourceMergeContext::InOutVar::stageOutputFrom
+      return QSSGShaderGeneratorStageFlags(self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext8InOutVar15stageOutpu'
+          'tFrom',
+      ))
+
+    @stagesInputIn.GET
+    def _getStagesInputIn(self) -> QSSGShaderGeneratorStageFlags:
+      """
+      Reads Qt's data member 'QSSGShaderGeneratorStageFlags
+      QSSGShaderResourceMergeContext::InOutVar::stagesInputIn'.
+      """
+      #  reads the data member QSSGShaderGeneratorStageFlags
+      #      QSSGShaderResourceMergeContext::InOutVar::stagesInputIn
+      return QSSGShaderGeneratorStageFlags(self.uglySide.call(
+          'ritual_get_30QSSGShaderResourceMergeContext8InOutVar13stagesInpu'
+          'tIn',
+      ))
 
     @type.GET
     def _getType(self) -> QByteArray:
@@ -819,6 +833,48 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @stageOutputFrom.SET
+    def _setStageOutputFrom(
+        self,
+        value: QSSGShaderGeneratorStageFlags,
+    ) -> None:
+      """
+      Writes Qt's data member 'QSSGShaderGeneratorStageFlags
+      QSSGShaderResourceMergeContext::InOutVar::stageOutputFrom'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGShaderGeneratorStageFlags):
+        raise TypeException(
+            'stageOutputFrom', value, QSSGShaderGeneratorStageFlags)
+      #  writes the data member QSSGShaderGeneratorStageFlags
+      #      QSSGShaderResourceMergeContext::InOutVar::stageOutputFrom
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext8InOutVar15stageOutpu'
+          'tFrom',
+          value.value,
+      )
+
+    @stagesInputIn.SET
+    def _setStagesInputIn(
+        self,
+        value: QSSGShaderGeneratorStageFlags,
+    ) -> None:
+      """
+      Writes Qt's data member 'QSSGShaderGeneratorStageFlags
+      QSSGShaderResourceMergeContext::InOutVar::stagesInputIn'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGShaderGeneratorStageFlags):
+        raise TypeException(
+            'stagesInputIn', value, QSSGShaderGeneratorStageFlags)
+      #  writes the data member QSSGShaderGeneratorStageFlags
+      #      QSSGShaderResourceMergeContext::InOutVar::stagesInputIn
+      self.uglySide.call(
+          'ritual_set_30QSSGShaderResourceMergeContext8InOutVar13stagesInpu'
+          'tIn',
+          value.value,
+      )
 
     @type.SET
     def _setType(self, value: QByteArray) -> None:
@@ -1529,6 +1585,92 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QSSGShaderGeneratorStage, QByteArray, QByteArray)
+  @overload(QSSGShaderGeneratorStage, QByteArray, QByteArray, bool)
+  def registerInput(
+      self,
+      stage: QSSGShaderGeneratorStage,
+      type: QByteArray,
+      name: QByteArray,
+      flat: bool = False,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSSGShaderResourceMergeContext::registerInput(QSSGShaderGeneratorStage
+    stage, const QByteArray &type, const QByteArray &name, bool flat)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderresourcemergecontext.html#registerInput
+
+    Parameters
+    ----------
+
+    stage : QSSGShaderGeneratorStage
+      Passed on as its number.
+
+    type : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    name : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    flat : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  void QSSGShaderResourceMergeContext::registerInput(
+    #      QSSGShaderGeneratorStage stage, const QByteArray &type, const
+    #      QByteArray &name, bool flat)
+    self.uglySide.call(
+        'ritual_ZN30QSSGShaderResourceMergeContext13registerInputE24QSSGSha'
+        'derGeneratorStageRK10QByteArrayS3_b',
+        stage.value, self._valueOf(type), self._valueOf(name), flat,
+    )
+
+  @overload(QSSGShaderGeneratorStage, QByteArray, QByteArray)
+  @overload(QSSGShaderGeneratorStage, QByteArray, QByteArray, bool)
+  def registerOutput(
+      self,
+      stage: QSSGShaderGeneratorStage,
+      type: QByteArray,
+      name: QByteArray,
+      flat: bool = False,
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QSSGShaderResourceMergeContext::registerOutput(QSSGShaderGeneratorStage
+    stage, const QByteArray &type, const QByteArray &name, bool flat)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderresourcemergecontext.html#registerOutput
+
+    Parameters
+    ----------
+
+    stage : QSSGShaderGeneratorStage
+      Passed on as its number.
+
+    type : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    name : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    flat : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  void QSSGShaderResourceMergeContext::registerOutput(
+    #      QSSGShaderGeneratorStage stage, const QByteArray &type, const
+    #      QByteArray &name, bool flat)
+    self.uglySide.call(
+        'ritual_ZN30QSSGShaderResourceMergeContext14registerOutputE24QSSGSh'
+        'aderGeneratorStageRK10QByteArrayS3_b',
+        stage.value, self._valueOf(type), self._valueOf(name), flat,
+    )
+
   @overload(QByteArray, QByteArray)
   @overload(
       QByteArray, QByteArray, QSSGRenderShaderMetadata.Uniform.Condition,
@@ -1733,38 +1875,6 @@ class QSSGShaderResourceMergeContext(CuteMixin, metaclass=MetaCute):
         "'QSSGShaderResourceMergeContext::s_additionalBuffers', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")
-
-  @staticmethod
-  def registerInput(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSSGShaderResourceMergeContext::registerInput(QSSGShaderGeneratorStage
-    stage, const QByteArray &type, const QByteArray &name, bool flat)': names
-    the enum 'QSSGShaderGeneratorStage', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGShaderResourceMergeContext.registerInput' has no cute "
-        "function yet. Qt's 'void "
-        "QSSGShaderResourceMergeContext::registerInput(QSSGShaderGeneratorSt"
-        "age stage, const QByteArray &type, const QByteArray &name, bool "
-        "flat)': names the enum 'QSSGShaderGeneratorStage', whose class "
-        "cannot be named here.")
-
-  @staticmethod
-  def registerOutput(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QSSGShaderResourceMergeContext::registerOutput(QSSGShaderGeneratorStage
-    stage, const QByteArray &type, const QByteArray &name, bool flat)': names
-    the enum 'QSSGShaderGeneratorStage', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGShaderResourceMergeContext.registerOutput' has no cute "
-        "function yet. Qt's 'void "
-        "QSSGShaderResourceMergeContext::registerOutput(QSSGShaderGeneratorS"
-        "tage stage, const QByteArray &type, const QByteArray &name, bool "
-        "flat)': names the enum 'QSSGShaderGeneratorStage', whose class "
-        "cannot be named here.")
 
   @staticmethod
   def setAdditionalBufferAmount(*__, **_) -> Never:

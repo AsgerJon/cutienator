@@ -20,6 +20,7 @@ from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -47,8 +48,8 @@ class QQuickStyledText(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuickStyledText::QQuickStyledText(const QString &string,
     QTextLayout &layout, QList<QQuickStyledTextImgTag *> &imgTags, const QUrl
     &baseUrl, QQmlContext *context, bool preloadImages, bool
-    *fontSizeModified)': names 'QList<QQuickStyledTextImgTag *>', which has
-    no cute class yet.
+    *fontSizeModified)': takes a number, text or list to change, which a
+    constructor cannot give back.
   - Qt's 'QQuickStyledText::~QQuickStyledText()': the destructor: Python
     removes its C++ QQuickStyledText by it, and has no other use for it.
   - Qt's 'writes the data member QQuickStyledTextPrivate *

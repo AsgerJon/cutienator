@@ -363,6 +363,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_take_QQuickGraphsBars": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickGraphsBars": ["address"],
     "ritual_own_ZN16QQuickGraphsBars14clearSelectionEv": [
       "nothing", "address"
     ],

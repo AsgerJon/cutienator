@@ -248,8 +248,8 @@ class QSortFilterProxyModel(QAbstractProxyModel):
       'recursiveFilteringEnabledChanged', 'autoAcceptChildRowsChanged',
   )
 
-  #  A C++ QSortFilterProxyModel Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QSortFilterProxyModel Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSortFilterProxyModel'
 
@@ -1108,10 +1108,13 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     """
     #  QMimeData *QSortFilterProxyModel::mimeData(const QModelIndexList
     #      &indexes) const
-    address = self.uglySide.call(
-        'ritual_ZNK21QSortFilterProxyModel8mimeDataERK5QListI11QModelIndexE',
-        self._valueOf(indexes),
-    )
+    ritual = (
+        'ritual_ZNK21QSortFilterProxyModel8mimeDataERK5QListI11QModelIndexE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK21QSortFilterProxyModel8mimeDataERK5QListI11QModel'
+          'IndexE')
+    address = self.uglySide.call(ritual, self._valueOf(indexes))
     from . import QMimeData
     return QMimeData._cuteAt(address)
 
@@ -1248,9 +1251,15 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     #  QModelIndexList QSortFilterProxyModel::match(const QModelIndex &start,
     #      int role, const QVariant &value, int hits, Qt::MatchFlags flags)
     #      const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK21QSortFilterProxyModel5matchERK11QModelIndexiRK8QVarian'
-        'ti6QFlagsIN2Qt9MatchFlagEE',
+        'ti6QFlagsIN2Qt9MatchFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK21QSortFilterProxyModel5matchERK11QModelIndexiRK8Q'
+          'Varianti6QFlagsIN2Qt9MatchFlagEE')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(start), role, self._valueOf(value), hits, flags.value,
     )
     from . import QModelIndex
@@ -1299,9 +1308,10 @@ class QSortFilterProxyModel(QAbstractProxyModel):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QSortFilterProxyModel::mimeTypes() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QSortFilterProxyModel9mimeTypesEv',
-    )
+    ritual = 'ritual_ZNK21QSortFilterProxyModel9mimeTypesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK21QSortFilterProxyModel9mimeTypesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   def supportedDropActions(self) -> Qt.DropActions:

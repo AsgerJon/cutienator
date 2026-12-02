@@ -26,6 +26,7 @@
     "ritual_take_QQuickTableViewTapHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickTableViewTapHandler": ["address"],
     "ritual_own_ZN25QQuickTableViewTapHandler15wantsEventPointEPK13QPointerEventRK11QEventPoint": [
       "bool", "address", "address", "address"
     ]

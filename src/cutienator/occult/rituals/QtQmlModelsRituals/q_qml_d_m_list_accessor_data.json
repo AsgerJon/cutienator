@@ -31,6 +31,7 @@
     "ritual_take_QQmlDMListAccessorData": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlDMListAccessorData": ["address"],
     "ritual_own_ZN22QQmlDMListAccessorData8setValueERK7QStringRK8QVariant": [
       "nothing", "address", "text", "address"
     ],

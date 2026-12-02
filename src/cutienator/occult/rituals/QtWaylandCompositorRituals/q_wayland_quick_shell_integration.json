@@ -23,6 +23,7 @@
     "ritual_ZN29QWaylandQuickShellIntegrationD1Ev": ["nothing", "address"],
     "ritual_take_QWaylandQuickShellIntegration": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QWaylandQuickShellIntegration": ["address"]
   }
 }

@@ -80,3 +80,51 @@ void ritual_set_10QQuickPath14AttributePoint11origpercent(
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+
+//  QList<QQuickPath::AttributePoint>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickPath::AttributePoint> *ritual_list_make_QQuickPath__AttributePoint() {
+  return new QList<QQuickPath::AttributePoint>();
+}
+
+//  void QList<QQuickPath::AttributePoint>::append(const
+//      QQuickPath::AttributePoint &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickPath__AttributePoint(
+    QList<QQuickPath::AttributePoint> *self,
+    const QQuickPath::AttributePoint *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickPath::AttributePoint>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickPath__AttributePoint(
+    const QList<QQuickPath::AttributePoint> *self) {
+  return self->size();
+}
+
+//  const QQuickPath::AttributePoint
+//      &QList<QQuickPath::AttributePoint>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickPath::AttributePoint *ritual_list_at_QQuickPath__AttributePoint(
+    const QList<QQuickPath::AttributePoint> *self,
+    long long index) {
+  return new QQuickPath::AttributePoint(self->at(index));
+}
+
+//  QList<QQuickPath::AttributePoint>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickPath__AttributePoint(
+    QList<QQuickPath::AttributePoint> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

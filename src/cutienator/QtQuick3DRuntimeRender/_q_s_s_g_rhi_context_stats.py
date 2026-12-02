@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -61,8 +62,9 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
   'totalVertexCountForPass', 'start', 'stop', 'beginRenderPass',
   'endRenderPass', 'printRenderPass', 'cleanupLayerInfo'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGRhiContextStats that Python can read are attributes, 3 in all:
-  'globalInfo', 'rhiCtx', 'layerKey'; see the section 'NAMESPACE'.
+  QSSGRhiContextStats that Python can read are attributes, 4 in all:
+  'globalInfo', 'rhiCtx', 'layerKey', 'dynamicDataSources'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -1453,6 +1455,7 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
   globalInfo = Field()
   rhiCtx = Field()
   layerKey = Field()
+  dynamicDataSources = Field()
 
   #  Virtual Variables
 
@@ -1493,6 +1496,22 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_19QSSGRhiContextStats8layerKey')
     from . import QSSGRenderLayer
     return QSSGRenderLayer._cuteAt(address)
+
+  @dynamicDataSources.GET
+  def _getDynamicDataSources(self) -> QSet[QSSGRenderLayer]:
+    """
+    Reads Qt's data member 'QSet<QSSGRenderLayer *>
+    QSSGRhiContextStats::dynamicDataSources' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGRhiContextStats. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QSSGRenderLayer *>
+    #      QSSGRhiContextStats::dynamicDataSources
+    address = self.uglySide.call(
+        'ritual_get_19QSSGRhiContextStats18dynamicDataSources',
+    )
+    from . import QSSGRenderLayer
+    return QSet[QSSGRenderLayer]._cuteInside(address, self)
 
   def isEnabled(self) -> bool:
     """
@@ -1549,6 +1568,25 @@ class QSSGRhiContextStats(CuteMixin, metaclass=MetaCute):
     #  writes the data member QSSGRenderLayer * QSSGRhiContextStats::layerKey
     self.uglySide.call(
         'ritual_set_19QSSGRhiContextStats8layerKey', self._addressOf(value),
+    )
+
+  @dynamicDataSources.SET
+  def _setDynamicDataSources(self, value: QSet[QSSGRenderLayer]) -> None:
+    """
+    Writes Qt's data member 'QSet<QSSGRenderLayer *>
+    QSSGRhiContextStats::dynamicDataSources'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderLayer
+    if isinstance(value, (list, tuple)):
+      value = QSet[QSSGRenderLayer](value)
+    if not isinstance(value, QSet[QSSGRenderLayer]):
+      raise TypeException('dynamicDataSources', value, QSet[QSSGRenderLayer])
+    #  writes the data member QSet<QSSGRenderLayer *>
+    #      QSSGRhiContextStats::dynamicDataSources
+    self.uglySide.call(
+        'ritual_set_19QSSGRhiContextStats18dynamicDataSources',
+        self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -39,6 +39,7 @@
     "ritual_take_QSGRhiAtlasTexture_TextureBase": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGRhiAtlasTexture_TextureBase": ["address"],
     "ritual_own_ZNK18QSGRhiAtlasTexture11TextureBase13comparisonKeyEv": [
       "long long", "address"
     ],

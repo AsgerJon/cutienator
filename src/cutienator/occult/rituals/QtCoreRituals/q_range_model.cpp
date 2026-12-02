@@ -43,72 +43,90 @@ typedef const QVariant * (*CuteQRangeModelCall3)(const void *, const QModelIndex
 typedef bool (*CuteQRangeModelCall4)(const void *, const QModelIndex *, const QVariant *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQRangeModelCall5)(const void *, const QModelIndex *, int *);
+typedef const QMap<int, QVariant> * (*CuteQRangeModelCall5)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQRangeModelCall6)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQRangeModelCall6)(const void *, const QModelIndex *, const QMap<int, QVariant> *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQRangeModelCall7)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQRangeModelCall7)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QModelIndex * (*CuteQRangeModelCall8)(const void *, const QModelIndex *, int *);
+typedef const QHash<int, QByteArray> * (*CuteQRangeModelCall8)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQRangeModelCall9)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQRangeModelCall9)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQRangeModelCall10)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
+typedef void (*CuteQRangeModelCall10)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQRangeModelCall11)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
+typedef const QModelIndex * (*CuteQRangeModelCall11)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQRangeModelCall12)(const void *, int, int, int *);
+typedef bool (*CuteQRangeModelCall12)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QSize * (*CuteQRangeModelCall13)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQRangeModelCall13)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef int (*CuteQRangeModelCall14)(const void *, int *);
+typedef void * (*CuteQRangeModelCall14)(const void *, const QList<QModelIndex> *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef int (*CuteQRangeModelCall15)(const void *, int *);
+typedef const QList<QString> * (*CuteQRangeModelCall15)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQRangeModelCall16)(const void *, int *);
+typedef const QList<QModelIndex> * (*CuteQRangeModelCall16)(const void *, const QModelIndex *, int, const QVariant *, int, int, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef void (*CuteQRangeModelCall17)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef void (*CuteQRangeModelCall18)(const void *, int, int, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef const QSize * (*CuteQRangeModelCall19)(const void *, const QModelIndex *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef int (*CuteQRangeModelCall20)(const void *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef int (*CuteQRangeModelCall21)(const void *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef void (*CuteQRangeModelCall22)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQRangeModelCall17)(const void *, QEvent *, int *);
+typedef bool (*CuteQRangeModelCall23)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQRangeModelCall18)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQRangeModelCall24)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQRangeModelCall19)(const void *, int *);
+typedef bool (*CuteQRangeModelCall25)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQRangeModelCall20)(const void *, int *);
+typedef void (*CuteQRangeModelCall26)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQRangeModelCall21)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQRangeModelCall27)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQRangeModelCall22)(const void *, QChildEvent *, int *);
+typedef void (*CuteQRangeModelCall28)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQRangeModelCall23)(const void *, QEvent *, int *);
+typedef void (*CuteQRangeModelCall29)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQRangeModelCall24)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQRangeModelCall30)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQRangeModelCall25)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQRangeModelCall31)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQRangeModel : public QRangeModel {
 public:
   using QRangeModel::QRangeModel;
-  void *taken[26] = {};
+  void *taken[32] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemmodel)
@@ -142,128 +160,164 @@ public:
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8itemDataERK11QModelIndex")) {
       taken[5] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel12canFetchMoreERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE")) {
       taken[6] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel9fetchMoreERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex")) {
       taken[7] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9roleNamesEv")) {
       taken[8] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel12canFetchMoreERK11QModelIndex")) {
       taken[9] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel9fetchMoreERK11QModelIndex")) {
       taken[10] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
       taken[11] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel4sortEiN2Qt9SortOrderE")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
       taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
       taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE")) {
       taken[14] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9mimeTypesEv")) {
       taken[15] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel17resetInternalDataEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE")) {
       taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
       taken[17] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel4sortEiN2Qt9SortOrderE")) {
       taken[18] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
+#endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel6submitEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
       taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel6revertEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
       taken[20] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
       taken[21] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel17resetInternalDataEv")) {
       taken[22] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
+#endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[23] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[24] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel6submitEv")) {
+      taken[25] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel6revertEv")) {
+      taken[26] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+      taken[27] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+      taken[28] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+      taken[29] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[30] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
-      taken[25] = call;
+      taken[31] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -274,10 +328,10 @@ public:
   //  Qt::ItemFlags QRangeModel::flags(const QModelIndex &index) const
   Qt::ItemFlags flags(const QModelIndex &index) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQRangeModelCall0 call = reinterpret_cast<CuteQRangeModelCall0>(taken[0]);
-      int given = call(this, &index, &handled);
-      if (handled) return QFlags<Qt::ItemFlag>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQRangeModelCall0 cuteCall = reinterpret_cast<CuteQRangeModelCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::ItemFlag>::fromInt(cuteGiven);
     }
     return QRangeModel::flags(index);
   }
@@ -291,10 +345,10 @@ public:
       Qt::Orientation orientation,
       int role) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQRangeModelCall1 call = reinterpret_cast<CuteQRangeModelCall1>(taken[1]);
-      const QVariant * given = call(this, section, static_cast<int>(orientation), role, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQRangeModelCall1 cuteCall = reinterpret_cast<CuteQRangeModelCall1>(taken[1]);
+      const QVariant * cuteGiven = cuteCall(this, section, static_cast<int>(orientation), role, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QRangeModel::headerData(section, orientation, role);
   }
@@ -309,10 +363,10 @@ public:
       const QVariant &data,
       int role) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQRangeModelCall2 call = reinterpret_cast<CuteQRangeModelCall2>(taken[2]);
-      bool given = call(this, section, static_cast<int>(orientation), &data, role, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQRangeModelCall2 cuteCall = reinterpret_cast<CuteQRangeModelCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, section, static_cast<int>(orientation), &data, role, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRangeModel::setHeaderData(section, orientation, data, role);
   }
@@ -322,10 +376,10 @@ public:
   //  QVariant QRangeModel::data(const QModelIndex &index, int role) const
   QVariant data(const QModelIndex &index, int role) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQRangeModelCall3 call = reinterpret_cast<CuteQRangeModelCall3>(taken[3]);
-      const QVariant * given = call(this, &index, role, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQRangeModelCall3 cuteCall = reinterpret_cast<CuteQRangeModelCall3>(taken[3]);
+      const QVariant * cuteGiven = cuteCall(this, &index, role, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QRangeModel::data(index, role);
   }
@@ -339,36 +393,79 @@ public:
       const QVariant &data,
       int role) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQRangeModelCall4 call = reinterpret_cast<CuteQRangeModelCall4>(taken[4]);
-      bool given = call(this, &index, &data, role, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQRangeModelCall4 cuteCall = reinterpret_cast<CuteQRangeModelCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &index, &data, role, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRangeModel::setData(index, data, role);
   }
 #endif  // QT_CONFIG(itemmodel)
 
 #if QT_CONFIG(itemmodel)
+  //  QMap<int, QVariant> QRangeModel::itemData(const QModelIndex &index)
+  //      const
+  QMap<int, QVariant> itemData(const QModelIndex &index) const override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall5 cuteCall = reinterpret_cast<CuteQRangeModelCall5>(taken[5]);
+      const QMap<int, QVariant> * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QRangeModel::itemData(index);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  bool QRangeModel::setItemData(const QModelIndex &index, const
+  //      QMap<int, QVariant> &data)
+  bool setItemData(
+      const QModelIndex &index,
+      const QMap<int, QVariant> &data) override {
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall6 cuteCall = reinterpret_cast<CuteQRangeModelCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &index, &data, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QRangeModel::setItemData(index, data);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
   //  bool QRangeModel::clearItemData(const QModelIndex &index)
   bool clearItemData(const QModelIndex &index) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQRangeModelCall5 call = reinterpret_cast<CuteQRangeModelCall5>(taken[5]);
-      bool given = call(this, &index, &handled);
-      if (handled) return given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall7 cuteCall = reinterpret_cast<CuteQRangeModelCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRangeModel::clearItemData(index);
   }
 #endif  // QT_CONFIG(itemmodel)
 
 #if QT_CONFIG(itemmodel)
+  //  QHash<int, QByteArray> QRangeModel::roleNames() const
+  QHash<int, QByteArray> roleNames() const override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall8 cuteCall = reinterpret_cast<CuteQRangeModelCall8>(taken[8]);
+      const QHash<int, QByteArray> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QRangeModel::roleNames();
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
   //  bool QRangeModel::canFetchMore(const QModelIndex &parent) const
   bool canFetchMore(const QModelIndex &parent) const override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQRangeModelCall6 call = reinterpret_cast<CuteQRangeModelCall6>(taken[6]);
-      bool given = call(this, &parent, &handled);
-      if (handled) return given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall9 cuteCall = reinterpret_cast<CuteQRangeModelCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRangeModel::canFetchMore(parent);
   }
@@ -377,11 +474,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QRangeModel::fetchMore(const QModelIndex &parent)
   void fetchMore(const QModelIndex &parent) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQRangeModelCall7 call = reinterpret_cast<CuteQRangeModelCall7>(taken[7]);
-      call(this, &parent, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall10 cuteCall = reinterpret_cast<CuteQRangeModelCall10>(taken[10]);
+      cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return;
     }
     QRangeModel::fetchMore(parent);
   }
@@ -390,11 +487,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  QModelIndex QRangeModel::buddy(const QModelIndex &index) const
   QModelIndex buddy(const QModelIndex &index) const override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQRangeModelCall8 call = reinterpret_cast<CuteQRangeModelCall8>(taken[8]);
-      const QModelIndex * given = call(this, &index, &handled);
-      if (handled && given) return *given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall11 cuteCall = reinterpret_cast<CuteQRangeModelCall11>(taken[11]);
+      const QModelIndex * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QRangeModel::buddy(index);
   }
@@ -410,11 +507,11 @@ public:
       int row,
       int column,
       const QModelIndex &parent) const override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQRangeModelCall9 call = reinterpret_cast<CuteQRangeModelCall9>(taken[9]);
-      bool given = call(this, data, static_cast<int>(action), row, column, &parent, &handled);
-      if (handled) return given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall12 cuteCall = reinterpret_cast<CuteQRangeModelCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRangeModel::canDropMimeData(data, action, row, column, parent);
   }
@@ -429,13 +526,60 @@ public:
       int row,
       int column,
       const QModelIndex &parent) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQRangeModelCall10 call = reinterpret_cast<CuteQRangeModelCall10>(taken[10]);
-      bool given = call(this, data, static_cast<int>(action), row, column, &parent, &handled);
-      if (handled) return given;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall13 cuteCall = reinterpret_cast<CuteQRangeModelCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRangeModel::dropMimeData(data, action, row, column, parent);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  QMimeData *QRangeModel::mimeData(const QModelIndexList &indexes)
+  //      const
+  QMimeData *mimeData(const QModelIndexList &indexes) const override {
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall14 cuteCall = reinterpret_cast<CuteQRangeModelCall14>(taken[14]);
+      void * cuteGiven = cuteCall(this, &indexes, &cuteHandled);
+      if (cuteHandled) return static_cast<QMimeData *>(cuteGiven);
+    }
+    return QRangeModel::mimeData(indexes);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  QStringList QRangeModel::mimeTypes() const
+  QStringList mimeTypes() const override {
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall15 cuteCall = reinterpret_cast<CuteQRangeModelCall15>(taken[15]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QRangeModel::mimeTypes();
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  QModelIndexList QRangeModel::match(const QModelIndex &start, int
+  //      role, const QVariant &value, int hits, Qt::MatchFlags flags)
+  //      const
+  QModelIndexList match(
+      const QModelIndex &start,
+      int role,
+      const QVariant &value,
+      int hits,
+      Qt::MatchFlags flags) const override {
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall16 cuteCall = reinterpret_cast<CuteQRangeModelCall16>(taken[16]);
+      const QList<QModelIndex> * cuteGiven = cuteCall(this, &start, role, &value, hits, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QRangeModel::match(start, role, value, hits, flags);
   }
 #endif  // QT_CONFIG(itemmodel)
 
@@ -445,11 +589,11 @@ public:
   void multiData(
       const QModelIndex &index,
       QModelRoleDataSpan roleDataSpan) const override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQRangeModelCall11 call = reinterpret_cast<CuteQRangeModelCall11>(taken[11]);
-      call(this, &index, &roleDataSpan, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall17 cuteCall = reinterpret_cast<CuteQRangeModelCall17>(taken[17]);
+      cuteCall(this, &index, &roleDataSpan, &cuteHandled);
+      if (cuteHandled) return;
     }
     QRangeModel::multiData(index, roleDataSpan);
   }
@@ -458,11 +602,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QRangeModel::sort(int column, Qt::SortOrder order)
   void sort(int column, Qt::SortOrder order) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQRangeModelCall12 call = reinterpret_cast<CuteQRangeModelCall12>(taken[12]);
-      call(this, column, static_cast<int>(order), &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall18 cuteCall = reinterpret_cast<CuteQRangeModelCall18>(taken[18]);
+      cuteCall(this, column, static_cast<int>(order), &cuteHandled);
+      if (cuteHandled) return;
     }
     QRangeModel::sort(column, order);
   }
@@ -471,11 +615,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  QSize QRangeModel::span(const QModelIndex &index) const
   QSize span(const QModelIndex &index) const override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQRangeModelCall13 call = reinterpret_cast<CuteQRangeModelCall13>(taken[13]);
-      const QSize * given = call(this, &index, &handled);
-      if (handled && given) return *given;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall19 cuteCall = reinterpret_cast<CuteQRangeModelCall19>(taken[19]);
+      const QSize * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QRangeModel::span(index);
   }
@@ -484,11 +628,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  Qt::DropActions QRangeModel::supportedDragActions() const
   Qt::DropActions supportedDragActions() const override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQRangeModelCall14 call = reinterpret_cast<CuteQRangeModelCall14>(taken[14]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<Qt::DropAction>::fromInt(given);
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall20 cuteCall = reinterpret_cast<CuteQRangeModelCall20>(taken[20]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::DropAction>::fromInt(cuteGiven);
     }
     return QRangeModel::supportedDragActions();
   }
@@ -497,11 +641,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  Qt::DropActions QRangeModel::supportedDropActions() const
   Qt::DropActions supportedDropActions() const override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQRangeModelCall15 call = reinterpret_cast<CuteQRangeModelCall15>(taken[15]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<Qt::DropAction>::fromInt(given);
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall21 cuteCall = reinterpret_cast<CuteQRangeModelCall21>(taken[21]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::DropAction>::fromInt(cuteGiven);
     }
     return QRangeModel::supportedDropActions();
   }
@@ -510,11 +654,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QRangeModel::resetInternalData()
   void resetInternalData() override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQRangeModelCall16 call = reinterpret_cast<CuteQRangeModelCall16>(taken[16]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall22 cuteCall = reinterpret_cast<CuteQRangeModelCall22>(taken[22]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QRangeModel::resetInternalData();
   }
@@ -523,11 +667,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QRangeModel::event(QEvent *a0)
   bool event(QEvent *a0) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQRangeModelCall17 call = reinterpret_cast<CuteQRangeModelCall17>(taken[17]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall23 cuteCall = reinterpret_cast<CuteQRangeModelCall23>(taken[23]);
+      bool cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRangeModel::event(a0);
   }
@@ -536,11 +680,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QRangeModel::eventFilter(QObject *a0, QEvent *a1)
   bool eventFilter(QObject *a0, QEvent *a1) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQRangeModelCall18 call = reinterpret_cast<CuteQRangeModelCall18>(taken[18]);
-      bool given = call(this, a0, a1, &handled);
-      if (handled) return given;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall24 cuteCall = reinterpret_cast<CuteQRangeModelCall24>(taken[24]);
+      bool cuteGiven = cuteCall(this, a0, a1, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRangeModel::eventFilter(a0, a1);
   }
@@ -549,11 +693,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  bool QAbstractItemModel::submit()
   bool submit() override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQRangeModelCall19 call = reinterpret_cast<CuteQRangeModelCall19>(taken[19]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall25 cuteCall = reinterpret_cast<CuteQRangeModelCall25>(taken[25]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::submit();
   }
@@ -562,11 +706,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::revert()
   void revert() override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQRangeModelCall20 call = reinterpret_cast<CuteQRangeModelCall20>(taken[20]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall26 cuteCall = reinterpret_cast<CuteQRangeModelCall26>(taken[26]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::revert();
   }
@@ -575,11 +719,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQRangeModelCall21 call = reinterpret_cast<CuteQRangeModelCall21>(taken[21]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall27 cuteCall = reinterpret_cast<CuteQRangeModelCall27>(taken[27]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -588,11 +732,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQRangeModelCall22 call = reinterpret_cast<CuteQRangeModelCall22>(taken[22]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall28 cuteCall = reinterpret_cast<CuteQRangeModelCall28>(taken[28]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -601,11 +745,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQRangeModelCall23 call = reinterpret_cast<CuteQRangeModelCall23>(taken[23]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall29 cuteCall = reinterpret_cast<CuteQRangeModelCall29>(taken[29]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -614,11 +758,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQRangeModelCall24 call = reinterpret_cast<CuteQRangeModelCall24>(taken[24]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall30 cuteCall = reinterpret_cast<CuteQRangeModelCall30>(taken[30]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -627,15 +771,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQRangeModelCall25 call = reinterpret_cast<CuteQRangeModelCall25>(taken[25]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQRangeModelCall31 cuteCall = reinterpret_cast<CuteQRangeModelCall31>(taken[31]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QRangeModel::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QRangeModel::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QRangeModel::metaObject() const
@@ -1215,6 +1402,13 @@ bool ritual_take_QRangeModel(
   return static_cast<CuteQRangeModel *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QRangeModel, for the extra method lists of
+//      the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QRangeModel() {
+  return &QRangeModel::staticMetaObject;
+}
+
 //  Qt::ItemFlags QRangeModel::flags(const QModelIndex &index) const
 extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK11QRangeModel5flagsERK11QModelIndex(
@@ -1397,6 +1591,73 @@ bool ritual_own_ZN11QRangeModel11eventFilterEP7QObjectP6QEvent(
   return static_cast<OwnQRangeModel *>(self)->OwnQRangeModel::eventFilter(
       a0,
       a1);
+}
+
+#endif  // QT_CONFIG(rangemodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(rangemodel)
+
+//  QMap<int, QVariant> QRangeModel::itemData(const QModelIndex &index) const
+extern "C" Q_DECL_EXPORT
+QMap<int, QVariant> *ritual_own_ZNK11QRangeModel8itemDataERK11QModelIndex(
+    const QRangeModel *self,
+    const QModelIndex *index) {
+  return new QMap<int, QVariant>(self->QRangeModel::itemData(*index));
+}
+
+//  bool QRangeModel::setItemData(const QModelIndex &index, const QMap<int,
+//      QVariant> &data)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN11QRangeModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE(
+    QRangeModel *self,
+    const QModelIndex *index,
+    const QMap<int, QVariant> *data) {
+  return self->QRangeModel::setItemData(*index, *data);
+}
+
+//  QHash<int, QByteArray> QRangeModel::roleNames() const
+extern "C" Q_DECL_EXPORT
+QHash<int, QByteArray> *ritual_own_ZNK11QRangeModel9roleNamesEv(
+    const QRangeModel *self) {
+  return new QHash<int, QByteArray>(self->QRangeModel::roleNames());
+}
+
+//  QMimeData *QRangeModel::mimeData(const QModelIndexList &indexes) const
+extern "C" Q_DECL_EXPORT
+QMimeData *ritual_own_ZNK11QRangeModel8mimeDataERK5QListI11QModelIndexE(
+    const QRangeModel *self,
+    const QList<QModelIndex> *indexes) {
+  return self->QRangeModel::mimeData(*indexes);
+}
+
+//  QStringList QRangeModel::mimeTypes() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK11QRangeModel9mimeTypesEv(
+    const QRangeModel *self) {
+  return new QList<QString>(self->QRangeModel::mimeTypes());
+}
+
+//  QModelIndexList QRangeModel::match(const QModelIndex &start, int role,
+//      const QVariant &value, int hits, Qt::MatchFlags flags) const
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_own_ZNK11QRangeModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE(
+    const QRangeModel *self,
+    const QModelIndex *start,
+    int role,
+    const QVariant *value,
+    int hits,
+    int flags) {
+  return new QList<QModelIndex>(
+      self->QRangeModel::match(
+          *start,
+          role,
+          *value,
+          hits,
+          QFlags<Qt::MatchFlag>::fromInt(flags)));
 }
 
 #endif  // QT_CONFIG(rangemodel)

@@ -41,37 +41,44 @@ typedef void (*CuteQOpcUaClientImplCall1)(const void *, int *);
 typedef void * (*CuteQOpcUaClientImplCall2)(const void *, const QString *, int *);
 typedef QString * (*CuteQOpcUaClientImplCall3)(const void *, int *);
 typedef bool (*CuteQOpcUaClientImplCall4)(const void *, const QUrl *, int *);
-typedef void * (*CuteQOpcUaClientImplCall5)(const void *, const QOpcUaHistoryReadRawRequest *, int *);
-typedef void * (*CuteQOpcUaClientImplCall6)(const void *, const QOpcUaHistoryReadEventRequest *, int *);
-typedef bool (*CuteQOpcUaClientImplCall7)(const void *, const QOpcUaAddNodeItem *, int *);
-typedef bool (*CuteQOpcUaClientImplCall8)(const void *, const QString *, bool, int *);
-typedef bool (*CuteQOpcUaClientImplCall9)(const void *, const QOpcUaAddReferenceItem *, int *);
-typedef bool (*CuteQOpcUaClientImplCall10)(const void *, const QOpcUaDeleteReferenceItem *, int *);
+typedef bool (*CuteQOpcUaClientImplCall5)(const void *, const QUrl *, const QList<QString> *, const QList<QString> *, int *);
+typedef bool (*CuteQOpcUaClientImplCall6)(const void *, const QList<QOpcUaReadItem> *, int *);
+typedef bool (*CuteQOpcUaClientImplCall7)(const void *, const QList<QOpcUaWriteItem> *, int *);
+typedef void * (*CuteQOpcUaClientImplCall8)(const void *, const QOpcUaHistoryReadRawRequest *, int *);
+typedef void * (*CuteQOpcUaClientImplCall9)(const void *, const QOpcUaHistoryReadEventRequest *, int *);
+typedef bool (*CuteQOpcUaClientImplCall10)(const void *, const QOpcUaAddNodeItem *, int *);
+typedef bool (*CuteQOpcUaClientImplCall11)(const void *, const QString *, bool, int *);
+typedef bool (*CuteQOpcUaClientImplCall12)(const void *, const QOpcUaAddReferenceItem *, int *);
+typedef bool (*CuteQOpcUaClientImplCall13)(const void *, const QOpcUaDeleteReferenceItem *, int *);
+typedef const QList<QString> * (*CuteQOpcUaClientImplCall14)(const void *, int *);
+typedef const QList<QOpcUaUserTokenPolicy::TokenType> * (*CuteQOpcUaClientImplCall15)(const void *, int *);
+typedef bool (*CuteQOpcUaClientImplCall16)(const void *, const QList<QString> *, int *);
+typedef bool (*CuteQOpcUaClientImplCall17)(const void *, const QList<QString> *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQOpcUaClientImplCall11)(const void *, QEvent *, int *);
+typedef bool (*CuteQOpcUaClientImplCall18)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQOpcUaClientImplCall12)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQOpcUaClientImplCall19)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOpcUaClientImplCall13)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQOpcUaClientImplCall20)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOpcUaClientImplCall14)(const void *, QChildEvent *, int *);
+typedef void (*CuteQOpcUaClientImplCall21)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOpcUaClientImplCall15)(const void *, QEvent *, int *);
+typedef void (*CuteQOpcUaClientImplCall22)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOpcUaClientImplCall16)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQOpcUaClientImplCall23)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQOpcUaClientImplCall17)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQOpcUaClientImplCall24)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQOpcUaClientImpl : public QOpcUaClientImpl {
 public:
   using QOpcUaClientImpl::QOpcUaClientImpl;
-  void *taken[18] = {};
+  void *taken[25] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN16QOpcUaClientImpl17connectToEndpointERK25QOpcUaEndpointDescription")) {
@@ -94,69 +101,97 @@ public:
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl15readHistoryDataERK27QOpcUaHistoryReadRawRequest")) {
+    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl11findServersERK4QUrlRK5QListI7QStringES7_")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl17readHistoryEventsERK29QOpcUaHistoryReadEventRequest")) {
+    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl18readNodeAttributesERK5QListI14QOpcUaReadItemE")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl7addNodeERK17QOpcUaAddNodeItem")) {
+    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl19writeNodeAttributesERK5QListI15QOpcUaWriteItemE")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl10deleteNodeERK7QStringb")) {
+    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl15readHistoryDataERK27QOpcUaHistoryReadRawRequest")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl12addReferenceERK22QOpcUaAddReferenceItem")) {
+    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl17readHistoryEventsERK29QOpcUaHistoryReadEventRequest")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl15deleteReferenceERK25QOpcUaDeleteReferenceItem")) {
+    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl7addNodeERK17QOpcUaAddNodeItem")) {
       taken[10] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl10deleteNodeERK7QStringb")) {
+      taken[11] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl12addReferenceERK22QOpcUaAddReferenceItem")) {
+      taken[12] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl15deleteReferenceERK25QOpcUaDeleteReferenceItem")) {
+      taken[13] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK16QOpcUaClientImpl25supportedSecurityPoliciesEv")) {
+      taken[14] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK16QOpcUaClientImpl23supportedUserTokenTypesEv")) {
+      taken[15] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl13registerNodesERK5QListI7QStringE")) {
+      taken[16] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QOpcUaClientImpl15unregisterNodesERK5QListI7QStringE")) {
+      taken[17] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[11] = call;
+      taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[12] = call;
+      taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[13] = call;
+      taken[20] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[14] = call;
+      taken[21] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
-      taken[15] = call;
+      taken[22] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
-      taken[16] = call;
+      taken[23] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
-      taken[17] = call;
+      taken[24] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -168,95 +203,136 @@ public:
   void connectToEndpoint(
       const QOpcUaEndpointDescription &endpoint) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall0 call = reinterpret_cast<CuteQOpcUaClientImplCall0>(taken[0]);
-      call(this, &endpoint, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall0 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall0>(taken[0]);
+      cuteCall(this, &endpoint, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QOpcUaClientImpl::disconnectFromEndpoint()
   void disconnectFromEndpoint() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall1 call = reinterpret_cast<CuteQOpcUaClientImplCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall1 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QOpcUaNode *QOpcUaClientImpl::node(const QString &nodeId)
   QOpcUaNode *node(const QString &nodeId) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall2 call = reinterpret_cast<CuteQOpcUaClientImplCall2>(taken[2]);
-      void * given = call(this, &nodeId, &handled);
-      if (handled) return static_cast<QOpcUaNode *>(given);
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall2 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &nodeId, &cuteHandled);
+      if (cuteHandled) return static_cast<QOpcUaNode *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QString QOpcUaClientImpl::backend() const
   QString backend() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall3 call = reinterpret_cast<CuteQOpcUaClientImplCall3>(taken[3]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall3 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall3>(taken[3]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  bool QOpcUaClientImpl::requestEndpoints(const QUrl &url)
   bool requestEndpoints(const QUrl &url) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall4 call = reinterpret_cast<CuteQOpcUaClientImplCall4>(taken[4]);
-      bool given = call(this, &url, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall4 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &url, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
+  }
+
+  //  bool QOpcUaClientImpl::findServers(const QUrl &url, const QStringList
+  //      &localeIds, const QStringList &serverUris)
+  bool findServers(
+      const QUrl &url,
+      const QStringList &localeIds,
+      const QStringList &serverUris) override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall5 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &url, &localeIds, &serverUris, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return bool();
+  }
+
+  //  bool QOpcUaClientImpl::readNodeAttributes(const QList<QOpcUaReadItem>
+  //      &nodesToRead)
+  bool readNodeAttributes(
+      const QList<QOpcUaReadItem> &nodesToRead) override {
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall6 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &nodesToRead, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return bool();
+  }
+
+  //  bool QOpcUaClientImpl::writeNodeAttributes(const
+  //      QList<QOpcUaWriteItem> &nodesToWrite)
+  bool writeNodeAttributes(
+      const QList<QOpcUaWriteItem> &nodesToWrite) override {
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall7 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &nodesToWrite, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return bool();
   }
 
   //  QOpcUaHistoryReadResponse *QOpcUaClientImpl::readHistoryData(const
   //      QOpcUaHistoryReadRawRequest &request)
   QOpcUaHistoryReadResponse *readHistoryData(
       const QOpcUaHistoryReadRawRequest &request) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall5 call = reinterpret_cast<CuteQOpcUaClientImplCall5>(taken[5]);
-      void * given = call(this, &request, &handled);
-      if (handled) return static_cast<QOpcUaHistoryReadResponse *>(given);
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall8 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall8>(taken[8]);
+      void * cuteGiven = cuteCall(this, &request, &cuteHandled);
+      if (cuteHandled) return static_cast<QOpcUaHistoryReadResponse *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QOpcUaHistoryReadResponse *QOpcUaClientImpl::readHistoryEvents(const
   //      QOpcUaHistoryReadEventRequest &request)
   QOpcUaHistoryReadResponse *readHistoryEvents(
       const QOpcUaHistoryReadEventRequest &request) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall6 call = reinterpret_cast<CuteQOpcUaClientImplCall6>(taken[6]);
-      void * given = call(this, &request, &handled);
-      if (handled) return static_cast<QOpcUaHistoryReadResponse *>(given);
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall9 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall9>(taken[9]);
+      void * cuteGiven = cuteCall(this, &request, &cuteHandled);
+      if (cuteHandled) return static_cast<QOpcUaHistoryReadResponse *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  bool QOpcUaClientImpl::addNode(const QOpcUaAddNodeItem &nodeToAdd)
   bool addNode(const QOpcUaAddNodeItem &nodeToAdd) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall7 call = reinterpret_cast<CuteQOpcUaClientImplCall7>(taken[7]);
-      bool given = call(this, &nodeToAdd, &handled);
-      if (handled) return given;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall10 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, &nodeToAdd, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QOpcUaClientImpl::deleteNode(const QString &nodeId, bool
@@ -264,48 +340,95 @@ public:
   bool deleteNode(
       const QString &nodeId,
       bool deleteTargetReferences) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall8 call = reinterpret_cast<CuteQOpcUaClientImplCall8>(taken[8]);
-      bool given = call(this, &nodeId, deleteTargetReferences, &handled);
-      if (handled) return given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall11 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, &nodeId, deleteTargetReferences, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QOpcUaClientImpl::addReference(const QOpcUaAddReferenceItem
   //      &referenceToAdd)
   bool addReference(const QOpcUaAddReferenceItem &referenceToAdd) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall9 call = reinterpret_cast<CuteQOpcUaClientImplCall9>(taken[9]);
-      bool given = call(this, &referenceToAdd, &handled);
-      if (handled) return given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall12 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, &referenceToAdd, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QOpcUaClientImpl::deleteReference(const
   //      QOpcUaDeleteReferenceItem &referenceToDelete)
   bool deleteReference(
       const QOpcUaDeleteReferenceItem &referenceToDelete) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall10 call = reinterpret_cast<CuteQOpcUaClientImplCall10>(taken[10]);
-      bool given = call(this, &referenceToDelete, &handled);
-      if (handled) return given;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall13 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, &referenceToDelete, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
+  }
+
+  //  QStringList QOpcUaClientImpl::supportedSecurityPolicies() const
+  QStringList supportedSecurityPolicies() const override {
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall14 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall14>(taken[14]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QStringList();
+  }
+
+  //  QList<QOpcUaUserTokenPolicy::TokenType>
+  //      QOpcUaClientImpl::supportedUserTokenTypes() const
+  QList<QOpcUaUserTokenPolicy::TokenType> supportedUserTokenTypes() const override {
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall15 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall15>(taken[15]);
+      const QList<QOpcUaUserTokenPolicy::TokenType> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QList<QOpcUaUserTokenPolicy::TokenType>();
+  }
+
+  //  bool QOpcUaClientImpl::registerNodes(const QStringList
+  //      &nodesToRegister)
+  bool registerNodes(const QStringList &nodesToRegister) override {
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall16 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall16>(taken[16]);
+      bool cuteGiven = cuteCall(this, &nodesToRegister, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return bool();
+  }
+
+  //  bool QOpcUaClientImpl::unregisterNodes(const QStringList
+  //      &nodesToUnregister)
+  bool unregisterNodes(const QStringList &nodesToUnregister) override {
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall17 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall17>(taken[17]);
+      bool cuteGiven = cuteCall(this, &nodesToUnregister, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return bool();
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall11 call = reinterpret_cast<CuteQOpcUaClientImplCall11>(taken[11]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall18 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -314,11 +437,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall12 call = reinterpret_cast<CuteQOpcUaClientImplCall12>(taken[12]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall19 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall19>(taken[19]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -327,11 +450,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall13 call = reinterpret_cast<CuteQOpcUaClientImplCall13>(taken[13]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall20 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall20>(taken[20]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -340,11 +463,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall14 call = reinterpret_cast<CuteQOpcUaClientImplCall14>(taken[14]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall21 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -353,11 +476,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall15 call = reinterpret_cast<CuteQOpcUaClientImplCall15>(taken[15]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall22 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall22>(taken[22]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -366,11 +489,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall16 call = reinterpret_cast<CuteQOpcUaClientImplCall16>(taken[16]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall23 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall23>(taken[23]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -379,15 +502,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQOpcUaClientImplCall17 call = reinterpret_cast<CuteQOpcUaClientImplCall17>(taken[17]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientImplCall24 cuteCall = reinterpret_cast<CuteQOpcUaClientImplCall24>(taken[24]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QOpcUaClientImpl::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QOpcUaClientImpl::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QOpcUaClientImpl::metaObject() const
@@ -912,6 +1078,13 @@ bool ritual_take_QOpcUaClientImpl(
   return static_cast<CuteQOpcUaClientImpl *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QOpcUaClientImpl, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QOpcUaClientImpl() {
+  return &QOpcUaClientImpl::staticMetaObject;
+}
+
 //  a QList<QOpcUaUserTokenPolicy::TokenType> a ritual of QOpcUaClientImpl
 //      gave
 extern "C" Q_DECL_EXPORT
@@ -952,4 +1125,14 @@ void ritual_set_16QOpcUaClientImpl15m_handleCounter(
     QOpcUaClientImpl *self,
     quint64 value) {
   self->m_handleCounter = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QOpcUaClientImpl::QOpcUaClientImpl(QObject *parent)
+extern "C" Q_DECL_EXPORT
+QOpcUaClientImpl *ritual_ZN16QOpcUaClientImplC1EP7QObject(QObject *parent) {
+  return new CuteQOpcUaClientImpl(parent);
 }

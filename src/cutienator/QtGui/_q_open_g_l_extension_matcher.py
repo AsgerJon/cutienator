@@ -16,13 +16,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -44,14 +45,14 @@ class QOpenGLExtensionMatcher(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLExtensionMatcher that has a ritual and that
-  Python can call so far, 1 name in all: 'match'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  Python can call so far, 2 names in all: 'match', 'extensions'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QOpenGLExtensionMatcher that Python can read are attributes, 1 in all:
+  'm_extensions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSet<QByteArray> QOpenGLExtensionMatcher::extensions() const':
-    gives a type Python has no way to take yet.
   - Qt's 'QOpenGLExtensionMatcher::~QOpenGLExtensionMatcher()': the
     destructor: Python removes its C++ QOpenGLExtensionMatcher by it, and has
     no other use for it.
@@ -68,9 +69,6 @@ class QOpenGLExtensionMatcher(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpenGLExtensionMatcher back gives a copy the ritual
     made for Python, in a new cute QOpenGLExtensionMatcher.
-  - Each name of Qt's QOpenGLExtensionMatcher that has no cute function yet,
-    'extensions', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,12 +93,34 @@ class QOpenGLExtensionMatcher(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLExtensionMatcher, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_extensions = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_extensions.GET
+  def _getM_extensions(self) -> QSet[QByteArray]:
+    """
+    Reads Qt's data member 'QSet<QByteArray>
+    QOpenGLExtensionMatcher::m_extensions' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QOpenGLExtensionMatcher. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QByteArray>
+    #      QOpenGLExtensionMatcher::m_extensions
+    address = self.uglySide.call(
+        'ritual_get_23QOpenGLExtensionMatcher12m_extensions',
+    )
+    from ..QtCore import QByteArray
+    return QSet[QByteArray]._cuteInside(address, self)
 
   @overload(QByteArray)
   def match(self, extension: QByteArray) -> bool:
@@ -123,9 +143,49 @@ class QOpenGLExtensionMatcher(CuteMixin, metaclass=MetaCute):
         self._valueOf(extension),
     )
 
+  def extensions(self) -> QSet[QByteArray]:
+    """
+    Calls Qt's 'QSet<QByteArray> QOpenGLExtensionMatcher::extensions()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglextensionmatcher.html#extensions
+
+    Returns
+    -------
+
+    QSet[QByteArray]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QByteArray> QOpenGLExtensionMatcher::extensions() const
+    address = self.uglySide.call(
+        'ritual_ZNK23QOpenGLExtensionMatcher10extensionsEv',
+    )
+    from ..QtCore import QByteArray
+    return QSet[QByteArray]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_extensions.SET
+  def _setM_extensions(self, value: QSet[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QSet<QByteArray>
+    QOpenGLExtensionMatcher::m_extensions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QSet[QByteArray](value)
+    if not isinstance(value, QSet[QByteArray]):
+      raise TypeException('m_extensions', value, QSet[QByteArray])
+    #  writes the data member QSet<QByteArray>
+    #      QOpenGLExtensionMatcher::m_extensions
+    self.uglySide.call(
+        'ritual_set_23QOpenGLExtensionMatcher12m_extensions',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,14 +268,3 @@ class QOpenGLExtensionMatcher(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def extensions(*__, **_) -> Never:
-    """
-    Qt's 'QSet<QByteArray> QOpenGLExtensionMatcher::extensions() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLExtensionMatcher.extensions' has no cute function yet. "
-        "Qt's 'QSet<QByteArray> QOpenGLExtensionMatcher::extensions() "
-        "const': gives a type Python has no way to take yet.")

@@ -33,6 +33,7 @@
     "ritual_ZNK14QQuickFontInfo12variableAxesEv": ["address", "address"],
     "ritual_ZN14QQuickFontInfo11fontChangedEv": ["nothing", "address"],
     "ritual_take_QQuickFontInfo": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickFontInfo": ["address"],
     "ritual_get_14QQuickFontInfo6m_font": ["address", "address"],
     "ritual_set_14QQuickFontInfo6m_font": ["nothing", "address", "address"],
     "ritual_get_14QQuickFontInfo6m_info": ["address", "address"],

@@ -42,6 +42,7 @@
     "ritual_take_QRemoteObjectPendingCallWatcher": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QRemoteObjectPendingCallWatcher": ["address"],
     "ritual_list_make_QRemoteObjectPendingCallWatcher_ptr": ["address"],
     "ritual_list_add_QRemoteObjectPendingCallWatcher_ptr": [
       "nothing", "address", "address"

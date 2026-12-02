@@ -79,6 +79,7 @@
       "nothing", "address"
     ],
     "ritual_take_QWellArray": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWellArray": ["address"],
     "ritual_own_ZN10QWellArray10setCurrentEii": [
       "nothing", "address", "int", "int"
     ],

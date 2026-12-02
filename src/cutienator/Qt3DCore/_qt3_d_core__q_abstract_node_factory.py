@@ -54,8 +54,8 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
   ------------------
 
   2 of the 6 functions Qt declares: 1 a template; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -176,14 +176,14 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'Qt3DCore::QAbstractNodeFactory::QAbstractNodeFactory()': the class
-    is abstract, so C++ cannot make one, and the C++ class of ours does not
-    fill in every function it leaves open.
+    is abstract, so C++ cannot make one, and the Cute++ class does not fill
+    in every function it leaves open.
     """
     raise NotImplementedError(
         "'Qt3DCore.QAbstractNodeFactory.__init__' has no cute function yet. "
         "Qt's 'Qt3DCore::QAbstractNodeFactory::QAbstractNodeFactory()': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+        "class is abstract, so C++ cannot make one, and the Cute++ class "
+        "does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

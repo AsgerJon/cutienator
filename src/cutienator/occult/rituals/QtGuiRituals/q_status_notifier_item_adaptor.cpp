@@ -19,6 +19,23 @@
 #include <QtCore/qlist.h>
 #include <cstring>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#ifndef QT_NO_SYSTEMTRAYICON
+#include <QtGui/private/qdbustraytypes_p.h>
+#include <QDBusConnection>
+#include <QDBusMetaType>
+#include <QtGui/QImage>
+#include <QtGui/QIcon>
+#include <QtGui/QIconEngine>
+#include <QtGui/QImage>
+#include <QtGui/QPixmap>
+#include <QtCore/QDebug>
+#include <QtCore/QtEndian>
+#include <QtGui/QPainter>
+#include <QtGui/QGuiApplication>
+#include <QtGui/qpa/qplatformmenu.h>
+#include <QtGui/private/qdbusplatformmenu_p.h>
+#include <QtGui/private/qicon_p.h>
+#endif
 #include <QtGui/private/qstatusnotifieritemadaptor_p.h>
 #ifndef QT_NO_SYSTEMTRAYICON
 #include <QtCore/QLoggingCategory>
@@ -147,6 +164,96 @@ inline QXdgDBusToolTipStruct QStatusNotifierItemAdaptor::toolTip() const
         ret.title = m_trayIcon->tooltip();
     }
     return ret;
+}
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+//  from src/gui/platform/unix/dbustray/qdbustraytypes.cpp, line 27, as local:qdbustraytypes.cpp:IconSizeLimit
+#if !defined(QT_NO_SYSTEMTRAYICON)
+QT_IMPL_METATYPE_EXTERN(QXdgDBusImageStruct)
+QT_IMPL_METATYPE_EXTERN(QXdgDBusImageVector)
+QT_IMPL_METATYPE_EXTERN(QXdgDBusToolTipStruct)
+
+static const int IconSizeLimit = 64;
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+//  from src/gui/platform/unix/dbustray/qdbustraytypes.cpp, line 32, as local:qdbustraytypes.cpp:IconNormalSmallSize
+#if !defined(QT_NO_SYSTEMTRAYICON)
+static const int IconNormalSmallSize = 22;
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+//  from src/gui/platform/unix/dbustray/qdbustraytypes.cpp, line 33, as local:qdbustraytypes.cpp:IconNormalMediumSize
+#if !defined(QT_NO_SYSTEMTRAYICON)
+static const int IconNormalMediumSize = 64;
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+//  from src/gui/platform/unix/dbustray/qdbustraytypes.cpp, line 35, as _Z25iconToQXdgDBusImageVectorRK5QIcon
+#if !defined(QT_NO_SYSTEMTRAYICON)
+inline QXdgDBusImageVector iconToQXdgDBusImageVector(const QIcon &icon)
+{
+    QXdgDBusImageVector ret;
+    if (icon.isNull())
+        return ret;
+    QIconEngine *engine = const_cast<QIcon &>(icon).data_ptr()->engine;
+    QList<QSize> sizes = engine->availableSizes(QIcon::Normal, QIcon::Off);
+
+    // Omit any size larger than 64 px, to save D-Bus bandwidth;
+    // ensure that 22px or smaller exists, because it's a common size;
+    // and ensure that something between 22px and 64px exists, for better scaling to other sizes.
+    bool hasSmallIcon = false;
+    bool hasMediumIcon = false;
+    QList<QSize> toRemove;
+    for (const QSize &size : std::as_const(sizes)) {
+        int maxSize = qMax(size.width(), size.height());
+        if (maxSize <= IconNormalSmallSize)
+            hasSmallIcon = true;
+        else if (maxSize <= IconNormalMediumSize)
+            hasMediumIcon = true;
+        else if (maxSize > IconSizeLimit)
+            toRemove << size;
+    }
+    for (const QSize &size : std::as_const(toRemove))
+        sizes.removeOne(size);
+    if (!hasSmallIcon)
+        sizes.append(QSize(IconNormalSmallSize, IconNormalSmallSize));
+    if (!hasMediumIcon)
+        sizes.append(QSize(IconNormalMediumSize, IconNormalMediumSize));
+
+    ret.reserve(sizes.size());
+    for (const QSize &size : std::as_const(sizes)) {
+        // Protocol specifies ARGB32 format in network byte order
+        QImage im = engine->pixmap(size, QIcon::Normal, QIcon::Off).toImage().convertToFormat(QImage::Format_ARGB32);
+        // letterbox if necessary to make it square
+        if (im.height() != im.width()) {
+            int maxSize = qMax(im.width(), im.height());
+            QImage padded(maxSize, maxSize, QImage::Format_ARGB32);
+            padded.fill(Qt::transparent);
+            QPainter painter(&padded);
+            painter.drawImage((maxSize - im.width()) / 2, (maxSize - im.height()) / 2, im);
+            im = padded;
+        }
+        // copy and endian-convert
+        QXdgDBusImageStruct kim(im.width(), im.height());
+        qToBigEndian<quint32>(im.constBits(), im.width() * im.height(), kim.data.data());
+
+        ret << kim;
+    }
+    return ret;
+}
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+//  from src/gui/platform/unix/dbustray/qstatusnotifieritemadaptor.cpp, line 45, as _ZNK26QStatusNotifierItemAdaptor19attentionIconPixmapEv
+#if !defined(QT_NO_SYSTEMTRAYICON)
+inline QXdgDBusImageVector QStatusNotifierItemAdaptor::attentionIconPixmap() const
+{
+    return iconToQXdgDBusImageVector(m_trayIcon->attentionIcon());
+}
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+//  from src/gui/platform/unix/dbustray/qstatusnotifieritemadaptor.cpp, line 65, as _ZNK26QStatusNotifierItemAdaptor10iconPixmapEv
+#if !defined(QT_NO_SYSTEMTRAYICON)
+inline QXdgDBusImageVector QStatusNotifierItemAdaptor::iconPixmap() const
+{
+    return iconToQXdgDBusImageVector(m_trayIcon->icon());
 }
 #endif  // !defined(QT_NO_SYSTEMTRAYICON)
 //  -----------------------------------------------------------------------
@@ -316,6 +423,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QStatusNotifierItemAdaptor::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QStatusNotifierItemAdaptor::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QStatusNotifierItemAdaptor::metaObject() const
@@ -789,6 +939,13 @@ bool ritual_take_QStatusNotifierItemAdaptor(
     const char *key,
     void *call) {
   return static_cast<CuteQStatusNotifierItemAdaptor *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QStatusNotifierItemAdaptor, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QStatusNotifierItemAdaptor() {
+  return &QStatusNotifierItemAdaptor::staticMetaObject;
 }
 
 #endif  // QT_CONFIG(systemtrayicon)

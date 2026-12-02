@@ -106,6 +106,7 @@
     "ritual_ZN13QOpcUaBackend23unregisterNodesFinishedE5QListI7QStringEN6QOpcUa12UaStatusCodeE": [
       "nothing", "address", "address", "unsigned int"
     ],
-    "ritual_take_QOpcUaBackend": ["bool", "address", "chars", "address"]
+    "ritual_take_QOpcUaBackend": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QOpcUaBackend": ["address"]
   }
 }

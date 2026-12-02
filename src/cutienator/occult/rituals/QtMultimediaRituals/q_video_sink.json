@@ -37,6 +37,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QVideoSink": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QVideoSink": ["address"],
     "ritual_get_10QVideoSink1d": ["address", "address"],
     "ritual_set_10QVideoSink1d": ["nothing", "address", "address"]
   }

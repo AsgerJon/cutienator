@@ -32,6 +32,7 @@
     "ritual_ZN14QBoxSetPrivate10updatedBoxEv": ["nothing", "address"],
     "ritual_ZN14QBoxSetPrivate13updatedLayoutEv": ["nothing", "address"],
     "ritual_take_QBoxSetPrivate": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QBoxSetPrivate": ["address"],
     "ritual_get_14QBoxSetPrivate5q_ptr": ["address", "address"],
     "ritual_set_14QBoxSetPrivate5q_ptr": ["nothing", "address", "address"],
     "ritual_get_14QBoxSetPrivate7m_label": ["text", "address"],

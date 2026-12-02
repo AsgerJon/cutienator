@@ -35,6 +35,7 @@
     "ritual_take_QQuickTableViewResizeHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickTableViewResizeHandler": ["address"],
     "ritual_get_28QQuickTableViewResizeHandler5m_row": ["int", "address"],
     "ritual_set_28QQuickTableViewResizeHandler5m_row": [
       "nothing", "address", "int"

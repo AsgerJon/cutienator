@@ -18,6 +18,7 @@
     "ritual_ZN19QQuickPre64TextEditC1EP10QQuickItem": ["address", "address"],
     "ritual_take_QQuickPre64TextEdit": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickPre64TextEdit": ["address"]
   }
 }

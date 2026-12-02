@@ -29,6 +29,7 @@
     "ritual_take_qdesigner_internal_QDesignerFormWindowManager": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_QDesignerFormWindowManager": ["address"],
     "ritual_own_ZN18qdesigner_internal26QDesignerFormWindowManager16showPluginDialogEv": [
       "nothing", "address"
     ],
@@ -37,6 +38,9 @@
     ],
     "ritual_set_18qdesigner_internal26QDesignerFormWindowManager8m_unused": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN18qdesigner_internal26QDesignerFormWindowManagerC1EP7QObject": [
+      "address", "address"
     ]
   }
 }

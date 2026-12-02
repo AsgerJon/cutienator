@@ -17,6 +17,7 @@
 //  This one is, and makes them free for the rituals to call.
 struct OwnQPlatformIntegration : QPlatformIntegration {
   using QPlatformIntegration::queryKeyboardModifiers;
+  using QPlatformIntegration::possibleKeys;
 };
 
 //  A QPlatformIntegration that Python can take functions over in. Every QPlatformIntegration
@@ -50,27 +51,29 @@ typedef void * (*CuteQPlatformIntegrationCall16)(const void *, int *);
 typedef const QVariant * (*CuteQPlatformIntegrationCall17)(const void *, int, int *);
 typedef int (*CuteQPlatformIntegrationCall18)(const void *, int, int *);
 typedef int (*CuteQPlatformIntegrationCall19)(const void *, int *);
-typedef void * (*CuteQPlatformIntegrationCall20)(const void *, int *);
-typedef void * (*CuteQPlatformIntegrationCall21)(const void *, const QString *, int *);
-typedef void * (*CuteQPlatformIntegrationCall22)(const void *, QOffscreenSurface *, int *);
+typedef const QList<int> * (*CuteQPlatformIntegrationCall20)(const void *, const QKeyEvent *, int *);
+typedef void * (*CuteQPlatformIntegrationCall21)(const void *, int *);
+typedef const QList<QString> * (*CuteQPlatformIntegrationCall22)(const void *, int *);
+typedef void * (*CuteQPlatformIntegrationCall23)(const void *, const QString *, int *);
+typedef void * (*CuteQPlatformIntegrationCall24)(const void *, QOffscreenSurface *, int *);
 #if !defined(QT_NO_SESSIONMANAGER)
-typedef void * (*CuteQPlatformIntegrationCall23)(const void *, const QString *, const QString *, int *);
+typedef void * (*CuteQPlatformIntegrationCall25)(const void *, const QString *, const QString *, int *);
 #endif  // !defined(QT_NO_SESSIONMANAGER)
-typedef void (*CuteQPlatformIntegrationCall24)(const void *, int *);
+typedef void (*CuteQPlatformIntegrationCall26)(const void *, int *);
 #if !defined(QT_NO_OPENGL)
-typedef int (*CuteQPlatformIntegrationCall25)(const void *, int *);
+typedef int (*CuteQPlatformIntegrationCall27)(const void *, int *);
 #endif  // !defined(QT_NO_OPENGL)
-typedef void (*CuteQPlatformIntegrationCall26)(const void *, const QIcon *, int *);
-typedef void (*CuteQPlatformIntegrationCall27)(const void *, qint64, int *);
-typedef void (*CuteQPlatformIntegrationCall28)(const void *, int *);
-typedef void (*CuteQPlatformIntegrationCall29)(const void *, int *);
+typedef void (*CuteQPlatformIntegrationCall28)(const void *, const QIcon *, int *);
+typedef void (*CuteQPlatformIntegrationCall29)(const void *, qint64, int *);
+typedef void (*CuteQPlatformIntegrationCall30)(const void *, int *);
+typedef void (*CuteQPlatformIntegrationCall31)(const void *, int *);
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
-typedef void * (*CuteQPlatformIntegrationCall30)(const void *, QVulkanInstance *, int *);
+typedef void * (*CuteQPlatformIntegrationCall32)(const void *, QVulkanInstance *, int *);
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
 class CuteQPlatformIntegration : public QPlatformIntegration {
 public:
   using QPlatformIntegration::QPlatformIntegration;
-  void *taken[31] = {};
+  void *taken[33] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK20QPlatformIntegration13hasCapabilityENS_10CapabilityE")) {
@@ -161,53 +164,61 @@ public:
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK20QPlatformIntegration9keyMapperEv")) {
+    if (!std::strcmp(key, "_ZNK20QPlatformIntegration12possibleKeysEPK9QKeyEvent")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK20QPlatformIntegration19createPlatformThemeERK7QString")) {
+    if (!std::strcmp(key, "_ZNK20QPlatformIntegration9keyMapperEv")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK20QPlatformIntegration30createPlatformOffscreenSurfaceEP17QOffscreenSurface")) {
+    if (!std::strcmp(key, "_ZNK20QPlatformIntegration10themeNamesEv")) {
       taken[22] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK20QPlatformIntegration19createPlatformThemeERK7QString")) {
+      taken[23] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK20QPlatformIntegration30createPlatformOffscreenSurfaceEP17QOffscreenSurface")) {
+      taken[24] = call;
       return true;
     }
 #if !defined(QT_NO_SESSIONMANAGER)
     if (!std::strcmp(key, "_ZNK20QPlatformIntegration28createPlatformSessionManagerERK7QStringS2_")) {
-      taken[23] = call;
+      taken[25] = call;
       return true;
     }
 #endif  // !defined(QT_NO_SESSIONMANAGER)
     if (!std::strcmp(key, "_ZN20QPlatformIntegration4syncEv")) {
-      taken[24] = call;
+      taken[26] = call;
       return true;
     }
 #if !defined(QT_NO_OPENGL)
     if (!std::strcmp(key, "_ZN20QPlatformIntegration16openGLModuleTypeEv")) {
-      taken[25] = call;
+      taken[27] = call;
       return true;
     }
 #endif  // !defined(QT_NO_OPENGL)
     if (!std::strcmp(key, "_ZNK20QPlatformIntegration18setApplicationIconERK5QIcon")) {
-      taken[26] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN20QPlatformIntegration19setApplicationBadgeEx")) {
-      taken[27] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK20QPlatformIntegration4beepEv")) {
       taken[28] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK20QPlatformIntegration4quitEv")) {
+    if (!std::strcmp(key, "_ZN20QPlatformIntegration19setApplicationBadgeEx")) {
       taken[29] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK20QPlatformIntegration4beepEv")) {
+      taken[30] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK20QPlatformIntegration4quitEv")) {
+      taken[31] = call;
       return true;
     }
 #if QT_CONFIG(vulkan) || defined(Q_QDOC)
     if (!std::strcmp(key, "_ZNK20QPlatformIntegration28createPlatformVulkanInstanceEP15QVulkanInstance")) {
-      taken[30] = call;
+      taken[32] = call;
       return true;
     }
 #endif  // QT_CONFIG(vulkan) || defined(Q_QDOC)
@@ -217,10 +228,10 @@ public:
   //  bool QPlatformIntegration::hasCapability(Capability cap) const
   bool hasCapability(QPlatformIntegration::Capability cap) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall0 call = reinterpret_cast<CuteQPlatformIntegrationCall0>(taken[0]);
-      bool given = call(this, static_cast<int>(cap), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall0 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(cap), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlatformIntegration::hasCapability(cap);
   }
@@ -230,10 +241,10 @@ public:
   QPlatformPixmap *createPlatformPixmap(
       QPlatformPixmap::PixelType type) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall1 call = reinterpret_cast<CuteQPlatformIntegrationCall1>(taken[1]);
-      void * given = call(this, static_cast<int>(type), &handled);
-      if (handled) return static_cast<QPlatformPixmap *>(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall1 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, static_cast<int>(type), &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformPixmap *>(cuteGiven);
     }
     return QPlatformIntegration::createPlatformPixmap(type);
   }
@@ -242,22 +253,22 @@ public:
   //      *window) const
   QPlatformWindow *createPlatformWindow(QWindow *window) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall2 call = reinterpret_cast<CuteQPlatformIntegrationCall2>(taken[2]);
-      void * given = call(this, window, &handled);
-      if (handled) return static_cast<QPlatformWindow *>(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall2 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, window, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformWindow *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QPlatformWindow *QPlatformIntegration::createForeignWindow(QWindow
   //      *a0, WId a1) const
   QPlatformWindow *createForeignWindow(QWindow *a0, WId a1) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall3 call = reinterpret_cast<CuteQPlatformIntegrationCall3>(taken[3]);
-      void * given = call(this, a0, a1, &handled);
-      if (handled) return static_cast<QPlatformWindow *>(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall3 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, a0, a1, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformWindow *>(cuteGiven);
     }
     return QPlatformIntegration::createForeignWindow(a0, a1);
   }
@@ -268,12 +279,12 @@ public:
   QPlatformBackingStore *createPlatformBackingStore(
       QWindow *window) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall4 call = reinterpret_cast<CuteQPlatformIntegrationCall4>(taken[4]);
-      void * given = call(this, window, &handled);
-      if (handled) return static_cast<QPlatformBackingStore *>(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall4 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, window, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformBackingStore *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
 #if !defined(QT_NO_OPENGL)
@@ -283,10 +294,10 @@ public:
   QPlatformOpenGLContext *createPlatformOpenGLContext(
       QOpenGLContext *context) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall5 call = reinterpret_cast<CuteQPlatformIntegrationCall5>(taken[5]);
-      void * given = call(this, context, &handled);
-      if (handled) return static_cast<QPlatformOpenGLContext *>(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall5 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, context, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformOpenGLContext *>(cuteGiven);
     }
     return QPlatformIntegration::createPlatformOpenGLContext(context);
   }
@@ -298,10 +309,10 @@ public:
   QPaintEngine *createImagePaintEngine(
       QPaintDevice *paintDevice) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall6 call = reinterpret_cast<CuteQPlatformIntegrationCall6>(taken[6]);
-      void * given = call(this, paintDevice, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall6 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall6>(taken[6]);
+      void * cuteGiven = cuteCall(this, paintDevice, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QPlatformIntegration::createImagePaintEngine(paintDevice);
   }
@@ -310,21 +321,21 @@ public:
   //      *QPlatformIntegration::createEventDispatcher() const
   QAbstractEventDispatcher *createEventDispatcher() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall7 call = reinterpret_cast<CuteQPlatformIntegrationCall7>(taken[7]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QAbstractEventDispatcher *>(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall7 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall7>(taken[7]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstractEventDispatcher *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  void QPlatformIntegration::initialize()
   void initialize() override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall8 call = reinterpret_cast<CuteQPlatformIntegrationCall8>(taken[8]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall8 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall8>(taken[8]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformIntegration::initialize();
   }
@@ -332,10 +343,10 @@ public:
   //  void QPlatformIntegration::destroy()
   void destroy() override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall9 call = reinterpret_cast<CuteQPlatformIntegrationCall9>(taken[9]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall9 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall9>(taken[9]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformIntegration::destroy();
   }
@@ -343,10 +354,10 @@ public:
   //  QPlatformFontDatabase *QPlatformIntegration::fontDatabase() const
   QPlatformFontDatabase *fontDatabase() const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall10 call = reinterpret_cast<CuteQPlatformIntegrationCall10>(taken[10]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformFontDatabase *>(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall10 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall10>(taken[10]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformFontDatabase *>(cuteGiven);
     }
     return QPlatformIntegration::fontDatabase();
   }
@@ -355,10 +366,10 @@ public:
   //  QPlatformClipboard *QPlatformIntegration::clipboard() const
   QPlatformClipboard *clipboard() const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall11 call = reinterpret_cast<CuteQPlatformIntegrationCall11>(taken[11]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformClipboard *>(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall11 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall11>(taken[11]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformClipboard *>(cuteGiven);
     }
     return QPlatformIntegration::clipboard();
   }
@@ -368,10 +379,10 @@ public:
   //  QPlatformDrag *QPlatformIntegration::drag() const
   QPlatformDrag *drag() const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall12 call = reinterpret_cast<CuteQPlatformIntegrationCall12>(taken[12]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformDrag *>(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall12 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall12>(taken[12]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformDrag *>(cuteGiven);
     }
     return QPlatformIntegration::drag();
   }
@@ -380,10 +391,10 @@ public:
   //  QPlatformInputContext *QPlatformIntegration::inputContext() const
   QPlatformInputContext *inputContext() const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall13 call = reinterpret_cast<CuteQPlatformIntegrationCall13>(taken[13]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformInputContext *>(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall13 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall13>(taken[13]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformInputContext *>(cuteGiven);
     }
     return QPlatformIntegration::inputContext();
   }
@@ -392,10 +403,10 @@ public:
   //  QPlatformAccessibility *QPlatformIntegration::accessibility() const
   QPlatformAccessibility *accessibility() const override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall14 call = reinterpret_cast<CuteQPlatformIntegrationCall14>(taken[14]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformAccessibility *>(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall14 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall14>(taken[14]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformAccessibility *>(cuteGiven);
     }
     return QPlatformIntegration::accessibility();
   }
@@ -405,10 +416,10 @@ public:
   //      const
   QPlatformNativeInterface *nativeInterface() const override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall15 call = reinterpret_cast<CuteQPlatformIntegrationCall15>(taken[15]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformNativeInterface *>(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall15 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall15>(taken[15]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformNativeInterface *>(cuteGiven);
     }
     return QPlatformIntegration::nativeInterface();
   }
@@ -416,10 +427,10 @@ public:
   //  QPlatformServices *QPlatformIntegration::services() const
   QPlatformServices *services() const override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall16 call = reinterpret_cast<CuteQPlatformIntegrationCall16>(taken[16]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformServices *>(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall16 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall16>(taken[16]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformServices *>(cuteGiven);
     }
     return QPlatformIntegration::services();
   }
@@ -427,10 +438,10 @@ public:
   //  QVariant QPlatformIntegration::styleHint(StyleHint hint) const
   QVariant styleHint(QPlatformIntegration::StyleHint hint) const override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall17 call = reinterpret_cast<CuteQPlatformIntegrationCall17>(taken[17]);
-      const QVariant * given = call(this, static_cast<int>(hint), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall17 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall17>(taken[17]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(hint), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlatformIntegration::styleHint(hint);
   }
@@ -440,10 +451,10 @@ public:
   //      const
   Qt::WindowState defaultWindowState(Qt::WindowFlags a0) const override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall18 call = reinterpret_cast<CuteQPlatformIntegrationCall18>(taken[18]);
-      int given = call(this, static_cast<int>(a0.toInt()), &handled);
-      if (handled) return static_cast<Qt::WindowState>(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall18 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall18>(taken[18]);
+      int cuteGiven = cuteCall(this, static_cast<int>(a0.toInt()), &cuteHandled);
+      if (cuteHandled) return static_cast<Qt::WindowState>(cuteGiven);
     }
     return QPlatformIntegration::defaultWindowState(a0);
   }
@@ -452,33 +463,56 @@ public:
   //      const
   Qt::KeyboardModifiers queryKeyboardModifiers() const override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall19 call = reinterpret_cast<CuteQPlatformIntegrationCall19>(taken[19]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<Qt::KeyboardModifier>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall19 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall19>(taken[19]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::KeyboardModifier>::fromInt(cuteGiven);
     }
     return QPlatformIntegration::queryKeyboardModifiers();
   }
 
+  //  QList<int> QPlatformIntegration::possibleKeys(const QKeyEvent *a0)
+  //      const
+  QList<int> possibleKeys(const QKeyEvent *a0) const override {
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall20 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall20>(taken[20]);
+      const QList<int> * cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPlatformIntegration::possibleKeys(a0);
+  }
+
   //  QPlatformKeyMapper *QPlatformIntegration::keyMapper() const
   QPlatformKeyMapper *keyMapper() const override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall20 call = reinterpret_cast<CuteQPlatformIntegrationCall20>(taken[20]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformKeyMapper *>(given);
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall21 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall21>(taken[21]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformKeyMapper *>(cuteGiven);
     }
     return QPlatformIntegration::keyMapper();
+  }
+
+  //  QStringList QPlatformIntegration::themeNames() const
+  QStringList themeNames() const override {
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall22 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall22>(taken[22]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPlatformIntegration::themeNames();
   }
 
   //  QPlatformTheme *QPlatformIntegration::createPlatformTheme(const
   //      QString &name) const
   QPlatformTheme *createPlatformTheme(const QString &name) const override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall21 call = reinterpret_cast<CuteQPlatformIntegrationCall21>(taken[21]);
-      void * given = call(this, &name, &handled);
-      if (handled) return static_cast<QPlatformTheme *>(given);
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall23 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall23>(taken[23]);
+      void * cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformTheme *>(cuteGiven);
     }
     return QPlatformIntegration::createPlatformTheme(name);
   }
@@ -487,11 +521,11 @@ public:
   //      eenSurface(QOffscreenSurface *surface) const
   QPlatformOffscreenSurface *createPlatformOffscreenSurface(
       QOffscreenSurface *surface) const override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall22 call = reinterpret_cast<CuteQPlatformIntegrationCall22>(taken[22]);
-      void * given = call(this, surface, &handled);
-      if (handled) return static_cast<QPlatformOffscreenSurface *>(given);
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall24 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall24>(taken[24]);
+      void * cuteGiven = cuteCall(this, surface, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformOffscreenSurface *>(cuteGiven);
     }
     return QPlatformIntegration::createPlatformOffscreenSurface(surface);
   }
@@ -503,11 +537,11 @@ public:
   QPlatformSessionManager *createPlatformSessionManager(
       const QString &id,
       const QString &key) const override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall23 call = reinterpret_cast<CuteQPlatformIntegrationCall23>(taken[23]);
-      void * given = call(this, &id, &key, &handled);
-      if (handled) return static_cast<QPlatformSessionManager *>(given);
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall25 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall25>(taken[25]);
+      void * cuteGiven = cuteCall(this, &id, &key, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformSessionManager *>(cuteGiven);
     }
     return QPlatformIntegration::createPlatformSessionManager(id, key);
   }
@@ -515,11 +549,11 @@ public:
 
   //  void QPlatformIntegration::sync()
   void sync() override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall24 call = reinterpret_cast<CuteQPlatformIntegrationCall24>(taken[24]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall26 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall26>(taken[26]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformIntegration::sync();
   }
@@ -528,11 +562,11 @@ public:
   //  QOpenGLContext::OpenGLModuleType
   //      QPlatformIntegration::openGLModuleType()
   QOpenGLContext::OpenGLModuleType openGLModuleType() override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall25 call = reinterpret_cast<CuteQPlatformIntegrationCall25>(taken[25]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QOpenGLContext::OpenGLModuleType>(given);
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall27 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall27>(taken[27]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QOpenGLContext::OpenGLModuleType>(cuteGiven);
     }
     return QPlatformIntegration::openGLModuleType();
   }
@@ -541,44 +575,44 @@ public:
   //  void QPlatformIntegration::setApplicationIcon(const QIcon &icon)
   //      const
   void setApplicationIcon(const QIcon &icon) const override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall26 call = reinterpret_cast<CuteQPlatformIntegrationCall26>(taken[26]);
-      call(this, &icon, &handled);
-      if (handled) return;
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall28 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall28>(taken[28]);
+      cuteCall(this, &icon, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformIntegration::setApplicationIcon(icon);
   }
 
   //  void QPlatformIntegration::setApplicationBadge(qint64 number)
   void setApplicationBadge(qint64 number) override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall27 call = reinterpret_cast<CuteQPlatformIntegrationCall27>(taken[27]);
-      call(this, number, &handled);
-      if (handled) return;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall29 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall29>(taken[29]);
+      cuteCall(this, number, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformIntegration::setApplicationBadge(number);
   }
 
   //  void QPlatformIntegration::beep() const
   void beep() const override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall28 call = reinterpret_cast<CuteQPlatformIntegrationCall28>(taken[28]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall30 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall30>(taken[30]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformIntegration::beep();
   }
 
   //  void QPlatformIntegration::quit() const
   void quit() const override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall29 call = reinterpret_cast<CuteQPlatformIntegrationCall29>(taken[29]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall31 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall31>(taken[31]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformIntegration::quit();
   }
@@ -589,11 +623,11 @@ public:
   //      ce *instance) const
   QPlatformVulkanInstance *createPlatformVulkanInstance(
       QVulkanInstance *instance) const override {
-    if (taken[30]) {
-      int handled = 0;
-      CuteQPlatformIntegrationCall30 call = reinterpret_cast<CuteQPlatformIntegrationCall30>(taken[30]);
-      void * given = call(this, instance, &handled);
-      if (handled) return static_cast<QPlatformVulkanInstance *>(given);
+    if (taken[32]) {
+      int cuteHandled = 0;
+      CuteQPlatformIntegrationCall32 cuteCall = reinterpret_cast<CuteQPlatformIntegrationCall32>(taken[32]);
+      void * cuteGiven = cuteCall(this, instance, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformVulkanInstance *>(cuteGiven);
     }
     return QPlatformIntegration::createPlatformVulkanInstance(instance);
   }
@@ -1157,4 +1191,25 @@ QPlatformVulkanInstance *ritual_own_ZNK20QPlatformIntegration28createPlatformVul
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QPlatformIntegration__QList_int(QList<int> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<int> QPlatformIntegration::possibleKeys(const QKeyEvent *a0) const
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_own_ZNK20QPlatformIntegration12possibleKeysEPK9QKeyEvent(
+    const QPlatformIntegration *self,
+    const QKeyEvent *a0) {
+  return new QList<int>(
+      static_cast<const OwnQPlatformIntegration *>(self)->OwnQPlatformIntegration::possibleKeys(
+          a0));
+}
+
+//  QStringList QPlatformIntegration::themeNames() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK20QPlatformIntegration10themeNamesEv(
+    const QPlatformIntegration *self) {
+  return new QList<QString>(self->QPlatformIntegration::themeNames());
 }

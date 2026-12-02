@@ -23,6 +23,7 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
+from . import LayoutSide, QLayoutPolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -59,7 +60,7 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGridLayoutEngine that has a ritual and that Python
-  can call so far, 48 names in all: 'rowCount', 'columnCount', 'itemCount',
+  can call so far, 49 names in all: 'rowCount', 'columnCount', 'itemCount',
   'itemAt', 'effectiveFirstRow', 'effectiveLastRow', 'setSpacing', 'spacing',
   'setRowSpacing', 'rowSpacing', 'setRowStretchFactor', 'rowStretchFactor',
   'setRowSizeHint', 'rowSizeHint', 'uniformCellWidths',
@@ -68,26 +69,24 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
   'addItem', 'removeItem', 'deleteItems', 'insertRow', 'removeRows',
   'invalidate', 'setGeometries', 'cellRect', 'sizeHint',
   'ensureDynamicConstraint', 'hasDynamicConstraint', 'constraintOrientation',
-  'transpose', 'setVisualDirection', 'visualDirection', 'grossRoundUp',
-  'maybeExpandGrid', 'regenerateGrid', 'internalGridRowCount',
-  'internalGridColumnCount', 'setItemAt', 'insertOrRemoveRows',
-  'fillRowData', 'ensureEffectiveFirstAndLastRows', 'ensureColumnAndRowData',
-  'ensureGeometries'. It can be made from Python, in 2 ways; see '__init__'.
-  The data members of Qt's QGridLayoutEngine that Python can read are
-  attributes, 16 in all: 'q_items', 'q_grid', 'm_visualDirection',
-  'm_defaultAlignment', 'm_snapToPixelGrid', 'm_uniformCellWidths',
-  'm_uniformCellHeights', 'q_cachedConstraintOrientation', 'q_columnData',
-  'q_rowData', 'q_cachedSize', 'q_xx', 'q_yy', 'q_widths', 'q_heights',
-  'q_descents'; see the section 'NAMESPACE'.
+  'controlTypes', 'transpose', 'setVisualDirection', 'visualDirection',
+  'grossRoundUp', 'maybeExpandGrid', 'regenerateGrid',
+  'internalGridRowCount', 'internalGridColumnCount', 'setItemAt',
+  'insertOrRemoveRows', 'fillRowData', 'ensureEffectiveFirstAndLastRows',
+  'ensureColumnAndRowData', 'ensureGeometries'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QGridLayoutEngine that
+  Python can read are attributes, 16 in all: 'q_items', 'q_grid',
+  'm_visualDirection', 'm_defaultAlignment', 'm_snapToPixelGrid',
+  'm_uniformCellWidths', 'm_uniformCellHeights',
+  'q_cachedConstraintOrientation', 'q_columnData', 'q_rowData',
+  'q_cachedSize', 'q_xx', 'q_yy', 'q_widths', 'q_heights', 'q_descents'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGridLayoutEngine::~QGridLayoutEngine()': the destructor: Python
     removes its C++ QGridLayoutEngine by it, and has no other use for it.
-  - Qt's 'QLayoutPolicy::ControlTypes
-    QGridLayoutEngine::controlTypes(LayoutSide side) const': names the enum
-    'LayoutSide', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -108,8 +107,8 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
   - A function giving a QGridLayoutEngine back gives a copy the ritual made
     for Python, in a new cute QGridLayoutEngine.
   - Each name of Qt's QGridLayoutEngine that has no cute function yet,
-    'controlTypes', 'dynamicallyConstrainedSizeHint', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'dynamicallyConstrainedSizeHint', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -953,6 +952,34 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
     #  Qt::Orientation QGridLayoutEngine::constraintOrientation() const
     return Qt.Orientation(self.uglySide.call(
         'ritual_ZNK17QGridLayoutEngine21constraintOrientationEv',
+    ))
+
+  @overload(LayoutSide)
+  def controlTypes(self, side: LayoutSide) -> QLayoutPolicy.ControlTypes:
+    """
+    Calls Qt's 'QLayoutPolicy::ControlTypes
+    QGridLayoutEngine::controlTypes(LayoutSide side) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgridlayoutengine.html#controlTypes
+
+    Parameters
+    ----------
+
+    side : LayoutSide
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QLayoutPolicy.ControlTypes
+      The value standing for the combination Qt gave back.
+    """
+    #  QLayoutPolicy::ControlTypes QGridLayoutEngine::controlTypes(LayoutSide
+    #      side) const
+    return QLayoutPolicy.ControlTypes(self.uglySide.call(
+        'ritual_ZNK17QGridLayoutEngine12controlTypesE10LayoutSide',
+        side.value,
     ))
 
   def visualDirection(self) -> Qt.LayoutDirection:
@@ -2095,19 +2122,6 @@ class QGridLayoutEngine(CuteMixin, metaclass=MetaCute):
         'ractLayoutStyleInfo',
         self._valueOf(size), self._addressOf(styleInfo),
     )
-
-  @staticmethod
-  def controlTypes(*__, **_) -> Never:
-    """
-    Qt's 'QLayoutPolicy::ControlTypes
-    QGridLayoutEngine::controlTypes(LayoutSide side) const': names the enum
-    'LayoutSide', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QGridLayoutEngine.controlTypes' has no cute function yet. Qt's "
-        "'QLayoutPolicy::ControlTypes "
-        "QGridLayoutEngine::controlTypes(LayoutSide side) const': names the "
-        "enum 'LayoutSide', whose class cannot be named here.")
 
   @staticmethod
   def dynamicallyConstrainedSizeHint(*__, **_) -> Never:

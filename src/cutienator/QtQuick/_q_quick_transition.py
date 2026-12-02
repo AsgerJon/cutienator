@@ -16,14 +16,24 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QMetaObject
+  from ..QtQml import QQmlProperty
+  from . import QQuickStateAction, QQuickTransitionInstance
+  from . import QQuickTransitionManager
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQmlProperty = WAIT['QQmlProperty']
+  QQuickStateAction = WAIT['QQuickStateAction']
+  QQuickTransitionManager = WAIT['QQuickTransitionManager']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,11 +52,12 @@ class QQuickTransition(QObject):
   -----------
 
   Every function of Qt's QQuickTransition that has a ritual and that Python
-  can call so far, 18 names in all: 'metaObject', 'tr', 'd_func',
+  can call so far, 19 names in all: 'metaObject', 'tr', 'd_func',
   'fromState', 'setFromState', 'toState', 'setToState', 'reversible',
-  'setReversible', 'enabled', 'setEnabled', 'running', 'setReversed',
-  'fromChanged', 'toChanged', 'reversibleChanged', 'enabledChanged',
-  'runningChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'setReversible', 'enabled', 'setEnabled', 'running', 'prepare',
+  'setReversed', 'fromChanged', 'toChanged', 'reversibleChanged',
+  'enabledChanged', 'runningChanged'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,11 +74,6 @@ class QQuickTransition(QObject):
   - Qt's 'QQmlListProperty<QQuickAbstractAnimation>
     QQuickTransition::animations()': gives a type Python has no way to take
     yet.
-  - Qt's 'QQuickTransitionInstance
-    *QQuickTransition::prepare(QQuickStateOperation::ActionList &actions,
-    QList<QQmlProperty> &after, QQuickTransitionManager *end, QObject
-    *defaultTarget)': names 'QQuickStateOperation::ActionList', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -89,8 +95,8 @@ class QQuickTransition(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickTransition that has no cute function yet,
-    'animations', 'prepare', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'animations', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,7 +166,7 @@ class QQuickTransition(QObject):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QObject',)
 
-  #  A C++ QQuickTransition Python makes is of a C++ class of ours, in which
+  #  A C++ QQuickTransition Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickTransition'
@@ -416,6 +422,73 @@ class QQuickTransition(QObject):
     #  QQuickTransitionPrivate *QQuickTransition::d_func()
     return self.uglySide.call('ritual_ZN16QQuickTransition6d_funcEv')
 
+  @overload(
+      QList[QQuickStateAction], QList[QQmlProperty], QQuickTransitionManager,
+      QObject,
+  )
+  @overload(
+      QList[QQuickStateAction], QList[QQmlProperty], QQuickTransitionManager,
+      NoneType,
+  )
+  @overload(QList[QQuickStateAction], QList[QQmlProperty], NoneType, QObject)
+  @overload(
+      QList[QQuickStateAction], QList[QQmlProperty], NoneType, NoneType,
+  )
+  def prepare(
+      self,
+      actions: QList[QQuickStateAction],
+      after: QList[QQmlProperty],
+      end: Optional[QQuickTransitionManager],
+      defaultTarget: Optional[QObject],
+  ) -> Tuple[Optional[QQuickTransitionInstance], QList[QQuickStateAction], QList[QQmlProperty]]:
+    """
+    Calls Qt's 'QQuickTransitionInstance
+    *QQuickTransition::prepare(QQuickStateOperation::ActionList &actions,
+    QList<QQmlProperty> &after, QQuickTransitionManager *end, QObject
+    *defaultTarget)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquicktransition.html#prepare
+
+    Parameters
+    ----------
+
+    actions : QList[QQuickStateAction]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    after : QList[QQmlProperty]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    end : Optional[QQuickTransitionManager]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    defaultTarget : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[Optional[QQuickTransitionInstance], QList[QQuickStateAction], QList[QQmlProperty]]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'actions' and 'after'.
+    """
+    #  QQuickTransitionInstance
+    #      *QQuickTransition::prepare(QQuickStateOperation::ActionList
+    #      &actions, QList<QQmlProperty> &after, QQuickTransitionManager
+    #      *end, QObject *defaultTarget)
+    address = self.uglySide.call(
+        'ritual_ZN16QQuickTransition7prepareER5QListI17QQuickStateActionERS'
+        '0_I12QQmlPropertyEP23QQuickTransitionManagerP7QObject',
+        self._valueOf(actions), self._valueOf(after), self._addressOf(end),
+        self._addressOf(defaultTarget, 'QObject'),
+    )
+    from . import QQuickTransitionInstance
+    given = QQuickTransitionInstance._cuteAt(address)
+    return given, actions, after
+
   def fromChanged(self) -> None:
     """
     Calls Qt's 'void QQuickTransition::fromChanged()'.
@@ -476,20 +549,3 @@ class QQuickTransition(QObject):
         "'QQmlListProperty<QQuickAbstractAnimation> "
         "QQuickTransition::animations()': gives a type Python has no way to "
         "take yet.")
-
-  @staticmethod
-  def prepare(*__, **_) -> Never:
-    """
-    Qt's 'QQuickTransitionInstance
-    *QQuickTransition::prepare(QQuickStateOperation::ActionList &actions,
-    QList<QQmlProperty> &after, QQuickTransitionManager *end, QObject
-    *defaultTarget)': names 'QQuickStateOperation::ActionList', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickTransition.prepare' has no cute function yet. Qt's "
-        "'QQuickTransitionInstance "
-        "*QQuickTransition::prepare(QQuickStateOperation::ActionList "
-        "&actions, QList<QQmlProperty> &after, QQuickTransitionManager "
-        "*end, QObject *defaultTarget)': names "
-        "'QQuickStateOperation::ActionList', which has no cute class yet.")

@@ -136,27 +136,63 @@ inline ClipResults AdditiveClipBlend::doBlend(const QList<ClipResults> &blendDat
 //  A Qt3DAnimation::Animation::AdditiveClipBlend that Python can take functions over in. Every Qt3DAnimation::Animation::AdditiveClipBlend
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef double (*CuteQt3DAnimation_Animation_AdditiveClipBlendCall0)(const void *, int *);
+typedef const QList<Qt3DCore::QNodeId> * (*CuteQt3DAnimation_Animation_AdditiveClipBlendCall0)(const void *, int *);
+typedef const QList<Qt3DCore::QNodeId> * (*CuteQt3DAnimation_Animation_AdditiveClipBlendCall1)(const void *, int *);
+typedef double (*CuteQt3DAnimation_Animation_AdditiveClipBlendCall2)(const void *, int *);
 class CuteQt3DAnimation_Animation_AdditiveClipBlend : public Qt3DAnimation::Animation::AdditiveClipBlend {
 public:
   using Qt3DAnimation::Animation::AdditiveClipBlend::AdditiveClipBlend;
-  void *taken[1] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK13Qt3DAnimation9Animation13ClipBlendNode8durationEv")) {
+    if (!std::strcmp(key, "_ZNK13Qt3DAnimation9Animation13ClipBlendNode16allDependencyIdsEv")) {
       taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK13Qt3DAnimation9Animation13ClipBlendNode20currentDependencyIdsEv")) {
+      taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK13Qt3DAnimation9Animation13ClipBlendNode8durationEv")) {
+      taken[2] = call;
       return true;
     }
     return false;
   }
 
+  //  QList<Qt3DCore::QNodeId>
+  //      Qt3DAnimation::Animation::AdditiveClipBlend::allDependencyIds()
+  //      const
+  QList<Qt3DCore::QNodeId> allDependencyIds() const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQt3DAnimation_Animation_AdditiveClipBlendCall0 cuteCall = reinterpret_cast<CuteQt3DAnimation_Animation_AdditiveClipBlendCall0>(taken[0]);
+      const QList<Qt3DCore::QNodeId> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return Qt3DAnimation::Animation::AdditiveClipBlend::allDependencyIds();
+  }
+
+  //  QList<Qt3DCore::QNodeId>
+  //      Qt3DAnimation::Animation::AdditiveClipBlend::currentDependencyIds
+  //      () const
+  QList<Qt3DCore::QNodeId> currentDependencyIds() const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQt3DAnimation_Animation_AdditiveClipBlendCall1 cuteCall = reinterpret_cast<CuteQt3DAnimation_Animation_AdditiveClipBlendCall1>(taken[1]);
+      const QList<Qt3DCore::QNodeId> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return Qt3DAnimation::Animation::AdditiveClipBlend::currentDependencyIds();
+  }
+
   //  double Qt3DAnimation::Animation::AdditiveClipBlend::duration() const
   double duration() const override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQt3DAnimation_Animation_AdditiveClipBlendCall0 call = reinterpret_cast<CuteQt3DAnimation_Animation_AdditiveClipBlendCall0>(taken[0]);
-      double given = call(this, &handled);
-      if (handled) return given;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQt3DAnimation_Animation_AdditiveClipBlendCall2 cuteCall = reinterpret_cast<CuteQt3DAnimation_Animation_AdditiveClipBlendCall2>(taken[2]);
+      double cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return Qt3DAnimation::Animation::AdditiveClipBlend::duration();
   }
@@ -357,4 +393,27 @@ void ritual_set_13Qt3DAnimation9Animation17AdditiveClipBlend16m_additiveFactor(
     Qt3DAnimation::Animation::AdditiveClipBlend *self,
     float value) {
   self->m_additiveFactor = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<Qt3DCore::QNodeId>
+//      Qt3DAnimation::Animation::AdditiveClipBlend::allDependencyIds() const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_own_ZNK13Qt3DAnimation9Animation17AdditiveClipBlend16allDependencyIdsEv(
+    const Qt3DAnimation::Animation::AdditiveClipBlend *self) {
+  return new QList<Qt3DCore::QNodeId>(
+      self->Qt3DAnimation::Animation::AdditiveClipBlend::allDependencyIds());
+}
+
+//  QList<Qt3DCore::QNodeId>
+//      Qt3DAnimation::Animation::AdditiveClipBlend::currentDependencyIds()
+//      const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_own_ZNK13Qt3DAnimation9Animation17AdditiveClipBlend20currentDependencyIdsEv(
+    const Qt3DAnimation::Animation::AdditiveClipBlend *self) {
+  return new QList<Qt3DCore::QNodeId>(
+      self->Qt3DAnimation::Animation::AdditiveClipBlend::currentDependencyIds());
 }

@@ -19,17 +19,20 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
+from ..QtWidgets import QGraphicsItem
 from . import PolarChartAxis
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QSizeF
   from ..QtGui import QColor, QPen
+  from . import QAbstractAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractAxis = WAIT['QtCharts:QAbstractAxis']
   QColor = WAIT['QColor']
   QPen = WAIT['QPen']
   QSizeF = WAIT['QSizeF']
@@ -56,8 +59,8 @@ class PolarChartAxisRadial(PolarChartAxis):
   'preferredAxisRadius', 'handleArrowPenChanged', 'handleGridPenChanged',
   'handleMinorArrowPenChanged', 'handleMinorGridPenChanged',
   'handleGridLineColorChanged', 'handleMinorGridLineColorChanged',
-  'updateMinorTickGeometry'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'updateMinorTickGeometry'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +75,7 @@ class PolarChartAxisRadial(PolarChartAxis):
   What has no ritual
   ------------------
 
-  3 of the 21 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 21 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -90,9 +91,6 @@ class PolarChartAxisRadial(PolarChartAxis):
   - Qt tells when it has removed the C++ PolarChartAxisRadial. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's PolarChartAxisRadial that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,8 +148,8 @@ class PolarChartAxisRadial(PolarChartAxis):
   #  The class of Qt this class stands for.
   __qt_class__ = 'PolarChartAxisRadial'
 
-  #  A C++ PolarChartAxisRadial Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ PolarChartAxisRadial Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_PolarChartAxisRadial'
 
@@ -270,20 +268,51 @@ class PolarChartAxisRadial(PolarChartAxis):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QAbstractAxis, QGraphicsItem)
+  @overload(QAbstractAxis, NoneType)
+  @overload(NoneType, QGraphicsItem)
+  @overload(NoneType, NoneType)
+  @overload(QAbstractAxis, QGraphicsItem, bool)
+  @overload(QAbstractAxis, NoneType, bool)
+  @overload(NoneType, QGraphicsItem, bool)
+  @overload(NoneType, NoneType, bool)
+  def __init__(
+      self,
+      axis: Optional[QAbstractAxis],
+      item: Optional[QGraphicsItem],
+      intervalAxis: bool = False,
+  ) -> None:
     """
-    Qt's 'PolarChartAxisRadial::PolarChartAxisRadial(QAbstractAxis *axis,
-    QGraphicsItem *item, bool intervalAxis)': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's
+    'PolarChartAxisRadial::PolarChartAxisRadial(QAbstractAxis *axis,
+    QGraphicsItem *item, bool intervalAxis)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/polarchartaxisradial.html#PolarChartAxisRadial
+
+    Parameters
+    ----------
+
+    axis : Optional[QAbstractAxis]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    item : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    intervalAxis : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
     """
-    raise NotImplementedError(
-        "'PolarChartAxisRadial.__init__' has no cute function yet. Qt's "
-        "'PolarChartAxisRadial::PolarChartAxisRadial(QAbstractAxis *axis, "
-        "QGraphicsItem *item, bool intervalAxis)': the class is abstract, "
-        "so C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+    #  PolarChartAxisRadial::PolarChartAxisRadial(QAbstractAxis *axis,
+    #      QGraphicsItem *item, bool intervalAxis)
+    self._noteCreation(PolarChartAxisRadial, lambda: Rituals.call(
+        'ritual_ZN20PolarChartAxisRadialC1EP13QAbstractAxisP13QGraphicsItem'
+        'b',
+        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
+        intervalAxis,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

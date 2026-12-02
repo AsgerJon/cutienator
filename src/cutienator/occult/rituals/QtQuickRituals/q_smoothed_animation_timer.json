@@ -27,6 +27,7 @@
     "ritual_take_QSmoothedAnimationTimer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSmoothedAnimationTimer": ["address"],
     "ritual_get_23QSmoothedAnimationTimer11m_animation": [
       "address", "address"
     ],

@@ -24,7 +24,7 @@ class RitualFileExpert(RitualExpert):
   Writes the text of the ritual file of a class and of the sigil file
   that goes with it, from what the generator decided: a heading, the
   lines pulling in the header files the rituals need, the code taken
-  from Qt's source, the classes of ours, and each ritual under the Qt
+  from Qt's source, the Cute++ classes, and each ritual under the Qt
   function it calls; see 'getRitualText' and 'getSigilText'. Nothing is
   written to a file here; 'RitualGenerator.write' does that.
   """
@@ -83,7 +83,7 @@ class RitualFileExpert(RitualExpert):
     belongs to, the first line being 1: the last ritual whose own line,
     as 'writeRitual' writes it, stands at or before it. '' for a line
     before every ritual: a line pulling a file in, code taken from Qt's
-    source, or a class of ours.
+    source, or a Cute++ class.
     """
     found = ''
     for line in lines[:max(lineNumber, 0)]:
@@ -155,7 +155,7 @@ class RitualFileExpert(RitualExpert):
     for ritual in generator.getWritten():
       needed.extend(n for n in ritual['needs'] if n not in needed)
     if cuteExpert.hasCuteClass():
-      #  The C++ class of ours holds the functions of the classes this
+      #  The Cute++ class holds the functions of the classes this
       #  one is built on as well, and a value one of them takes or
       #  gives has to be known in full here.
       for function in cuteExpert.getOverridable():
@@ -212,6 +212,11 @@ class RitualFileExpert(RitualExpert):
     owned = [r for r in generator.getWritten() if r['kind'] == 'own']
     if any(ListExpert.isUsedBy(ritual) for ritual in generator.getWritten()):
       includeLines.append('#include <QtCore/qlist.h>')
+    if any(ListExpert.usesSet(ritual) for ritual in generator.getWritten()):
+      #  A set's 'at' steps through it with 'std::next'.
+      includeLines.append('#include <QtCore/qset.h>')
+      if '#include <iterator>' not in includeLines:
+        includeLines.append('#include <iterator>')
     if any(MapExpert.isUsedBy(ritual) for ritual in generator.getWritten()):
       includeLines.append('#include <QtCore/qmap.h>')
       includeLines.append('#include <QtCore/qhash.h>')

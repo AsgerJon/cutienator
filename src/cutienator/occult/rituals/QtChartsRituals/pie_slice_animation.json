@@ -23,6 +23,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_PieSliceAnimation": ["bool", "address", "chars", "address"],
+    "ritual_method_list_PieSliceAnimation": ["address"],
     "ritual_own_ZNK17PieSliceAnimation12interpolatedERK8QVariantS2_d": [
       "address", "address", "address", "address", "double"
     ],

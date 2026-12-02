@@ -35,6 +35,7 @@
     "ritual_take_QObjectRegistryRef": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QObjectRegistryRef": ["address"],
     "ritual_own_ZN18QObjectRegistryRef5eventEP6QEvent": [
       "bool", "address", "address"
     ]

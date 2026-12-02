@@ -65,6 +65,7 @@
     "ritual_ZNK16QQmlInstantiator6d_funcEv": ["address", "address"],
     "ritual_cast_QQmlInstantiator_QQmlParserStatus": ["address", "address"],
     "ritual_take_QQmlInstantiator": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlInstantiator": ["address"],
     "ritual_own_ZN16QQmlInstantiator10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN16QQmlInstantiator17componentCompleteEv": [
       "nothing", "address"

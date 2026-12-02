@@ -53,6 +53,7 @@
       "address", "address"
     ],
     "ritual_take_QSGPlainTexture": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSGPlainTexture": ["address"],
     "ritual_own_ZNK15QSGPlainTexture11textureSizeEv": ["address", "address"],
     "ritual_own_ZNK15QSGPlainTexture15hasAlphaChannelEv": [
       "bool", "address"

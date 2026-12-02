@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QObject, QSet
 from . import Http2, QHttp2Stream
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -80,16 +80,17 @@ class QHttp2Connection(QObject):
   'handleCONTINUATION', 'handleContinuedHEADERS', 'validateHeaderListSize',
   'acceptSetting', 'readClientPreface'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QHttp2Connection that Python can
-  read are attributes, 30 in all: 'waitingForSettingsACK', 'm_config',
-  'm_resetStreamIDs', 'm_lastPingSignature', 'm_nextStreamID',
-  'maxFrameSize', 'frameReader', 'inboundFrame', 'frameWriter',
-  'continuationExpected', 'm_headerBlockSize', 'm_peerMaxConcurrentStreams',
-  'm_maxConcurrentStreams', 'maxSessionReceiveWindowSize',
-  'sessionReceiveWindowSize', 'streamInitialReceiveWindowSize',
-  'sessionSendWindowSize', 'streamInitialSendWindowSize',
-  'm_maxHeaderListSize', 'm_upgradedConnection', 'm_goingAway',
-  'pushPromiseEnabled', 'm_lastIncomingStreamID', 'm_lastStreamToProcess',
-  'm_goawayGraceTimer', 'm_lastGoAwayLastStreamID', 'm_connectionAborted',
+  read are attributes, 31 in all: 'waitingForSettingsACK', 'm_config',
+  'm_blockedStreams', 'm_resetStreamIDs', 'm_lastPingSignature',
+  'm_nextStreamID', 'maxFrameSize', 'frameReader', 'inboundFrame',
+  'frameWriter', 'continuationExpected', 'm_headerBlockSize',
+  'm_peerMaxConcurrentStreams', 'm_maxConcurrentStreams',
+  'maxSessionReceiveWindowSize', 'sessionReceiveWindowSize',
+  'streamInitialReceiveWindowSize', 'sessionSendWindowSize',
+  'streamInitialSendWindowSize', 'm_maxHeaderListSize',
+  'm_upgradedConnection', 'm_goingAway', 'pushPromiseEnabled',
+  'm_lastIncomingStreamID', 'm_lastStreamToProcess', 'm_goawayGraceTimer',
+  'm_lastGoAwayLastStreamID', 'm_connectionAborted',
   'm_gracefulShutdownState', 'm_prefaceSent', 'm_waitingForClientPreface';
   see the section 'NAMESPACE'.
 
@@ -381,7 +382,7 @@ class QHttp2Connection(QObject):
       'incomingStreamErrorOccured',
   )
 
-  #  A C++ QHttp2Connection Python makes is of a C++ class of ours, in which
+  #  A C++ QHttp2Connection Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QHttp2Connection'
@@ -398,6 +399,7 @@ class QHttp2Connection(QObject):
   #  changed has no function writing it, and writing it is refused.
   waitingForSettingsACK = Field()
   m_config = Field()
+  m_blockedStreams = Field()
   m_resetStreamIDs = Field()
   m_lastPingSignature = Field()
   m_nextStreamID = Field()
@@ -455,6 +457,20 @@ class QHttp2Connection(QObject):
     address = self.uglySide.call('ritual_get_16QHttp2Connection8m_config')
     from . import QHttp2Configuration
     return QHttp2Configuration._cuteInside(address, self)
+
+  @m_blockedStreams.GET
+  def _getM_blockedStreams(self) -> QSet['quint32']:
+    """
+    Reads Qt's data member 'QSet<quint32> QHttp2Connection::m_blockedStreams'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QHttp2Connection. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSet<quint32> QHttp2Connection::m_blockedStreams
+    address = self.uglySide.call(
+        'ritual_get_16QHttp2Connection16m_blockedStreams',
+    )
+    return QSet['quint32']._cuteInside(address, self)
 
   @m_resetStreamIDs.GET
   def _getM_resetStreamIDs(self) -> QList['quint32']:
@@ -1048,6 +1064,24 @@ class QHttp2Connection(QObject):
     #  writes the data member QHttp2Configuration QHttp2Connection::m_config
     self.uglySide.call(
         'ritual_set_16QHttp2Connection8m_config', self._valueOf(value),
+    )
+
+  @m_blockedStreams.SET
+  def _setM_blockedStreams(self, value: QSet['quint32']) -> None:
+    """
+    Writes Qt's data member 'QSet<quint32>
+    QHttp2Connection::m_blockedStreams'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet['quint32'](value)
+    if not isinstance(value, QSet['quint32']):
+      raise TypeException('m_blockedStreams', value, QSet['quint32'])
+    #  writes the data member QSet<quint32>
+    #      QHttp2Connection::m_blockedStreams
+    self.uglySide.call(
+        'ritual_set_16QHttp2Connection16m_blockedStreams',
+        self._valueOf(value),
     )
 
   @m_resetStreamIDs.SET

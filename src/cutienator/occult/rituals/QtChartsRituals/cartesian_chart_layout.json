@@ -17,6 +17,12 @@
     ],
     "ritual_take_CartesianChartLayout": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_own_ZNK20CartesianChartLayout20calculateAxisMinimumERK6QRectFRK5QListIP16ChartAxisElementE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK20CartesianChartLayout21calculateAxisGeometryERK6QRectFRK5QListIP16ChartAxisElementEb": [
+      "address", "address", "address", "address", "bool"
     ]
   }
 }

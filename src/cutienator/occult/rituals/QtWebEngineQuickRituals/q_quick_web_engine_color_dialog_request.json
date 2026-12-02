@@ -44,6 +44,7 @@
     "ritual_take_QQuickWebEngineColorDialogRequest": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWebEngineColorDialogRequest": ["address"],
     "ritual_get_33QQuickWebEngineColorDialogRequest7m_color": [
       "address", "address"
     ],

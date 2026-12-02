@@ -47,3 +47,45 @@ void ritual_set_21QSSGSkyIblFaceTargets14renderPassDesc(
     QRhiRenderPassDescriptor *value) {
   self->renderPassDesc = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QSSGSkyIblFaceTargets>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGSkyIblFaceTargets> *ritual_list_make_QSSGSkyIblFaceTargets() {
+  return new QList<QSSGSkyIblFaceTargets>();
+}
+
+//  void QList<QSSGSkyIblFaceTargets>::append(const QSSGSkyIblFaceTargets
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGSkyIblFaceTargets(
+    QList<QSSGSkyIblFaceTargets> *self,
+    const QSSGSkyIblFaceTargets *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSSGSkyIblFaceTargets>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGSkyIblFaceTargets(
+    const QList<QSSGSkyIblFaceTargets> *self) {
+  return self->size();
+}
+
+//  const QSSGSkyIblFaceTargets &QList<QSSGSkyIblFaceTargets>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QSSGSkyIblFaceTargets *ritual_list_at_QSSGSkyIblFaceTargets(
+    const QList<QSSGSkyIblFaceTargets> *self,
+    long long index) {
+  return new QSSGSkyIblFaceTargets(self->at(index));
+}
+
+//  QList<QSSGSkyIblFaceTargets>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGSkyIblFaceTargets(
+    QList<QSSGSkyIblFaceTargets> *self) {
+  delete self;
+}

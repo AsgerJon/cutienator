@@ -430,9 +430,10 @@ class QDeclarativeGeoRouteModel(QAbstractListModel, QQmlParserStatus):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> QDeclarativeGeoRouteModel::roleNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QDeclarativeGeoRouteModel9roleNamesEv',
-    )
+    ritual = 'ritual_ZNK25QDeclarativeGeoRouteModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK25QDeclarativeGeoRouteModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 

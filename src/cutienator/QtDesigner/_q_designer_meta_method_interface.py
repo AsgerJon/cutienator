@@ -15,14 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract
+from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 from ..QtCore import QStringList
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
@@ -36,8 +34,7 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QDesignerMetaMethodInterface that has a ritual and
   that Python can call so far, 8 names in all: 'access', 'methodType',
   'parameterNames', 'parameterTypes', 'signature', 'normalizedSignature',
-  'tag', 'typeName'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'tag', 'typeName'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,9 +45,7 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 14 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  4 of the 14 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -63,9 +58,6 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDesignerMetaMethodInterface.
-  - Each name of Qt's QDesignerMetaMethodInterface that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QDesignerMetaMethodInterface, each a class in
@@ -105,24 +97,10 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDesignerMetaMethodInterface'
 
-  #  A C++ QDesignerMetaMethodInterface Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QDesignerMetaMethodInterface Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDesignerMetaMethodInterface'
-
-  #  The functions Qt calls itself that QDesignerMetaMethodInterface is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'parameterNames': (
-          'QStringList QDesignerMetaMethodInterface::parameterNames() const',
-      ),
-      'parameterTypes': (
-          'QStringList QDesignerMetaMethodInterface::parameterTypes() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QDesignerMetaMethodInterface is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -138,6 +116,16 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
           ('_ZNK28QDesignerMetaMethodInterface10methodTypeEv',
            ('int', 'enum',
             'QtDesigner:QDesignerMetaMethodInterface.MethodType'),
+           ()),
+      ),
+      'parameterNames': (
+          ('_ZNK28QDesignerMetaMethodInterface14parameterNamesEv',
+           ('address', 'list', 'QList|text'),
+           ()),
+      ),
+      'parameterTypes': (
+          ('_ZNK28QDesignerMetaMethodInterface14parameterTypesEv',
+           ('address', 'list', 'QList|text'),
            ()),
       ),
       'signature': (
@@ -213,10 +201,13 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
       gives.
     """
 
+  @abstract
   def parameterNames(self) -> QStringList:
     """
-    Calls Qt's 'QStringList QDesignerMetaMethodInterface::parameterNames()
-    const'.
+    Qt's 'QStringList QDesignerMetaMethodInterface::parameterNames() const',
+    an abstract method: a class built on QDesignerMetaMethodInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetamethodinterface.html#parameterNames
@@ -227,16 +218,14 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QDesignerMetaMethodInterface::parameterNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaMethodInterface14parameterNamesEv',
-    )
-    return QStringList._cuteOwning(address)
 
+  @abstract
   def parameterTypes(self) -> QStringList:
     """
-    Calls Qt's 'QStringList QDesignerMetaMethodInterface::parameterTypes()
-    const'.
+    Qt's 'QStringList QDesignerMetaMethodInterface::parameterTypes() const',
+    an abstract method: a class built on QDesignerMetaMethodInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetamethodinterface.html#parameterTypes
@@ -247,11 +236,6 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QDesignerMetaMethodInterface::parameterTypes() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerMetaMethodInterface14parameterTypesEv',
-    )
-    return QStringList._cuteOwning(address)
 
   @abstract
   def signature(self) -> str:
@@ -341,19 +325,20 @@ class QDesignerMetaMethodInterface(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QDesignerMetaMethodInterface::QDesignerMetaMethodInterface()': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QDesignerMetaMethodInterface::QDesignerMetaMethodInterface()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignermetamethodinterface.html
     """
-    raise NotImplementedError(
-        "'QDesignerMetaMethodInterface.__init__' has no cute function yet. "
-        "Qt's "
-        "'QDesignerMetaMethodInterface::QDesignerMetaMethodInterface()': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+    #  QDesignerMetaMethodInterface::QDesignerMetaMethodInterface()
+    self._noteCreation(QDesignerMetaMethodInterface, lambda: Rituals.call(
+        'ritual_ZN28QDesignerMetaMethodInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

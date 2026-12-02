@@ -53,8 +53,12 @@
     "ritual_take_QGraphicsSceneBspTreeIndex": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGraphicsSceneBspTreeIndex": ["address"],
     "ritual_own_ZN26QGraphicsSceneBspTreeIndex5clearEv": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK26QGraphicsSceneBspTreeIndex5itemsEN2Qt9SortOrderE": [
+      "address", "address", "int"
     ]
   }
 }

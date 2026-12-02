@@ -16,6 +16,7 @@
       "text", "chars", "chars", "int"
     ],
     "ritual_ZN17QQuickSoundEffectC1EP7QObject": ["address", "address"],
-    "ritual_take_QQuickSoundEffect": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickSoundEffect": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickSoundEffect": ["address"]
   }
 }

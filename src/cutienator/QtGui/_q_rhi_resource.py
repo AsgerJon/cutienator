@@ -16,6 +16,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -113,8 +114,8 @@ class QRhiResource(CuteMixin, metaclass=MetaCute):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QRhiImplementation',)
 
-  #  A C++ QRhiResource Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QRhiResource Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRhiResource'
 
@@ -383,3 +384,16 @@ class QRhiResource(CuteMixin, metaclass=MetaCute):
     """
     #  void QRhiResource::deleteLater()
     self.uglySide.call('ritual_ZN12QRhiResource11deleteLaterEv')
+
+
+#  Qt's 'QSet<QRhiResource *>': the set of QRhiResource, which
+#  'QSet[QRhiResource]' gives. It is made here, so that there is one as soon
+#  as there can be a QRhiResource.
+QSet.createKind(
+    QRhiResource, 'address',
+    make='ritual_qset_make_QRhiResource_ptr',
+    add='ritual_qset_add_QRhiResource_ptr',
+    size='ritual_qset_size_QRhiResource_ptr',
+    at='ritual_qset_at_QRhiResource_ptr',
+    drop='ritual_qset_drop_QRhiResource_ptr',
+)

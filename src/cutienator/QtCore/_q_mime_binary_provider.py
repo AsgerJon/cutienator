@@ -19,12 +19,19 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QMimeProviderBase, QStringList
+from . import QList, QMimeProviderBase, QSet, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from . import QMimeType
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QMimeType = WAIT['QMimeType']
 
 
 class QMimeBinaryProvider(QMimeProviderBase):
@@ -39,18 +46,17 @@ class QMimeBinaryProvider(QMimeProviderBase):
   -----------
 
   Every function of Qt's QMimeBinaryProvider that has a ritual and that
-  Python can call so far, 6 names in all: 'isValid', 'isInternalDatabase',
-  'knowsMimeType', 'hasGlobDeleteAll', 'globPatterns', 'loadMimeTypeList'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QMimeBinaryProvider that
-  Python can read are attributes, 2 in all: 'm_cacheFileNames',
-  'm_mimetypeListLoaded'; see the section 'NAMESPACE'.
+  Python can call so far, 7 names in all: 'isValid', 'isInternalDatabase',
+  'knowsMimeType', 'addAllMimeTypes', 'hasGlobDeleteAll', 'globPatterns',
+  'loadMimeTypeList'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QMimeBinaryProvider that Python can read are attributes, 3 in all:
+  'm_cacheFileNames', 'm_mimetypeNames', 'm_mimetypeListLoaded'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QMimeBinaryProvider::addAllMimeTypes(QList<QMimeType>
-    &result)': names 'QList<QMimeType>', which has no cute class yet.
   - Qt's 'QMimeTypePrivate::LocaleHash
     QMimeBinaryProvider::localeComments(const QString &name)': gives a type
     Python has no way to take yet.
@@ -337,6 +343,7 @@ class QMimeBinaryProvider(QMimeProviderBase):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_cacheFileNames = Field()
+  m_mimetypeNames = Field()
   m_mimetypeListLoaded = Field()
 
   #  Virtual Variables
@@ -359,6 +366,21 @@ class QMimeBinaryProvider(QMimeProviderBase):
         'ritual_get_19QMimeBinaryProvider16m_cacheFileNames',
     )
     return QStringList._cuteInside(address, self)
+
+  @m_mimetypeNames.GET
+  def _getM_mimetypeNames(self) -> QSet[str]:
+    """
+    Reads Qt's data member 'QSet<QString>
+    QMimeBinaryProvider::m_mimetypeNames' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QMimeBinaryProvider. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QString>
+    #      QMimeBinaryProvider::m_mimetypeNames
+    address = self.uglySide.call(
+        'ritual_get_19QMimeBinaryProvider15m_mimetypeNames',
+    )
+    return QSet[str]._cuteInside(address, self)
 
   @m_mimetypeListLoaded.GET
   def _getM_mimetypeListLoaded(self) -> bool:
@@ -401,6 +423,24 @@ class QMimeBinaryProvider(QMimeProviderBase):
     #      QMimeBinaryProvider::m_cacheFileNames
     self.uglySide.call(
         'ritual_set_19QMimeBinaryProvider16m_cacheFileNames',
+        self._valueOf(value),
+    )
+
+  @m_mimetypeNames.SET
+  def _setM_mimetypeNames(self, value: QSet[str]) -> None:
+    """
+    Writes Qt's data member 'QSet<QString>
+    QMimeBinaryProvider::m_mimetypeNames'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[str](value)
+    if not isinstance(value, QSet[str]):
+      raise TypeException('m_mimetypeNames', value, QSet[str])
+    #  writes the data member QSet<QString>
+    #      QMimeBinaryProvider::m_mimetypeNames
+    self.uglySide.call(
+        'ritual_set_19QMimeBinaryProvider15m_mimetypeNames',
         self._valueOf(value),
     )
 
@@ -493,6 +533,36 @@ class QMimeBinaryProvider(QMimeProviderBase):
     return self.uglySide.call(
         'ritual_ZN19QMimeBinaryProvider13knowsMimeTypeERK7QString', name,
     )
+
+  @overload(QList[QMimeType])
+  def addAllMimeTypes(self, result: QList[QMimeType]) -> QList[QMimeType]:
+    """
+    Calls Qt's 'void QMimeBinaryProvider::addAllMimeTypes(QList<QMimeType>
+    &result)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimebinaryprovider.html#addAllMimeTypes
+
+    Parameters
+    ----------
+
+    result : QList[QMimeType]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[QMimeType]
+      What Qt left in 'result', in that order.
+    """
+    #  void QMimeBinaryProvider::addAllMimeTypes(QList<QMimeType> &result)
+    self.uglySide.call(
+        'ritual_ZN19QMimeBinaryProvider15addAllMimeTypesER5QListI9QMimeType'
+        'E',
+        self._valueOf(result),
+    )
+    return result
 
   @overload(str)
   def hasGlobDeleteAll(self, name: str) -> bool:

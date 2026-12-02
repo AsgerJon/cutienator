@@ -176,6 +176,7 @@
     "ritual_take_QQmlDelegateModelItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlDelegateModelItem": ["address"],
     "ritual_own_ZN21QQmlDelegateModelItem13setModelIndexEiiib": [
       "nothing", "address", "int", "int", "int", "bool"
     ],

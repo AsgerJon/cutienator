@@ -539,6 +539,8 @@ __all__ = (
     'QAccessibleQuickTextEdit',
     'QQuickPre64TextEdit',
     'QQuickStateActions',
+    'QSGCustomEvents',
+    'QSGRenderLoopType',
     'QNativeInterface',
     'QQuickColorSpaceEnums',
     'QQuickFontEnums',
@@ -1075,6 +1077,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_accessible_quick_text_edit import QAccessibleQuickTextEdit
   from ._q_quick_pre64_text_edit import QQuickPre64TextEdit
   from ._q_quick_state_action import QQuickStateActions
+  from ._top_enums import QSGCustomEvents
+  from ._top_enums import QSGRenderLoopType
   from . import QNativeInterface
   from . import QQuickColorSpaceEnums
   from . import QQuickFontEnums
@@ -1610,6 +1614,8 @@ else:
       'QAccessibleQuickTextEdit': '_q_accessible_quick_text_edit',
       'QQuickPre64TextEdit': '_q_quick_pre64_text_edit',
       'QQuickStateActions': '_q_quick_state_action',
+      'QSGCustomEvents': '_top_enums',
+      'QSGRenderLoopType': '_top_enums',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QNativeInterface', 'QQuickColorSpaceEnums', 'QQuickFontEnums', 'QSGBatchRenderer', 'QSGCompressedAtlasTexture', 'QSGRhiAtlasTexture', 'QSGSoftwareHelpers', 'QtPrivate',)
@@ -1618,7 +1624,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtQuick import QQuickStateActions'. Python calls
+    as by 'from cutienator.QtQuick import QSGRenderLoopType'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

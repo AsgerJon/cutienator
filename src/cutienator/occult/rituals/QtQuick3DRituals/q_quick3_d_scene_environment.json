@@ -329,6 +329,7 @@
     "ritual_take_QQuick3DSceneEnvironment": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DSceneEnvironment": ["address"],
     "ritual_own_ZN24QQuick3DSceneEnvironment17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],

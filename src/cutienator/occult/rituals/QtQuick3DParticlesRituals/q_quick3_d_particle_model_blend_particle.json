@@ -138,6 +138,7 @@
     "ritual_take_QQuick3DParticleModelBlendParticle": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DParticleModelBlendParticle": ["address"],
     "ritual_own_ZN34QQuick3DParticleModelBlendParticle10itemChangeEN14QQuick3DObject10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
     ],

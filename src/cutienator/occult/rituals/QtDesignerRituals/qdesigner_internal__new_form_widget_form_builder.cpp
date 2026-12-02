@@ -34,37 +34,39 @@ typedef bool (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall8)(const void 
 typedef bool (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall9)(const void *, DomLayoutItem *, QLayoutItem *, QLayout *, int *);
 typedef const QIcon * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall10)(const void *, const QString *, const QString *, int *);
 typedef const QPixmap * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall11)(const void *, const QString *, const QString *, int *);
-typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall12)(const void *, DomWidget *, QWidget *, QWidget *, int *);
-typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall13)(const void *, DomLayoutItem *, QLayout *, QWidget *, int *);
-typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall14)(const void *, DomAction *, QObject *, int *);
-typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall15)(const void *, DomActionGroup *, QObject *, int *);
-typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall16)(const void *, const QString *, QObject *, const QString *, int *);
-typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall17)(const void *, DomConnections *, QWidget *, int *);
-typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall18)(const void *, int *);
-typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall19)(const void *, QIODevice *, QWidget *, int *);
-typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall20)(const void *, QIODevice *, QWidget *, int *);
-typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall21)(const void *, QAction *, int *);
-typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall22)(const void *, QWidget *, DomTabStops *, int *);
-typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall23)(const void *, QObject *, const QString *, int *);
+typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall12)(const void *, QObject *, const QList<DomProperty *> *, int *);
+typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall13)(const void *, DomWidget *, QWidget *, QWidget *, int *);
+typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall14)(const void *, DomLayoutItem *, QLayout *, QWidget *, int *);
+typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall15)(const void *, DomAction *, QObject *, int *);
+typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall16)(const void *, DomActionGroup *, QObject *, int *);
+typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall17)(const void *, const QString *, QObject *, const QString *, int *);
+typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall18)(const void *, DomConnections *, QWidget *, int *);
+typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall19)(const void *, int *);
+typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall20)(const void *, QIODevice *, QWidget *, int *);
+typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall21)(const void *, QIODevice *, QWidget *, int *);
+typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall22)(const void *, QAction *, int *);
+typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall23)(const void *, QWidget *, DomTabStops *, int *);
 typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall24)(const void *, QObject *, const QString *, int *);
-typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall25)(const void *, QWidget *, DomWidget *, DomWidget *, int *);
-typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall26)(const void *, DomUI *, QWidget *, int *);
-typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall27)(const void *, QAction *, int *);
-typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall28)(const void *, QLayout *, DomLayout *, DomWidget *, int *);
-typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall29)(const void *, QLayoutItem *, DomLayout *, DomWidget *, int *);
-typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall30)(const void *, QSpacerItem *, DomLayout *, DomWidget *, int *);
-typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall31)(const void *, QAction *, int *);
-typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall32)(const void *, QActionGroup *, int *);
-typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall33)(const void *, int *);
+typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall25)(const void *, QObject *, const QString *, int *);
+typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall26)(const void *, QWidget *, DomWidget *, DomWidget *, int *);
+typedef void (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall27)(const void *, DomUI *, QWidget *, int *);
+typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall28)(const void *, QAction *, int *);
+typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall29)(const void *, QLayout *, DomLayout *, DomWidget *, int *);
+typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall30)(const void *, QLayoutItem *, DomLayout *, DomWidget *, int *);
+typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall31)(const void *, QSpacerItem *, DomLayout *, DomWidget *, int *);
+typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall32)(const void *, QAction *, int *);
+typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall33)(const void *, QActionGroup *, int *);
 typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall34)(const void *, int *);
 typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall35)(const void *, int *);
 typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall36)(const void *, int *);
-typedef bool (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall37)(const void *, QObject *, const QString *, int *);
-typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall38)(const void *, QObject *, const QString *, const QVariant *, int *);
+typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall37)(const void *, int *);
+typedef const QList<DomProperty *> * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall38)(const void *, QObject *, int *);
+typedef bool (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall39)(const void *, QObject *, const QString *, int *);
+typedef void * (*Cuteqdesigner_internal_NewFormWidgetFormBuilderCall40)(const void *, QObject *, const QString *, const QVariant *, int *);
 class Cuteqdesigner_internal_NewFormWidgetFormBuilder : public qdesigner_internal::NewFormWidgetFormBuilder {
 public:
   using qdesigner_internal::NewFormWidgetFormBuilder::NewFormWidgetFormBuilder;
-  void *taken[39] = {};
+  void *taken[41] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QAbstractFormBuilder19createCustomWidgetsEP16DomCustomWidgets")) {
@@ -115,112 +117,120 @@ public:
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder13loadExtraInfoEP9DomWidgetP7QWidgetS3_")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder15applyPropertiesEP7QObjectRK5QListIP11DomPropertyE")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder6createEP13DomLayoutItemP7QLayoutP7QWidget")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder13loadExtraInfoEP9DomWidgetP7QWidgetS3_")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder6createEP9DomActionP7QObject")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder6createEP13DomLayoutItemP7QLayoutP7QWidget")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder6createEP14DomActionGroupP7QObject")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder6createEP9DomActionP7QObject")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder12createLayoutERK7QStringP7QObjectS2_")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder6createEP14DomActionGroupP7QObject")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder17createConnectionsEP14DomConnectionsP7QWidget")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder12createLayoutERK7QStringP7QObjectS2_")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QFormBuilder19updateCustomWidgetsEv")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder17createConnectionsEP14DomConnectionsP7QWidget")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder4loadEP9QIODeviceP7QWidget")) {
+    if (!std::strcmp(key, "_ZN12QFormBuilder19updateCustomWidgetsEv")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder4saveEP9QIODeviceP7QWidget")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder4loadEP9QIODeviceP7QWidget")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder13addMenuActionEP7QAction")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder4saveEP9QIODeviceP7QWidget")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder13applyTabStopsEP7QWidgetP11DomTabStops")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder13addMenuActionEP7QAction")) {
       taken[22] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder12createActionEP7QObjectRK7QString")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder13applyTabStopsEP7QWidgetP11DomTabStops")) {
       taken[23] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder17createActionGroupEP7QObjectRK7QString")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder12createActionEP7QObjectRK7QString")) {
       taken[24] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder13saveExtraInfoEP7QWidgetP9DomWidgetS3_")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder17createActionGroupEP7QObjectRK7QString")) {
       taken[25] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder7saveDomEP5DomUIP7QWidget")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder13saveExtraInfoEP7QWidgetP9DomWidgetS3_")) {
       taken[26] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder18createActionRefDomEP7QAction")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder7saveDomEP5DomUIP7QWidget")) {
       taken[27] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder9createDomEP7QLayoutP9DomLayoutP9DomWidget")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder18createActionRefDomEP7QAction")) {
       taken[28] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder9createDomEP11QLayoutItemP9DomLayoutP9DomWidget")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder9createDomEP7QLayoutP9DomLayoutP9DomWidget")) {
       taken[29] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder9createDomEP11QSpacerItemP9DomLayoutP9DomWidget")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder9createDomEP11QLayoutItemP9DomLayoutP9DomWidget")) {
       taken[30] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder9createDomEP7QAction")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder9createDomEP11QSpacerItemP9DomLayoutP9DomWidget")) {
       taken[31] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder9createDomEP12QActionGroup")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder9createDomEP7QAction")) {
       taken[32] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder15saveConnectionsEv")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder9createDomEP12QActionGroup")) {
       taken[33] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder17saveCustomWidgetsEv")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder15saveConnectionsEv")) {
       taken[34] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder12saveTabStopsEv")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder17saveCustomWidgetsEv")) {
       taken[35] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder13saveResourcesEv")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder12saveTabStopsEv")) {
       taken[36] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK20QAbstractFormBuilder13checkPropertyEP7QObjectRK7QString")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder13saveResourcesEv")) {
       taken[37] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder14createPropertyEP7QObjectRK7QStringRK8QVariant")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder17computePropertiesEP7QObject")) {
       taken[38] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK20QAbstractFormBuilder13checkPropertyEP7QObjectRK7QString")) {
+      taken[39] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder14createPropertyEP7QObjectRK7QStringRK8QVariant")) {
+      taken[40] = call;
       return true;
     }
     return false;
@@ -230,10 +240,10 @@ public:
   //      s(DomCustomWidgets *a0)
   void createCustomWidgets(DomCustomWidgets *a0) override {
     if (taken[0]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall0 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall0>(taken[0]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall0 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall0>(taken[0]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::NewFormWidgetFormBuilder::createCustomWidgets(a0);
   }
@@ -245,10 +255,10 @@ public:
       DomWidget *ui_widget,
       QWidget *parentWidget) override {
     if (taken[1]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall1 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall1>(taken[1]);
-      void * given = call(this, ui_widget, parentWidget, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall1 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, ui_widget, parentWidget, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
     return qdesigner_internal::QDesignerFormBuilder::createWidget(ui_widget, parentWidget);
   }
@@ -257,10 +267,10 @@ public:
   //      QWidget *parentWidget)
   QWidget *create(DomUI *ui, QWidget *parentWidget) override {
     if (taken[2]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall2 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall2>(taken[2]);
-      void * given = call(this, ui, parentWidget, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall2 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, ui, parentWidget, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
     return qdesigner_internal::QDesignerFormBuilder::create(ui, parentWidget);
   }
@@ -273,10 +283,10 @@ public:
       DomWidget *ui_parentWidget,
       bool recursive) override {
     if (taken[3]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall3 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall3>(taken[3]);
-      void * given = call(this, widget, ui_parentWidget, recursive, &handled);
-      if (handled) return static_cast<DomWidget *>(given);
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall3 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, widget, ui_parentWidget, recursive, &cuteHandled);
+      if (cuteHandled) return static_cast<DomWidget *>(cuteGiven);
     }
     return qdesigner_internal::QDesignerFormBuilder::createDom(widget, ui_parentWidget, recursive);
   }
@@ -285,10 +295,10 @@ public:
   //      *ui_widget, QWidget *parentWidget)
   QWidget *create(DomWidget *ui_widget, QWidget *parentWidget) override {
     if (taken[4]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall4 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall4>(taken[4]);
-      void * given = call(this, ui_widget, parentWidget, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall4 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, ui_widget, parentWidget, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
     return qdesigner_internal::QDesignerFormBuilder::create(ui_widget, parentWidget);
   }
@@ -300,10 +310,10 @@ public:
       QLayout *layout,
       QWidget *parentWidget) override {
     if (taken[5]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall5 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall5>(taken[5]);
-      void * given = call(this, ui_layout, layout, parentWidget, &handled);
-      if (handled) return static_cast<QLayout *>(given);
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall5 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, ui_layout, layout, parentWidget, &cuteHandled);
+      if (cuteHandled) return static_cast<QLayout *>(cuteGiven);
     }
     return qdesigner_internal::QDesignerFormBuilder::create(ui_layout, layout, parentWidget);
   }
@@ -312,10 +322,10 @@ public:
   //      ources *resources)
   void createResources(DomResources *resources) override {
     if (taken[6]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall6 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall6>(taken[6]);
-      call(this, resources, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall6 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall6>(taken[6]);
+      cuteCall(this, resources, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::QDesignerFormBuilder::createResources(resources);
   }
@@ -327,10 +337,10 @@ public:
       QWidget *parentWidget,
       const QString &name) override {
     if (taken[7]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall7 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall7>(taken[7]);
-      void * given = call(this, &widgetName, parentWidget, &name, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall7 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall7>(taken[7]);
+      void * cuteGiven = cuteCall(this, &widgetName, parentWidget, &name, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
     return qdesigner_internal::QDesignerFormBuilder::createWidget(widgetName, parentWidget, name);
   }
@@ -342,10 +352,10 @@ public:
       QWidget *widget,
       QWidget *parentWidget) override {
     if (taken[8]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall8 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall8>(taken[8]);
-      bool given = call(this, ui_widget, widget, parentWidget, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall8 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, ui_widget, widget, parentWidget, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return qdesigner_internal::QDesignerFormBuilder::addItem(ui_widget, widget, parentWidget);
   }
@@ -357,10 +367,10 @@ public:
       QLayoutItem *item,
       QLayout *layout) override {
     if (taken[9]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall9 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall9>(taken[9]);
-      bool given = call(this, ui_item, item, layout, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall9 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, ui_item, item, layout, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return qdesigner_internal::QDesignerFormBuilder::addItem(ui_item, item, layout);
   }
@@ -371,10 +381,10 @@ public:
       const QString &filePath,
       const QString &qrcPath) override {
     if (taken[10]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall10 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall10>(taken[10]);
-      const QIcon * given = call(this, &filePath, &qrcPath, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall10 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall10>(taken[10]);
+      const QIcon * cuteGiven = cuteCall(this, &filePath, &qrcPath, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return qdesigner_internal::QDesignerFormBuilder::nameToIcon(filePath, qrcPath);
   }
@@ -385,12 +395,27 @@ public:
       const QString &filePath,
       const QString &qrcPath) override {
     if (taken[11]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall11 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall11>(taken[11]);
-      const QPixmap * given = call(this, &filePath, &qrcPath, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall11 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall11>(taken[11]);
+      const QPixmap * cuteGiven = cuteCall(this, &filePath, &qrcPath, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return qdesigner_internal::QDesignerFormBuilder::nameToPixmap(filePath, qrcPath);
+  }
+
+  //  void
+  //      qdesigner_internal::QDesignerFormBuilder::applyProperties(QObject
+  //      *o, const QList<DomProperty *> &properties)
+  void applyProperties(
+      QObject *o,
+      const QList<DomProperty *> &properties) override {
+    if (taken[12]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall12 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall12>(taken[12]);
+      cuteCall(this, o, &properties, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    qdesigner_internal::QDesignerFormBuilder::applyProperties(o, properties);
   }
 
   //  void
@@ -400,11 +425,11 @@ public:
       DomWidget *ui_widget,
       QWidget *widget,
       QWidget *parentWidget) override {
-    if (taken[12]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall12 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall12>(taken[12]);
-      call(this, ui_widget, widget, parentWidget, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall13 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall13>(taken[13]);
+      cuteCall(this, ui_widget, widget, parentWidget, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::QDesignerFormBuilder::loadExtraInfo(ui_widget, widget, parentWidget);
   }
@@ -415,22 +440,22 @@ public:
       DomLayoutItem *ui_layoutItem,
       QLayout *layout,
       QWidget *parentWidget) override {
-    if (taken[13]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall13 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall13>(taken[13]);
-      void * given = call(this, ui_layoutItem, layout, parentWidget, &handled);
-      if (handled) return static_cast<QLayoutItem *>(given);
+    if (taken[14]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall14 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall14>(taken[14]);
+      void * cuteGiven = cuteCall(this, ui_layoutItem, layout, parentWidget, &cuteHandled);
+      if (cuteHandled) return static_cast<QLayoutItem *>(cuteGiven);
     }
     return QFormBuilder::create(ui_layoutItem, layout, parentWidget);
   }
 
   //  QAction *QFormBuilder::create(DomAction *ui_action, QObject *parent)
   QAction *create(DomAction *ui_action, QObject *parent) override {
-    if (taken[14]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall14 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall14>(taken[14]);
-      void * given = call(this, ui_action, parent, &handled);
-      if (handled) return static_cast<QAction *>(given);
+    if (taken[15]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall15 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall15>(taken[15]);
+      void * cuteGiven = cuteCall(this, ui_action, parent, &cuteHandled);
+      if (cuteHandled) return static_cast<QAction *>(cuteGiven);
     }
     return QFormBuilder::create(ui_action, parent);
   }
@@ -440,11 +465,11 @@ public:
   QActionGroup *create(
       DomActionGroup *ui_action_group,
       QObject *parent) override {
-    if (taken[15]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall15 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall15>(taken[15]);
-      void * given = call(this, ui_action_group, parent, &handled);
-      if (handled) return static_cast<QActionGroup *>(given);
+    if (taken[16]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall16 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall16>(taken[16]);
+      void * cuteGiven = cuteCall(this, ui_action_group, parent, &cuteHandled);
+      if (cuteHandled) return static_cast<QActionGroup *>(cuteGiven);
     }
     return QFormBuilder::create(ui_action_group, parent);
   }
@@ -455,11 +480,11 @@ public:
       const QString &layoutName,
       QObject *parent,
       const QString &name) override {
-    if (taken[16]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall16 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall16>(taken[16]);
-      void * given = call(this, &layoutName, parent, &name, &handled);
-      if (handled) return static_cast<QLayout *>(given);
+    if (taken[17]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall17 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall17>(taken[17]);
+      void * cuteGiven = cuteCall(this, &layoutName, parent, &name, &cuteHandled);
+      if (cuteHandled) return static_cast<QLayout *>(cuteGiven);
     }
     return QFormBuilder::createLayout(layoutName, parent, name);
   }
@@ -469,22 +494,22 @@ public:
   void createConnections(
       DomConnections *connections,
       QWidget *widget) override {
-    if (taken[17]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall17 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall17>(taken[17]);
-      call(this, connections, widget, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall18 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall18>(taken[18]);
+      cuteCall(this, connections, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFormBuilder::createConnections(connections, widget);
   }
 
   //  void QFormBuilder::updateCustomWidgets()
   void updateCustomWidgets() override {
-    if (taken[18]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall18 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall18>(taken[18]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall19 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall19>(taken[19]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFormBuilder::updateCustomWidgets();
   }
@@ -492,33 +517,33 @@ public:
   //  QWidget *QAbstractFormBuilder::load(QIODevice *dev, QWidget
   //      *parentWidget)
   QWidget *load(QIODevice *dev, QWidget *parentWidget) override {
-    if (taken[19]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall19 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall19>(taken[19]);
-      void * given = call(this, dev, parentWidget, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+    if (taken[20]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall20 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall20>(taken[20]);
+      void * cuteGiven = cuteCall(this, dev, parentWidget, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
     return QAbstractFormBuilder::load(dev, parentWidget);
   }
 
   //  void QAbstractFormBuilder::save(QIODevice *dev, QWidget *widget)
   void save(QIODevice *dev, QWidget *widget) override {
-    if (taken[20]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall20 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall20>(taken[20]);
-      call(this, dev, widget, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall21 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall21>(taken[21]);
+      cuteCall(this, dev, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractFormBuilder::save(dev, widget);
   }
 
   //  void QAbstractFormBuilder::addMenuAction(QAction *action)
   void addMenuAction(QAction *action) override {
-    if (taken[21]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall21 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall21>(taken[21]);
-      call(this, action, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall22 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall22>(taken[22]);
+      cuteCall(this, action, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractFormBuilder::addMenuAction(action);
   }
@@ -526,11 +551,11 @@ public:
   //  void QAbstractFormBuilder::applyTabStops(QWidget *widget, DomTabStops
   //      *tabStops)
   void applyTabStops(QWidget *widget, DomTabStops *tabStops) override {
-    if (taken[22]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall22 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall22>(taken[22]);
-      call(this, widget, tabStops, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall23 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall23>(taken[23]);
+      cuteCall(this, widget, tabStops, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractFormBuilder::applyTabStops(widget, tabStops);
   }
@@ -538,11 +563,11 @@ public:
   //  QAction *QAbstractFormBuilder::createAction(QObject *parent, const
   //      QString &name)
   QAction *createAction(QObject *parent, const QString &name) override {
-    if (taken[23]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall23 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall23>(taken[23]);
-      void * given = call(this, parent, &name, &handled);
-      if (handled) return static_cast<QAction *>(given);
+    if (taken[24]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall24 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall24>(taken[24]);
+      void * cuteGiven = cuteCall(this, parent, &name, &cuteHandled);
+      if (cuteHandled) return static_cast<QAction *>(cuteGiven);
     }
     return QAbstractFormBuilder::createAction(parent, name);
   }
@@ -552,11 +577,11 @@ public:
   QActionGroup *createActionGroup(
       QObject *parent,
       const QString &name) override {
-    if (taken[24]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall24 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall24>(taken[24]);
-      void * given = call(this, parent, &name, &handled);
-      if (handled) return static_cast<QActionGroup *>(given);
+    if (taken[25]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall25 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall25>(taken[25]);
+      void * cuteGiven = cuteCall(this, parent, &name, &cuteHandled);
+      if (cuteHandled) return static_cast<QActionGroup *>(cuteGiven);
     }
     return QAbstractFormBuilder::createActionGroup(parent, name);
   }
@@ -567,22 +592,22 @@ public:
       QWidget *widget,
       DomWidget *ui_widget,
       DomWidget *ui_parentWidget) override {
-    if (taken[25]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall25 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall25>(taken[25]);
-      call(this, widget, ui_widget, ui_parentWidget, &handled);
-      if (handled) return;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall26 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall26>(taken[26]);
+      cuteCall(this, widget, ui_widget, ui_parentWidget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractFormBuilder::saveExtraInfo(widget, ui_widget, ui_parentWidget);
   }
 
   //  void QAbstractFormBuilder::saveDom(DomUI *ui, QWidget *widget)
   void saveDom(DomUI *ui, QWidget *widget) override {
-    if (taken[26]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall26 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall26>(taken[26]);
-      call(this, ui, widget, &handled);
-      if (handled) return;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall27 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall27>(taken[27]);
+      cuteCall(this, ui, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractFormBuilder::saveDom(ui, widget);
   }
@@ -590,11 +615,11 @@ public:
   //  DomActionRef *QAbstractFormBuilder::createActionRefDom(QAction
   //      *action)
   DomActionRef *createActionRefDom(QAction *action) override {
-    if (taken[27]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall27 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall27>(taken[27]);
-      void * given = call(this, action, &handled);
-      if (handled) return static_cast<DomActionRef *>(given);
+    if (taken[28]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall28 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall28>(taken[28]);
+      void * cuteGiven = cuteCall(this, action, &cuteHandled);
+      if (cuteHandled) return static_cast<DomActionRef *>(cuteGiven);
     }
     return QAbstractFormBuilder::createActionRefDom(action);
   }
@@ -605,11 +630,11 @@ public:
       QLayout *layout,
       DomLayout *ui_layout,
       DomWidget *ui_parentWidget) override {
-    if (taken[28]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall28 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall28>(taken[28]);
-      void * given = call(this, layout, ui_layout, ui_parentWidget, &handled);
-      if (handled) return static_cast<DomLayout *>(given);
+    if (taken[29]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall29 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall29>(taken[29]);
+      void * cuteGiven = cuteCall(this, layout, ui_layout, ui_parentWidget, &cuteHandled);
+      if (cuteHandled) return static_cast<DomLayout *>(cuteGiven);
     }
     return QAbstractFormBuilder::createDom(layout, ui_layout, ui_parentWidget);
   }
@@ -620,11 +645,11 @@ public:
       QLayoutItem *item,
       DomLayout *ui_parentLayout,
       DomWidget *ui_parentWidget) override {
-    if (taken[29]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall29 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall29>(taken[29]);
-      void * given = call(this, item, ui_parentLayout, ui_parentWidget, &handled);
-      if (handled) return static_cast<DomLayoutItem *>(given);
+    if (taken[30]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall30 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall30>(taken[30]);
+      void * cuteGiven = cuteCall(this, item, ui_parentLayout, ui_parentWidget, &cuteHandled);
+      if (cuteHandled) return static_cast<DomLayoutItem *>(cuteGiven);
     }
     return QAbstractFormBuilder::createDom(item, ui_parentLayout, ui_parentWidget);
   }
@@ -635,22 +660,22 @@ public:
       QSpacerItem *spacer,
       DomLayout *ui_parentLayout,
       DomWidget *ui_parentWidget) override {
-    if (taken[30]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall30 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall30>(taken[30]);
-      void * given = call(this, spacer, ui_parentLayout, ui_parentWidget, &handled);
-      if (handled) return static_cast<DomSpacer *>(given);
+    if (taken[31]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall31 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall31>(taken[31]);
+      void * cuteGiven = cuteCall(this, spacer, ui_parentLayout, ui_parentWidget, &cuteHandled);
+      if (cuteHandled) return static_cast<DomSpacer *>(cuteGiven);
     }
     return QAbstractFormBuilder::createDom(spacer, ui_parentLayout, ui_parentWidget);
   }
 
   //  DomAction *QAbstractFormBuilder::createDom(QAction *action)
   DomAction *createDom(QAction *action) override {
-    if (taken[31]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall31 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall31>(taken[31]);
-      void * given = call(this, action, &handled);
-      if (handled) return static_cast<DomAction *>(given);
+    if (taken[32]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall32 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall32>(taken[32]);
+      void * cuteGiven = cuteCall(this, action, &cuteHandled);
+      if (cuteHandled) return static_cast<DomAction *>(cuteGiven);
     }
     return QAbstractFormBuilder::createDom(action);
   }
@@ -658,67 +683,79 @@ public:
   //  DomActionGroup *QAbstractFormBuilder::createDom(QActionGroup
   //      *actionGroup)
   DomActionGroup *createDom(QActionGroup *actionGroup) override {
-    if (taken[32]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall32 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall32>(taken[32]);
-      void * given = call(this, actionGroup, &handled);
-      if (handled) return static_cast<DomActionGroup *>(given);
+    if (taken[33]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall33 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall33>(taken[33]);
+      void * cuteGiven = cuteCall(this, actionGroup, &cuteHandled);
+      if (cuteHandled) return static_cast<DomActionGroup *>(cuteGiven);
     }
     return QAbstractFormBuilder::createDom(actionGroup);
   }
 
   //  DomConnections *QAbstractFormBuilder::saveConnections()
   DomConnections *saveConnections() override {
-    if (taken[33]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall33 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall33>(taken[33]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<DomConnections *>(given);
+    if (taken[34]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall34 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall34>(taken[34]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<DomConnections *>(cuteGiven);
     }
     return QAbstractFormBuilder::saveConnections();
   }
 
   //  DomCustomWidgets *QAbstractFormBuilder::saveCustomWidgets()
   DomCustomWidgets *saveCustomWidgets() override {
-    if (taken[34]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall34 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall34>(taken[34]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<DomCustomWidgets *>(given);
+    if (taken[35]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall35 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall35>(taken[35]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<DomCustomWidgets *>(cuteGiven);
     }
     return QAbstractFormBuilder::saveCustomWidgets();
   }
 
   //  DomTabStops *QAbstractFormBuilder::saveTabStops()
   DomTabStops *saveTabStops() override {
-    if (taken[35]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall35 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall35>(taken[35]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<DomTabStops *>(given);
+    if (taken[36]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall36 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall36>(taken[36]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<DomTabStops *>(cuteGiven);
     }
     return QAbstractFormBuilder::saveTabStops();
   }
 
   //  DomResources *QAbstractFormBuilder::saveResources()
   DomResources *saveResources() override {
-    if (taken[36]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall36 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall36>(taken[36]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<DomResources *>(given);
+    if (taken[37]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall37 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall37>(taken[37]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<DomResources *>(cuteGiven);
     }
     return QAbstractFormBuilder::saveResources();
+  }
+
+  //  QList<DomProperty *> QAbstractFormBuilder::computeProperties(QObject
+  //      *obj)
+  QList<DomProperty *> computeProperties(QObject *obj) override {
+    if (taken[38]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall38 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall38>(taken[38]);
+      const QList<DomProperty *> * cuteGiven = cuteCall(this, obj, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAbstractFormBuilder::computeProperties(obj);
   }
 
   //  bool QAbstractFormBuilder::checkProperty(QObject *obj, const QString
   //      &prop) const
   bool checkProperty(QObject *obj, const QString &prop) const override {
-    if (taken[37]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall37 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall37>(taken[37]);
-      bool given = call(this, obj, &prop, &handled);
-      if (handled) return given;
+    if (taken[39]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall39 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall39>(taken[39]);
+      bool cuteGiven = cuteCall(this, obj, &prop, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractFormBuilder::checkProperty(obj, prop);
   }
@@ -729,11 +766,11 @@ public:
       QObject *object,
       const QString &propertyName,
       const QVariant &value) override {
-    if (taken[38]) {
-      int handled = 0;
-      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall38 call = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall38>(taken[38]);
-      void * given = call(this, object, &propertyName, &value, &handled);
-      if (handled) return static_cast<DomProperty *>(given);
+    if (taken[40]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_NewFormWidgetFormBuilderCall40 cuteCall = reinterpret_cast<Cuteqdesigner_internal_NewFormWidgetFormBuilderCall40>(taken[40]);
+      void * cuteGiven = cuteCall(this, object, &propertyName, &value, &cuteHandled);
+      if (cuteHandled) return static_cast<DomProperty *>(cuteGiven);
     }
     return QAbstractFormBuilder::createProperty(object, propertyName, value);
   }

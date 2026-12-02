@@ -96,10 +96,10 @@ class QOpcUaClientImpl(QObject):
   'addNodeFinished', 'deleteNodeFinished', 'addReferenceFinished',
   'deleteReferenceFinished', 'connectError', 'passwordForPrivateKeyRequired',
   'registerNodesFinished', 'unregisterNodesFinished',
-  'connectionSettingsChanged'. None can be made from Python: one comes out of
-  a function of another class that gives one back. The data members of Qt's
-  QOpcUaClientImpl that Python can read are attributes, 2 in all: 'm_client',
-  'm_handleCounter'; see the section 'NAMESPACE'.
+  'connectionSettingsChanged'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QOpcUaClientImpl that Python can read
+  are attributes, 2 in all: 'm_client', 'm_handleCounter'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,9 +118,7 @@ class QOpcUaClientImpl(QObject):
   What has no ritual
   ------------------
 
-  5 of the 56 functions Qt declares: 2 not a gap; 2 forbidden; 1 the class is
-  abstract, so C++ cannot make one, and the C++ class of ours does not fill
-  in every function it leaves open.
+  4 of the 56 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -137,8 +135,8 @@ class QOpcUaClientImpl(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QOpcUaClientImpl that has no cute function yet,
-    '__init__', 'registerNode', 'unregisterNode', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'registerNode', 'unregisterNode', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,42 +205,16 @@ class QOpcUaClientImpl(QObject):
       'unregisterNodesFinished', 'connectionSettingsChanged',
   )
 
-  #  A C++ QOpcUaClientImpl Python makes is of a C++ class of ours, in which
+  #  What C++ makes a QOpcUaClientImpl of, unasked, where a QOpcUaClientImpl
+  #  is taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a QOpcUaClientImpl is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject',)
+
+  #  A C++ QOpcUaClientImpl Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QOpcUaClientImpl'
-
-  #  The functions Qt calls itself that QOpcUaClientImpl is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'findServers': (
-          'bool QOpcUaClientImpl::findServers(const QUrl &, const '
-          'QStringList &, const QStringList &)',
-      ),
-      'readNodeAttributes': (
-          'bool QOpcUaClientImpl::readNodeAttributes(const '
-          'QList<QOpcUaReadItem> &)',
-      ),
-      'writeNodeAttributes': (
-          'bool QOpcUaClientImpl::writeNodeAttributes(const '
-          'QList<QOpcUaWriteItem> &)',
-      ),
-      'supportedSecurityPolicies': (
-          'QStringList QOpcUaClientImpl::supportedSecurityPolicies() const',
-      ),
-      'supportedUserTokenTypes': (
-          'QList<QOpcUaUserTokenPolicy::TokenType> '
-          'QOpcUaClientImpl::supportedUserTokenTypes() const',
-      ),
-      'registerNodes': (
-          'bool QOpcUaClientImpl::registerNodes(const QStringList &)',
-      ),
-      'unregisterNodes': (
-          'bool QOpcUaClientImpl::unregisterNodes(const QStringList &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QOpcUaClientImpl is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -279,6 +251,31 @@ class QOpcUaClientImpl(QObject):
            ('bool', 'number', ''),
            (
                ('address', 'value', 'QtCore:QUrl'),
+           )),
+      ),
+      'findServers': (
+          ('_ZN16QOpcUaClientImpl11findServersERK4QUrlRK5QListI7QStringES7_',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtCore:QUrl'),
+               ('address', 'list', 'QList|text'),
+               ('address', 'list', 'QList|text'),
+           )),
+      ),
+      'readNodeAttributes': (
+          ('_ZN16QOpcUaClientImpl18readNodeAttributesERK5QListI14QOpcUaRead'
+           'ItemE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'list', 'QList|QtOpcUa:QOpcUaReadItem'),
+           )),
+      ),
+      'writeNodeAttributes': (
+          ('_ZN16QOpcUaClientImpl19writeNodeAttributesERK5QListI15QOpcUaWri'
+           'teItemE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'list', 'QList|QtOpcUa:QOpcUaWriteItem'),
            )),
       ),
       'readHistoryData': (
@@ -325,6 +322,31 @@ class QOpcUaClientImpl(QObject):
            ('bool', 'number', ''),
            (
                ('address', 'value', 'QtOpcUa:QOpcUaDeleteReferenceItem'),
+           )),
+      ),
+      'supportedSecurityPolicies': (
+          ('_ZNK16QOpcUaClientImpl25supportedSecurityPoliciesEv',
+           ('address', 'list', 'QList|text'),
+           ()),
+      ),
+      'supportedUserTokenTypes': (
+          ('_ZNK16QOpcUaClientImpl23supportedUserTokenTypesEv',
+           ('address', 'list',
+            'QList|QtOpcUa:QOpcUaUserTokenPolicy.TokenType'),
+           ()),
+      ),
+      'registerNodes': (
+          ('_ZN16QOpcUaClientImpl13registerNodesERK5QListI7QStringE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'list', 'QList|text'),
+           )),
+      ),
+      'unregisterNodes': (
+          ('_ZN16QOpcUaClientImpl15unregisterNodesERK5QListI7QStringE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'list', 'QList|text'),
            )),
       ),
   }
@@ -404,10 +426,13 @@ class QOpcUaClientImpl(QObject):
       The text Qt gave back.
     """
 
+  @abstract
   def supportedSecurityPolicies(self) -> QStringList:
     """
-    Calls Qt's 'QStringList QOpcUaClientImpl::supportedSecurityPolicies()
-    const'.
+    Qt's 'QStringList QOpcUaClientImpl::supportedSecurityPolicies() const',
+    an abstract method: a class built on QOpcUaClientImpl writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuaclientimpl.html#supportedSecurityPolicies
@@ -418,18 +443,17 @@ class QOpcUaClientImpl(QObject):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QOpcUaClientImpl::supportedSecurityPolicies() const
-    address = self.uglySide.call(
-        'ritual_ZNK16QOpcUaClientImpl25supportedSecurityPoliciesEv',
-    )
-    return QStringList._cuteOwning(address)
 
+  @abstract
   def supportedUserTokenTypes(
       self,
   ) -> QList[QOpcUaUserTokenPolicy.TokenType]:
     """
-    Calls Qt's 'QList<QOpcUaUserTokenPolicy::TokenType>
-    QOpcUaClientImpl::supportedUserTokenTypes() const'.
+    Qt's 'QList<QOpcUaUserTokenPolicy::TokenType>
+    QOpcUaClientImpl::supportedUserTokenTypes() const', an abstract method: a
+    class built on QOpcUaClientImpl writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuaclientimpl.html#supportedUserTokenTypes
@@ -440,12 +464,6 @@ class QOpcUaClientImpl(QObject):
     QList[QOpcUaUserTokenPolicy.TokenType]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QOpcUaUserTokenPolicy::TokenType>
-    #      QOpcUaClientImpl::supportedUserTokenTypes() const
-    address = self.uglySide.call(
-        'ritual_ZNK16QOpcUaClientImpl23supportedUserTokenTypesEv',
-    )
-    return QList[QOpcUaUserTokenPolicy.TokenType]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -489,18 +507,30 @@ class QOpcUaClientImpl(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QOpcUaClientImpl::QOpcUaClientImpl(QObject *parent)': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's
+    'QOpcUaClientImpl::QOpcUaClientImpl(QObject *parent)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaclientimpl.html#QOpcUaClientImpl
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QOpcUaClientImpl.__init__' has no cute function yet. Qt's "
-        "'QOpcUaClientImpl::QOpcUaClientImpl(QObject *parent)': the class "
-        "is abstract, so C++ cannot make one, and the C++ class of ours "
-        "does not fill in every function it leaves open.")
+    #  QOpcUaClientImpl::QOpcUaClientImpl(QObject *parent)
+    self._noteCreation(QOpcUaClientImpl, lambda: Rituals.call(
+        'ritual_ZN16QOpcUaClientImplC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -599,6 +629,7 @@ class QOpcUaClientImpl(QObject):
     """
 
   @overload(QUrl, QStringList, QStringList)
+  @abstract
   def findServers(
       self,
       url: QUrl,
@@ -606,8 +637,11 @@ class QOpcUaClientImpl(QObject):
       serverUris: QStringList,
   ) -> bool:
     """
-    Calls Qt's 'bool QOpcUaClientImpl::findServers(const QUrl &url, const
-    QStringList &localeIds, const QStringList &serverUris)'.
+    Qt's 'bool QOpcUaClientImpl::findServers(const QUrl &url, const
+    QStringList &localeIds, const QStringList &serverUris)', an abstract
+    method: a class built on QOpcUaClientImpl writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuaclientimpl.html#findServers
 
@@ -627,20 +661,15 @@ class QOpcUaClientImpl(QObject):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  bool QOpcUaClientImpl::findServers(const QUrl &url, const QStringList
-    #      &localeIds, const QStringList &serverUris)
-    return self.uglySide.call(
-        'ritual_ZN16QOpcUaClientImpl11findServersERK4QUrlRK5QListI7QStringE'
-        'S7_',
-        self._valueOf(url), self._valueOf(localeIds),
-        self._valueOf(serverUris),
-    )
 
   @overload(QList[QOpcUaReadItem])
+  @abstract
   def readNodeAttributes(self, nodesToRead: QList[QOpcUaReadItem]) -> bool:
     """
-    Calls Qt's 'bool QOpcUaClientImpl::readNodeAttributes(const
-    QList<QOpcUaReadItem> &nodesToRead)'.
+    Qt's 'bool QOpcUaClientImpl::readNodeAttributes(const
+    QList<QOpcUaReadItem> &nodesToRead)', an abstract method: a class built
+    on QOpcUaClientImpl writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuaclientimpl.html#readNodeAttributes
@@ -653,22 +682,18 @@ class QOpcUaClientImpl(QObject):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  bool QOpcUaClientImpl::readNodeAttributes(const QList<QOpcUaReadItem>
-    #      &nodesToRead)
-    return self.uglySide.call(
-        'ritual_ZN16QOpcUaClientImpl18readNodeAttributesERK5QListI14QOpcUaR'
-        'eadItemE',
-        self._valueOf(nodesToRead),
-    )
 
   @overload(QList[QOpcUaWriteItem])
+  @abstract
   def writeNodeAttributes(
       self,
       nodesToWrite: QList[QOpcUaWriteItem],
   ) -> bool:
     """
-    Calls Qt's 'bool QOpcUaClientImpl::writeNodeAttributes(const
-    QList<QOpcUaWriteItem> &nodesToWrite)'.
+    Qt's 'bool QOpcUaClientImpl::writeNodeAttributes(const
+    QList<QOpcUaWriteItem> &nodesToWrite)', an abstract method: a class built
+    on QOpcUaClientImpl writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuaclientimpl.html#writeNodeAttributes
@@ -681,13 +706,6 @@ class QOpcUaClientImpl(QObject):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  bool QOpcUaClientImpl::writeNodeAttributes(const
-    #      QList<QOpcUaWriteItem> &nodesToWrite)
-    return self.uglySide.call(
-        'ritual_ZN16QOpcUaClientImpl19writeNodeAttributesERK5QListI15QOpcUa'
-        'WriteItemE',
-        self._valueOf(nodesToWrite),
-    )
 
   @overload(QOpcUaHistoryReadRawRequest)
   @abstract
@@ -862,10 +880,13 @@ class QOpcUaClientImpl(QObject):
     )
 
   @overload(QStringList)
+  @abstract
   def registerNodes(self, nodesToRegister: QStringList) -> bool:
     """
-    Calls Qt's 'bool QOpcUaClientImpl::registerNodes(const QStringList
-    &nodesToRegister)'.
+    Qt's 'bool QOpcUaClientImpl::registerNodes(const QStringList
+    &nodesToRegister)', an abstract method: a class built on QOpcUaClientImpl
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuaclientimpl.html#registerNodes
@@ -878,18 +899,15 @@ class QOpcUaClientImpl(QObject):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  bool QOpcUaClientImpl::registerNodes(const QStringList
-    #      &nodesToRegister)
-    return self.uglySide.call(
-        'ritual_ZN16QOpcUaClientImpl13registerNodesERK5QListI7QStringE',
-        self._valueOf(nodesToRegister),
-    )
 
   @overload(QStringList)
+  @abstract
   def unregisterNodes(self, nodesToUnregister: QStringList) -> bool:
     """
-    Calls Qt's 'bool QOpcUaClientImpl::unregisterNodes(const QStringList
-    &nodesToUnregister)'.
+    Qt's 'bool QOpcUaClientImpl::unregisterNodes(const QStringList
+    &nodesToUnregister)', an abstract method: a class built on
+    QOpcUaClientImpl writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuaclientimpl.html#unregisterNodes
@@ -902,12 +920,6 @@ class QOpcUaClientImpl(QObject):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  bool QOpcUaClientImpl::unregisterNodes(const QStringList
-    #      &nodesToUnregister)
-    return self.uglySide.call(
-        'ritual_ZN16QOpcUaClientImpl15unregisterNodesERK5QListI7QStringE',
-        self._valueOf(nodesToUnregister),
-    )
 
   @overload(int, QList[QOpcUaReadResult], QOpcUa.UaStatusCode)
   def handleAttributesRead(

@@ -260,7 +260,10 @@ class QIcuCodec(QTextCodec):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QIcuCodec::aliases() const
-    address = self.uglySide.call('ritual_ZNK9QIcuCodec7aliasesEv')
+    ritual = 'ritual_ZNK9QIcuCodec7aliasesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK9QIcuCodec7aliasesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 

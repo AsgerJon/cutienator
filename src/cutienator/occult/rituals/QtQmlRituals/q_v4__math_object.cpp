@@ -387,6 +387,105 @@ inline ReturnedValue MathObject::method_trunc(const FunctionObject *, const Valu
     RETURN_RESULT(Encode(std::trunc(v)));
 }
 }  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4mathobject.cpp, line 155, as _ZN3QV410MathObject12method_atan2EPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue MathObject::method_atan2(const FunctionObject *, const Value *, const Value *argv, int argc)
+{
+    double v1 = argc ? argv[0].toNumber() : qt_qnan();
+    double v2 = argc > 1 ? argv[1].toNumber() : qt_qnan();
+
+    if ((v1 < 0) && qt_is_finite(v1) && qt_is_inf(v2) && (copySign(1.0, v2) == 1.0))
+        RETURN_RESULT(Encode(copySign(0, -1.0)));
+
+    if ((v1 == 0.0) && (v2 == 0.0)) {
+        if ((copySign(1.0, v1) == 1.0) && (copySign(1.0, v2) == -1.0)) {
+            RETURN_RESULT(Encode(M_PI));
+        } else if ((copySign(1.0, v1) == -1.0) && (copySign(1.0, v2) == -1.0)) {
+            RETURN_RESULT(Encode(-M_PI));
+        }
+    }
+    RETURN_RESULT(Encode(std::atan2(v1, v2)));
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4mathobject.cpp, line 179, as _ZN3QV410MathObject11method_ceilEPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue MathObject::method_ceil(const FunctionObject *, const Value *, const Value *argv, int argc)
+{
+    double v = argc ? argv[0].toNumber() : qt_qnan();
+    if (v < 0.0 && v > -1.0)
+        RETURN_RESULT(Encode(copySign(0, -1.0)));
+    else
+        RETURN_RESULT(Encode(std::ceil(v)));
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4mathobject.cpp, line 206, as _ZN3QV410MathObject10method_expEPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue MathObject::method_exp(const FunctionObject *, const Value *, const Value *argv, int argc)
+{
+    double v = argc ? argv[0].toNumber() : qt_qnan();
+    if (qt_is_inf(v)) {
+        if (copySign(1.0, v) == -1.0)
+            RETURN_RESULT(Encode(0));
+        else
+            RETURN_RESULT(Encode(qt_inf()));
+    } else {
+        RETURN_RESULT(Encode(std::exp(v)));
+    }
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4mathobject.cpp, line 219, as _ZN3QV410MathObject12method_expm1EPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue MathObject::method_expm1(const FunctionObject *, const Value *, const Value *argv, int argc)
+{
+    double v = argc ? argv[0].toNumber() : qt_qnan();
+    if (std::isnan(v) || qIsNull(v)) {
+        RETURN_RESULT(Encode(v));
+    } else if (qt_is_inf(v)) {
+        if (copySign(1.0, v) == -1.0)
+            RETURN_RESULT(Encode(-1.0));
+        else
+            RETURN_RESULT(Encode(qt_inf()));
+    } else {
+        RETURN_RESULT(Encode(std::expm1(v)));
+    }
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4mathobject.cpp, line 314, as _ZN3QV410MathObject10method_maxEPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue MathObject::method_max(const FunctionObject *, const Value *, const Value *argv, int argc)
+{
+    double mx = -qt_inf();
+    for (int i = 0, ei = argc; i < ei; ++i) {
+        double x = argv[i].toNumber();
+        if ((x == 0 && mx == x && copySign(1.0, x) == 1.0)
+                || (x > mx) || std::isnan(x)) {
+            mx = x;
+        }
+    }
+    RETURN_RESULT(Encode::smallestNumber(mx));
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4mathobject.cpp, line 327, as _ZN3QV410MathObject10method_minEPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue MathObject::method_min(const FunctionObject *, const Value *, const Value *argv, int argc)
+{
+    double mx = qt_inf();
+    for (int i = 0, ei = argc; i < ei; ++i) {
+        double x = argv[i].toNumber();
+        if ((x == 0 && mx == x && copySign(1.0, x) == -1.0)
+                || (x < mx) || std::isnan(x)) {
+            mx = x;
+        }
+    }
+    RETURN_RESULT(Encode::smallestNumber(mx));
+}
+}  // namespace QV4
 //  -----------------------------------------------------------------------
 
 //  void QV4::MathObject::__dataTest()

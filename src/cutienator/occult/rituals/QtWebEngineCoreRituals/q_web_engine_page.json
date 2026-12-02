@@ -281,6 +281,7 @@
       "nothing", "address", "text", "unsigned int", "address"
     ],
     "ritual_take_QWebEnginePage": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWebEnginePage": ["address"],
     "ritual_own_ZN14QWebEnginePage13triggerActionENS_9WebActionEb": [
       "nothing", "address", "int", "bool"
     ],
@@ -307,6 +308,9 @@
     ],
     "ritual_drop_QWebEnginePage__std_optional_QWebEngineFrame": [
       "nothing", "address"
+    ],
+    "ritual_own_ZN14QWebEnginePage11chooseFilesENS_17FileSelectionModeERK5QListI7QStringES5_": [
+      "address", "address", "int", "address", "address"
     ]
   }
 }

@@ -39,6 +39,7 @@
     "ritual_take_QDBusMenuRegistrarInterface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDBusMenuRegistrarInterface": ["address"],
     "ritual_drop_QDBusMenuRegistrarInterface__QDBusPendingReply_QString_QDBusObjectPath": [
       "nothing", "address"
     ],

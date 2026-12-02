@@ -59,6 +59,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QAudioSource": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAudioSource": ["address"],
     "ritual_get_12QAudioSource1d": ["address", "address"],
     "ritual_set_12QAudioSource1d": ["nothing", "address", "address"]
   }

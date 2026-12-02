@@ -41,6 +41,7 @@
     "ritual_take_Qt3DExtras_QSpriteSheet": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DExtras_QSpriteSheet": ["address"],
     "ritual_drop_Qt3DExtras_QSpriteSheet__QList_Qt3DExtras_QSpriteSheetItem": [
       "nothing", "address"
     ]

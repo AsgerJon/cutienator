@@ -23,9 +23,7 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qlist.h>
-#include <QtCore/6.12.0/QtCore/private/qobject_p.h>
 #include <QtCore/6.12.0/QtCore/private/qmetaobjectbuilder_p.h>
-#include <cstdlib>
 
 //  The function Python gives for a call: the key, and Qt's arguments.
 typedef void (*CuteSlotCall)(void *key, void **args);
@@ -107,70 +105,55 @@ void *ritual_cute_slot_copy(void **args, int i, int typeId) {
   return QMetaType(typeId).create(args[i]);
 }
 
-//  The meta-object of one object of a class of Python that declares
-//  signals: the meta-object of its C++ class with those signals added,
-//  as Qt's QMetaObjectBuilder makes one. Installed on the object's
-//  private data, where 'metaObject()' of every class of Qt looks first
-//  (moc writes 'QObject::d_ptr->metaObject ? dynamicMetaObject() :
-//  &staticMetaObject'), as QML does for the objects it makes. Qt calls
-//  'metaCall' for every call through the meta-object of the object; a
-//  call of one of the added signals emits it, and every other call goes
-//  to the object's own 'qt_metacall'. Qt deletes it with the object.
-class CuteDynamicMetaObject : public QAbstractDynamicMetaObject {
-public:
-  CuteDynamicMetaObject(const QMetaObject *superClass,
-                        const QByteArray &className,
-                        const QList<QByteArray> &signatures) {
-    QMetaObjectBuilder builder;
-    builder.setClassName(className);
-    builder.setSuperClass(superClass);
-    builder.setFlags(DynamicMetaObject);
-    for (const QByteArray &signature : signatures)
-      builder.addSignal(signature);
-    cuteBuilt = builder.toMetaObject();
-    d = cuteBuilt->d;
-  }
-
-  ~CuteDynamicMetaObject() override {
-    //  QMetaObjectBuilder::toMetaObject makes it in one block by malloc.
-    std::free(cuteBuilt);
-  }
-
-  int metaCall(QObject *object, QMetaObject::Call call, int index,
-               void **argv) override {
-    const int offset = methodOffset();
-    if (call == QMetaObject::InvokeMetaMethod && index >= offset) {
-      QMetaObject::activate(object, this, index - offset, argv);
-      return -1;
-    }
-    return object->qt_metacall(call, index, argv);
-  }
-
-  QMetaObject *cuteBuilt;
-};
-
-//  Adds signals to one object: the class name of the Python class and
-//  the normalized signature of each signal, one to a line, as
-//  "derp(int,QString)". Gives the method index of the first of them, or
-//  -1 when the object has a meta-object of its own already (one made by
-//  QML, or one added before), which is left as it is.
+//  The extra method list of a class of Python: the method list of the
+//  class it is built on, 'superClass', with the signals the class of
+//  Python adds, as Qt's QMetaObjectBuilder makes one: its class name
+//  and the normalized signature of each signal, one to a line, as
+//  "derp(int,QString)". One for each class of Python, kept as long as
+//  the program runs, as moc's are. Its object hands it to Qt from
+//  'metaObject()' of its Cute++ class, which emits a signal of it
+//  called by its index; see 'ritual_cute_set_class_meta'.
 extern "C" Q_DECL_EXPORT
-int ritual_cute_add_signals(
-    QObject *object,
+const QMetaObject *ritual_cute_class_meta(
+    const QMetaObject *superClass,
     const char *className,
     const char *signatures) {
-  QObjectPrivate *data = QObjectPrivate::get(object);
-  if (data->metaObject)
-    return -1;
-  QList<QByteArray> list;
+  QMetaObjectBuilder builder;
+  builder.setClassName(QByteArray(className));
+  builder.setSuperClass(superClass);
   for (const QByteArray &line : QByteArray(signatures).split('\n')) {
     if (!line.isEmpty())
-      list.append(line);
+      builder.addSignal(line);
   }
-  CuteDynamicMetaObject *meta = new CuteDynamicMetaObject(
-      object->metaObject(), QByteArray(className), list);
-  data->metaObject = meta;
+  return builder.toMetaObject();
+}
+
+//  Gives the method list an object tells Qt of now: before it holds an
+//  extra method list, that of its class of Qt. Asked only where Qt's
+//  library does not offer the 'staticMetaObject' of that class, so the
+//  list of a class of Python is built on that of its first object.
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_cute_meta_of(const QObject *object) {
+  return object->metaObject();
+}
+
+//  Gives the method index of the first method a method list adds to
+//  those of the lists it is built on.
+extern "C" Q_DECL_EXPORT
+int ritual_cute_method_offset(const QMetaObject *meta) {
   return meta->methodOffset();
+}
+
+//  Hands the extra method list of its class of Python to an object,
+//  through 'qt_metacall' with a call kind Qt never makes, which the
+//  Cute++ class of every QObject of Qt takes (the index -0x43757465 is
+//  'Cute' in ASCII). Gives false when the object is no Cute++ object,
+//  as one Qt made itself, whose 'qt_metacall' gives the index back.
+extern "C" Q_DECL_EXPORT
+bool ritual_cute_set_class_meta(QObject *object, const QMetaObject *meta) {
+  void *argv[] = {const_cast<QMetaObject *>(meta)};
+  return object->qt_metacall(QMetaObject::CustomCall, -0x43757465,
+                             argv) == 1;
 }
 
 //  Emits the signal at a method index of the object's meta-object, with

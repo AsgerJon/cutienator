@@ -25,6 +25,7 @@
     ],
     "ritual_ZN8Qt3DCore9QSkeleton6d_funcEv": ["address", "address"],
     "ritual_ZNK8Qt3DCore9QSkeleton6d_funcEv": ["address", "address"],
-    "ritual_take_Qt3DCore_QSkeleton": ["bool", "address", "chars", "address"]
+    "ritual_take_Qt3DCore_QSkeleton": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Qt3DCore_QSkeleton": ["address"]
   }
 }

@@ -21,6 +21,14 @@
 #include <QtGui/private/qdistancefield_p.h>
 #include <Qt3DCore/private/qnode_p.h>
 #include <Qt3DExtras/private/qtextureatlas_p.h>
+#include <Qt3DExtras/private/qtextureatlas_p.h>
+#include <Qt3DExtras/private/qtextureatlas_p_p.h>
+#include <Qt3DRender/qtexturedata.h>
+#include <Qt3DRender/qabstracttextureimage.h>
+#include <Qt3DExtras/private/areaallocator_p.h>
+#include <QtCore/qglobal.h>
+#include <QtCore/qrect.h>
+#include <QtCore/qpoint.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -181,6 +189,450 @@ inline QString QDistanceFieldGlyphCache::fontKey(const QRawFont &font)
                   .arg(font.weight())
                   .arg(font.style());
     }
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/areaallocator.cpp, line 18, as local:areaallocator.cpp:SplitType
+namespace Qt3DExtras {
+enum SplitType
+{
+    VerticalSplit,
+    HorizontalSplit
+};
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/areaallocator.cpp, line 26, as local:areaallocator.cpp:AreaAllocatorNode
+namespace Qt3DExtras {
+struct AreaAllocatorNode
+{
+    AreaAllocatorNode(AreaAllocatorNode *parent);
+    ~AreaAllocatorNode();
+    inline bool isLeaf();
+
+    AreaAllocatorNode *parent;
+    AreaAllocatorNode *left;
+    AreaAllocatorNode *right;
+    int split; // only valid for inner nodes.
+    SplitType splitType;
+    bool isOccupied; // only valid for leaf nodes.
+};
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/areaallocator.cpp, line 40, as local:areaallocator.cpp:AreaAllocatorNode::AreaAllocatorNode
+namespace Qt3DExtras {
+inline AreaAllocatorNode::AreaAllocatorNode(AreaAllocatorNode *parent)
+    : parent(parent)
+    , left(0)
+    , right(0)
+    , isOccupied(false)
+{
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/areaallocator.cpp, line 48, as local:areaallocator.cpp:AreaAllocatorNode::~AreaAllocatorNode
+namespace Qt3DExtras {
+inline AreaAllocatorNode::~AreaAllocatorNode()
+{
+    delete left;
+    delete right;
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/areaallocator.cpp, line 54, as local:areaallocator.cpp:AreaAllocatorNode::isLeaf
+namespace Qt3DExtras {
+inline bool AreaAllocatorNode::isLeaf()
+{
+    Q_ASSERT((left != 0) == (right != 0));
+    return !left;
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qdistancefieldglyphcache.cpp, line 56, as local:qdistancefieldglyphcache.cpp:DistanceFieldFont
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+class DistanceFieldFont
+{
+public:
+    DistanceFieldFont(const QRawFont &font, bool doubleRes, Qt3DCore::QNode *parent);
+    ~DistanceFieldFont();
+
+    StoredGlyph findGlyph(quint32 glyph) const;
+    StoredGlyph refGlyph(quint32 glyph);
+    void derefGlyph(quint32 glyph);
+
+    bool doubleGlyphResolution() const { return m_doubleGlyphResolution; }
+
+private:
+    QRawFont m_font;
+    bool m_doubleGlyphResolution;
+    Qt3DCore::QNode *m_parentNode; // parent node for the QTextureAtlasses
+
+    QHash<quint32, StoredGlyph> m_glyphs;
+
+    QList<QTextureAtlas*> m_atlasses;
+};
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qdistancefieldglyphcache.cpp, line 124, as local:qdistancefieldglyphcache.cpp:DistanceFieldFont::DistanceFieldFont
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline DistanceFieldFont::DistanceFieldFont(const QRawFont &font, bool doubleRes, Qt3DCore::QNode *parent)
+    : m_font(font)
+    , m_doubleGlyphResolution(doubleRes)
+    , m_parentNode(parent)
+{
+    Q_ASSERT(m_parentNode);
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qdistancefieldglyphcache.cpp, line 132, as local:qdistancefieldglyphcache.cpp:DistanceFieldFont::~DistanceFieldFont
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline DistanceFieldFont::~DistanceFieldFont()
+{
+    qDeleteAll(m_atlasses);
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qdistancefieldglyphcache.cpp, line 137, as local:qdistancefieldglyphcache.cpp:DistanceFieldFont::findGlyph
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline StoredGlyph DistanceFieldFont::findGlyph(quint32 glyph) const
+{
+    const auto it = m_glyphs.find(glyph);
+    return (it != m_glyphs.cend()) ? it.value() : StoredGlyph();
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qdistancefieldglyphcache.cpp, line 143, as local:qdistancefieldglyphcache.cpp:DistanceFieldFont::refGlyph
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline StoredGlyph DistanceFieldFont::refGlyph(quint32 glyph)
+{
+    // if glyph already exists, just increase ref-count
+    auto it = m_glyphs.find(glyph);
+    if (it != m_glyphs.end()) {
+        it.value().ref();
+        return it.value();
+    }
+
+    // need to create new glyph
+    StoredGlyph storedGlyph(m_font, glyph, m_doubleGlyphResolution);
+
+    // see if one of the existing atlasses can hold the distance field image
+    for (int i = 0; i < m_atlasses.size(); i++)
+        if (storedGlyph.addToTextureAtlas(m_atlasses[i]))
+            break;
+
+    // if no texture atlas is big enough (or no exists yet), allocate a new one
+    if (!storedGlyph.atlas()) {
+        // this should be enough to store 40-60 glyphs, which should be sufficient for most
+        // scenarios
+        const int size = m_doubleGlyphResolution ? 512 : 256;
+
+        QTextureAtlas *atlas = new QTextureAtlas();
+        atlas->setWidth(size);
+        atlas->setHeight(size);
+        atlas->setFormat(Qt3DRender::QAbstractTexture::R8_UNorm);
+        atlas->setPixelFormat(QOpenGLTexture::Red);
+        atlas->setMinificationFilter(Qt3DRender::QAbstractTexture::Linear);
+        atlas->setMagnificationFilter(Qt3DRender::QAbstractTexture::Linear);
+        atlas->setParent(m_parentNode);
+        m_atlasses << atlas;
+
+        if (!storedGlyph.addToTextureAtlas(atlas))
+            qWarning() << Q_FUNC_INFO << "Couldn't add glyph to newly allocated atlas. Glyph could be huge?";
+    }
+
+    m_glyphs.insert(glyph, storedGlyph);
+    return storedGlyph;
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qdistancefieldglyphcache.cpp, line 184, as local:qdistancefieldglyphcache.cpp:DistanceFieldFont::derefGlyph
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline void DistanceFieldFont::derefGlyph(quint32 glyph)
+{
+    auto it = m_glyphs.find(glyph);
+    if (it == m_glyphs.end())
+        return;
+
+    // TODO
+    // possible optimization: keep unreferenced glyphs as the texture atlas
+    // still has space. only if a new glyph needs to be allocated, and there
+    // is no more space within the atlas, then we can actually remove the glyphs
+    // from the atlasses.
+
+    // remove glyph if no refs anymore
+    if (it.value().deref() <= 0) {
+        QTextureAtlas *atlas = it.value().atlas();
+        it.value().removeFromTextureAtlas();
+
+        // remove atlas, if it contains no glyphs anymore
+        if (atlas && atlas->imageCount() == 0) {
+            Q_ASSERT(m_atlasses.contains(atlas));
+
+            m_atlasses.removeAll(atlas);
+
+            // This function might have been called as a result of destroying
+            // the scene root which traverses the entire scene tree. Calling
+            // delete on the atlas here could lead to dangling pointers in the
+            // least of children being traversed for destruction.
+            atlas->deleteLater();
+        }
+
+        m_glyphs.erase(it);
+    }
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qdistancefieldglyphcache.cpp, line 293, as local:qdistancefieldglyphcache.cpp:refAndGetGlyph
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+namespace {
+inline QDistanceFieldGlyphCache::Glyph refAndGetGlyph(DistanceFieldFont *dff, quint32 glyph)
+{
+    QDistanceFieldGlyphCache::Glyph ret;
+
+    if (dff) {
+        const auto entry = dff->refGlyph(glyph);
+
+        Q_ASSERT(entry.atlas());
+        ret.glyphPathBoundingRect = entry.glyphPathBoundingRect();
+        ret.texCoords = entry.texCoords();
+        ret.texture = entry.atlas();
+    }
+
+    return ret;
+}
+}  // namespace
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qdistancefieldglyphcache.cpp, line 241, as _ZN10Qt3DExtras24QDistanceFieldGlyphCache28getOrCreateDistanceFieldFontERK8QRawFont
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline DistanceFieldFont* QDistanceFieldGlyphCache::getOrCreateDistanceFieldFont(const QRawFont &font)
+{
+    // return, if font already exists (make sure to only create one DistanceFieldFont for
+    // each unique QRawFont, by building a hash on the QRawFont that ignores the font size)
+    const QString key = fontKey(font);
+    const auto it = m_fonts.constFind(key);
+    if (it != m_fonts.cend())
+        return it.value();
+
+    // logic taken from QSGDistanceFieldGlyphCache::QSGDistanceFieldGlyphCache
+    QRawFontPrivate *fontD = QRawFontPrivate::get(font);
+    const int glyphCount = fontD->fontEngine->glyphCount();
+    const bool useDoubleRes = qt_fontHasNarrowOutlines(font) && glyphCount < QT_DISTANCEFIELD_HIGHGLYPHCOUNT();
+
+    // only keep one FontCache with a fixed pixel size for each distinct font type
+    QRawFont actualFont = font;
+    actualFont.setPixelSize(QT_DISTANCEFIELD_BASEFONTSIZE(useDoubleRes) * QT_DISTANCEFIELD_SCALE(useDoubleRes));
+
+    // create new font cache
+    // we set the parent node to nullptr, since the parent node of QTextureAtlasses
+    // will be set when we pass them to QText2DMaterial later
+    Q_ASSERT(m_rootNode);
+    DistanceFieldFont *dff = new DistanceFieldFont(actualFont, useDoubleRes, m_rootNode);
+    m_fonts.insert(key, dff);
+    return dff;
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qtextureatlas.cpp, line 207, as _ZN10Qt3DExtras13QTextureAtlas11removeImageEi
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline void QTextureAtlas::removeImage(TextureId id)
+{
+    Q_D(QTextureAtlas);
+    auto it = d->m_textures.find(id);
+    if (it != d->m_textures.end()) {
+        QRect imgRect = it->position;
+        imgRect.adjust(-it->padding, -it->padding, 2*it->padding, 2*it->padding);
+
+        if (d->m_allocator)
+            d->m_allocator->deallocate(imgRect);
+        d->m_textures.erase(it);
+    }
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qtextureatlas.cpp, line 227, as _ZNK10Qt3DExtras13QTextureAtlas10imageCountEv
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline qsizetype QTextureAtlas::imageCount() const
+{
+    Q_D(const QTextureAtlas);
+    return d->m_textures.size();
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/areaallocator.cpp, line 78, as _ZN10Qt3DExtras13AreaAllocator10deallocateERK5QRect
+namespace Qt3DExtras {
+inline bool AreaAllocator::deallocate(const QRect &rect)
+{
+    return deallocateInNode(rect.topLeft(), m_root);
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/areaallocator.cpp, line 132, as _ZN10Qt3DExtras13AreaAllocator16deallocateInNodeERK6QPointPNS_17AreaAllocatorNodeE
+namespace Qt3DExtras {
+inline bool AreaAllocator::deallocateInNode(const QPoint &pos, AreaAllocatorNode *node)
+{
+    while (!node->isLeaf()) {
+        //  has been split.
+        int cmp = node->splitType == HorizontalSplit ? pos.y() : pos.x();
+        node = cmp < node->split ? node->left : node->right;
+    }
+    if (!node->isOccupied)
+        return false;
+    node->isOccupied = false;
+    mergeNodeWithNeighbors(node);
+    return true;
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/areaallocator.cpp, line 146, as _ZN10Qt3DExtras13AreaAllocator22mergeNodeWithNeighborsEPNS_17AreaAllocatorNodeE
+namespace Qt3DExtras {
+inline void AreaAllocator::mergeNodeWithNeighbors(AreaAllocatorNode *node)
+{
+    bool done = false;
+    AreaAllocatorNode *parent = 0;
+    AreaAllocatorNode *current = 0;
+    AreaAllocatorNode *sibling;
+    while (!done) {
+        Q_ASSERT(node->isLeaf());
+        Q_ASSERT(!node->isOccupied);
+        if (node->parent == 0)
+            return; // No neighbors.
+
+        SplitType splitType = SplitType(node->parent->splitType);
+        done = true;
+
+        /* Special case. Might be faster than going through the general code path.
+        // Merge with sibling.
+        parent = node->parent;
+        sibling = (node == parent->left ? parent->right : parent->left);
+        if (sibling->isLeaf() && !sibling->isOccupied) {
+            Q_ASSERT(!sibling->right);
+            node = parent;
+            parent->isOccupied = false;
+            delete parent->left;
+            delete parent->right;
+            parent->left = parent->right = 0;
+            done = false;
+            continue;
+        }
+        */
+
+        // Merge with left neighbor.
+        current = node;
+        parent = current->parent;
+        while (parent && current == parent->left && parent->splitType == splitType) {
+            current = parent;
+            parent = parent->parent;
+        }
+
+        if (parent && parent->splitType == splitType) {
+            Q_ASSERT(current == parent->right);
+            Q_ASSERT(parent->left);
+
+            AreaAllocatorNode *neighbor = parent->left;
+            while (neighbor->right && neighbor->splitType == splitType)
+                neighbor = neighbor->right;
+
+            if (neighbor->isLeaf() && neighbor->parent->splitType == splitType && !neighbor->isOccupied) {
+                // Left neighbor can be merged.
+                parent->split = neighbor->parent->split;
+
+                parent = neighbor->parent;
+                sibling = neighbor == parent->left ? parent->right : parent->left;
+                AreaAllocatorNode **nodeRef = &m_root;
+                if (parent->parent) {
+                    if (parent == parent->parent->left)
+                        nodeRef = &parent->parent->left;
+                    else
+                        nodeRef = &parent->parent->right;
+                }
+                sibling->parent = parent->parent;
+                *nodeRef = sibling;
+                parent->left = parent->right = 0;
+                delete parent;
+                delete neighbor;
+                done = false;
+            }
+        }
+
+        // Merge with right neighbor.
+        current = node;
+        parent = current->parent;
+        while (parent && current == parent->right && parent->splitType == splitType) {
+            current = parent;
+            parent = parent->parent;
+        }
+
+        if (parent && parent->splitType == splitType) {
+            Q_ASSERT(current == parent->left);
+            Q_ASSERT(parent->right);
+
+            AreaAllocatorNode *neighbor = parent->right;
+            while (neighbor->left && neighbor->splitType == splitType)
+                neighbor = neighbor->left;
+
+            if (neighbor->isLeaf() && neighbor->parent->splitType == splitType && !neighbor->isOccupied) {
+                // Right neighbor can be merged.
+                parent->split = neighbor->parent->split;
+
+                parent = neighbor->parent;
+                sibling = neighbor == parent->left ? parent->right : parent->left;
+                AreaAllocatorNode **nodeRef = &m_root;
+                if (parent->parent) {
+                    if (parent == parent->parent->left)
+                        nodeRef = &parent->parent->left;
+                    else
+                        nodeRef = &parent->parent->right;
+                }
+                sibling->parent = parent->parent;
+                *nodeRef = sibling;
+                parent->left = parent->right = 0;
+                delete parent;
+                delete neighbor;
+                done = false;
+            }
+        }
+    } // end while (!done)
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qdistancefieldglyphcache.cpp, line 287, as _ZN10Qt3DExtras24QDistanceFieldGlyphCache21doubleGlyphResolutionERK8QRawFont
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline bool QDistanceFieldGlyphCache::doubleGlyphResolution(const QRawFont &font)
+{
+    return getOrCreateDistanceFieldFont(font)->doubleGlyphResolution();
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qdistancefieldglyphcache.cpp, line 327, as _ZN10Qt3DExtras24QDistanceFieldGlyphCache11derefGlyphsERK9QGlyphRun
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline void QDistanceFieldGlyphCache::derefGlyphs(const QGlyphRun &run)
+{
+    DistanceFieldFont *dff = getOrCreateDistanceFieldFont(run.rawFont());
+
+    const auto glyphs = run.glyphIndexes();
+    for (quint32 glyph : glyphs)
+        dff->derefGlyph(glyph);
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/text/qdistancefieldglyphcache.cpp, line 336, as _ZN10Qt3DExtras24QDistanceFieldGlyphCache10derefGlyphERK8QRawFontj
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline void QDistanceFieldGlyphCache::derefGlyph(const QRawFont &font, quint32 glyph)
+{
+    getOrCreateDistanceFieldFont(font)->derefGlyph(glyph);
 }
 }  // namespace Qt3DExtras
 //  -----------------------------------------------------------------------

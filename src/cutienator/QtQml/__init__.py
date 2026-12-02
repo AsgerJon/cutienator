@@ -342,6 +342,7 @@ __all__ = (
     'QQmlPendingGroupPropertyBindings',
     'QQmlProperties',
     'QJSValueList',
+    'QQmlModuleImportSpecialVersions',
     'OverrideSemantics',
     'QQml',
     'QQmlDebugTranslation',
@@ -683,6 +684,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_qml_pending_group_property_bindings import QQmlPendingGroupPropertyBindings
   from ._q_qml_property import QQmlProperties
   from ._q_j_s_value import QJSValueList
+  from ._top_enums import QQmlModuleImportSpecialVersions
   from . import OverrideSemantics
   from . import QQml
   from . import QQmlDebugTranslation
@@ -1023,6 +1025,7 @@ else:
       'QQmlPendingGroupPropertyBindings': '_q_qml_pending_group_property_bindings',
       'QQmlProperties': '_q_qml_property',
       'QJSValueList': '_q_j_s_value',
+      'QQmlModuleImportSpecialVersions': '_top_enums',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('OverrideSemantics', 'QQml', 'QQmlDebugTranslation', 'QQmlImport', 'QQmlJS', 'QQmlPrivate', 'QSOperator', 'QV4', 'QmlIR', 'icutils',)
@@ -1031,7 +1034,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtQml import QJSValueList'. Python calls
+    as by 'from cutienator.QtQml import QQmlModuleImportSpecialVersions'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

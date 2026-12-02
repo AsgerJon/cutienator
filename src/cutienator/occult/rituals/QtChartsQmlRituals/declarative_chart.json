@@ -258,6 +258,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_DeclarativeChart": ["bool", "address", "chars", "address"],
+    "ritual_method_list_DeclarativeChart": ["address"],
     "ritual_own_ZN16DeclarativeChart17componentCompleteEv": [
       "nothing", "address"
     ],

@@ -74,6 +74,7 @@
     "ritual_ZN10QValueAxis6d_funcEv": ["address", "address"],
     "ritual_ZNK10QValueAxis6d_funcEv": ["address", "address"],
     "ritual_take_QValueAxis": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QValueAxis": ["address"],
     "ritual_own_ZNK10QValueAxis4typeEv": ["int", "address"]
   }
 }

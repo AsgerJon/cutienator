@@ -17,7 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import Qt, QList
 from ..QtWidgets import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,8 +53,7 @@ class QDesignerWidgetBoxInterface(QWidget):
   'categoryCount', 'category', 'addCategory', 'removeCategory',
   'widgetCount', 'widget', 'addWidget', 'removeWidget',
   'findOrInsertCategory', 'dropWidgets', 'setFileName', 'fileName', 'load',
-  'save'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'save'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +68,7 @@ class QDesignerWidgetBoxInterface(QWidget):
   What has no ritual
   ------------------
 
-  3 of the 22 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 22 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -87,9 +84,6 @@ class QDesignerWidgetBoxInterface(QWidget):
   - Qt tells when it has removed the C++ QDesignerWidgetBoxInterface. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QDesignerWidgetBoxInterface that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The classes Qt writes inside QDesignerWidgetBoxInterface, each a class
@@ -986,22 +980,10 @@ class QDesignerWidgetBoxInterface(QWidget):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDesignerWidgetBoxInterface'
 
-  #  A C++ QDesignerWidgetBoxInterface Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QDesignerWidgetBoxInterface Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDesignerWidgetBoxInterface'
-
-  #  The functions Qt calls itself that QDesignerWidgetBoxInterface is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'dropWidgets': (
-          'void QDesignerWidgetBoxInterface::dropWidgets(const '
-          'QList<QDesignerDnDItemInterface *> &, const QPoint &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QDesignerWidgetBoxInterface is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -1067,6 +1049,16 @@ class QDesignerWidgetBoxInterface(QWidget):
            (
                ('int', 'number', ''),
                ('int', 'number', ''),
+           )),
+      ),
+      'dropWidgets': (
+          ('_ZN27QDesignerWidgetBoxInterface11dropWidgetsERK5QListIP25QDesi'
+           'gnerDnDItemInterfaceERK6QPoint',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list',
+                'QList|QtDesigner:QDesignerDnDItemInterface'),
+               ('address', 'value', 'QtCore:QPoint'),
            )),
       ),
       'setFileName': (
@@ -1268,21 +1260,42 @@ class QDesignerWidgetBoxInterface(QWidget):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QWidget)
+  @overload(NoneType)
+  @overload(QWidget, Qt.WindowFlags)
+  @overload(NoneType, Qt.WindowFlags)
+  def __init__(
+      self,
+      parent: Optional[QWidget] = None,
+      flags: Qt.WindowFlags = Qt.WindowFlags(),
+  ) -> None:
     """
-    Qt's 'QDesignerWidgetBoxInterface::QDesignerWidgetBoxInterface(QWidget
-    *parent, Qt::WindowFlags flags)': the class is abstract, so C++ cannot
-    make one, and the C++ class of ours does not fill in every function it
-    leaves open.
+    Notes what was given, for Qt's
+    'QDesignerWidgetBoxInterface::QDesignerWidgetBoxInterface(QWidget
+    *parent, Qt::WindowFlags flags)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignerwidgetboxinterface.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    flags : Qt.WindowFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.WindowFlags().
     """
-    raise NotImplementedError(
-        "'QDesignerWidgetBoxInterface.__init__' has no cute function yet. "
-        "Qt's "
-        "'QDesignerWidgetBoxInterface::QDesignerWidgetBoxInterface(QWidget "
-        "*parent, Qt::WindowFlags flags)': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  QDesignerWidgetBoxInterface::QDesignerWidgetBoxInterface(QWidget
+    #      *parent, Qt::WindowFlags flags)
+    self._noteCreation(QDesignerWidgetBoxInterface, lambda: Rituals.call(
+        'ritual_ZN27QDesignerWidgetBoxInterfaceC1EP7QWidget6QFlagsIN2Qt10Wi'
+        'ndowTypeEE',
+        self._addressOf(parent), flags.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1414,15 +1427,19 @@ class QDesignerWidgetBoxInterface(QWidget):
     )
 
   @overload(QList[QDesignerDnDItemInterface], QPoint)
+  @abstract
   def dropWidgets(
       self,
       item_list: QList[QDesignerDnDItemInterface],
       global_mouse_pos: QPoint,
   ) -> None:
     """
-    Calls Qt's 'void QDesignerWidgetBoxInterface::dropWidgets(const
+    Qt's 'void QDesignerWidgetBoxInterface::dropWidgets(const
     QList<QDesignerDnDItemInterface *> &item_list, const QPoint
-    &global_mouse_pos)'.
+    &global_mouse_pos)', an abstract method: a class built on
+    QDesignerWidgetBoxInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetboxinterface.html#dropWidgets
@@ -1439,14 +1456,6 @@ class QDesignerWidgetBoxInterface(QWidget):
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
     """
-    #  void QDesignerWidgetBoxInterface::dropWidgets(const
-    #      QList<QDesignerDnDItemInterface *> &item_list, const QPoint
-    #      &global_mouse_pos)
-    self.uglySide.call(
-        'ritual_ZN27QDesignerWidgetBoxInterface11dropWidgetsERK5QListIP25QD'
-        'esignerDnDItemInterfaceERK6QPoint',
-        self._valueOf(item_list), self._valueOf(global_mouse_pos),
-    )
 
   @abstract
   def load(self) -> bool:

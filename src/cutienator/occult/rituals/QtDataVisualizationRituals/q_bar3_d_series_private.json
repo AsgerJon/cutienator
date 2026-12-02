@@ -44,6 +44,7 @@
     "ritual_take_QBar3DSeriesPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QBar3DSeriesPrivate": ["address"],
     "ritual_own_ZN19QBar3DSeriesPrivate12setDataProxyEP18QAbstractDataProxy": [
       "nothing", "address", "address"
     ],

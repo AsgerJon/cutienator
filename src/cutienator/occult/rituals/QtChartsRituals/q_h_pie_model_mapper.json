@@ -54,6 +54,7 @@
     "ritual_ZN16QHPieModelMapper18columnCountChangedEv": [
       "nothing", "address"
     ],
-    "ritual_take_QHPieModelMapper": ["bool", "address", "chars", "address"]
+    "ritual_take_QHPieModelMapper": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHPieModelMapper": ["address"]
   }
 }

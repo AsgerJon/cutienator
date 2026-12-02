@@ -44,6 +44,7 @@
     "ritual_take_QQuickWorkerScript": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWorkerScript": ["address"],
     "ritual_own_ZN18QQuickWorkerScript10classBeginEv": [
       "nothing", "address"
     ],

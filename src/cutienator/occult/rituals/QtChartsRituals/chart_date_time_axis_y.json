@@ -37,6 +37,7 @@
     "ritual_take_ChartDateTimeAxisY": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_ChartDateTimeAxisY": ["address"],
     "ritual_own_ZNK18ChartDateTimeAxisY8sizeHintEN2Qt8SizeHintERK6QSizeF": [
       "address", "address", "int", "address"
     ],
@@ -47,6 +48,9 @@
     "ritual_get_18ChartDateTimeAxisY6m_axis": ["address", "address"],
     "ritual_set_18ChartDateTimeAxisY6m_axis": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK18ChartDateTimeAxisY15calculateLayoutEv": [
+      "address", "address"
     ]
   }
 }

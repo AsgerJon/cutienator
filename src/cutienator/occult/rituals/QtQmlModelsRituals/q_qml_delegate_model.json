@@ -164,6 +164,7 @@
     ],
     "ritual_cast_QQmlDelegateModel_QQmlParserStatus": ["address", "address"],
     "ritual_take_QQmlDelegateModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlDelegateModel": ["address"],
     "ritual_own_ZN17QQmlDelegateModel10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN17QQmlDelegateModel17componentCompleteEv": [
       "nothing", "address"
@@ -220,6 +221,9 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN17QQmlDelegateModel36applyDelegateModelAccessChangeOnViewI14QQuickItemView21QQuickItemViewPrivateEEvPT_PT0_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN17QQmlDelegateModel15setWatchedRolesERK5QListI10QByteArrayE": [
       "nothing", "address", "address"
     ]
   }

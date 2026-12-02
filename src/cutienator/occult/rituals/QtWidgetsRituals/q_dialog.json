@@ -59,6 +59,7 @@
     "ritual_ZN7QDialog6d_funcEv": ["address", "address"],
     "ritual_ZNK7QDialog6d_funcEv": ["address", "address"],
     "ritual_take_QDialog": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDialog": ["address"],
     "ritual_own_ZN7QDialog10setVisibleEb": ["nothing", "address", "bool"],
     "ritual_own_ZNK7QDialog8sizeHintEv": ["address", "address"],
     "ritual_own_ZNK7QDialog15minimumSizeHintEv": ["address", "address"],

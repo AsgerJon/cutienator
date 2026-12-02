@@ -273,28 +273,31 @@ typedef void (*CuteQComboBoxDelegateCall10)(const void *, QWidget *, const QMode
 #if QT_CONFIG(itemviews)
 typedef bool (*CuteQComboBoxDelegateCall11)(const void *, QHelpEvent *, QAbstractItemView *, const QStyleOptionViewItem *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+typedef const QList<int> * (*CuteQComboBoxDelegateCall12)(const void *, int *);
+#endif  // QT_CONFIG(itemviews)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQComboBoxDelegateCall12)(const void *, QEvent *, int *);
+typedef bool (*CuteQComboBoxDelegateCall13)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQComboBoxDelegateCall13)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQComboBoxDelegateCall14)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQComboBoxDelegateCall14)(const void *, QChildEvent *, int *);
+typedef void (*CuteQComboBoxDelegateCall15)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQComboBoxDelegateCall15)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQComboBoxDelegateCall16)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQComboBoxDelegateCall16)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQComboBoxDelegateCall17)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQComboBoxDelegateCall18)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQComboBoxDelegate : public QComboBoxDelegate {
 public:
   using QComboBoxDelegate::QComboBoxDelegate;
-  void *taken[18] = {};
+  void *taken[19] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemviews)
@@ -375,39 +378,45 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+#if QT_CONFIG(itemviews)
+    if (!std::strcmp(key, "_ZNK21QAbstractItemDelegate13paintingRolesEv")) {
       taken[12] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
+#endif  // QT_CONFIG(itemviews)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[17] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -423,10 +432,10 @@ public:
       const QStyleOptionViewItem &option,
       const QModelIndex &index) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall0 call = reinterpret_cast<CuteQComboBoxDelegateCall0>(taken[0]);
-      call(this, painter, &option, &index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall0 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall0>(taken[0]);
+      cuteCall(this, painter, &option, &index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QComboBoxDelegate::paint(painter, option, index);
   }
@@ -441,10 +450,10 @@ public:
       const QStyleOptionViewItem &option,
       const QModelIndex &index) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall1 call = reinterpret_cast<CuteQComboBoxDelegateCall1>(taken[1]);
-      const QSize * given = call(this, &option, &index, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall1 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall1>(taken[1]);
+      const QSize * cuteGiven = cuteCall(this, &option, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QComboBoxDelegate::sizeHint(option, index);
   }
@@ -459,10 +468,10 @@ public:
       const QStyleOptionViewItem &option,
       const QModelIndex &index) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall2 call = reinterpret_cast<CuteQComboBoxDelegateCall2>(taken[2]);
-      void * given = call(this, parent, &option, &index, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall2 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, parent, &option, &index, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
     return QStyledItemDelegate::createEditor(parent, option, index);
   }
@@ -475,10 +484,10 @@ public:
       QWidget *editor,
       const QModelIndex &index) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall3 call = reinterpret_cast<CuteQComboBoxDelegateCall3>(taken[3]);
-      call(this, editor, &index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall3 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall3>(taken[3]);
+      cuteCall(this, editor, &index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QStyledItemDelegate::setEditorData(editor, index);
   }
@@ -492,10 +501,10 @@ public:
       QAbstractItemModel *model,
       const QModelIndex &index) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall4 call = reinterpret_cast<CuteQComboBoxDelegateCall4>(taken[4]);
-      call(this, editor, model, &index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall4 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall4>(taken[4]);
+      cuteCall(this, editor, model, &index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QStyledItemDelegate::setModelData(editor, model, index);
   }
@@ -509,10 +518,10 @@ public:
       const QStyleOptionViewItem &option,
       const QModelIndex &index) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall5 call = reinterpret_cast<CuteQComboBoxDelegateCall5>(taken[5]);
-      call(this, editor, &option, &index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall5 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall5>(taken[5]);
+      cuteCall(this, editor, &option, &index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QStyledItemDelegate::updateEditorGeometry(editor, option, index);
   }
@@ -525,13 +534,13 @@ public:
       const QVariant &value,
       const QLocale &locale) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall6 call = reinterpret_cast<CuteQComboBoxDelegateCall6>(taken[6]);
-      QString * given = call(this, &value, &locale, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall6 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall6>(taken[6]);
+      QString * cuteGiven = cuteCall(this, &value, &locale, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QStyledItemDelegate::displayText(value, locale);
@@ -545,10 +554,10 @@ public:
       QStyleOptionViewItem *option,
       const QModelIndex &index) const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall7 call = reinterpret_cast<CuteQComboBoxDelegateCall7>(taken[7]);
-      call(this, option, &index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall7 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall7>(taken[7]);
+      cuteCall(this, option, &index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QStyledItemDelegate::initStyleOption(option, index);
   }
@@ -559,10 +568,10 @@ public:
   //  bool QStyledItemDelegate::eventFilter(QObject *object, QEvent *event)
   bool eventFilter(QObject *object, QEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall8 call = reinterpret_cast<CuteQComboBoxDelegateCall8>(taken[8]);
-      bool given = call(this, object, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall8 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, object, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QStyledItemDelegate::eventFilter(object, event);
   }
@@ -579,10 +588,10 @@ public:
       const QStyleOptionViewItem &option,
       const QModelIndex &index) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall9 call = reinterpret_cast<CuteQComboBoxDelegateCall9>(taken[9]);
-      bool given = call(this, event, model, &option, &index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall9 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, event, model, &option, &index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QStyledItemDelegate::editorEvent(event, model, option, index);
   }
@@ -595,10 +604,10 @@ public:
       QWidget *editor,
       const QModelIndex &index) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall10 call = reinterpret_cast<CuteQComboBoxDelegateCall10>(taken[10]);
-      call(this, editor, &index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall10 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall10>(taken[10]);
+      cuteCall(this, editor, &index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemDelegate::destroyEditor(editor, index);
   }
@@ -614,23 +623,36 @@ public:
       const QStyleOptionViewItem &option,
       const QModelIndex &index) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall11 call = reinterpret_cast<CuteQComboBoxDelegateCall11>(taken[11]);
-      bool given = call(this, event, view, &option, &index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall11 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, event, view, &option, &index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemDelegate::helpEvent(event, view, option, index);
+  }
+#endif  // QT_CONFIG(itemviews)
+
+#if QT_CONFIG(itemviews)
+  //  QList<int> QAbstractItemDelegate::paintingRoles() const
+  QList<int> paintingRoles() const override {
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall12 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall12>(taken[12]);
+      const QList<int> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAbstractItemDelegate::paintingRoles();
   }
 #endif  // QT_CONFIG(itemviews)
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall12 call = reinterpret_cast<CuteQComboBoxDelegateCall12>(taken[12]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall13 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -639,11 +661,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall13 call = reinterpret_cast<CuteQComboBoxDelegateCall13>(taken[13]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall14 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall14>(taken[14]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -652,11 +674,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall14 call = reinterpret_cast<CuteQComboBoxDelegateCall14>(taken[14]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall15 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall15>(taken[15]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -665,11 +687,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall15 call = reinterpret_cast<CuteQComboBoxDelegateCall15>(taken[15]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall16 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall16>(taken[16]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -678,11 +700,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall16 call = reinterpret_cast<CuteQComboBoxDelegateCall16>(taken[16]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall17 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall17>(taken[17]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -691,15 +713,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQComboBoxDelegateCall17 call = reinterpret_cast<CuteQComboBoxDelegateCall17>(taken[17]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQComboBoxDelegateCall18 cuteCall = reinterpret_cast<CuteQComboBoxDelegateCall18>(taken[18]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QComboBoxDelegate::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QComboBoxDelegate::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QComboBoxDelegate::metaObject() const
@@ -796,6 +861,13 @@ bool ritual_take_QComboBoxDelegate(
     const char *key,
     void *call) {
   return static_cast<CuteQComboBoxDelegate *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QComboBoxDelegate, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QComboBoxDelegate() {
+  return &QComboBoxDelegate::staticMetaObject;
 }
 
 //  void QComboBoxDelegate::paint(QPainter *painter, const

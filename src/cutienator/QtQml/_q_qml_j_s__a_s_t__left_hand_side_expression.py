@@ -42,8 +42,8 @@ class LeftHandSideExpression(QQmlJS.AST.ExpressionNode):
   ------------------
 
   1 of the 2 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -105,15 +105,15 @@ class LeftHandSideExpression(QQmlJS.AST.ExpressionNode):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QQmlJS::AST::LeftHandSideExpression::LeftHandSideExpression()': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    class is abstract, so C++ cannot make one, and the Cute++ class does not
+    fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QQmlJS.AST.LeftHandSideExpression.__init__' has no cute function "
         "yet. Qt's "
         "'QQmlJS::AST::LeftHandSideExpression::LeftHandSideExpression()': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+        "the class is abstract, so C++ cannot make one, and the Cute++ "
+        "class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

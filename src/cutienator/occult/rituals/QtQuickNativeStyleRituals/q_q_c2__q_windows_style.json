@@ -49,6 +49,7 @@
     ],
     "ritual_ZN4QQC213QWindowsStyle14refreshPaletteEv": ["nothing", "address"],
     "ritual_take_QQC2_QWindowsStyle": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQC2_QWindowsStyle": ["address"],
     "ritual_own_ZNK4QQC213QWindowsStyle13drawPrimitiveENS_6QStyle16PrimitiveElementEPKNS_12QStyleOptionEP8QPainter": [
       "nothing", "address", "int", "address", "address"
     ],

@@ -37,6 +37,7 @@
     ],
     "ritual_take_QtBluetoothPrivate_OrgBluezGattService1Adaptor": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QtBluetoothPrivate_OrgBluezGattService1Adaptor": ["address"]
   }
 }

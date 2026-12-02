@@ -141,6 +141,14 @@ QCoapRequestPrivate::createRequest(const QCoapRequest &other, QtCoap::Method met
     request.d_func()->adjustUrl(isSecure);
     return request;
 }
+
+//  from ../qtcoap/src/coap/qcoaprequest.cpp, line 236, as _ZN19QCoapRequestPrivate10isUrlValidERK4QUrl
+inline bool QCoapRequestPrivate::isUrlValid(const QUrl &url)
+{
+    return (url.isValid() && !url.isLocalFile() && !url.isRelative()
+            && (url.scheme() == CoapScheme || url.scheme() == CoapSecureScheme)
+            && !url.hasFragment());
+}
 //  -----------------------------------------------------------------------
 
 //  A QCoapRequestPrivate that Python can take functions over in. Every QCoapRequestPrivate

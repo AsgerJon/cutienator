@@ -60,6 +60,7 @@
     ],
     "ritual_take_QHBoxPlotModelMapper": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QHBoxPlotModelMapper": ["address"]
   }
 }

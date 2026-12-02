@@ -112,6 +112,7 @@
     "ritual_ZN9QJSEngine6d_funcEv": ["address", "address"],
     "ritual_ZNK9QJSEngine6d_funcEv": ["address", "address"],
     "ritual_take_QJSEngine": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QJSEngine": ["address"],
     "ritual_drop_QJSEngine__QJSManagedValue": ["nothing", "address"],
     "ritual_ZN9QJSEngine13toScriptValueIiEE8QJSValueRKT_": [
       "address", "address", "int"

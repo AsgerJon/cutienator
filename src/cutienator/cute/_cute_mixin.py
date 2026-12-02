@@ -239,16 +239,18 @@ class CuteMixin(BaseObject):
     ----------
 
     how : str
-      What it is: 'number', 'text', 'enum', 'flags', 'address' or
-      'value'; or 'text reference' or 'number reference' for a 'QString
-      &' or a number by reference, as 'int &', that Qt hands the
-      function to change: the function is given what it holds, and gives
-      back what it is to hold, see '_writeReferences'.
+      What it is: 'number', 'text', 'enum', 'flags', 'address',
+      'value', 'list' or 'map'; or 'text reference' or 'number
+      reference' for a
+      'QString &' or a number by reference, as 'int &', that Qt hands
+      the function to change: the function is given what it holds, and
+      gives back what it is to hold, see '_writeReferences'.
 
     where : str
       Where its cute class or enum is found, as '_findNamed' reads it.
       Empty for a number and for text. For a number by reference: its
-      type of C, as 'int'.
+      type of C, as 'int'. For a list or set: as '_findListKind' reads
+      it; for a map, as '_findMapKind' does.
 
     handed : Any
       What C++ handed over: the number, the address of Qt's text, the
@@ -275,7 +277,12 @@ class CuteMixin(BaseObject):
     if how == 'number reference':
       return CuteMixin.__reference_numbers__[where].from_address(
           handed).value
-    wanted = CuteMixin._findNamed(where)
+    if how == 'list':
+      wanted = CuteMixin._findListKind(where)
+    elif how == 'map':
+      wanted = CuteMixin._findMapKind(where)
+    else:
+      wanted = CuteMixin._findNamed(where)
     if how in ('enum', 'flags'):
       return wanted(handed)
     found = wanted._cuteAt(handed)
@@ -367,6 +374,34 @@ class CuteMixin(BaseObject):
     return None if gives[1] == 'nothing' else given[0]
 
   @staticmethod
+  def _findListKind(where: str) -> type:
+    """
+    Gives the class of the kind of list or set found at a place written
+    as 'QList|QtCore:QUrl': the container, 'QList' or 'QSet' of QtCore,
+    and what the kind holds: 'text', 'number:' with the name Qt writes
+    the number by, as 'number:quint32', or where its cute class or enum
+    is found, as '_findNamed' reads it.
+    """
+    container, _, held = where.partition('|')
+    root = CuteMixin._findNamed('QtCore:%s' % container)
+    if held == 'text':
+      return root[str]
+    if held.startswith('number:'):
+      return root[held[len('number:'):]]
+    return root[CuteMixin._findNamed(held)]
+
+  @staticmethod
+  def _findMapKind(where: str) -> type:
+    """Gives the class of the kind of map found at a place written as
+    'QMap|str|QtCore:QVariant': the pattern, 'QMap' or 'QHash' of
+    QtCore, the class of the keys, 'str' or 'int', and where the cute
+    class of the values is found, as '_findNamed' reads it."""
+    pattern, key, held = where.split('|')
+    root = CuteMixin._findNamed('QtCore:%s' % pattern)
+    keyClass = str if key == 'str' else int
+    return root[keyClass, CuteMixin._findNamed(held)]
+
+  @staticmethod
   def _handBack(name: str, gives: Tuple[str, str, str], given: Any) -> Any:
     """
     Turns what a Python function called by Qt gave back into what C++
@@ -380,8 +415,11 @@ class CuteMixin(BaseObject):
 
     gives : Tuple[str, str, str]
       What Qt's function gives: the word of it as a sigil has it, what
-      it is ('nothing', 'number', 'text', 'enum', 'flags', 'address'
-      or 'value'), and where its cute class or enum is found.
+      it is ('nothing', 'number', 'text', 'enum', 'flags', 'address',
+      'value', 'list' or 'map'), and where its cute class or enum is
+      found. A list or set may be given as a list, tuple, set or
+      frozenset of Python as well, and a map as a dict, which the kind
+      takes, as a call of Qt does.
 
     given : Any
       What the Python function gave back.
@@ -415,6 +453,15 @@ class CuteMixin(BaseObject):
       fits = isinstance(given, (int, float) if wanted is float else wanted)
     elif how == 'text':
       wanted, fits = str, isinstance(given, str)
+    elif how in ('list', 'map'):
+      if how == 'list':
+        wanted = CuteMixin._findListKind(where)
+      else:
+        wanted = CuteMixin._findMapKind(where)
+      if not isinstance(given, wanted):
+        cast = wanted.__cast_as__(given)
+        given = given if cast is NotImplemented else cast
+      fits = isinstance(given, wanted)
     else:
       wanted = CuteMixin._findNamed(where)
       fits = isinstance(given, wanted)
@@ -431,7 +478,7 @@ class CuteMixin(BaseObject):
       return Rituals.giveText(given)
     if how in ('enum', 'flags'):
       return given.value
-    if how == 'value':
+    if how in ('value', 'list', 'map'):
       Rituals.keepGiven(given)
       return CuteMixin._valueOf(given)
     return CuteMixin._addressOf(given)
@@ -477,7 +524,7 @@ class CuteMixin(BaseObject):
   #  In a class of Qt that has functions Qt calls itself, as
   #  'paintEvent': the ritual that hands an object of the class a
   #  Python function for one of them. A C++ object Python makes of such
-  #  a class is of a C++ class of ours, built on the class of Qt. None
+  #  a class is of a Cute++ class, built on the class of Qt. None
   #  in every other class. See '_takeOver'.
   __take_ritual__: Optional[str] = None
   #  The functions Qt calls itself that the class is the first to
@@ -716,7 +763,7 @@ class CuteMixin(BaseObject):
     QWidget. '_createUglySide' calls this when the C++ object is made.
 
     Qt calls such a function itself, from C++. The C++ object Python
-    made is of a C++ class of ours, in which each such function asks
+    made is of a Cute++ class, in which each such function asks
     the Python function handed over for it, and runs Qt's own when
     none was. Only the functions a class of the program really wrote
     are handed over, so every other one costs nothing. It is settled
@@ -733,7 +780,7 @@ class CuteMixin(BaseObject):
 
     TypeError
       A class of the program wrote a function Qt calls itself, and the
-      C++ class of ours takes no Python function for it: Qt keeps that
+      Cute++ class takes no Python function for it: Qt keeps that
       function to itself in the class of Qt the program built on.
     """
     written, generated = self._findWritten()

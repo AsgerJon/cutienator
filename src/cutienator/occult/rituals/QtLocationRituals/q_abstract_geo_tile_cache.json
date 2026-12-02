@@ -80,6 +80,7 @@
     "ritual_take_QAbstractGeoTileCache": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstractGeoTileCache": ["address"],
     "ritual_own_ZN21QAbstractGeoTileCache15setMaxDiskUsageEi": [
       "nothing", "address", "int"
     ],

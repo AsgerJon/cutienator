@@ -15,6 +15,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -87,8 +88,8 @@ class QAbstractOpenGLFunctions(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractOpenGLFunctions'
 
-  #  A C++ QAbstractOpenGLFunctions Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractOpenGLFunctions Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractOpenGLFunctions'
 
@@ -301,3 +302,17 @@ class QAbstractOpenGLFunctions(CuteMixin, metaclass=MetaCute):
     )
     from . import QAbstractOpenGLFunctionsPrivate
     return QAbstractOpenGLFunctionsPrivate._cuteAt(address)
+
+
+#  Qt's 'QSet<QAbstractOpenGLFunctions *>': the set of
+#  QAbstractOpenGLFunctions, which 'QSet[QAbstractOpenGLFunctions]' gives. It
+#  is made here, so that there is one as soon as there can be a
+#  QAbstractOpenGLFunctions.
+QSet.createKind(
+    QAbstractOpenGLFunctions, 'address',
+    make='ritual_qset_make_QAbstractOpenGLFunctions_ptr',
+    add='ritual_qset_add_QAbstractOpenGLFunctions_ptr',
+    size='ritual_qset_size_QAbstractOpenGLFunctions_ptr',
+    at='ritual_qset_at_QAbstractOpenGLFunctions_ptr',
+    drop='ritual_qset_drop_QAbstractOpenGLFunctions_ptr',
+)

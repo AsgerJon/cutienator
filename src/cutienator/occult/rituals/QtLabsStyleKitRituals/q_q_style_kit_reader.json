@@ -128,6 +128,7 @@
     ],
     "ritual_cast_QQStyleKitReader_QQmlParserStatus": ["address", "address"],
     "ritual_take_QQStyleKitReader": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQStyleKitReader": ["address"],
     "ritual_own_ZN16QQStyleKitReader10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN16QQStyleKitReader17componentCompleteEv": [
       "nothing", "address"

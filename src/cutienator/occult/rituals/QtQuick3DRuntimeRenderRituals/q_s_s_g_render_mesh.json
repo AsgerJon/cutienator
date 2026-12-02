@@ -17,6 +17,11 @@
     "ritual_get_14QSSGRenderMesh16lightmapSizeHint": ["address", "address"],
     "ritual_set_14QSSGRenderMesh16lightmapSizeHint": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_qset_make_QSSGRenderMesh_ptr": ["address"],
+    "ritual_qset_add_QSSGRenderMesh_ptr": ["nothing", "address", "address"],
+    "ritual_qset_size_QSSGRenderMesh_ptr": ["long long", "address"],
+    "ritual_qset_at_QSSGRenderMesh_ptr": ["address", "address", "long long"],
+    "ritual_qset_drop_QSSGRenderMesh_ptr": ["nothing", "address"]
   }
 }

@@ -56,6 +56,9 @@
       "bool", "address"
     ],
     "ritual_ZN21QFreeTypeFontDatabaseC1Ev": ["address"],
-    "ritual_ZN21QFreeTypeFontDatabaseC1ERKS_": ["address", "address"]
+    "ritual_ZN21QFreeTypeFontDatabaseC1ERKS_": ["address", "address"],
+    "ritual_own_ZN21QFreeTypeFontDatabase18addApplicationFontERK10QByteArrayRK7QStringPN20QFontDatabasePrivate15ApplicationFontE": [
+      "address", "address", "address", "text", "address"
+    ]
   }
 }

@@ -23,6 +23,7 @@
       "nothing", "address"
     ],
     "ritual_take_QSSGCleanupObject": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSSGCleanupObject": ["address"],
     "ritual_get_17QSSGCleanupObject22m_resourceCleanupQueue": [
       "address", "address"
     ],

@@ -51,6 +51,7 @@
     "ritual_ZN10QLCDNumber6d_funcEv": ["address", "address"],
     "ritual_ZNK10QLCDNumber6d_funcEv": ["address", "address"],
     "ritual_take_QLCDNumber": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QLCDNumber": ["address"],
     "ritual_own_ZNK10QLCDNumber8sizeHintEv": ["address", "address"],
     "ritual_own_ZN10QLCDNumber5eventEP6QEvent": [
       "bool", "address", "address"

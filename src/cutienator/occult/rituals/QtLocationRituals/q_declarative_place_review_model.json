@@ -10,6 +10,7 @@
     ],
     "ritual_take_QDeclarativePlaceReviewModel": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QDeclarativePlaceReviewModel": ["address"]
   }
 }

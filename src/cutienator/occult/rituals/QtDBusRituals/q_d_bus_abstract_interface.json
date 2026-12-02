@@ -89,6 +89,7 @@
     "ritual_take_QDBusAbstractInterface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDBusAbstractInterface": ["address"],
     "ritual_own_ZN22QDBusAbstractInterface13connectNotifyERK11QMetaMethod": [
       "nothing", "address", "address"
     ],

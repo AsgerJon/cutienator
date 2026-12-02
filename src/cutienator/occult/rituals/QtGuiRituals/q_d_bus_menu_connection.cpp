@@ -48,6 +48,7 @@
 //  of each file it comes from, as its own SPDX line has it:
 //    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
 //      GPL-3.0-only
+//    NOASSERTION
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
 
@@ -200,6 +201,69 @@ inline QDBusMenuConnection::~QDBusMenuConnection()
   if (!m_serviceName.isEmpty() && m_connection.isConnected())
       QDBusConnection::disconnectFromBus(m_serviceName);
 }
+
+//  from src/gui/platform/unix/dbusmenu/qdbusmenuconnection.cpp, line 26, as local:qdbusmenuconnection.cpp:StatusNotifierWatcherPath
+const QString StatusNotifierWatcherPath = "/StatusNotifierWatcher"_L1;
+
+//  from src/gui/platform/unix/dbusmenu/qdbusmenuconnection.cpp, line 65, as _ZN19QDBusMenuConnection20registerTrayIconMenuEP13QDBusTrayIcon
+#if !defined(QT_NO_SYSTEMTRAYICON)
+inline bool QDBusMenuConnection::registerTrayIconMenu(QDBusTrayIcon *item)
+{
+    bool success = connection().registerObject(MenuBarPath, item->menu());
+    if (!success)  // success == false is normal, because the object may be already registered
+        qCDebug(qLcMenu) << "failed to register" << item->instanceId() << MenuBarPath;
+    return success;
+}
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+//  from src/gui/platform/unix/dbusmenu/qdbusmenuconnection.cpp, line 73, as _ZN19QDBusMenuConnection22unregisterTrayIconMenuEP13QDBusTrayIcon
+#if !defined(QT_NO_SYSTEMTRAYICON)
+inline void QDBusMenuConnection::unregisterTrayIconMenu(QDBusTrayIcon *item)
+{
+    if (item->menu())
+        connection().unregisterObject(MenuBarPath);
+}
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+//  from src/gui/platform/unix/dbusmenu/qdbusmenuconnection.cpp, line 79, as _ZN19QDBusMenuConnection16registerTrayIconEP13QDBusTrayIcon
+#if !defined(QT_NO_SYSTEMTRAYICON)
+inline bool QDBusMenuConnection::registerTrayIcon(QDBusTrayIcon *item)
+{
+    bool success = connection().registerObject(StatusNotifierItemPath, item);
+    if (!success) {
+        unregisterTrayIcon(item);
+        qWarning() << "failed to register" << item->instanceId() << StatusNotifierItemPath;
+        return false;
+    }
+
+    if (item->menu())
+        registerTrayIconMenu(item);
+
+    return registerTrayIconWithWatcher(item);
+}
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+//  from src/gui/platform/unix/dbusmenu/qdbusmenuconnection.cpp, line 94, as _ZN19QDBusMenuConnection27registerTrayIconWithWatcherEP13QDBusTrayIcon
+#if !defined(QT_NO_SYSTEMTRAYICON)
+inline bool QDBusMenuConnection::registerTrayIconWithWatcher(QDBusTrayIcon *item)
+{
+    Q_UNUSED(item);
+    QDBusMessage registerMethod = QDBusMessage::createMethodCall(
+                StatusNotifierWatcherService, StatusNotifierWatcherPath, StatusNotifierWatcherService,
+                "RegisterStatusNotifierItem"_L1);
+    registerMethod.setArguments(QVariantList() << m_connection.baseService());
+    return m_connection.callWithCallback(registerMethod, this, SIGNAL(trayIconRegistered()), SLOT(dbusError(QDBusError)));
+}
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+//  from src/gui/platform/unix/dbusmenu/qdbusmenuconnection.cpp, line 104, as _ZN19QDBusMenuConnection18unregisterTrayIconEP13QDBusTrayIcon
+#if !defined(QT_NO_SYSTEMTRAYICON)
+inline void QDBusMenuConnection::unregisterTrayIcon(QDBusTrayIcon *item)
+{
+    unregisterTrayIconMenu(item);
+    connection().unregisterObject(StatusNotifierItemPath);
+}
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
 //  -----------------------------------------------------------------------
 
 //  A QDBusMenuConnection that Python can take functions over in. Every QDBusMenuConnection
@@ -367,6 +431,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QDBusMenuConnection::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QDBusMenuConnection::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QDBusMenuConnection::metaObject() const
@@ -493,6 +600,13 @@ bool ritual_take_QDBusMenuConnection(
     const char *key,
     void *call) {
   return static_cast<CuteQDBusMenuConnection *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QDBusMenuConnection, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QDBusMenuConnection() {
+  return &QDBusMenuConnection::staticMetaObject;
 }
 
 #endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

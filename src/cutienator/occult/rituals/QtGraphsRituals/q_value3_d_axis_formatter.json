@@ -96,6 +96,7 @@
     "ritual_take_QValue3DAxisFormatter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QValue3DAxisFormatter": ["address"],
     "ritual_own_ZNK21QValue3DAxisFormatter17createNewInstanceEv": [
       "address", "address"
     ],

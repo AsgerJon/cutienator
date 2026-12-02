@@ -101,8 +101,8 @@ class Atlas(QSGRhiAtlasTexture.AtlasBase):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGRhiAtlasTexture::Atlas'
 
-  #  A C++ QSGRhiAtlasTexture::Atlas Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QSGRhiAtlasTexture::Atlas Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSGRhiAtlasTexture_Atlas'
 

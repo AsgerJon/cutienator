@@ -54,6 +54,7 @@
     "ritual_take_LogXLogYPolarDomain": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_LogXLogYPolarDomain": ["address"],
     "ritual_own_ZN19LogXLogYPolarDomain4typeEv": ["int", "address"],
     "ritual_own_ZN19LogXLogYPolarDomain8setRangeEdddd": [
       "nothing", "address", "double", "double", "double", "double"

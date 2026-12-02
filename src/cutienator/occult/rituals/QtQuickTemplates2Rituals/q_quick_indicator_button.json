@@ -59,6 +59,7 @@
     "ritual_ZNK21QQuickIndicatorButton6d_funcEv": ["address", "address"],
     "ritual_take_QQuickIndicatorButton": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickIndicatorButton": ["address"]
   }
 }

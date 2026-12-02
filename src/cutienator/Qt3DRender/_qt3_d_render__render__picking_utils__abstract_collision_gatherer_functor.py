@@ -79,8 +79,8 @@ class AbstractCollisionGathererFunctor(CuteMixin, metaclass=MetaCute):
   ------------------
 
   1 of the 7 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -311,16 +311,16 @@ class AbstractCollisionGathererFunctor(CuteMixin, metaclass=MetaCute):
     Qt's
     'Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor::
     AbstractCollisionGathererFunctor()': the class is abstract, so C++ cannot
-    make one, and the C++ class of ours does not fill in every function it
-    leaves open.
+    make one, and the Cute++ class does not fill in every function it leaves
+    open.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.PickingUtils.AbstractCollisionGathererFunctor.__"
         "init__' has no cute function yet. Qt's "
         "'Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor"
         "::AbstractCollisionGathererFunctor()': the class is abstract, so "
-        "C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+        "C++ cannot make one, and the Cute++ class does not fill in every "
+        "function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

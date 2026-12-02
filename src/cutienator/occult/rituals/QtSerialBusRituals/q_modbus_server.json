@@ -60,6 +60,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QModbusServer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QModbusServer": ["address"],
     "ritual_own_ZNK13QModbusServer18processesBroadcastEv": [
       "bool", "address"
     ],

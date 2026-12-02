@@ -70,6 +70,7 @@
     ],
     "ritual_ZN13QSGRenderLoop14timeToIncubateEv": ["nothing", "address"],
     "ritual_take_QSGRenderLoop": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSGRenderLoop": ["address"],
     "ritual_own_ZN13QSGRenderLoop6resizeEP12QQuickWindow": [
       "nothing", "address", "address"
     ],

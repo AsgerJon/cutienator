@@ -32,6 +32,7 @@
     ],
     "ritual_take_QWaylandSurfaceGrabber": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QWaylandSurfaceGrabber": ["address"]
   }
 }

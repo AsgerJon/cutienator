@@ -195,9 +195,9 @@ class QDeclarativePlaceContentModel(QAbstractListModel, QQmlParserStatus):
           'ritual_cast_QDeclarativePlaceContentModel_QQmlParserStatus',
   }
 
-  #  A C++ QDeclarativePlaceContentModel Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QDeclarativePlaceContentModel Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDeclarativePlaceContentModel'
 
   #  Fallback Variables
@@ -513,9 +513,10 @@ class QDeclarativePlaceContentModel(QAbstractListModel, QQmlParserStatus):
     """
     #  QHash<int, QByteArray> QDeclarativePlaceContentModel::roleNames()
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK29QDeclarativePlaceContentModel9roleNamesEv',
-    )
+    ritual = 'ritual_ZNK29QDeclarativePlaceContentModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK29QDeclarativePlaceContentModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 

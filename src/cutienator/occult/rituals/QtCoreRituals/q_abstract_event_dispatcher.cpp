@@ -24,37 +24,40 @@ typedef bool (*CuteQAbstractEventDispatcherCall4)(const void *, int, int *);
 typedef bool (*CuteQAbstractEventDispatcherCall5)(const void *, QObject *, int *);
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-typedef int (*CuteQAbstractEventDispatcherCall6)(const void *, int, int *);
+typedef const QList<QAbstractEventDispatcher::TimerInfo> * (*CuteQAbstractEventDispatcherCall6)(const void *, QObject *, int *);
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-typedef void (*CuteQAbstractEventDispatcherCall7)(const void *, int *);
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+typedef int (*CuteQAbstractEventDispatcherCall7)(const void *, int, int *);
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 typedef void (*CuteQAbstractEventDispatcherCall8)(const void *, int *);
 typedef void (*CuteQAbstractEventDispatcherCall9)(const void *, int *);
 typedef void (*CuteQAbstractEventDispatcherCall10)(const void *, int *);
+typedef void (*CuteQAbstractEventDispatcherCall11)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQAbstractEventDispatcherCall11)(const void *, QEvent *, int *);
+typedef bool (*CuteQAbstractEventDispatcherCall12)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQAbstractEventDispatcherCall12)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQAbstractEventDispatcherCall13)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractEventDispatcherCall13)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQAbstractEventDispatcherCall14)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractEventDispatcherCall14)(const void *, QChildEvent *, int *);
+typedef void (*CuteQAbstractEventDispatcherCall15)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractEventDispatcherCall15)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractEventDispatcherCall16)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQAbstractEventDispatcherCall16)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQAbstractEventDispatcherCall17)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQAbstractEventDispatcherCall18)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQAbstractEventDispatcher : public QAbstractEventDispatcher {
 public:
   using QAbstractEventDispatcher::QAbstractEventDispatcher;
-  void *taken[18] = {};
+  void *taken[19] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN24QAbstractEventDispatcher13processEventsE6QFlagsIN10QEventLoop17ProcessEventsFlagEE")) {
@@ -88,66 +91,72 @@ public:
     }
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-    if (!std::strcmp(key, "_ZN24QAbstractEventDispatcher13remainingTimeEi")) {
+    if (!std::strcmp(key, "_ZNK24QAbstractEventDispatcher16registeredTimersEP7QObject")) {
       taken[6] = call;
       return true;
     }
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-    if (!std::strcmp(key, "_ZN24QAbstractEventDispatcher6wakeUpEv")) {
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+    if (!std::strcmp(key, "_ZN24QAbstractEventDispatcher13remainingTimeEi")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QAbstractEventDispatcher9interruptEv")) {
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+    if (!std::strcmp(key, "_ZN24QAbstractEventDispatcher6wakeUpEv")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QAbstractEventDispatcher10startingUpEv")) {
+    if (!std::strcmp(key, "_ZN24QAbstractEventDispatcher9interruptEv")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QAbstractEventDispatcher11closingDownEv")) {
+    if (!std::strcmp(key, "_ZN24QAbstractEventDispatcher10startingUpEv")) {
       taken[10] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN24QAbstractEventDispatcher11closingDownEv")) {
+      taken[11] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[11] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[17] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -158,22 +167,22 @@ public:
   //      sFlags flags)
   bool processEvents(QEventLoop::ProcessEventsFlags flags) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall0 call = reinterpret_cast<CuteQAbstractEventDispatcherCall0>(taken[0]);
-      bool given = call(this, static_cast<int>(flags.toInt()), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall0 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QAbstractEventDispatcher::registerSocketNotifier(QSocketNotifier
   //      *notifier)
   void registerSocketNotifier(QSocketNotifier *notifier) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall1 call = reinterpret_cast<CuteQAbstractEventDispatcherCall1>(taken[1]);
-      call(this, notifier, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall1 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall1>(taken[1]);
+      cuteCall(this, notifier, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -182,10 +191,10 @@ public:
   //      r *notifier)
   void unregisterSocketNotifier(QSocketNotifier *notifier) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall2 call = reinterpret_cast<CuteQAbstractEventDispatcherCall2>(taken[2]);
-      call(this, notifier, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall2 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall2>(taken[2]);
+      cuteCall(this, notifier, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -198,10 +207,10 @@ public:
       Qt::TimerType timerType,
       QObject *object) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall3 call = reinterpret_cast<CuteQAbstractEventDispatcherCall3>(taken[3]);
-      call(this, timerId, interval, static_cast<int>(timerType), object, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall3 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall3>(taken[3]);
+      cuteCall(this, timerId, interval, static_cast<int>(timerType), object, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
@@ -210,12 +219,12 @@ public:
   //  bool QAbstractEventDispatcher::unregisterTimer(int timerId)
   bool unregisterTimer(int timerId) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall4 call = reinterpret_cast<CuteQAbstractEventDispatcherCall4>(taken[4]);
-      bool given = call(this, timerId, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall4 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, timerId, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 
@@ -223,66 +232,81 @@ public:
   //  bool QAbstractEventDispatcher::unregisterTimers(QObject *object)
   bool unregisterTimers(QObject *object) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall5 call = reinterpret_cast<CuteQAbstractEventDispatcherCall5>(taken[5]);
-      bool given = call(this, object, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall5 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, object, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
+  }
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+  //  QList<TimerInfo> QAbstractEventDispatcher::registeredTimers(QObject
+  //      *object) const
+  QList<QAbstractEventDispatcher::TimerInfo> registeredTimers(
+      QObject *object) const override {
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall6 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall6>(taken[6]);
+      const QList<QAbstractEventDispatcher::TimerInfo> * cuteGiven = cuteCall(this, object, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QList<QAbstractEventDispatcher::TimerInfo>();
   }
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
   //  int QAbstractEventDispatcher::remainingTime(int timerId)
   int remainingTime(int timerId) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall6 call = reinterpret_cast<CuteQAbstractEventDispatcherCall6>(taken[6]);
-      int given = call(this, timerId, &handled);
-      if (handled) return given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall7 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall7>(taken[7]);
+      int cuteGiven = cuteCall(this, timerId, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 
   //  void QAbstractEventDispatcher::wakeUp()
   void wakeUp() override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall7 call = reinterpret_cast<CuteQAbstractEventDispatcherCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall8 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall8>(taken[8]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QAbstractEventDispatcher::interrupt()
   void interrupt() override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall8 call = reinterpret_cast<CuteQAbstractEventDispatcherCall8>(taken[8]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall9 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall9>(taken[9]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QAbstractEventDispatcher::startingUp()
   void startingUp() override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall9 call = reinterpret_cast<CuteQAbstractEventDispatcherCall9>(taken[9]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall10 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall10>(taken[10]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractEventDispatcher::startingUp();
   }
 
   //  void QAbstractEventDispatcher::closingDown()
   void closingDown() override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall10 call = reinterpret_cast<CuteQAbstractEventDispatcherCall10>(taken[10]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall11 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall11>(taken[11]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractEventDispatcher::closingDown();
   }
@@ -290,11 +314,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall11 call = reinterpret_cast<CuteQAbstractEventDispatcherCall11>(taken[11]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall12 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -303,11 +327,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall12 call = reinterpret_cast<CuteQAbstractEventDispatcherCall12>(taken[12]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall13 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -316,11 +340,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall13 call = reinterpret_cast<CuteQAbstractEventDispatcherCall13>(taken[13]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall14 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall14>(taken[14]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -329,11 +353,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall14 call = reinterpret_cast<CuteQAbstractEventDispatcherCall14>(taken[14]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall15 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall15>(taken[15]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -342,11 +366,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall15 call = reinterpret_cast<CuteQAbstractEventDispatcherCall15>(taken[15]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall16 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall16>(taken[16]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -355,11 +379,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall16 call = reinterpret_cast<CuteQAbstractEventDispatcherCall16>(taken[16]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall17 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall17>(taken[17]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -368,15 +392,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQAbstractEventDispatcherCall17 call = reinterpret_cast<CuteQAbstractEventDispatcherCall17>(taken[17]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQAbstractEventDispatcherCall18 cuteCall = reinterpret_cast<CuteQAbstractEventDispatcherCall18>(taken[18]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QAbstractEventDispatcher::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QAbstractEventDispatcher::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QAbstractEventDispatcher::metaObject() const
@@ -690,6 +757,13 @@ bool ritual_take_QAbstractEventDispatcher(
   return static_cast<CuteQAbstractEventDispatcher *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QAbstractEventDispatcher, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QAbstractEventDispatcher() {
+  return &QAbstractEventDispatcher::staticMetaObject;
+}
+
 //  void QAbstractEventDispatcher::startingUp()
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN24QAbstractEventDispatcher10startingUpEv(
@@ -718,4 +792,24 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QAbstractEventDispatcher__QList_QAbstractEventDispatcher_TimerInfoV2(
     QList<QAbstractEventDispatcher::TimerInfoV2> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QAbstractEventDispatcher::QAbstractEventDispatcher(QObject *parent)
+extern "C" Q_DECL_EXPORT
+QAbstractEventDispatcher *ritual_ZN24QAbstractEventDispatcherC1EP7QObject(
+    QObject *parent) {
+  return new CuteQAbstractEventDispatcher(parent);
+}
+
+//  QAbstractEventDispatcher::QAbstractEventDispatcher(QAbstractEventDispatch
+//      erPrivate &a0, QObject *parent)
+extern "C" Q_DECL_EXPORT
+QAbstractEventDispatcher *ritual_ZN24QAbstractEventDispatcherC1ER31QAbstractEventDispatcherPrivateP7QObject(
+    QAbstractEventDispatcherPrivate *a0,
+    QObject *parent) {
+  return new CuteQAbstractEventDispatcher(*a0, parent);
 }

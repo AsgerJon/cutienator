@@ -33,6 +33,7 @@
     "ritual_take_QQuickTextureFactory": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickTextureFactory": ["address"],
     "ritual_own_ZNK20QQuickTextureFactory5imageEv": ["address", "address"]
   }
 }

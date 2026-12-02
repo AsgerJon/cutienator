@@ -21,6 +21,7 @@
     "ritual_take_QSGCompressedAtlasTexture_Atlas": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGCompressedAtlasTexture_Atlas": ["address"],
     "ritual_get_25QSGCompressedAtlasTexture5Atlas8m_format": [
       "unsigned int", "address"
     ],

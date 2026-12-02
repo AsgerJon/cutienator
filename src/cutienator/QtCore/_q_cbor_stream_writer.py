@@ -13,6 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QCborKnownTags, QCborSimpleType
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -61,10 +62,6 @@ class QCborStreamWriter(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'void QCborStreamWriter::append(QCborTag tag)': names the enum
     'QCborTag', whose class cannot be named here.
-  - Qt's 'void QCborStreamWriter::append(QCborKnownTags tag)': names the enum
-    'QCborKnownTags', whose class cannot be named here.
-  - Qt's 'void QCborStreamWriter::append(QCborSimpleType st)': names the enum
-    'QCborSimpleType', whose class cannot be named here.
   - Qt's 'void QCborStreamWriter::append(double d)': takes in Python what
     'void QCborStreamWriter::append(float f)' takes.
   - Qt's 'void QCborStreamWriter::append(int i)': takes in Python what 'void
@@ -308,6 +305,42 @@ class QCborStreamWriter(CuteMixin, metaclass=MetaCute):
     #  void QCborStreamWriter::append(QStringView str)
     self.uglySide.call(
         'ritual_ZN17QCborStreamWriter6appendE11QStringView', str,
+    )
+
+  @overload(QCborKnownTags)
+  def append(self, tag: QCborKnownTags) -> None:
+    """
+    Calls Qt's 'void QCborStreamWriter::append(QCborKnownTags tag)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborstreamwriter.html#append
+
+    Parameters
+    ----------
+
+    tag : QCborKnownTags
+      Passed on as its number.
+    """
+    #  void QCborStreamWriter::append(QCborKnownTags tag)
+    self.uglySide.call(
+        'ritual_ZN17QCborStreamWriter6appendE14QCborKnownTags', tag.value,
+    )
+
+  @overload(QCborSimpleType)
+  def append(self, st: QCborSimpleType) -> None:
+    """
+    Calls Qt's 'void QCborStreamWriter::append(QCborSimpleType st)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborstreamwriter.html#append
+
+    Parameters
+    ----------
+
+    st : QCborSimpleType
+      Passed on as its number.
+    """
+    #  void QCborStreamWriter::append(QCborSimpleType st)
+    self.uglySide.call(
+        'ritual_ZN17QCborStreamWriter6appendE15QCborSimpleType', st.value,
     )
 
   @overload()

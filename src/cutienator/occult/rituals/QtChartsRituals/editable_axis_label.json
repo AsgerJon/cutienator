@@ -45,6 +45,7 @@
       "bool", "address", "address"
     ],
     "ritual_take_EditableAxisLabel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_EditableAxisLabel": ["address"],
     "ritual_own_ZN17EditableAxisLabel12focusInEventEP11QFocusEvent": [
       "nothing", "address", "address"
     ],

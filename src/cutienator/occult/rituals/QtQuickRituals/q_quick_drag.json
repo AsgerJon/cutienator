@@ -61,6 +61,7 @@
     "ritual_ZN10QQuickDrag15smoothedChangedEv": ["nothing", "address"],
     "ritual_ZN10QQuickDrag16thresholdChangedEv": ["nothing", "address"],
     "ritual_take_QQuickDrag": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickDrag": ["address"],
     "ritual_get_10QQuickDrag7_target": ["address", "address"],
     "ritual_set_10QQuickDrag7_target": ["nothing", "address", "address"],
     "ritual_get_10QQuickDrag5_axis": ["int", "address"],

@@ -78,8 +78,8 @@ class QEffectPrivate(Qt3DCore.QNodePrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QEffectPrivate'
 
-  #  A C++ Qt3DRender::QEffectPrivate Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ Qt3DRender::QEffectPrivate Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_QEffectPrivate'
 

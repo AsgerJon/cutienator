@@ -39,6 +39,7 @@
     "ritual_take_Qt3DInput_QLogicalDevice": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DInput_QLogicalDevice": ["address"],
     "ritual_drop_Qt3DInput_QLogicalDevice__QList_Qt3DInput_QAction": [
       "nothing", "address"
     ],

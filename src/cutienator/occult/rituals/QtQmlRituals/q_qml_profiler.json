@@ -44,6 +44,7 @@
       "address", "address"
     ],
     "ritual_take_QQmlProfiler": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlProfiler": ["address"],
     "ritual_ZN12QQmlProfiler8endRangeILN23QQmlProfilerDefinitions9RangeTypeE1EEEvv": [
       "nothing", "address"
     ],

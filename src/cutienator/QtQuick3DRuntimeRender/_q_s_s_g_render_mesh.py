@@ -14,13 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..occult import Rituals
+from ..QtCore import QSet
+from ..QtQuick3DUtils import QSSGRenderDrawMode, QSSGRenderWinding
 
 
 class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
@@ -31,24 +32,17 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGRenderMesh yet. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's QSSGRenderMesh that Python can read are attributes, 1 in
-  all: 'lightmapSizeHint'; see the section 'NAMESPACE'.
+  No function of Qt's QSSGRenderMesh yet. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QSSGRenderMesh that Python
+  can read are attributes, 3 in all: 'drawMode', 'winding',
+  'lightmapSizeHint'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRenderMesh::QSSGRenderMesh(QSSGRenderDrawMode inDrawMode,
-    QSSGRenderWinding inWinding)': names the enum 'QSSGRenderDrawMode', whose
-    class cannot be named here.
   - Qt's 'reads the data member QVector<QSSGRenderSubset>
     QSSGRenderMesh::subsets': a list of 'QSSGRenderSubset', whose class has
     no rituals of that list, so its cute class makes no kind of list of it.
-  - Qt's 'reads the data member QSSGRenderDrawMode QSSGRenderMesh::drawMode':
-    gives the enum 'QSSGRenderDrawMode', whose class cannot be named here.
-  - Qt's 'reads the data member QSSGRenderWinding QSSGRenderMesh::winding':
-    gives the enum 'QSSGRenderWinding', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -66,9 +60,6 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGRenderMesh.
-  - Each name of Qt's QSSGRenderMesh that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,6 +84,8 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  drawMode = Field()
+  winding = Field()
   lightmapSizeHint = Field()
 
   #  Virtual Variables
@@ -100,6 +93,26 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @drawMode.GET
+  def _getDrawMode(self) -> QSSGRenderDrawMode:
+    """
+    Reads Qt's data member 'QSSGRenderDrawMode QSSGRenderMesh::drawMode'.
+    """
+    #  reads the data member QSSGRenderDrawMode QSSGRenderMesh::drawMode
+    return QSSGRenderDrawMode(self.uglySide.call(
+        'ritual_get_14QSSGRenderMesh8drawMode',
+    ))
+
+  @winding.GET
+  def _getWinding(self) -> QSSGRenderWinding:
+    """
+    Reads Qt's data member 'QSSGRenderWinding QSSGRenderMesh::winding'.
+    """
+    #  reads the data member QSSGRenderWinding QSSGRenderMesh::winding
+    return QSSGRenderWinding(self.uglySide.call(
+        'ritual_get_14QSSGRenderMesh7winding',
+    ))
 
   @lightmapSizeHint.GET
   def _getLightmapSizeHint(self) -> QSize:
@@ -118,6 +131,28 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @drawMode.SET
+  def _setDrawMode(self, value: QSSGRenderDrawMode) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderDrawMode QSSGRenderMesh::drawMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderDrawMode):
+      raise TypeException('drawMode', value, QSSGRenderDrawMode)
+    #  writes the data member QSSGRenderDrawMode QSSGRenderMesh::drawMode
+    self.uglySide.call('ritual_set_14QSSGRenderMesh8drawMode', value.value)
+
+  @winding.SET
+  def _setWinding(self, value: QSSGRenderWinding) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderWinding QSSGRenderMesh::winding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderWinding):
+      raise TypeException('winding', value, QSSGRenderWinding)
+    #  writes the data member QSSGRenderWinding QSSGRenderMesh::winding
+    self.uglySide.call('ritual_set_14QSSGRenderMesh7winding', value.value)
 
   @lightmapSizeHint.SET
   def _setLightmapSizeHint(self, value: QSize) -> None:
@@ -146,18 +181,35 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QSSGRenderDrawMode, QSSGRenderWinding)
+  def __init__(
+      self,
+      inDrawMode: QSSGRenderDrawMode,
+      inWinding: QSSGRenderWinding,
+  ) -> None:
     """
-    Qt's 'QSSGRenderMesh::QSSGRenderMesh(QSSGRenderDrawMode inDrawMode,
-    QSSGRenderWinding inWinding)': names the enum 'QSSGRenderDrawMode', whose
-    class cannot be named here.
+    Notes what was given, for Qt's
+    'QSSGRenderMesh::QSSGRenderMesh(QSSGRenderDrawMode inDrawMode,
+    QSSGRenderWinding inWinding)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrendermesh.html#QSSGRenderMesh
+
+    Parameters
+    ----------
+
+    inDrawMode : QSSGRenderDrawMode
+      Passed on as its number.
+
+    inWinding : QSSGRenderWinding
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QSSGRenderMesh.__init__' has no cute function yet. Qt's "
-        "'QSSGRenderMesh::QSSGRenderMesh(QSSGRenderDrawMode inDrawMode, "
-        "QSSGRenderWinding inWinding)': names the enum "
-        "'QSSGRenderDrawMode', whose class cannot be named here.")
+    #  QSSGRenderMesh::QSSGRenderMesh(QSSGRenderDrawMode inDrawMode,
+    #      QSSGRenderWinding inWinding)
+    self._noteCreation(QSSGRenderMesh, lambda: Rituals.call(
+        'ritual_ZN14QSSGRenderMeshC1E18QSSGRenderDrawMode17QSSGRenderWindin'
+        'g',
+        inDrawMode.value, inWinding.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,3 +230,16 @@ class QSSGRenderMesh(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QSet<QSSGRenderMesh *>': the set of QSSGRenderMesh, which
+#  'QSet[QSSGRenderMesh]' gives. It is made here, so that there is one as
+#  soon as there can be a QSSGRenderMesh.
+QSet.createKind(
+    QSSGRenderMesh, 'address',
+    make='ritual_qset_make_QSSGRenderMesh_ptr',
+    add='ritual_qset_add_QSSGRenderMesh_ptr',
+    size='ritual_qset_size_QSSGRenderMesh_ptr',
+    at='ritual_qset_at_QSSGRenderMesh_ptr',
+    drop='ritual_qset_drop_QSSGRenderMesh_ptr',
+)

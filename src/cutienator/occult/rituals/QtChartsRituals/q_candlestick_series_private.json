@@ -87,6 +87,7 @@
     "ritual_take_QCandlestickSeriesPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QCandlestickSeriesPrivate": ["address"],
     "ritual_own_ZN25QCandlestickSeriesPrivate16initializeDomainEv": [
       "nothing", "address"
     ],
@@ -185,6 +186,9 @@
     ],
     "ritual_own_ZN25QCandlestickSeriesPrivate20initializeAnimationsE6QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve": [
       "nothing", "address", "int", "int", "address"
+    ],
+    "ritual_own_ZN25QCandlestickSeriesPrivate19createLegendMarkersEP7QLegend": [
+      "address", "address", "address"
     ]
   }
 }

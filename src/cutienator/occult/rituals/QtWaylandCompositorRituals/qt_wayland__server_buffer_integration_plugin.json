@@ -25,6 +25,10 @@
     ],
     "ritual_take_QtWayland_ServerBufferIntegrationPlugin": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QtWayland_ServerBufferIntegrationPlugin": ["address"],
+    "ritual_ZN9QtWayland29ServerBufferIntegrationPluginC1EP7QObject": [
+      "address", "address"
     ]
   }
 }

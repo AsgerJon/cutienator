@@ -200,6 +200,7 @@
       "address", "int", "int", "address", "address"
     ],
     "ritual_take_QQC2_QStyle": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQC2_QStyle": ["address"],
     "ritual_own_ZNK4QQC26QStyle12itemTextRectERK12QFontMetricsRK5QRectibRK7QString": [
       "address", "address", "address", "address", "int", "bool", "text"
     ],

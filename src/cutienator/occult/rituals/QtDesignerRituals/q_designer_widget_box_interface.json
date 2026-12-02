@@ -58,6 +58,10 @@
     "ritual_ZN27QDesignerWidgetBoxInterface4saveEv": ["bool", "address"],
     "ritual_take_QDesignerWidgetBoxInterface": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QDesignerWidgetBoxInterface": ["address"],
+    "ritual_ZN27QDesignerWidgetBoxInterfaceC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE": [
+      "address", "address", "int"
     ]
   }
 }

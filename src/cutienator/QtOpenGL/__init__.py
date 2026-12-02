@@ -120,6 +120,7 @@ __all__ = (
     'QOpenGL2PaintEngineExPrivate',
     'QOpenGLCompositor',
     'QOpenGLTextureGlyphCache',
+    'EngineMode',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -229,6 +230,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_open_g_l2_paint_engine_ex_private import QOpenGL2PaintEngineExPrivate
   from ._q_open_g_l_compositor import QOpenGLCompositor
   from ._q_open_g_l_texture_glyph_cache import QOpenGLTextureGlyphCache
+  from ._top_enums import EngineMode
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
@@ -337,13 +339,14 @@ else:
       'QOpenGL2PaintEngineExPrivate': '_q_open_g_l2_paint_engine_ex_private',
       'QOpenGLCompositor': '_q_open_g_l_compositor',
       'QOpenGLTextureGlyphCache': '_q_open_g_l_texture_glyph_cache',
+      'EngineMode': '_top_enums',
   }
 
 
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtOpenGL import QOpenGLTextureGlyphCache'. Python calls
+    as by 'from cutienator.QtOpenGL import EngineMode'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

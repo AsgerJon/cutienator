@@ -479,6 +479,10 @@ __all__ = (
     'QTreeWidgetItemIteratorPrivate',
     'QItemViewPaintPairs',
     'QWidgetList',
+    'QWidgetSet',
+    'Button',
+    'EmitPolicy',
+    'HeaderMode',
     'QDrawBorderPixmap',
     'QMdi',
     'QStyleHelper',
@@ -952,6 +956,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_tree_widget_item_iterator_private import QTreeWidgetItemIteratorPrivate
   from ._q_item_view_paint_pair import QItemViewPaintPairs
   from ._q_widget import QWidgetList
+  from ._q_widget import QWidgetSet
+  from ._top_enums import Button
+  from ._top_enums import EmitPolicy
+  from ._top_enums import HeaderMode
   from . import QDrawBorderPixmap
   from . import QMdi
   from . import QStyleHelper
@@ -1424,6 +1432,10 @@ else:
       'QTreeWidgetItemIteratorPrivate': '_q_tree_widget_item_iterator_private',
       'QItemViewPaintPairs': '_q_item_view_paint_pair',
       'QWidgetList': '_q_widget',
+      'QWidgetSet': '_q_widget',
+      'Button': '_top_enums',
+      'EmitPolicy': '_top_enums',
+      'HeaderMode': '_top_enums',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QDrawBorderPixmap', 'QMdi', 'QStyleHelper', 'QTest', 'QtGraphicsAnchorLayout',)
@@ -1432,7 +1444,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtWidgets import QWidgetList'. Python calls
+    as by 'from cutienator.QtWidgets import HeaderMode'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

@@ -127,6 +127,7 @@
     "ritual_ZN15QQuickItemLayer14activateEffectEv": ["nothing", "address"],
     "ritual_ZN15QQuickItemLayer16deactivateEffectEv": ["nothing", "address"],
     "ritual_take_QQuickItemLayer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickItemLayer": ["address"],
     "ritual_own_ZN15QQuickItemLayer19itemGeometryChangedEP10QQuickItem20QQuickGeometryChangeRK6QRectF": [
       "nothing", "address", "address", "address", "address"
     ],

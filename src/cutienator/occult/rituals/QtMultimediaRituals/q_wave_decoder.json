@@ -42,6 +42,7 @@
     "ritual_ZN12QWaveDecoder15writeDataLengthEv": ["bool", "address"],
     "ritual_ZN12QWaveDecoder13parsingFailedEv": ["nothing", "address"],
     "ritual_take_QWaveDecoder": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWaveDecoder": ["address"],
     "ritual_own_ZN12QWaveDecoder4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE": [
       "bool", "address", "int"
     ],

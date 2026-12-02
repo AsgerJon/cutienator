@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -518,5 +520,44 @@ QRhiTexture *ritual_list_at_QRhiTexture_ptr(
 //  QList<QRhiTexture *>::~QList()
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QRhiTexture_ptr(QList<QRhiTexture *> *self) {
+  delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QRhiTexture *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QRhiTexture *> *ritual_qset_make_QRhiTexture_ptr() {
+  return new QSet<QRhiTexture *>();
+}
+
+//  void QSet<QRhiTexture *>::insert(const QRhiTexture * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QRhiTexture_ptr(
+    QSet<QRhiTexture *> *self,
+    QRhiTexture *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QRhiTexture *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QRhiTexture_ptr(const QSet<QRhiTexture *> *self) {
+  return self->size();
+}
+
+//  const QRhiTexture * &QSet<QRhiTexture *>::const_iterator::operator*()
+//      const
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_qset_at_QRhiTexture_ptr(
+    const QSet<QRhiTexture *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QRhiTexture *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QRhiTexture_ptr(QSet<QRhiTexture *> *self) {
   delete self;
 }

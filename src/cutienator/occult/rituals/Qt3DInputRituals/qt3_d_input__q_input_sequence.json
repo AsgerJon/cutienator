@@ -50,6 +50,7 @@
     "ritual_take_Qt3DInput_QInputSequence": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DInput_QInputSequence": ["address"],
     "ritual_drop_Qt3DInput_QInputSequence__QList_Qt3DInput_QAbstractActionInput": [
       "nothing", "address"
     ]

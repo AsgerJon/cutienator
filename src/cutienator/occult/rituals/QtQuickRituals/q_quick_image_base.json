@@ -131,6 +131,7 @@
     "ritual_ZN15QQuickImageBase6d_funcEv": ["address", "address"],
     "ritual_ZNK15QQuickImageBase6d_funcEv": ["address", "address"],
     "ritual_take_QQuickImageBase": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickImageBase": ["address"],
     "ritual_own_ZN15QQuickImageBase9setSourceERK4QUrl": [
       "nothing", "address", "address"
     ],

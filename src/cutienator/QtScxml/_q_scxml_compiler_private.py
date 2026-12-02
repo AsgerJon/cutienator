@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QStringList
+from ..QtCore import QList, QSet, QStringList
 from . import DocumentModel, QScxmlCompiler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -81,9 +81,9 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
   'postReadElementFinalize', 'readElement', 'resetDocument',
   'currentStateUp', 'flushInstruction', 'current', 'previous', 'hasPrevious'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QScxmlCompilerPrivate that Python can read are attributes, 7 in all:
-  'm_fileName', 'm_currentState', 'm_defaultLoader', 'm_loader', 'm_reader',
-  'm_stack', 'm_errors'; see the section 'NAMESPACE'.
+  Qt's QScxmlCompilerPrivate that Python can read are attributes, 8 in all:
+  'm_fileName', 'm_allIds', 'm_currentState', 'm_defaultLoader', 'm_loader',
+  'm_reader', 'm_stack', 'm_errors'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -905,6 +905,7 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_fileName = Field()
+  m_allIds = Field()
   m_currentState = Field()
   m_defaultLoader = Field()
   m_loader = Field()
@@ -927,6 +928,20 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_21QScxmlCompilerPrivate10m_fileName',
     )
+
+  @m_allIds.GET
+  def _getM_allIds(self) -> QSet[str]:
+    """
+    Reads Qt's data member 'QSet<QString> QScxmlCompilerPrivate::m_allIds' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QScxmlCompilerPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSet<QString> QScxmlCompilerPrivate::m_allIds
+    address = self.uglySide.call(
+        'ritual_get_21QScxmlCompilerPrivate8m_allIds',
+    )
+    return QSet[str]._cuteInside(address, self)
 
   @m_currentState.GET
   def _getM_currentState(self) -> Optional[DocumentModel.StateContainer]:
@@ -1184,6 +1199,21 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
     #  writes the data member QString QScxmlCompilerPrivate::m_fileName
     self.uglySide.call(
         'ritual_set_21QScxmlCompilerPrivate10m_fileName', value,
+    )
+
+  @m_allIds.SET
+  def _setM_allIds(self, value: QSet[str]) -> None:
+    """
+    Writes Qt's data member 'QSet<QString> QScxmlCompilerPrivate::m_allIds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[str](value)
+    if not isinstance(value, QSet[str]):
+      raise TypeException('m_allIds', value, QSet[str])
+    #  writes the data member QSet<QString> QScxmlCompilerPrivate::m_allIds
+    self.uglySide.call(
+        'ritual_set_21QScxmlCompilerPrivate8m_allIds', self._valueOf(value),
     )
 
   @m_currentState.SET

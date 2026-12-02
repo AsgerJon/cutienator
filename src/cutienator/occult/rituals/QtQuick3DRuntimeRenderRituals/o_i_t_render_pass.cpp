@@ -16,6 +16,33 @@
 #include <QtQuick3DRuntimeRender/private/qssgrenderhelpers_p.h>
 #include <QtQuick3DRuntimeRender/private/qssgrendercommands_p.h>
 #include <QtQuick/private/qsgrenderer_p.h>
+#include <QtQuick3DRuntimeRender/private/qssglayerrenderdata_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderer_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderlight_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrhicustommaterialsystem_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrhiquadrenderer_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrhiparticles_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderlayer_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrendereffect_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrendercamera_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderskeleton_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderjoint_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrendermorphtarget_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderparticles_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrenderbuffermanager_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgrendershadercache_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgperframeallocator_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgruntimerenderlogging_p.h>
+#include <QtQuick3DRuntimeRender/private/qssglightmapper_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgdebugdrawsystem_p.h>
+#include <QtQuick3DRuntimeRender/private/qssgshadermaterialadapter_p.h>
+#include <QtQuick3DUtils/private/qssgutils_p.h>
+#include <QtQuick3DUtils/private/qssgassert_p.h>
+#include <QtQuick/private/qsgtexture_p.h>
+#include <QtQuick/private/qsgrenderer_p.h>
+#include <QtCore/qspan.h>
+#include <array>
+#include <QtQuick3DRuntimeRender/private/qssgrenderpass_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -63,6 +90,304 @@ inline bool OITRenderPass::linkedListRequiresResize(QSize dim)
     if (freeCount > fullCount)
         return true;
     return false;
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgrenderpass.cpp, line 1644, as local:qssgrenderpass.cpp:nextMultipleOf
+static quint32 nextMultipleOf(quint32 value, quint32 multiple)
+{
+    return multiple * ((value / multiple) + 1);
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgrenderpass.cpp, line 1649, as local:qssgrenderpass.cpp:ensureFreeNodes
+static quint32 ensureFreeNodes(quint32 value, quint32 multiple)
+{
+    quint32 multipleOf = nextMultipleOf(value, multiple);
+    if (multipleOf - value < multiple)
+        multipleOf += multiple;
+    return multipleOf;
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgrenderpass.cpp, line 1011, as _ZN15TransparentPass4prepERK26QSSGRenderContextInterfaceR19QSSGLayerRenderDataPvR28QSSGRhiGraphicsPipelineState18QSSGShaderFeaturesP24QRhiRenderPassDescriptorRK5QListI26QSSGRenderableObjectHandleEb
+inline void TransparentPass::prep(const QSSGRenderContextInterface &ctx,
+                           QSSGLayerRenderData &data,
+                           QSSGPassKey passKey,
+                           QSSGRhiGraphicsPipelineState &ps,
+                           QSSGShaderFeatures shaderFeatures,
+                           QRhiRenderPassDescriptor *rpDesc,
+                           const QSSGRenderableObjectList &sortedTransparentObjects,
+                           bool oit)
+{
+    const auto &rhiCtx = ctx.rhiContext();
+    QSSG_ASSERT(rpDesc && rhiCtx->rhi()->isRecordingFrame(), return);
+
+    const bool zPrePassActive = data.isZPrePassActive();
+    for (const auto &handle : std::as_const(sortedTransparentObjects)) {
+        QSSGRenderableObject *theObject = handle.obj;
+        const auto depthWriteMode = theObject->depthWriteMode;
+        const bool curDepthWriteEnabled = (depthWriteMode == QSSGDepthDrawMode::Always && !zPrePassActive);
+        ps.flags.setFlag(QSSGRhiGraphicsPipelineState::Flag::DepthWriteEnabled, curDepthWriteEnabled);
+        if (!(theObject->renderableFlags.isCompletelyTransparent())) {
+            RenderHelpers::rhiPrepareRenderable(rhiCtx.get(), passKey, data, *theObject, rpDesc, &ps, shaderFeatures,
+                                                ps.samples, ps.viewCount, nullptr, nullptr, QSSGRenderTextureCubeFaceNone, nullptr, oit);
+        }
+    }
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssglayerrenderdata.cpp, line 3133, as _ZNK32QSSGLayerRenderPreparationResult17textureDimensionsEv
+inline QSize QSSGLayerRenderPreparationResult::textureDimensions() const
+{
+    const auto size = viewport.size().toSize();
+    return QSize(QSSGRendererUtil::nextMultipleOf4(size.width()), QSSGRendererUtil::nextMultipleOf4(size.height()));
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgrenderpass.cpp, line 1675, as _ZN13OITRenderPass10renderPrepER12QSSGRendererR19QSSGLayerRenderData
+inline void OITRenderPass::renderPrep(QSSGRenderer &renderer, QSSGLayerRenderData &data)
+{
+    auto *ctx = renderer.contextInterface();
+    const auto &rhiCtx = ctx->rhiContext();
+    auto *rhi = rhiCtx->rhi();
+
+    QSSG_ASSERT(!data.renderedCameras.isEmpty() && data.renderedCameraData.has_value() , return);
+    QSSGRenderCamera *camera = data.renderedCameras[0];
+
+    ps = data.getPipelineState();
+    ps.samples = rhiCtx->mainPassSampleCount();
+    ps.viewCount = rhiCtx->mainPassViewCount();
+
+    ps.flags.setFlag(QSSGRhiGraphicsPipelineState::Flag::BlendEnabled, true);
+    ps.flags.setFlag(QSSGRhiGraphicsPipelineState::Flag::DepthWriteEnabled, false);
+
+    shaderFeatures = data.getShaderFeatures();
+    sortedTransparentObjects = data.getSortedTransparentRenderableObjects(*camera);
+
+    if (method == QSSGRenderLayer::OITMethod::WeightedBlended) {
+        ps.colorAttachmentCount = 2;
+
+        rhiAccumTexture = data.getRenderResult(QSSGRenderResult::Key::AccumTexture);
+        rhiRevealageTexture = data.getRenderResult(QSSGRenderResult::Key::RevealageTexture);
+        if (ps.samples > 1)
+            rhiDepthTexture = data.getRenderResult(QSSGRenderResult::Key::DepthTextureMS);
+        else
+            rhiDepthTexture = data.getRenderResult(QSSGRenderResult::Key::DepthTexture);
+        if (!rhiDepthTexture->isValid())
+            return;
+        auto &oitrt = data.getOitRenderContext();
+        if (!oitrt.oitRenderTarget || oitrt.oitRenderTarget->pixelSize() != data.layerPrepResult.textureDimensions()
+            || rhiDepthTexture->texture != oitrt.oitRenderTarget->description().depthTexture()
+            || ps.samples != oitrt.oitRenderTarget->sampleCount()) {
+            if (oitrt.oitRenderTarget) {
+                rhiAccumTexture->texture->destroy();
+                rhiRevealageTexture->texture->destroy();
+                oitrt.oitRenderTarget->destroy();
+                oitrt.renderPassDescriptor->destroy();
+                oitrt.oitRenderTarget = nullptr;
+            }
+            const QRhiTexture::Flags textureFlags = QRhiTexture::RenderTarget;
+            if (ps.viewCount >= 2) {
+                rhiAccumTexture->texture = rhi->newTextureArray(QRhiTexture::RGBA16F, ps.viewCount, data.layerPrepResult.textureDimensions(), ps.samples, textureFlags);
+                rhiRevealageTexture->texture = rhi->newTextureArray(QRhiTexture::R16F, ps.viewCount, data.layerPrepResult.textureDimensions(), ps.samples, textureFlags);
+            } else {
+                rhiAccumTexture->texture = rhi->newTexture(QRhiTexture::RGBA16F, data.layerPrepResult.textureDimensions(), ps.samples, textureFlags);
+                rhiRevealageTexture->texture = rhi->newTexture(QRhiTexture::R16F, data.layerPrepResult.textureDimensions(), ps.samples, textureFlags);
+            }
+            rhiAccumTexture->texture->create();
+            rhiRevealageTexture->texture->create();
+
+            QRhiTextureRenderTargetDescription desc;
+            desc.setColorAttachments({{rhiAccumTexture->texture}, {rhiRevealageTexture->texture}});
+            desc.setDepthTexture(rhiDepthTexture->texture);
+
+            if (oitrt.oitRenderTarget == nullptr) {
+                oitrt.oitRenderTarget = rhi->newTextureRenderTarget(desc, QRhiTextureRenderTarget::PreserveDepthStencilContents);
+                oitrt.renderPassDescriptor = oitrt.oitRenderTarget->newCompatibleRenderPassDescriptor();
+                oitrt.oitRenderTarget->setRenderPassDescriptor(oitrt.renderPassDescriptor);
+                oitrt.oitRenderTarget->create();
+
+                renderTarget = oitrt.oitRenderTarget;
+            }
+        }
+        QSSGRhiContextPrivate *rhiCtxD = QSSGRhiContextPrivate::get(rhiCtx.get());
+        const auto &shaderCache = renderer.contextInterface()->shaderCache();
+        clearPipeline = shaderCache->getBuiltInRhiShaders().getRhiClearMRTShader();
+
+        QSSGRhiShaderResourceBindingList bindings;
+        QVector4D clearData[2];
+        clearData[0] = QVector4D(0.0, 0.0, 0.0, 0.0);
+        clearData[1] = QVector4D(1.0, 1.0, 1.0, 1.0);
+
+        QSSGRhiDrawCallData &dcd(rhiCtxD->drawCallData({ this, clearPipeline.get(), nullptr, 0 }));
+        QRhiBuffer *&ubuf = dcd.ubuf;
+        const int ubufSize = sizeof(clearData);
+        if (!ubuf) {
+            ubuf = rhi->newBuffer(QRhiBuffer::Dynamic, QRhiBuffer::UniformBuffer, ubufSize);
+            ubuf->create();
+        }
+
+        QRhiResourceUpdateBatch *rub = rhi->nextResourceUpdateBatch();
+        rub->updateDynamicBuffer(ubuf, 0, ubufSize, &clearData);
+        renderer.rhiQuadRenderer()->prepareQuad(rhiCtx.get(), rub);
+
+        bindings.addUniformBuffer(0, QRhiShaderResourceBinding::FragmentStage, ubuf);
+
+        clearSrb = rhiCtxD->srb(bindings);
+
+        ps.targetBlend[0].srcAlpha = QRhiGraphicsPipeline::One;
+        ps.targetBlend[0].srcColor = QRhiGraphicsPipeline::One;
+        ps.targetBlend[0].dstAlpha = QRhiGraphicsPipeline::One;
+        ps.targetBlend[0].dstColor = QRhiGraphicsPipeline::One;
+        ps.targetBlend[1].srcAlpha = QRhiGraphicsPipeline::Zero;
+        ps.targetBlend[1].srcColor = QRhiGraphicsPipeline::Zero;
+        ps.targetBlend[1].dstAlpha = QRhiGraphicsPipeline::OneMinusSrcAlpha;
+        ps.targetBlend[1].dstColor = QRhiGraphicsPipeline::OneMinusSrcAlpha;
+
+        TransparentPass::prep(*ctx, data, this, ps, shaderFeatures, oitrt.renderPassDescriptor, sortedTransparentObjects, true);
+    } else if (method == QSSGRenderLayer::OITMethod::LinkedList) {
+        if (this->rub) {
+            rhiCtx->commandBuffer()->resourceUpdate(this->rub);
+            this->rub = nullptr;
+        }
+        // same as transparent pass
+        // transparent objects (or, without LayerEnableDepthTest, all objects)
+        ps.flags.setFlag(QSSGRhiGraphicsPipelineState::Flag::BlendEnabled, true);
+        ps.flags.setFlag(QSSGRhiGraphicsPipelineState::Flag::DepthWriteEnabled, false);
+        ps.targetBlend[0].srcAlpha = QRhiGraphicsPipeline::One;
+        ps.targetBlend[0].srcColor = QRhiGraphicsPipeline::SrcAlpha;
+        ps.targetBlend[0].dstAlpha = QRhiGraphicsPipeline::OneMinusSrcAlpha;
+        ps.targetBlend[0].dstColor = QRhiGraphicsPipeline::OneMinusSrcAlpha;
+
+        shaderFeatures = data.getShaderFeatures();
+        sortedTransparentObjects = data.getSortedTransparentRenderableObjects(*camera);
+
+#ifdef QSSG_OIT_USE_BUFFERS
+        auto &oitCtx = data.getOitRenderContext();
+        rhiABuffer = oitCtx.aBuffer;
+        rhiAuxBuffer = oitCtx.auxBuffer;
+        rhiCounterBuffer = oitCtx.counterBuffer;
+#else
+        rhiABufferImage = data.getRenderResult(QSSGRenderResult::Key::ABufferImage);
+        rhiAuxiliaryImage = data.getRenderResult(QSSGRenderResult::Key::AuxiliaryImage);
+        rhiCounterImage = data.getRenderResult(QSSGRenderResult::Key::CounterImage);
+#endif
+        QSize dim = data.layerPrepResult.textureDimensions();
+        dim.setWidth(dim.width() * ps.samples);
+        dim.setHeight(dim.height() * ps.viewCount);
+#ifdef QSSG_OIT_USE_BUFFERS
+        if (!rhiAuxBuffer || rhiAuxBuffer->size() != (dim.width() * dim.height() * 4u) || currentNodeCount == 0 || linkedListRequiresResize(dim))
+#else
+        if (!rhiAuxiliaryImage->texture || rhiAuxiliaryImage->texture->pixelSize() != dim || currentNodeCount == 0 || linkedListRequiresResize(dim))
+#endif
+        {
+            quint32 extraNodeCount = 0;
+#ifdef QSSG_OIT_USE_BUFFERS
+            if (rhiAuxBuffer && rhiAuxBuffer->size() != (dim.width() * dim.height() * 4u)) {
+                if (rhiAuxBuffer->size() < (dim.width() * dim.height() * 4u))
+                    extraNodeCount = ensureFreeNodes((dim.width() * dim.height() * 4u) - rhiAuxBuffer->size(), 32u * 1024u);
+                rhiAuxBuffer->destroy();
+                rhiAuxBuffer = nullptr;
+            }
+#else
+            if (rhiABufferImage->texture) {
+                const auto s = rhiAuxiliaryImage->texture->pixelSize();
+                if (s.width() * s.height() < dim.width() * dim.height())
+                    extraNodeCount = ensureFreeNodes(dim.width() * dim.height() - s.width() * s.height(), 32u * 1024u);
+                rhiABufferImage->texture->destroy();
+                rhiAuxiliaryImage->texture->destroy();
+            }
+#endif
+
+            if (reportedNodeCount) {
+                // ensure there are at least 50% of the screen size nodes available
+                currentNodeCount = ensureFreeNodes(reportedNodeCount + extraNodeCount, dim.width() * dim.height() / 2);
+            } else {
+                quint32 size = RenderHelpers::rhiCalculateABufferSize(data.layerPrepResult.textureDimensions(), 4 * ps.samples * ps.viewCount);
+                currentNodeCount = ensureFreeNodes(size * size, 32u * 1024u);
+            }
+            data.layer.oitNodeCount = currentNodeCount;
+
+#ifdef QSSG_OIT_USE_BUFFERS
+            if (rhiABuffer && currentNodeCount * 16 != rhiABuffer->size()) {
+                rhiABuffer->destroy();
+                rhiABuffer = nullptr;
+            }
+            if (!rhiABuffer) {
+                rhiABuffer = rhi->newBuffer(QRhiBuffer::Static, QRhiBuffer::StorageBuffer, currentNodeCount * 16);
+                rhiABuffer->create();
+            }
+            if (!rhiAuxBuffer) {
+                rhiAuxBuffer = rhi->newBuffer(QRhiBuffer::Static, QRhiBuffer::StorageBuffer, dim.width() * dim.height() * 4);
+                rhiAuxBuffer->create();
+            }
+            if (!rhiCounterBuffer) {
+                rhiCounterBuffer = rhi->newBuffer(QRhiBuffer::Static, QRhiBuffer::StorageBuffer, 4);
+                rhiCounterBuffer->create();
+                oitCtx.counterBuffer = rhiCounterBuffer;
+            }
+            oitCtx.aBuffer = rhiABuffer;
+            oitCtx.auxBuffer = rhiAuxBuffer;
+#else
+            quint32 sizeWithLayers = RenderHelpers::rhiCalculateABufferSize(currentNodeCount);
+            const QRhiTexture::Flags textureFlags = QRhiTexture::UsedWithLoadStore;
+            rhiABufferImage->texture = rhi->newTexture(QRhiTexture::RGBA32UI, QSize(sizeWithLayers, sizeWithLayers), 1, textureFlags);
+            rhiABufferImage->texture->create();
+            rhiAuxiliaryImage->texture = rhi->newTexture(QRhiTexture::R32UI, dim, 1, textureFlags);
+            rhiAuxiliaryImage->texture->create();
+            if (!rhiCounterImage->texture) {
+                rhiCounterImage->texture = rhi->newTexture(QRhiTexture::R32UI, QSize(1, 1), 1, textureFlags | QRhiTexture::UsedAsTransferSource);
+                rhiCounterImage->texture->create();
+
+                auto &oitrt = data.getOitRenderContext();
+                readbackImage = rhi->newTexture(QRhiTexture::R32UI, QSize(1, 1), 1, QRhiTexture::UsedAsTransferSource);
+                readbackImage->create();
+                oitrt.copyTexture = readbackImage;
+            }
+#endif
+        }
+        QRhiResourceUpdateBatch *rub = rhiCtx->rhi()->nextResourceUpdateBatch();
+
+        QSSGRhiContextPrivate *rhiCtxD = QSSGRhiContextPrivate::get(rhiCtx.get());
+        const auto &shaderCache = renderer.contextInterface()->shaderCache();
+#ifdef QSSG_OIT_USE_BUFFERS
+        clearPipeline = shaderCache->getBuiltInRhiShaders().getRhiClearBufferShader();
+#else
+        clearPipeline = shaderCache->getBuiltInRhiShaders().getRhiClearImageShader();
+#endif
+        QSSGRhiShaderResourceBindingList bindings;
+        quint32 clearImageData[8] = {0};
+
+        QSSGRhiDrawCallData &dcd(rhiCtxD->drawCallData({ this, clearPipeline.get(), nullptr, 0 }));
+        QRhiBuffer *&ubuf = dcd.ubuf;
+        const int ubufSize = sizeof(clearImageData);
+        if (!ubuf) {
+            ubuf = rhi->newBuffer(QRhiBuffer::Dynamic, QRhiBuffer::UniformBuffer, ubufSize);
+            ubuf->create();
+        }
+
+        clearImageData[4] = data.layerPrepResult.textureDimensions().width();
+        clearImageData[5] = data.layerPrepResult.textureDimensions().height();
+        clearImageData[6] = ps.samples;
+        clearImageData[7] = ps.viewCount;
+
+        rub->updateDynamicBuffer(ubuf, 0, ubufSize, clearImageData);
+        quint32 zero = 0;
+#ifdef QSSG_OIT_USE_BUFFERS
+        rub->uploadStaticBuffer(rhiCounterBuffer, 0, 4, &zero);
+#else
+        rub->uploadTexture(rhiCounterImage->texture, {{0, 0, {&zero, 4}}});
+#endif
+
+        bindings.addUniformBuffer(0, QRhiShaderResourceBinding::FragmentStage, ubuf);
+#ifdef QSSG_OIT_USE_BUFFERS
+        bindings.addStorageBuffer(1, QRhiShaderResourceBinding::FragmentStage, rhiAuxBuffer);
+#else
+        bindings.addImageStore(1, QRhiShaderResourceBinding::FragmentStage, rhiAuxiliaryImage->texture, 0);
+#endif
+
+        clearSrb = rhiCtxD->srb(bindings);
+
+        renderer.rhiQuadRenderer()->prepareQuad(rhiCtx.get(), rub);
+
+        TransparentPass::prep(*ctx, data, this, ps, shaderFeatures, rhiCtx->mainRenderPassDescriptor(), sortedTransparentObjects, true);
+    }
 }
 //  -----------------------------------------------------------------------
 

@@ -13,6 +13,7 @@
     "ritual_take_QColumnViewDelegate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QColumnViewDelegate": ["address"],
     "ritual_own_ZNK19QColumnViewDelegate5paintEP8QPainterRK20QStyleOptionViewItemRK11QModelIndex": [
       "nothing", "address", "address", "address", "address"
     ]

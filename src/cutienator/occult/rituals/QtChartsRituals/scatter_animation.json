@@ -13,6 +13,7 @@
       "nothing", "address", "int", "int"
     ],
     "ritual_take_ScatterAnimation": ["bool", "address", "chars", "address"],
+    "ritual_method_list_ScatterAnimation": ["address"],
     "ritual_own_ZN16ScatterAnimation11updateStateEN18QAbstractAnimation5StateES1_": [
       "nothing", "address", "int", "int"
     ]

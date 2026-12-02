@@ -89,8 +89,8 @@ class QDesignerFormWindowInterface(QWidget):
   ------------------
 
   3 of the 83 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -274,9 +274,9 @@ class QDesignerFormWindowInterface(QWidget):
       'objectRemoved',
   )
 
-  #  A C++ QDesignerFormWindowInterface Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QDesignerFormWindowInterface Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDesignerFormWindowInterface'
 
   #  The functions Qt calls itself that QDesignerFormWindowInterface is the
@@ -285,26 +285,13 @@ class QDesignerFormWindowInterface(QWidget):
   #  refused, since Qt would never call what it wrote; see
   #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'checkContents': (
-          'QStringList QDesignerFormWindowInterface::checkContents() const',
-      ),
       'layoutDefault': (
           'void QDesignerFormWindowInterface::layoutDefault(int *, int *)',
-      ),
-      'includeHints': (
-          'QStringList QDesignerFormWindowInterface::includeHints() const',
-      ),
-      'setIncludeHints': (
-          'void QDesignerFormWindowInterface::setIncludeHints(const '
-          'QStringList &)',
       ),
       'simplifySelection': (
           'void '
           'QDesignerFormWindowInterface::simplifySelection(QList<QWidget '
           '*> *) const',
-      ),
-      'resourceFiles': (
-          'QStringList QDesignerFormWindowInterface::resourceFiles() const',
       ),
   }
 
@@ -326,6 +313,11 @@ class QDesignerFormWindowInterface(QWidget):
       'contents': (
           ('_ZNK28QDesignerFormWindowInterface8contentsEv',
            ('address', 'text', ''),
+           ()),
+      ),
+      'checkContents': (
+          ('_ZNK28QDesignerFormWindowInterface13checkContentsEv',
+           ('address', 'list', 'QList|text'),
            ()),
       ),
       'setContents': (
@@ -428,6 +420,19 @@ class QDesignerFormWindowInterface(QWidget):
            ('nothing', 'nothing', ''),
            (
                ('address', 'text', ''),
+           )),
+      ),
+      'includeHints': (
+          ('_ZNK28QDesignerFormWindowInterface12includeHintsEv',
+           ('address', 'list', 'QList|text'),
+           ()),
+      ),
+      'setIncludeHints': (
+          ('_ZN28QDesignerFormWindowInterface15setIncludeHintsERK5QListI7QS'
+           'tringE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|text'),
            )),
       ),
       'resourceFileSaveMode': (
@@ -551,6 +556,11 @@ class QDesignerFormWindowInterface(QWidget):
       'emitSelectionChanged': (
           ('_ZN28QDesignerFormWindowInterface20emitSelectionChangedEv',
            ('nothing', 'nothing', ''),
+           ()),
+      ),
+      'resourceFiles': (
+          ('_ZNK28QDesignerFormWindowInterface13resourceFilesEv',
+           ('address', 'list', 'QList|text'),
            ()),
       ),
       'addResourceFile': (
@@ -730,10 +740,13 @@ class QDesignerFormWindowInterface(QWidget):
       The text Qt gave back.
     """
 
+  @abstract
   def checkContents(self) -> QStringList:
     """
-    Calls Qt's 'QStringList QDesignerFormWindowInterface::checkContents()
-    const'.
+    Qt's 'QStringList QDesignerFormWindowInterface::checkContents() const',
+    an abstract method: a class built on QDesignerFormWindowInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#checkContents
@@ -744,11 +757,6 @@ class QDesignerFormWindowInterface(QWidget):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QDesignerFormWindowInterface::checkContents() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface13checkContentsEv',
-    )
-    return QStringList._cuteOwning(address)
 
   @abstract
   def features(self) -> Feature:
@@ -859,10 +867,13 @@ class QDesignerFormWindowInterface(QWidget):
       The text Qt gave back.
     """
 
+  @abstract
   def includeHints(self) -> QStringList:
     """
-    Calls Qt's 'QStringList QDesignerFormWindowInterface::includeHints()
-    const'.
+    Qt's 'QStringList QDesignerFormWindowInterface::includeHints() const', an
+    abstract method: a class built on QDesignerFormWindowInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#includeHints
@@ -873,11 +884,6 @@ class QDesignerFormWindowInterface(QWidget):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QDesignerFormWindowInterface::includeHints() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface12includeHintsEv',
-    )
-    return QStringList._cuteOwning(address)
 
   @abstract
   def resourceFileSaveMode(self) -> ResourceFileSaveMode:
@@ -1147,10 +1153,13 @@ class QDesignerFormWindowInterface(QWidget):
       no object.
     """
 
+  @abstract
   def resourceFiles(self) -> QStringList:
     """
-    Calls Qt's 'QStringList QDesignerFormWindowInterface::resourceFiles()
-    const'.
+    Qt's 'QStringList QDesignerFormWindowInterface::resourceFiles() const',
+    an abstract method: a class built on QDesignerFormWindowInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#resourceFiles
@@ -1161,11 +1170,6 @@ class QDesignerFormWindowInterface(QWidget):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QDesignerFormWindowInterface::resourceFiles() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QDesignerFormWindowInterface13resourceFilesEv',
-    )
-    return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1350,10 +1354,14 @@ class QDesignerFormWindowInterface(QWidget):
     """
 
   @overload(QStringList)
+  @abstract
   def setIncludeHints(self, includeHints: QStringList) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::setIncludeHints(const
-    QStringList &includeHints)'.
+    Qt's 'void QDesignerFormWindowInterface::setIncludeHints(const
+    QStringList &includeHints)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#setIncludeHints
@@ -1366,13 +1374,6 @@ class QDesignerFormWindowInterface(QWidget):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QDesignerFormWindowInterface::setIncludeHints(const QStringList
-    #      &includeHints)
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface15setIncludeHintsERK5QListI'
-        '7QStringE',
-        self._valueOf(includeHints),
-    )
 
   @overload(ResourceFileSaveMode)
   @abstract
@@ -1552,15 +1553,15 @@ class QDesignerFormWindowInterface(QWidget):
     """
     Qt's 'QDesignerFormWindowInterface::QDesignerFormWindowInterface(QWidget
     *parent, Qt::WindowFlags flags)': the class is abstract, so C++ cannot
-    make one, and the C++ class of ours does not fill in every function it
-    leaves open.
+    make one, and the Cute++ class does not fill in every function it leaves
+    open.
     """
     raise NotImplementedError(
         "'QDesignerFormWindowInterface.__init__' has no cute function yet. "
         "Qt's "
         "'QDesignerFormWindowInterface::QDesignerFormWindowInterface(QWidget"
         " *parent, Qt::WindowFlags flags)': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
+        "cannot make one, and the Cute++ class does not fill in every "
         "function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

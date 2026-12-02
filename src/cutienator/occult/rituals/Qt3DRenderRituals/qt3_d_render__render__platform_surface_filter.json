@@ -41,6 +41,7 @@
     "ritual_take_Qt3DRender_Render_PlatformSurfaceFilter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_Render_PlatformSurfaceFilter": ["address"],
     "ritual_own_ZN10Qt3DRender6Render21PlatformSurfaceFilter11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
     ],

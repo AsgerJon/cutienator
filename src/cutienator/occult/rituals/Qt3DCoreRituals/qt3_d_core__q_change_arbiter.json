@@ -44,6 +44,7 @@
     "ritual_take_Qt3DCore_QChangeArbiter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DCore_QChangeArbiter": ["address"],
     "ritual_drop_Qt3DCore_QChangeArbiter__QList_Qt3DCore_QNode": [
       "nothing", "address"
     ],

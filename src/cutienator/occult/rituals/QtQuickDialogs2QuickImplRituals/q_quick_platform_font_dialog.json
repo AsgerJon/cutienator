@@ -37,6 +37,7 @@
     "ritual_take_QQuickPlatformFontDialog": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickPlatformFontDialog": ["address"],
     "ritual_own_ZN24QQuickPlatformFontDialog14setCurrentFontERK5QFont": [
       "nothing", "address", "address"
     ],

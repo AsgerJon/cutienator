@@ -52,6 +52,7 @@
     ],
     "ritual_take_QPlatformTextureList": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QPlatformTextureList": ["address"]
   }
 }

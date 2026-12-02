@@ -23,6 +23,7 @@
     "ritual_take_QTouch3DInputHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QTouch3DInputHandler": ["address"],
     "ritual_own_ZN20QTouch3DInputHandler10touchEventEP11QTouchEvent": [
       "nothing", "address", "address"
     ]

@@ -120,6 +120,7 @@
     "ritual_take_QQuickAbstractAnimation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickAbstractAnimation": ["address"],
     "ritual_own_ZN23QQuickAbstractAnimation10classBeginEv": [
       "nothing", "address"
     ],

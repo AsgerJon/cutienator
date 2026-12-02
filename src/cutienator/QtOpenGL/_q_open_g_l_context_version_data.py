@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from ..QtGui import QOpenGLContextVersionFunctionHelper
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -57,8 +58,8 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
   Every function of Qt's QOpenGLContextVersionData that has a ritual and that
   Python can call so far, 1 name in all: 'forContext'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QOpenGLContextVersionData that Python can read are attributes, 1 in all:
-  'functionsStorage'; see the section 'NAMESPACE'.
+  QOpenGLContextVersionData that Python can read are attributes, 2 in all:
+  'functionsStorage', 'externalFunctions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,6 +145,7 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   functionsStorage = Field()
+  externalFunctions = Field()
 
   #  Virtual Variables
 
@@ -167,6 +169,22 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
     from . import QOpenGLVersionFunctionsStorage
     return QOpenGLVersionFunctionsStorage._cuteInside(address, self)
 
+  @externalFunctions.GET
+  def _getExternalFunctions(self) -> QSet[QAbstractOpenGLFunctions]:
+    """
+    Reads Qt's data member 'QSet<QAbstractOpenGLFunctions *>
+    QOpenGLContextVersionData::externalFunctions' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QOpenGLContextVersionData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QAbstractOpenGLFunctions *>
+    #      QOpenGLContextVersionData::externalFunctions
+    address = self.uglySide.call(
+        'ritual_get_25QOpenGLContextVersionData17externalFunctions',
+    )
+    from . import QAbstractOpenGLFunctions
+    return QSet[QAbstractOpenGLFunctions]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -189,6 +207,29 @@ class QOpenGLContextVersionData(QOpenGLContextVersionFunctionHelper):
     #      QOpenGLContextVersionData::functionsStorage
     self.uglySide.call(
         'ritual_set_25QOpenGLContextVersionData16functionsStorage',
+        self._valueOf(value),
+    )
+
+  @externalFunctions.SET
+  def _setExternalFunctions(
+      self,
+      value: QSet[QAbstractOpenGLFunctions],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<QAbstractOpenGLFunctions *>
+    QOpenGLContextVersionData::externalFunctions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QAbstractOpenGLFunctions
+    if isinstance(value, (list, tuple)):
+      value = QSet[QAbstractOpenGLFunctions](value)
+    if not isinstance(value, QSet[QAbstractOpenGLFunctions]):
+      raise TypeException(
+          'externalFunctions', value, QSet[QAbstractOpenGLFunctions])
+    #  writes the data member QSet<QAbstractOpenGLFunctions *>
+    #      QOpenGLContextVersionData::externalFunctions
+    self.uglySide.call(
+        'ritual_set_25QOpenGLContextVersionData17externalFunctions',
         self._valueOf(value),
     )
 

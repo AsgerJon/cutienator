@@ -33,6 +33,7 @@
     "ritual_ZN10QSvgWidget6d_funcEv": ["address", "address"],
     "ritual_ZNK10QSvgWidget6d_funcEv": ["address", "address"],
     "ritual_take_QSvgWidget": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSvgWidget": ["address"],
     "ritual_own_ZNK10QSvgWidget8sizeHintEv": ["address", "address"],
     "ritual_own_ZN10QSvgWidget10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"

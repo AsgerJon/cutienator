@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QDateTimeParser
-from . import QAbstractSpinBoxPrivate, QDateTimeEdit, QStyle
+from . import EmitPolicy, QAbstractSpinBoxPrivate, QDateTimeEdit, QStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -61,12 +61,12 @@ class QDateTimeEditPrivate(QAbstractSpinBoxPrivate, QDateTimeParser):
   -----------
 
   Every function of Qt's QDateTimeEditPrivate that has a ritual and that
-  Python can call so far, 36 names in all: 'q_func', 'init',
-  'readLocaleSettings', 'textFromValue', 'valueFromText',
-  'editorCursorPositionChanged', 'clearCache', 'newHoverControl',
-  'updateEditFieldGeometry', 'getZeroVariant', 'setRange', 'updateEdit',
-  'displayText', 'getMinimum', 'getMaximum', 'locale', 'cursorPosition',
-  'absoluteIndex', 'stepBy', 'sectionAt', 'closestSection',
+  Python can call so far, 38 names in all: 'q_func', 'init',
+  'readLocaleSettings', 'emitSignals', 'textFromValue', 'valueFromText',
+  'editorCursorPositionChanged', 'interpret', 'clearCache',
+  'newHoverControl', 'updateEditFieldGeometry', 'getZeroVariant', 'setRange',
+  'updateEdit', 'displayText', 'getMinimum', 'getMaximum', 'locale',
+  'cursorPosition', 'absoluteIndex', 'stepBy', 'sectionAt', 'closestSection',
   'nextPrevSection', 'setSelected', 'updateCache', 'convertTimeZone',
   'updateTimeZone', 'valueToText', 'dateTimeValue', '_q_resetButton',
   'updateArrow', 'calendarPopupEnabled', 'syncCalendarWidget',
@@ -87,11 +87,6 @@ class QDateTimeEditPrivate(QAbstractSpinBoxPrivate, QDateTimeParser):
   - Qt's 'QDateTime QDateTimeEditPrivate::validateAndInterpret(QString
     &input, int &a1, QValidator::State &state, bool fixup) const': names
     'QValidator::State', which has no cute class yet.
-  - Qt's 'void QDateTimeEditPrivate::emitSignals(EmitPolicy ep, const
-    QVariant &old)': names the enum 'EmitPolicy', whose class cannot be named
-    here.
-  - Qt's 'void QDateTimeEditPrivate::interpret(EmitPolicy ep)': names the
-    enum 'EmitPolicy', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -201,8 +196,8 @@ class QDateTimeEditPrivate(QAbstractSpinBoxPrivate, QDateTimeParser):
       'QDateTimeParser': 'ritual_cast_QDateTimeEditPrivate_QDateTimeParser',
   }
 
-  #  A C++ QDateTimeEditPrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QDateTimeEditPrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDateTimeEditPrivate'
 
@@ -1165,6 +1160,36 @@ class QDateTimeEditPrivate(QAbstractSpinBoxPrivate, QDateTimeParser):
         'ritual_ZN20QDateTimeEditPrivate18readLocaleSettingsEv',
     )
 
+  @overload(EmitPolicy, QVariant)
+  def emitSignals(self, ep: EmitPolicy, old: QVariant) -> None:
+    """
+    Calls Qt's 'void QDateTimeEditPrivate::emitSignals(EmitPolicy ep, const
+    QVariant &old)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdatetimeeditprivate.html#emitSignals
+
+    Parameters
+    ----------
+
+    ep : EmitPolicy
+      Passed on as its number.
+
+    old : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  void QDateTimeEditPrivate::emitSignals(EmitPolicy ep, const QVariant
+    #      &old)
+    ritual = (
+        'ritual_ZN20QDateTimeEditPrivate11emitSignalsE10EmitPolicyRK8QVaria'
+        'nt')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QDateTimeEditPrivate11emitSignalsE10EmitPolicyRK8'
+          'QVariant')
+    self.uglySide.call(ritual, ep.value, self._valueOf(old))
+
   @overload(int, int)
   def editorCursorPositionChanged(self, oldpos: int, newpos: int) -> None:
     """
@@ -1188,6 +1213,25 @@ class QDateTimeEditPrivate(QAbstractSpinBoxPrivate, QDateTimeParser):
     self.uglySide.call(
         'ritual_ZN20QDateTimeEditPrivate27editorCursorPositionChangedEii',
         oldpos, newpos,
+    )
+
+  @overload(EmitPolicy)
+  def interpret(self, ep: EmitPolicy) -> None:
+    """
+    Calls Qt's 'void QDateTimeEditPrivate::interpret(EmitPolicy ep)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdatetimeeditprivate.html#interpret
+
+    Parameters
+    ----------
+
+    ep : EmitPolicy
+      Passed on as its number.
+    """
+    #  void QDateTimeEditPrivate::interpret(EmitPolicy ep)
+    self.uglySide.call(
+        'ritual_ZN20QDateTimeEditPrivate9interpretE10EmitPolicy', ep.value,
     )
 
   def clearCache(self) -> None:

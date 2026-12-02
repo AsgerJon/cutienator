@@ -164,8 +164,8 @@ class QAspectManager(QObject, Qt3DCore.QAbstractFrontEndNodeManager):
           'ritual_cast_Qt3DCore_QAspectManager_Qt3DCore_QAbstractFrontEndNodeManager',
   }
 
-  #  A C++ Qt3DCore::QAspectManager Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ Qt3DCore::QAspectManager Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DCore_QAspectManager'
 
@@ -649,11 +649,14 @@ class QAspectManager(QObject, Qt3DCore.QAbstractFrontEndNodeManager):
     """
     #  QList<QNode *> Qt3DCore::QAspectManager::lookupNodes(const
     #      QList<QNodeId> &ids) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK8Qt3DCore14QAspectManager11lookupNodesERK5QListINS_7QNod'
-        'eIdEE',
-        self._valueOf(ids),
-    )
+        'eIdEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK8Qt3DCore14QAspectManager11lookupNodesERK5QListINS'
+          '_7QNodeIdEE')
+    address = self.uglySide.call(ritual, self._valueOf(ids))
     return QList[Qt3DCore.QNode]._cuteOwning(address)
 
   def scene(self) -> Optional[Qt3DCore.QScene]:

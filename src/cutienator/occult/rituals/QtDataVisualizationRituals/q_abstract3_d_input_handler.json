@@ -75,6 +75,7 @@
     "ritual_take_QAbstract3DInputHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstract3DInputHandler": ["address"],
     "ritual_own_ZN23QAbstract3DInputHandler21mouseDoubleClickEventEP11QMouseEvent": [
       "nothing", "address", "address"
     ],

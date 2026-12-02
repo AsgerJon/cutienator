@@ -27,6 +27,7 @@
     "ritual_ZN29QPlatformPrinterSupportPlugin3getEv": ["address"],
     "ritual_take_QPlatformPrinterSupportPlugin": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QPlatformPrinterSupportPlugin": ["address"]
   }
 }

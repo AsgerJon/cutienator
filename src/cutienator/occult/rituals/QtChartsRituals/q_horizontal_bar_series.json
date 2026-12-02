@@ -23,6 +23,7 @@
     "ritual_take_QHorizontalBarSeries": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QHorizontalBarSeries": ["address"],
     "ritual_own_ZNK20QHorizontalBarSeries4typeEv": ["int", "address"]
   }
 }

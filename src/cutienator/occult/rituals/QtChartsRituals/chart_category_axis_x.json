@@ -34,6 +34,7 @@
     "ritual_take_ChartCategoryAxisX": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_ChartCategoryAxisX": ["address"],
     "ritual_own_ZNK18ChartCategoryAxisX8sizeHintEN2Qt8SizeHintERK6QSizeF": [
       "address", "address", "int", "address"
     ],
@@ -44,6 +45,9 @@
     "ritual_get_18ChartCategoryAxisX6m_axis": ["address", "address"],
     "ritual_set_18ChartCategoryAxisX6m_axis": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK18ChartCategoryAxisX15calculateLayoutEv": [
+      "address", "address"
     ]
   }
 }

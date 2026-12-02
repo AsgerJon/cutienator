@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from . import QSGBatchRenderer, QSGNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -667,3 +668,16 @@ class Node(CuteMixin, metaclass=MetaCute):
         'ritual_ZN16QSGBatchRenderer4Node6removeEPS0_',
         self._addressOf(child),
     )
+
+
+#  Qt's 'QSet<QSGBatchRenderer::Node *>': the set of QSGBatchRenderer::Node,
+#  which 'QSet[Node]' gives. It is made here, so that there is one as soon as
+#  there can be a QSGBatchRenderer::Node.
+QSet.createKind(
+    Node, 'address',
+    make='ritual_qset_make_QSGBatchRenderer__Node_ptr',
+    add='ritual_qset_add_QSGBatchRenderer__Node_ptr',
+    size='ritual_qset_size_QSGBatchRenderer__Node_ptr',
+    at='ritual_qset_at_QSGBatchRenderer__Node_ptr',
+    drop='ritual_qset_drop_QSGBatchRenderer__Node_ptr',
+)

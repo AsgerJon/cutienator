@@ -95,8 +95,8 @@ class FormWindowBase(QDesignerFormWindowInterface):
   ------------------
 
   3 of the 63 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -319,22 +319,10 @@ class FormWindowBase(QDesignerFormWindowInterface):
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::FormWindowBase'
 
-  #  A C++ qdesigner_internal::FormWindowBase Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ qdesigner_internal::FormWindowBase Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_qdesigner_internal_FormWindowBase'
-
-  #  The functions Qt calls itself that qdesigner_internal::FormWindowBase is
-  #  the first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'dropWidgets': (
-          'bool qdesigner_internal::FormWindowBase::dropWidgets(const '
-          'QList<QDesignerDnDItemInterface *> &, QWidget *, const QPoint &)',
-      ),
-  }
 
   #  The functions Qt calls itself that qdesigner_internal::FormWindowBase is
   #  the first to declare. A class of a program built on it can write one
@@ -347,6 +335,17 @@ class FormWindowBase(QDesignerFormWindowInterface):
            ('address', 'address', 'QtWidgets:QMenu'),
            (
                ('address', 'address', 'QtWidgets:QWidget'),
+           )),
+      ),
+      'dropWidgets': (
+          ('_ZN18qdesigner_internal14FormWindowBase11dropWidgetsERK5QListIP'
+           '25QDesignerDnDItemInterfaceEP7QWidgetRK6QPoint',
+           ('bool', 'number', ''),
+           (
+               ('address', 'list',
+                'QList|QtDesigner:QDesignerDnDItemInterface'),
+               ('address', 'address', 'QtWidgets:QWidget'),
+               ('address', 'value', 'QtCore:QPoint'),
            )),
       ),
       'widgetAt': (
@@ -450,9 +449,13 @@ class FormWindowBase(QDesignerFormWindowInterface):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList qdesigner_internal::FormWindowBase::checkContents() const
-    address = self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal14FormWindowBase13checkContentsEv',
-    )
+    ritual = (
+        'ritual_ZNK18qdesigner_internal14FormWindowBase13checkContentsEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18qdesigner_internal14FormWindowBase13checkContent'
+          'sEv')
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   def grid(self) -> QPoint:
@@ -1134,16 +1137,16 @@ class FormWindowBase(QDesignerFormWindowInterface):
     """
     Qt's 'qdesigner_internal::FormWindowBase::FormWindowBase(
     QDesignerFormEditorInterface *core, QWidget *parent, Qt::WindowFlags
-    flags)': the class is abstract, so C++ cannot make one, and the C++ class
-    of ours does not fill in every function it leaves open.
+    flags)': the class is abstract, so C++ cannot make one, and the Cute++
+    class does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'qdesigner_internal.FormWindowBase.__init__' has no cute function "
         "yet. Qt's "
         "'qdesigner_internal::FormWindowBase::FormWindowBase(QDesignerFormEd"
         "itorInterface *core, QWidget *parent, Qt::WindowFlags flags)': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+        "class is abstract, so C++ cannot make one, and the Cute++ class "
+        "does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1228,6 +1231,7 @@ class FormWindowBase(QDesignerFormWindowInterface):
 
   @overload(QList[QDesignerDnDItemInterface], QWidget, QPoint)
   @overload(QList[QDesignerDnDItemInterface], NoneType, QPoint)
+  @abstract
   def dropWidgets(
       self,
       item_list: QList[QDesignerDnDItemInterface],
@@ -1235,9 +1239,11 @@ class FormWindowBase(QDesignerFormWindowInterface):
       global_mouse_pos: QPoint,
   ) -> bool:
     """
-    Calls Qt's 'bool qdesigner_internal::FormWindowBase::dropWidgets(const
+    Qt's 'bool qdesigner_internal::FormWindowBase::dropWidgets(const
     QList<QDesignerDnDItemInterface *> &item_list, QWidget *target, const
-    QPoint &global_mouse_pos)'.
+    QPoint &global_mouse_pos)', an abstract method: a class built on
+    FormWindowBase writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-formwindowbase.html#dropWidgets
@@ -1258,15 +1264,6 @@ class FormWindowBase(QDesignerFormWindowInterface):
       Passed on as a value: Qt reads the C++ QPoint, which stays Python's
       own.
     """
-    #  bool qdesigner_internal::FormWindowBase::dropWidgets(const
-    #      QList<QDesignerDnDItemInterface *> &item_list, QWidget *target,
-    #      const QPoint &global_mouse_pos)
-    return self.uglySide.call(
-        'ritual_ZN18qdesigner_internal14FormWindowBase11dropWidgetsERK5QLis'
-        'tIP25QDesignerDnDItemInterfaceEP7QWidgetRK6QPoint',
-        self._valueOf(item_list), self._addressOf(target),
-        self._valueOf(global_mouse_pos),
-    )
 
   @overload(QPoint, WidgetUnderMouseMode)
   def widgetUnderMouse(

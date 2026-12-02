@@ -65,8 +65,8 @@ class QAnalogAxisInputPrivate(Qt3DInput.QAbstractAxisInputPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DInput::QAnalogAxisInputPrivate'
 
-  #  A C++ Qt3DInput::QAnalogAxisInputPrivate Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ Qt3DInput::QAnalogAxisInputPrivate Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DInput_QAnalogAxisInputPrivate'
 

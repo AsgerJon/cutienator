@@ -35,6 +35,19 @@
     ],
     "ritual_set_23QQuick3DParticleEmitter13BurstEmitData13prevBurstTime": [
       "nothing", "address", "int"
+    ],
+    "ritual_list_make_QQuick3DParticleEmitter__BurstEmitData": ["address"],
+    "ritual_list_add_QQuick3DParticleEmitter__BurstEmitData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuick3DParticleEmitter__BurstEmitData": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuick3DParticleEmitter__BurstEmitData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuick3DParticleEmitter__BurstEmitData": [
+      "nothing", "address"
     ]
   }
 }

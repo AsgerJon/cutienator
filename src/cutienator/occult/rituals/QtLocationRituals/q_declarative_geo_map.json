@@ -310,6 +310,7 @@
     "ritual_take_QDeclarativeGeoMap": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeGeoMap": ["address"],
     "ritual_own_ZN18QDeclarativeGeoMap10itemChangeEN10QQuickItem10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
     ],

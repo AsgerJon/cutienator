@@ -119,3 +119,45 @@ void ritual_set_3QV44Moth17BytecodeGenerator1I11linkedLabel(
     int value) {
   self->linkedLabel = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QV4::Moth::BytecodeGenerator::I>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QV4::Moth::BytecodeGenerator::I> *ritual_list_make_QV4__Moth__BytecodeGenerator__I() {
+  return new QList<QV4::Moth::BytecodeGenerator::I>();
+}
+
+//  void QList<QV4::Moth::BytecodeGenerator::I>::append(const
+//      QV4::Moth::BytecodeGenerator::I &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QV4__Moth__BytecodeGenerator__I(
+    QList<QV4::Moth::BytecodeGenerator::I> *self,
+    const QV4::Moth::BytecodeGenerator::I *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QV4::Moth::BytecodeGenerator::I>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QV4__Moth__BytecodeGenerator__I(
+    const QList<QV4::Moth::BytecodeGenerator::I> *self) {
+  return self->size();
+}
+
+//  const QV4::Moth::BytecodeGenerator::I
+//      &QList<QV4::Moth::BytecodeGenerator::I>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QV4::Moth::BytecodeGenerator::I *ritual_list_at_QV4__Moth__BytecodeGenerator__I(
+    const QList<QV4::Moth::BytecodeGenerator::I> *self,
+    long long index) {
+  return new QV4::Moth::BytecodeGenerator::I(self->at(index));
+}
+
+//  QList<QV4::Moth::BytecodeGenerator::I>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QV4__Moth__BytecodeGenerator__I(
+    QList<QV4::Moth::BytecodeGenerator::I> *self) {
+  delete self;
+}

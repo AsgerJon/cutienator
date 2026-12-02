@@ -220,6 +220,18 @@ QFilePrivate::openExternalFile(QIODevice::OpenMode flags, FILE *fh, QFile::FileH
     return fe->open(flags, fh, handleFlags);
 #endif
 }
+
+//  from src/corelib/io/qfiledevice.cpp, line 58, as _ZN18QFileDevicePrivate8setErrorEN11QFileDevice9FileErrorE7QString
+inline void QFileDevicePrivate::setError(QFileDevice::FileError err, QString errStr)
+{
+    error = err;
+    errorString = std::move(errStr);
+}
+
+//  from src/corelib/io/qfile.cpp, line 40, as _ZN12QFilePrivateC1Ev
+inline QFilePrivate::QFilePrivate()
+{
+}
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QFilePrivate may call these functions of it.

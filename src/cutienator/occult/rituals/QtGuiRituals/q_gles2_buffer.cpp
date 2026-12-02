@@ -184,6 +184,87 @@ inline void QGles2Buffer::endFullDynamicBufferUpdateForCurrentFrame()
             rhiD->f->glBufferSubData(targetForDataOps, 0, nonZeroSize, data.data());
     }
 }
+
+//  from src/gui/rhi/qrhigles2.cpp, line 674, as local:qrhigles2.cpp:currentSurfaceForCurrentContext
+static inline QSurface *currentSurfaceForCurrentContext(QOpenGLContext *ctx)
+{
+    static const bool doNotTrustCurrentContext =
+        qEnvironmentVariableIntValue("QT_GL_BROKEN_CONTEXT_TRACKING") != 0;
+    if (doNotTrustCurrentContext)
+        return nullptr; // -> makeCurrent all the time -> may have perf. implications
+
+    if (QOpenGLContext::currentContext() != ctx)
+        return nullptr;
+
+    QSurface *currentSurface = ctx->surface();
+    if (!currentSurface)
+        return nullptr;
+
+    if (currentSurface->surfaceClass() == QSurface::Window && !currentSurface->surfaceHandle())
+        return nullptr;
+
+    return currentSurface;
+}
+
+//  from src/gui/rhi/qrhigles2.cpp, line 706, as _ZNK9QRhiGles213ensureContextEP8QSurface
+inline bool QRhiGles2::ensureContext(QSurface *surface) const
+{
+    if (!surface) {
+        // null means any surface is good because not going to render
+
+        // Bail out if the makeCurrent is not necessary - important, given the
+        // frequency this is called at, and the varying implications of ending
+        // up in the EGL/GLX/etc. makeCurrent repeatedly (e.g., leading to,
+        // depending on the platform, unnecessary command stream flushes,
+        // ultimately degrading performance)
+        if (currentSurfaceForCurrentContext(ctx))
+            return true;
+
+        // if the context is not already current with a valid surface, use our
+        // fallback surface, but platform specific quirks may apply
+        surface = evaluateFallbackSurface();
+    } else if (surface->surfaceClass() == QSurface::Window && !surface->surfaceHandle()) {
+        // the window is not usable anymore (no native window underneath), behave as if offscreen
+        surface = evaluateFallbackSurface();
+    } else if (!needsMakeCurrentDueToSwap && currentSurfaceForCurrentContext(ctx) == surface) {
+        // bail out if the makeCurrent is not necessary; same perf. reason as above
+        return true;
+    }
+    needsMakeCurrentDueToSwap = false;
+
+    if (!ctx->makeCurrent(surface)) {
+        if (ctx->isValid()) {
+            qWarning("QRhiGles2: Failed to make context current. Expect bad things to happen.");
+        } else {
+            qWarning("QRhiGles2: Context is lost.");
+            contextLost = true;
+        }
+        return false;
+    }
+
+    return true;
+}
+
+//  from src/gui/rhi/qrhigles2.cpp, line 694, as _ZNK9QRhiGles223evaluateFallbackSurfaceEv
+#if defined(Q_OS_LINUX)
+inline QSurface *QRhiGles2::evaluateFallbackSurface() const
+{
+    // With Apple's deprecated OpenGL support we need to minimize the usage of
+    // QOffscreenSurface since delicate problems can pop up with
+    // NSOpenGLContext and drawables.
+#if defined(Q_OS_MACOS)
+    return maybeWindow && maybeWindow->handle() ? static_cast<QSurface *>(maybeWindow) : fallbackSurface;
+#else
+    return fallbackSurface;
+#endif
+}
+#endif  // defined(Q_OS_LINUX)
+
+//  from src/gui/rhi/qrhigles2.cpp, line 5870, as _ZN12QGles2BufferC1EP18QRhiImplementationN10QRhiBuffer4TypeE6QFlagsINS2_9UsageFlagEEj
+inline QGles2Buffer::QGles2Buffer(QRhiImplementation *rhi, Type type, UsageFlags usage, quint32 size)
+    : QRhiBuffer(rhi, type, usage, size)
+{
+}
 //  -----------------------------------------------------------------------
 
 //  A QGles2Buffer that Python can take functions over in. Every QGles2Buffer

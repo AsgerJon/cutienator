@@ -253,6 +253,21 @@ inline bool QQmlListModelParser::definesEmptyList(QStringView s)
     }
     return false;
 }
+
+//  from ../qtdeclarative/src/qmlmodels/qqmllistmodel.cpp, line 56, as local:qqmllistmodel.cpp:roleTypeName
+static QString roleTypeName(ListLayout::Role::DataType t)
+{
+    static const QString roleTypeNames[] = {
+        QStringLiteral("String"), QStringLiteral("Number"), QStringLiteral("Bool"),
+        QStringLiteral("List"), QStringLiteral("QObject"), QStringLiteral("VariantMap"),
+        QStringLiteral("DateTime"), QStringLiteral("Url"), QStringLiteral("Function")
+    };
+
+    if (t > ListLayout::Role::Invalid && t < ListLayout::Role::MaxDataType)
+        return roleTypeNames[t];
+
+    return QString();
+}
 //  -----------------------------------------------------------------------
 
 //  void QQmlListModelParser::verifyBindings(const

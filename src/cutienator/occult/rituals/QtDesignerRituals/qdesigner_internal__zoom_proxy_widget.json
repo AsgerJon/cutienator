@@ -14,6 +14,7 @@
     "ritual_take_qdesigner_internal_ZoomProxyWidget": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_ZoomProxyWidget": ["address"],
     "ritual_own_ZN18qdesigner_internal15ZoomProxyWidget10itemChangeEN13QGraphicsItem18GraphicsItemChangeERK8QVariant": [
       "address", "address", "int", "address"
     ]

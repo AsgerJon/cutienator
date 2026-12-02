@@ -59,8 +59,7 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
 
   8 of the 14 functions Qt declares: 4 forbidden; 3 leans on
   'QtProtobufSerializerHelpers; 1 the class is abstract, so C++ cannot make
-  one, and the C++ class of ours does not fill in every function it leaves
-  open.
+  one, and the Cute++ class does not fill in every function it leaves open.
 
   What to expect
   --------------
@@ -90,8 +89,8 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QProtobufDeserializerBase'
 
-  #  A C++ QProtobufDeserializerBase Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QProtobufDeserializerBase Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QProtobufDeserializerBase'
 
@@ -277,14 +276,14 @@ class QProtobufDeserializerBase(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QProtobufDeserializerBase::QProtobufDeserializerBase()': the class
-    is abstract, so C++ cannot make one, and the C++ class of ours does not
-    fill in every function it leaves open.
+    is abstract, so C++ cannot make one, and the Cute++ class does not fill
+    in every function it leaves open.
     """
     raise NotImplementedError(
         "'QProtobufDeserializerBase.__init__' has no cute function yet. "
         "Qt's 'QProtobufDeserializerBase::QProtobufDeserializerBase()': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+        "class is abstract, so C++ cannot make one, and the Cute++ class "
+        "does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

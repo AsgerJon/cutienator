@@ -106,6 +106,7 @@
     "ritual_take_Surface3DController": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Surface3DController": ["address"],
     "ritual_own_ZN19Surface3DController16initializeOpenGLEv": [
       "nothing", "address"
     ],
@@ -188,6 +189,9 @@
     ],
     "ritual_set_19Surface3DController17m_changedTextures": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN19Surface3DController17surfaceSeriesListEv": [
+      "address", "address"
     ]
   }
 }

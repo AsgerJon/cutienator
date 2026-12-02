@@ -132,6 +132,7 @@
     ],
     "ritual_ZN14QWaylandOutput10initializeEv": ["nothing", "address"],
     "ritual_take_QWaylandOutput": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWaylandOutput": ["address"],
     "ritual_own_ZN14QWaylandOutput6updateEv": ["nothing", "address"],
     "ritual_own_ZN14QWaylandOutput5eventEP6QEvent": [
       "bool", "address", "address"

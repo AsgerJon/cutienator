@@ -651,10 +651,14 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
     #  QList<QVariant>
     #      qdesigner_internal::WidgetDataBaseItem::defaultPropertyValues()
     #      const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK18qdesigner_internal18WidgetDataBaseItem21defaultPropert'
-        'yValuesEv',
-    )
+        'yValuesEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18qdesigner_internal18WidgetDataBaseItem21defaultP'
+          'ropertyValuesEv')
+    address = self.uglySide.call(ritual)
     from ..QtCore import QVariant
     return QList[QVariant]._cuteOwning(address)
 
@@ -1348,11 +1352,14 @@ class WidgetDataBaseItem(QDesignerWidgetDataBaseItemInterface):
     """
     #  void qdesigner_internal::WidgetDataBaseItem::setDefaultPropertyValues(
     #      const QList<QVariant> &list)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18qdesigner_internal18WidgetDataBaseItem24setDefaultPrope'
-        'rtyValuesERK5QListI8QVariantE',
-        self._valueOf(list),
-    )
+        'rtyValuesERK5QListI8QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18qdesigner_internal18WidgetDataBaseItem24setDefaul'
+          'tPropertyValuesERK5QListI8QVariantE')
+    self.uglySide.call(ritual, self._valueOf(list))
 
   @overload(str)
   def setBaseClassName(self, b: str) -> None:

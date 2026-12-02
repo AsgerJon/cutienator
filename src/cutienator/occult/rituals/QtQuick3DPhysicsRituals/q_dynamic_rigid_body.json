@@ -179,6 +179,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_take_QDynamicRigidBody": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDynamicRigidBody": ["address"],
     "ritual_get_17QDynamicRigidBody6m_mass": ["float", "address"],
     "ritual_set_17QDynamicRigidBody6m_mass": ["nothing", "address", "float"],
     "ritual_get_17QDynamicRigidBody9m_density": ["float", "address"],

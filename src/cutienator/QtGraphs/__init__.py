@@ -146,6 +146,7 @@ __all__ = (
     'QBarDataRow',
     'QScatterDataArray',
     'QSurfaceDataRow',
+    'GradientType',
     'QtGraphs3D',
 )
 
@@ -282,6 +283,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_bar_data_item import QBarDataRow
   from ._q_scatter_data_item import QScatterDataArray
   from ._q_surface_data_item import QSurfaceDataRow
+  from ._top_enums import GradientType
   from . import QtGraphs3D
 else:
   #  Where each class is: the file that is brought in the first
@@ -417,6 +419,7 @@ else:
       'QBarDataRow': '_q_bar_data_item',
       'QScatterDataArray': '_q_scatter_data_item',
       'QSurfaceDataRow': '_q_surface_data_item',
+      'GradientType': '_top_enums',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QtGraphs3D',)
@@ -425,7 +428,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtGraphs import QSurfaceDataRow'. Python calls
+    as by 'from cutienator.QtGraphs import GradientType'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

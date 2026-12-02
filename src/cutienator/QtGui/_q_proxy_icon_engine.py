@@ -83,7 +83,7 @@ class QProxyIconEngine(QIconEngine):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QProxyIconEngine'
 
-  #  A C++ QProxyIconEngine Python makes is of a C++ class of ours, in which
+  #  A C++ QProxyIconEngine Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QProxyIconEngine'
@@ -512,11 +512,14 @@ class QProxyIconEngine(QIconEngine):
     """
     #  QList<QSize> QProxyIconEngine::availableSizes(QIcon::Mode mode,
     #      QIcon::State state)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN16QProxyIconEngine14availableSizesEN5QIcon4ModeENS0_5Stat'
-        'eE',
-        mode.value, state.value,
-    )
+        'eE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN16QProxyIconEngine14availableSizesEN5QIcon4ModeENS0'
+          '_5StateE')
+    address = self.uglySide.call(ritual, mode.value, state.value)
     from ..QtCore import QSize
     return QList[QSize]._cuteOwning(address)
 

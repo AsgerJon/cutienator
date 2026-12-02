@@ -19,11 +19,19 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
-from . import QDBusLockerBase
+from . import ThreadAction, QDBusLockerBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+  from . import QDBusConnectionPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDBusConnectionPrivate = WAIT['QDBusConnectionPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,20 +53,16 @@ class QDBusReadLocker(QDBusLockerBase):
   What exists
   -----------
 
-  No function of Qt's QDBusReadLocker yet. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QDBusReadLocker that Python
-  can read are attributes, 1 in all: 'self'; see the section 'NAMESPACE'.
+  No function of Qt's QDBusReadLocker yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QDBusReadLocker that Python
+  can read are attributes, 2 in all: 'self', 'action'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDBusReadLocker::QDBusReadLocker(ThreadAction a,
-    QDBusConnectionPrivate *s)': names the enum 'ThreadAction', whose class
-    cannot be named here.
   - Qt's 'QDBusReadLocker::~QDBusReadLocker()': the destructor: Python
     removes its C++ QDBusReadLocker by it, and has no other use for it.
-  - Qt's 'reads the data member ThreadAction QDBusReadLocker::action': gives
-    the enum 'ThreadAction', whose class cannot be named here.
 
   What to expect
   --------------
@@ -102,6 +106,7 @@ class QDBusReadLocker(QDBusLockerBase):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   self = Field()
+  action = Field()
 
   #  Virtual Variables
 
@@ -118,6 +123,16 @@ class QDBusReadLocker(QDBusLockerBase):
     address = self.uglySide.call('ritual_get_15QDBusReadLocker4self')
     from . import QDBusConnectionPrivate
     return QDBusConnectionPrivate._cuteAt(address)
+
+  @action.GET
+  def _getAction(self) -> ThreadAction:
+    """
+    Reads Qt's data member 'ThreadAction QDBusReadLocker::action'.
+    """
+    #  reads the data member ThreadAction QDBusReadLocker::action
+    return ThreadAction(self.uglySide.call(
+        'ritual_get_15QDBusReadLocker6action',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,6 +151,17 @@ class QDBusReadLocker(QDBusLockerBase):
     self.uglySide.call(
         'ritual_set_15QDBusReadLocker4self', self._addressOf(value),
     )
+
+  @action.SET
+  def _setAction(self, value: ThreadAction) -> None:
+    """
+    Writes Qt's data member 'ThreadAction QDBusReadLocker::action'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, ThreadAction):
+      raise TypeException('action', value, ThreadAction)
+    #  writes the data member ThreadAction QDBusReadLocker::action
+    self.uglySide.call('ritual_set_15QDBusReadLocker6action', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,6 +186,39 @@ class QDBusReadLocker(QDBusLockerBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(ThreadAction, QDBusConnectionPrivate)
+  @overload(ThreadAction, NoneType)
+  def __init__(
+      self,
+      a: ThreadAction,
+      s: Optional[QDBusConnectionPrivate],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDBusReadLocker::QDBusReadLocker(ThreadAction a, QDBusConnectionPrivate
+    *s)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusreadlocker.html#QDBusReadLocker
+
+    Parameters
+    ----------
+
+    a : ThreadAction
+      Passed on as its number.
+
+    s : Optional[QDBusConnectionPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QDBusReadLocker::QDBusReadLocker(ThreadAction a,
+    #      QDBusConnectionPrivate *s)
+    self._noteCreation(QDBusReadLocker, lambda: Rituals.call(
+        'ritual_ZN15QDBusReadLockerC1E12ThreadActionP22QDBusConnectionPriva'
+        'te',
+        a.value, self._addressOf(s),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusReadLocker) -> None:

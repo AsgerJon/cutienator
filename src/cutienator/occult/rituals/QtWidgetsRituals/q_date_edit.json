@@ -18,6 +18,7 @@
     "ritual_ZN9QDateEdit15userDateChangedE5QDate": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QDateEdit": ["bool", "address", "chars", "address"]
+    "ritual_take_QDateEdit": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDateEdit": ["address"]
   }
 }

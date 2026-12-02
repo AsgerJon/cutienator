@@ -20,6 +20,7 @@
     "ritual_take_QQmlDelegateModelParts": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlDelegateModelParts": ["address"],
     "ritual_get_22QQmlDelegateModelParts5model": ["address", "address"],
     "ritual_set_22QQmlDelegateModelParts5model": [
       "nothing", "address", "address"

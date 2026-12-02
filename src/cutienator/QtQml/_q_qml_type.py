@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QStringList
+from ..QtCore import QList, QSet, QStringList
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -2111,4 +2111,16 @@ QList.createKind(
     size='ritual_list_size_QQmlType',
     at='ritual_list_at_QQmlType',
     drop='ritual_list_drop_QQmlType',
+)
+
+
+#  Qt's 'QSet<QQmlType>': the set of QQmlType, which 'QSet[QQmlType]' gives.
+#  It is made here, so that there is one as soon as there can be a QQmlType.
+QSet.createKind(
+    QQmlType, 'value',
+    make='ritual_qset_make_QQmlType',
+    add='ritual_qset_add_QQmlType',
+    size='ritual_qset_size_QQmlType',
+    at='ritual_qset_at_QQmlType',
+    drop='ritual_qset_drop_QQmlType',
 )

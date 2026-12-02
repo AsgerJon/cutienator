@@ -163,30 +163,28 @@ class QListWidget(QListView):
       'currentTextChanged', 'currentRowChanged', 'itemSelectionChanged',
   )
 
-  #  A C++ QListWidget Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QListWidget Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QListWidget'
-
-  #  The functions Qt calls itself that QListWidget is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'mimeTypes': (
-          'QStringList QListWidget::mimeTypes() const',
-      ),
-      'mimeData': (
-          'QMimeData *QListWidget::mimeData(const QList<QListWidgetItem *> '
-          '&) const',
-      ),
-  }
 
   #  The functions Qt calls itself that QListWidget is the first to declare.
   #  A class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
   #  and what it takes.
   __virtual_functions__ = {
+      'mimeTypes': (
+          ('_ZNK11QListWidget9mimeTypesEv',
+           ('address', 'list', 'QList|text'),
+           ()),
+      ),
+      'mimeData': (
+          ('_ZNK11QListWidget8mimeDataERK5QListIP15QListWidgetItemE',
+           ('address', 'address', 'QtCore:QMimeData'),
+           (
+               ('address', 'list', 'QList|QtWidgets:QListWidgetItem'),
+           )),
+      ),
       'dropMimeData': (
           ('_ZN11QListWidget12dropMimeDataEiPK9QMimeDataN2Qt10DropActionE',
            ('bool', 'number', ''),
@@ -640,7 +638,10 @@ class QListWidget(QListView):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QListWidget::mimeTypes() const
-    address = self.uglySide.call('ritual_ZNK11QListWidget9mimeTypesEv')
+    ritual = 'ritual_ZNK11QListWidget9mimeTypesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QListWidget9mimeTypesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(QList[QListWidgetItem])
@@ -668,10 +669,12 @@ class QListWidget(QListView):
     """
     #  QMimeData *QListWidget::mimeData(const QList<QListWidgetItem *>
     #      &items) const
-    address = self.uglySide.call(
-        'ritual_ZNK11QListWidget8mimeDataERK5QListIP15QListWidgetItemE',
-        self._valueOf(items),
-    )
+    ritual = 'ritual_ZNK11QListWidget8mimeDataERK5QListIP15QListWidgetItemE'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK11QListWidget8mimeDataERK5QListIP15QListWidgetItem'
+          'E')
+    address = self.uglySide.call(ritual, self._valueOf(items))
     from ..QtCore import QMimeData
     return QMimeData._cuteAt(address)
 

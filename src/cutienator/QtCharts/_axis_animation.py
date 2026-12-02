@@ -21,10 +21,11 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import ChartAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEasingCurve, QPointF, QVariant
   from . import ChartAxisElement
@@ -54,20 +55,17 @@ class AxisAnimation(ChartAnimation):
   -----------
 
   Every function of Qt's AxisAnimation that has a ritual and that Python can
-  call so far, 4 names in all: 'setAnimationType', 'setAnimationPoint',
-  'interpolated', 'updateCurrentValue'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's AxisAnimation that Python can read
-  are attributes, 3 in all: 'm_axis', 'm_type', 'm_point'; see the section
-  'NAMESPACE'.
+  call so far, 5 names in all: 'setAnimationType', 'setAnimationPoint',
+  'setValues', 'interpolated', 'updateCurrentValue'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's AxisAnimation
+  that Python can read are attributes, 3 in all: 'm_axis', 'm_type',
+  'm_point'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'AxisAnimation::~AxisAnimation()': the destructor: Python never
     removes a C++ AxisAnimation.
-  - Qt's 'void AxisAnimation::setValues(QList<qreal> &oldLayout, const
-    QList<qreal> &newLayout)': names 'QList<qreal>', which has no cute class
-    yet.
 
   What to expect
   --------------
@@ -83,9 +81,6 @@ class AxisAnimation(ChartAnimation):
   - Qt tells when it has removed the C++ AxisAnimation. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's AxisAnimation that has no cute function yet,
-    'setValues', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside AxisAnimation, each a class in here as in
@@ -115,8 +110,8 @@ class AxisAnimation(ChartAnimation):
   #  The class of Qt this class stands for.
   __qt_class__ = 'AxisAnimation'
 
-  #  A C++ AxisAnimation Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ AxisAnimation Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_AxisAnimation'
 
@@ -301,6 +296,44 @@ class AxisAnimation(ChartAnimation):
         self._valueOf(point, 'QPointF'),
     )
 
+  @overload(QList[float], QList[float])
+  def setValues(
+      self,
+      oldLayout: QList[float],
+      newLayout: QList[float],
+  ) -> QList[float]:
+    """
+    Calls Qt's 'void AxisAnimation::setValues(QList<qreal> &oldLayout, const
+    QList<qreal> &newLayout)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/axisanimation.html#setValues
+
+    Parameters
+    ----------
+
+    oldLayout : QList[float]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    newLayout : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QList[float]
+      What Qt left in 'oldLayout', in that order.
+    """
+    #  void AxisAnimation::setValues(QList<qreal> &oldLayout, const
+    #      QList<qreal> &newLayout)
+    self.uglySide.call(
+        'ritual_ZN13AxisAnimation9setValuesER5QListIdERKS1_',
+        self._valueOf(oldLayout), self._valueOf(newLayout),
+    )
+    return oldLayout
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,16 +423,3 @@ class AxisAnimation(ChartAnimation):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13AxisAnimation18updateCurrentValueERK8QVariant'
     self.uglySide.call(ritual, self._valueOf(value))
-
-  @staticmethod
-  def setValues(*__, **_) -> Never:
-    """
-    Qt's 'void AxisAnimation::setValues(QList<qreal> &oldLayout, const
-    QList<qreal> &newLayout)': names 'QList<qreal>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'AxisAnimation.setValues' has no cute function yet. Qt's 'void "
-        "AxisAnimation::setValues(QList<qreal> &oldLayout, const "
-        "QList<qreal> &newLayout)': names 'QList<qreal>', which has no cute "
-        "class yet.")

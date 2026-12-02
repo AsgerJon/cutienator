@@ -150,27 +150,62 @@ inline ClipResults LerpClipBlend::doBlend(const QList<ClipResults> &blendData) c
 //  A Qt3DAnimation::Animation::LerpClipBlend that Python can take functions over in. Every Qt3DAnimation::Animation::LerpClipBlend
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef double (*CuteQt3DAnimation_Animation_LerpClipBlendCall0)(const void *, int *);
+typedef const QList<Qt3DCore::QNodeId> * (*CuteQt3DAnimation_Animation_LerpClipBlendCall0)(const void *, int *);
+typedef const QList<Qt3DCore::QNodeId> * (*CuteQt3DAnimation_Animation_LerpClipBlendCall1)(const void *, int *);
+typedef double (*CuteQt3DAnimation_Animation_LerpClipBlendCall2)(const void *, int *);
 class CuteQt3DAnimation_Animation_LerpClipBlend : public Qt3DAnimation::Animation::LerpClipBlend {
 public:
   using Qt3DAnimation::Animation::LerpClipBlend::LerpClipBlend;
-  void *taken[1] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK13Qt3DAnimation9Animation13ClipBlendNode8durationEv")) {
+    if (!std::strcmp(key, "_ZNK13Qt3DAnimation9Animation13ClipBlendNode16allDependencyIdsEv")) {
       taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK13Qt3DAnimation9Animation13ClipBlendNode20currentDependencyIdsEv")) {
+      taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK13Qt3DAnimation9Animation13ClipBlendNode8durationEv")) {
+      taken[2] = call;
       return true;
     }
     return false;
   }
 
+  //  QList<Qt3DCore::QNodeId>
+  //      Qt3DAnimation::Animation::LerpClipBlend::allDependencyIds() const
+  QList<Qt3DCore::QNodeId> allDependencyIds() const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQt3DAnimation_Animation_LerpClipBlendCall0 cuteCall = reinterpret_cast<CuteQt3DAnimation_Animation_LerpClipBlendCall0>(taken[0]);
+      const QList<Qt3DCore::QNodeId> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return Qt3DAnimation::Animation::LerpClipBlend::allDependencyIds();
+  }
+
+  //  QList<Qt3DCore::QNodeId>
+  //      Qt3DAnimation::Animation::LerpClipBlend::currentDependencyIds()
+  //      const
+  QList<Qt3DCore::QNodeId> currentDependencyIds() const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQt3DAnimation_Animation_LerpClipBlendCall1 cuteCall = reinterpret_cast<CuteQt3DAnimation_Animation_LerpClipBlendCall1>(taken[1]);
+      const QList<Qt3DCore::QNodeId> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return Qt3DAnimation::Animation::LerpClipBlend::currentDependencyIds();
+  }
+
   //  double Qt3DAnimation::Animation::LerpClipBlend::duration() const
   double duration() const override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQt3DAnimation_Animation_LerpClipBlendCall0 call = reinterpret_cast<CuteQt3DAnimation_Animation_LerpClipBlendCall0>(taken[0]);
-      double given = call(this, &handled);
-      if (handled) return given;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQt3DAnimation_Animation_LerpClipBlendCall2 cuteCall = reinterpret_cast<CuteQt3DAnimation_Animation_LerpClipBlendCall2>(taken[2]);
+      double cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return Qt3DAnimation::Animation::LerpClipBlend::duration();
   }
@@ -371,4 +406,26 @@ void ritual_set_13Qt3DAnimation9Animation13LerpClipBlend13m_blendFactor(
     Qt3DAnimation::Animation::LerpClipBlend *self,
     float value) {
   self->m_blendFactor = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<Qt3DCore::QNodeId>
+//      Qt3DAnimation::Animation::LerpClipBlend::allDependencyIds() const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_own_ZNK13Qt3DAnimation9Animation13LerpClipBlend16allDependencyIdsEv(
+    const Qt3DAnimation::Animation::LerpClipBlend *self) {
+  return new QList<Qt3DCore::QNodeId>(
+      self->Qt3DAnimation::Animation::LerpClipBlend::allDependencyIds());
+}
+
+//  QList<Qt3DCore::QNodeId>
+//      Qt3DAnimation::Animation::LerpClipBlend::currentDependencyIds() const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_own_ZNK13Qt3DAnimation9Animation13LerpClipBlend20currentDependencyIdsEv(
+    const Qt3DAnimation::Animation::LerpClipBlend *self) {
+  return new QList<Qt3DCore::QNodeId>(
+      self->Qt3DAnimation::Animation::LerpClipBlend::currentDependencyIds());
 }

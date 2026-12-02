@@ -32,6 +32,15 @@
     "ritual_get_15QSpanCollection4Span15will_be_deleted": ["bool", "address"],
     "ritual_set_15QSpanCollection4Span15will_be_deleted": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_qset_make_QSpanCollection__Span_ptr": ["address"],
+    "ritual_qset_add_QSpanCollection__Span_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QSpanCollection__Span_ptr": ["long long", "address"],
+    "ritual_qset_at_QSpanCollection__Span_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QSpanCollection__Span_ptr": ["nothing", "address"]
   }
 }

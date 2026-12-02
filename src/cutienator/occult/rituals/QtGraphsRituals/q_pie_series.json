@@ -148,6 +148,7 @@
     "ritual_ZN10QPieSeries6d_funcEv": ["address", "address"],
     "ritual_ZNK10QPieSeries6d_funcEv": ["address", "address"],
     "ritual_take_QPieSeries": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPieSeries": ["address"],
     "ritual_own_ZNK10QPieSeries4typeEv": ["int", "address"],
     "ritual_own_ZN10QPieSeries17componentCompleteEv": ["nothing", "address"],
     "ritual_drop_QPieSeries__QList_qreal": ["nothing", "address"]

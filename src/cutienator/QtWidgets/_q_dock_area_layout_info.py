@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QInternal, QList
+from ..QtCore import Qt, QInternal, QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -57,16 +57,17 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDockAreaLayoutInfo that has a ritual and that
-  Python can call so far, 27 names in all: 'size', 'plug', 'unplug',
+  Python can call so far, 28 names in all: 'size', 'plug', 'unplug',
   'remove', 'unnest', 'split', 'item', 'info', 'expansive', 'separatorRect',
   'clear', 'isEmpty', 'hasGapItem', 'onlyHasPlaceholders', 'next', 'prev',
   'indexOf', 'indexOfPlaceHolder', 'separatorRegion', 'itemAt',
-  'deleteAllLayoutItems', 'currentTabId', 'setCurrentTab', 'setCurrentTabId',
-  'setTabBarShape', 'tabIndexToListIndex', 'moveTab'. It can be made from
-  Python, in 3 ways; see '__init__'. The data members of Qt's
-  QDockAreaLayoutInfo that Python can read are attributes, 10 in all: 'sep',
-  'separatorWidgets', 'dockPos', 'o', 'rect', 'mainWindow', 'item_list',
-  'tabbed', 'tabBar', 'tabBarShape'; see the section 'NAMESPACE'.
+  'deleteAllLayoutItems', 'usedSeparatorWidgets', 'currentTabId',
+  'setCurrentTab', 'setCurrentTabId', 'setTabBarShape',
+  'tabIndexToListIndex', 'moveTab'. It can be made from Python, in 3 ways;
+  see '__init__'. The data members of Qt's QDockAreaLayoutInfo that Python
+  can read are attributes, 10 in all: 'sep', 'separatorWidgets', 'dockPos',
+  'o', 'rect', 'mainWindow', 'item_list', 'tabbed', 'tabBar', 'tabBarShape';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,8 +75,6 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'std::unique_ptr<QLayoutItem>
     QDockAreaLayoutInfo::takeWidgetItem(QWidget *widget)': gives a type
     Python has no way to take yet.
-  - Qt's 'QSet<QWidget *> QDockAreaLayoutInfo::usedSeparatorWidgets() const':
-    gives a type Python has no way to take yet.
   - Qt's 'QDockAreaLayoutInfo::~QDockAreaLayoutInfo()': the destructor:
     Python removes its C++ QDockAreaLayoutInfo by it, and has no other use
     for it.
@@ -111,8 +110,8 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
     'restoreState', 'saveState', 'separatorMove', 'sizeHint', 'tab',
     'tabBarMinimumSize', 'tabBarSizeHint', 'tabContentRect', 'takeAt',
     'takeWidgetItem', 'updateSeparatorWidgets', 'updateTabBar',
-    'usedSeparatorWidgets', 'usedTabBars', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'usedTabBars', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QDockAreaLayoutInfo, each a class in here as
@@ -566,6 +565,27 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
     from . import QLayoutItem
     given = QLayoutItem._cuteAt(address)
     return given, x.value
+
+  def usedSeparatorWidgets(self) -> QSet[QWidget]:
+    """
+    Calls Qt's 'QSet<QWidget *> QDockAreaLayoutInfo::usedSeparatorWidgets()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdockarealayoutinfo.html#usedSeparatorWidgets
+
+    Returns
+    -------
+
+    QSet[QWidget]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QWidget *> QDockAreaLayoutInfo::usedSeparatorWidgets() const
+    address = self.uglySide.call(
+        'ritual_ZNK19QDockAreaLayoutInfo20usedSeparatorWidgetsEv',
+    )
+    from . import QWidget
+    return QSet[QWidget]._cuteOwning(address)
 
   def currentTabId(self) -> int:
     """
@@ -1617,18 +1637,6 @@ class QDockAreaLayoutInfo(CuteMixin, metaclass=MetaCute):
         "'QDockWidgetGroupWindow::staticMetaObject', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")
-
-  @staticmethod
-  def usedSeparatorWidgets(*__, **_) -> Never:
-    """
-    Qt's 'QSet<QWidget *> QDockAreaLayoutInfo::usedSeparatorWidgets() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDockAreaLayoutInfo.usedSeparatorWidgets' has no cute function "
-        "yet. Qt's 'QSet<QWidget *> "
-        "QDockAreaLayoutInfo::usedSeparatorWidgets() const': gives a type "
-        "Python has no way to take yet.")
 
   @staticmethod
   def usedTabBars(*__, **_) -> Never:

@@ -21,7 +21,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QStringList
+from ..QtCore import QList, QSet, QStringList
 from . import QQmlDirParser, QQmlPrivate, QQmlPropertyCache
 from . import QQmlProxyMetaObject
 
@@ -67,7 +67,7 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlMetaType that has a ritual and that Python can
-  call so far, 64 names in all: 'inlineComponentUrl', 'equalBaseUrls',
+  call so far, 65 names in all: 'inlineComponentUrl', 'equalBaseUrls',
   'normalizedUrl', 'registerType', 'registerInterface',
   'registerCompositeType', 'registerPluginTypes', 'typeForUrl',
   'findOrCreateSpeculativeInlineComponentType', 'unregisterType',
@@ -83,9 +83,10 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
   'latestModuleVersion', 'isStronglyLockedModule', 'matchingModuleVersion',
   'typeModule', 'findCachedCompilationUnit',
   'prependCachedUnitLookupFunction', 'removeCachedUnitLookupFunction',
-  'prettyTypeName', 'registerTypeAlias', 'registerAutoParentFunction',
-  'registerSequentialContainer', 'unregisterSequentialContainer',
-  'registerUnitCacheHook', 'clearTypeRegistrations', 'proxyData', 'clone',
+  'prettyTypeName', 'removeFromInlineComponents', 'registerTypeAlias',
+  'registerAutoParentFunction', 'registerSequentialContainer',
+  'unregisterSequentialContainer', 'registerUnitCacheHook',
+  'clearTypeRegistrations', 'proxyData', 'clone',
   'qmlInsertModuleRegistration', 'qmlRemoveModuleRegistration',
   'qmlRegisterModuleTypes', 'isValueType', 'valueType',
   'metaObjectForValueType', 'findPropertyCacheInCompositeTypes'. It can be
@@ -120,9 +121,6 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<QQmlPrivate::AutoParentFunction>
     QQmlMetaType::parentFunctions()': gives a type Python has no way to take
     yet.
-  - Qt's 'void QQmlMetaType::removeFromInlineComponents(QSet<QUrl>
-    &container, const QQmlTypePrivate *reference)': names 'QSet<QUrl>', which
-    has no cute class yet.
   - Qt's 'void QQmlMetaType::unregisterAutoParentFunction(const
     QQmlPrivate::AutoParentFunction &function)': names
     'QQmlPrivate::AutoParentFunction', which has no cute class yet.
@@ -168,10 +166,9 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     'findCompositeType', 'findOrCreateFactualInlineComponentType',
     'obtainCompilationUnit', 'parentFunctions',
     'registerCompositeSingletonType', 'registerInternalCompositeType',
-    'registerSingletonType', 'removeFromInlineComponents',
-    'removeQQmlTypePrivate', 'unregisterAutoParentFunction',
-    'unregisterInternalCompositeType', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'registerSingletonType', 'removeQQmlTypePrivate',
+    'unregisterAutoParentFunction', 'unregisterInternalCompositeType', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlMetaType, each a class in here as in C++,
@@ -2217,6 +2214,46 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(QSet[QUrl], QQmlTypePrivate)
+  @overload(QSet[QUrl], NoneType)
+  def removeFromInlineComponents(
+      container: QSet[QUrl],
+      reference: Optional[QQmlTypePrivate],
+  ) -> QSet[QUrl]:
+    """
+    Calls Qt's 'void QQmlMetaType::removeFromInlineComponents(QSet<QUrl>
+    &container, const QQmlTypePrivate *reference)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlmetatype.html#removeFromInlineComponents
+
+    Parameters
+    ----------
+
+    container : QSet[QUrl]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    reference : Optional[QQmlTypePrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QSet[QUrl]
+      What Qt left in 'container', in that order.
+    """
+    #  void QQmlMetaType::removeFromInlineComponents(QSet<QUrl> &container,
+    #      const QQmlTypePrivate *reference)
+    Rituals.call(
+        'ritual_ZN12QQmlMetaType26removeFromInlineComponentsER4QSetI4QUrlEP'
+        'K15QQmlTypePrivate',
+        CuteMixin._valueOf(container), CuteMixin._addressOf(reference),
+    )
+    return container
+
+  @staticmethod
   @overload(int, str)
   def registerTypeAlias(typeId: int, name: str) -> None:
     """
@@ -2940,24 +2977,6 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         "QQmlType::SingletonInstanceInfo::ConstPtr &siinfo)': names "
         "'QQmlType::SingletonInstanceInfo::ConstPtr', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def removeFromInlineComponents(*__, **_) -> Never:
-    """
-    - Qt's 'void QQmlMetaType::removeFromInlineComponents(QSet<QUrl>
-      &container, const QQmlTypePrivate *reference)': names 'QSet<QUrl>',
-      which has no cute class yet.
-    - Qt's 'QQmlMetaType::removeFromInlineComponents': a template: a pattern
-      and no single function.
-    """
-    raise NotImplementedError(
-        "'QQmlMetaType.removeFromInlineComponents' has no cute function "
-        "yet. Qt's 'void "
-        "QQmlMetaType::removeFromInlineComponents(QSet<QUrl> &container, "
-        "const QQmlTypePrivate *reference)': names 'QSet<QUrl>', which has "
-        "no cute class yet. Qt's "
-        "'QQmlMetaType::removeFromInlineComponents': a template: a pattern "
-        "and no single function.")
 
   @staticmethod
   def removeQQmlTypePrivate(*__, **_) -> Never:

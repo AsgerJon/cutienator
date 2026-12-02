@@ -34,6 +34,7 @@
       "nothing", "address", "double", "double"
     ],
     "ritual_take_ValueAxisLabel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_ValueAxisLabel": ["address"],
     "ritual_own_ZN14ValueAxisLabel13keyPressEventEP9QKeyEvent": [
       "nothing", "address", "address"
     ],

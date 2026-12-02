@@ -20,6 +20,7 @@
     "ritual_ZN11QTapGesture11setPositionERK7QPointF": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QTapGesture": ["bool", "address", "chars", "address"]
+    "ritual_take_QTapGesture": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTapGesture": ["address"]
   }
 }

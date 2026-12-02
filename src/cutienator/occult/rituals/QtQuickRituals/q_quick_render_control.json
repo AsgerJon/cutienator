@@ -54,6 +54,7 @@
     "ritual_take_QQuickRenderControl": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickRenderControl": ["address"],
     "ritual_own_ZN19QQuickRenderControl12renderWindowEP6QPoint": [
       "address", "address", "address"
     ]

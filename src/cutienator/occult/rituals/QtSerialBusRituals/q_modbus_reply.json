@@ -46,6 +46,7 @@
       "nothing", "address", "int"
     ],
     "ritual_take_QModbusReply": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QModbusReply": ["address"],
     "ritual_drop_QModbusReply__QList_QModbusDevice_IntermediateError": [
       "nothing", "address"
     ]

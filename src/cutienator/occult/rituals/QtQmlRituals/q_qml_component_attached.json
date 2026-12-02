@@ -33,6 +33,7 @@
     "ritual_take_QQmlComponentAttached": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlComponentAttached": ["address"],
     "ritual_get_21QQmlComponentAttached6m_prev": ["address", "address"],
     "ritual_set_21QQmlComponentAttached6m_prev": [
       "nothing", "address", "address"

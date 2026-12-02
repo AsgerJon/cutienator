@@ -209,9 +209,11 @@ class QPlatformPlaceholderScreen(QPlatformScreen):
     """
     #  QList<QPlatformScreen *> QPlatformPlaceholderScreen::virtualSiblings()
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK26QPlatformPlaceholderScreen15virtualSiblingsEv',
-    )
+    ritual = 'ritual_ZNK26QPlatformPlaceholderScreen15virtualSiblingsEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QPlatformPlaceholderScreen15virtualSiblingsEv')
+    address = self.uglySide.call(ritual)
     return QList[QPlatformScreen]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

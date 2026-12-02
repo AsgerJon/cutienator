@@ -21,6 +21,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
@@ -49,11 +50,11 @@ class ClipBlendNode(Qt3DAnimation.Animation.BackendNode):
   Every function of Qt's Qt3DAnimation::Animation::ClipBlendNode that has a
   ritual and that Python can call so far, 7 names in all:
   'setClipBlendNodeManager', 'clipBlendNodeManager', 'blend', 'clipResults',
-  'allDependencyIds', 'currentDependencyIds', 'duration'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back. The data members of Qt's Qt3DAnimation::Animation::ClipBlendNode that
-  Python can read are attributes, 3 in all: 'm_manager', 'm_blendType',
-  'm_animatorIds'; see the section 'NAMESPACE'.
+  'allDependencyIds', 'currentDependencyIds', 'duration'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DAnimation::Animation::ClipBlendNode that Python can read are
+  attributes, 3 in all: 'm_manager', 'm_blendType', 'm_animatorIds'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,10 +74,8 @@ class ClipBlendNode(Qt3DAnimation.Animation.BackendNode):
   What has no ritual
   ------------------
 
-  2 of the 12 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open; 1 Qt's library has no name for it, and its code in Qt's source
-  does not compile apart from its file.
+  1 of the 12 functions Qt declares: 1 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file.
 
   What to expect
   --------------
@@ -90,9 +89,8 @@ class ClipBlendNode(Qt3DAnimation.Animation.BackendNode):
     is as in C++.
   - Python never removes the C++ Qt3DAnimation::Animation::ClipBlendNode.
   - Each name of Qt's Qt3DAnimation::Animation::ClipBlendNode that has no
-    cute function yet, '__init__', 'blendType', 'doBlend', 'setClipResults',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    cute function yet, 'blendType', 'doBlend', 'setClipResults', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DAnimation::Animation::ClipBlendNode, each
@@ -122,9 +120,9 @@ class ClipBlendNode(Qt3DAnimation.Animation.BackendNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DAnimation::Animation::ClipBlendNode'
 
-  #  A C++ Qt3DAnimation::Animation::ClipBlendNode Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ Qt3DAnimation::Animation::ClipBlendNode Python makes is of a
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DAnimation_Animation_ClipBlendNode'
 
   #  The functions Qt calls itself that
@@ -133,16 +131,6 @@ class ClipBlendNode(Qt3DAnimation.Animation.BackendNode):
   #  program that writes one of them anew is refused, since Qt would never
   #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'allDependencyIds': (
-          'QList<Qt3DCore::QNodeId> '
-          'Qt3DAnimation::Animation::ClipBlendNode::allDependencyIds() '
-          'const',
-      ),
-      'currentDependencyIds': (
-          'QList<Qt3DCore::QNodeId> '
-          'Qt3DAnimation::Animation::ClipBlendNode::currentDependencyIds() '
-          'const',
-      ),
       'doBlend': (
           'ClipResults '
           'Qt3DAnimation::Animation::ClipBlendNode::doBlend(const '
@@ -156,6 +144,18 @@ class ClipBlendNode(Qt3DAnimation.Animation.BackendNode):
   #  each name: the key C++ knows the function by, what it gives, and what it
   #  takes.
   __virtual_functions__ = {
+      'allDependencyIds': (
+          ('_ZNK13Qt3DAnimation9Animation13ClipBlendNode16allDependencyIdsE'
+           'v',
+           ('address', 'list', 'QList|Qt3DCore:Qt3DCore.QNodeId'),
+           ()),
+      ),
+      'currentDependencyIds': (
+          ('_ZNK13Qt3DAnimation9Animation13ClipBlendNode20currentDependency'
+           'IdsEv',
+           ('address', 'list', 'QList|Qt3DCore:Qt3DCore.QNodeId'),
+           ()),
+      ),
       'duration': (
           ('_ZNK13Qt3DAnimation9Animation13ClipBlendNode8durationEv',
            ('double', 'number', ''),
@@ -287,10 +287,14 @@ class ClipBlendNode(Qt3DAnimation.Animation.BackendNode):
     )
     return QList['float']._cuteOwning(address)
 
+  @abstract
   def allDependencyIds(self) -> QList[Qt3DCore.QNodeId]:
     """
-    Calls Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DAnimation::Animation::ClipBlendNode::allDependencyIds() const'.
+    Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DAnimation::Animation::ClipBlendNode::allDependencyIds() const', an
+    abstract method: a class built on ClipBlendNode writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3danimation-animation-clipblendnode.html
@@ -301,18 +305,15 @@ class ClipBlendNode(Qt3DAnimation.Animation.BackendNode):
     QList[Qt3DCore.QNodeId]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<Qt3DCore::QNodeId>
-    #      Qt3DAnimation::Animation::ClipBlendNode::allDependencyIds() const
-    address = self.uglySide.call(
-        'ritual_ZNK13Qt3DAnimation9Animation13ClipBlendNode16allDependencyI'
-        'dsEv',
-    )
-    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
+  @abstract
   def currentDependencyIds(self) -> QList[Qt3DCore.QNodeId]:
     """
-    Calls Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DAnimation::Animation::ClipBlendNode::currentDependencyIds() const'.
+    Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DAnimation::Animation::ClipBlendNode::currentDependencyIds() const',
+    an abstract method: a class built on ClipBlendNode writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3danimation-animation-clipblendnode.html
@@ -323,14 +324,6 @@ class ClipBlendNode(Qt3DAnimation.Animation.BackendNode):
     QList[Qt3DCore.QNodeId]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<Qt3DCore::QNodeId>
-    #      Qt3DAnimation::Animation::ClipBlendNode::currentDependencyIds()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK13Qt3DAnimation9Animation13ClipBlendNode20currentDepende'
-        'ncyIdsEv',
-    )
-    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   @abstract
   def duration(self) -> float:
@@ -444,20 +437,29 @@ class ClipBlendNode(Qt3DAnimation.Animation.BackendNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(BlendType)
+  def __init__(self, blendType: BlendType) -> None:
     """
-    Qt's 'Qt3DAnimation::Animation::ClipBlendNode::ClipBlendNode(BlendType
-    blendType)': the class is abstract, so C++ cannot make one, and the C++
-    class of ours does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'Qt3DAnimation::Animation::ClipBlendNode::ClipBlendNode(BlendType
+    blendType)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-clipblendnode.html
+
+    Parameters
+    ----------
+
+    blendType : BlendType
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'Qt3DAnimation.Animation.ClipBlendNode.__init__' has no cute "
-        "function yet. Qt's "
-        "'Qt3DAnimation::Animation::ClipBlendNode::ClipBlendNode(BlendType "
-        "blendType)': the class is abstract, so C++ cannot make one, and "
-        "the C++ class of ours does not fill in every function it leaves "
-        "open.")
+    #  Qt3DAnimation::Animation::ClipBlendNode::ClipBlendNode(BlendType
+    #      blendType)
+    self._noteCreation(ClipBlendNode, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation13ClipBlendNodeC1ENS1_9BlendType'
+        'E',
+        blendType.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

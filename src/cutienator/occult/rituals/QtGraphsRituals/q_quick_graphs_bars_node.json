@@ -148,6 +148,7 @@
     "ritual_take_QQuickGraphsBarsNode": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickGraphsBarsNode": ["address"],
     "ritual_own_ZN20QQuickGraphsBarsNode14clearSelectionEv": [
       "nothing", "address"
     ],

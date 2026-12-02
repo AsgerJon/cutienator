@@ -25,6 +25,7 @@
     "ritual_take_QQuick3DShaderUtilsApplyValue": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DShaderUtilsApplyValue": ["address"],
     "ritual_own_ZN29QQuick3DShaderUtilsApplyValue12cloneCommandEv": [
       "address", "address"
     ],

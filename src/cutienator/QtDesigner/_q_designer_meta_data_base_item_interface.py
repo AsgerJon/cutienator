@@ -12,11 +12,10 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtWidgets import QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -35,8 +34,8 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDesignerMetaDataBaseItemInterface that has a ritual
   and that Python can call so far, 6 names in all: 'name', 'setName',
-  'tabOrder', 'setTabOrder', 'enabled', 'setEnabled'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'tabOrder', 'setTabOrder', 'enabled', 'setEnabled'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,9 +48,7 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 12 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  4 of the 12 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -64,9 +61,6 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDesignerMetaDataBaseItemInterface.
-  - Each name of Qt's QDesignerMetaDataBaseItemInterface that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -81,26 +75,10 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDesignerMetaDataBaseItemInterface'
 
-  #  A C++ QDesignerMetaDataBaseItemInterface Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ QDesignerMetaDataBaseItemInterface Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDesignerMetaDataBaseItemInterface'
-
-  #  The functions Qt calls itself that QDesignerMetaDataBaseItemInterface is
-  #  the first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'tabOrder': (
-          'QList<QWidget *> QDesignerMetaDataBaseItemInterface::tabOrder() '
-          'const',
-      ),
-      'setTabOrder': (
-          'void QDesignerMetaDataBaseItemInterface::setTabOrder(const '
-          'QList<QWidget *> &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QDesignerMetaDataBaseItemInterface is
   #  the first to declare. A class of a program built on it can write one
@@ -117,6 +95,19 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
            ('nothing', 'nothing', ''),
            (
                ('address', 'text', ''),
+           )),
+      ),
+      'tabOrder': (
+          ('_ZNK34QDesignerMetaDataBaseItemInterface8tabOrderEv',
+           ('address', 'list', 'QList|QtWidgets:QWidget'),
+           ()),
+      ),
+      'setTabOrder': (
+          ('_ZN34QDesignerMetaDataBaseItemInterface11setTabOrderERK5QListIP'
+           '7QWidgetE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtWidgets:QWidget'),
            )),
       ),
       'enabled': (
@@ -163,10 +154,14 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
 
+  @abstract
   def tabOrder(self) -> QList[QWidget]:
     """
-    Calls Qt's 'QList<QWidget *>
-    QDesignerMetaDataBaseItemInterface::tabOrder() const'.
+    Qt's 'QList<QWidget *> QDesignerMetaDataBaseItemInterface::tabOrder()
+    const', an abstract method: a class built on
+    QDesignerMetaDataBaseItemInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseiteminterface.html#tabOrder
@@ -177,12 +172,6 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     QList[QWidget]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QWidget *> QDesignerMetaDataBaseItemInterface::tabOrder() const
-    address = self.uglySide.call(
-        'ritual_ZNK34QDesignerMetaDataBaseItemInterface8tabOrderEv',
-    )
-    from ..QtWidgets import QWidget
-    return QList[QWidget]._cuteOwning(address)
 
   @abstract
   def enabled(self) -> bool:
@@ -221,10 +210,14 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(QList[QWidget])
+  @abstract
   def setTabOrder(self, tabOrder: QList[QWidget]) -> None:
     """
-    Calls Qt's 'void QDesignerMetaDataBaseItemInterface::setTabOrder(const
-    QList<QWidget *> &tabOrder)'.
+    Qt's 'void QDesignerMetaDataBaseItemInterface::setTabOrder(const
+    QList<QWidget *> &tabOrder)', an abstract method: a class built on
+    QDesignerMetaDataBaseItemInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseiteminterface.html
@@ -237,13 +230,6 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QDesignerMetaDataBaseItemInterface::setTabOrder(const
-    #      QList<QWidget *> &tabOrder)
-    self.uglySide.call(
-        'ritual_ZN34QDesignerMetaDataBaseItemInterface11setTabOrderERK5QLis'
-        'tIP7QWidgetE',
-        self._valueOf(tabOrder),
-    )
 
   @overload(bool)
   @abstract
@@ -276,20 +262,22 @@ class QDesignerMetaDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QDesignerMetaDataBaseItemInterface::QDesignerMetaDataBaseItemInterface(
-    )': the class is abstract, so C++ cannot make one, and the C++ class of
-    ours does not fill in every function it leaves open.
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignermetadatabaseiteminterface.html
     """
-    raise NotImplementedError(
-        "'QDesignerMetaDataBaseItemInterface.__init__' has no cute function "
-        "yet. Qt's "
-        "'QDesignerMetaDataBaseItemInterface::QDesignerMetaDataBaseItemInter"
-        "face()': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+    #  QDesignerMetaDataBaseItemInterface::
+    #      QDesignerMetaDataBaseItemInterface()
+    self._noteCreation(
+        QDesignerMetaDataBaseItemInterface, lambda: Rituals.call(
+            'ritual_ZN34QDesignerMetaDataBaseItemInterfaceC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

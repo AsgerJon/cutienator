@@ -46,6 +46,7 @@
     "ritual_take_QQuick3DPointLight": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DPointLight": ["address"],
     "ritual_own_ZN18QQuick3DPointLight17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],

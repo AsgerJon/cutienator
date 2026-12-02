@@ -7,6 +7,74 @@
 #include <QtQml/6.12.0/QtQml/private/qv4memberdata_p.h>
 #include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQml/private/qv4memberdata_p.h>
+#include <QtQml/private/qv4mm_p.h>
+#include <QtQml/private/qv4value_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4memberdata.cpp, line 13, as local:qv4memberdata.cpp:nextPowerOfTwo
+static size_t nextPowerOfTwo(size_t s)
+{
+    --s;
+    s |= s >> 1;
+    s |= s >> 2;
+    s |= s >> 4;
+    s |= s >> 8;
+    s |= s >> 16;
+#if (QT_POINTER_SIZE == 8)
+        s |= s >> 32;
+#endif
+    ++s;
+    return s;
+}
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4memberdata.cpp, line 28, as _ZN3QV410MemberData8allocateEPNS_15ExecutionEngineEjPNS_4Heap10MemberDataE
+namespace QV4 {
+inline Heap::MemberData *MemberData::allocate(ExecutionEngine *e, uint n, Heap::MemberData *old)
+{
+    Q_ASSERT(!old || old->values.size <= n);
+    if (!n)
+        n = 4;
+
+    size_t alloc = MemoryManager::align(sizeof(Heap::MemberData) + (n - 1)*sizeof(Value));
+    // round up to next power of two to avoid quadratic behaviour for very large objects
+    alloc = nextPowerOfTwo(alloc);
+
+    // The above code can overflow in a number of interesting ways. All of those are unsigned,
+    // and therefore defined behavior. Still, apply some sane bounds.
+    const size_t intMax = std::numeric_limits<int>::max();
+    if (alloc > intMax)
+        alloc = intMax;
+
+    Heap::MemberData *m;
+    if (old) {
+        const size_t oldSize = sizeof(Heap::MemberData) + (old->values.size - 1) * sizeof(Value);
+        if (oldSize > alloc)
+            alloc = oldSize;
+        m = e->memoryManager->allocManaged<MemberData>(alloc);
+        // no write barrier required here, as m gets marked later when member data is set
+        memcpy(m, old, oldSize);
+    } else {
+        m = e->memoryManager->allocManaged<MemberData>(alloc);
+        m->init();
+    }
+
+    m->values.alloc = static_cast<uint>((alloc - sizeof(Heap::MemberData) + sizeof(Value))/sizeof(Value));
+    m->values.size = m->values.alloc;
+    return m;
+}
+}  // namespace QV4
+//  -----------------------------------------------------------------------
 
 //  void QV4::MemberData::__dataTest()
 extern "C" Q_DECL_EXPORT

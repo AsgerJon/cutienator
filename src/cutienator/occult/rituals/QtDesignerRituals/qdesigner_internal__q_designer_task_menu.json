@@ -94,6 +94,10 @@
     ],
     "ritual_take_qdesigner_internal_QDesignerTaskMenu": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_qdesigner_internal_QDesignerTaskMenu": ["address"],
+    "ritual_own_ZNK18qdesigner_internal17QDesignerTaskMenu11taskActionsEv": [
+      "address", "address"
     ]
   }
 }

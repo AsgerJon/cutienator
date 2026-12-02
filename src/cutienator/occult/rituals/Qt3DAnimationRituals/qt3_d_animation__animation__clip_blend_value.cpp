@@ -161,23 +161,44 @@ inline const ClipFormat &ClipBlendValue::clipFormat(Qt3DCore::QNodeId animatorId
 }  // namespace Qt3DAnimation::Animation
 //  -----------------------------------------------------------------------
 
+//  Only a class built on Qt3DAnimation::Animation::ClipBlendValue may call these functions of it.
+//  This one is, and makes them free for the rituals to call.
+struct OwnQt3DAnimation_Animation_ClipBlendValue : Qt3DAnimation::Animation::ClipBlendValue {
+  using Qt3DAnimation::Animation::ClipBlendValue::doBlend;
+};
+
 //  A Qt3DAnimation::Animation::ClipBlendValue that Python can take functions over in. Every Qt3DAnimation::Animation::ClipBlendValue
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQt3DAnimation_Animation_ClipBlendValueCall0)(const void *, const Qt3DCore::QNode *, bool, int *);
-typedef double (*CuteQt3DAnimation_Animation_ClipBlendValueCall1)(const void *, int *);
+typedef const QList<Qt3DCore::QNodeId> * (*CuteQt3DAnimation_Animation_ClipBlendValueCall1)(const void *, int *);
+typedef const QList<Qt3DCore::QNodeId> * (*CuteQt3DAnimation_Animation_ClipBlendValueCall2)(const void *, int *);
+typedef double (*CuteQt3DAnimation_Animation_ClipBlendValueCall3)(const void *, int *);
+typedef const QList<float> * (*CuteQt3DAnimation_Animation_ClipBlendValueCall4)(const void *, const QList<Qt3DAnimation::Animation::ClipResults> *, int *);
 class CuteQt3DAnimation_Animation_ClipBlendValue : public Qt3DAnimation::Animation::ClipBlendValue {
 public:
   using Qt3DAnimation::Animation::ClipBlendValue::ClipBlendValue;
-  void *taken[2] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN8Qt3DCore12QBackendNode16syncFromFrontEndEPKNS_5QNodeEb")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK13Qt3DAnimation9Animation13ClipBlendNode8durationEv")) {
+    if (!std::strcmp(key, "_ZNK13Qt3DAnimation9Animation13ClipBlendNode16allDependencyIdsEv")) {
       taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK13Qt3DAnimation9Animation13ClipBlendNode20currentDependencyIdsEv")) {
+      taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK13Qt3DAnimation9Animation13ClipBlendNode8durationEv")) {
+      taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK13Qt3DAnimation9Animation13ClipBlendNode7doBlendERK5QListIS2_IfEE")) {
+      taken[4] = call;
       return true;
     }
     return false;
@@ -189,23 +210,62 @@ public:
       const Qt3DCore::QNode *frontEnd,
       bool firstTime) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DAnimation_Animation_ClipBlendValueCall0 call = reinterpret_cast<CuteQt3DAnimation_Animation_ClipBlendValueCall0>(taken[0]);
-      call(this, frontEnd, firstTime, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DAnimation_Animation_ClipBlendValueCall0 cuteCall = reinterpret_cast<CuteQt3DAnimation_Animation_ClipBlendValueCall0>(taken[0]);
+      cuteCall(this, frontEnd, firstTime, &cuteHandled);
+      if (cuteHandled) return;
     }
     Qt3DAnimation::Animation::ClipBlendValue::syncFromFrontEnd(frontEnd, firstTime);
   }
 
+  //  QList<Qt3DCore::QNodeId>
+  //      Qt3DAnimation::Animation::ClipBlendValue::allDependencyIds()
+  //      const
+  QList<Qt3DCore::QNodeId> allDependencyIds() const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQt3DAnimation_Animation_ClipBlendValueCall1 cuteCall = reinterpret_cast<CuteQt3DAnimation_Animation_ClipBlendValueCall1>(taken[1]);
+      const QList<Qt3DCore::QNodeId> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return Qt3DAnimation::Animation::ClipBlendValue::allDependencyIds();
+  }
+
+  //  QList<Qt3DCore::QNodeId>
+  //      Qt3DAnimation::Animation::ClipBlendValue::currentDependencyIds()
+  //      const
+  QList<Qt3DCore::QNodeId> currentDependencyIds() const override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQt3DAnimation_Animation_ClipBlendValueCall2 cuteCall = reinterpret_cast<CuteQt3DAnimation_Animation_ClipBlendValueCall2>(taken[2]);
+      const QList<Qt3DCore::QNodeId> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return Qt3DAnimation::Animation::ClipBlendValue::currentDependencyIds();
+  }
+
   //  double Qt3DAnimation::Animation::ClipBlendValue::duration() const
   double duration() const override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQt3DAnimation_Animation_ClipBlendValueCall1 call = reinterpret_cast<CuteQt3DAnimation_Animation_ClipBlendValueCall1>(taken[1]);
-      double given = call(this, &handled);
-      if (handled) return given;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQt3DAnimation_Animation_ClipBlendValueCall3 cuteCall = reinterpret_cast<CuteQt3DAnimation_Animation_ClipBlendValueCall3>(taken[3]);
+      double cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return Qt3DAnimation::Animation::ClipBlendValue::duration();
+  }
+
+  //  ClipResults Qt3DAnimation::Animation::ClipBlendValue::doBlend(const
+  //      QList<ClipResults> &blendData) const
+  Qt3DAnimation::Animation::ClipResults doBlend(
+      const QList<Qt3DAnimation::Animation::ClipResults> &blendData) const override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQt3DAnimation_Animation_ClipBlendValueCall4 cuteCall = reinterpret_cast<CuteQt3DAnimation_Animation_ClipBlendValueCall4>(taken[4]);
+      const QList<float> * cuteGiven = cuteCall(this, &blendData, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return Qt3DAnimation::Animation::ClipBlendValue::doBlend(blendData);
   }
 };
 
@@ -416,4 +476,38 @@ void ritual_set_13Qt3DAnimation9Animation14ClipBlendValue13m_clipFormats(
     Qt3DAnimation::Animation::ClipBlendValue *self,
     const QList<Qt3DAnimation::Animation::ClipFormat> *value) {
   self->m_clipFormats = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<Qt3DCore::QNodeId>
+//      Qt3DAnimation::Animation::ClipBlendValue::allDependencyIds() const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_own_ZNK13Qt3DAnimation9Animation14ClipBlendValue16allDependencyIdsEv(
+    const Qt3DAnimation::Animation::ClipBlendValue *self) {
+  return new QList<Qt3DCore::QNodeId>(
+      self->Qt3DAnimation::Animation::ClipBlendValue::allDependencyIds());
+}
+
+//  QList<Qt3DCore::QNodeId>
+//      Qt3DAnimation::Animation::ClipBlendValue::currentDependencyIds()
+//      const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_own_ZNK13Qt3DAnimation9Animation14ClipBlendValue20currentDependencyIdsEv(
+    const Qt3DAnimation::Animation::ClipBlendValue *self) {
+  return new QList<Qt3DCore::QNodeId>(
+      self->Qt3DAnimation::Animation::ClipBlendValue::currentDependencyIds());
+}
+
+//  ClipResults Qt3DAnimation::Animation::ClipBlendValue::doBlend(const
+//      QList<ClipResults> &blendData) const
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_own_ZNK13Qt3DAnimation9Animation14ClipBlendValue7doBlendERK5QListIS2_IfEE(
+    const Qt3DAnimation::Animation::ClipBlendValue *self,
+    const QList<Qt3DAnimation::Animation::ClipResults> *blendData) {
+  return new QList<float>(
+      static_cast<const OwnQt3DAnimation_Animation_ClipBlendValue *>(self)->OwnQt3DAnimation_Animation_ClipBlendValue::doBlend(
+          *blendData));
 }

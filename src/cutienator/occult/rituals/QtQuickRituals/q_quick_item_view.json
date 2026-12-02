@@ -318,6 +318,7 @@
     "ritual_ZN14QQuickItemView6d_funcEv": ["address", "address"],
     "ritual_ZNK14QQuickItemView6d_funcEv": ["address", "address"],
     "ritual_take_QQuickItemView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickItemView": ["address"],
     "ritual_own_ZN14QQuickItemView30setHighlightFollowsCurrentItemEb": [
       "nothing", "address", "bool"
     ],

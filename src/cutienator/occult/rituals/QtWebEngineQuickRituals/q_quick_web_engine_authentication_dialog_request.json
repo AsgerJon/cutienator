@@ -53,6 +53,7 @@
     "ritual_take_QQuickWebEngineAuthenticationDialogRequest": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWebEngineAuthenticationDialogRequest": ["address"],
     "ritual_get_42QQuickWebEngineAuthenticationDialogRequest5m_url": [
       "address", "address"
     ],

@@ -126,6 +126,15 @@
     ],
     "ritual_drop_QPlatformFontDatabase__QList_int": ["nothing", "address"],
     "ritual_ZN21QPlatformFontDatabaseC1Ev": ["address"],
-    "ritual_ZN21QPlatformFontDatabaseC1ERKS_": ["address", "address"]
+    "ritual_ZN21QPlatformFontDatabaseC1ERKS_": ["address", "address"],
+    "ritual_own_ZNK21QPlatformFontDatabase18fallbacksForFamilyERK7QStringN5QFont5StyleENS3_9StyleHintEN20QFontDatabasePrivate14ExtendedScriptE": [
+      "address", "address", "text", "int", "int", "int"
+    ],
+    "ritual_own_ZN21QPlatformFontDatabase18addApplicationFontERK10QByteArrayRK7QStringPN20QFontDatabasePrivate15ApplicationFontE": [
+      "address", "address", "address", "text", "address"
+    ],
+    "ritual_own_ZNK21QPlatformFontDatabase13standardSizesEv": [
+      "address", "address"
+    ]
   }
 }

@@ -98,6 +98,69 @@ inline void QExtrudedTextGeometryPrivate::init()
     update();
 }
 }  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/3dtext/qextrudedtextgeometry.cpp, line 38, as local:qextrudedtextgeometry.cpp:triangulate
+namespace Qt3DExtras {
+namespace {
+inline TriangulationData triangulate(const QString &text, const QFont &font)
+{
+    TriangulationData result;
+    int beginOutline = 0;
+
+    // Initialize path with text and extract polygons
+    QPainterPath path;
+    path.setFillRule(Qt::WindingFill);
+    path.addText(0, 0, font, text);
+    QList<QPolygonF> polygons = path.toSubpathPolygons(QTransform().scale(1., -1.));
+
+    // maybe glyph has no geometry
+    if (polygons.empty())
+        return result;
+
+    const size_t prevNumIndices = result.indices.size();
+
+    // Reset path and add previously extracted polygons (which where spatially transformed)
+    path = QPainterPath();
+    path.setFillRule(Qt::WindingFill);
+    for (QPolygonF &p : polygons)
+        path.addPolygon(p);
+
+    // Extract polylines out of the path, this allows us to retrieve indices for each glyph outline
+    QPolylineSet polylines = qPolyline(path);
+    std::vector<IndexType> tmpIndices;
+    tmpIndices.resize(size_t(polylines.indices.size()));
+    memcpy(tmpIndices.data(), polylines.indices.data(), size_t(polylines.indices.size()) * sizeof(IndexType));
+
+    int lastIndex = 0;
+    for (const IndexType idx : tmpIndices) {
+        if (idx == std::numeric_limits<IndexType>::max()) {
+            const int endOutline = lastIndex;
+            result.outlines.push_back({beginOutline, endOutline});
+            beginOutline = endOutline;
+        } else {
+            result.outlineIndices.push_back(idx);
+            ++lastIndex;
+        }
+    }
+
+    // Triangulate path
+    const QTriangleSet triangles = qTriangulate(path);
+
+    // Append new indices to result.indices buffer
+    result.indices.resize(result.indices.size() + size_t(triangles.indices.size()));
+    memcpy(&result.indices[prevNumIndices], triangles.indices.data(), size_t(triangles.indices.size()) * sizeof(IndexType));
+    for (size_t i = prevNumIndices, m = result.indices.size(); i < m; ++i)
+        result.indices[i] += IndexType(result.vertices.size());
+
+    // Append new triangles to result.vertices
+    result.vertices.reserve(size_t(triangles.vertices.size()) / 2);
+    for (qsizetype i = 0, m = triangles.vertices.size(); i < m; i += 2)
+        result.vertices.push_back(QVector3D(triangles.vertices[i] / font.pointSizeF(), triangles.vertices[i + 1] / font.pointSizeF(), 0.0f));
+
+    return result;
+}
+}  // namespace
+}  // namespace Qt3DExtras
 //  -----------------------------------------------------------------------
 
 //  A Qt3DExtras::QExtrudedTextGeometryPrivate that Python can take functions over in. Every Qt3DExtras::QExtrudedTextGeometryPrivate

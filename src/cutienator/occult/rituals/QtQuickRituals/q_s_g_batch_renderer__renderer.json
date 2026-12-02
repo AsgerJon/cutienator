@@ -190,6 +190,7 @@
     "ritual_take_QSGBatchRenderer_Renderer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGBatchRenderer_Renderer": ["address"],
     "ritual_own_ZN16QSGBatchRenderer8Renderer11nodeChangedEP7QSGNode6QFlagsINS1_13DirtyStateBitEE": [
       "nothing", "address", "address", "int"
     ],

@@ -69,6 +69,7 @@
       "nothing", "address", "int", "address"
     ],
     "ritual_take_QQmlTableModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlTableModel": ["address"],
     "ritual_own_ZNK14QQmlTableModel5indexEiiRK11QModelIndex": [
       "address", "address", "int", "int", "address"
     ],

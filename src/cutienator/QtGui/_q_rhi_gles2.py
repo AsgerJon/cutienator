@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QGles2Buffer, QGles2Texture, QRhi, QRhiBuffer
 from . import QRhiCommandBuffer, QRhiImplementation, QRhiPassResourceTracker
 from . import QRhiRenderBuffer, QRhiSampler, QRhiTexture
@@ -115,7 +115,7 @@ class QRhiGles2(QRhiImplementation):
   'sanityCheckVertexFragmentInterface', 'isProgramBinaryDiskCacheEnabled',
   'trySaveToPipelineCache'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QRhiGles2 that Python can read are attributes, 33 in all: 'rhiFlags',
+  QRhiGles2 that Python can read are attributes, 34 in all: 'rhiFlags',
   'ctx', 'importedContext', 'requestedFormat', 'fallbackSurface',
   'maybeShareContext', 'needsMakeCurrentDueToSwap', 'f', 'glPolygonMode',
   'glTexImage1D', 'glTexStorage1D', 'glTexSubImage1D', 'glCopyTexSubImage1D',
@@ -126,8 +126,9 @@ class QRhiGles2(QRhiImplementation):
   'glFramebufferTextureMultisampleMultiviewOVR',
   'glRenderbufferStorageMultisampleEXT', 'glMultiDrawArraysIndirect',
   'glMultiDrawElementsIndirect', 'vao', 'currentSwapChain',
-  'supportedSampleCountList', 'nativeHandlesStruct', 'driverInfoStruct',
-  'contextLost', 'frameNo', 'releaseQueue'; see the section 'NAMESPACE'.
+  'supportedCompressedFormats', 'supportedSampleCountList',
+  'nativeHandlesStruct', 'driverInfoStruct', 'contextLost', 'frameNo',
+  'releaseQueue'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -3307,8 +3308,8 @@ class QRhiGles2(QRhiImplementation):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRhiGles2'
 
-  #  A C++ QRhiGles2 Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QRhiGles2 Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRhiGles2'
 
@@ -3349,6 +3350,7 @@ class QRhiGles2(QRhiImplementation):
   glMultiDrawElementsIndirect = Field()
   vao = Field()
   currentSwapChain = Field()
+  supportedCompressedFormats = Field()
   supportedSampleCountList = Field()
   nativeHandlesStruct = Field()
   driverInfoStruct = Field()
@@ -3648,6 +3650,21 @@ class QRhiGles2(QRhiImplementation):
     from . import QGles2SwapChain
     return QGles2SwapChain._cuteAt(address)
 
+  @supportedCompressedFormats.GET
+  def _getSupportedCompressedFormats(self) -> QSet[int]:
+    """
+    Reads Qt's data member 'QSet<GLint>
+    QRhiGles2::supportedCompressedFormats' in place: what it gives stands for
+    the member itself, and a change made through it changes this QRhiGles2.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<GLint>
+    #      QRhiGles2::supportedCompressedFormats
+    address = self.uglySide.call(
+        'ritual_get_9QRhiGles226supportedCompressedFormats',
+    )
+    return QSet[int]._cuteInside(address, self)
+
   @supportedSampleCountList.GET
   def _getSupportedSampleCountList(self) -> QList[int]:
     """
@@ -3734,9 +3751,10 @@ class QRhiGles2(QRhiImplementation):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<int> QRhiGles2::supportedSampleCounts() const
-    address = self.uglySide.call(
-        'ritual_ZNK9QRhiGles221supportedSampleCountsEv',
-    )
+    ritual = 'ritual_ZNK9QRhiGles221supportedSampleCountsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK9QRhiGles221supportedSampleCountsEv'
+    address = self.uglySide.call(ritual)
     return QList[int]._cuteOwning(address)
 
   @overload(int)
@@ -3761,9 +3779,10 @@ class QRhiGles2(QRhiImplementation):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSize> QRhiGles2::supportedShadingRates(int sampleCount) const
-    address = self.uglySide.call(
-        'ritual_ZNK9QRhiGles221supportedShadingRatesEi', sampleCount,
-    )
+    ritual = 'ritual_ZNK9QRhiGles221supportedShadingRatesEi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK9QRhiGles221supportedShadingRatesEi'
+    address = self.uglySide.call(ritual, sampleCount)
     from ..QtCore import QSize
     return QList[QSize]._cuteOwning(address)
 
@@ -4187,6 +4206,24 @@ class QRhiGles2(QRhiImplementation):
     #  writes the data member QGles2SwapChain * QRhiGles2::currentSwapChain
     self.uglySide.call(
         'ritual_set_9QRhiGles216currentSwapChain', self._addressOf(value),
+    )
+
+  @supportedCompressedFormats.SET
+  def _setSupportedCompressedFormats(self, value: QSet[int]) -> None:
+    """
+    Writes Qt's data member 'QSet<GLint>
+    QRhiGles2::supportedCompressedFormats'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[int](value)
+    if not isinstance(value, QSet[int]):
+      raise TypeException('supportedCompressedFormats', value, QSet[int])
+    #  writes the data member QSet<GLint>
+    #      QRhiGles2::supportedCompressedFormats
+    self.uglySide.call(
+        'ritual_set_9QRhiGles226supportedCompressedFormats',
+        self._valueOf(value),
     )
 
   @supportedSampleCountList.SET

@@ -87,6 +87,7 @@
       "nothing", "address", "address", "int", "address", "address"
     ],
     "ritual_take_ChartDataSet": ["bool", "address", "chars", "address"],
+    "ritual_method_list_ChartDataSet": ["address"],
     "ritual_get_12ChartDataSet12m_seriesList": ["address", "address"],
     "ritual_set_12ChartDataSet12m_seriesList": [
       "nothing", "address", "address"

@@ -24,6 +24,7 @@
     ],
     "ritual_ZN13QMagnetometer6d_funcEv": ["address", "address"],
     "ritual_ZNK13QMagnetometer6d_funcEv": ["address", "address"],
-    "ritual_take_QMagnetometer": ["bool", "address", "chars", "address"]
+    "ritual_take_QMagnetometer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QMagnetometer": ["address"]
   }
 }

@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QRhi, QRhiBuffer, QRhiCommandBuffer, QRhiImplementation
 from . import QRhiPassResourceTracker, QRhiRenderBuffer, QRhiSampler
 from . import QRhiTexture, QRhiTextureRenderTarget
@@ -112,7 +112,7 @@ class QRhiVulkan(QRhiImplementation):
   'elapsedSecondsFromTimestamp', 'printDeviceLossErrorInfo'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QRhiVulkan that Python can read are
-  attributes, 42 in all: 'inst', 'maybeWindow', 'requestedDeviceExtensions',
+  attributes, 43 in all: 'inst', 'maybeWindow', 'requestedDeviceExtensions',
   'importedDevice', 'physDev', 'dev', 'gfxQueueFamilyIdx', 'gfxQueueIdx',
   'gfxQueue', 'timestampValidBits', 'importedAllocator', 'allocator', 'f',
   'df', 'rhiFlags', 'ubufAlign', 'texbufAlign', 'deviceLost',
@@ -126,7 +126,7 @@ class QRhiVulkan(QRhiImplementation):
   'vkGetPhysicalDeviceSurfacePresentModesKHR', 'vkCreateRenderPass2KHR',
   'vkGetDeviceFaultInfoEXT', 'pipelineCache', 'timestampQueryPool',
   'timestampQueryPoolMap', 'clipCorrectMatrix', 'currentSwapChain',
-  'nativeHandlesStruct', 'driverInfoStruct', 'releaseQueue',
+  'swapchains', 'nativeHandlesStruct', 'driverInfoStruct', 'releaseQueue',
   'vkCmdSetFragmentShadingRateKHR'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -1648,8 +1648,8 @@ class QRhiVulkan(QRhiImplementation):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRhiVulkan'
 
-  #  A C++ QRhiVulkan Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QRhiVulkan Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRhiVulkan'
 
@@ -1705,6 +1705,7 @@ class QRhiVulkan(QRhiImplementation):
   timestampQueryPoolMap = Field()
   clipCorrectMatrix = Field()
   currentSwapChain = Field()
+  swapchains = Field()
   nativeHandlesStruct = Field()
   driverInfoStruct = Field()
   releaseQueue = Field()
@@ -2106,6 +2107,19 @@ class QRhiVulkan(QRhiImplementation):
     address = self.uglySide.call('ritual_get_10QRhiVulkan16currentSwapChain')
     from . import QVkSwapChain
     return QVkSwapChain._cuteAt(address)
+
+  @swapchains.GET
+  def _getSwapchains(self) -> QSet[QVkSwapChain]:
+    """
+    Reads Qt's data member 'QSet<QVkSwapChain *> QRhiVulkan::swapchains' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRhiVulkan. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSet<QVkSwapChain *> QRhiVulkan::swapchains
+    address = self.uglySide.call('ritual_get_10QRhiVulkan10swapchains')
+    from . import QVkSwapChain
+    return QSet[QVkSwapChain]._cuteInside(address, self)
 
   @nativeHandlesStruct.GET
   def _getNativeHandlesStruct(self) -> QRhiVulkanNativeHandles:
@@ -2633,6 +2647,22 @@ class QRhiVulkan(QRhiImplementation):
     #  writes the data member QVkSwapChain * QRhiVulkan::currentSwapChain
     self.uglySide.call(
         'ritual_set_10QRhiVulkan16currentSwapChain', self._addressOf(value),
+    )
+
+  @swapchains.SET
+  def _setSwapchains(self, value: QSet[QVkSwapChain]) -> None:
+    """
+    Writes Qt's data member 'QSet<QVkSwapChain *> QRhiVulkan::swapchains'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVkSwapChain
+    if isinstance(value, (list, tuple)):
+      value = QSet[QVkSwapChain](value)
+    if not isinstance(value, QSet[QVkSwapChain]):
+      raise TypeException('swapchains', value, QSet[QVkSwapChain])
+    #  writes the data member QSet<QVkSwapChain *> QRhiVulkan::swapchains
+    self.uglySide.call(
+        'ritual_set_10QRhiVulkan10swapchains', self._valueOf(value),
     )
 
   @nativeHandlesStruct.SET

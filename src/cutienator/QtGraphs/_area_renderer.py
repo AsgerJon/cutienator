@@ -80,8 +80,8 @@ class AreaRenderer(QQuickItem):
     class has no rituals of that list, so its cute class makes no kind of
     list of it.
   - Qt's 'void AreaRenderer::afterUpdate(QList<QAbstractSeries *>
-    &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
-    class yet.
+    &cleanupSeries)': names a list of 'QAbstractSeries', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
   - Qt's 'reads the data member PaintSnapshot
     AreaRenderer::m_areaPaintSnapshot': a list of
     'AreaRenderer::AreaPaintData', whose class has no rituals of that list,
@@ -1080,8 +1080,8 @@ class AreaRenderer(QQuickItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'AreaRenderer'
 
-  #  A C++ AreaRenderer Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ AreaRenderer Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_AreaRenderer'
 
@@ -1578,14 +1578,15 @@ class AreaRenderer(QQuickItem):
   def afterUpdate(*__, **_) -> Never:
     """
     Qt's 'void AreaRenderer::afterUpdate(QList<QAbstractSeries *>
-    &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
-    class yet.
+    &cleanupSeries)': names a list of 'QAbstractSeries', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
     """
     raise NotImplementedError(
         "'AreaRenderer.afterUpdate' has no cute function yet. Qt's 'void "
         "AreaRenderer::afterUpdate(QList<QAbstractSeries *> "
-        "&cleanupSeries)': names 'QList<QAbstractSeries *>', which has no "
-        "cute class yet.")
+        "&cleanupSeries)': names a list of 'QAbstractSeries', whose class "
+        "has no rituals of that list, so its cute class makes no kind of "
+        "list of it.")
 
   @staticmethod
   def handleHoverMove(*__, **_) -> Never:

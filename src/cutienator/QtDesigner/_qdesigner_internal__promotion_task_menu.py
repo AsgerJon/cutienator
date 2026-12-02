@@ -28,12 +28,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+  from ..QtGui import QAction
   from ..QtWidgets import QMenu, QWidget
   from . import QDesignerFormEditorInterface, QDesignerFormWindowInterface
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAction = WAIT['QAction']
   QDesignerFormEditorInterface = WAIT['QDesignerFormEditorInterface']
   QDesignerFormWindowInterface = WAIT['QDesignerFormWindowInterface']
   QMenu = WAIT['QMenu']
@@ -78,14 +80,6 @@ class PromotionTaskMenu(QObject):
   - Qt's 'int
     qdesigner_internal::PromotionTaskMenu::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void qdesigner_internal::PromotionTaskMenu::addActions(
-    QDesignerFormWindowInterface *fw, unsigned int flags, ActionList
-    &actionList)': names 'qdesigner_internal::PromotionTaskMenu::ActionList',
-    which has no cute class yet.
-  - Qt's 'void qdesigner_internal::PromotionTaskMenu::addActions(unsigned int
-    flags, ActionList &actionList)': names
-    'qdesigner_internal::PromotionTaskMenu::ActionList', which has no cute
-    class yet.
   - Qt's 'PromotionSelectionList
     qdesigner_internal::PromotionTaskMenu::promotionSelectionList(
     QDesignerFormWindowInterface *formWindow) const': gives a type Python has
@@ -755,6 +749,91 @@ class PromotionTaskMenu(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QDesignerFormWindowInterface, int, QList[QAction])
+  @overload(NoneType, int, QList[QAction])
+  def addActions(
+      self,
+      fw: Optional[QDesignerFormWindowInterface],
+      flags: int,
+      actionList: QList[QAction],
+  ) -> QList[QAction]:
+    """
+    Calls Qt's 'void qdesigner_internal::PromotionTaskMenu::addActions(
+    QDesignerFormWindowInterface *fw, unsigned int flags, ActionList
+    &actionList)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-promotiontaskmenu.html
+
+    Parameters
+    ----------
+
+    fw : Optional[QDesignerFormWindowInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    flags : int
+      Passed on as it is.
+
+    actionList : QList[QAction]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[QAction]
+      What Qt left in 'actionList', in that order.
+    """
+    #  void qdesigner_internal::PromotionTaskMenu::addActions(
+    #      QDesignerFormWindowInterface *fw, unsigned int flags, ActionList
+    #      &actionList)
+    self.uglySide.call(
+        'ritual_ZN18qdesigner_internal17PromotionTaskMenu10addActionsEP28QD'
+        'esignerFormWindowInterfacejR5QListIP7QActionE',
+        self._addressOf(fw), flags, self._valueOf(actionList),
+    )
+    return actionList
+
+  @overload(int, QList[QAction])
+  def addActions(
+      self,
+      flags: int,
+      actionList: QList[QAction],
+  ) -> QList[QAction]:
+    """
+    Calls Qt's 'void
+    qdesigner_internal::PromotionTaskMenu::addActions(unsigned int flags,
+    ActionList &actionList)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-promotiontaskmenu.html
+
+    Parameters
+    ----------
+
+    flags : int
+      Passed on as it is.
+
+    actionList : QList[QAction]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[QAction]
+      What Qt left in 'actionList', in that order.
+    """
+    #  void qdesigner_internal::PromotionTaskMenu::addActions(unsigned int
+    #      flags, ActionList &actionList)
+    self.uglySide.call(
+        'ritual_ZN18qdesigner_internal17PromotionTaskMenu10addActionsEjR5QL'
+        'istIP7QActionE',
+        flags, self._valueOf(actionList),
+    )
+    return actionList
 
   @overload(QDesignerFormWindowInterface, int, QMenu)
   @overload(QDesignerFormWindowInterface, int, NoneType)

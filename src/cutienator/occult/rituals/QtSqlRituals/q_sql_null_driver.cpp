@@ -37,43 +37,45 @@ typedef bool (*CuteQSqlNullDriverCall7)(const void *, int *);
 typedef bool (*CuteQSqlNullDriverCall8)(const void *, int *);
 typedef bool (*CuteQSqlNullDriverCall9)(const void *, int *);
 typedef bool (*CuteQSqlNullDriverCall10)(const void *, int *);
-typedef const QSqlIndex * (*CuteQSqlNullDriverCall11)(const void *, const QString *, int *);
-typedef const QSqlRecord * (*CuteQSqlNullDriverCall12)(const void *, const QString *, int *);
-typedef QString * (*CuteQSqlNullDriverCall13)(const void *, const QSqlField *, bool, int *);
-typedef QString * (*CuteQSqlNullDriverCall14)(const void *, const QString *, int, int *);
-typedef QString * (*CuteQSqlNullDriverCall15)(const void *, int, const QString *, const QSqlRecord *, bool, int *);
-typedef const QVariant * (*CuteQSqlNullDriverCall16)(const void *, int *);
-typedef bool (*CuteQSqlNullDriverCall17)(const void *, const QString *, int *);
+typedef const QList<QString> * (*CuteQSqlNullDriverCall11)(const void *, int, int *);
+typedef const QSqlIndex * (*CuteQSqlNullDriverCall12)(const void *, const QString *, int *);
+typedef const QSqlRecord * (*CuteQSqlNullDriverCall13)(const void *, const QString *, int *);
+typedef QString * (*CuteQSqlNullDriverCall14)(const void *, const QSqlField *, bool, int *);
+typedef QString * (*CuteQSqlNullDriverCall15)(const void *, const QString *, int, int *);
+typedef QString * (*CuteQSqlNullDriverCall16)(const void *, int, const QString *, const QSqlRecord *, bool, int *);
+typedef const QVariant * (*CuteQSqlNullDriverCall17)(const void *, int *);
 typedef bool (*CuteQSqlNullDriverCall18)(const void *, const QString *, int *);
-typedef bool (*CuteQSqlNullDriverCall19)(const void *, const QString *, int, int *);
-typedef QString * (*CuteQSqlNullDriverCall20)(const void *, const QString *, int, int *);
-typedef int (*CuteQSqlNullDriverCall21)(const void *, int, int *);
-typedef bool (*CuteQSqlNullDriverCall22)(const void *, int *);
+typedef bool (*CuteQSqlNullDriverCall19)(const void *, const QString *, int *);
+typedef const QList<QString> * (*CuteQSqlNullDriverCall20)(const void *, int *);
+typedef bool (*CuteQSqlNullDriverCall21)(const void *, const QString *, int, int *);
+typedef QString * (*CuteQSqlNullDriverCall22)(const void *, const QString *, int, int *);
+typedef int (*CuteQSqlNullDriverCall23)(const void *, int, int *);
+typedef bool (*CuteQSqlNullDriverCall24)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSqlNullDriverCall23)(const void *, QEvent *, int *);
+typedef bool (*CuteQSqlNullDriverCall25)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSqlNullDriverCall24)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQSqlNullDriverCall26)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSqlNullDriverCall25)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQSqlNullDriverCall27)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSqlNullDriverCall26)(const void *, QChildEvent *, int *);
+typedef void (*CuteQSqlNullDriverCall28)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSqlNullDriverCall27)(const void *, QEvent *, int *);
+typedef void (*CuteQSqlNullDriverCall29)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSqlNullDriverCall28)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQSqlNullDriverCall30)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSqlNullDriverCall29)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQSqlNullDriverCall31)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQSqlNullDriver : public QSqlNullDriver {
 public:
   using QSqlNullDriver::QSqlNullDriver;
-  void *taken[30] = {};
+  void *taken[32] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK10QSqlDriver10hasFeatureENS_13DriverFeatureE")) {
@@ -120,93 +122,101 @@ public:
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QSqlDriver12primaryIndexERK7QString")) {
+    if (!std::strcmp(key, "_ZNK10QSqlDriver6tablesEN4QSql9TableTypeE")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QSqlDriver6recordERK7QString")) {
+    if (!std::strcmp(key, "_ZNK10QSqlDriver12primaryIndexERK7QString")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QSqlDriver11formatValueERK9QSqlFieldb")) {
+    if (!std::strcmp(key, "_ZNK10QSqlDriver6recordERK7QString")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QSqlDriver16escapeIdentifierERK7QStringNS_14IdentifierTypeE")) {
+    if (!std::strcmp(key, "_ZNK10QSqlDriver11formatValueERK9QSqlFieldb")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QSqlDriver12sqlStatementENS_13StatementTypeERK7QStringRK10QSqlRecordb")) {
+    if (!std::strcmp(key, "_ZNK10QSqlDriver16escapeIdentifierERK7QStringNS_14IdentifierTypeE")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QSqlDriver6handleEv")) {
+    if (!std::strcmp(key, "_ZNK10QSqlDriver12sqlStatementENS_13StatementTypeERK7QStringRK10QSqlRecordb")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QSqlDriver23subscribeToNotificationERK7QString")) {
+    if (!std::strcmp(key, "_ZNK10QSqlDriver6handleEv")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QSqlDriver27unsubscribeFromNotificationERK7QString")) {
+    if (!std::strcmp(key, "_ZN10QSqlDriver23subscribeToNotificationERK7QString")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QSqlDriver19isIdentifierEscapedERK7QStringNS_14IdentifierTypeE")) {
+    if (!std::strcmp(key, "_ZN10QSqlDriver27unsubscribeFromNotificationERK7QString")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QSqlDriver15stripDelimitersERK7QStringNS_14IdentifierTypeE")) {
+    if (!std::strcmp(key, "_ZNK10QSqlDriver25subscribedToNotificationsEv")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QSqlDriver23maximumIdentifierLengthENS_14IdentifierTypeE")) {
+    if (!std::strcmp(key, "_ZNK10QSqlDriver19isIdentifierEscapedERK7QStringNS_14IdentifierTypeE")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QSqlDriver11cancelQueryEv")) {
+    if (!std::strcmp(key, "_ZNK10QSqlDriver15stripDelimitersERK7QStringNS_14IdentifierTypeE")) {
       taken[22] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK10QSqlDriver23maximumIdentifierLengthENS_14IdentifierTypeE")) {
+      taken[23] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN10QSqlDriver11cancelQueryEv")) {
+      taken[24] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[23] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[24] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[25] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[26] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[27] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[28] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[29] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[30] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[31] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -216,10 +226,10 @@ public:
   //  bool QSqlNullDriver::hasFeature(DriverFeature a0) const
   bool hasFeature(QSqlDriver::DriverFeature a0) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall0 call = reinterpret_cast<CuteQSqlNullDriverCall0>(taken[0]);
-      bool given = call(this, static_cast<int>(a0), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall0 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlNullDriver::hasFeature(a0);
   }
@@ -234,10 +244,10 @@ public:
       int a4,
       const QString &a5) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall1 call = reinterpret_cast<CuteQSqlNullDriverCall1>(taken[1]);
-      bool given = call(this, &a0, &a1, &a2, &a3, a4, &a5, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall1 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &a0, &a1, &a2, &a3, a4, &a5, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlNullDriver::open(a0, a1, a2, a3, a4, a5);
   }
@@ -245,10 +255,10 @@ public:
   //  void QSqlNullDriver::close()
   void close() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall2 call = reinterpret_cast<CuteQSqlNullDriverCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall2 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSqlNullDriver::close();
   }
@@ -256,10 +266,10 @@ public:
   //  QSqlResult *QSqlNullDriver::createResult() const
   QSqlResult *createResult() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall3 call = reinterpret_cast<CuteQSqlNullDriverCall3>(taken[3]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSqlResult *>(given);
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall3 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSqlResult *>(cuteGiven);
     }
     return QSqlNullDriver::createResult();
   }
@@ -267,10 +277,10 @@ public:
   //  void QSqlNullDriver::setOpen(bool a0)
   void setOpen(bool a0) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall4 call = reinterpret_cast<CuteQSqlNullDriverCall4>(taken[4]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall4 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall4>(taken[4]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSqlNullDriver::setOpen(a0);
   }
@@ -278,10 +288,10 @@ public:
   //  void QSqlNullDriver::setOpenError(bool a0)
   void setOpenError(bool a0) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall5 call = reinterpret_cast<CuteQSqlNullDriverCall5>(taken[5]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall5 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall5>(taken[5]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSqlNullDriver::setOpenError(a0);
   }
@@ -289,10 +299,10 @@ public:
   //  void QSqlNullDriver::setLastError(const QSqlError &a0)
   void setLastError(const QSqlError &a0) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall6 call = reinterpret_cast<CuteQSqlNullDriverCall6>(taken[6]);
-      call(this, &a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall6 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall6>(taken[6]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSqlNullDriver::setLastError(a0);
   }
@@ -300,10 +310,10 @@ public:
   //  bool QSqlDriver::isOpen() const
   bool isOpen() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall7 call = reinterpret_cast<CuteQSqlNullDriverCall7>(taken[7]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall7 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlDriver::isOpen();
   }
@@ -311,10 +321,10 @@ public:
   //  bool QSqlDriver::beginTransaction()
   bool beginTransaction() override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall8 call = reinterpret_cast<CuteQSqlNullDriverCall8>(taken[8]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall8 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlDriver::beginTransaction();
   }
@@ -322,10 +332,10 @@ public:
   //  bool QSqlDriver::commitTransaction()
   bool commitTransaction() override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall9 call = reinterpret_cast<CuteQSqlNullDriverCall9>(taken[9]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall9 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlDriver::commitTransaction();
   }
@@ -333,32 +343,43 @@ public:
   //  bool QSqlDriver::rollbackTransaction()
   bool rollbackTransaction() override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall10 call = reinterpret_cast<CuteQSqlNullDriverCall10>(taken[10]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall10 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlDriver::rollbackTransaction();
   }
 
+  //  QStringList QSqlDriver::tables(QSql::TableType tableType) const
+  QStringList tables(QSql::TableType tableType) const override {
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall11 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall11>(taken[11]);
+      const QList<QString> * cuteGiven = cuteCall(this, static_cast<int>(tableType), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QSqlDriver::tables(tableType);
+  }
+
   //  QSqlIndex QSqlDriver::primaryIndex(const QString &tableName) const
   QSqlIndex primaryIndex(const QString &tableName) const override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall11 call = reinterpret_cast<CuteQSqlNullDriverCall11>(taken[11]);
-      const QSqlIndex * given = call(this, &tableName, &handled);
-      if (handled && given) return *given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall12 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall12>(taken[12]);
+      const QSqlIndex * cuteGiven = cuteCall(this, &tableName, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSqlDriver::primaryIndex(tableName);
   }
 
   //  QSqlRecord QSqlDriver::record(const QString &tableName) const
   QSqlRecord record(const QString &tableName) const override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall12 call = reinterpret_cast<CuteQSqlNullDriverCall12>(taken[12]);
-      const QSqlRecord * given = call(this, &tableName, &handled);
-      if (handled && given) return *given;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall13 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall13>(taken[13]);
+      const QSqlRecord * cuteGiven = cuteCall(this, &tableName, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSqlDriver::record(tableName);
   }
@@ -368,14 +389,14 @@ public:
   QString formatValue(
       const QSqlField &field,
       bool trimStrings) const override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall13 call = reinterpret_cast<CuteQSqlNullDriverCall13>(taken[13]);
-      QString * given = call(this, &field, trimStrings, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall14 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall14>(taken[14]);
+      QString * cuteGiven = cuteCall(this, &field, trimStrings, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QSqlDriver::formatValue(field, trimStrings);
@@ -386,14 +407,14 @@ public:
   QString escapeIdentifier(
       const QString &identifier,
       QSqlDriver::IdentifierType type) const override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall14 call = reinterpret_cast<CuteQSqlNullDriverCall14>(taken[14]);
-      QString * given = call(this, &identifier, static_cast<int>(type), &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall15 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall15>(taken[15]);
+      QString * cuteGiven = cuteCall(this, &identifier, static_cast<int>(type), &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QSqlDriver::escapeIdentifier(identifier, type);
@@ -406,14 +427,14 @@ public:
       const QString &tableName,
       const QSqlRecord &rec,
       bool preparedStatement) const override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall15 call = reinterpret_cast<CuteQSqlNullDriverCall15>(taken[15]);
-      QString * given = call(this, static_cast<int>(type), &tableName, &rec, preparedStatement, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall16 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall16>(taken[16]);
+      QString * cuteGiven = cuteCall(this, static_cast<int>(type), &tableName, &rec, preparedStatement, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QSqlDriver::sqlStatement(type, tableName, rec, preparedStatement);
@@ -421,35 +442,46 @@ public:
 
   //  QVariant QSqlDriver::handle() const
   QVariant handle() const override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall16 call = reinterpret_cast<CuteQSqlNullDriverCall16>(taken[16]);
-      const QVariant * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall17 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall17>(taken[17]);
+      const QVariant * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSqlDriver::handle();
   }
 
   //  bool QSqlDriver::subscribeToNotification(const QString &name)
   bool subscribeToNotification(const QString &name) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall17 call = reinterpret_cast<CuteQSqlNullDriverCall17>(taken[17]);
-      bool given = call(this, &name, &handled);
-      if (handled) return given;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall18 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlDriver::subscribeToNotification(name);
   }
 
   //  bool QSqlDriver::unsubscribeFromNotification(const QString &name)
   bool unsubscribeFromNotification(const QString &name) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall18 call = reinterpret_cast<CuteQSqlNullDriverCall18>(taken[18]);
-      bool given = call(this, &name, &handled);
-      if (handled) return given;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall19 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall19>(taken[19]);
+      bool cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlDriver::unsubscribeFromNotification(name);
+  }
+
+  //  QStringList QSqlDriver::subscribedToNotifications() const
+  QStringList subscribedToNotifications() const override {
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall20 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall20>(taken[20]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QSqlDriver::subscribedToNotifications();
   }
 
   //  bool QSqlDriver::isIdentifierEscaped(const QString &identifier,
@@ -457,11 +489,11 @@ public:
   bool isIdentifierEscaped(
       const QString &identifier,
       QSqlDriver::IdentifierType type) const override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall19 call = reinterpret_cast<CuteQSqlNullDriverCall19>(taken[19]);
-      bool given = call(this, &identifier, static_cast<int>(type), &handled);
-      if (handled) return given;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall21 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall21>(taken[21]);
+      bool cuteGiven = cuteCall(this, &identifier, static_cast<int>(type), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlDriver::isIdentifierEscaped(identifier, type);
   }
@@ -471,14 +503,14 @@ public:
   QString stripDelimiters(
       const QString &identifier,
       QSqlDriver::IdentifierType type) const override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall20 call = reinterpret_cast<CuteQSqlNullDriverCall20>(taken[20]);
-      QString * given = call(this, &identifier, static_cast<int>(type), &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall22 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall22>(taken[22]);
+      QString * cuteGiven = cuteCall(this, &identifier, static_cast<int>(type), &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QSqlDriver::stripDelimiters(identifier, type);
@@ -487,22 +519,22 @@ public:
   //  int QSqlDriver::maximumIdentifierLength(IdentifierType type) const
   int maximumIdentifierLength(
       QSqlDriver::IdentifierType type) const override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall21 call = reinterpret_cast<CuteQSqlNullDriverCall21>(taken[21]);
-      int given = call(this, static_cast<int>(type), &handled);
-      if (handled) return given;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall23 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall23>(taken[23]);
+      int cuteGiven = cuteCall(this, static_cast<int>(type), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlDriver::maximumIdentifierLength(type);
   }
 
   //  bool QSqlDriver::cancelQuery()
   bool cancelQuery() override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall22 call = reinterpret_cast<CuteQSqlNullDriverCall22>(taken[22]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall24 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall24>(taken[24]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSqlDriver::cancelQuery();
   }
@@ -510,11 +542,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall23 call = reinterpret_cast<CuteQSqlNullDriverCall23>(taken[23]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall25 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall25>(taken[25]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -523,11 +555,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall24 call = reinterpret_cast<CuteQSqlNullDriverCall24>(taken[24]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall26 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall26>(taken[26]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -536,11 +568,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall25 call = reinterpret_cast<CuteQSqlNullDriverCall25>(taken[25]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall27 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall27>(taken[27]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -549,11 +581,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall26 call = reinterpret_cast<CuteQSqlNullDriverCall26>(taken[26]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall28 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall28>(taken[28]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -562,11 +594,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall27 call = reinterpret_cast<CuteQSqlNullDriverCall27>(taken[27]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall29 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall29>(taken[29]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -575,11 +607,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall28 call = reinterpret_cast<CuteQSqlNullDriverCall28>(taken[28]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall30 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall30>(taken[30]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -588,15 +620,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQSqlNullDriverCall29 call = reinterpret_cast<CuteQSqlNullDriverCall29>(taken[29]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQSqlNullDriverCall31 cuteCall = reinterpret_cast<CuteQSqlNullDriverCall31>(taken[31]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QSqlNullDriver::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QSqlNullDriver::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  QSqlNullDriver::QSqlNullDriver()
@@ -670,6 +745,13 @@ bool ritual_take_QSqlNullDriver(
     const char *key,
     void *call) {
   return static_cast<CuteQSqlNullDriver *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QSqlNullDriver, for the extra method lists
+//      of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QSqlNullDriver() {
+  return &QSqlNullDriver::staticMetaObject;
 }
 
 //  bool QSqlNullDriver::hasFeature(DriverFeature a0) const

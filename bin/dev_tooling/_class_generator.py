@@ -1201,9 +1201,9 @@ class ClassGenerator:
         note('top', 'CuteFlags')
       else:
         note('top', 'CuteNum', 'Kee')
-    if self.getRitualGenerator().getOwnListKinds():
-      #  The end of the file makes the list of the class.
-      note('lists', 'QList')
+    for listed in self.getRitualGenerator().getOwnListKinds():
+      #  The end of the file makes the list or set of the class.
+      note('lists', listed.get('container', 'QList'))
     for mapped in self.getRitualGenerator().getOwnMapKinds():
       #  And the maps that have the class for their values.
       note('lists', mapped['pattern'])
@@ -1254,18 +1254,23 @@ class ClassGenerator:
       'lateName': the class to wait for, and 'className': the class
       the list holds.
     """
+    #  A set of Qt is named as a list is, with 'QSet' for 'QList':
+    #  'QSet[QUrl]'; see 'QSet' of QtCore.
+    container = listed.get('container', 'QList')
     if listed['crossing'] == 'text':
-      self._note('lists', 'QStringList')
+      entry = 'QStringList' if container == 'QList' else 'QSet[str]'
+      self._note('lists', entry.partition('[')[0])
       return dict(
-          entry='QStringList', name='QStringList', holder='QStringList',
+          entry=entry, name=entry, holder=entry,
           late=False, lateName='', bring='', hint='', className='QString',
       )
     holds = listed['holds']
     if listed['crossing'] == 'number':
       #  Qt's 'int' and 'qreal' are Python's 'int' and 'float'; every
       #  other number is named as Qt writes it.
-      self._note('lists', 'QList')
+      self._note('lists', container)
       entry = NUMBER_LISTS.get(holds, "QList['%s']" % holds)
+      entry = '%s%s' % (container, entry[len('QList'):])
       return dict(
           entry=entry, name=entry, holder=entry, late=False, lateName='',
           bring='', hint='', className=holds,
@@ -1285,15 +1290,16 @@ class ClassGenerator:
         return ' '.join((infoSpec % holds).split())
       if found['owner']:
         self._note('classes', found['owner'])
-      self._note('lists', 'QList')
+      self._note('lists', container)
       maker = found['entry']
       if found.get('own'):
         #  An enum of this class is bound in the body of the class alone,
         #  so a function reaches it through the class.
         maker = '%s.%s' % (self.getLocalName(), maker)
       return dict(
-          entry='QList[%s]' % found['entry'],
-          name='QList[%s]' % found['shown'], holder='QList[%s]' % maker,
+          entry='%s[%s]' % (container, found['entry']),
+          name='%s[%s]' % (container, found['shown']),
+          holder='%s[%s]' % (container, maker),
           late=False, lateName='', bring='', hint='', className=holds,
       )
     found = self.getCuteName(holds).findClassEntry()
@@ -1305,7 +1311,7 @@ class ClassGenerator:
       infoSpec = """a list of '%s', whose class has no rituals of that
       list, so its cute class makes no kind of list of it"""
       return ' '.join((infoSpec % holds).split())
-    self._note('lists', 'QList')
+    self._note('lists', container)
     entry = found['entry']
     if entry == 'THIS':
       #  The list of the class being written is made after the class,
@@ -1313,10 +1319,69 @@ class ClassGenerator:
       self._note('top', 'WAIT')
       entry = "WAIT['%s']" % self.getWaitKeyOf(holds)
     return dict(
-        found, entry='QList[%s]' % entry, name='QList[%s]' % found['name'],
-        holder='QList[%s]' % found['holder'], lateName=found['entry'],
-        className=holds,
+        found, entry='%s[%s]' % (container, entry),
+        name='%s[%s]' % (container, found['name']),
+        holder='%s[%s]' % (container, found['holder']),
+        lateName=found['entry'], className=holds,
     )
+
+  def findHandedWhere(self, how: str, what: str) -> Optional[str]:
+    """
+    Says where Python finds the cute class of one thing Qt hands a
+    function Python took over, or takes back from it, as the table
+    '__virtual_functions__' writes it; see 'CuteName.findWhere'. A list
+    or set is written as its container and what it holds, joined by
+    '|': 'QList|QtCore:QUrl', 'QList|text' for 'QStringList',
+    'QSet|number:quint32'; 'CuteMixin._findListKind' reads it. None
+    where Python has no class for it.
+    """
+    if how == 'map':
+      return self._findMapWhere(what)
+    if how != 'list':
+      return self.getCuteName(what).findWhere(how)
+    listed = self.getRitualGenerator()._findListKind(what)
+    if listed is None:
+      return None
+    crossing, holds = listed['crossing'], listed['holds']
+    if crossing == 'text':
+      held = 'text'
+    elif crossing == 'number':
+      held = 'number:%s' % holds
+    else:
+      held = self.getCuteName(holds).findWhere(
+          'enum' if crossing == 'enum' else 'value')
+      if held is None:
+        return None
+      if crossing != 'enum' and not self._hasListRituals(holds, listed):
+        #  No ritual of the kind, so its cute class makes no such kind.
+        return None
+    return '%s|%s' % (listed['container'], held)
+
+  def _findMapWhere(self, mapType: str) -> Optional[str]:
+    """
+    Says where Python finds the cute class of one kind of map Qt hands
+    a function Python took over, as 'findHandedWhere' says it for a
+    list: the pattern, the keys and where the class of the values is,
+    joined by '|', as 'QMap|str|QtCore:QVariant'; 'CuteMixin.
+    _findMapKind' reads it. None where Python has no class for it.
+    """
+    mapped = self.getRitualGenerator()._findMapKind(mapType)
+    if mapped is None:
+      return None
+    holds = mapped['holds']
+    held = self.getCuteName(holds).findWhere('value')
+    if held is None:
+      return None
+    generator = self.getRitualGenerator(
+        None if holds == self.getClassName() else holds)
+    roles = {
+        plan['mapRole'] for plan in generator.getWritten()
+        if plan['kind'] == 'map' and plan['mapped']['tag'] == mapped['tag']}
+    if any(role not in roles for role in MAP_ROLES):
+      #  No ritual of the kind, so its cute class makes no such kind.
+      return None
+    key = 'str' if mapped['keyWord'] == 'text' else 'int'
+    return '%s|%s|%s' % (mapped['pattern'], key, held)
 
   def _hasListRituals(self, className: str, listed: Record) -> bool:
     """Says whether the class a list holds writes the rituals of that
@@ -1495,7 +1560,8 @@ class ClassGenerator:
     #  '__take_ritual__'. And the one that runs just the class's own
     #  function, where the ordinary ritual lets C++ look the function
     #  up in the object: it belongs to the function of that name.
-    apart = ('cast', 'take', 'own', 'list', 'map', 'drop', 'field')
+    apart = ('cast', 'take', 'own', 'list', 'map', 'drop', 'field',
+             'method list')
     written = self.getRitualGenerator().getWritten()
     start = len('ritual_own')
     owned = {
@@ -1846,13 +1912,15 @@ class ClassGenerator:
       elif parameter['kind'] == 'held':
         self._note('top', 'Rituals')
         changed += 1
+      elif parameter['kind'] == 'filled':
+        changed += 1
       if parameter['nullable']:
         self._note('typing', 'Optional')
       default = parameter['default']
       if default is not None and 'made' in default:
         self._note('typing', 'Optional')
       if static and parameter['kind'] in (
-          'address', 'value', 'chars', 'memory', 'optional'):
+          'address', 'value', 'chars', 'memory', 'optional', 'filled'):
         self._note('top', 'CuteMixin')
       if parameter.get('late'):
         #  A list waits for the class it holds.

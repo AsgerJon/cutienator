@@ -109,8 +109,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   ------------------
 
   1 of the 90 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -2321,8 +2321,8 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFontEngine'
 
-  #  A C++ QFontEngine Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QFontEngine Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QFontEngine'
 
@@ -2347,9 +2347,6 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       ),
       'handle': (
           'Qt::HANDLE QFontEngine::handle() const',
-      ),
-      'variableAxes': (
-          'QList<QFontVariableAxis> QFontEngine::variableAxes() const',
       ),
       'getPointInOutline': (
           'int QFontEngine::getPointInOutline(glyph_t, int, quint32, '
@@ -2634,6 +2631,11 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
            (
                ('double', 'number', ''),
            )),
+      ),
+      'variableAxes': (
+          ('_ZNK11QFontEngine12variableAxesEv',
+           ('address', 'list', 'QList|QtGui:QFontVariableAxis'),
+           ()),
       ),
       'glyphName': (
           ('_ZNK11QFontEngine9glyphNameEj',
@@ -3591,7 +3593,10 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QFontVariableAxis> QFontEngine::variableAxes() const
-    address = self.uglySide.call('ritual_ZNK11QFontEngine12variableAxesEv')
+    ritual = 'ritual_ZNK11QFontEngine12variableAxesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QFontEngine12variableAxesEv'
+    address = self.uglySide.call(ritual)
     from . import QFontVariableAxis
     return QList[QFontVariableAxis]._cuteOwning(address)
 
@@ -4104,14 +4109,14 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QFontEngine::QFontEngine(Type type)': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    cannot make one, and the Cute++ class does not fill in every function it
+    leaves open.
     """
     raise NotImplementedError(
         "'QFontEngine.__init__' has no cute function yet. Qt's "
         "'QFontEngine::QFontEngine(Type type)': the class is abstract, so "
-        "C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+        "C++ cannot make one, and the Cute++ class does not fill in every "
+        "function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

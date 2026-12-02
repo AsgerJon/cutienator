@@ -78,6 +78,7 @@
     "ritual_take_QAbstractItemModelReplica": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstractItemModelReplica": ["address"],
     "ritual_own_ZNK25QAbstractItemModelReplica9multiDataERK11QModelIndex18QModelRoleDataSpan": [
       "nothing", "address", "address", "address"
     ],
@@ -107,6 +108,9 @@
     ],
     "ritual_drop_QAbstractItemModelReplica__QList_int": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK25QAbstractItemModelReplica9roleNamesEv": [
+      "address", "address"
     ]
   }
 }

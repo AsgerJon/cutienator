@@ -26,6 +26,7 @@
     "ritual_ZNK17QGyroscopeReading1zEv": ["double", "address"],
     "ritual_ZN17QGyroscopeReading4setZEd": ["nothing", "address", "double"],
     "ritual_take_QGyroscopeReading": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGyroscopeReading": ["address"],
     "ritual_own_ZN17QGyroscopeReading14copyValuesFromEP14QSensorReading": [
       "nothing", "address", "address"
     ]

@@ -1,4 +1,4 @@
-"""CuteClassExpert writes the C++ class of ours through which Python can
+"""CuteClassExpert writes the Cute++ class through which Python can
 take functions of a class of Qt over."""
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -20,7 +20,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
 class CuteClassExpert(RitualExpert):
   """
-  Writes the C++ class of ours built on the class of Qt, as
+  Writes the Cute++ class built on the class of Qt, as
   'CuteQWidget', through which Python can take functions over: those C++
   looks up in the object, the class's own and inherited, that a class
   built on this one may replace and whose arguments can be handed to
@@ -28,7 +28,7 @@ class CuteClassExpert(RitualExpert):
   is of that C++ class, and each such function asks Python first, when
   Python has handed a function over for it.
 
-  With it come the rituals of the class of ours: the one handing a
+  With it come the rituals of the Cute++ class: the one handing a
   Python function over ('planTake'), and, for each function of its
   own, the one that runs just Qt's function ('planOwn').
   """
@@ -38,7 +38,7 @@ class CuteClassExpert(RitualExpert):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   #  Class Variables
-  #  The classes that get a C++ class of ours, through which Python can
+  #  The classes that get a Cute++ class, through which Python can
   #  take a function over, or None for every class that has such a
   #  function. It is set while the way is tried on a few classes.
   __cute_class_limit__ = None  # type: Optional[Tuple[str, ...]]
@@ -46,7 +46,7 @@ class CuteClassExpert(RitualExpert):
   #  workings, and are never taken over.
   __qt_own_virtuals__ = ('metaObject', 'qt_metacast', 'qt_metacall')
   #  What a class with no constructor taking nothing is made of where a
-  #  function of the C++ class of ours has nothing else to give; see
+  #  function of the Cute++ class has nothing else to give; see
   #  '_findMadeOfNothing'.
   __made_of_nothing__ = {'QPartialOrdering': 'QPartialOrdering::Unordered'}
 
@@ -67,7 +67,7 @@ class CuteClassExpert(RitualExpert):
 
   def hasCuteClass(self) -> bool:
     """
-    Says whether the class gets a C++ class of ours built on it. Every
+    Says whether the class gets a Cute++ class built on it. Every
     object Python makes of the class is then of that C++ class, in
     which each function of 'getOverridable' asks Python first, when
     Python has handed a function over for it.
@@ -115,6 +115,8 @@ class CuteClassExpert(RitualExpert):
         continue
       shape = self._planCallback(plan)
       if shape is None:
+        continue
+      if self._namesUnknownClass(nearest['owner'], plan):
         continue
       #  A type Qt keeps for classes built on its class, as the enum
       #  'QAbstractSlider::SliderChange', is named like any other: the
@@ -182,12 +184,13 @@ class CuteClassExpert(RitualExpert):
 
   def fillsEveryOpenFunction(self) -> bool:
     """
-    Says whether the C++ class of ours has a function for every one the
+    Says whether the Cute++ class has a function for every one the
     class of Qt leaves open, its own and those of the classes it is
     built on: every function Qt declares '= 0' and no class between
-    gives. C++ can then make an object of ours where it cannot make one
-    of an abstract class of Qt. Without an answer from Python, such a
-    function of ours gives what its type is made of from nothing, as
+    gives. C++ can then make an object of the Cute++ class where it
+    cannot make one of an abstract class of Qt. Without an answer from
+    Python, such a function of the Cute++ class gives what its type is
+    made of from nothing, as
     '_writeOverride' writes it.
     """
     if not self.hasCuteClass():
@@ -384,7 +387,7 @@ class CuteClassExpert(RitualExpert):
 
   def writeCuteClass(self) -> str:
     """
-    Gives the C++ text of the class of ours built on the class of Qt.
+    Gives the C++ text of the Cute++ class built on the class of Qt.
 
     It holds, for each function of 'getOverridable', a place for the
     Python function handed over and the function Qt calls: that one
@@ -403,16 +406,19 @@ class CuteClassExpert(RitualExpert):
         '//  function handed over for it, and runs Qt\'s own without one.',
     ]
     for index, function in enumerate(functions):
-      handed = ['const void *', *function['cTakes'], 'int *']
+      handed = ['const void *', *(
+          self._spellFor(function, one) for one in function['cTakes']),
+          'int *']
       named = 'typedef %s (*%sCall%d)(%s);' % (
-          function['cGives'], cuteName, index, ', '.join(handed))
+          self._spellFor(function, function['cGives']), cuteName, index,
+          ', '.join(handed))
       lines.append(wrap(named, function['conditions']))
     lines.append('class %s : public %s {' % (cuteName, className))
     lines.append('public:')
     lines.append('  using %s::%s;' % (className, className.split('::')[-1]))
     forwarded = []  # type: List[str]
     if className in generator._getTypeTables()['copyable']:
-      #  A copy of an object of Qt is an object of ours as well.
+      #  A copy of an object of Qt is an object of the Cute++ class as well.
       forwarded.append('const %s &' % className)
     #  C++ does not hand a class its base's constructors that copy or
     #  move a base, as 'QEvent(const QEvent &)': where a ritual makes an
@@ -453,19 +459,212 @@ class CuteClassExpert(RitualExpert):
       lines.append('')
       written = '\n'.join(self._writeOverride(index, function))
       lines.append(wrap(written, function['conditions']))
+    if (self.isQObject() and not self.isMetaCallFinal()
+        and not self.isMetaObjectAmbiguous()):
+      lines.append('')
+      lines.extend(self.writeClassMeta(className))
     lines.append('};')
     return '\n'.join(lines)
 
+  def isQObject(self) -> bool:
+    """Says whether the class is QObject or is built on it, so that Qt
+    calls its methods by their index, through 'qt_metacall'."""
+    generator = self.getGenerator()
+    className = generator.getClassName()
+    if className == 'QObject':
+      return True
+    tree = generator.getDependencyTree()
+    ancestors = tree.getAncestors(className, generator.getPartName())
+    return any(name == 'QObject' for _, name in ancestors)
+
+  def isMetaCallFinal(self) -> bool:
+    """Says whether Qt declares 'metaObject' or 'qt_metacall' of the
+    class, or of a class it is built on, 'final', as
+    'QRemoteObjectSourceBase' does its 'qt_metacall': the Cute++ class
+    cannot then tell Qt an extra method list, and a class of Python built
+    on it cannot declare signals of its own."""
+    return any(
+        virtual['name'] in ('metaObject', 'qt_metacall')
+        and virtual['nearest']['final'] for virtual in self._findVirtuals())
+
+  def isMetaObjectAmbiguous(self) -> bool:
+    """
+    Says whether 'metaObject' of the class is more than one thing to
+    C++: the class declares none, and more than one class it is built on
+    directly has one, itself or from a class it is built on, as
+    'QSoundEffectPrivateSynchronous' built on 'QIODevice' and
+    'QSoundEffectPrivate', whose 'QObjectData' has a data member of the
+    name. The Cute++ class cannot then name the one to
+    run, nor its 'staticMetaObject', and a class of Python built on it
+    cannot declare signals of its own.
+    """
+    generator = self.getGenerator()
+    tree = generator.getDependencyTree()
+    className = generator.getClassName()
+
+    def declares(name: str) -> bool:
+      #  A data member of the name counts too, as the 'metaObject' of
+      #  'QObjectData' that 'QObjectPrivate' is built on.
+      record = generator._readRecord(name)
+      return any(
+          member.get('kind') in ('CXXMethodDecl', 'FieldDecl')
+          and member.get('name') == 'metaObject'
+          for member in record.get('inner', ()))
+
+    if declares(className):
+      return False
+    having = 0
+    for base in generator._readRecord(className).get('bases', ()):
+      baseName = generator._followAliases(
+          base.get('type', {}).get('qualType', ''))
+      try:
+        key = generator._keyOf(baseName)
+        ancestors = tree.getAncestors(key[1], key[0])
+      except LookupError:
+        continue
+      if declares(baseName) or any(
+          declares(name) for _, name in ancestors):
+        having += 1
+    return having > 1
+
+  @staticmethod
+  def writeClassMeta(className: str) -> List[str]:
+    """
+    Gives the lines by which the Cute++ class built on a QObject of Qt
+    tells Qt the extra method list of the class of Python its object is
+    of, as moc's 'metaObject' and 'qt_metacall' tell the method list of
+    a class of C++. The list is one for each class of Python, made by
+    'ritual_cute_class_meta' of the hand ritual file 'cute_slot_object',
+    and handed to each object as it is made by
+    'ritual_cute_set_class_meta', through 'qt_metacall' with a call
+    kind Qt never makes ('CustomCall' at the index -0x43757465, 'Cute'
+    in ASCII), since every class of Qt has that function and no other
+    for it. A call of a method of the extra method list by its index,
+    as QtDBus makes one (qdbusintegrator.cpp, 'deliverCall'), emits the
+    signal there; every other call goes to Qt's own 'qt_metacall'.
+    """
+    return [
+        '  //  The extra method list of the class of Python this object is',
+        '  //  of: one for each class, made by ritual_cute_class_meta and',
+        '  //  handed over by ritual_cute_set_class_meta. Qt asks',
+        "  //  'metaObject()' for it, as of every class moc wrote.",
+        '  const QMetaObject *cuteClassMeta = nullptr;',
+        '',
+        '  const QMetaObject *metaObject() const override {',
+        '    return cuteClassMeta ? cuteClassMeta : %s::metaObject();' % (
+            className),
+        '  }',
+        '',
+        "  //  Takes the extra method list (the index -0x43757465 is 'Cute'",
+        '  //  in ASCII), and emits a signal of it called by its index, as',
+        '  //  QtDBus calls one; every other call goes to Qt. The lists',
+        '  //  of the classes of Python a class is built on come before',
+        '  //  its own, as moc chains them, and each holds signals alone,',
+        '  //  so the place of a method in its list is that of the signal.',
+        "  //  A list Python made has no 'static_metacall', where every",
+        "  //  one moc wrote has one: so no 'staticMetaObject' is named,",
+        '  //  which Qt does not offer for every class.',
+        '  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,',
+        '                  void **cuteArguments) override {',
+        '    if (cuteKind == QMetaObject::CustomCall',
+        '        && cuteIndex == -0x43757465) {',
+        '      cuteClassMeta =',
+        '          static_cast<const QMetaObject *>(cuteArguments[0]);',
+        '      return 1;',
+        '    }',
+        '    if (cuteKind == QMetaObject::InvokeMetaMethod',
+        '        && cuteClassMeta) {',
+        '      const QMetaObject *cuteOwner = cuteClassMeta;',
+        '      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())',
+        '        cuteOwner = cuteOwner->superClass();',
+        '      if (cuteOwner && !cuteOwner->d.static_metacall) {',
+        '        QMetaObject::activate(this, cuteOwner,',
+        '                              cuteIndex',
+        '                              - cuteOwner->methodOffset(),',
+        '                              cuteArguments);',
+        '        return -1;',
+        '      }',
+        '    }',
+        '    return %s::qt_metacall(cuteKind, cuteIndex, cuteArguments);' % (
+            className),
+        '  }',
+    ]
+
+  def _namesUnknownClass(self, owner: str, plan: Record) -> bool:
+    """
+    Says whether a function of a class Qt writes in a namespace names a
+    class by a short name the tree does not know, as 'create' of
+    'QtWayland::ClientBufferIntegrationPlugin' names the
+    'ClientBufferIntegration' Qt's headers only declare. The Cute++
+    class stands outside the namespace and cannot write it in full, so
+    Python cannot take the function over.
+    """
+    if '::' not in owner:
+      return False
+    generator = self.getGenerator()
+    tree, partName = generator.getDependencyTree(), generator.getPartName()
+    known = generator._getKnownNames()
+    other = generator
+    if owner != generator.getClassName():
+      other = generator._getOther(owner)
+    written = [(plan.get('giving') or {}).get('written', '')]
+    written.extend(a['written'] for a in plan['arguments'])
+    for one in written:
+      #  A short name the tree knows inside the class or a class it is
+      #  built on is written in full first; what stays short is looked
+      #  for at the top.
+      spelled = other._spellOutside(one or '')
+      for name in re.findall(r'(?<![\w:])[A-Z]\w*(?![\w:])', spelled):
+        if name in known or tree.hasClass(name, partName):
+          continue
+        return True
+    return False
+
+  def _spellFor(self, function: Record, cppType: str) -> str:
+    """Writes a type of a function Python can take over in full, as the
+    class whose function it is declares it, as 'QtWayland::
+    ClientBufferIntegration' for the 'ClientBufferIntegration' its
+    header writes inside the namespace: the Cute++ class stands outside
+    every class and namespace."""
+    generator = self.getGenerator()
+    owner = function['owner']
+    if owner != generator.getClassName():
+      generator = generator._getOther(owner)
+    spelled = generator._spellOutside(cppType)
+    #  A class the tree has but no cute class stands for, as
+    #  'QtWayland::ClientBufferIntegration', is no name 'spellOutside'
+    #  knows: it is looked for in the namespaces around the owner.
+    tree, partName = generator.getDependencyTree(), generator.getPartName()
+    scopes = []  # type: List[str]
+    scope = owner.rpartition('::')[0]
+    while scope:
+      scopes.append(scope)
+      scope = scope.rpartition('::')[0]
+
+    def spell(match: Any) -> str:
+      name = match.group(0)
+      for one in scopes:
+        fullName = '%s::%s' % (one, name)
+        if tree.hasClass(fullName, partName):
+          return fullName
+      return name
+
+    if not scopes:
+      return spelled
+    return re.sub(r'(?<![\w:])[A-Za-z_]\w*(?![\w:])', spell, spelled)
+
   def _writeOverride(self, index: int, function: Record) -> List[str]:
-    """Gives the lines of one function of the C++ class of ours."""
+    """Gives the lines of one function of the Cute++ class."""
     cuteName = self.getGenerator().getCuteClassName()
     name = function['name']
     giving, words = function['giving'], function['words']
     arguments = function['arguments']
     shown = ', '.join(
-        CppText.joinType(a['written'], a['name']) for a in arguments)
+        CppText.joinType(self._spellFor(function, a['written']), a['name'])
+        for a in arguments)
     tail = ''.join(' %s' % w for w in ('const', 'noexcept') if w in words)
-    head = CppText.joinType(giving['written'], '%s(%s)' % (name, shown))
+    givingWritten = self._spellFor(function, giving['written'])
+    head = CppText.joinType(givingWritten, '%s(%s)' % (name, shown))
     lines = textwrap.wrap(
         function['function'], 75, initial_indent='  //  ',
         subsequent_indent='  //      ')
@@ -475,12 +674,13 @@ class CuteClassExpert(RitualExpert):
       #  at, as 'QPlatformScreen::subpixelAntialiasingTypeHint()'.
       lines.append(whole)
     else:
-      opening = CppText.joinType(giving['written'], '%s(' % name)
+      opening = CppText.joinType(givingWritten, '%s(' % name)
       lines.append('  %s' % opening)
       for place, argument in enumerate(arguments):
         end = ')%s override {' % tail if place == len(arguments) - 1 else ','
-        lines.append('      %s%s' % (
-            CppText.joinType(argument['written'], argument['name']), end))
+        lines.append('      %s%s' % (CppText.joinType(
+            self._spellFor(function, argument['written']),
+            argument['name']), end))
     callName = '%sCall%d' % (cuteName, index)
     passed = ', '.join(['this', *function['cPassed'], '&cuteHandled'])
     nothing = function['cGives'] == 'void'
@@ -493,7 +693,7 @@ class CuteClassExpert(RitualExpert):
       lines.append('      if (cuteHandled) return;')
     else:
       lines.append('      %s cuteGiven = cuteCall(%s);' % (
-          function['cGives'], passed))
+          self._spellFor(function, function['cGives']), passed))
       test = 'cuteHandled'
       if function['given'] == '*cuteGiven':
         test = 'cuteHandled && cuteGiven'
@@ -506,7 +706,8 @@ class CuteClassExpert(RitualExpert):
         lines.append('        return cuteBack;')
         lines.append('      }')
       else:
-        lines.append('      if (%s) return %s;' % (test, function['given']))
+        lines.append('      if (%s) return %s;' % (
+            test, self._spellFor(function, function['given'])))
     lines.append('    }')
     names = ', '.join(a['name'] for a in arguments)
     if not function['pure']:
@@ -516,13 +717,13 @@ class CuteClassExpert(RitualExpert):
       #  Qt has no function of its own here. Without an answer from
       #  Python, what the type is made of from nothing goes back.
       lines.append('    return %s;' % self._findMadeOfNothing(
-          giving['written']))
+          givingWritten))
     lines.append('  }')
     return lines
 
   def _findMadeOfNothing(self, written: str) -> str:
     """
-    Gives what a function of the C++ class of ours giving a type gives
+    Gives what a function of the Cute++ class giving a type gives
     where Python answers nothing and Qt has no function of its own:
     'nullptr' for an address; 'T()' for a type of one word, which also
     makes a class whose constructor taking nothing is 'explicit', as
@@ -543,7 +744,7 @@ class CuteClassExpert(RitualExpert):
 
   def planTake(self) -> Record:
     """Works out the ritual that hands a Python function over to an
-    object of the C++ class of ours, for one of its functions."""
+    object of the Cute++ class, for one of its functions."""
     from . import RitualFileExpert
     generator = self.getGenerator()
     className = generator.getClassName()
@@ -564,12 +765,35 @@ class CuteClassExpert(RitualExpert):
     plan['text'] = fileExpert.writeRitual(plan, body)
     return plan
 
+  def planMethodList(self) -> Record:
+    """Works out the ritual that gives the method list moc wrote for a
+    QObject of Qt, 'staticMetaObject', which needs no object: MetaCute
+    builds on it the extra method list of a class of Python as the
+    class is made."""
+    from . import RitualFileExpert
+    generator = self.getGenerator()
+    className = generator.getClassName()
+    plan = dict(
+        ritualName='ritual_method_list_%s' % className.replace('::', '_'),
+        function="the method list moc wrote for %s, for the extra method "
+                 "lists of the classes of Python built on it" % className,
+        kind='method list', gives='const QMetaObject *', takes=(),
+        sigil=('address',), needs=(),
+        unknownTypes=(), unsureNumbers=(), words=(), variadic=False,
+        name='', arguments=(), giving=None, inPlace=False,
+    )
+    body = ['  return &%s::staticMetaObject;' % className]
+    fileExpert = generator.getExpert(RitualFileExpert)
+    plan['text'] = fileExpert.writeRitual(plan, body)
+    return plan
+
   def planOwn(self) -> List[Record]:
     """
     Works out, for each function of 'getOverridable' the class declares
     itself, the ritual that runs just that function of Qt and no other:
     'self->QWidget::sizeHint()'. The cute function calls it for an
-    object of ours, where the ordinary call would come back to Python.
+    object of a Cute++ class, where the ordinary call would come back to
+    Python.
     """
     generator = self.getGenerator()
     className = generator.getClassName()
@@ -578,7 +802,7 @@ class CuteClassExpert(RitualExpert):
     for child in record.get('inner', ()):
       if isinstance(child, dict) and child.get('kind') == 'FinalAttr':
         #  Qt forbids building a class on this one, so no object of it
-        #  is of a class of ours, and the ordinary call never comes
+        #  is of a Cute++ class, and the ordinary call never comes
         #  back to Python.
         return plans
     #  The names the class also has a function of that only Qt itself

@@ -32,6 +32,7 @@
     "ritual_take_QQuickDeliveryAgent": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickDeliveryAgent": ["address"],
     "ritual_own_ZN19QQuickDeliveryAgent5eventEP6QEvent": [
       "bool", "address", "address"
     ]

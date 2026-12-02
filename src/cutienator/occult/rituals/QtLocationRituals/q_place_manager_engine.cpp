@@ -32,35 +32,39 @@ typedef void * (*CuteQPlaceManagerEngineCall6)(const void *, const QPlaceCategor
 typedef void * (*CuteQPlaceManagerEngineCall7)(const void *, const QString *, int *);
 typedef void * (*CuteQPlaceManagerEngineCall8)(const void *, int *);
 typedef QString * (*CuteQPlaceManagerEngineCall9)(const void *, const QString *, int *);
-typedef const QPlaceCategory * (*CuteQPlaceManagerEngineCall10)(const void *, const QString *, int *);
-typedef const QUrl * (*CuteQPlaceManagerEngineCall11)(const void *, const QPlaceIcon *, const QSize *, int *);
-typedef const QPlace * (*CuteQPlaceManagerEngineCall12)(const void *, const QPlace *, int *);
-typedef void * (*CuteQPlaceManagerEngineCall13)(const void *, const QPlaceMatchRequest *, int *);
+typedef const QList<QString> * (*CuteQPlaceManagerEngineCall10)(const void *, const QString *, int *);
+typedef const QPlaceCategory * (*CuteQPlaceManagerEngineCall11)(const void *, const QString *, int *);
+typedef const QList<QPlaceCategory> * (*CuteQPlaceManagerEngineCall12)(const void *, const QString *, int *);
+typedef const QList<QLocale> * (*CuteQPlaceManagerEngineCall13)(const void *, int *);
+typedef void (*CuteQPlaceManagerEngineCall14)(const void *, const QList<QLocale> *, int *);
+typedef const QUrl * (*CuteQPlaceManagerEngineCall15)(const void *, const QPlaceIcon *, const QSize *, int *);
+typedef const QPlace * (*CuteQPlaceManagerEngineCall16)(const void *, const QPlace *, int *);
+typedef void * (*CuteQPlaceManagerEngineCall17)(const void *, const QPlaceMatchRequest *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPlaceManagerEngineCall14)(const void *, QEvent *, int *);
+typedef bool (*CuteQPlaceManagerEngineCall18)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPlaceManagerEngineCall15)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQPlaceManagerEngineCall19)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPlaceManagerEngineCall16)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQPlaceManagerEngineCall20)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPlaceManagerEngineCall17)(const void *, QChildEvent *, int *);
+typedef void (*CuteQPlaceManagerEngineCall21)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPlaceManagerEngineCall18)(const void *, QEvent *, int *);
+typedef void (*CuteQPlaceManagerEngineCall22)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPlaceManagerEngineCall19)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQPlaceManagerEngineCall23)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPlaceManagerEngineCall20)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQPlaceManagerEngineCall24)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQPlaceManagerEngine : public QPlaceManagerEngine {
 public:
   using QPlaceManagerEngine::QPlaceManagerEngine;
-  void *taken[21] = {};
+  void *taken[25] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN19QPlaceManagerEngine15getPlaceDetailsERK7QString")) {
@@ -103,61 +107,77 @@ public:
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK19QPlaceManagerEngine8categoryERK7QString")) {
+    if (!std::strcmp(key, "_ZNK19QPlaceManagerEngine16childCategoryIdsERK7QString")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK19QPlaceManagerEngine16constructIconUrlERK10QPlaceIconRK5QSize")) {
+    if (!std::strcmp(key, "_ZNK19QPlaceManagerEngine8categoryERK7QString")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK19QPlaceManagerEngine15compatiblePlaceERK6QPlace")) {
+    if (!std::strcmp(key, "_ZNK19QPlaceManagerEngine15childCategoriesERK7QString")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN19QPlaceManagerEngine14matchingPlacesERK18QPlaceMatchRequest")) {
+    if (!std::strcmp(key, "_ZNK19QPlaceManagerEngine7localesEv")) {
       taken[13] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN19QPlaceManagerEngine10setLocalesERK5QListI7QLocaleE")) {
+      taken[14] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK19QPlaceManagerEngine16constructIconUrlERK10QPlaceIconRK5QSize")) {
+      taken[15] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK19QPlaceManagerEngine15compatiblePlaceERK6QPlace")) {
+      taken[16] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN19QPlaceManagerEngine14matchingPlacesERK18QPlaceMatchRequest")) {
+      taken[17] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[14] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[15] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[16] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[17] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[20] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+      taken[21] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+      taken[22] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[23] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[24] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -168,10 +188,10 @@ public:
   //      QString &placeId)
   QPlaceDetailsReply *getPlaceDetails(const QString &placeId) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall0 call = reinterpret_cast<CuteQPlaceManagerEngineCall0>(taken[0]);
-      void * given = call(this, &placeId, &handled);
-      if (handled) return static_cast<QPlaceDetailsReply *>(given);
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall0 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &placeId, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlaceDetailsReply *>(cuteGiven);
     }
     return QPlaceManagerEngine::getPlaceDetails(placeId);
   }
@@ -181,10 +201,10 @@ public:
   QPlaceContentReply *getPlaceContent(
       const QPlaceContentRequest &request) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall1 call = reinterpret_cast<CuteQPlaceManagerEngineCall1>(taken[1]);
-      void * given = call(this, &request, &handled);
-      if (handled) return static_cast<QPlaceContentReply *>(given);
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall1 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &request, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlaceContentReply *>(cuteGiven);
     }
     return QPlaceManagerEngine::getPlaceContent(request);
   }
@@ -193,10 +213,10 @@ public:
   //      QPlaceSearchRequest &request)
   QPlaceSearchReply *search(const QPlaceSearchRequest &request) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall2 call = reinterpret_cast<CuteQPlaceManagerEngineCall2>(taken[2]);
-      void * given = call(this, &request, &handled);
-      if (handled) return static_cast<QPlaceSearchReply *>(given);
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall2 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &request, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlaceSearchReply *>(cuteGiven);
     }
     return QPlaceManagerEngine::search(request);
   }
@@ -207,10 +227,10 @@ public:
   QPlaceSearchSuggestionReply *searchSuggestions(
       const QPlaceSearchRequest &request) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall3 call = reinterpret_cast<CuteQPlaceManagerEngineCall3>(taken[3]);
-      void * given = call(this, &request, &handled);
-      if (handled) return static_cast<QPlaceSearchSuggestionReply *>(given);
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall3 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, &request, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlaceSearchSuggestionReply *>(cuteGiven);
     }
     return QPlaceManagerEngine::searchSuggestions(request);
   }
@@ -218,10 +238,10 @@ public:
   //  QPlaceIdReply *QPlaceManagerEngine::savePlace(const QPlace &place)
   QPlaceIdReply *savePlace(const QPlace &place) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall4 call = reinterpret_cast<CuteQPlaceManagerEngineCall4>(taken[4]);
-      void * given = call(this, &place, &handled);
-      if (handled) return static_cast<QPlaceIdReply *>(given);
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall4 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, &place, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlaceIdReply *>(cuteGiven);
     }
     return QPlaceManagerEngine::savePlace(place);
   }
@@ -230,10 +250,10 @@ public:
   //      &placeId)
   QPlaceIdReply *removePlace(const QString &placeId) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall5 call = reinterpret_cast<CuteQPlaceManagerEngineCall5>(taken[5]);
-      void * given = call(this, &placeId, &handled);
-      if (handled) return static_cast<QPlaceIdReply *>(given);
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall5 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &placeId, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlaceIdReply *>(cuteGiven);
     }
     return QPlaceManagerEngine::removePlace(placeId);
   }
@@ -244,10 +264,10 @@ public:
       const QPlaceCategory &category,
       const QString &parentId) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall6 call = reinterpret_cast<CuteQPlaceManagerEngineCall6>(taken[6]);
-      void * given = call(this, &category, &parentId, &handled);
-      if (handled) return static_cast<QPlaceIdReply *>(given);
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall6 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall6>(taken[6]);
+      void * cuteGiven = cuteCall(this, &category, &parentId, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlaceIdReply *>(cuteGiven);
     }
     return QPlaceManagerEngine::saveCategory(category, parentId);
   }
@@ -256,10 +276,10 @@ public:
   //      &categoryId)
   QPlaceIdReply *removeCategory(const QString &categoryId) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall7 call = reinterpret_cast<CuteQPlaceManagerEngineCall7>(taken[7]);
-      void * given = call(this, &categoryId, &handled);
-      if (handled) return static_cast<QPlaceIdReply *>(given);
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall7 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall7>(taken[7]);
+      void * cuteGiven = cuteCall(this, &categoryId, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlaceIdReply *>(cuteGiven);
     }
     return QPlaceManagerEngine::removeCategory(categoryId);
   }
@@ -267,10 +287,10 @@ public:
   //  QPlaceReply *QPlaceManagerEngine::initializeCategories()
   QPlaceReply *initializeCategories() override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall8 call = reinterpret_cast<CuteQPlaceManagerEngineCall8>(taken[8]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlaceReply *>(given);
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall8 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall8>(taken[8]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlaceReply *>(cuteGiven);
     }
     return QPlaceManagerEngine::initializeCategories();
   }
@@ -279,28 +299,75 @@ public:
   //      &categoryId) const
   QString parentCategoryId(const QString &categoryId) const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall9 call = reinterpret_cast<CuteQPlaceManagerEngineCall9>(taken[9]);
-      QString * given = call(this, &categoryId, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall9 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall9>(taken[9]);
+      QString * cuteGiven = cuteCall(this, &categoryId, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QPlaceManagerEngine::parentCategoryId(categoryId);
   }
 
+  //  QStringList QPlaceManagerEngine::childCategoryIds(const QString
+  //      &categoryId) const
+  QStringList childCategoryIds(const QString &categoryId) const override {
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall10 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall10>(taken[10]);
+      const QList<QString> * cuteGiven = cuteCall(this, &categoryId, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPlaceManagerEngine::childCategoryIds(categoryId);
+  }
+
   //  QPlaceCategory QPlaceManagerEngine::category(const QString
   //      &categoryId) const
   QPlaceCategory category(const QString &categoryId) const override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall10 call = reinterpret_cast<CuteQPlaceManagerEngineCall10>(taken[10]);
-      const QPlaceCategory * given = call(this, &categoryId, &handled);
-      if (handled && given) return *given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall11 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall11>(taken[11]);
+      const QPlaceCategory * cuteGiven = cuteCall(this, &categoryId, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlaceManagerEngine::category(categoryId);
+  }
+
+  //  QList<QPlaceCategory> QPlaceManagerEngine::childCategories(const
+  //      QString &parentId) const
+  QList<QPlaceCategory> childCategories(
+      const QString &parentId) const override {
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall12 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall12>(taken[12]);
+      const QList<QPlaceCategory> * cuteGiven = cuteCall(this, &parentId, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPlaceManagerEngine::childCategories(parentId);
+  }
+
+  //  QList<QLocale> QPlaceManagerEngine::locales() const
+  QList<QLocale> locales() const override {
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall13 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall13>(taken[13]);
+      const QList<QLocale> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPlaceManagerEngine::locales();
+  }
+
+  //  void QPlaceManagerEngine::setLocales(const QList<QLocale> &locales)
+  void setLocales(const QList<QLocale> &locales) override {
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall14 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall14>(taken[14]);
+      cuteCall(this, &locales, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QPlaceManagerEngine::setLocales(locales);
   }
 
   //  QUrl QPlaceManagerEngine::constructIconUrl(const QPlaceIcon &icon,
@@ -308,11 +375,11 @@ public:
   QUrl constructIconUrl(
       const QPlaceIcon &icon,
       const QSize &size) const override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall11 call = reinterpret_cast<CuteQPlaceManagerEngineCall11>(taken[11]);
-      const QUrl * given = call(this, &icon, &size, &handled);
-      if (handled && given) return *given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall15 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall15>(taken[15]);
+      const QUrl * cuteGiven = cuteCall(this, &icon, &size, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlaceManagerEngine::constructIconUrl(icon, size);
   }
@@ -320,11 +387,11 @@ public:
   //  QPlace QPlaceManagerEngine::compatiblePlace(const QPlace &original)
   //      const
   QPlace compatiblePlace(const QPlace &original) const override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall12 call = reinterpret_cast<CuteQPlaceManagerEngineCall12>(taken[12]);
-      const QPlace * given = call(this, &original, &handled);
-      if (handled && given) return *given;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall16 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall16>(taken[16]);
+      const QPlace * cuteGiven = cuteCall(this, &original, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlaceManagerEngine::compatiblePlace(original);
   }
@@ -333,11 +400,11 @@ public:
   //      QPlaceMatchRequest &request)
   QPlaceMatchReply *matchingPlaces(
       const QPlaceMatchRequest &request) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall13 call = reinterpret_cast<CuteQPlaceManagerEngineCall13>(taken[13]);
-      void * given = call(this, &request, &handled);
-      if (handled) return static_cast<QPlaceMatchReply *>(given);
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall17 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall17>(taken[17]);
+      void * cuteGiven = cuteCall(this, &request, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlaceMatchReply *>(cuteGiven);
     }
     return QPlaceManagerEngine::matchingPlaces(request);
   }
@@ -345,11 +412,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall14 call = reinterpret_cast<CuteQPlaceManagerEngineCall14>(taken[14]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall18 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -358,11 +425,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall15 call = reinterpret_cast<CuteQPlaceManagerEngineCall15>(taken[15]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall19 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall19>(taken[19]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -371,11 +438,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall16 call = reinterpret_cast<CuteQPlaceManagerEngineCall16>(taken[16]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall20 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall20>(taken[20]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -384,11 +451,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall17 call = reinterpret_cast<CuteQPlaceManagerEngineCall17>(taken[17]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall21 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -397,11 +464,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall18 call = reinterpret_cast<CuteQPlaceManagerEngineCall18>(taken[18]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall22 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall22>(taken[22]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -410,11 +477,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall19 call = reinterpret_cast<CuteQPlaceManagerEngineCall19>(taken[19]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall23 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall23>(taken[23]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -423,15 +490,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQPlaceManagerEngineCall20 call = reinterpret_cast<CuteQPlaceManagerEngineCall20>(taken[20]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQPlaceManagerEngineCall24 cuteCall = reinterpret_cast<CuteQPlaceManagerEngineCall24>(taken[24]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QPlaceManagerEngine::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QPlaceManagerEngine::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QPlaceManagerEngine::metaObject() const
@@ -767,6 +877,13 @@ bool ritual_take_QPlaceManagerEngine(
   return static_cast<CuteQPlaceManagerEngine *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QPlaceManagerEngine, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QPlaceManagerEngine() {
+  return &QPlaceManagerEngine::staticMetaObject;
+}
+
 //  QPlaceDetailsReply *QPlaceManagerEngine::getPlaceDetails(const QString
 //      &placeId)
 extern "C" Q_DECL_EXPORT
@@ -913,4 +1030,45 @@ void ritual_set_19QPlaceManagerEngine5d_ptr(
     QPlaceManagerEngine *self,
     QPlaceManagerEnginePrivate *value) {
   self->d_ptr = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QStringList QPlaceManagerEngine::childCategoryIds(const QString
+//      &categoryId) const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK19QPlaceManagerEngine16childCategoryIdsERK7QString(
+    const QPlaceManagerEngine *self,
+    const QString *categoryId) {
+  return new QList<QString>(
+      self->QPlaceManagerEngine::childCategoryIds(
+          *categoryId));
+}
+
+//  QList<QPlaceCategory> QPlaceManagerEngine::childCategories(const QString
+//      &parentId) const
+extern "C" Q_DECL_EXPORT
+QList<QPlaceCategory> *ritual_own_ZNK19QPlaceManagerEngine15childCategoriesERK7QString(
+    const QPlaceManagerEngine *self,
+    const QString *parentId) {
+  return new QList<QPlaceCategory>(
+      self->QPlaceManagerEngine::childCategories(
+          *parentId));
+}
+
+//  QList<QLocale> QPlaceManagerEngine::locales() const
+extern "C" Q_DECL_EXPORT
+QList<QLocale> *ritual_own_ZNK19QPlaceManagerEngine7localesEv(
+    const QPlaceManagerEngine *self) {
+  return new QList<QLocale>(self->QPlaceManagerEngine::locales());
+}
+
+//  void QPlaceManagerEngine::setLocales(const QList<QLocale> &locales)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN19QPlaceManagerEngine10setLocalesERK5QListI7QLocaleE(
+    QPlaceManagerEngine *self,
+    const QList<QLocale> *locales) {
+  self->QPlaceManagerEngine::setLocales(*locales);
 }

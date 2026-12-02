@@ -102,6 +102,7 @@
       "address", "address", "address", "int", "address"
     ],
     "ritual_take_QQmlComponent": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlComponent": ["address"],
     "ritual_own_ZN13QQmlComponent6createEP11QQmlContext": [
       "address", "address", "address"
     ],

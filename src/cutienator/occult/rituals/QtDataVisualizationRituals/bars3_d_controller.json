@@ -129,6 +129,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_take_Bars3DController": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Bars3DController": ["address"],
     "ritual_own_ZN16Bars3DController16initializeOpenGLEv": [
       "nothing", "address"
     ],
@@ -239,6 +240,9 @@
     "ritual_get_16Bars3DController10m_renderer": ["address", "address"],
     "ritual_set_16Bars3DController10m_renderer": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN16Bars3DController13barSeriesListEv": [
+      "address", "address"
     ]
   }
 }

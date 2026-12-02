@@ -15,6 +15,7 @@
     "ritual_ZN10QLidSensorC1EP7QObject": ["address", "address"],
     "ritual_ZN10QLidSensorD1Ev": ["nothing", "address"],
     "ritual_ZNK10QLidSensor7readingEv": ["address", "address"],
-    "ritual_take_QLidSensor": ["bool", "address", "chars", "address"]
+    "ritual_take_QLidSensor": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QLidSensor": ["address"]
   }
 }

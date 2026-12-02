@@ -227,6 +227,405 @@ inline bool QSSGMaterialVertexPipeline::hasAttributeInKey(QSSGShaderKeyVertexAtt
 {
     return defaultMaterialShaderKeyProperties.m_vertexAttributes.getBitValue(inAttr, inKey);
 }
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgvertexpipelineimpl.cpp, line 79, as local:qssgvertexpipelineimpl.cpp:insertPointLightProcessorArgs
+static inline void insertPointLightProcessorArgs(QByteArray &snippet, QSSGShaderMaterialAdapter *materialAdapter)
+{
+    insertProcessorArgs(snippet, "/*%QT_ARGS_POINT_LIGHT%*/", QSSGMaterialShaderGenerator::pointLightProcessorArgumentList, materialAdapter, true);
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgvertexpipelineimpl.cpp, line 84, as local:qssgvertexpipelineimpl.cpp:insertSpotLightProcessorArgs
+static inline void insertSpotLightProcessorArgs(QByteArray &snippet, QSSGShaderMaterialAdapter *materialAdapter)
+{
+    insertProcessorArgs(snippet, "/*%QT_ARGS_SPOT_LIGHT%*/", QSSGMaterialShaderGenerator::spotLightProcessorArgumentList, materialAdapter, true);
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgvertexpipelineimpl.cpp, line 89, as local:qssgvertexpipelineimpl.cpp:insertAmbientLightProcessorArgs
+static inline void insertAmbientLightProcessorArgs(QByteArray &snippet, QSSGShaderMaterialAdapter *materialAdapter)
+{
+    insertProcessorArgs(snippet, "/*%QT_ARGS_AMBIENT_LIGHT%*/", QSSGMaterialShaderGenerator::ambientLightProcessorArgumentList, materialAdapter, true);
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgvertexpipelineimpl.cpp, line 94, as local:qssgvertexpipelineimpl.cpp:insertIblProbeProcessorArgs
+static inline void insertIblProbeProcessorArgs(QByteArray &snippet, QSSGShaderMaterialAdapter *materialAdapter)
+{
+    insertProcessorArgs(snippet, "/*%QT_ARGS_IBL_PROBE%*/", QSSGMaterialShaderGenerator::iblProbeProcessorArgumentList, materialAdapter, true);
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgvertexpipelineimpl.cpp, line 99, as local:qssgvertexpipelineimpl.cpp:insertSpecularLightProcessorArgs
+static inline void insertSpecularLightProcessorArgs(QByteArray &snippet, QSSGShaderMaterialAdapter *materialAdapter)
+{
+    insertProcessorArgs(snippet, "/*%QT_ARGS_SPECULAR_LIGHT%*/", QSSGMaterialShaderGenerator::specularLightProcessorArgumentList, materialAdapter, true);
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgvertexpipelineimpl.cpp, line 109, as local:qssgvertexpipelineimpl.cpp:insertPostProcessorArgs
+static inline void insertPostProcessorArgs(QByteArray &snippet, QSSGShaderMaterialAdapter *materialAdapter)
+{
+    insertProcessorArgs(snippet, "/*%QT_ARGS_POST_PROCESS%*/", QSSGMaterialShaderGenerator::postProcessorArgumentList, materialAdapter, false);
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgvertexpipelineimpl.cpp, line 114, as local:qssgvertexpipelineimpl.cpp:insertVertexMainArgs
+static inline void insertVertexMainArgs(QByteArray &snippet)
+{
+    insertProcessorArgs(snippet, "/*%QT_ARGS_MAIN%*/", QSSGMaterialShaderGenerator::vertexMainArgumentList);
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgvertexpipelineimpl.cpp, line 119, as local:qssgvertexpipelineimpl.cpp:insertVertexInstancedMainArgs
+static inline void insertVertexInstancedMainArgs(QByteArray &snippet)
+{
+    insertProcessorArgs(snippet, "/*%QT_ARGS_MAIN%*/", QSSGMaterialShaderGenerator::vertexInstancedMainArgumentList);
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgvertexpipelineimpl.cpp, line 146, as _ZN26QSSGMaterialVertexPipeline21beginVertexGenerationERK25QSSGShaderBaseMaterialKeyI38QSSGShaderDefaultMaterialKeyPropertiesLm25EERK18QSSGShaderFeaturesR24QSSGShaderLibraryManager
+inline void QSSGMaterialVertexPipeline::beginVertexGeneration(const QSSGShaderDefaultMaterialKey &inKey,
+                                                       const QSSGShaderFeatures &inFeatureSet,
+                                                       QSSGShaderLibraryManager &shaderLibraryManager)
+{
+    QSSGShaderGeneratorStageFlags theStages(QSSGProgramGenerator::defaultFlags());
+    programGenerator()->beginProgram(theStages);
+
+    QSSGStageGeneratorBase &vertexShader(vertex());
+
+    const bool meshHasNormals = defaultMaterialShaderKeyProperties.m_vertexAttributes.getBitValue(
+                QSSGShaderKeyVertexAttribute::Normal, inKey);
+    const bool meshHasTexCoord0 = defaultMaterialShaderKeyProperties.m_vertexAttributes.getBitValue(
+                QSSGShaderKeyVertexAttribute::TexCoord0, inKey);
+    const bool meshHasTexCoord1 = defaultMaterialShaderKeyProperties.m_vertexAttributes.getBitValue(
+                QSSGShaderKeyVertexAttribute::TexCoord1, inKey);
+    const bool meshHasTexCoordLightmap = defaultMaterialShaderKeyProperties.m_vertexAttributes.getBitValue(
+                QSSGShaderKeyVertexAttribute::TexCoordLightmap, inKey);
+    const bool meshHasTangents = defaultMaterialShaderKeyProperties.m_vertexAttributes.getBitValue(
+                QSSGShaderKeyVertexAttribute::Tangent, inKey);
+    const bool meshHasBinormals = defaultMaterialShaderKeyProperties.m_vertexAttributes.getBitValue(
+                QSSGShaderKeyVertexAttribute::Binormal, inKey);
+    const bool meshHasColors = defaultMaterialShaderKeyProperties.m_vertexAttributes.getBitValue(
+                QSSGShaderKeyVertexAttribute::Color, inKey);
+    const bool meshHasJointsAndWeights = defaultMaterialShaderKeyProperties.m_vertexAttributes.getBitValue(
+                QSSGShaderKeyVertexAttribute::JointAndWeight, inKey);
+    const bool overridesPosition = defaultMaterialShaderKeyProperties.m_overridesPosition.getValue(inKey);
+    const bool usesProjectionMatrix = defaultMaterialShaderKeyProperties.m_usesProjectionMatrix.getValue(inKey);
+    const bool usesInvProjectionMatrix = defaultMaterialShaderKeyProperties.m_usesInverseProjectionMatrix.getValue(inKey);
+    const bool usesPointsTopology = defaultMaterialShaderKeyProperties.m_usesPointsTopology.getValue(inKey);
+    const bool usesFloatJointIndices = defaultMaterialShaderKeyProperties.m_usesFloatJointIndices.getValue(inKey);
+    const bool blendParticles = defaultMaterialShaderKeyProperties.m_blendParticles.getValue(inKey);
+    usesInstancing = defaultMaterialShaderKeyProperties.m_usesInstancing.getValue(inKey);
+    m_hasSkinning = defaultMaterialShaderKeyProperties.m_boneCount.getValue(inKey) > 0;
+    const auto morphSize = defaultMaterialShaderKeyProperties.m_targetCount.getValue(inKey);
+    m_hasMorphing = morphSize > 0;
+    m_viewCount = inFeatureSet.isSet(QSSGShaderFeatures::Feature::DisableMultiView)
+        ? 1 : defaultMaterialShaderKeyProperties.m_viewCount.getValue(inKey);
+    const bool usesViewIndex = defaultMaterialShaderKeyProperties.m_usesViewIndex.getValue(inKey);
+
+    vertexShader.addIncoming("attr_pos", "vec3");
+    if (usesInstancing) {
+        vertexShader.addIncoming("qt_instanceTransform0", "vec4");
+        vertexShader.addIncoming("qt_instanceTransform1", "vec4");
+        vertexShader.addIncoming("qt_instanceTransform2", "vec4");
+        vertexShader.addIncoming("qt_instanceColor", "vec4");
+        vertexShader.addIncoming("qt_instanceData", "vec4");
+    }
+    if (blendParticles) {
+        vertexShader.addInclude("particles.glsllib");
+        vertexShader.addUniform("qt_particleTexture", "sampler2D");
+        vertexShader.addUniform("qt_countPerSlice", "uint");
+        vertexShader.addUniform("qt_oneOverParticleImageSize", "vec2");
+        vertexShader.addUniform("qt_particleMatrix", "mat4");
+        vertexShader.addUniform("qt_particleIndexOffset", "uint");
+    }
+
+    if (m_hasSkinning && meshHasJointsAndWeights) {
+        vertexShader.addInclude("skinanim.glsllib");
+        if (usesFloatJointIndices)
+            vertexShader.addIncoming("attr_joints", "vec4");
+        else
+            vertexShader.addIncoming("attr_joints", "ivec4");
+        vertexShader.addIncoming("attr_weights", "vec4");
+
+        vertexShader.addUniform("qt_boneTexture", "sampler2D");
+    }
+    if (m_hasMorphing) {
+        vertexShader.addInclude("morphanim.glsllib");
+        vertexShader.addUniformArray("qt_morphWeights", "float", morphSize);
+        vertexShader.addUniform("qt_morphTargetTexture", "sampler2DArray");
+    }
+
+    const bool hasCustomVertexShader = materialAdapter->hasCustomShaderSnippet(QSSGShaderCache::ShaderType::Vertex);
+    const bool hasCustomFragmentShader = materialAdapter->hasCustomShaderSnippet(QSSGShaderCache::ShaderType::Fragment);
+    if (hasCustomVertexShader) {
+        QByteArray snippet = materialAdapter->customShaderSnippet(QSSGShaderCache::ShaderType::Vertex,
+                                                                  shaderLibraryManager,
+                                                                  m_viewCount >= 2);
+        if (materialAdapter->hasCustomShaderFunction(QSSGShaderCache::ShaderType::Vertex,
+                                                     QByteArrayLiteral("qt_customMain"),
+                                                     shaderLibraryManager))
+        {
+            if (usesInstancing)
+                insertVertexInstancedMainArgs(snippet);
+            else
+                insertVertexMainArgs(snippet);
+
+            if (materialAdapter->usesCustomSkinning()) {
+                vertexShader.addInclude("skinanim.glsllib");
+                vertexShader.addUniform("qt_boneTexture", "sampler2D");
+            }
+
+            if (materialAdapter->usesCustomMorphing()) {
+                vertexShader.addInclude("morphanim_custom.glsllib");
+                if (morphSize > 0)
+                    vertexShader.addUniformArray("qt_morphWeights", "float", morphSize);
+                vertexShader.addUniform("qt_morphTargetTexture", "sampler2DArray");
+                m_hasMorphing = false;
+            }
+
+            if (!materialAdapter->isUnshaded()) {
+                hasCustomShadedMain = true;
+            }
+        }
+        vertexShader << snippet;
+    }
+
+    vertexShader << "void main()"
+                 << "\n"
+                 << "{"
+                 << "\n";
+    // These local variables will be used for whole the pipeline
+    // instead of each attributes since it is more convenient
+    // for adding new routines.
+    vertexShader.append("    vec4 qt_vertPosition = vec4(attr_pos, 1.0);");
+    vertexShader.append("    vec3 qt_vertNormal = vec3(0.0);");
+    vertexShader.append("    vec3 qt_vertTangent = vec3(0.0);");
+    vertexShader.append("    vec3 qt_vertBinormal = vec3(0.0);");
+    if (meshHasTexCoord0 || hasCustomVertexShader)
+        vertexShader.append("    vec2 qt_vertUV0 = vec2(0.0);");
+    if (meshHasTexCoord1 || hasCustomVertexShader)
+        vertexShader.append("    vec2 qt_vertUV1 = vec2(0.0);");
+    if (m_hasSkinning || hasCustomVertexShader)
+        vertexShader.append("    ivec4 qt_vertJoints = ivec4(0);");
+    if (meshHasJointsAndWeights || m_hasSkinning || hasCustomVertexShader)
+        vertexShader.append("    vec4 qt_vertWeights = vec4(0.0);");
+    if (meshHasColors || usesInstancing || blendParticles || hasCustomVertexShader || hasCustomFragmentShader)
+        vertexShader.append("    vec4 qt_vertColor = vec4(1.0);"); // must be 1,1,1,1 to not alter when multiplying with it
+
+    if (!usesInstancing) {
+        if (m_viewCount < 2)
+            vertexShader.addUniform("qt_modelViewProjection", "mat4");
+        else
+            vertexShader.addUniformArray("qt_modelViewProjection", "mat4", m_viewCount);
+    } else {
+        // Must manualy calculate a MVP
+        vertexShader.addUniform("qt_modelMatrix", "mat4");
+        vertexShader.addUniform("qt_parentMatrix", "mat4");
+        if (m_viewCount < 2)
+            vertexShader.addUniform("qt_viewProjectionMatrix", "mat4");
+        else
+            vertexShader.addUniformArray("qt_viewProjectionMatrix", "mat4", m_viewCount);
+    }
+
+    // The custom fragment main should be skipped if this is a
+    // depth (or normal texture) pass, but not if it is also a OpaqueDepthPrePass
+    // because then we need to know the real alpha values
+    skipCustomFragmentSnippet = false;
+    const bool isDepthPass = inFeatureSet.isSet(QSSGShaderFeatures::Feature::DepthPass);
+    const bool isOpaqueDepthPrePass = inFeatureSet.isSet(QSSGShaderFeatures::Feature::OpaqueDepthPrePass);
+    skipCustomFragmentSnippet = (isDepthPass && !isOpaqueDepthPrePass);
+
+    if (hasCustomVertexShader || hasCustomFragmentShader) {
+        // This is both for unshaded and shaded. Regardless of any other
+        // condition we have to ensure the keywords (VIEW_MATRIX etc.) promised
+        // by the documentation are available in *both* the custom vertex and
+        // fragment shader snippets, even if only one of them is present.
+        if (m_viewCount < 2) {
+            vertexShader.addUniform("qt_viewProjectionMatrix", "mat4");
+            vertexShader.addUniform("qt_viewMatrix", "mat4");
+            vertexShader.addUniform("qt_cameraPosition", "vec3");
+            vertexShader.addUniform("qt_cameraDirection", "vec3");
+            if (usesProjectionMatrix)
+                vertexShader.addUniform("qt_projectionMatrix", "mat4");
+            if (usesInvProjectionMatrix)
+                vertexShader.addUniform("qt_inverseProjectionMatrix", "mat4");
+        } else {
+            vertexShader.addUniformArray("qt_viewProjectionMatrix", "mat4", m_viewCount);
+            vertexShader.addUniformArray("qt_viewMatrix", "mat4", m_viewCount);
+            vertexShader.addUniformArray("qt_cameraPosition", "vec3", m_viewCount);
+            vertexShader.addUniformArray("qt_cameraDirection", "vec3", m_viewCount);
+            if (usesProjectionMatrix)
+                vertexShader.addUniformArray("qt_projectionMatrix", "mat4", m_viewCount);
+            if (usesInvProjectionMatrix)
+                vertexShader.addUniformArray("qt_inverseProjectionMatrix", "mat4", m_viewCount);
+        }
+        vertexShader.addUniform("qt_modelMatrix", "mat4");
+        vertexShader.addUniform("qt_normalMatrix", "mat3");
+        vertexShader.addUniform("qt_cameraProperties", "vec2");
+    }
+
+    // With multiview, qt_viewIndex (aka VIEW_INDEX) is always present.
+    // Otherwise, we still make VIEW_INDEX functional (always 0) in custom
+    // materials, if the keyword is used.
+    if (m_viewCount >= 2) {
+        addFlatParameter("qt_viewIndex", "uint");
+        vertexShader.append("    qt_viewIndex = gl_ViewIndex;");
+    } else if (usesViewIndex) {
+        addFlatParameter("qt_viewIndex", "uint");
+        vertexShader.append("    qt_viewIndex = 0;");
+    }
+
+    if (meshHasNormals) {
+        vertexShader.append("    qt_vertNormal = attr_norm;");
+        vertexShader.addIncoming("attr_norm", "vec3");
+    }
+    if (meshHasTexCoord0) {
+        vertexShader.append("    qt_vertUV0 = attr_uv0;");
+        vertexShader.addIncoming("attr_uv0", "vec2");
+    }
+    if (meshHasTexCoord1) {
+        vertexShader.append("    qt_vertUV1 = attr_uv1;");
+        vertexShader.addIncoming("attr_uv1", "vec2");
+    }
+    if (meshHasTexCoordLightmap) {
+        vertexShader.append("    vec2 qt_vertLightmapUV = attr_lightmapuv;");
+        vertexShader.addIncoming("attr_lightmapuv", "vec2");
+    }
+    if (meshHasTangents) {
+        vertexShader.append("    qt_vertTangent = attr_textan;");
+        vertexShader.addIncoming("attr_textan", "vec3");
+    }
+    if (meshHasBinormals) {
+        vertexShader.append("    qt_vertBinormal = attr_binormal;");
+        vertexShader.addIncoming("attr_binormal", "vec3");
+    }
+    if (meshHasColors) {
+        vertexShader.append("    qt_vertColor = attr_color;");
+        vertexShader.addIncoming("attr_color", "vec4");
+    }
+
+    if (meshHasJointsAndWeights && (m_hasSkinning || hasCustomVertexShader)) {
+        if (usesFloatJointIndices) {
+            vertexShader.addIncoming("attr_joints", "vec4");
+            vertexShader.append("    qt_vertJoints = ivec4(attr_joints);");
+        } else {
+            vertexShader.addIncoming("attr_joints", "ivec4");
+            vertexShader.append("    qt_vertJoints = attr_joints;");
+        }
+        vertexShader.addIncoming("attr_weights", "vec4");
+        vertexShader.append("    qt_vertWeights = attr_weights;");
+    }
+
+    if (usesInstancing) {
+        vertexShader.append("    qt_vertColor *= qt_instanceColor;");
+        vertexShader.append("    mat4 qt_instanceMatrix = mat4(qt_instanceTransform0, qt_instanceTransform1, qt_instanceTransform2, vec4(0.0, 0.0, 0.0, 1.0));");
+        if (m_hasSkinning)
+            vertexShader.append("    mat4 qt_instancedModelMatrix =  qt_parentMatrix * transpose(qt_instanceMatrix);");
+        else
+            vertexShader.append("    mat4 qt_instancedModelMatrix =  qt_parentMatrix * transpose(qt_instanceMatrix) * qt_modelMatrix;");
+        vertexShader.append("    mat3 qt_instancedNormalMatrix = mat3(transpose(inverse(qt_instancedModelMatrix)));");
+        if (m_viewCount < 2)
+            vertexShader.append("    mat4 qt_instancedMVPMatrix = qt_viewProjectionMatrix * qt_instancedModelMatrix;");
+        else
+            vertexShader.append("    mat4 qt_instancedMVPMatrix = qt_viewProjectionMatrix[qt_viewIndex] * qt_instancedModelMatrix;");
+    }
+
+    if (!materialAdapter->isUnshaded() || !hasCustomVertexShader) {
+        vertexShader << "    vec3 qt_uTransform;\n";
+        vertexShader << "    vec3 qt_vTransform;\n";
+
+        if (hasCustomShadedMain)
+            vertexShader.append(customMainCallWithArguments(usesInstancing));
+
+        if (m_hasMorphing && !hasCustomVertexShader)
+            vertexShader.append("    qt_vertPosition.xyz = qt_getTargetPosition(qt_vertPosition.xyz);");
+
+        m_needsSkinning = m_hasSkinning && !materialAdapter->usesCustomSkinning();
+        if (m_needsSkinning) {
+            vertexShader.append("    mat4 skinMat = mat4(1);");
+            vertexShader.append("    if (qt_vertWeights != vec4(0.0)) {");
+            vertexShader.append("        skinMat = qt_getSkinMatrix(qt_vertJoints, qt_vertWeights);");
+            vertexShader.append("        qt_vertPosition = skinMat * qt_vertPosition;");
+            vertexShader.append("    }");
+        }
+        if (blendParticles) {
+            vertexShader.append("    qt_vertPosition.xyz = qt_applyParticle(qt_vertPosition.xyz, qt_vertNormal, qt_vertColor, qt_vertNormal, qt_vertColor, qt_particleMatrix);");
+        }
+
+        if (!hasCustomShadedMain || !overridesPosition) {
+            if (!usesInstancing) {
+                if (m_viewCount < 2)
+                    vertexShader.append("    gl_Position = qt_modelViewProjection * qt_vertPosition;");
+                else
+                    vertexShader.append("    gl_Position = qt_modelViewProjection[qt_viewIndex] * qt_vertPosition;");
+            } else {
+                vertexShader.append("    gl_Position = qt_instancedMVPMatrix * qt_vertPosition;");
+            }
+        }
+    }
+
+    if (usesPointsTopology && !hasCustomVertexShader) {
+        vertexShader.addUniform("qt_materialPointSize", "float");
+        vertexShader.append("    gl_PointSize = qt_materialPointSize;");
+    } // with a custom vertex shader it is up to it to set gl_PointSize (aka POINT_SIZE)
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgvertexpipelineimpl.cpp, line 433, as _ZN26QSSGMaterialVertexPipeline23beginFragmentGenerationER24QSSGShaderLibraryManagerN15QSSGRenderLayer9OITMethodE
+inline void QSSGMaterialVertexPipeline::beginFragmentGeneration(QSSGShaderLibraryManager &shaderLibraryManager, QSSGRenderLayer::OITMethod oitMethod)
+{
+    fragment().addUniform("qt_material_properties", "vec4");
+    fragment().addUniform("qt_rhi_properties", "vec4");
+
+    if (m_viewCount < 2) {
+        fragment().addUniform("qt_viewMatrix", "mat4");
+    } else {
+        fragment().addUniformArray("qt_viewMatrix", "mat4", m_viewCount);
+    }
+
+    if (!skipCustomFragmentSnippet && materialAdapter->hasCustomShaderSnippet(QSSGShaderCache::ShaderType::Fragment)) {
+        QByteArray snippet = materialAdapter->customShaderSnippet(QSSGShaderCache::ShaderType::Fragment,
+                                                                  shaderLibraryManager,
+                                                                  m_viewCount >= 2);
+        if (!materialAdapter->isUnshaded()) {
+            insertAmbientLightProcessorArgs(snippet, materialAdapter);
+            insertIblProbeProcessorArgs(snippet, materialAdapter);
+            insertSpecularLightProcessorArgs(snippet, materialAdapter);
+            insertSpotLightProcessorArgs(snippet, materialAdapter);
+            insertPointLightProcessorArgs(snippet, materialAdapter);
+            insertDirectionalLightProcessorArgs(snippet, materialAdapter);
+            insertFragmentMainArgs(snippet, materialAdapter);
+            insertPostProcessorArgs(snippet, materialAdapter);
+            auto sharedVars = extractSharedVarsTypeDefinition(snippet, materialAdapter);
+            fragment().addTypeDeclaration("QT_SHARED_VARS", sharedVars);
+        }
+        fragment() << snippet;
+    }
+
+    if (oitMethod != QSSGRenderLayer::OITMethod::None) {
+        if (oitMethod == QSSGRenderLayer::OITMethod::LinkedList) {
+            // Early tests are required since we can't undo modifications to
+            // the image data structures after running the fragment shader.
+            // Modifying depth in fragment shader is not possible then.
+            fragment() << "layout(early_fragment_tests) in;" << "\n";
+        }
+        if (oitMethod == QSSGRenderLayer::OITMethod::WeightedBlended) {
+            fragment().addDefinition("QSSG_OIT_METHOD", "QSSG_OIT_WEIGHTED_BLENDED");
+            fragment() << "layout(location = 1) out vec4 revealageOutput;" << "\n";
+        } else if (oitMethod == QSSGRenderLayer::OITMethod::LinkedList) {
+            fragment() << "#extension GL_ARB_shading_language_packing : enable" << "\n";
+            fragment().addDefinition("QSSG_OIT_METHOD", "QSSG_OIT_LINKED_LIST");
+        }
+    }
+    fragment() << "void main()"
+               << "\n"
+               << "{"
+               << "\n";
+
+    if (!materialAdapter->isUnshaded() || !materialAdapter->hasCustomShaderSnippet(QSSGShaderCache::ShaderType::Fragment))
+        fragment() << "    float qt_objectOpacity = qt_material_properties.a;\n";
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgvertexpipelineimpl.cpp, line 562, as _ZN26QSSGMaterialVertexPipeline19endVertexGenerationEv
+inline void QSSGMaterialVertexPipeline::endVertexGeneration()
+{
+    if (materialAdapter->isUnshaded() && materialAdapter->hasCustomShaderSnippet(QSSGShaderCache::ShaderType::Vertex))
+         vertex() << customMainCallWithArguments(usesInstancing);
+    vertex().append("}");
+}
 //  -----------------------------------------------------------------------
 
 //  QSSGMaterialVertexPipeline::QSSGMaterialVertexPipeline(QSSGProgramGenerat

@@ -13,11 +13,22 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtQuick3DUtils import QSSGNodeId
+from . import QSSGPrepContextId, QSSGRenderablesId
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from ..QtGui import QMatrix4x4
+  from . import QSSGFrameData
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QMatrix4x4 = WAIT['QMatrix4x4']
+  QSSGFrameData = WAIT['QSSGFrameData']
 
 
 class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
@@ -32,42 +43,22 @@ class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGModelHelpers yet. It can be made from Python, in 1
-  way; see '__init__'.
+  Every function of Qt's QSSGModelHelpers that has a ritual and that Python
+  can call so far, 6 names in all: 'getGlobalTransform', 'getLocalTransform',
+  'getGlobalOpacity', 'getLocalOpacity', 'setGlobalTransform',
+  'setGlobalOpacity'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QSSGModelHelpers::setModelMaterials(const QSSGFrameData
     &frameData, QSSGRenderablesId renderablesId, QSSGNodeId model,
-    MaterialList materials)': names the enum 'QSSGRenderablesId', whose class
-    cannot be named here.
+    MaterialList materials)': names a list of the enum 'QSSGResourceId',
+    which no class declares, so no class has the rituals of its list.
   - Qt's 'void QSSGModelHelpers::setModelMaterials(const QSSGFrameData
     &frameData, QSSGRenderablesId renderablesId, MaterialList materials)':
-    names the enum 'QSSGRenderablesId', whose class cannot be named here.
-  - Qt's 'QMatrix4x4 QSSGModelHelpers::getGlobalTransform(const QSSGFrameData
-    &frameData, QSSGNodeId model, QSSGPrepContextId prepId)': names the enum
-    'QSSGNodeId', whose class cannot be named here.
-  - Qt's 'QMatrix4x4 QSSGModelHelpers::getLocalTransform(const QSSGFrameData
-    &frameData, QSSGNodeId model)': names the enum 'QSSGNodeId', whose class
-    cannot be named here.
-  - Qt's 'float QSSGModelHelpers::getGlobalOpacity(const QSSGFrameData
-    &frameData, QSSGNodeId model)': names the enum 'QSSGNodeId', whose class
-    cannot be named here.
-  - Qt's 'float QSSGModelHelpers::getGlobalOpacity(const QSSGFrameData
-    &frameData, QSSGNodeId model, QSSGPrepContextId prepId)': names the enum
-    'QSSGNodeId', whose class cannot be named here.
-  - Qt's 'float QSSGModelHelpers::getLocalOpacity(const QSSGFrameData
-    &frameData, QSSGNodeId model)': names the enum 'QSSGNodeId', whose class
-    cannot be named here.
-  - Qt's 'void QSSGModelHelpers::setGlobalTransform(const QSSGFrameData
-    &frameData, QSSGRenderablesId prepId, QSSGNodeId model, const QMatrix4x4
-    &transform)': names the enum 'QSSGRenderablesId', whose class cannot be
-    named here.
-  - Qt's 'void QSSGModelHelpers::setGlobalOpacity(const QSSGFrameData
-    &frameData, QSSGRenderablesId renderablesId, QSSGNodeId model, float
-    opacity)': names the enum 'QSSGRenderablesId', whose class cannot be
-    named here.
+    names a list of the enum 'QSSGResourceId', which no class declares, so no
+    class has the rituals of its list.
   - Qt's 'QSSGModelHelpers::~QSSGModelHelpers()': the destructor: Python
     removes its C++ QSSGModelHelpers by it, and has no other use for it.
 
@@ -89,8 +80,6 @@ class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGModelHelpers back gives a copy the ritual made
     for Python, in a new cute QSSGModelHelpers.
   - Each name of Qt's QSSGModelHelpers that has no cute function yet,
-    'getGlobalOpacity', 'getGlobalTransform', 'getLocalOpacity',
-    'getLocalTransform', 'setGlobalOpacity', 'setGlobalTransform',
     'setModelMaterials', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
@@ -98,6 +87,264 @@ class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QSSGFrameData, QSSGNodeId, QSSGPrepContextId)
+  def getGlobalTransform(
+      frameData: QSSGFrameData,
+      model: QSSGNodeId,
+      prepId: QSSGPrepContextId,
+  ) -> QMatrix4x4:
+    """
+    Calls Qt's 'QMatrix4x4 QSSGModelHelpers::getGlobalTransform(const
+    QSSGFrameData &frameData, QSSGNodeId model, QSSGPrepContextId prepId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmodelhelpers.html#getGlobalTransform
+
+    Parameters
+    ----------
+
+    frameData : QSSGFrameData
+      Passed on as a value: Qt reads the C++ QSSGFrameData, which stays
+      Python's own.
+
+    model : QSSGNodeId
+      Passed on as its number.
+
+    prepId : QSSGPrepContextId
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QMatrix4x4
+      A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
+    """
+    #  QMatrix4x4 QSSGModelHelpers::getGlobalTransform(const QSSGFrameData
+    #      &frameData, QSSGNodeId model, QSSGPrepContextId prepId)
+    address = Rituals.call(
+        'ritual_ZN16QSSGModelHelpers18getGlobalTransformERK13QSSGFrameData1'
+        '0QSSGNodeId17QSSGPrepContextId',
+        CuteMixin._valueOf(frameData), model.value, prepId.value,
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteOwning(address)
+
+  @staticmethod
+  @overload(QSSGFrameData, QSSGNodeId)
+  def getLocalTransform(
+      frameData: QSSGFrameData,
+      model: QSSGNodeId,
+  ) -> QMatrix4x4:
+    """
+    Calls Qt's 'QMatrix4x4 QSSGModelHelpers::getLocalTransform(const
+    QSSGFrameData &frameData, QSSGNodeId model)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmodelhelpers.html#getLocalTransform
+
+    Parameters
+    ----------
+
+    frameData : QSSGFrameData
+      Passed on as a value: Qt reads the C++ QSSGFrameData, which stays
+      Python's own.
+
+    model : QSSGNodeId
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QMatrix4x4
+      A new cute QMatrix4x4 around the copy Qt gave back. Python owns it.
+    """
+    #  QMatrix4x4 QSSGModelHelpers::getLocalTransform(const QSSGFrameData
+    #      &frameData, QSSGNodeId model)
+    address = Rituals.call(
+        'ritual_ZN16QSSGModelHelpers17getLocalTransformERK13QSSGFrameData10'
+        'QSSGNodeId',
+        CuteMixin._valueOf(frameData), model.value,
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteOwning(address)
+
+  @staticmethod
+  @overload(QSSGFrameData, QSSGNodeId)
+  def getGlobalOpacity(frameData: QSSGFrameData, model: QSSGNodeId) -> float:
+    """
+    Calls Qt's 'float QSSGModelHelpers::getGlobalOpacity(const QSSGFrameData
+    &frameData, QSSGNodeId model)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmodelhelpers.html#getGlobalOpacity
+
+    Parameters
+    ----------
+
+    frameData : QSSGFrameData
+      Passed on as a value: Qt reads the C++ QSSGFrameData, which stays
+      Python's own.
+
+    model : QSSGNodeId
+      Passed on as its number.
+    """
+    #  float QSSGModelHelpers::getGlobalOpacity(const QSSGFrameData
+    #      &frameData, QSSGNodeId model)
+    return Rituals.call(
+        'ritual_ZN16QSSGModelHelpers16getGlobalOpacityERK13QSSGFrameData10Q'
+        'SSGNodeId',
+        CuteMixin._valueOf(frameData), model.value,
+    )
+
+  @staticmethod
+  @overload(QSSGFrameData, QSSGNodeId, QSSGPrepContextId)
+  def getGlobalOpacity(
+      frameData: QSSGFrameData,
+      model: QSSGNodeId,
+      prepId: QSSGPrepContextId,
+  ) -> float:
+    """
+    Calls Qt's 'float QSSGModelHelpers::getGlobalOpacity(const QSSGFrameData
+    &frameData, QSSGNodeId model, QSSGPrepContextId prepId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmodelhelpers.html#getGlobalOpacity
+
+    Parameters
+    ----------
+
+    frameData : QSSGFrameData
+      Passed on as a value: Qt reads the C++ QSSGFrameData, which stays
+      Python's own.
+
+    model : QSSGNodeId
+      Passed on as its number.
+
+    prepId : QSSGPrepContextId
+      Passed on as its number.
+    """
+    #  float QSSGModelHelpers::getGlobalOpacity(const QSSGFrameData
+    #      &frameData, QSSGNodeId model, QSSGPrepContextId prepId)
+    return Rituals.call(
+        'ritual_ZN16QSSGModelHelpers16getGlobalOpacityERK13QSSGFrameData10Q'
+        'SSGNodeId17QSSGPrepContextId',
+        CuteMixin._valueOf(frameData), model.value, prepId.value,
+    )
+
+  @staticmethod
+  @overload(QSSGFrameData, QSSGNodeId)
+  def getLocalOpacity(frameData: QSSGFrameData, model: QSSGNodeId) -> float:
+    """
+    Calls Qt's 'float QSSGModelHelpers::getLocalOpacity(const QSSGFrameData
+    &frameData, QSSGNodeId model)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmodelhelpers.html#getLocalOpacity
+
+    Parameters
+    ----------
+
+    frameData : QSSGFrameData
+      Passed on as a value: Qt reads the C++ QSSGFrameData, which stays
+      Python's own.
+
+    model : QSSGNodeId
+      Passed on as its number.
+    """
+    #  float QSSGModelHelpers::getLocalOpacity(const QSSGFrameData
+    #      &frameData, QSSGNodeId model)
+    return Rituals.call(
+        'ritual_ZN16QSSGModelHelpers15getLocalOpacityERK13QSSGFrameData10QS'
+        'SGNodeId',
+        CuteMixin._valueOf(frameData), model.value,
+    )
+
+  @staticmethod
+  @overload(QSSGFrameData, QSSGRenderablesId, QSSGNodeId, QMatrix4x4)
+  def setGlobalTransform(
+      frameData: QSSGFrameData,
+      prepId: QSSGRenderablesId,
+      model: QSSGNodeId,
+      transform: QMatrix4x4,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGModelHelpers::setGlobalTransform(const QSSGFrameData
+    &frameData, QSSGRenderablesId prepId, QSSGNodeId model, const QMatrix4x4
+    &transform)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmodelhelpers.html#setGlobalTransform
+
+    Parameters
+    ----------
+
+    frameData : QSSGFrameData
+      Passed on as a value: Qt reads the C++ QSSGFrameData, which stays
+      Python's own.
+
+    prepId : QSSGRenderablesId
+      Passed on as its number.
+
+    model : QSSGNodeId
+      Passed on as its number.
+
+    transform : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+    """
+    #  void QSSGModelHelpers::setGlobalTransform(const QSSGFrameData
+    #      &frameData, QSSGRenderablesId prepId, QSSGNodeId model, const
+    #      QMatrix4x4 &transform)
+    Rituals.call(
+        'ritual_ZN16QSSGModelHelpers18setGlobalTransformERK13QSSGFrameData1'
+        '7QSSGRenderablesId10QSSGNodeIdRK10QMatrix4x4',
+        CuteMixin._valueOf(frameData), prepId.value, model.value,
+        CuteMixin._valueOf(transform),
+    )
+
+  @staticmethod
+  @overload(QSSGFrameData, QSSGRenderablesId, QSSGNodeId, float)
+  def setGlobalOpacity(
+      frameData: QSSGFrameData,
+      renderablesId: QSSGRenderablesId,
+      model: QSSGNodeId,
+      opacity: float,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGModelHelpers::setGlobalOpacity(const QSSGFrameData
+    &frameData, QSSGRenderablesId renderablesId, QSSGNodeId model, float
+    opacity)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmodelhelpers.html#setGlobalOpacity
+
+    Parameters
+    ----------
+
+    frameData : QSSGFrameData
+      Passed on as a value: Qt reads the C++ QSSGFrameData, which stays
+      Python's own.
+
+    renderablesId : QSSGRenderablesId
+      Passed on as its number.
+
+    model : QSSGNodeId
+      Passed on as its number.
+
+    opacity : float
+      Passed on as it is.
+    """
+    #  void QSSGModelHelpers::setGlobalOpacity(const QSSGFrameData
+    #      &frameData, QSSGRenderablesId renderablesId, QSSGNodeId model,
+    #      float opacity)
+    Rituals.call(
+        'ritual_ZN16QSSGModelHelpers16setGlobalOpacityERK13QSSGFrameData17Q'
+        'SSGRenderablesId10QSSGNodeIdf',
+        CuteMixin._valueOf(frameData), renderablesId.value, model.value,
+        opacity,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,112 +441,25 @@ class QSSGModelHelpers(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def getGlobalOpacity(*__, **_) -> Never:
-    """
-    - Qt's 'float QSSGModelHelpers::getGlobalOpacity(const QSSGFrameData
-      &frameData, QSSGNodeId model)': names the enum 'QSSGNodeId', whose
-      class cannot be named here.
-    - Qt's 'float QSSGModelHelpers::getGlobalOpacity(const QSSGFrameData
-      &frameData, QSSGNodeId model, QSSGPrepContextId prepId)': names the
-      enum 'QSSGNodeId', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGModelHelpers.getGlobalOpacity' has no cute function yet. Qt's "
-        "'float QSSGModelHelpers::getGlobalOpacity(const QSSGFrameData "
-        "&frameData, QSSGNodeId model)': names the enum 'QSSGNodeId', whose "
-        "class cannot be named here. Qt's 'float "
-        "QSSGModelHelpers::getGlobalOpacity(const QSSGFrameData &frameData, "
-        "QSSGNodeId model, QSSGPrepContextId prepId)': names the enum "
-        "'QSSGNodeId', whose class cannot be named here.")
-
-  @staticmethod
-  def getGlobalTransform(*__, **_) -> Never:
-    """
-    Qt's 'QMatrix4x4 QSSGModelHelpers::getGlobalTransform(const QSSGFrameData
-    &frameData, QSSGNodeId model, QSSGPrepContextId prepId)': names the enum
-    'QSSGNodeId', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGModelHelpers.getGlobalTransform' has no cute function yet. "
-        "Qt's 'QMatrix4x4 QSSGModelHelpers::getGlobalTransform(const "
-        "QSSGFrameData &frameData, QSSGNodeId model, QSSGPrepContextId "
-        "prepId)': names the enum 'QSSGNodeId', whose class cannot be named "
-        "here.")
-
-  @staticmethod
-  def getLocalOpacity(*__, **_) -> Never:
-    """
-    Qt's 'float QSSGModelHelpers::getLocalOpacity(const QSSGFrameData
-    &frameData, QSSGNodeId model)': names the enum 'QSSGNodeId', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGModelHelpers.getLocalOpacity' has no cute function yet. Qt's "
-        "'float QSSGModelHelpers::getLocalOpacity(const QSSGFrameData "
-        "&frameData, QSSGNodeId model)': names the enum 'QSSGNodeId', whose "
-        "class cannot be named here.")
-
-  @staticmethod
-  def getLocalTransform(*__, **_) -> Never:
-    """
-    Qt's 'QMatrix4x4 QSSGModelHelpers::getLocalTransform(const QSSGFrameData
-    &frameData, QSSGNodeId model)': names the enum 'QSSGNodeId', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGModelHelpers.getLocalTransform' has no cute function yet. "
-        "Qt's 'QMatrix4x4 QSSGModelHelpers::getLocalTransform(const "
-        "QSSGFrameData &frameData, QSSGNodeId model)': names the enum "
-        "'QSSGNodeId', whose class cannot be named here.")
-
-  @staticmethod
-  def setGlobalOpacity(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGModelHelpers::setGlobalOpacity(const QSSGFrameData
-    &frameData, QSSGRenderablesId renderablesId, QSSGNodeId model, float
-    opacity)': names the enum 'QSSGRenderablesId', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'QSSGModelHelpers.setGlobalOpacity' has no cute function yet. Qt's "
-        "'void QSSGModelHelpers::setGlobalOpacity(const QSSGFrameData "
-        "&frameData, QSSGRenderablesId renderablesId, QSSGNodeId model, "
-        "float opacity)': names the enum 'QSSGRenderablesId', whose class "
-        "cannot be named here.")
-
-  @staticmethod
-  def setGlobalTransform(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGModelHelpers::setGlobalTransform(const QSSGFrameData
-    &frameData, QSSGRenderablesId prepId, QSSGNodeId model, const QMatrix4x4
-    &transform)': names the enum 'QSSGRenderablesId', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'QSSGModelHelpers.setGlobalTransform' has no cute function yet. "
-        "Qt's 'void QSSGModelHelpers::setGlobalTransform(const "
-        "QSSGFrameData &frameData, QSSGRenderablesId prepId, QSSGNodeId "
-        "model, const QMatrix4x4 &transform)': names the enum "
-        "'QSSGRenderablesId', whose class cannot be named here.")
-
-  @staticmethod
   def setModelMaterials(*__, **_) -> Never:
     """
     - Qt's 'void QSSGModelHelpers::setModelMaterials(const QSSGFrameData
       &frameData, QSSGRenderablesId renderablesId, QSSGNodeId model,
-      MaterialList materials)': names the enum 'QSSGRenderablesId', whose
-      class cannot be named here.
+      MaterialList materials)': names a list of the enum 'QSSGResourceId',
+      which no class declares, so no class has the rituals of its list.
     - Qt's 'void QSSGModelHelpers::setModelMaterials(const QSSGFrameData
       &frameData, QSSGRenderablesId renderablesId, MaterialList materials)':
-      names the enum 'QSSGRenderablesId', whose class cannot be named here.
+      names a list of the enum 'QSSGResourceId', which no class declares, so
+      no class has the rituals of its list.
     """
     raise NotImplementedError(
         "'QSSGModelHelpers.setModelMaterials' has no cute function yet. "
         "Qt's 'void QSSGModelHelpers::setModelMaterials(const QSSGFrameData "
         "&frameData, QSSGRenderablesId renderablesId, QSSGNodeId model, "
-        "MaterialList materials)': names the enum 'QSSGRenderablesId', "
-        "whose class cannot be named here. Qt's 'void "
+        "MaterialList materials)': names a list of the enum "
+        "'QSSGResourceId', which no class declares, so no class has the "
+        "rituals of its list. Qt's 'void "
         "QSSGModelHelpers::setModelMaterials(const QSSGFrameData "
         "&frameData, QSSGRenderablesId renderablesId, MaterialList "
-        "materials)': names the enum 'QSSGRenderablesId', whose class "
-        "cannot be named here.")
+        "materials)': names a list of the enum 'QSSGResourceId', which no "
+        "class declares, so no class has the rituals of its list.")

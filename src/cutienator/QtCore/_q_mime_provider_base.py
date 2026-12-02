@@ -20,12 +20,12 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from . import QStringList
+from . import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QByteArray, QMimeGlobMatchResult, QMimeMagicResult
+  from . import QByteArray, QMimeGlobMatchResult, QMimeMagicResult, QMimeType
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -33,6 +33,7 @@ else:
   QByteArray = WAIT['QByteArray']
   QMimeGlobMatchResult = WAIT['QMimeGlobMatchResult']
   QMimeMagicResult = WAIT['QMimeMagicResult']
+  QMimeType = WAIT['QMimeType']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -48,26 +49,21 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMimeProviderBase that has a ritual and that Python
-  can call so far, 15 names in all: 'isValid', 'isInternalDatabase',
-  'knowsMimeType', 'addFileNameMatches', 'resolveAlias', 'findByMagic',
-  'hasGlobDeleteAll', 'globPatterns', 'icon', 'genericIcon', 'ensureLoaded',
-  'directory', 'overrideProvider', 'setOverrideProvider',
-  'isMimeTypeGlobsExcluded'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QMimeProviderBase that Python can read are attributes, 3 in all: 'm_db',
-  'm_directory', 'm_overrideProvider'; see the section 'NAMESPACE'.
+  can call so far, 18 names in all: 'isValid', 'isInternalDatabase',
+  'knowsMimeType', 'addFileNameMatches', 'addParents', 'resolveAlias',
+  'addAliases', 'findByMagic', 'addAllMimeTypes', 'hasGlobDeleteAll',
+  'globPatterns', 'icon', 'genericIcon', 'ensureLoaded', 'directory',
+  'overrideProvider', 'setOverrideProvider', 'isMimeTypeGlobsExcluded'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QMimeProviderBase that Python can
+  read are attributes, 3 in all: 'm_db', 'm_directory', 'm_overrideProvider';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QMimeProviderBase::~QMimeProviderBase()': the destructor: Python
     never removes a C++ QMimeProviderBase.
-  - Qt's 'void QMimeProviderBase::addParents(const QString &mime, QStringList
-    &result)': names 'QStringList', which has no cute class yet.
-  - Qt's 'void QMimeProviderBase::addAliases(const QString &name, QStringList
-    &result)': names 'QStringList', which has no cute class yet.
-  - Qt's 'void QMimeProviderBase::addAllMimeTypes(QList<QMimeType> &result)':
-    names 'QList<QMimeType>', which has no cute class yet.
   - Qt's 'QMimeTypePrivate::LocaleHash
     QMimeProviderBase::localeComments(const QString &name)': gives a type
     Python has no way to take yet.
@@ -76,8 +72,8 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
   ------------------
 
   3 of the 23 functions Qt declares: 2 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -91,9 +87,8 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QMimeProviderBase.
   - Each name of Qt's QMimeProviderBase that has no cute function yet,
-    '__init__', 'addAliases', 'addAllMimeTypes', 'addParents',
-    'localeComments', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    '__init__', 'localeComments', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,7 +103,7 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMimeProviderBase'
 
-  #  A C++ QMimeProviderBase Python makes is of a C++ class of ours, in which
+  #  A C++ QMimeProviderBase Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QMimeProviderBase'
@@ -132,9 +127,6 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
       'localeComments': (
           'QMimeTypePrivate::LocaleHash '
           'QMimeProviderBase::localeComments(const QString &)',
-      ),
-      'globPatterns': (
-          'QStringList QMimeProviderBase::globPatterns(const QString &)',
       ),
   }
 
@@ -188,6 +180,13 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
       'hasGlobDeleteAll': (
           ('_ZN17QMimeProviderBase16hasGlobDeleteAllERK7QString',
            ('bool', 'number', ''),
+           (
+               ('address', 'text', ''),
+           )),
+      ),
+      'globPatterns': (
+          ('_ZN17QMimeProviderBase12globPatternsERK7QString',
+           ('address', 'list', 'QList|text'),
            (
                ('address', 'text', ''),
            )),
@@ -424,15 +423,14 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QMimeProviderBase::QMimeProviderBase(QMimeDatabasePrivate *db,
     const QString &directory)': the class is abstract, so C++ cannot make
-    one, and the C++ class of ours does not fill in every function it leaves
-    open.
+    one, and the Cute++ class does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QMimeProviderBase.__init__' has no cute function yet. Qt's "
         "'QMimeProviderBase::QMimeProviderBase(QMimeDatabasePrivate *db, "
         "const QString &directory)': the class is abstract, so C++ cannot "
-        "make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+        "make one, and the Cute++ class does not fill in every function it "
+        "leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -511,6 +509,34 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
 
+  @overload(str, QStringList)
+  @abstract
+  def addParents(self, mime: str, result: QStringList) -> QStringList:
+    """
+    Qt's 'void QMimeProviderBase::addParents(const QString &mime, QStringList
+    &result)', an abstract method: a class built on QMimeProviderBase writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmimeproviderbase.html#addParents
+
+    Parameters
+    ----------
+
+    mime : str
+      Passed on as it is: a QString is made of it for the call.
+
+    result : QStringList
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QStringList
+      What 'result' are to hold, in that order.
+    """
+
   @overload(str)
   @abstract
   def resolveAlias(self, name: str) -> str:
@@ -536,6 +562,34 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
 
+  @overload(str, QStringList)
+  @abstract
+  def addAliases(self, name: str, result: QStringList) -> QStringList:
+    """
+    Qt's 'void QMimeProviderBase::addAliases(const QString &name, QStringList
+    &result)', an abstract method: a class built on QMimeProviderBase writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmimeproviderbase.html#addAliases
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    result : QStringList
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QStringList
+      What 'result' are to hold, in that order.
+    """
+
   @overload(QByteArray, QMimeMagicResult)
   @abstract
   def findByMagic(self, data: QByteArray, result: QMimeMagicResult) -> None:
@@ -559,6 +613,32 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
     """
 
+  @overload(QList[QMimeType])
+  @abstract
+  def addAllMimeTypes(self, result: QList[QMimeType]) -> QList[QMimeType]:
+    """
+    Qt's 'void QMimeProviderBase::addAllMimeTypes(QList<QMimeType> &result)',
+    an abstract method: a class built on QMimeProviderBase writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimeproviderbase.html#addAllMimeTypes
+
+    Parameters
+    ----------
+
+    result : QList[QMimeType]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[QMimeType]
+      What 'result' are to hold, in that order.
+    """
+
   @overload(str)
   @abstract
   def hasGlobDeleteAll(self, name: str) -> bool:
@@ -579,10 +659,13 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(str)
+  @abstract
   def globPatterns(self, name: str) -> QStringList:
     """
-    Calls Qt's 'QStringList QMimeProviderBase::globPatterns(const QString
-    &name)'.
+    Qt's 'QStringList QMimeProviderBase::globPatterns(const QString &name)',
+    an abstract method: a class built on QMimeProviderBase writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qmimeproviderbase.html#globPatterns
@@ -599,11 +682,6 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QMimeProviderBase::globPatterns(const QString &name)
-    address = self.uglySide.call(
-        'ritual_ZN17QMimeProviderBase12globPatternsERK7QString', name,
-    )
-    return QStringList._cuteOwning(address)
 
   @overload(str)
   @abstract
@@ -665,41 +743,6 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN17QMimeProviderBase12ensureLoadedEv'
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def addAliases(*__, **_) -> Never:
-    """
-    Qt's 'void QMimeProviderBase::addAliases(const QString &name, QStringList
-    &result)': names 'QStringList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMimeProviderBase.addAliases' has no cute function yet. Qt's "
-        "'void QMimeProviderBase::addAliases(const QString &name, "
-        "QStringList &result)': names 'QStringList', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def addAllMimeTypes(*__, **_) -> Never:
-    """
-    Qt's 'void QMimeProviderBase::addAllMimeTypes(QList<QMimeType> &result)':
-    names 'QList<QMimeType>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMimeProviderBase.addAllMimeTypes' has no cute function yet. Qt's "
-        "'void QMimeProviderBase::addAllMimeTypes(QList<QMimeType> "
-        "&result)': names 'QList<QMimeType>', which has no cute class yet.")
-
-  @staticmethod
-  def addParents(*__, **_) -> Never:
-    """
-    Qt's 'void QMimeProviderBase::addParents(const QString &mime, QStringList
-    &result)': names 'QStringList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMimeProviderBase.addParents' has no cute function yet. Qt's "
-        "'void QMimeProviderBase::addParents(const QString &mime, "
-        "QStringList &result)': names 'QStringList', which has no cute "
-        "class yet.")
 
   @staticmethod
   def localeComments(*__, **_) -> Never:

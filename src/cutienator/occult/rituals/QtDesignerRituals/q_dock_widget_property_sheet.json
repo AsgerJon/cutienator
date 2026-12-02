@@ -23,6 +23,7 @@
     "ritual_take_QDockWidgetPropertySheet": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDockWidgetPropertySheet": ["address"],
     "ritual_own_ZNK24QDockWidgetPropertySheet9isEnabledEi": [
       "bool", "address", "int"
     ]

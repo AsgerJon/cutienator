@@ -13,6 +13,21 @@
     ],
     "ritual_set_19QQmlJSImportVisitor28PendingMethodTypeAnnotations10methodName": [
       "nothing", "address", "text"
+    ],
+    "ritual_list_make_QQmlJSImportVisitor__PendingMethodTypeAnnotations": [
+      "address"
+    ],
+    "ritual_list_add_QQmlJSImportVisitor__PendingMethodTypeAnnotations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlJSImportVisitor__PendingMethodTypeAnnotations": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQmlJSImportVisitor__PendingMethodTypeAnnotations": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlJSImportVisitor__PendingMethodTypeAnnotations": [
+      "nothing", "address"
     ]
   }
 }

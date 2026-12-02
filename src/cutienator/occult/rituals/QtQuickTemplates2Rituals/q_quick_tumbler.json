@@ -83,6 +83,7 @@
     "ritual_ZN13QQuickTumbler6d_funcEv": ["address", "address"],
     "ritual_ZNK13QQuickTumbler6d_funcEv": ["address", "address"],
     "ritual_take_QQuickTumbler": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickTumbler": ["address"],
     "ritual_own_ZN13QQuickTumbler14geometryChangeERK6QRectFS2_": [
       "nothing", "address", "address", "address"
     ],

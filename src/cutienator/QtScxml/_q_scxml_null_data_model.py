@@ -141,8 +141,8 @@ class QScxmlNullDataModel(QScxmlDataModel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlNullDataModel'
 
-  #  A C++ QScxmlNullDataModel Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QScxmlNullDataModel Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QScxmlNullDataModel'
 
@@ -387,10 +387,13 @@ class QScxmlNullDataModel(QScxmlDataModel):
       a value does not fit.
     """
     #  bool QScxmlNullDataModel::setup(const QVariantMap &initialDataValues)
-    return self.uglySide.call(
-        'ritual_ZN19QScxmlNullDataModel5setupERK4QMapI7QString8QVariantE',
-        self._valueOf(initialDataValues),
-    )
+    ritual = (
+        'ritual_ZN19QScxmlNullDataModel5setupERK4QMapI7QString8QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QScxmlNullDataModel5setupERK4QMapI7QString8QVaria'
+          'ntE')
+    return self.uglySide.call(ritual, self._valueOf(initialDataValues))
 
   @overload(int)
   def evaluateToString(self, id: int) -> Tuple[str, bool]:

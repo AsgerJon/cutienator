@@ -16,7 +16,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QDesignerFormEditorInterface
@@ -40,8 +40,8 @@ class QDesignerMetaDataBaseInterface(QObject):
 
   Every function of Qt's QDesignerMetaDataBaseInterface that has a ritual and
   that Python can call so far, 8 names in all: 'metaObject', 'tr', 'item',
-  'add', 'remove', 'objects', 'core', 'changed'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'add', 'remove', 'objects', 'core', 'changed'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +57,7 @@ class QDesignerMetaDataBaseInterface(QObject):
   What has no ritual
   ------------------
 
-  3 of the 14 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 14 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -75,9 +73,6 @@ class QDesignerMetaDataBaseInterface(QObject):
   - Qt tells when it has removed the C++ QDesignerMetaDataBaseInterface.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QDesignerMetaDataBaseInterface that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,21 +135,10 @@ class QDesignerMetaDataBaseInterface(QObject):
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('changed',)
 
-  #  A C++ QDesignerMetaDataBaseInterface Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QDesignerMetaDataBaseInterface Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDesignerMetaDataBaseInterface'
-
-  #  The functions Qt calls itself that QDesignerMetaDataBaseInterface is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'objects': (
-          'QList<QObject *> QDesignerMetaDataBaseInterface::objects() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QDesignerMetaDataBaseInterface is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -182,6 +166,11 @@ class QDesignerMetaDataBaseInterface(QObject):
            (
                ('address', 'address', 'QtCore:QObject'),
            )),
+      ),
+      'objects': (
+          ('_ZNK30QDesignerMetaDataBaseInterface7objectsEv',
+           ('address', 'list', 'QList|QtCore:QObject'),
+           ()),
       ),
       'core': (
           ('_ZNK30QDesignerMetaDataBaseInterface4coreEv',
@@ -256,10 +245,13 @@ class QDesignerMetaDataBaseInterface(QObject):
       no object.
     """
 
+  @abstract
   def objects(self) -> QList[QObject]:
     """
-    Calls Qt's 'QList<QObject *> QDesignerMetaDataBaseInterface::objects()
-    const'.
+    Qt's 'QList<QObject *> QDesignerMetaDataBaseInterface::objects() const',
+    an abstract method: a class built on QDesignerMetaDataBaseInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermetadatabaseinterface.html#objects
@@ -270,11 +262,6 @@ class QDesignerMetaDataBaseInterface(QObject):
     QList[QObject]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QObject *> QDesignerMetaDataBaseInterface::objects() const
-    address = self.uglySide.call(
-        'ritual_ZNK30QDesignerMetaDataBaseInterface7objectsEv',
-    )
-    return QList[QObject]._cuteOwning(address)
 
   @abstract
   def core(self) -> Optional[QDesignerFormEditorInterface]:
@@ -312,21 +299,31 @@ class QDesignerMetaDataBaseInterface(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QDesignerMetaDataBaseInterface::QDesignerMetaDataBaseInterface(QObject
-    *parent)': the class is abstract, so C++ cannot make one, and the C++
-    class of ours does not fill in every function it leaves open.
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignermetadatabaseinterface.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QDesignerMetaDataBaseInterface.__init__' has no cute function "
-        "yet. Qt's "
-        "'QDesignerMetaDataBaseInterface::QDesignerMetaDataBaseInterface(QOb"
-        "ject *parent)': the class is abstract, so C++ cannot make one, and "
-        "the C++ class of ours does not fill in every function it leaves "
-        "open.")
+    #  QDesignerMetaDataBaseInterface::QDesignerMetaDataBaseInterface(QObject
+    #      *parent)
+    self._noteCreation(QDesignerMetaDataBaseInterface, lambda: Rituals.call(
+        'ritual_ZN30QDesignerMetaDataBaseInterfaceC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

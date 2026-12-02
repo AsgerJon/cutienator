@@ -170,6 +170,11 @@
     "ritual_drop_QTextCharFormat__QMap_QFont_Tag_float": [
       "nothing", "address"
     ],
-    "ritual_ZN15QTextCharFormatC1ERKS_": ["address", "address"]
+    "ritual_ZN15QTextCharFormatC1ERKS_": ["address", "address"],
+    "ritual_list_make_QTextCharFormat": ["address"],
+    "ritual_list_add_QTextCharFormat": ["nothing", "address", "address"],
+    "ritual_list_size_QTextCharFormat": ["long long", "address"],
+    "ritual_list_at_QTextCharFormat": ["address", "address", "long long"],
+    "ritual_list_drop_QTextCharFormat": ["nothing", "address"]
   }
 }

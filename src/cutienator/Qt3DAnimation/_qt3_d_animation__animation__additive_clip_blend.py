@@ -94,8 +94,8 @@ class AdditiveClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
   __qt_class__ = 'Qt3DAnimation::Animation::AdditiveClipBlend'
 
   #  A C++ Qt3DAnimation::Animation::AdditiveClipBlend Python makes is of a
-  #  C++ class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DAnimation_Animation_AdditiveClipBlend'
 
   #  Fallback Variables
@@ -245,10 +245,14 @@ class AdditiveClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
     #  QList<Qt3DCore::QNodeId>
     #      Qt3DAnimation::Animation::AdditiveClipBlend::allDependencyIds()
     #      const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK13Qt3DAnimation9Animation17AdditiveClipBlend16allDepende'
-        'ncyIdsEv',
-    )
+        'ncyIdsEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK13Qt3DAnimation9Animation17AdditiveClipBlend16allD'
+          'ependencyIdsEv')
+    address = self.uglySide.call(ritual)
     return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   def currentDependencyIds(self) -> QList[Qt3DCore.QNodeId]:
@@ -269,10 +273,14 @@ class AdditiveClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
     #  QList<Qt3DCore::QNodeId>
     #      Qt3DAnimation::Animation::AdditiveClipBlend::currentDependencyIds(
     #      ) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK13Qt3DAnimation9Animation17AdditiveClipBlend20currentDep'
-        'endencyIdsEv',
-    )
+        'endencyIdsEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK13Qt3DAnimation9Animation17AdditiveClipBlend20curr'
+          'entDependencyIdsEv')
+    address = self.uglySide.call(ritual)
     return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   def duration(self) -> float:

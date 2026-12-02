@@ -20,6 +20,7 @@
     "ritual_ZN32QQuickDesignerCustomParserObjectC1Ev": ["address"],
     "ritual_take_QQuickDesignerCustomParserObject": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickDesignerCustomParserObject": ["address"]
   }
 }

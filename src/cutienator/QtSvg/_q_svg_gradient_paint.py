@@ -19,6 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QSet
 from . import QSvgPaintServer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,12 +54,12 @@ class QSvgGradientPaint(QSvgPaintServer):
   -----------
 
   Every function of Qt's QSvgGradientPaint that has a ritual and that Python
-  can call so far, 10 names in all: 'type', 'setStopLink', 'stopLink',
+  can call so far, 11 names in all: 'type', 'setStopLink', 'stopLink',
   'setTransform', 'qtransform', 'qgradient', 'gradientStopsSet',
-  'setGradientStopsSet', 'brush', 'resolveStops'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QSvgGradientPaint that Python can read are
-  attributes, 4 in all: 'm_transform', 'm_doc', 'm_link',
+  'setGradientStopsSet', 'brush', 'resolveStops', 'resolveStops_helper'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QSvgGradientPaint that Python can
+  read are attributes, 4 in all: 'm_transform', 'm_doc', 'm_link',
   'm_gradientStopsSet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -66,8 +67,6 @@ class QSvgGradientPaint(QSvgPaintServer):
 
   - Qt's 'QSvgGradientPaint::~QSvgGradientPaint()': the destructor: Python
     never removes a C++ QSvgGradientPaint.
-  - Qt's 'void QSvgGradientPaint::resolveStops_helper(QSet<QString>
-    &visited)': names 'QSet<QString>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -87,8 +86,8 @@ class QSvgGradientPaint(QSvgPaintServer):
     is as in C++.
   - Python never removes the C++ QSvgGradientPaint.
   - Each name of Qt's QSvgGradientPaint that has no cute function yet,
-    '__init__', 'resolveStops_helper', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,7 +102,7 @@ class QSvgGradientPaint(QSvgPaintServer):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSvgGradientPaint'
 
-  #  A C++ QSvgGradientPaint Python makes is of a C++ class of ours, in which
+  #  A C++ QSvgGradientPaint Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSvgGradientPaint'
@@ -488,13 +487,31 @@ class QSvgGradientPaint(QSvgPaintServer):
     #  void QSvgGradientPaint::resolveStops()
     self.uglySide.call('ritual_ZN17QSvgGradientPaint12resolveStopsEv')
 
-  @staticmethod
-  def resolveStops_helper(*__, **_) -> Never:
+  @overload(QSet[str])
+  def resolveStops_helper(self, visited: QSet[str]) -> QSet[str]:
     """
-    Qt's 'void QSvgGradientPaint::resolveStops_helper(QSet<QString>
-    &visited)': names 'QSet<QString>', which has no cute class yet.
+    Calls Qt's 'void QSvgGradientPaint::resolveStops_helper(QSet<QString>
+    &visited)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvggradientpaint.html#resolveStops_helper
+
+    Parameters
+    ----------
+
+    visited : QSet[str]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QSet[str]
+      What Qt left in 'visited', in that order.
     """
-    raise NotImplementedError(
-        "'QSvgGradientPaint.resolveStops_helper' has no cute function yet. "
-        "Qt's 'void QSvgGradientPaint::resolveStops_helper(QSet<QString> "
-        "&visited)': names 'QSet<QString>', which has no cute class yet.")
+    #  void QSvgGradientPaint::resolveStops_helper(QSet<QString> &visited)
+    self.uglySide.call(
+        'ritual_ZN17QSvgGradientPaint19resolveStops_helperER4QSetI7QStringE',
+        self._valueOf(visited),
+    )
+    return visited

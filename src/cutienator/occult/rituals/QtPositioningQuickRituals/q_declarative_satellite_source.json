@@ -131,6 +131,7 @@
     "ritual_take_QDeclarativeSatelliteSource": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeSatelliteSource": ["address"],
     "ritual_own_ZN27QDeclarativeSatelliteSource10classBeginEv": [
       "nothing", "address"
     ],

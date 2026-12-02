@@ -69,6 +69,7 @@
     "ritual_take_AbstractItemModelHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_AbstractItemModelHandler": ["address"],
     "ritual_own_ZN24AbstractItemModelHandler12setItemModelEP18QAbstractItemModel": [
       "nothing", "address", "address"
     ],
@@ -111,6 +112,12 @@
     "ritual_get_24AbstractItemModelHandler11m_fullReset": ["bool", "address"],
     "ritual_set_24AbstractItemModelHandler11m_fullReset": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN24AbstractItemModelHandler17handleDataChangedERK11QModelIndexS2_RK5QListIiE": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN24AbstractItemModelHandler19handleLayoutChangedERK5QListI21QPersistentModelIndexEN18QAbstractItemModel16LayoutChangeHintE": [
+      "nothing", "address", "address", "int"
     ]
   }
 }

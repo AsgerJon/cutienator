@@ -167,9 +167,9 @@ class QDeclarativeRectangleMapItem(QDeclarativeGeoMapItemBase):
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('topLeftChanged', 'bottomRightChanged', 'colorChanged')
 
-  #  A C++ QDeclarativeRectangleMapItem Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QDeclarativeRectangleMapItem Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDeclarativeRectangleMapItem'
 
   #  Fallback Variables

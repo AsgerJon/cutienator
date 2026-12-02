@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from . import QCanvasBrushType
 
 
 class QCPaint(CuteMixin, metaclass=MetaCute):
@@ -37,16 +38,14 @@ class QCPaint(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QCPaint yet. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QCPaint that Python can read are
-  attributes, 7 in all: 'transform', 'innerColor', 'outerColor', 'imageId',
-  'radius', 'feather', 'alpha'; see the section 'NAMESPACE'.
+  attributes, 8 in all: 'transform', 'innerColor', 'outerColor', 'brushType',
+  'imageId', 'radius', 'feather', 'alpha'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCPaint::~QCPaint()': the destructor: Python removes its C++
     QCPaint by it, and has no other use for it.
-  - Qt's 'reads the data member QCanvasBrushType QCPaint::brushType': gives
-    the enum 'QCanvasBrushType', whose class cannot be named here.
 
   What to expect
   --------------
@@ -90,6 +89,7 @@ class QCPaint(CuteMixin, metaclass=MetaCute):
   transform = Field()
   innerColor = Field()
   outerColor = Field()
+  brushType = Field()
   imageId = Field()
   radius = Field()
   feather = Field()
@@ -136,6 +136,16 @@ class QCPaint(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_7QCPaint10outerColor')
     from . import QCColor
     return QCColor._cuteInside(address, self)
+
+  @brushType.GET
+  def _getBrushType(self) -> QCanvasBrushType:
+    """
+    Reads Qt's data member 'QCanvasBrushType QCPaint::brushType'.
+    """
+    #  reads the data member QCanvasBrushType QCPaint::brushType
+    return QCanvasBrushType(self.uglySide.call(
+        'ritual_get_7QCPaint9brushType',
+    ))
 
   @imageId.GET
   def _getImageId(self) -> int:
@@ -212,6 +222,17 @@ class QCPaint(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_7QCPaint10outerColor', self._valueOf(value),
     )
+
+  @brushType.SET
+  def _setBrushType(self, value: QCanvasBrushType) -> None:
+    """
+    Writes Qt's data member 'QCanvasBrushType QCPaint::brushType'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCanvasBrushType):
+      raise TypeException('brushType', value, QCanvasBrushType)
+    #  writes the data member QCanvasBrushType QCPaint::brushType
+    self.uglySide.call('ritual_set_7QCPaint9brushType', value.value)
 
   @imageId.SET
   def _setImageId(self, value: int) -> None:

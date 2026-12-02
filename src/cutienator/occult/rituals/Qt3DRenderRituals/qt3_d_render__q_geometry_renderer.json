@@ -141,6 +141,7 @@
     "ritual_take_Qt3DRender_QGeometryRenderer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_QGeometryRenderer": ["address"],
     "ritual_get_10Qt3DRender17QGeometryRenderer11m_sortIndex": [
       "float", "address"
     ],

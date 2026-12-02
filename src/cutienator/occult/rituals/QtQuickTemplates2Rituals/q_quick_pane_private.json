@@ -95,6 +95,9 @@
     "ritual_get_17QQuickPanePrivate10firstChild": ["address", "address"],
     "ritual_set_17QQuickPanePrivate10firstChild": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK17QQuickPanePrivate17contentChildItemsEv": [
+      "address", "address"
     ]
   }
 }

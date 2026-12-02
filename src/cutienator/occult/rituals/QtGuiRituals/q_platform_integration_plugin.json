@@ -29,6 +29,10 @@
     ],
     "ritual_take_QPlatformIntegrationPlugin": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QPlatformIntegrationPlugin": ["address"],
+    "ritual_own_ZN26QPlatformIntegrationPlugin6createERK7QStringRK5QListIS0_E": [
+      "address", "address", "text", "address"
     ]
   }
 }

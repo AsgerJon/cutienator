@@ -51,6 +51,7 @@
     "ritual_ZN16QQuickScrollView6d_funcEv": ["address", "address"],
     "ritual_ZNK16QQuickScrollView6d_funcEv": ["address", "address"],
     "ritual_take_QQuickScrollView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickScrollView": ["address"],
     "ritual_own_ZN16QQuickScrollView21childMouseEventFilterEP10QQuickItemP6QEvent": [
       "bool", "address", "address", "address"
     ],

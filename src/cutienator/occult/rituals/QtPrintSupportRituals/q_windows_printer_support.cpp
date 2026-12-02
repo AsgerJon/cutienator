@@ -29,12 +29,15 @@ typedef void * (*CuteQWindowsPrinterSupportCall0)(const void *, int, const QStri
 typedef void * (*CuteQWindowsPrinterSupportCall1)(const void *, QPrintEngine *, int, int *);
 #endif  // !defined(QT_NO_PRINTER)
 #if !defined(QT_NO_PRINTER)
-typedef QString * (*CuteQWindowsPrinterSupportCall2)(const void *, int *);
+typedef const QList<QString> * (*CuteQWindowsPrinterSupportCall2)(const void *, int *);
+#endif  // !defined(QT_NO_PRINTER)
+#if !defined(QT_NO_PRINTER)
+typedef QString * (*CuteQWindowsPrinterSupportCall3)(const void *, int *);
 #endif  // !defined(QT_NO_PRINTER)
 class CuteQWindowsPrinterSupport : public QWindowsPrinterSupport {
 public:
   using QWindowsPrinterSupport::QWindowsPrinterSupport;
-  void *taken[3] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_PRINTER)
@@ -50,8 +53,14 @@ public:
     }
 #endif  // !defined(QT_NO_PRINTER)
 #if !defined(QT_NO_PRINTER)
-    if (!std::strcmp(key, "_ZNK23QPlatformPrinterSupport20defaultPrintDeviceIdEv")) {
+    if (!std::strcmp(key, "_ZNK23QPlatformPrinterSupport23availablePrintDeviceIdsEv")) {
       taken[2] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_PRINTER)
+#if !defined(QT_NO_PRINTER)
+    if (!std::strcmp(key, "_ZNK23QPlatformPrinterSupport20defaultPrintDeviceIdEv")) {
+      taken[3] = call;
       return true;
     }
 #endif  // !defined(QT_NO_PRINTER)
@@ -65,10 +74,10 @@ public:
       QPrinter::PrinterMode printerMode,
       const QString &deviceId) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWindowsPrinterSupportCall0 call = reinterpret_cast<CuteQWindowsPrinterSupportCall0>(taken[0]);
-      void * given = call(this, static_cast<int>(printerMode), &deviceId, &handled);
-      if (handled) return static_cast<QPrintEngine *>(given);
+      int cuteHandled = 0;
+      CuteQWindowsPrinterSupportCall0 cuteCall = reinterpret_cast<CuteQWindowsPrinterSupportCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, static_cast<int>(printerMode), &deviceId, &cuteHandled);
+      if (cuteHandled) return static_cast<QPrintEngine *>(cuteGiven);
     }
     return QWindowsPrinterSupport::createNativePrintEngine(printerMode, deviceId);
   }
@@ -81,26 +90,39 @@ public:
       QPrintEngine *printEngine,
       QPrinter::PrinterMode a1) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWindowsPrinterSupportCall1 call = reinterpret_cast<CuteQWindowsPrinterSupportCall1>(taken[1]);
-      void * given = call(this, printEngine, static_cast<int>(a1), &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+      int cuteHandled = 0;
+      CuteQWindowsPrinterSupportCall1 cuteCall = reinterpret_cast<CuteQWindowsPrinterSupportCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, printEngine, static_cast<int>(a1), &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QWindowsPrinterSupport::createPaintEngine(printEngine, a1);
   }
 #endif  // !defined(QT_NO_PRINTER)
 
 #if !defined(QT_NO_PRINTER)
+  //  QStringList QWindowsPrinterSupport::availablePrintDeviceIds() const
+  QStringList availablePrintDeviceIds() const override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQWindowsPrinterSupportCall2 cuteCall = reinterpret_cast<CuteQWindowsPrinterSupportCall2>(taken[2]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QWindowsPrinterSupport::availablePrintDeviceIds();
+  }
+#endif  // !defined(QT_NO_PRINTER)
+
+#if !defined(QT_NO_PRINTER)
   //  QString QWindowsPrinterSupport::defaultPrintDeviceId() const
   QString defaultPrintDeviceId() const override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQWindowsPrinterSupportCall2 call = reinterpret_cast<CuteQWindowsPrinterSupportCall2>(taken[2]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQWindowsPrinterSupportCall3 cuteCall = reinterpret_cast<CuteQWindowsPrinterSupportCall3>(taken[3]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QWindowsPrinterSupport::defaultPrintDeviceId();
@@ -207,6 +229,24 @@ QString *ritual_own_ZNK22QWindowsPrinterSupport20defaultPrintDeviceIdEv(
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QWindowsPrinterSupport__QPrintDevice(QPrintDevice *self) {
   delete self;
+}
+
+#endif  // !defined(QT_NO_PRINTER)
+#endif  // defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(Q_OS_WIN)
+#if !defined(QT_NO_PRINTER)
+
+//  QStringList QWindowsPrinterSupport::availablePrintDeviceIds() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK22QWindowsPrinterSupport23availablePrintDeviceIdsEv(
+    const QWindowsPrinterSupport *self) {
+  return new QList<QString>(
+      self->QWindowsPrinterSupport::availablePrintDeviceIds());
 }
 
 #endif  // !defined(QT_NO_PRINTER)

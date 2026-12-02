@@ -63,6 +63,7 @@
     "ritual_take_qdesigner_internal_OrderDialog": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_OrderDialog": ["address"],
     "ritual_get_18qdesigner_internal11OrderDialog10m_orderMap": [
       "address", "address"
     ],

@@ -11,6 +11,7 @@
       "long long", "address", "chars", "long long"
     ],
     "ritual_ZN16AlsaInputPrivate7triggerEv": ["nothing", "address"],
-    "ritual_take_AlsaInputPrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_AlsaInputPrivate": ["bool", "address", "chars", "address"],
+    "ritual_method_list_AlsaInputPrivate": ["address"]
   }
 }

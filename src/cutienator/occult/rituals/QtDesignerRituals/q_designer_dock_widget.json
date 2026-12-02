@@ -32,6 +32,7 @@
     ],
     "ritual_take_QDesignerDockWidget": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QDesignerDockWidget": ["address"]
   }
 }

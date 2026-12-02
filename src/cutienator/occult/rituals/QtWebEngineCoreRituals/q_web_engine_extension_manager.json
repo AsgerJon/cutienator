@@ -60,6 +60,7 @@
     "ritual_take_QWebEngineExtensionManager": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWebEngineExtensionManager": ["address"],
     "ritual_own_ZN26QWebEngineExtensionManager5eventEP6QEvent": [
       "bool", "address", "address"
     ],

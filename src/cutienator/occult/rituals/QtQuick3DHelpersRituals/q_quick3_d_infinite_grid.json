@@ -51,6 +51,7 @@
     "ritual_take_QQuick3DInfiniteGrid": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DInfiniteGrid": ["address"],
     "ritual_own_ZN20QQuick3DInfiniteGrid17componentCompleteEv": [
       "nothing", "address"
     ],

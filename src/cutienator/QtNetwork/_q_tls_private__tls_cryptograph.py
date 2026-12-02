@@ -56,9 +56,8 @@ class TlsCryptograph(QObject):
   'startClientEncryption', 'startServerEncryption', 'continueHandshake',
   'enableHandshakeContinuation', 'disconnectFromHost', 'disconnected',
   'cancelCAFetch', 'sessionCipher', 'sessionProtocol', 'transmit',
-  'hasUndecryptedData', 'ocsps', 'isMatchingHostname', 'setErrorAndEmit'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'hasUndecryptedData', 'ocsps', 'isMatchingHostname', 'setErrorAndEmit'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,13 +70,6 @@ class TlsCryptograph(QObject):
   - Qt's 'std::shared_ptr<QSslContext>
     QTlsPrivate::TlsCryptograph::sslContext() const': gives a type Python has
     no way to take yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 20 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -94,8 +86,8 @@ class TlsCryptograph(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QTlsPrivate::TlsCryptograph that has no cute function
-    yet, '__init__', 'checkSettingSslContext', 'sslContext', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    yet, 'checkSettingSslContext', 'sslContext', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,9 +130,9 @@ class TlsCryptograph(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTlsPrivate::TlsCryptograph'
 
-  #  A C++ QTlsPrivate::TlsCryptograph Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QTlsPrivate::TlsCryptograph Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTlsPrivate_TlsCryptograph'
 
   #  The functions Qt calls itself that QTlsPrivate::TlsCryptograph is the
@@ -158,12 +150,6 @@ class TlsCryptograph(QObject):
           'std::shared_ptr<QSslContext> '
           'QTlsPrivate::TlsCryptograph::sslContext() const',
       ),
-      'tlsErrors': (
-          'QList<QSslError> QTlsPrivate::TlsCryptograph::tlsErrors() const',
-      ),
-      'ocsps': (
-          'QList<QOcspResponse> QTlsPrivate::TlsCryptograph::ocsps() const',
-      ),
   }
 
   #  The functions Qt calls itself that QTlsPrivate::TlsCryptograph is the
@@ -179,6 +165,11 @@ class TlsCryptograph(QObject):
                ('address', 'address', 'QtNetwork:QSslSocket'),
                ('address', 'address', 'QtNetwork:QSslSocketPrivate'),
            )),
+      ),
+      'tlsErrors': (
+          ('_ZNK11QTlsPrivate14TlsCryptograph9tlsErrorsEv',
+           ('address', 'list', 'QList|QtNetwork:QSslError'),
+           ()),
       ),
       'startClientEncryption': (
           ('_ZN11QTlsPrivate14TlsCryptograph21startClientEncryptionEv',
@@ -235,6 +226,11 @@ class TlsCryptograph(QObject):
            ('bool', 'number', ''),
            ()),
       ),
+      'ocsps': (
+          ('_ZNK11QTlsPrivate14TlsCryptograph5ocspsEv',
+           ('address', 'list', 'QList|QtNetwork:QOcspResponse'),
+           ()),
+      ),
   }
 
   #  Fallback Variables
@@ -249,10 +245,13 @@ class TlsCryptograph(QObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def tlsErrors(self) -> QList[QSslError]:
     """
-    Calls Qt's 'QList<QSslError> QTlsPrivate::TlsCryptograph::tlsErrors()
-    const'.
+    Qt's 'QList<QSslError> QTlsPrivate::TlsCryptograph::tlsErrors() const',
+    an abstract method: a class built on TlsCryptograph writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-tlscryptograph.html#tlsErrors
@@ -263,12 +262,6 @@ class TlsCryptograph(QObject):
     QList[QSslError]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QSslError> QTlsPrivate::TlsCryptograph::tlsErrors() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate14TlsCryptograph9tlsErrorsEv',
-    )
-    from . import QSslError
-    return QList[QSslError]._cuteOwning(address)
 
   @abstract
   def sessionCipher(self) -> QSslCipher:
@@ -339,9 +332,10 @@ class TlsCryptograph(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QOcspResponse> QTlsPrivate::TlsCryptograph::ocsps() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate14TlsCryptograph5ocspsEv',
-    )
+    ritual = 'ritual_ZNK11QTlsPrivate14TlsCryptograph5ocspsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QTlsPrivate14TlsCryptograph5ocspsEv'
+    address = self.uglySide.call(ritual)
     from . import QOcspResponse
     return QList[QOcspResponse]._cuteOwning(address)
 
@@ -400,18 +394,20 @@ class TlsCryptograph(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QTlsPrivate::TlsCryptograph::TlsCryptograph()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's
+    'QTlsPrivate::TlsCryptograph::TlsCryptograph()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtlsprivate-tlscryptograph.html#TlsCryptograph
     """
-    raise NotImplementedError(
-        "'QTlsPrivate.TlsCryptograph.__init__' has no cute function yet. "
-        "Qt's 'QTlsPrivate::TlsCryptograph::TlsCryptograph()': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+    #  QTlsPrivate::TlsCryptograph::TlsCryptograph()
+    self._noteCreation(TlsCryptograph, lambda: Rituals.call(
+        'ritual_ZN11QTlsPrivate14TlsCryptographC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

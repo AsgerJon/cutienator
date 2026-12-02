@@ -60,6 +60,7 @@
     "ritual_ZN17QQuickFusionStyle19highContrastChangedEv": [
       "nothing", "address"
     ],
-    "ritual_take_QQuickFusionStyle": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickFusionStyle": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickFusionStyle": ["address"]
   }
 }

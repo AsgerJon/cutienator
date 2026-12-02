@@ -327,6 +327,143 @@ inline void QDataStreamCodec::serializeProperties(const QRemoteObjectSourceBase 
         serializeProperty(source, internalIndex);
 }
 }  // namespace QRemoteObjectPackets
+
+//  from ../qtremoteobjects/src/remoteobjects/qremoteobjectpacket.cpp, line 358, as local:qremoteobjectpacket.cpp:deserializeQVariantList
+namespace QRemoteObjectPackets {
+using namespace QtRemoteObjects;
+inline bool deserializeQVariantList(QDataStream &s, QVariantList &l)
+{
+    // note: optimized version of: QDataStream operator>>(QDataStream& s, QList<T>& l)
+    quint32 c;
+    s >> c;
+
+    const qsizetype count = static_cast<qsizetype>(c);
+    const qsizetype listSize = l.size();
+    if (listSize < count)
+        l.reserve(count);
+    else if (listSize > count)
+        l.resize(count);
+
+    for (int i = 0; i < l.size(); ++i)
+    {
+        if (s.atEnd())
+            return false;
+        s >> l[i];
+    }
+    for (auto i = l.size(); i < count; ++i)
+    {
+        if (s.atEnd())
+            return false;
+        s >> l.emplace_back();
+    }
+    return true;
+}
+}  // namespace QRemoteObjectPackets
+
+//  from ../qtremoteobjects/src/remoteobjects/qremoteobjectpacket.cpp, line 402, as local:qremoteobjectpacket.cpp:getObjectType
+namespace QRemoteObjectPackets {
+using namespace QtRemoteObjects;
+static ObjectType getObjectType(const QString &typeName)
+{
+    if (typeName == QLatin1String("QAbstractItemModelAdapter"))
+        return ObjectType::MODEL;
+    auto tid = QMetaType::fromName(typeName.toUtf8()).id();
+    if (tid == QMetaType::UnknownType)
+        return ObjectType::CLASS;
+    QMetaType type(tid);
+    auto mo = type.metaObject();
+    if (mo && mo->inherits(&QAbstractItemModel::staticMetaObject))
+        return ObjectType::MODEL;
+    return ObjectType::CLASS;
+}
+}  // namespace QRemoteObjectPackets
+
+//  from ../qtremoteobjects/src/remoteobjects/qremoteobjectpacket.cpp, line 875, as local:qremoteobjectpacket.cpp:getObjectType@875
+namespace QRemoteObjectPackets {
+using namespace QtRemoteObjects;
+inline QRO_::QRO_(QRemoteObjectSourceBase *source)
+    : name(source->name())
+    , typeName(source->m_api->typeName())
+    , type(source->m_adapter ? ObjectType::MODEL : getObjectType(typeName))
+    , isNull(source->m_object == nullptr)
+    , classDefinition()
+    , parameters()
+{}
+}  // namespace QRemoteObjectPackets
+
+//  from ../qtremoteobjects/src/remoteobjects/qremoteobjectpacket.cpp, line 849, as _ZN20QRemoteObjectPackets16QDataStreamCodec25serializeObjectListPacketERK5QListINS_10ObjectInfoEE
+namespace QRemoteObjectPackets {
+using namespace QtRemoteObjects;
+inline void QDataStreamCodec::serializeObjectListPacket(const ObjectInfoList &objects)
+{
+    m_packet.setId(ObjectList);
+    m_packet << objects;
+    m_packet.finishPacket();
+}
+}  // namespace QRemoteObjectPackets
+
+//  from ../qtremoteobjects/src/remoteobjects/qremoteobjectpacket.cpp, line 856, as _ZN20QRemoteObjectPackets16QDataStreamCodec27deserializeObjectListPacketER11QDataStreamR5QListINS_10ObjectInfoEE
+namespace QRemoteObjectPackets {
+using namespace QtRemoteObjects;
+inline void QDataStreamCodec::deserializeObjectListPacket(QDataStream &in, ObjectInfoList &objects)
+{
+    in >> objects;
+}
+}  // namespace QRemoteObjectPackets
+
+//  from ../qtremoteobjects/src/remoteobjects/qremoteobjectpacket.cpp, line 843, as _ZN20QRemoteObjectPackets16QDataStreamCodec31deserializePropertyChangePacketER11QDataStreamRiR8QVariant
+namespace QRemoteObjectPackets {
+using namespace QtRemoteObjects;
+inline void QDataStreamCodec::deserializePropertyChangePacket(QDataStream& in, int &index, QVariant &value)
+{
+    in >> index;
+    in >> value;
+}
+}  // namespace QRemoteObjectPackets
+
+//  from ../qtremoteobjects/src/remoteobjects/qremoteobjectpacket.cpp, line 808, as _ZN20QRemoteObjectPackets16QDataStreamCodec23deserializeInvokePacketER11QDataStreamRiS3_R5QListI8QVariantES3_S3_
+namespace QRemoteObjectPackets {
+using namespace QtRemoteObjects;
+inline void QDataStreamCodec::deserializeInvokePacket(QDataStream& in, int &call, int &index, QVariantList &args, int &serialId, int &propertyIndex)
+{
+    in >> call;
+    in >> index;
+    const bool success = deserializeQVariantList(in, args);
+    Q_ASSERT(success);
+    Q_UNUSED(success)
+    in >> serialId;
+    in >> propertyIndex;
+}
+}  // namespace QRemoteObjectPackets
+
+//  from ../qtremoteobjects/src/remoteobjects/qremoteobjectpacket.cpp, line 779, as _ZN20QRemoteObjectPackets16QDataStreamCodec26deserializeAddObjectPacketER11QDataStreamRb
+namespace QRemoteObjectPackets {
+using namespace QtRemoteObjects;
+inline void QDataStreamCodec::deserializeAddObjectPacket(QDataStream &ds, bool &isDynamic)
+{
+    ds >> isDynamic;
+}
+}  // namespace QRemoteObjectPackets
+
+//  from ../qtremoteobjects/src/remoteobjects/qremoteobjectpacket.cpp, line 386, as _ZN20QRemoteObjectPackets16QDataStreamCodec21deserializeInitPacketER11QDataStreamR5QListI8QVariantE
+namespace QRemoteObjectPackets {
+using namespace QtRemoteObjects;
+inline void QDataStreamCodec::deserializeInitPacket(QDataStream &in, QVariantList &values)
+{
+    const bool success = deserializeQVariantList(in, values);
+    Q_ASSERT(success);
+    Q_UNUSED(success)
+}
+}  // namespace QRemoteObjectPackets
+
+//  from ../qtremoteobjects/src/remoteobjects/qremoteobjectpacket.cpp, line 828, as _ZN20QRemoteObjectPackets16QDataStreamCodec28deserializeInvokeReplyPacketER11QDataStreamRiR8QVariant
+namespace QRemoteObjectPackets {
+using namespace QtRemoteObjects;
+inline void QDataStreamCodec::deserializeInvokeReplyPacket(QDataStream& in, int &ackedSerialId, QVariant &value){
+    in >> ackedSerialId;
+    in >> value;
+}
+}  // namespace QRemoteObjectPackets
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QRemoteObjectPackets::QDataStreamCodec may call these functions of it.

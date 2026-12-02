@@ -171,6 +171,15 @@ inline QAction *ActionTreeView::currentAction() const
     return m_model->actionAt(currentIndex());
 }
 }  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/actionrepository.cpp, line 357, as _ZN18qdesigner_internal14ActionTreeView13dragMoveEventEP14QDragMoveEvent
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline void ActionTreeView::dragMoveEvent(QDragMoveEvent *event)
+{
+    handleImageDragEnterMoveEvent(event);
+}
+}  // namespace qdesigner_internal
 //  -----------------------------------------------------------------------
 
 //  Only a class built on qdesigner_internal::ActionTreeView may call these functions of it.

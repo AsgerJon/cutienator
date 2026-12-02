@@ -73,6 +73,7 @@
     "ritual_take_QDBusPlatformMenuItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDBusPlatformMenuItem": ["address"],
     "ritual_own_ZN21QDBusPlatformMenuItem7setTextERK7QString": [
       "nothing", "address", "text"
     ],

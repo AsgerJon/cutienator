@@ -77,6 +77,15 @@
     ],
     "ritual_set_16QSGBatchRenderer4Node15becameBatchRoot": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_qset_make_QSGBatchRenderer__Node_ptr": ["address"],
+    "ritual_qset_add_QSGBatchRenderer__Node_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QSGBatchRenderer__Node_ptr": ["long long", "address"],
+    "ritual_qset_at_QSGBatchRenderer__Node_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QSGBatchRenderer__Node_ptr": ["nothing", "address"]
   }
 }

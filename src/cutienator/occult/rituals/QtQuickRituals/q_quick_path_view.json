@@ -223,6 +223,7 @@
     "ritual_ZN14QQuickPathView6d_funcEv": ["address", "address"],
     "ritual_ZNK14QQuickPathView6d_funcEv": ["address", "address"],
     "ritual_take_QQuickPathView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickPathView": ["address"],
     "ritual_own_ZN14QQuickPathView12updatePolishEv": ["nothing", "address"],
     "ritual_own_ZN14QQuickPathView15mousePressEventEP11QMouseEvent": [
       "nothing", "address", "address"

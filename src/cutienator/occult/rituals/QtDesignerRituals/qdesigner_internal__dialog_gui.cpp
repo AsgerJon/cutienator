@@ -18,12 +18,14 @@ typedef int (*Cuteqdesigner_internal_DialogGuiCall1)(const void *, QWidget *, in
 typedef int (*Cuteqdesigner_internal_DialogGuiCall2)(const void *, QWidget *, int, int, const QString *, const QString *, const QString *, const QString *, int, int, int *);
 typedef QString * (*Cuteqdesigner_internal_DialogGuiCall3)(const void *, QWidget *, const QString *, const QString *, int, int *);
 typedef QString * (*Cuteqdesigner_internal_DialogGuiCall4)(const void *, QWidget *, const QString *, const QString *, const QString *, QString *, int, int *);
-typedef QString * (*Cuteqdesigner_internal_DialogGuiCall5)(const void *, QWidget *, const QString *, const QString *, const QString *, QString *, int, int *);
+typedef const QList<QString> * (*Cuteqdesigner_internal_DialogGuiCall5)(const void *, QWidget *, const QString *, const QString *, const QString *, QString *, int, int *);
 typedef QString * (*Cuteqdesigner_internal_DialogGuiCall6)(const void *, QWidget *, const QString *, const QString *, const QString *, QString *, int, int *);
+typedef QString * (*Cuteqdesigner_internal_DialogGuiCall7)(const void *, QWidget *, const QString *, const QString *, const QString *, QString *, int, int *);
+typedef const QList<QString> * (*Cuteqdesigner_internal_DialogGuiCall8)(const void *, QWidget *, const QString *, const QString *, const QString *, QString *, int, int *);
 class Cuteqdesigner_internal_DialogGui : public qdesigner_internal::DialogGui {
 public:
   using qdesigner_internal::DialogGui::DialogGui;
-  void *taken[7] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN27QDesignerDialogGuiInterface7messageEP7QWidgetNS_7MessageEN11QMessageBox4IconERK7QStringS7_6QFlagsINS3_14StandardButtonEES9_")) {
@@ -46,12 +48,20 @@ public:
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN27QDesignerDialogGuiInterface15getSaveFileNameEP7QWidgetRK7QStringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE")) {
+    if (!std::strcmp(key, "_ZN27QDesignerDialogGuiInterface16getOpenFileNamesEP7QWidgetRK7QStringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN27QDesignerDialogGuiInterface20getOpenImageFileNameEP7QWidgetRK7QStringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE")) {
+    if (!std::strcmp(key, "_ZN27QDesignerDialogGuiInterface15getSaveFileNameEP7QWidgetRK7QStringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE")) {
       taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN27QDesignerDialogGuiInterface20getOpenImageFileNameEP7QWidgetRK7QStringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN27QDesignerDialogGuiInterface21getOpenImageFileNamesEP7QWidgetRK7QStringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE")) {
+      taken[8] = call;
       return true;
     }
     return false;
@@ -71,10 +81,10 @@ public:
       QMessageBox::StandardButtons buttons,
       QMessageBox::StandardButton defaultButton) override {
     if (taken[0]) {
-      int handled = 0;
-      Cuteqdesigner_internal_DialogGuiCall0 call = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall0>(taken[0]);
-      int given = call(this, parent, static_cast<int>(context), static_cast<int>(icon), &title, &text, static_cast<int>(buttons.toInt()), static_cast<int>(defaultButton), &handled);
-      if (handled) return static_cast<QMessageBox::StandardButton>(given);
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_DialogGuiCall0 cuteCall = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, parent, static_cast<int>(context), static_cast<int>(icon), &title, &text, static_cast<int>(buttons.toInt()), static_cast<int>(defaultButton), &cuteHandled);
+      if (cuteHandled) return static_cast<QMessageBox::StandardButton>(cuteGiven);
     }
     return qdesigner_internal::DialogGui::message(parent, context, icon, title, text, buttons, defaultButton);
   }
@@ -95,10 +105,10 @@ public:
       QMessageBox::StandardButtons buttons,
       QMessageBox::StandardButton defaultButton) override {
     if (taken[1]) {
-      int handled = 0;
-      Cuteqdesigner_internal_DialogGuiCall1 call = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall1>(taken[1]);
-      int given = call(this, parent, static_cast<int>(context), static_cast<int>(icon), &title, &text, &informativeText, static_cast<int>(buttons.toInt()), static_cast<int>(defaultButton), &handled);
-      if (handled) return static_cast<QMessageBox::StandardButton>(given);
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_DialogGuiCall1 cuteCall = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, parent, static_cast<int>(context), static_cast<int>(icon), &title, &text, &informativeText, static_cast<int>(buttons.toInt()), static_cast<int>(defaultButton), &cuteHandled);
+      if (cuteHandled) return static_cast<QMessageBox::StandardButton>(cuteGiven);
     }
     return qdesigner_internal::DialogGui::message(parent, context, icon, title, text, informativeText, buttons, defaultButton);
   }
@@ -120,10 +130,10 @@ public:
       QMessageBox::StandardButtons buttons,
       QMessageBox::StandardButton defaultButton) override {
     if (taken[2]) {
-      int handled = 0;
-      Cuteqdesigner_internal_DialogGuiCall2 call = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall2>(taken[2]);
-      int given = call(this, parent, static_cast<int>(context), static_cast<int>(icon), &title, &text, &informativeText, &detailedText, static_cast<int>(buttons.toInt()), static_cast<int>(defaultButton), &handled);
-      if (handled) return static_cast<QMessageBox::StandardButton>(given);
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_DialogGuiCall2 cuteCall = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, parent, static_cast<int>(context), static_cast<int>(icon), &title, &text, &informativeText, &detailedText, static_cast<int>(buttons.toInt()), static_cast<int>(defaultButton), &cuteHandled);
+      if (cuteHandled) return static_cast<QMessageBox::StandardButton>(cuteGiven);
     }
     return qdesigner_internal::DialogGui::message(parent, context, icon, title, text, informativeText, detailedText, buttons, defaultButton);
   }
@@ -137,13 +147,13 @@ public:
       const QString &dir,
       QFileDialog::Options options) override {
     if (taken[3]) {
-      int handled = 0;
-      Cuteqdesigner_internal_DialogGuiCall3 call = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall3>(taken[3]);
-      QString * given = call(this, parent, &caption, &dir, static_cast<int>(options.toInt()), &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_DialogGuiCall3 cuteCall = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall3>(taken[3]);
+      QString * cuteGiven = cuteCall(this, parent, &caption, &dir, static_cast<int>(options.toInt()), &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return qdesigner_internal::DialogGui::getExistingDirectory(parent, caption, dir, options);
@@ -161,16 +171,36 @@ public:
       QString *selectedFilter,
       QFileDialog::Options options) override {
     if (taken[4]) {
-      int handled = 0;
-      Cuteqdesigner_internal_DialogGuiCall4 call = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall4>(taken[4]);
-      QString * given = call(this, parent, &caption, &dir, &filter, selectedFilter, static_cast<int>(options.toInt()), &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_DialogGuiCall4 cuteCall = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall4>(taken[4]);
+      QString * cuteGiven = cuteCall(this, parent, &caption, &dir, &filter, selectedFilter, static_cast<int>(options.toInt()), &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return qdesigner_internal::DialogGui::getOpenFileName(parent, caption, dir, filter, selectedFilter, options);
+  }
+
+  //  QStringList qdesigner_internal::DialogGui::getOpenFileNames(QWidget
+  //      *parent, const QString &caption, const QString &dir, const
+  //      QString &filter, QString *selectedFilter, QFileDialog::Options
+  //      options)
+  QStringList getOpenFileNames(
+      QWidget *parent,
+      const QString &caption,
+      const QString &dir,
+      const QString &filter,
+      QString *selectedFilter,
+      QFileDialog::Options options) override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_DialogGuiCall5 cuteCall = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall5>(taken[5]);
+      const QList<QString> * cuteGiven = cuteCall(this, parent, &caption, &dir, &filter, selectedFilter, static_cast<int>(options.toInt()), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return qdesigner_internal::DialogGui::getOpenFileNames(parent, caption, dir, filter, selectedFilter, options);
   }
 
   //  QString qdesigner_internal::DialogGui::getSaveFileName(QWidget
@@ -184,14 +214,14 @@ public:
       const QString &filter,
       QString *selectedFilter,
       QFileDialog::Options options) override {
-    if (taken[5]) {
-      int handled = 0;
-      Cuteqdesigner_internal_DialogGuiCall5 call = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall5>(taken[5]);
-      QString * given = call(this, parent, &caption, &dir, &filter, selectedFilter, static_cast<int>(options.toInt()), &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_DialogGuiCall6 cuteCall = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall6>(taken[6]);
+      QString * cuteGiven = cuteCall(this, parent, &caption, &dir, &filter, selectedFilter, static_cast<int>(options.toInt()), &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return qdesigner_internal::DialogGui::getSaveFileName(parent, caption, dir, filter, selectedFilter, options);
@@ -208,17 +238,38 @@ public:
       const QString &filter,
       QString *selectedFilter,
       QFileDialog::Options options) override {
-    if (taken[6]) {
-      int handled = 0;
-      Cuteqdesigner_internal_DialogGuiCall6 call = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall6>(taken[6]);
-      QString * given = call(this, parent, &caption, &dir, &filter, selectedFilter, static_cast<int>(options.toInt()), &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_DialogGuiCall7 cuteCall = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall7>(taken[7]);
+      QString * cuteGiven = cuteCall(this, parent, &caption, &dir, &filter, selectedFilter, static_cast<int>(options.toInt()), &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return qdesigner_internal::DialogGui::getOpenImageFileName(parent, caption, dir, filter, selectedFilter, options);
+  }
+
+  //  QStringList
+  //      qdesigner_internal::DialogGui::getOpenImageFileNames(QWidget
+  //      *parent, const QString &caption, const QString &dir, const
+  //      QString &filter, QString *selectedFilter, QFileDialog::Options
+  //      options)
+  QStringList getOpenImageFileNames(
+      QWidget *parent,
+      const QString &caption,
+      const QString &dir,
+      const QString &filter,
+      QString *selectedFilter,
+      QFileDialog::Options options) override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_DialogGuiCall8 cuteCall = reinterpret_cast<Cuteqdesigner_internal_DialogGuiCall8>(taken[8]);
+      const QList<QString> * cuteGiven = cuteCall(this, parent, &caption, &dir, &filter, selectedFilter, static_cast<int>(options.toInt()), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return qdesigner_internal::DialogGui::getOpenImageFileNames(parent, caption, dir, filter, selectedFilter, options);
   }
 };
 
@@ -661,4 +712,52 @@ void ritual_set_18qdesigner_internal9DialogGui14m_iconProvider(
     qdesigner_internal::DialogGui *self,
     QFileIconProvider *value) {
   self->m_iconProvider = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QStringList qdesigner_internal::DialogGui::getOpenFileNames(QWidget
+//      *parent, const QString &caption, const QString &dir, const QString
+//      &filter, QString *selectedFilter, QFileDialog::Options options)
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZN18qdesigner_internal9DialogGui16getOpenFileNamesEP7QWidgetRK7QStringS5_S5_PS3_6QFlagsIN11QFileDialog6OptionEE(
+    qdesigner_internal::DialogGui *self,
+    QWidget *parent,
+    const QString *caption,
+    const QString *dir,
+    const QString *filter,
+    QString *selectedFilter,
+    int options) {
+  return new QList<QString>(
+      self->qdesigner_internal::DialogGui::getOpenFileNames(
+          parent,
+          *caption,
+          *dir,
+          *filter,
+          selectedFilter,
+          QFlags<QFileDialog::Option>::fromInt(options)));
+}
+
+//  QStringList qdesigner_internal::DialogGui::getOpenImageFileNames(QWidget
+//      *parent, const QString &caption, const QString &dir, const QString
+//      &filter, QString *selectedFilter, QFileDialog::Options options)
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZN18qdesigner_internal9DialogGui21getOpenImageFileNamesEP7QWidgetRK7QStringS5_S5_PS3_6QFlagsIN11QFileDialog6OptionEE(
+    qdesigner_internal::DialogGui *self,
+    QWidget *parent,
+    const QString *caption,
+    const QString *dir,
+    const QString *filter,
+    QString *selectedFilter,
+    int options) {
+  return new QList<QString>(
+      self->qdesigner_internal::DialogGui::getOpenImageFileNames(
+          parent,
+          *caption,
+          *dir,
+          *filter,
+          selectedFilter,
+          QFlags<QFileDialog::Option>::fromInt(options)));
 }

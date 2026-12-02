@@ -62,6 +62,7 @@
     "ritual_take_QtVirtualKeyboard_DesktopInputSelectionControl": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtVirtualKeyboard_DesktopInputSelectionControl": ["address"],
     "ritual_own_ZN17QtVirtualKeyboard28DesktopInputSelectionControl11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
     ],

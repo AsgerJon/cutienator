@@ -113,11 +113,15 @@
     "ritual_ZN14QAbstractOAuth6d_funcEv": ["address", "address"],
     "ritual_ZNK14QAbstractOAuth6d_funcEv": ["address", "address"],
     "ritual_take_QAbstractOAuth": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAbstractOAuth": ["address"],
     "ritual_drop_QAbstractOAuth__QAbstractOAuth_ModifyParametersFunction": [
       "nothing", "address"
     ],
     "ritual_own_ZN14QAbstractOAuth26resourceOwnerAuthorizationERK4QUrlRK9QMultiMapI7QString8QVariantE": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_ZN14QAbstractOAuthC1ER21QAbstractOAuthPrivateP7QObject": [
+      "address", "address", "address"
     ]
   }
 }

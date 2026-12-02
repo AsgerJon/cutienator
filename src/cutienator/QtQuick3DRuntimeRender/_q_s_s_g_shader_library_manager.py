@@ -20,6 +20,8 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
+from ..QtQuick3DUtils import QQsbCollection
 from . import QSSGShaderCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -44,21 +46,19 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGShaderLibraryManager that has a ritual and that
-  Python can call so far, 7 names in all: 'getShaderCodeLibraryDirectory',
-  'setShaderSource', 'loadPregeneratedShaderInfo', 'resolveIncludeFiles',
-  'getIncludeContents', 'getShaderSource', 'getShaderMetaData'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QSSGShaderLibraryManager that Python can read are attributes, 2 in all:
-  'm_vertShader', 'm_fragShader'; see the section 'NAMESPACE'.
+  Python can call so far, 8 names in all: 'getShaderCodeLibraryDirectory',
+  'getParticleShaderEntries', 'setShaderSource',
+  'loadPregeneratedShaderInfo', 'resolveIncludeFiles', 'getIncludeContents',
+  'getShaderSource', 'getShaderMetaData'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QSSGShaderLibraryManager that
+  Python can read are attributes, 3 in all: 'm_vertShader', 'm_fragShader',
+  'm_preGeneratedShaderEntries'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGShaderLibraryManager::~QSSGShaderLibraryManager()': the
     destructor: Python never removes a C++ QSSGShaderLibraryManager.
-  - Qt's 'QQsbCollection::EntryMap
-    QSSGShaderLibraryManager::getParticleShaderEntries() const': gives a type
-    Python has no way to take yet.
   - Qt's 'bool QSSGShaderLibraryManager::compare(const
     QSSGShaderDefaultMaterialKey &key1, const QSSGShaderDefaultMaterialKey
     &key2)': names 'QSSGShaderDefaultMaterialKey', which has no cute class
@@ -82,9 +82,8 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGShaderLibraryManager.
   - Each name of Qt's QSSGShaderLibraryManager that has no cute function yet,
-    'compare', 'getParticleShaderEntries', 'setShaderCodeLibraryVersion',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'compare', 'setShaderCodeLibraryVersion', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,6 +131,7 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   m_vertShader = Field()
   m_fragShader = Field()
+  m_preGeneratedShaderEntries = Field()
 
   #  Virtual Variables
 
@@ -171,6 +171,43 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QByteArray
     return QByteArray._cuteInside(address, self)
 
+  @m_preGeneratedShaderEntries.GET
+  def _getM_preGeneratedShaderEntries(self) -> QSet[QQsbCollection.Entry]:
+    """
+    Reads Qt's data member 'QQsbCollection::EntryMap
+    QSSGShaderLibraryManager::m_preGeneratedShaderEntries' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSSGShaderLibraryManager. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QQsbCollection::EntryMap
+    #      QSSGShaderLibraryManager::m_preGeneratedShaderEntries
+    address = self.uglySide.call(
+        'ritual_get_24QSSGShaderLibraryManager27m_preGeneratedShaderEntries',
+    )
+    return QSet[QQsbCollection.Entry]._cuteInside(address, self)
+
+  def getParticleShaderEntries(self) -> QSet[QQsbCollection.Entry]:
+    """
+    Calls Qt's 'QQsbCollection::EntryMap
+    QSSGShaderLibraryManager::getParticleShaderEntries() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderlibrarymanager.html
+
+    Returns
+    -------
+
+    QSet[QQsbCollection.Entry]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QQsbCollection::EntryMap
+    #      QSSGShaderLibraryManager::getParticleShaderEntries() const
+    address = self.uglySide.call(
+        'ritual_ZNK24QSSGShaderLibraryManager24getParticleShaderEntriesEv',
+    )
+    return QSet[QQsbCollection.Entry]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +243,28 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
     #      QSSGShaderLibraryManager::m_fragShader
     self.uglySide.call(
         'ritual_set_24QSSGShaderLibraryManager12m_fragShader',
+        self._valueOf(value),
+    )
+
+  @m_preGeneratedShaderEntries.SET
+  def _setM_preGeneratedShaderEntries(
+      self,
+      value: QSet[QQsbCollection.Entry],
+  ) -> None:
+    """
+    Writes Qt's data member 'QQsbCollection::EntryMap
+    QSSGShaderLibraryManager::m_preGeneratedShaderEntries'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQsbCollection.Entry](value)
+    if not isinstance(value, QSet[QQsbCollection.Entry]):
+      raise TypeException(
+          'm_preGeneratedShaderEntries', value, QSet[QQsbCollection.Entry])
+    #  writes the data member QQsbCollection::EntryMap
+    #      QSSGShaderLibraryManager::m_preGeneratedShaderEntries
+    self.uglySide.call(
+        'ritual_set_24QSSGShaderLibraryManager27m_preGeneratedShaderEntries',
         self._valueOf(value),
     )
 
@@ -474,19 +533,6 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
         "QSSGShaderDefaultMaterialKey &key1, const "
         "QSSGShaderDefaultMaterialKey &key2)': names "
         "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
-
-  @staticmethod
-  def getParticleShaderEntries(*__, **_) -> Never:
-    """
-    Qt's 'QQsbCollection::EntryMap
-    QSSGShaderLibraryManager::getParticleShaderEntries() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSSGShaderLibraryManager.getParticleShaderEntries' has no cute "
-        "function yet. Qt's 'QQsbCollection::EntryMap "
-        "QSSGShaderLibraryManager::getParticleShaderEntries() const': gives "
-        "a type Python has no way to take yet.")
 
   @staticmethod
   def setShaderCodeLibraryVersion(*__, **_) -> Never:

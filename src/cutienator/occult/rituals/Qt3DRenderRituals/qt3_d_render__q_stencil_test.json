@@ -26,6 +26,7 @@
     "ritual_ZNK10Qt3DRender12QStencilTest6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QStencilTest": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DRender_QStencilTest": ["address"]
   }
 }

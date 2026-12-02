@@ -69,6 +69,7 @@
       "bool", "address", "address"
     ],
     "ritual_take_XYChart": ["bool", "address", "chars", "address"],
+    "ritual_method_list_XYChart": ["address"],
     "ritual_own_ZNK7XYChart9animationEv": ["address", "address"],
     "ritual_own_ZN7XYChart19handleDomainUpdatedEv": ["nothing", "address"],
     "ritual_own_ZN7XYChart19handleSeriesUpdatedEv": ["nothing", "address"],
@@ -88,6 +89,9 @@
     "ritual_get_7XYChart11m_animation": ["address", "address"],
     "ritual_set_7XYChart11m_animation": ["nothing", "address", "address"],
     "ritual_get_7XYChart7m_dirty": ["bool", "address"],
-    "ritual_set_7XYChart7m_dirty": ["nothing", "address", "bool"]
+    "ritual_set_7XYChart7m_dirty": ["nothing", "address", "bool"],
+    "ritual_own_ZN7XYChart11updateChartERK5QListI7QPointFES4_i": [
+      "nothing", "address", "address", "address", "int"
+    ]
   }
 }

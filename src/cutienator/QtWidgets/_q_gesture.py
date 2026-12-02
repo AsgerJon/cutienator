@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QObject
+from ..QtCore import Qt, QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -148,8 +148,8 @@ class QGesture(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGesture'
 
-  #  A C++ QGesture Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QGesture Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGesture'
 
@@ -428,4 +428,17 @@ QList.createKind(
     size='ritual_list_size_QGesture_ptr',
     at='ritual_list_at_QGesture_ptr',
     drop='ritual_list_drop_QGesture_ptr',
+)
+
+
+#  Qt's 'QSet<QGesture *>': the set of QGesture, which 'QSet[QGesture]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QGesture.
+QSet.createKind(
+    QGesture, 'address',
+    make='ritual_qset_make_QGesture_ptr',
+    add='ritual_qset_add_QGesture_ptr',
+    size='ritual_qset_size_QGesture_ptr',
+    at='ritual_qset_at_QGesture_ptr',
+    drop='ritual_qset_drop_QGesture_ptr',
 )

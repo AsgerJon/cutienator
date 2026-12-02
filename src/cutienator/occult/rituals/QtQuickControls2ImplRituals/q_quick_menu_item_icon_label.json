@@ -27,6 +27,7 @@
     "ritual_take_QQuickMenuItemIconLabel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickMenuItemIconLabel": ["address"],
     "ritual_own_ZN23QQuickMenuItemIconLabel17componentCompleteEv": [
       "nothing", "address"
     ]

@@ -209,6 +209,7 @@
     "ritual_take_qdesigner_internal_ConnectionEdit": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_ConnectionEdit": ["address"],
     "ritual_own_ZN18qdesigner_internal14ConnectionEdit9setSourceEPNS_10ConnectionERK7QString": [
       "nothing", "address", "address", "text"
     ],

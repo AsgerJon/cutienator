@@ -25,6 +25,7 @@
     "ritual_take_Qt3DRender_QRenderState": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_QRenderState": ["address"],
     "ritual_list_make_Qt3DRender__QRenderState_ptr": ["address"],
     "ritual_list_add_Qt3DRender__QRenderState_ptr": [
       "nothing", "address", "address"

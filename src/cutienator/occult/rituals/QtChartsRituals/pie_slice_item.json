@@ -64,6 +64,7 @@
       "address"
     ],
     "ritual_take_PieSliceItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_PieSliceItem": ["address"],
     "ritual_own_ZNK12PieSliceItem12boundingRectEv": ["address", "address"],
     "ritual_own_ZNK12PieSliceItem5shapeEv": ["address", "address"],
     "ritual_own_ZN12PieSliceItem5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget": [

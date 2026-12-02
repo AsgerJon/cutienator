@@ -137,6 +137,7 @@
     "ritual_ZN6QChartC1ENS_9ChartTypeEP13QGraphicsItem6QFlagsIN2Qt10WindowTypeEE": [
       "address", "int", "address", "int"
     ],
-    "ritual_take_QChart": ["bool", "address", "chars", "address"]
+    "ritual_take_QChart": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QChart": ["address"]
   }
 }

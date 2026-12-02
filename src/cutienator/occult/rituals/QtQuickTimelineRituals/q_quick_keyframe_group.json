@@ -72,6 +72,7 @@
     "ritual_take_QQuickKeyframeGroup": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickKeyframeGroup": ["address"],
     "ritual_own_ZN19QQuickKeyframeGroup10classBeginEv": [
       "nothing", "address"
     ],

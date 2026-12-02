@@ -107,6 +107,35 @@
     ],
     "ritual_ZN21QQmlJSRegisterContentC1ERKS_": ["address", "address"],
     "ritual_get_21QQmlJSRegisterContent1d": ["address", "address"],
-    "ritual_set_21QQmlJSRegisterContent1d": ["nothing", "address", "address"]
+    "ritual_set_21QQmlJSRegisterContent1d": ["nothing", "address", "address"],
+    "ritual_qset_make_QQmlJSRegisterContent": ["address"],
+    "ritual_qset_add_QQmlJSRegisterContent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QQmlJSRegisterContent": ["long long", "address"],
+    "ritual_qset_at_QQmlJSRegisterContent": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QQmlJSRegisterContent": ["nothing", "address"],
+    "ritual_map_make_QHash_int_QQmlJSRegisterContent": ["address"],
+    "ritual_map_put_QHash_int_QQmlJSRegisterContent": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_map_size_QHash_int_QQmlJSRegisterContent": [
+      "long long", "address"
+    ],
+    "ritual_map_key_QHash_int_QQmlJSRegisterContent": [
+      "int", "address", "long long"
+    ],
+    "ritual_map_value_QHash_int_QQmlJSRegisterContent": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_int_QQmlJSRegisterContent": [
+      "bool", "address", "int"
+    ],
+    "ritual_map_get_QHash_int_QQmlJSRegisterContent": [
+      "address", "address", "int"
+    ],
+    "ritual_map_drop_QHash_int_QQmlJSRegisterContent": ["nothing", "address"]
   }
 }

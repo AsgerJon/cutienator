@@ -170,6 +170,7 @@
     "ritual_ZN17QQuickSearchField6d_funcEv": ["address", "address"],
     "ritual_ZNK17QQuickSearchField6d_funcEv": ["address", "address"],
     "ritual_take_QQuickSearchField": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickSearchField": ["address"],
     "ritual_own_ZN17QQuickSearchField11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
     ],

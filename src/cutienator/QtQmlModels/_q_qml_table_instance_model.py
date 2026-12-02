@@ -245,8 +245,8 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
   #  QQmlTableInstanceModel is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QQmlContext',)
 
-  #  A C++ QQmlTableInstanceModel Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQmlTableInstanceModel Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlTableInstanceModel'
 
@@ -813,11 +813,14 @@ class QQmlTableInstanceModel(QQmlInstanceModel):
     """
     #  void QQmlTableInstanceModel::setWatchedRoles(const QList<QByteArray>
     #      &a0)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN22QQmlTableInstanceModel15setWatchedRolesERK5QListI10QByt'
-        'eArrayE',
-        self._valueOf(roles),
-    )
+        'eArrayE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN22QQmlTableInstanceModel15setWatchedRolesERK5QListI'
+          '10QByteArrayE')
+    self.uglySide.call(ritual, self._valueOf(roles))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

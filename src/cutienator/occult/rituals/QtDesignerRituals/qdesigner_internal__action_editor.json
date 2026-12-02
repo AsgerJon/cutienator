@@ -140,6 +140,7 @@
     "ritual_take_qdesigner_internal_ActionEditor": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_ActionEditor": ["address"],
     "ritual_own_ZN18qdesigner_internal12ActionEditor13setFormWindowEP28QDesignerFormWindowInterface": [
       "nothing", "address", "address"
     ],

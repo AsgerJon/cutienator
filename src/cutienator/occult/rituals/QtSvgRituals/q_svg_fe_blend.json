@@ -26,6 +26,9 @@
     "ritual_get_11QSvgFeBlend6m_mode": ["unsigned char", "address"],
     "ritual_set_11QSvgFeBlend6m_mode": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_own_ZNK11QSvgFeBlend5applyERK4QMapI7QString6QImageEP8QPainterRK6QRectFSA_N5QtSvg9UnitTypesESC_": [
+      "address", "address", "address", "address", "address", "address", "unsigned int", "unsigned int"
     ]
   }
 }

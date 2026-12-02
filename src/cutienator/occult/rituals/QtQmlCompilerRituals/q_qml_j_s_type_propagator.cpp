@@ -26,6 +26,7 @@ struct OwnQQmlJSTypePropagator : QQmlJSTypePropagator {
   using QQmlJSTypePropagator::checkForEnumProblems;
   using QQmlJSTypePropagator::warnAboutTypeCoercion;
   using QQmlJSTypePropagator::generate_StoreNameCommon;
+  using QQmlJSTypePropagator::propagateCall;
   using QQmlJSTypePropagator::propagateTranslationMethod_SAcheck;
   using QQmlJSTypePropagator::propagatePropertyLookup;
 };
@@ -175,12 +176,13 @@ typedef void (*CuteQQmlJSTypePropagatorCall138)(const void *, const QString *, i
 typedef bool (*CuteQQmlJSTypePropagatorCall139)(const void *, const QQmlJSRegisterContent *, const QString *, int *);
 typedef void (*CuteQQmlJSTypePropagatorCall140)(const void *, int, int *);
 typedef void (*CuteQQmlJSTypePropagatorCall141)(const void *, int, int *);
-typedef void (*CuteQQmlJSTypePropagatorCall142)(const void *, const QString *, int *);
-typedef void (*CuteQQmlJSTypePropagatorCall143)(const void *, const QString *, int, int *);
+typedef void (*CuteQQmlJSTypePropagatorCall142)(const void *, const QList<QQmlJSMetaMethod> *, int, int, const QQmlJSRegisterContent *, int *);
+typedef void (*CuteQQmlJSTypePropagatorCall143)(const void *, const QString *, int *);
+typedef void (*CuteQQmlJSTypePropagatorCall144)(const void *, const QString *, int, int *);
 class CuteQQmlJSTypePropagator : public QQmlJSTypePropagator {
 public:
   using QQmlJSTypePropagator::QQmlJSTypePropagator;
-  void *taken[144] = {};
+  void *taken[145] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN3QV44Moth15ByteCodeHandler12generate_RetEv")) {
@@ -751,12 +753,16 @@ public:
       taken[141] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator34propagateTranslationMethod_SAcheckERK7QString")) {
+    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator13propagateCallERK5QListI16QQmlJSMetaMethodEii21QQmlJSRegisterContent")) {
       taken[142] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator23propagatePropertyLookupERK7QStringi")) {
+    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator34propagateTranslationMethod_SAcheckERK7QString")) {
       taken[143] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QQmlJSTypePropagator23propagatePropertyLookupERK7QStringi")) {
+      taken[144] = call;
       return true;
     }
     return false;
@@ -765,10 +771,10 @@ public:
   //  void QQmlJSTypePropagator::generate_Ret()
   void generate_Ret() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall0 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall0 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Ret();
   }
@@ -776,10 +782,10 @@ public:
   //  void QQmlJSTypePropagator::generate_Debug()
   void generate_Debug() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall1 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall1 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Debug();
   }
@@ -787,10 +793,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadConst(int index)
   void generate_LoadConst(int index) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall2 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall2>(taken[2]);
-      call(this, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall2 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall2>(taken[2]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadConst(index);
   }
@@ -798,10 +804,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadZero()
   void generate_LoadZero() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall3 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall3 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadZero();
   }
@@ -809,10 +815,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadTrue()
   void generate_LoadTrue() override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall4 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall4>(taken[4]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall4 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadTrue();
   }
@@ -820,10 +826,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadFalse()
   void generate_LoadFalse() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall5 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall5 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadFalse();
   }
@@ -831,10 +837,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadNull()
   void generate_LoadNull() override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall6 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall6>(taken[6]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall6 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall6>(taken[6]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadNull();
   }
@@ -842,10 +848,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadUndefined()
   void generate_LoadUndefined() override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall7 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall7 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall7>(taken[7]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadUndefined();
   }
@@ -853,10 +859,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadInt(int value)
   void generate_LoadInt(int value) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall8 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall8>(taken[8]);
-      call(this, value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall8 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall8>(taken[8]);
+      cuteCall(this, value, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadInt(value);
   }
@@ -865,10 +871,10 @@ public:
   //      destTemp)
   void generate_MoveConst(int constIndex, int destTemp) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall9 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall9>(taken[9]);
-      call(this, constIndex, destTemp, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall9 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall9>(taken[9]);
+      cuteCall(this, constIndex, destTemp, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_MoveConst(constIndex, destTemp);
   }
@@ -876,10 +882,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadReg(int reg)
   void generate_LoadReg(int reg) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall10 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall10>(taken[10]);
-      call(this, reg, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall10 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall10>(taken[10]);
+      cuteCall(this, reg, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadReg(reg);
   }
@@ -887,10 +893,10 @@ public:
   //  void QQmlJSTypePropagator::generate_StoreReg(int reg)
   void generate_StoreReg(int reg) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall11 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall11>(taken[11]);
-      call(this, reg, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall11 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall11>(taken[11]);
+      cuteCall(this, reg, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_StoreReg(reg);
   }
@@ -898,10 +904,10 @@ public:
   //  void QQmlJSTypePropagator::generate_MoveReg(int srcReg, int destReg)
   void generate_MoveReg(int srcReg, int destReg) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall12 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall12>(taken[12]);
-      call(this, srcReg, destReg, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall12 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall12>(taken[12]);
+      cuteCall(this, srcReg, destReg, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_MoveReg(srcReg, destReg);
   }
@@ -909,10 +915,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadImport(int index)
   void generate_LoadImport(int index) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall13 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall13>(taken[13]);
-      call(this, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall13 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall13>(taken[13]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadImport(index);
   }
@@ -920,10 +926,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadLocal(int index)
   void generate_LoadLocal(int index) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall14 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall14>(taken[14]);
-      call(this, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall14 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall14>(taken[14]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadLocal(index);
   }
@@ -931,10 +937,10 @@ public:
   //  void QQmlJSTypePropagator::generate_StoreLocal(int index)
   void generate_StoreLocal(int index) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall15 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall15>(taken[15]);
-      call(this, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall15 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall15>(taken[15]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_StoreLocal(index);
   }
@@ -943,10 +949,10 @@ public:
   //      index)
   void generate_LoadScopedLocal(int scope, int index) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall16 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall16>(taken[16]);
-      call(this, scope, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall16 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall16>(taken[16]);
+      cuteCall(this, scope, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadScopedLocal(scope, index);
   }
@@ -955,10 +961,10 @@ public:
   //      index)
   void generate_StoreScopedLocal(int scope, int index) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall17 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall17>(taken[17]);
-      call(this, scope, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall17 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall17>(taken[17]);
+      cuteCall(this, scope, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_StoreScopedLocal(scope, index);
   }
@@ -966,10 +972,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadRuntimeString(int stringId)
   void generate_LoadRuntimeString(int stringId) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall18 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall18>(taken[18]);
-      call(this, stringId, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall18 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall18>(taken[18]);
+      cuteCall(this, stringId, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadRuntimeString(stringId);
   }
@@ -978,10 +984,10 @@ public:
   //      destReg)
   void generate_MoveRegExp(int regExpId, int destReg) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall19 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall19>(taken[19]);
-      call(this, regExpId, destReg, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall19 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall19>(taken[19]);
+      cuteCall(this, regExpId, destReg, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_MoveRegExp(regExpId, destReg);
   }
@@ -989,10 +995,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadClosure(int value)
   void generate_LoadClosure(int value) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall20 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall20>(taken[20]);
-      call(this, value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall20 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall20>(taken[20]);
+      cuteCall(this, value, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadClosure(value);
   }
@@ -1000,10 +1006,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadName(int nameIndex)
   void generate_LoadName(int nameIndex) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall21 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall21>(taken[21]);
-      call(this, nameIndex, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall21 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall21>(taken[21]);
+      cuteCall(this, nameIndex, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadName(nameIndex);
   }
@@ -1011,10 +1017,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadGlobalLookup(int index)
   void generate_LoadGlobalLookup(int index) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall22 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall22>(taken[22]);
-      call(this, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall22 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall22>(taken[22]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadGlobalLookup(index);
   }
@@ -1023,10 +1029,10 @@ public:
   //      index)
   void generate_LoadQmlContextPropertyLookup(int index) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall23 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall23>(taken[23]);
-      call(this, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall23 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall23>(taken[23]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadQmlContextPropertyLookup(index);
   }
@@ -1034,10 +1040,10 @@ public:
   //  void QQmlJSTypePropagator::generate_StoreNameSloppy(int nameIndex)
   void generate_StoreNameSloppy(int nameIndex) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall24 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall24>(taken[24]);
-      call(this, nameIndex, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall24 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall24>(taken[24]);
+      cuteCall(this, nameIndex, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_StoreNameSloppy(nameIndex);
   }
@@ -1045,10 +1051,10 @@ public:
   //  void QQmlJSTypePropagator::generate_StoreNameStrict(int name)
   void generate_StoreNameStrict(int name) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall25 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall25>(taken[25]);
-      call(this, name, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall25 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall25>(taken[25]);
+      cuteCall(this, name, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_StoreNameStrict(name);
   }
@@ -1056,10 +1062,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadElement(int base)
   void generate_LoadElement(int base) override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall26 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall26>(taken[26]);
-      call(this, base, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall26 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall26>(taken[26]);
+      cuteCall(this, base, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadElement(base);
   }
@@ -1067,10 +1073,10 @@ public:
   //  void QQmlJSTypePropagator::generate_StoreElement(int base, int index)
   void generate_StoreElement(int base, int index) override {
     if (taken[27]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall27 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall27>(taken[27]);
-      call(this, base, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall27 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall27>(taken[27]);
+      cuteCall(this, base, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_StoreElement(base, index);
   }
@@ -1078,10 +1084,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadProperty(int nameIndex)
   void generate_LoadProperty(int nameIndex) override {
     if (taken[28]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall28 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall28>(taken[28]);
-      call(this, nameIndex, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall28 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall28>(taken[28]);
+      cuteCall(this, nameIndex, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadProperty(nameIndex);
   }
@@ -1090,10 +1096,10 @@ public:
   //      int offset)
   void generate_LoadOptionalProperty(int name, int offset) override {
     if (taken[29]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall29 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall29>(taken[29]);
-      call(this, name, offset, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall29 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall29>(taken[29]);
+      cuteCall(this, name, offset, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadOptionalProperty(name, offset);
   }
@@ -1101,10 +1107,10 @@ public:
   //  void QQmlJSTypePropagator::generate_GetLookup(int index)
   void generate_GetLookup(int index) override {
     if (taken[30]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall30 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall30>(taken[30]);
-      call(this, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall30 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall30>(taken[30]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_GetLookup(index);
   }
@@ -1113,10 +1119,10 @@ public:
   //      offset)
   void generate_GetOptionalLookup(int index, int offset) override {
     if (taken[31]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall31 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall31>(taken[31]);
-      call(this, index, offset, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall31 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall31>(taken[31]);
+      cuteCall(this, index, offset, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_GetOptionalLookup(index, offset);
   }
@@ -1124,10 +1130,10 @@ public:
   //  void QQmlJSTypePropagator::generate_StoreProperty(int name, int base)
   void generate_StoreProperty(int name, int base) override {
     if (taken[32]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall32 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall32>(taken[32]);
-      call(this, name, base, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall32 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall32>(taken[32]);
+      cuteCall(this, name, base, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_StoreProperty(name, base);
   }
@@ -1135,10 +1141,10 @@ public:
   //  void QQmlJSTypePropagator::generate_SetLookup(int index, int base)
   void generate_SetLookup(int index, int base) override {
     if (taken[33]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall33 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall33>(taken[33]);
-      call(this, index, base, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall33 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall33>(taken[33]);
+      cuteCall(this, index, base, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_SetLookup(index, base);
   }
@@ -1146,10 +1152,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadSuperProperty(int property)
   void generate_LoadSuperProperty(int property) override {
     if (taken[34]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall34 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall34>(taken[34]);
-      call(this, property, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall34 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall34>(taken[34]);
+      cuteCall(this, property, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadSuperProperty(property);
   }
@@ -1157,10 +1163,10 @@ public:
   //  void QQmlJSTypePropagator::generate_StoreSuperProperty(int property)
   void generate_StoreSuperProperty(int property) override {
     if (taken[35]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall35 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall35>(taken[35]);
-      call(this, property, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall35 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall35>(taken[35]);
+      cuteCall(this, property, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_StoreSuperProperty(property);
   }
@@ -1168,10 +1174,10 @@ public:
   //  void QQmlJSTypePropagator::generate_Yield()
   void generate_Yield() override {
     if (taken[36]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall36 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall36>(taken[36]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall36 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall36>(taken[36]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Yield();
   }
@@ -1179,10 +1185,10 @@ public:
   //  void QQmlJSTypePropagator::generate_YieldStar()
   void generate_YieldStar() override {
     if (taken[37]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall37 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall37>(taken[37]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall37 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall37>(taken[37]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_YieldStar();
   }
@@ -1190,10 +1196,10 @@ public:
   //  void QQmlJSTypePropagator::generate_Resume(int a0)
   void generate_Resume(int a0) override {
     if (taken[38]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall38 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall38>(taken[38]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall38 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall38>(taken[38]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Resume(a0);
   }
@@ -1202,10 +1208,10 @@ public:
   //      argv)
   void generate_CallValue(int name, int argc, int argv) override {
     if (taken[39]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall39 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall39>(taken[39]);
-      call(this, name, argc, argv, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall39 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall39>(taken[39]);
+      cuteCall(this, name, argc, argv, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CallValue(name, argc, argv);
   }
@@ -1218,10 +1224,10 @@ public:
       int argc,
       int argv) override {
     if (taken[40]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall40 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall40>(taken[40]);
-      call(this, name, thisObject, argc, argv, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall40 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall40>(taken[40]);
+      cuteCall(this, name, thisObject, argc, argv, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CallWithReceiver(name, thisObject, argc, argv);
   }
@@ -1234,10 +1240,10 @@ public:
       int argc,
       int argv) override {
     if (taken[41]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall41 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall41>(taken[41]);
-      call(this, name, base, argc, argv, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall41 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall41>(taken[41]);
+      cuteCall(this, name, base, argc, argv, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CallProperty(name, base, argc, argv);
   }
@@ -1250,10 +1256,10 @@ public:
       int argc,
       int argv) override {
     if (taken[42]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall42 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall42>(taken[42]);
-      call(this, lookupIndex, base, argc, argv, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall42 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall42>(taken[42]);
+      cuteCall(this, lookupIndex, base, argc, argv, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CallPropertyLookup(lookupIndex, base, argc, argv);
   }
@@ -1262,10 +1268,10 @@ public:
   //      argv)
   void generate_CallName(int name, int argc, int argv) override {
     if (taken[43]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall43 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall43>(taken[43]);
-      call(this, name, argc, argv, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall43 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall43>(taken[43]);
+      cuteCall(this, name, argc, argv, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CallName(name, argc, argv);
   }
@@ -1274,10 +1280,10 @@ public:
   //      int argv)
   void generate_CallPossiblyDirectEval(int argc, int argv) override {
     if (taken[44]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall44 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall44>(taken[44]);
-      call(this, argc, argv, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall44 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall44>(taken[44]);
+      cuteCall(this, argc, argv, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CallPossiblyDirectEval(argc, argv);
   }
@@ -1286,10 +1292,10 @@ public:
   //      argc, int argv)
   void generate_CallGlobalLookup(int index, int argc, int argv) override {
     if (taken[45]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall45 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall45>(taken[45]);
-      call(this, index, argc, argv, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall45 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall45>(taken[45]);
+      cuteCall(this, index, argc, argv, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CallGlobalLookup(index, argc, argv);
   }
@@ -1301,10 +1307,10 @@ public:
       int argc,
       int argv) override {
     if (taken[46]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall46 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall46>(taken[46]);
-      call(this, index, argc, argv, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall46 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall46>(taken[46]);
+      cuteCall(this, index, argc, argv, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CallQmlContextPropertyLookup(index, argc, argv);
   }
@@ -1317,10 +1323,10 @@ public:
       int argc,
       int argv) override {
     if (taken[47]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall47 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall47>(taken[47]);
-      call(this, func, thisObject, argc, argv, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall47 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall47>(taken[47]);
+      cuteCall(this, func, thisObject, argc, argv, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CallWithSpread(func, thisObject, argc, argv);
   }
@@ -1333,10 +1339,10 @@ public:
       int argc,
       int argv) override {
     if (taken[48]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall48 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall48>(taken[48]);
-      call(this, func, thisObject, argc, argv, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall48 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall48>(taken[48]);
+      cuteCall(this, func, thisObject, argc, argv, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_TailCall(func, thisObject, argc, argv);
   }
@@ -1345,10 +1351,10 @@ public:
   //      argv)
   void generate_Construct(int func, int argc, int argv) override {
     if (taken[49]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall49 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall49>(taken[49]);
-      call(this, func, argc, argv, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall49 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall49>(taken[49]);
+      cuteCall(this, func, argc, argv, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Construct(func, argc, argv);
   }
@@ -1357,10 +1363,10 @@ public:
   //      argc, int argv)
   void generate_ConstructWithSpread(int func, int argc, int argv) override {
     if (taken[50]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall50 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall50>(taken[50]);
-      call(this, func, argc, argv, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall50 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall50>(taken[50]);
+      cuteCall(this, func, argc, argv, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_ConstructWithSpread(func, argc, argv);
   }
@@ -1368,10 +1374,10 @@ public:
   //  void QQmlJSTypePropagator::generate_SetUnwindHandler(int offset)
   void generate_SetUnwindHandler(int offset) override {
     if (taken[51]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall51 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall51>(taken[51]);
-      call(this, offset, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall51 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall51>(taken[51]);
+      cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_SetUnwindHandler(offset);
   }
@@ -1379,10 +1385,10 @@ public:
   //  void QQmlJSTypePropagator::generate_UnwindDispatch()
   void generate_UnwindDispatch() override {
     if (taken[52]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall52 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall52>(taken[52]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall52 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall52>(taken[52]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_UnwindDispatch();
   }
@@ -1391,10 +1397,10 @@ public:
   //      offset)
   void generate_UnwindToLabel(int level, int offset) override {
     if (taken[53]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall53 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall53>(taken[53]);
-      call(this, level, offset, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall53 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall53>(taken[53]);
+      cuteCall(this, level, offset, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_UnwindToLabel(level, offset);
   }
@@ -1402,10 +1408,10 @@ public:
   //  void QQmlJSTypePropagator::generate_DeadTemporalZoneCheck(int name)
   void generate_DeadTemporalZoneCheck(int name) override {
     if (taken[54]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall54 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall54>(taken[54]);
-      call(this, name, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall54 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall54>(taken[54]);
+      cuteCall(this, name, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_DeadTemporalZoneCheck(name);
   }
@@ -1413,10 +1419,10 @@ public:
   //  void QQmlJSTypePropagator::generate_ThrowException()
   void generate_ThrowException() override {
     if (taken[55]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall55 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall55>(taken[55]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall55 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall55>(taken[55]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_ThrowException();
   }
@@ -1424,10 +1430,10 @@ public:
   //  void QQmlJSTypePropagator::generate_GetException()
   void generate_GetException() override {
     if (taken[56]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall56 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall56>(taken[56]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall56 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall56>(taken[56]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_GetException();
   }
@@ -1435,10 +1441,10 @@ public:
   //  void QQmlJSTypePropagator::generate_SetException()
   void generate_SetException() override {
     if (taken[57]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall57 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall57>(taken[57]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall57 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall57>(taken[57]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_SetException();
   }
@@ -1446,10 +1452,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CreateCallContext()
   void generate_CreateCallContext() override {
     if (taken[58]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall58 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall58>(taken[58]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall58 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall58>(taken[58]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CreateCallContext();
   }
@@ -1458,10 +1464,10 @@ public:
   //      name)
   void generate_PushCatchContext(int index, int name) override {
     if (taken[59]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall59 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall59>(taken[59]);
-      call(this, index, name, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall59 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall59>(taken[59]);
+      cuteCall(this, index, name, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_PushCatchContext(index, name);
   }
@@ -1469,10 +1475,10 @@ public:
   //  void QQmlJSTypePropagator::generate_PushWithContext()
   void generate_PushWithContext() override {
     if (taken[60]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall60 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall60>(taken[60]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall60 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall60>(taken[60]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_PushWithContext();
   }
@@ -1480,10 +1486,10 @@ public:
   //  void QQmlJSTypePropagator::generate_PushBlockContext(int index)
   void generate_PushBlockContext(int index) override {
     if (taken[61]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall61 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall61>(taken[61]);
-      call(this, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall61 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall61>(taken[61]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_PushBlockContext(index);
   }
@@ -1491,10 +1497,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CloneBlockContext()
   void generate_CloneBlockContext() override {
     if (taken[62]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall62 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall62>(taken[62]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall62 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall62>(taken[62]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CloneBlockContext();
   }
@@ -1502,10 +1508,10 @@ public:
   //  void QQmlJSTypePropagator::generate_PushScriptContext(int index)
   void generate_PushScriptContext(int index) override {
     if (taken[63]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall63 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall63>(taken[63]);
-      call(this, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall63 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall63>(taken[63]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_PushScriptContext(index);
   }
@@ -1513,10 +1519,10 @@ public:
   //  void QQmlJSTypePropagator::generate_PopScriptContext()
   void generate_PopScriptContext() override {
     if (taken[64]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall64 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall64>(taken[64]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall64 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall64>(taken[64]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_PopScriptContext();
   }
@@ -1524,10 +1530,10 @@ public:
   //  void QQmlJSTypePropagator::generate_PopContext()
   void generate_PopContext() override {
     if (taken[65]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall65 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall65>(taken[65]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall65 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall65>(taken[65]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_PopContext();
   }
@@ -1535,10 +1541,10 @@ public:
   //  void QQmlJSTypePropagator::generate_GetIterator(int iterator)
   void generate_GetIterator(int iterator) override {
     if (taken[66]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall66 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall66>(taken[66]);
-      call(this, iterator, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall66 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall66>(taken[66]);
+      cuteCall(this, iterator, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_GetIterator(iterator);
   }
@@ -1547,10 +1553,10 @@ public:
   //      offset)
   void generate_IteratorNext(int value, int offset) override {
     if (taken[67]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall67 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall67>(taken[67]);
-      call(this, value, offset, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall67 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall67>(taken[67]);
+      cuteCall(this, value, offset, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_IteratorNext(value, offset);
   }
@@ -1562,10 +1568,10 @@ public:
       int object,
       int offset) override {
     if (taken[68]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall68 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall68>(taken[68]);
-      call(this, iterator, object, offset, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall68 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall68>(taken[68]);
+      cuteCall(this, iterator, object, offset, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_IteratorNextForYieldStar(iterator, object, offset);
   }
@@ -1573,10 +1579,10 @@ public:
   //  void QQmlJSTypePropagator::generate_IteratorClose()
   void generate_IteratorClose() override {
     if (taken[69]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall69 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall69>(taken[69]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall69 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall69>(taken[69]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_IteratorClose();
   }
@@ -1584,10 +1590,10 @@ public:
   //  void QQmlJSTypePropagator::generate_DestructureRestElement()
   void generate_DestructureRestElement() override {
     if (taken[70]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall70 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall70>(taken[70]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall70 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall70>(taken[70]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_DestructureRestElement();
   }
@@ -1596,10 +1602,10 @@ public:
   //      index)
   void generate_DeleteProperty(int base, int index) override {
     if (taken[71]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall71 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall71>(taken[71]);
-      call(this, base, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall71 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall71>(taken[71]);
+      cuteCall(this, base, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_DeleteProperty(base, index);
   }
@@ -1607,10 +1613,10 @@ public:
   //  void QQmlJSTypePropagator::generate_DeleteName(int name)
   void generate_DeleteName(int name) override {
     if (taken[72]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall72 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall72>(taken[72]);
-      call(this, name, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall72 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall72>(taken[72]);
+      cuteCall(this, name, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_DeleteName(name);
   }
@@ -1618,10 +1624,10 @@ public:
   //  void QQmlJSTypePropagator::generate_TypeofName(int name)
   void generate_TypeofName(int name) override {
     if (taken[73]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall73 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall73>(taken[73]);
-      call(this, name, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall73 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall73>(taken[73]);
+      cuteCall(this, name, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_TypeofName(name);
   }
@@ -1629,10 +1635,10 @@ public:
   //  void QQmlJSTypePropagator::generate_TypeofValue()
   void generate_TypeofValue() override {
     if (taken[74]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall74 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall74>(taken[74]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall74 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall74>(taken[74]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_TypeofValue();
   }
@@ -1641,10 +1647,10 @@ public:
   //      isDeletable)
   void generate_DeclareVar(int varName, int isDeletable) override {
     if (taken[75]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall75 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall75>(taken[75]);
-      call(this, varName, isDeletable, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall75 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall75>(taken[75]);
+      cuteCall(this, varName, isDeletable, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_DeclareVar(varName, isDeletable);
   }
@@ -1652,10 +1658,10 @@ public:
   //  void QQmlJSTypePropagator::generate_DefineArray(int argc, int args)
   void generate_DefineArray(int argc, int args) override {
     if (taken[76]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall76 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall76>(taken[76]);
-      call(this, argc, args, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall76 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall76>(taken[76]);
+      cuteCall(this, argc, args, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_DefineArray(argc, args);
   }
@@ -1667,10 +1673,10 @@ public:
       int argc,
       int args) override {
     if (taken[77]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall77 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall77>(taken[77]);
-      call(this, internalClassId, argc, args, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall77 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall77>(taken[77]);
+      cuteCall(this, internalClassId, argc, args, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_DefineObjectLiteral(internalClassId, argc, args);
   }
@@ -1682,10 +1688,10 @@ public:
       int heritage,
       int computedNames) override {
     if (taken[78]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall78 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall78>(taken[78]);
-      call(this, classIndex, heritage, computedNames, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall78 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall78>(taken[78]);
+      cuteCall(this, classIndex, heritage, computedNames, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CreateClass(classIndex, heritage, computedNames);
   }
@@ -1693,10 +1699,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CreateMappedArgumentsObject()
   void generate_CreateMappedArgumentsObject() override {
     if (taken[79]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall79 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall79>(taken[79]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall79 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall79>(taken[79]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CreateMappedArgumentsObject();
   }
@@ -1704,10 +1710,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CreateUnmappedArgumentsObject()
   void generate_CreateUnmappedArgumentsObject() override {
     if (taken[80]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall80 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall80>(taken[80]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall80 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall80>(taken[80]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CreateUnmappedArgumentsObject();
   }
@@ -1715,10 +1721,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CreateRestParameter(int argIndex)
   void generate_CreateRestParameter(int argIndex) override {
     if (taken[81]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall81 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall81>(taken[81]);
-      call(this, argIndex, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall81 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall81>(taken[81]);
+      cuteCall(this, argIndex, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CreateRestParameter(argIndex);
   }
@@ -1726,10 +1732,10 @@ public:
   //  void QQmlJSTypePropagator::generate_ConvertThisToObject()
   void generate_ConvertThisToObject() override {
     if (taken[82]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall82 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall82>(taken[82]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall82 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall82>(taken[82]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_ConvertThisToObject();
   }
@@ -1737,10 +1743,10 @@ public:
   //  void QQmlJSTypePropagator::generate_LoadSuperConstructor()
   void generate_LoadSuperConstructor() override {
     if (taken[83]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall83 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall83>(taken[83]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall83 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall83>(taken[83]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_LoadSuperConstructor();
   }
@@ -1748,10 +1754,10 @@ public:
   //  void QQmlJSTypePropagator::generate_ToObject()
   void generate_ToObject() override {
     if (taken[84]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall84 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall84>(taken[84]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall84 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall84>(taken[84]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_ToObject();
   }
@@ -1759,10 +1765,10 @@ public:
   //  void QQmlJSTypePropagator::generate_Jump(int offset)
   void generate_Jump(int offset) override {
     if (taken[85]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall85 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall85>(taken[85]);
-      call(this, offset, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall85 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall85>(taken[85]);
+      cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Jump(offset);
   }
@@ -1770,10 +1776,10 @@ public:
   //  void QQmlJSTypePropagator::generate_JumpTrue(int offset)
   void generate_JumpTrue(int offset) override {
     if (taken[86]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall86 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall86>(taken[86]);
-      call(this, offset, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall86 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall86>(taken[86]);
+      cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_JumpTrue(offset);
   }
@@ -1781,10 +1787,10 @@ public:
   //  void QQmlJSTypePropagator::generate_JumpFalse(int offset)
   void generate_JumpFalse(int offset) override {
     if (taken[87]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall87 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall87>(taken[87]);
-      call(this, offset, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall87 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall87>(taken[87]);
+      cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_JumpFalse(offset);
   }
@@ -1792,10 +1798,10 @@ public:
   //  void QQmlJSTypePropagator::generate_JumpNoException(int offset)
   void generate_JumpNoException(int offset) override {
     if (taken[88]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall88 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall88>(taken[88]);
-      call(this, offset, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall88 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall88>(taken[88]);
+      cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_JumpNoException(offset);
   }
@@ -1803,10 +1809,10 @@ public:
   //  void QQmlJSTypePropagator::generate_JumpNotUndefined(int offset)
   void generate_JumpNotUndefined(int offset) override {
     if (taken[89]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall89 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall89>(taken[89]);
-      call(this, offset, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall89 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall89>(taken[89]);
+      cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_JumpNotUndefined(offset);
   }
@@ -1814,10 +1820,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CheckException()
   void generate_CheckException() override {
     if (taken[90]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall90 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall90>(taken[90]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall90 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall90>(taken[90]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CheckException();
   }
@@ -1825,10 +1831,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CmpEqNull()
   void generate_CmpEqNull() override {
     if (taken[91]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall91 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall91>(taken[91]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall91 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall91>(taken[91]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CmpEqNull();
   }
@@ -1836,10 +1842,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CmpNeNull()
   void generate_CmpNeNull() override {
     if (taken[92]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall92 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall92>(taken[92]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall92 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall92>(taken[92]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CmpNeNull();
   }
@@ -1847,10 +1853,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CmpEqInt(int lhsConst)
   void generate_CmpEqInt(int lhsConst) override {
     if (taken[93]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall93 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall93>(taken[93]);
-      call(this, lhsConst, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall93 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall93>(taken[93]);
+      cuteCall(this, lhsConst, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CmpEqInt(lhsConst);
   }
@@ -1858,10 +1864,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CmpNeInt(int lhs)
   void generate_CmpNeInt(int lhs) override {
     if (taken[94]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall94 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall94>(taken[94]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall94 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall94>(taken[94]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CmpNeInt(lhs);
   }
@@ -1869,10 +1875,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CmpEq(int lhs)
   void generate_CmpEq(int lhs) override {
     if (taken[95]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall95 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall95>(taken[95]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall95 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall95>(taken[95]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CmpEq(lhs);
   }
@@ -1880,10 +1886,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CmpNe(int lhs)
   void generate_CmpNe(int lhs) override {
     if (taken[96]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall96 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall96>(taken[96]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall96 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall96>(taken[96]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CmpNe(lhs);
   }
@@ -1891,10 +1897,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CmpGt(int lhs)
   void generate_CmpGt(int lhs) override {
     if (taken[97]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall97 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall97>(taken[97]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall97 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall97>(taken[97]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CmpGt(lhs);
   }
@@ -1902,10 +1908,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CmpGe(int lhs)
   void generate_CmpGe(int lhs) override {
     if (taken[98]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall98 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall98>(taken[98]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall98 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall98>(taken[98]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CmpGe(lhs);
   }
@@ -1913,10 +1919,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CmpLt(int lhs)
   void generate_CmpLt(int lhs) override {
     if (taken[99]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall99 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall99>(taken[99]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall99 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall99>(taken[99]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CmpLt(lhs);
   }
@@ -1924,10 +1930,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CmpLe(int lhs)
   void generate_CmpLe(int lhs) override {
     if (taken[100]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall100 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall100>(taken[100]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall100 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall100>(taken[100]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CmpLe(lhs);
   }
@@ -1935,10 +1941,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CmpStrictEqual(int lhs)
   void generate_CmpStrictEqual(int lhs) override {
     if (taken[101]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall101 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall101>(taken[101]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall101 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall101>(taken[101]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CmpStrictEqual(lhs);
   }
@@ -1946,10 +1952,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CmpStrictNotEqual(int lhs)
   void generate_CmpStrictNotEqual(int lhs) override {
     if (taken[102]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall102 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall102>(taken[102]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall102 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall102>(taken[102]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CmpStrictNotEqual(lhs);
   }
@@ -1957,10 +1963,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CmpIn(int lhs)
   void generate_CmpIn(int lhs) override {
     if (taken[103]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall103 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall103>(taken[103]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall103 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall103>(taken[103]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CmpIn(lhs);
   }
@@ -1968,10 +1974,10 @@ public:
   //  void QQmlJSTypePropagator::generate_CmpInstanceOf(int lhs)
   void generate_CmpInstanceOf(int lhs) override {
     if (taken[104]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall104 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall104>(taken[104]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall104 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall104>(taken[104]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_CmpInstanceOf(lhs);
   }
@@ -1979,10 +1985,10 @@ public:
   //  void QQmlJSTypePropagator::generate_As(int lhs)
   void generate_As(int lhs) override {
     if (taken[105]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall105 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall105>(taken[105]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall105 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall105>(taken[105]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_As(lhs);
   }
@@ -1990,10 +1996,10 @@ public:
   //  void QQmlJSTypePropagator::generate_UNot()
   void generate_UNot() override {
     if (taken[106]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall106 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall106>(taken[106]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall106 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall106>(taken[106]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_UNot();
   }
@@ -2001,10 +2007,10 @@ public:
   //  void QQmlJSTypePropagator::generate_UPlus()
   void generate_UPlus() override {
     if (taken[107]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall107 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall107>(taken[107]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall107 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall107>(taken[107]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_UPlus();
   }
@@ -2012,10 +2018,10 @@ public:
   //  void QQmlJSTypePropagator::generate_UMinus()
   void generate_UMinus() override {
     if (taken[108]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall108 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall108>(taken[108]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall108 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall108>(taken[108]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_UMinus();
   }
@@ -2023,10 +2029,10 @@ public:
   //  void QQmlJSTypePropagator::generate_UCompl()
   void generate_UCompl() override {
     if (taken[109]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall109 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall109>(taken[109]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall109 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall109>(taken[109]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_UCompl();
   }
@@ -2034,10 +2040,10 @@ public:
   //  void QQmlJSTypePropagator::generate_Increment()
   void generate_Increment() override {
     if (taken[110]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall110 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall110>(taken[110]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall110 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall110>(taken[110]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Increment();
   }
@@ -2045,10 +2051,10 @@ public:
   //  void QQmlJSTypePropagator::generate_Decrement()
   void generate_Decrement() override {
     if (taken[111]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall111 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall111>(taken[111]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall111 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall111>(taken[111]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Decrement();
   }
@@ -2056,10 +2062,10 @@ public:
   //  void QQmlJSTypePropagator::generate_Add(int lhs)
   void generate_Add(int lhs) override {
     if (taken[112]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall112 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall112>(taken[112]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall112 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall112>(taken[112]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Add(lhs);
   }
@@ -2067,10 +2073,10 @@ public:
   //  void QQmlJSTypePropagator::generate_BitAnd(int lhs)
   void generate_BitAnd(int lhs) override {
     if (taken[113]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall113 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall113>(taken[113]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall113 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall113>(taken[113]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_BitAnd(lhs);
   }
@@ -2078,10 +2084,10 @@ public:
   //  void QQmlJSTypePropagator::generate_BitOr(int lhs)
   void generate_BitOr(int lhs) override {
     if (taken[114]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall114 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall114>(taken[114]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall114 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall114>(taken[114]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_BitOr(lhs);
   }
@@ -2089,10 +2095,10 @@ public:
   //  void QQmlJSTypePropagator::generate_BitXor(int lhs)
   void generate_BitXor(int lhs) override {
     if (taken[115]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall115 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall115>(taken[115]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall115 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall115>(taken[115]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_BitXor(lhs);
   }
@@ -2100,10 +2106,10 @@ public:
   //  void QQmlJSTypePropagator::generate_UShr(int lhs)
   void generate_UShr(int lhs) override {
     if (taken[116]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall116 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall116>(taken[116]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall116 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall116>(taken[116]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_UShr(lhs);
   }
@@ -2111,10 +2117,10 @@ public:
   //  void QQmlJSTypePropagator::generate_Shr(int lhs)
   void generate_Shr(int lhs) override {
     if (taken[117]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall117 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall117>(taken[117]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall117 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall117>(taken[117]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Shr(lhs);
   }
@@ -2122,10 +2128,10 @@ public:
   //  void QQmlJSTypePropagator::generate_Shl(int lhs)
   void generate_Shl(int lhs) override {
     if (taken[118]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall118 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall118>(taken[118]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall118 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall118>(taken[118]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Shl(lhs);
   }
@@ -2133,10 +2139,10 @@ public:
   //  void QQmlJSTypePropagator::generate_BitAndConst(int rhsConst)
   void generate_BitAndConst(int rhsConst) override {
     if (taken[119]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall119 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall119>(taken[119]);
-      call(this, rhsConst, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall119 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall119>(taken[119]);
+      cuteCall(this, rhsConst, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_BitAndConst(rhsConst);
   }
@@ -2144,10 +2150,10 @@ public:
   //  void QQmlJSTypePropagator::generate_BitOrConst(int rhsConst)
   void generate_BitOrConst(int rhsConst) override {
     if (taken[120]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall120 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall120>(taken[120]);
-      call(this, rhsConst, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall120 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall120>(taken[120]);
+      cuteCall(this, rhsConst, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_BitOrConst(rhsConst);
   }
@@ -2155,10 +2161,10 @@ public:
   //  void QQmlJSTypePropagator::generate_BitXorConst(int rhsConst)
   void generate_BitXorConst(int rhsConst) override {
     if (taken[121]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall121 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall121>(taken[121]);
-      call(this, rhsConst, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall121 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall121>(taken[121]);
+      cuteCall(this, rhsConst, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_BitXorConst(rhsConst);
   }
@@ -2166,10 +2172,10 @@ public:
   //  void QQmlJSTypePropagator::generate_UShrConst(int rhsConst)
   void generate_UShrConst(int rhsConst) override {
     if (taken[122]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall122 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall122>(taken[122]);
-      call(this, rhsConst, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall122 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall122>(taken[122]);
+      cuteCall(this, rhsConst, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_UShrConst(rhsConst);
   }
@@ -2177,10 +2183,10 @@ public:
   //  void QQmlJSTypePropagator::generate_ShrConst(int rhs)
   void generate_ShrConst(int rhs) override {
     if (taken[123]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall123 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall123>(taken[123]);
-      call(this, rhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall123 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall123>(taken[123]);
+      cuteCall(this, rhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_ShrConst(rhs);
   }
@@ -2188,10 +2194,10 @@ public:
   //  void QQmlJSTypePropagator::generate_ShlConst(int rhs)
   void generate_ShlConst(int rhs) override {
     if (taken[124]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall124 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall124>(taken[124]);
-      call(this, rhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall124 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall124>(taken[124]);
+      cuteCall(this, rhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_ShlConst(rhs);
   }
@@ -2199,10 +2205,10 @@ public:
   //  void QQmlJSTypePropagator::generate_Exp(int lhs)
   void generate_Exp(int lhs) override {
     if (taken[125]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall125 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall125>(taken[125]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall125 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall125>(taken[125]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Exp(lhs);
   }
@@ -2210,10 +2216,10 @@ public:
   //  void QQmlJSTypePropagator::generate_Mul(int lhs)
   void generate_Mul(int lhs) override {
     if (taken[126]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall126 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall126>(taken[126]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall126 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall126>(taken[126]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Mul(lhs);
   }
@@ -2221,10 +2227,10 @@ public:
   //  void QQmlJSTypePropagator::generate_Div(int lhs)
   void generate_Div(int lhs) override {
     if (taken[127]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall127 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall127>(taken[127]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall127 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall127>(taken[127]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Div(lhs);
   }
@@ -2232,10 +2238,10 @@ public:
   //  void QQmlJSTypePropagator::generate_Mod(int lhs)
   void generate_Mod(int lhs) override {
     if (taken[128]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall128 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall128>(taken[128]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall128 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall128>(taken[128]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Mod(lhs);
   }
@@ -2243,10 +2249,10 @@ public:
   //  void QQmlJSTypePropagator::generate_Sub(int lhs)
   void generate_Sub(int lhs) override {
     if (taken[129]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall129 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall129>(taken[129]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall129 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall129>(taken[129]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_Sub(lhs);
   }
@@ -2258,10 +2264,10 @@ public:
       int firstReg,
       int count) override {
     if (taken[130]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall130 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall130>(taken[130]);
-      call(this, firstReg, count, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall130 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall130>(taken[130]);
+      cuteCall(this, firstReg, count, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_InitializeBlockDeadTemporalZone(firstReg, count);
   }
@@ -2269,10 +2275,10 @@ public:
   //  void QQmlJSTypePropagator::generate_ThrowOnNullOrUndefined()
   void generate_ThrowOnNullOrUndefined() override {
     if (taken[131]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall131 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall131>(taken[131]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall131 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall131>(taken[131]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_ThrowOnNullOrUndefined();
   }
@@ -2280,10 +2286,10 @@ public:
   //  void QQmlJSTypePropagator::generate_GetTemplateObject(int index)
   void generate_GetTemplateObject(int index) override {
     if (taken[132]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall132 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall132>(taken[132]);
-      call(this, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall132 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall132>(taken[132]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_GetTemplateObject(index);
   }
@@ -2293,10 +2299,10 @@ public:
   QV4::Moth::ByteCodeHandler::Verdict startInstruction(
       QV4::Moth::Instr::Type instr) override {
     if (taken[133]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall133 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall133>(taken[133]);
-      int given = call(this, static_cast<int>(instr), &handled);
-      if (handled) return static_cast<QV4::Moth::ByteCodeHandler::Verdict>(given);
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall133 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall133>(taken[133]);
+      int cuteGiven = cuteCall(this, static_cast<int>(instr), &cuteHandled);
+      if (cuteHandled) return static_cast<QV4::Moth::ByteCodeHandler::Verdict>(cuteGiven);
     }
     return QQmlJSTypePropagator::startInstruction(instr);
   }
@@ -2305,10 +2311,10 @@ public:
   //      instr)
   void endInstruction(QV4::Moth::Instr::Type instr) override {
     if (taken[134]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall134 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall134>(taken[134]);
-      call(this, static_cast<int>(instr), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall134 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall134>(taken[134]);
+      cuteCall(this, static_cast<int>(instr), &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::endInstruction(instr);
   }
@@ -2319,10 +2325,10 @@ public:
       const QString &name,
       bool isMethod) const override {
     if (taken[135]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall135 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall135>(taken[135]);
-      call(this, &name, isMethod, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall135 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall135>(taken[135]);
+      cuteCall(this, &name, isMethod, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::handleUnqualifiedAccess(name, isMethod);
   }
@@ -2333,10 +2339,10 @@ public:
       const QString &name,
       bool isMethod) const override {
     if (taken[136]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall136 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall136>(taken[136]);
-      call(this, &name, isMethod, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall136 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall136>(taken[136]);
+      cuteCall(this, &name, isMethod, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::handleUnqualifiedAccessAndContextProperties(name, isMethod);
   }
@@ -2345,10 +2351,10 @@ public:
   //      &propertyName)
   bool handleImportNamespaceLookup(const QString &propertyName) override {
     if (taken[137]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall137 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall137>(taken[137]);
-      bool given = call(this, &propertyName, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall137 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall137>(taken[137]);
+      bool cuteGiven = cuteCall(this, &propertyName, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQmlJSTypePropagator::handleImportNamespaceLookup(propertyName);
   }
@@ -2357,10 +2363,10 @@ public:
   //      &propertyName)
   void handleLookupError(const QString &propertyName) override {
     if (taken[138]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall138 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall138>(taken[138]);
-      call(this, &propertyName, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall138 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall138>(taken[138]);
+      cuteCall(this, &propertyName, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::handleLookupError(propertyName);
   }
@@ -2371,10 +2377,10 @@ public:
       QQmlJSRegisterContent base,
       const QString &propertyName) override {
     if (taken[139]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall139 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall139>(taken[139]);
-      bool given = call(this, &base, &propertyName, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall139 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall139>(taken[139]);
+      bool cuteGiven = cuteCall(this, &base, &propertyName, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQmlJSTypePropagator::checkForEnumProblems(base, propertyName);
   }
@@ -2382,10 +2388,10 @@ public:
   //  void QQmlJSTypePropagator::warnAboutTypeCoercion(int lhs)
   void warnAboutTypeCoercion(int lhs) override {
     if (taken[140]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall140 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall140>(taken[140]);
-      call(this, lhs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall140 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall140>(taken[140]);
+      cuteCall(this, lhs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::warnAboutTypeCoercion(lhs);
   }
@@ -2393,23 +2399,40 @@ public:
   //  void QQmlJSTypePropagator::generate_StoreNameCommon(int nameIndex)
   void generate_StoreNameCommon(int nameIndex) override {
     if (taken[141]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall141 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall141>(taken[141]);
-      call(this, nameIndex, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall141 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall141>(taken[141]);
+      cuteCall(this, nameIndex, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::generate_StoreNameCommon(nameIndex);
+  }
+
+  //  void QQmlJSTypePropagator::propagateCall(const
+  //      QList<QQmlJSMetaMethod> &methods, int argc, int argv,
+  //      QQmlJSRegisterContent scope)
+  void propagateCall(
+      const QList<QQmlJSMetaMethod> &methods,
+      int argc,
+      int argv,
+      QQmlJSRegisterContent scope) override {
+    if (taken[142]) {
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall142 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall142>(taken[142]);
+      cuteCall(this, &methods, argc, argv, &scope, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QQmlJSTypePropagator::propagateCall(methods, argc, argv, scope);
   }
 
   //  void QQmlJSTypePropagator::propagateTranslationMethod_SAcheck(const
   //      QString &methodName)
   void propagateTranslationMethod_SAcheck(
       const QString &methodName) override {
-    if (taken[142]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall142 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall142>(taken[142]);
-      call(this, &methodName, &handled);
-      if (handled) return;
+    if (taken[143]) {
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall143 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall143>(taken[143]);
+      cuteCall(this, &methodName, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::propagateTranslationMethod_SAcheck(methodName);
   }
@@ -2419,11 +2442,11 @@ public:
   void propagatePropertyLookup(
       const QString &name,
       int lookupIndex) override {
-    if (taken[143]) {
-      int handled = 0;
-      CuteQQmlJSTypePropagatorCall143 call = reinterpret_cast<CuteQQmlJSTypePropagatorCall143>(taken[143]);
-      call(this, &name, lookupIndex, &handled);
-      if (handled) return;
+    if (taken[144]) {
+      int cuteHandled = 0;
+      CuteQQmlJSTypePropagatorCall144 cuteCall = reinterpret_cast<CuteQQmlJSTypePropagatorCall144>(taken[144]);
+      cuteCall(this, &name, lookupIndex, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlJSTypePropagator::propagatePropertyLookup(name, lookupIndex);
   }
@@ -5312,4 +5335,24 @@ QV4::Moth::ByteCodeHandler::Verdict ritual_own_ZN20QQmlJSTypePropagator16startIn
     QQmlJSTypePropagator *self,
     QV4::Moth::Instr::Type instr) {
   return self->QQmlJSTypePropagator::startInstruction(instr);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQmlJSTypePropagator::propagateCall(const QList<QQmlJSMetaMethod>
+//      &methods, int argc, int argv, QQmlJSRegisterContent scope)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN20QQmlJSTypePropagator13propagateCallERK5QListI16QQmlJSMetaMethodEii21QQmlJSRegisterContent(
+    QQmlJSTypePropagator *self,
+    const QList<QQmlJSMetaMethod> *methods,
+    int argc,
+    int argv,
+    const QQmlJSRegisterContent *scope) {
+  static_cast<OwnQQmlJSTypePropagator *>(self)->OwnQQmlJSTypePropagator::propagateCall(
+      *methods,
+      argc,
+      argv,
+      *scope);
 }

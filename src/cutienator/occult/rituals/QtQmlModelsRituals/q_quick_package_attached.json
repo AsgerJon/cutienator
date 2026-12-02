@@ -22,6 +22,7 @@
     "ritual_take_QQuickPackageAttached": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickPackageAttached": ["address"],
     "ritual_get_21QQuickPackageAttached5_name": ["text", "address"],
     "ritual_set_21QQuickPackageAttached5_name": [
       "nothing", "address", "text"

@@ -45,6 +45,7 @@
     "ritual_ZN15QHXYModelMapper18columnCountChangedEv": [
       "nothing", "address"
     ],
-    "ritual_take_QHXYModelMapper": ["bool", "address", "chars", "address"]
+    "ritual_take_QHXYModelMapper": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHXYModelMapper": ["address"]
   }
 }

@@ -98,6 +98,7 @@
     "ritual_take_Qt3DRender_Scene3DItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_Scene3DItem": ["address"],
     "ritual_own_ZN10Qt3DRender11Scene3DItem15mousePressEventEP11QMouseEvent": [
       "nothing", "address", "address"
     ],

@@ -18,6 +18,7 @@
     "ritual_ZN15QPressureSensorC1EP7QObject": ["address", "address"],
     "ritual_ZN15QPressureSensorD1Ev": ["nothing", "address"],
     "ritual_ZNK15QPressureSensor7readingEv": ["address", "address"],
-    "ritual_take_QPressureSensor": ["bool", "address", "chars", "address"]
+    "ritual_take_QPressureSensor": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPressureSensor": ["address"]
   }
 }

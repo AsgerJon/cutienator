@@ -244,7 +244,10 @@ class QQuickMonthModel(QAbstractListModel):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> QQuickMonthModel::roleNames() const
-    address = self.uglySide.call('ritual_ZNK16QQuickMonthModel9roleNamesEv')
+    ritual = 'ritual_ZNK16QQuickMonthModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QQuickMonthModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 

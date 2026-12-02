@@ -942,8 +942,8 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
   #  'CuteSpace'.
   __implicit_from__ = ('QQuick3DNode',)
 
-  #  A C++ QQuick3DParticleModelBlendParticle Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ QQuick3DParticleModelBlendParticle Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuick3DParticleModelBlendParticle'
 

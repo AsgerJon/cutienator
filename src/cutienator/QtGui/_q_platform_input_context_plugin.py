@@ -10,14 +10,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QPlatformInputContext
@@ -40,8 +40,7 @@ class QPlatformInputContextPlugin(QObject):
 
   Every function of Qt's QPlatformInputContextPlugin that has a ritual and
   that Python can call so far, 3 names in all: 'metaObject', 'tr', 'create'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +55,7 @@ class QPlatformInputContextPlugin(QObject):
   What has no ritual
   ------------------
 
-  3 of the 9 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 9 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -74,9 +71,6 @@ class QPlatformInputContextPlugin(QObject):
   - Qt tells when it has removed the C++ QPlatformInputContextPlugin. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QPlatformInputContextPlugin that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,21 +130,23 @@ class QPlatformInputContextPlugin(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformInputContextPlugin'
 
-  #  A C++ QPlatformInputContextPlugin Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QPlatformInputContextPlugin Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlatformInputContextPlugin'
 
   #  The functions Qt calls itself that QPlatformInputContextPlugin is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  first to declare. A class of a program built on it can write one anew,
+  #  and Qt then calls that. For each name: the key C++ knows the function
+  #  by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'create': (
-          'QPlatformInputContext '
-          '*QPlatformInputContextPlugin::create(const QString &, const '
-          'QStringList &)',
+          ('_ZN27QPlatformInputContextPlugin6createERK7QStringRK5QListIS0_E',
+           ('address', 'address', 'QtGui:QPlatformInputContext'),
+           (
+               ('address', 'text', ''),
+               ('address', 'list', 'QList|text'),
+           )),
       ),
   }
 
@@ -204,19 +200,31 @@ class QPlatformInputContextPlugin(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QPlatformInputContextPlugin::QPlatformInputContextPlugin(QObject
-    *parent)': the class is abstract, so C++ cannot make one, and the C++
-    class of ours does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QPlatformInputContextPlugin::QPlatformInputContextPlugin(QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatforminputcontextplugin.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QPlatformInputContextPlugin.__init__' has no cute function yet. "
-        "Qt's "
-        "'QPlatformInputContextPlugin::QPlatformInputContextPlugin(QObject "
-        "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+    #  QPlatformInputContextPlugin::QPlatformInputContextPlugin(QObject
+    #      *parent)
+    self._noteCreation(QPlatformInputContextPlugin, lambda: Rituals.call(
+        'ritual_ZN27QPlatformInputContextPluginC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,15 +247,18 @@ class QPlatformInputContextPlugin(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, QStringList)
+  @abstract
   def create(
       self,
       key: str,
       paramList: QStringList,
   ) -> Optional[QPlatformInputContext]:
     """
-    Calls Qt's 'QPlatformInputContext
-    *QPlatformInputContextPlugin::create(const QString &key, const
-    QStringList &paramList)'.
+    Qt's 'QPlatformInputContext *QPlatformInputContextPlugin::create(const
+    QString &key, const QStringList &paramList)', an abstract method: a class
+    built on QPlatformInputContextPlugin writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatforminputcontextplugin.html#create
@@ -270,12 +281,3 @@ class QPlatformInputContextPlugin(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QPlatformInputContext *QPlatformInputContextPlugin::create(const
-    #      QString &key, const QStringList &paramList)
-    address = self.uglySide.call(
-        'ritual_ZN27QPlatformInputContextPlugin6createERK7QStringRK5QListIS'
-        '0_E',
-        key, self._valueOf(paramList),
-    )
-    from . import QPlatformInputContext
-    return QPlatformInputContext._cuteAt(address)

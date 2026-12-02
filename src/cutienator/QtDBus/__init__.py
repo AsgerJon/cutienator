@@ -16,6 +16,7 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
+    'QDBusReply',
     'QDBusErrorInternal',
     'QDBusSlotCache',
     'QDBusUnixFileDescriptor',
@@ -62,6 +63,7 @@ __all__ = (
     'QDBusMarshaller',
     'QDBusPendingCallWatcherHelper',
     'ServiceDataList',
+    'ThreadAction',
     'QDBus',
     'QDBusUtil',
 )
@@ -69,6 +71,7 @@ __all__ = (
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
+  from ._q_d_bus_reply import QDBusReply
   from ._q_d_bus_error_internal import QDBusErrorInternal
   from ._q_d_bus_slot_cache import QDBusSlotCache
   from ._q_d_bus_unix_file_descriptor import QDBusUnixFileDescriptor
@@ -115,12 +118,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_d_bus_marshaller import QDBusMarshaller
   from ._q_d_bus_pending_call_watcher_helper import QDBusPendingCallWatcherHelper
   from ._q_d_bus_variant import ServiceDataList
+  from ._top_enums import ThreadAction
   from . import QDBus
   from . import QDBusUtil
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
+      'QDBusReply': '_q_d_bus_reply',
       'QDBusErrorInternal': '_q_d_bus_error_internal',
       'QDBusSlotCache': '_q_d_bus_slot_cache',
       'QDBusUnixFileDescriptor': '_q_d_bus_unix_file_descriptor',
@@ -167,6 +172,7 @@ else:
       'QDBusMarshaller': '_q_d_bus_marshaller',
       'QDBusPendingCallWatcherHelper': '_q_d_bus_pending_call_watcher_helper',
       'ServiceDataList': '_q_d_bus_variant',
+      'ThreadAction': '_top_enums',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QDBus', 'QDBusUtil',)
@@ -175,7 +181,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtDBus import ServiceDataList'. Python calls
+    as by 'from cutienator.QtDBus import ThreadAction'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

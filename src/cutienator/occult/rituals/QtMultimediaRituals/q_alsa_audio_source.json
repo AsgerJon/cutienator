@@ -29,6 +29,7 @@
     "ritual_ZN16QAlsaAudioSource5closeEv": ["nothing", "address"],
     "ritual_ZN16QAlsaAudioSource5drainEv": ["nothing", "address"],
     "ritual_take_QAlsaAudioSource": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAlsaAudioSource": ["address"],
     "ritual_own_ZN16QAlsaAudioSource4stopEv": ["nothing", "address"],
     "ritual_own_ZN16QAlsaAudioSource5resetEv": ["nothing", "address"],
     "ritual_own_ZN16QAlsaAudioSource7suspendEv": ["nothing", "address"],

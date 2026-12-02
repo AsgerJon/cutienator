@@ -255,6 +255,7 @@
     "ritual_take_QQuick3DParticleEmitter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DParticleEmitter": ["address"],
     "ritual_own_ZN23QQuick3DParticleEmitter5burstEi": [
       "nothing", "address", "int"
     ],

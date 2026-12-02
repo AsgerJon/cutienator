@@ -51,3 +51,51 @@ void ritual_set_25QQmlTreeModelToTableModel17DataChangedParams6bottom(
 }
 
 #endif  // QT_CONFIG(qml_table_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_table_model)
+
+//  QList<QQmlTreeModelToTableModel::DataChangedParams>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlTreeModelToTableModel::DataChangedParams> *ritual_list_make_QQmlTreeModelToTableModel__DataChangedParams() {
+  return new QList<QQmlTreeModelToTableModel::DataChangedParams>();
+}
+
+//  void QList<QQmlTreeModelToTableModel::DataChangedParams>::append(const
+//      QQmlTreeModelToTableModel::DataChangedParams &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlTreeModelToTableModel__DataChangedParams(
+    QList<QQmlTreeModelToTableModel::DataChangedParams> *self,
+    const QQmlTreeModelToTableModel::DataChangedParams *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlTreeModelToTableModel::DataChangedParams>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlTreeModelToTableModel__DataChangedParams(
+    const QList<QQmlTreeModelToTableModel::DataChangedParams> *self) {
+  return self->size();
+}
+
+//  const QQmlTreeModelToTableModel::DataChangedParams
+//      &QList<QQmlTreeModelToTableModel::DataChangedParams>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQmlTreeModelToTableModel::DataChangedParams *ritual_list_at_QQmlTreeModelToTableModel__DataChangedParams(
+    const QList<QQmlTreeModelToTableModel::DataChangedParams> *self,
+    long long index) {
+  return new QQmlTreeModelToTableModel::DataChangedParams(self->at(index));
+}
+
+//  QList<QQmlTreeModelToTableModel::DataChangedParams>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlTreeModelToTableModel__DataChangedParams(
+    QList<QQmlTreeModelToTableModel::DataChangedParams> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qml_table_model)

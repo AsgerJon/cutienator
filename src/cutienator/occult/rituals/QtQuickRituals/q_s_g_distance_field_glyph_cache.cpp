@@ -23,12 +23,13 @@ typedef bool (*CuteQSGDistanceFieldGlyphCacheCall1)(const void *, int *);
 typedef bool (*CuteQSGDistanceFieldGlyphCacheCall2)(const void *, int *);
 typedef bool (*CuteQSGDistanceFieldGlyphCacheCall3)(const void *, int *);
 typedef void (*CuteQSGDistanceFieldGlyphCacheCall4)(const void *, const QSet<glyph_t> *, int *);
-typedef void (*CuteQSGDistanceFieldGlyphCacheCall5)(const void *, const QSet<glyph_t> *, int *);
+typedef void (*CuteQSGDistanceFieldGlyphCacheCall5)(const void *, const QList<QDistanceField> *, int *);
 typedef void (*CuteQSGDistanceFieldGlyphCacheCall6)(const void *, const QSet<glyph_t> *, int *);
+typedef void (*CuteQSGDistanceFieldGlyphCacheCall7)(const void *, const QSet<glyph_t> *, int *);
 class CuteQSGDistanceFieldGlyphCache : public QSGDistanceFieldGlyphCache {
 public:
   using QSGDistanceFieldGlyphCache::QSGDistanceFieldGlyphCache;
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN26QSGDistanceFieldGlyphCache20processPendingGlyphsEv")) {
@@ -51,12 +52,16 @@ public:
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QSGDistanceFieldGlyphCache15referenceGlyphsERK4QSetIjE")) {
+    if (!std::strcmp(key, "_ZN26QSGDistanceFieldGlyphCache11storeGlyphsERK5QListI14QDistanceFieldE")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QSGDistanceFieldGlyphCache13releaseGlyphsERK4QSetIjE")) {
+    if (!std::strcmp(key, "_ZN26QSGDistanceFieldGlyphCache15referenceGlyphsERK4QSetIjE")) {
       taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN26QSGDistanceFieldGlyphCache13releaseGlyphsERK4QSetIjE")) {
+      taken[7] = call;
       return true;
     }
     return false;
@@ -65,10 +70,10 @@ public:
   //  void QSGDistanceFieldGlyphCache::processPendingGlyphs()
   void processPendingGlyphs() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphCacheCall0 call = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphCacheCall0 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGDistanceFieldGlyphCache::processPendingGlyphs();
   }
@@ -77,10 +82,10 @@ public:
   //      const
   bool eightBitFormatIsAlphaSwizzled() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphCacheCall1 call = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphCacheCall1 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return bool();
   }
@@ -89,10 +94,10 @@ public:
   //      const
   bool screenSpaceDerivativesSupported() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphCacheCall2 call = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphCacheCall2 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return bool();
   }
@@ -100,10 +105,10 @@ public:
   //  bool QSGDistanceFieldGlyphCache::isActive() const
   bool isActive() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphCacheCall3 call = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall3>(taken[3]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphCacheCall3 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGDistanceFieldGlyphCache::isActive();
   }
@@ -112,32 +117,43 @@ public:
   //      &glyphs)
   void requestGlyphs(const QSet<glyph_t> &glyphs) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphCacheCall4 call = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall4>(taken[4]);
-      call(this, &glyphs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphCacheCall4 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall4>(taken[4]);
+      cuteCall(this, &glyphs, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
+  //  void QSGDistanceFieldGlyphCache::storeGlyphs(const
+  //      QList<QDistanceField> &glyphs)
+  void storeGlyphs(const QList<QDistanceField> &glyphs) override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphCacheCall5 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall5>(taken[5]);
+      cuteCall(this, &glyphs, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QSGDistanceFieldGlyphCache::referenceGlyphs(const QSet<glyph_t>
   //      &glyphs)
   void referenceGlyphs(const QSet<glyph_t> &glyphs) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphCacheCall5 call = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall5>(taken[5]);
-      call(this, &glyphs, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphCacheCall6 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall6>(taken[6]);
+      cuteCall(this, &glyphs, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QSGDistanceFieldGlyphCache::releaseGlyphs(const QSet<glyph_t>
   //      &glyphs)
   void releaseGlyphs(const QSet<glyph_t> &glyphs) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphCacheCall6 call = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall6>(taken[6]);
-      call(this, &glyphs, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphCacheCall7 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphCacheCall7>(taken[7]);
+      cuteCall(this, &glyphs, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };
@@ -552,4 +568,17 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QSGDistanceFieldGlyphCache_ptr(
     QList<QSGDistanceFieldGlyphCache *> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSGDistanceFieldGlyphCache::QSGDistanceFieldGlyphCache(const QRawFont
+//      &font, int renderTypeQuality)
+extern "C" Q_DECL_EXPORT
+QSGDistanceFieldGlyphCache *ritual_ZN26QSGDistanceFieldGlyphCacheC1ERK8QRawFonti(
+    const QRawFont *font,
+    int renderTypeQuality) {
+  return new CuteQSGDistanceFieldGlyphCache(*font, renderTypeQuality);
 }

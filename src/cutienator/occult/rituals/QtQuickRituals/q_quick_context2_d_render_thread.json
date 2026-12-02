@@ -18,6 +18,7 @@
     "ritual_take_QQuickContext2DRenderThread": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickContext2DRenderThread": ["address"],
     "ritual_get_27QQuickContext2DRenderThread8m_engine": [
       "address", "address"
     ],

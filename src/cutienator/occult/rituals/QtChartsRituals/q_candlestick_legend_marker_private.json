@@ -39,6 +39,7 @@
     "ritual_take_QCandlestickLegendMarkerPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QCandlestickLegendMarkerPrivate": ["address"],
     "ritual_own_ZN31QCandlestickLegendMarkerPrivate6seriesEv": [
       "address", "address"
     ],

@@ -65,6 +65,7 @@
     ],
     "ritual_take_QVirtualKeyboardDictionaryManager": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QVirtualKeyboardDictionaryManager": ["address"]
   }
 }

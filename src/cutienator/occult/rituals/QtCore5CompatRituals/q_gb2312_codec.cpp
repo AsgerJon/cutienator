@@ -9124,10 +9124,15 @@ typedef int (*CuteQGb2312CodecCall1)(const void *, int *);
 typedef const QByteArray * (*CuteQGb2312CodecCall2)(const void *, const QChar *, int, QTextCodec::ConverterState *, int *);
 #endif  // QT_CONFIG(big_codecs)
 #endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+#if QT_CONFIG(big_codecs)
+typedef const QList<QByteArray> * (*CuteQGb2312CodecCall3)(const void *, int *);
+#endif  // QT_CONFIG(big_codecs)
+#endif  // QT_CONFIG(textcodec)
 class CuteQGb2312Codec : public QGb2312Codec {
 public:
   using QGb2312Codec::QGb2312Codec;
-  void *taken[3] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(textcodec)
@@ -9154,6 +9159,14 @@ public:
     }
 #endif  // QT_CONFIG(big_codecs)
 #endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+#if QT_CONFIG(big_codecs)
+    if (!std::strcmp(key, "_ZNK10QTextCodec7aliasesEv")) {
+      taken[3] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(big_codecs)
+#endif  // QT_CONFIG(textcodec)
     return false;
   }
 
@@ -9162,10 +9175,10 @@ public:
   //  QByteArray QGb2312Codec::name() const
   QByteArray name() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGb2312CodecCall0 call = reinterpret_cast<CuteQGb2312CodecCall0>(taken[0]);
-      const QByteArray * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGb2312CodecCall0 cuteCall = reinterpret_cast<CuteQGb2312CodecCall0>(taken[0]);
+      const QByteArray * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGb2312Codec::name();
   }
@@ -9177,10 +9190,10 @@ public:
   //  int QGb2312Codec::mibEnum() const
   int mibEnum() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGb2312CodecCall1 call = reinterpret_cast<CuteQGb2312CodecCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGb2312CodecCall1 cuteCall = reinterpret_cast<CuteQGb2312CodecCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGb2312Codec::mibEnum();
   }
@@ -9196,12 +9209,27 @@ public:
       int a1,
       QTextCodec::ConverterState *a2) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGb2312CodecCall2 call = reinterpret_cast<CuteQGb2312CodecCall2>(taken[2]);
-      const QByteArray * given = call(this, a0, a1, a2, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGb2312CodecCall2 cuteCall = reinterpret_cast<CuteQGb2312CodecCall2>(taken[2]);
+      const QByteArray * cuteGiven = cuteCall(this, a0, a1, a2, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGb2312Codec::convertFromUnicode(a0, a1, a2);
+  }
+#endif  // QT_CONFIG(big_codecs)
+#endif  // QT_CONFIG(textcodec)
+
+#if QT_CONFIG(textcodec)
+#if QT_CONFIG(big_codecs)
+  //  QList<QByteArray> QGb18030Codec::aliases() const
+  QList<QByteArray> aliases() const override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQGb2312CodecCall3 cuteCall = reinterpret_cast<CuteQGb2312CodecCall3>(taken[3]);
+      const QList<QByteArray> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QGb18030Codec::aliases();
   }
 #endif  // QT_CONFIG(big_codecs)
 #endif  // QT_CONFIG(textcodec)

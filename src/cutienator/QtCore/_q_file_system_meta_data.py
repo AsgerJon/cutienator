@@ -42,25 +42,21 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFileSystemMetaData that has a ritual and that
-  Python can call so far, 28 names in all: 'hasFlags', 'missingFlags',
+  Python can call so far, 30 names in all: 'hasFlags', 'missingFlags',
   'clear', 'clearFlags', 'exists', 'isLink', 'isFile', 'isDirectory',
   'isBundle', 'isAlias', 'isLegacyLink', 'isSequential', 'isHidden',
-  'wasDeleted', 'isLnkFile', 'isJunction', 'size', 'setPermissions',
-  'accessTime', 'birthTime', 'metadataChangeTime', 'modificationTime',
-  'userId', 'groupId', 'ownerId', 'isReadable', 'isWritable', 'isExecutable'.
-  It can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QFileSystemMetaData that Python can read are attributes, 9 in all:
-  'knownFlagsMask', 'entryFlags', 'size_', 'accessTime_', 'birthTime_',
-  'metadataChangeTime_', 'modificationTime_', 'userId_', 'groupId_'; see the
-  section 'NAMESPACE'.
+  'wasDeleted', 'isLnkFile', 'isJunction', 'size', 'permissions',
+  'setPermissions', 'accessTime', 'birthTime', 'metadataChangeTime',
+  'modificationTime', 'fileTime', 'userId', 'groupId', 'ownerId',
+  'isReadable', 'isWritable', 'isExecutable'. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QFileSystemMetaData that
+  Python can read are attributes, 9 in all: 'knownFlagsMask', 'entryFlags',
+  'size_', 'accessTime_', 'birthTime_', 'metadataChangeTime_',
+  'modificationTime_', 'userId_', 'groupId_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QFile::Permissions QFileSystemMetaData::permissions() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'QDateTime QFileSystemMetaData::fileTime(QFile::FileTime time)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'void QFileSystemMetaData::fillFromDirEnt(const struct dirent
     &statBuffer)': names 'struct dirent', which has no cute class yet.
   - Qt's 'QFileSystemMetaData::~QFileSystemMetaData()': the destructor:
@@ -87,9 +83,8 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
   - A function giving a QFileSystemMetaData back gives a copy the ritual made
     for Python, in a new cute QFileSystemMetaData.
   - Each name of Qt's QFileSystemMetaData that has no cute function yet,
-    'fileTime', 'fillFromDirEnt', 'fillFromStatBuf', 'fillFromStatxBuf',
-    'permissions', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'fillFromDirEnt', 'fillFromStatBuf', 'fillFromStatxBuf', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QFileSystemMetaData, each a class in here as
@@ -432,6 +427,24 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
     #  qint64 QFileSystemMetaData::size() const
     return self.uglySide.call('ritual_ZNK19QFileSystemMetaData4sizeEv')
 
+  def permissions(self) -> QFileDevice.Permissions:
+    """
+    Calls Qt's 'QFile::Permissions QFileSystemMetaData::permissions() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystemmetadata.html#permissions
+
+    Returns
+    -------
+
+    QFileDevice.Permissions
+      The value standing for the combination Qt gave back.
+    """
+    #  QFile::Permissions QFileSystemMetaData::permissions() const
+    return QFileDevice.Permissions(self.uglySide.call(
+        'ritual_ZNK19QFileSystemMetaData11permissionsEv',
+    ))
+
   def accessTime(self) -> QDateTime:
     """
     Calls Qt's 'QDateTime QFileSystemMetaData::accessTime() const'.
@@ -507,6 +520,34 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
     #  QDateTime QFileSystemMetaData::modificationTime() const
     address = self.uglySide.call(
         'ritual_ZNK19QFileSystemMetaData16modificationTimeEv',
+    )
+    from . import QDateTime
+    return QDateTime._cuteOwning(address)
+
+  @overload(QFileDevice.FileTime)
+  def fileTime(self, time: QFileDevice.FileTime) -> QDateTime:
+    """
+    Calls Qt's 'QDateTime QFileSystemMetaData::fileTime(QFile::FileTime time)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfilesystemmetadata.html#fileTime
+
+    Parameters
+    ----------
+
+    time : QFileDevice.FileTime
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QDateTime
+      A new cute QDateTime around the copy Qt gave back. Python owns it.
+    """
+    #  QDateTime QFileSystemMetaData::fileTime(QFile::FileTime time) const
+    address = self.uglySide.call(
+        'ritual_ZNK19QFileSystemMetaData8fileTimeEN11QFileDevice8FileTimeE',
+        time.value,
     )
     from . import QDateTime
     return QDateTime._cuteOwning(address)
@@ -876,17 +917,6 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def fileTime(*__, **_) -> Never:
-    """
-    Qt's 'QDateTime QFileSystemMetaData::fileTime(QFile::FileTime time)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QFileSystemMetaData.fileTime' has no cute function yet. Qt's "
-        "'QDateTime QFileSystemMetaData::fileTime(QFile::FileTime time) "
-        "const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def fillFromDirEnt(*__, **_) -> Never:
     """
     Qt's 'void QFileSystemMetaData::fillFromDirEnt(const struct dirent
@@ -933,14 +963,3 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
         "invokable function giving back nothing, of a class built on "
         "QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def permissions(*__, **_) -> Never:
-    """
-    Qt's 'QFile::Permissions QFileSystemMetaData::permissions() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QFileSystemMetaData.permissions' has no cute function yet. Qt's "
-        "'QFile::Permissions QFileSystemMetaData::permissions() const': "
-        "gives a type Python has no way to take yet.")

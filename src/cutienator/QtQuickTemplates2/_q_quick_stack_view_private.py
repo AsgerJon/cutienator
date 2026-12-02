@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from ..QtQml import QV4
 from ..QtQuick import QQuickItemViewTransitionChangeListener
 from . import QQuickControlPrivate, QQuickStackView
@@ -74,9 +74,9 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
   'popToItem', 'ensureTransitioner', 'startTransition', 'completeTransition',
   'viewItemTransitionFinished', 'setBusy', 'depthChange'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickStackViewPrivate that Python can read are attributes, 7 in all:
+  QQuickStackViewPrivate that Python can read are attributes, 8 in all:
   'busy', 'modifyingElements', 'operation', 'initialItem', 'currentItem',
-  'removed', 'transitioner'; see the section 'NAMESPACE'.
+  'removing', 'removed', 'transitioner'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -173,8 +173,8 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
           'ritual_cast_QQuickStackViewPrivate_QQuickItemViewTransitionChangeListener',
   }
 
-  #  A C++ QQuickStackViewPrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickStackViewPrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickStackViewPrivate'
 
@@ -193,6 +193,7 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
   operation = Field()
   initialItem = Field()
   currentItem = Field()
+  removing = Field()
   removed = Field()
   transitioner = Field()
 
@@ -257,6 +258,22 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
     )
     from ..QtQuick import QQuickItem
     return QQuickItem._cuteAt(address)
+
+  @removing.GET
+  def _getRemoving(self) -> QSet[QQuickStackElement]:
+    """
+    Reads Qt's data member 'QSet<QQuickStackElement *>
+    QQuickStackViewPrivate::removing' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickStackViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQuickStackElement *>
+    #      QQuickStackViewPrivate::removing
+    address = self.uglySide.call(
+        'ritual_get_22QQuickStackViewPrivate8removing',
+    )
+    from . import QQuickStackElement
+    return QSet[QQuickStackElement]._cuteInside(address, self)
 
   @removed.GET
   def _getRemoved(self) -> QList[QQuickStackElement]:
@@ -427,6 +444,24 @@ class QQuickStackViewPrivate(QQuickControlPrivate, QQuickItemViewTransitionChang
     self.uglySide.call(
         'ritual_set_22QQuickStackViewPrivate11currentItem',
         self._addressOf(value),
+    )
+
+  @removing.SET
+  def _setRemoving(self, value: QSet[QQuickStackElement]) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuickStackElement *>
+    QQuickStackViewPrivate::removing'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickStackElement
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuickStackElement](value)
+    if not isinstance(value, QSet[QQuickStackElement]):
+      raise TypeException('removing', value, QSet[QQuickStackElement])
+    #  writes the data member QSet<QQuickStackElement *>
+    #      QQuickStackViewPrivate::removing
+    self.uglySide.call(
+        'ritual_set_22QQuickStackViewPrivate8removing', self._valueOf(value),
     )
 
   @removed.SET

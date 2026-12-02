@@ -32,33 +32,36 @@ typedef const QPixmap * (*CuteQPixmapIconEngineCall2)(const void *, const QSize 
 typedef const QSize * (*CuteQPixmapIconEngineCall3)(const void *, const QSize *, int, int, int *);
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-typedef void (*CuteQPixmapIconEngineCall4)(const void *, const QPixmap *, int, int, int *);
+typedef const QList<QSize> * (*CuteQPixmapIconEngineCall4)(const void *, int, int, int *);
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-typedef void (*CuteQPixmapIconEngineCall5)(const void *, const QString *, const QSize *, int, int, int *);
+typedef void (*CuteQPixmapIconEngineCall5)(const void *, const QPixmap *, int, int, int *);
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-typedef bool (*CuteQPixmapIconEngineCall6)(const void *, int *);
+typedef void (*CuteQPixmapIconEngineCall6)(const void *, const QString *, const QSize *, int, int, int *);
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-typedef QString * (*CuteQPixmapIconEngineCall7)(const void *, int *);
+typedef bool (*CuteQPixmapIconEngineCall7)(const void *, int *);
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-typedef void * (*CuteQPixmapIconEngineCall8)(const void *, int *);
+typedef QString * (*CuteQPixmapIconEngineCall8)(const void *, int *);
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-typedef bool (*CuteQPixmapIconEngineCall9)(const void *, QDataStream *, int *);
+typedef void * (*CuteQPixmapIconEngineCall9)(const void *, int *);
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
 typedef bool (*CuteQPixmapIconEngineCall10)(const void *, QDataStream *, int *);
 #endif  // !defined(QT_NO_ICON)
-typedef QString * (*CuteQPixmapIconEngineCall11)(const void *, int *);
-typedef void (*CuteQPixmapIconEngineCall12)(const void *, int, void *, int *);
+#if !defined(QT_NO_ICON)
+typedef bool (*CuteQPixmapIconEngineCall11)(const void *, QDataStream *, int *);
+#endif  // !defined(QT_NO_ICON)
+typedef QString * (*CuteQPixmapIconEngineCall12)(const void *, int *);
+typedef void (*CuteQPixmapIconEngineCall13)(const void *, int, void *, int *);
 class CuteQPixmapIconEngine : public QPixmapIconEngine {
 public:
   using QPixmapIconEngine::QPixmapIconEngine;
   CuteQPixmapIconEngine(const QPixmapIconEngine & other) : QPixmapIconEngine(other) {}
-  void *taken[13] = {};
+  void *taken[14] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_ICON)
@@ -86,53 +89,59 @@ public:
     }
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-    if (!std::strcmp(key, "_ZN11QIconEngine9addPixmapERK7QPixmapN5QIcon4ModeENS3_5StateE")) {
+    if (!std::strcmp(key, "_ZN11QIconEngine14availableSizesEN5QIcon4ModeENS0_5StateE")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-    if (!std::strcmp(key, "_ZN11QIconEngine7addFileERK7QStringRK5QSizeN5QIcon4ModeENS6_5StateE")) {
+    if (!std::strcmp(key, "_ZN11QIconEngine9addPixmapERK7QPixmapN5QIcon4ModeENS3_5StateE")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-    if (!std::strcmp(key, "_ZN11QIconEngine6isNullEv")) {
+    if (!std::strcmp(key, "_ZN11QIconEngine7addFileERK7QStringRK5QSizeN5QIcon4ModeENS6_5StateE")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-    if (!std::strcmp(key, "_ZNK11QIconEngine3keyEv")) {
+    if (!std::strcmp(key, "_ZN11QIconEngine6isNullEv")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-    if (!std::strcmp(key, "_ZNK11QIconEngine5cloneEv")) {
+    if (!std::strcmp(key, "_ZNK11QIconEngine3keyEv")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-    if (!std::strcmp(key, "_ZN11QIconEngine4readER11QDataStream")) {
+    if (!std::strcmp(key, "_ZNK11QIconEngine5cloneEv")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ICON)
 #if !defined(QT_NO_ICON)
-    if (!std::strcmp(key, "_ZNK11QIconEngine5writeER11QDataStream")) {
+    if (!std::strcmp(key, "_ZN11QIconEngine4readER11QDataStream")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ICON)
-    if (!std::strcmp(key, "_ZN11QIconEngine8iconNameEv")) {
+#if !defined(QT_NO_ICON)
+    if (!std::strcmp(key, "_ZNK11QIconEngine5writeER11QDataStream")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN11QIconEngine12virtual_hookEiPv")) {
+#endif  // !defined(QT_NO_ICON)
+    if (!std::strcmp(key, "_ZN11QIconEngine8iconNameEv")) {
       taken[12] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN11QIconEngine12virtual_hookEiPv")) {
+      taken[13] = call;
       return true;
     }
     return false;
@@ -147,10 +156,10 @@ public:
       QIcon::Mode mode,
       QIcon::State state) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPixmapIconEngineCall0 call = reinterpret_cast<CuteQPixmapIconEngineCall0>(taken[0]);
-      call(this, painter, &rect, static_cast<int>(mode), static_cast<int>(state), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPixmapIconEngineCall0 cuteCall = reinterpret_cast<CuteQPixmapIconEngineCall0>(taken[0]);
+      cuteCall(this, painter, &rect, static_cast<int>(mode), static_cast<int>(state), &cuteHandled);
+      if (cuteHandled) return;
     }
     QPixmapIconEngine::paint(painter, rect, mode, state);
   }
@@ -164,10 +173,10 @@ public:
       QIcon::Mode mode,
       QIcon::State state) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPixmapIconEngineCall1 call = reinterpret_cast<CuteQPixmapIconEngineCall1>(taken[1]);
-      const QPixmap * given = call(this, &size, static_cast<int>(mode), static_cast<int>(state), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQPixmapIconEngineCall1 cuteCall = reinterpret_cast<CuteQPixmapIconEngineCall1>(taken[1]);
+      const QPixmap * cuteGiven = cuteCall(this, &size, static_cast<int>(mode), static_cast<int>(state), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPixmapIconEngine::pixmap(size, mode, state);
   }
@@ -182,10 +191,10 @@ public:
       QIcon::State state,
       qreal scale) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPixmapIconEngineCall2 call = reinterpret_cast<CuteQPixmapIconEngineCall2>(taken[2]);
-      const QPixmap * given = call(this, &size, static_cast<int>(mode), static_cast<int>(state), scale, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQPixmapIconEngineCall2 cuteCall = reinterpret_cast<CuteQPixmapIconEngineCall2>(taken[2]);
+      const QPixmap * cuteGiven = cuteCall(this, &size, static_cast<int>(mode), static_cast<int>(state), scale, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPixmapIconEngine::scaledPixmap(size, mode, state, scale);
   }
@@ -199,12 +208,28 @@ public:
       QIcon::Mode mode,
       QIcon::State state) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPixmapIconEngineCall3 call = reinterpret_cast<CuteQPixmapIconEngineCall3>(taken[3]);
-      const QSize * given = call(this, &size, static_cast<int>(mode), static_cast<int>(state), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQPixmapIconEngineCall3 cuteCall = reinterpret_cast<CuteQPixmapIconEngineCall3>(taken[3]);
+      const QSize * cuteGiven = cuteCall(this, &size, static_cast<int>(mode), static_cast<int>(state), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPixmapIconEngine::actualSize(size, mode, state);
+  }
+#endif  // !defined(QT_NO_ICON)
+
+#if !defined(QT_NO_ICON)
+  //  QList<QSize> QPixmapIconEngine::availableSizes(QIcon::Mode mode,
+  //      QIcon::State state)
+  QList<QSize> availableSizes(
+      QIcon::Mode mode,
+      QIcon::State state) override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQPixmapIconEngineCall4 cuteCall = reinterpret_cast<CuteQPixmapIconEngineCall4>(taken[4]);
+      const QList<QSize> * cuteGiven = cuteCall(this, static_cast<int>(mode), static_cast<int>(state), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPixmapIconEngine::availableSizes(mode, state);
   }
 #endif  // !defined(QT_NO_ICON)
 
@@ -215,11 +240,11 @@ public:
       const QPixmap &pixmap,
       QIcon::Mode mode,
       QIcon::State state) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQPixmapIconEngineCall4 call = reinterpret_cast<CuteQPixmapIconEngineCall4>(taken[4]);
-      call(this, &pixmap, static_cast<int>(mode), static_cast<int>(state), &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQPixmapIconEngineCall5 cuteCall = reinterpret_cast<CuteQPixmapIconEngineCall5>(taken[5]);
+      cuteCall(this, &pixmap, static_cast<int>(mode), static_cast<int>(state), &cuteHandled);
+      if (cuteHandled) return;
     }
     QPixmapIconEngine::addPixmap(pixmap, mode, state);
   }
@@ -233,11 +258,11 @@ public:
       const QSize &size,
       QIcon::Mode mode,
       QIcon::State state) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQPixmapIconEngineCall5 call = reinterpret_cast<CuteQPixmapIconEngineCall5>(taken[5]);
-      call(this, &fileName, &size, static_cast<int>(mode), static_cast<int>(state), &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQPixmapIconEngineCall6 cuteCall = reinterpret_cast<CuteQPixmapIconEngineCall6>(taken[6]);
+      cuteCall(this, &fileName, &size, static_cast<int>(mode), static_cast<int>(state), &cuteHandled);
+      if (cuteHandled) return;
     }
     QPixmapIconEngine::addFile(fileName, size, mode, state);
   }
@@ -246,11 +271,11 @@ public:
 #if !defined(QT_NO_ICON)
   //  bool QPixmapIconEngine::isNull()
   bool isNull() override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQPixmapIconEngineCall6 call = reinterpret_cast<CuteQPixmapIconEngineCall6>(taken[6]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQPixmapIconEngineCall7 cuteCall = reinterpret_cast<CuteQPixmapIconEngineCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPixmapIconEngine::isNull();
   }
@@ -259,14 +284,14 @@ public:
 #if !defined(QT_NO_ICON)
   //  QString QPixmapIconEngine::key() const
   QString key() const override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQPixmapIconEngineCall7 call = reinterpret_cast<CuteQPixmapIconEngineCall7>(taken[7]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQPixmapIconEngineCall8 cuteCall = reinterpret_cast<CuteQPixmapIconEngineCall8>(taken[8]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QPixmapIconEngine::key();
@@ -276,11 +301,11 @@ public:
 #if !defined(QT_NO_ICON)
   //  QIconEngine *QPixmapIconEngine::clone() const
   QIconEngine *clone() const override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQPixmapIconEngineCall8 call = reinterpret_cast<CuteQPixmapIconEngineCall8>(taken[8]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QIconEngine *>(given);
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQPixmapIconEngineCall9 cuteCall = reinterpret_cast<CuteQPixmapIconEngineCall9>(taken[9]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QIconEngine *>(cuteGiven);
     }
     return QPixmapIconEngine::clone();
   }
@@ -289,11 +314,11 @@ public:
 #if !defined(QT_NO_ICON)
   //  bool QPixmapIconEngine::read(QDataStream &in)
   bool read(QDataStream &in) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQPixmapIconEngineCall9 call = reinterpret_cast<CuteQPixmapIconEngineCall9>(taken[9]);
-      bool given = call(this, &in, &handled);
-      if (handled) return given;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQPixmapIconEngineCall10 cuteCall = reinterpret_cast<CuteQPixmapIconEngineCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, &in, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPixmapIconEngine::read(in);
   }
@@ -302,11 +327,11 @@ public:
 #if !defined(QT_NO_ICON)
   //  bool QPixmapIconEngine::write(QDataStream &out) const
   bool write(QDataStream &out) const override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQPixmapIconEngineCall10 call = reinterpret_cast<CuteQPixmapIconEngineCall10>(taken[10]);
-      bool given = call(this, &out, &handled);
-      if (handled) return given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQPixmapIconEngineCall11 cuteCall = reinterpret_cast<CuteQPixmapIconEngineCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, &out, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPixmapIconEngine::write(out);
   }
@@ -314,14 +339,14 @@ public:
 
   //  QString QIconEngine::iconName()
   QString iconName() override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQPixmapIconEngineCall11 call = reinterpret_cast<CuteQPixmapIconEngineCall11>(taken[11]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQPixmapIconEngineCall12 cuteCall = reinterpret_cast<CuteQPixmapIconEngineCall12>(taken[12]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QIconEngine::iconName();
@@ -329,11 +354,11 @@ public:
 
   //  void QIconEngine::virtual_hook(int id, void *data)
   void virtual_hook(int id, void *data) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQPixmapIconEngineCall12 call = reinterpret_cast<CuteQPixmapIconEngineCall12>(taken[12]);
-      call(this, id, data, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQPixmapIconEngineCall13 cuteCall = reinterpret_cast<CuteQPixmapIconEngineCall13>(taken[13]);
+      cuteCall(this, id, data, &cuteHandled);
+      if (cuteHandled) return;
     }
     QIconEngine::virtual_hook(id, data);
   }
@@ -664,6 +689,27 @@ bool ritual_own_ZNK17QPixmapIconEngine5writeER11QDataStream(
     const QPixmapIconEngine *self,
     QDataStream *out) {
   return self->QPixmapIconEngine::write(*out);
+}
+
+#endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_ICON)
+
+//  QList<QSize> QPixmapIconEngine::availableSizes(QIcon::Mode mode,
+//      QIcon::State state)
+extern "C" Q_DECL_EXPORT
+QList<QSize> *ritual_own_ZN17QPixmapIconEngine14availableSizesEN5QIcon4ModeENS0_5StateE(
+    QPixmapIconEngine *self,
+    QIcon::Mode mode,
+    QIcon::State state) {
+  return new QList<QSize>(
+      self->QPixmapIconEngine::availableSizes(
+          mode,
+          state));
 }
 
 #endif  // !defined(QT_NO_ICON)

@@ -67,6 +67,10 @@
     ],
     "ritual_take_QPlatformSharedGraphicsCache": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QPlatformSharedGraphicsCache": ["address"],
+    "ritual_ZN28QPlatformSharedGraphicsCacheC1EP7QObject": [
+      "address", "address"
     ]
   }
 }

@@ -34,6 +34,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QRegistrySource": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QRegistrySource": ["address"],
     "ritual_get_15QRegistrySource17m_sourceLocations": ["address", "address"],
     "ritual_set_15QRegistrySource17m_sourceLocations": [
       "nothing", "address", "address"

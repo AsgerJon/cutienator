@@ -26,6 +26,7 @@
     "ritual_take_QQuickAnimationGroup": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickAnimationGroup": ["address"],
     "ritual_drop_QQuickAnimationGroup__QQmlListProperty_QQuickAbstractAnimation": [
       "nothing", "address"
     ]

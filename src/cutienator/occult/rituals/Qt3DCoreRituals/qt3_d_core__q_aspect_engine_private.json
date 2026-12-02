@@ -93,6 +93,9 @@
     ],
     "ritual_set_8Qt3DCore20QAspectEnginePrivate9m_runMode": [
       "nothing", "address", "int"
+    ],
+    "ritual_own_ZNK8Qt3DCore20QAspectEnginePrivate11lookupNodesERK5QListINS_7QNodeIdEE": [
+      "address", "address", "address"
     ]
   }
 }

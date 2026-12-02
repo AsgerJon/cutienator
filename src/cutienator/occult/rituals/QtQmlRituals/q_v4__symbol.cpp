@@ -40,6 +40,15 @@ inline QString Symbol::descriptiveString() const
     return QLatin1String("Symbol(") + QStringView{toQString()}.mid(1) + QLatin1String(")");
 }
 }  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4symbol.cpp, line 142, as _ZN3QV46Symbol6createEPNS_15ExecutionEngineERK7QString
+namespace QV4 {
+inline Heap::Symbol *Symbol::create(ExecutionEngine *e, const QString &s)
+{
+    Q_ASSERT(s.at(0) == QLatin1Char('@'));
+    return e->memoryManager->alloc<Symbol>(s);
+}
+}  // namespace QV4
 //  -----------------------------------------------------------------------
 
 //  void QV4::Symbol::__dataTest()

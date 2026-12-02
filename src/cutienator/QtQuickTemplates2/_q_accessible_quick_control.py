@@ -113,9 +113,10 @@ class QAccessibleQuickControl(QAccessibleQuickItem):
     """
     #  QList<QAccessible::Attribute> QAccessibleQuickControl::attributeKeys()
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK23QAccessibleQuickControl13attributeKeysEv',
-    )
+    ritual = 'ritual_ZNK23QAccessibleQuickControl13attributeKeysEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK23QAccessibleQuickControl13attributeKeysEv'
+    address = self.uglySide.call(ritual)
     return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)

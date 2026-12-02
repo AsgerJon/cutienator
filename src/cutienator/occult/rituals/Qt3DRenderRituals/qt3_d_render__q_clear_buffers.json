@@ -70,6 +70,7 @@
     "ritual_ZNK10Qt3DRender13QClearBuffers6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QClearBuffers": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DRender_QClearBuffers": ["address"]
   }
 }

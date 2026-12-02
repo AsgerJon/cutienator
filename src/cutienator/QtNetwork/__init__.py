@@ -195,6 +195,10 @@ __all__ = (
     'QHttpProtocolHandler',
     'QNetworkAccessCacheBackend',
     'QNetworkAccessFileBackend',
+    'AddressClassification',
+    'QDtlsError',
+    'QOcspCertificateStatus',
+    'QOcspRevocationReason',
     'HPack',
     'Http2',
     'QSsl',
@@ -383,6 +387,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_http_protocol_handler import QHttpProtocolHandler
   from ._q_network_access_cache_backend import QNetworkAccessCacheBackend
   from ._q_network_access_file_backend import QNetworkAccessFileBackend
+  from ._top_enums import AddressClassification
+  from ._top_enums import QDtlsError
+  from ._top_enums import QOcspCertificateStatus
+  from ._top_enums import QOcspRevocationReason
   from . import HPack
   from . import Http2
   from . import QSsl
@@ -570,6 +578,10 @@ else:
       'QHttpProtocolHandler': '_q_http_protocol_handler',
       'QNetworkAccessCacheBackend': '_q_network_access_cache_backend',
       'QNetworkAccessFileBackend': '_q_network_access_file_backend',
+      'AddressClassification': '_top_enums',
+      'QDtlsError': '_top_enums',
+      'QOcspCertificateStatus': '_top_enums',
+      'QOcspRevocationReason': '_top_enums',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('HPack', 'Http2', 'QSsl', 'QTlsPrivate',)
@@ -578,7 +590,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtNetwork import QNetworkAccessFileBackend'. Python calls
+    as by 'from cutienator.QtNetwork import QOcspRevocationReason'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

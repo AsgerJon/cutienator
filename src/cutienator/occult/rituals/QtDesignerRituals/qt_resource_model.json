@@ -66,6 +66,7 @@
     "ritual_ZN15QtResourceModel6d_funcEv": ["address", "address"],
     "ritual_ZNK15QtResourceModel6d_funcEv": ["address", "address"],
     "ritual_take_QtResourceModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QtResourceModel": ["address"],
     "ritual_drop_QtResourceModel__QMap_QString_QString": [
       "nothing", "address"
     ]

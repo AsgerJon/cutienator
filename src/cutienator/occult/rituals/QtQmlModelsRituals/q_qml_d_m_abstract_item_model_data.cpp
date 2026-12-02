@@ -170,6 +170,29 @@ inline void QQmlDMAbstractItemModelData::setValue(int role, const QVariant &valu
     if (QAbstractItemModel *aim = m_type->model->aim())
         aim->setData(aim->index(modelRow(), modelColumn(), m_type->model->rootIndex), value, role);
 }
+
+//  from ../qtdeclarative/src/qmlmodels/qqmldmabstractitemmodeldata.cpp, line 57, as _ZN27QQmlDMAbstractItemModelData8setValueERK7QStringRK8QVariant
+inline void QQmlDMAbstractItemModelData::setValue(const QString &role, const QVariant &value)
+{
+    // Used only for initialization of the cached data. Does not have to emit change signals.
+
+    if (m_type->propertyRoles.size() == 1
+            && (role.isEmpty() || role == QLatin1String("modelData"))) {
+        // If the model has only a single role, the modelData is that role.
+        m_cachedData[0] = value;
+        return;
+    }
+
+    const auto it = m_type->roleNames.constFind(role.toUtf8());
+    if (it != m_type->roleNames.cend()) {
+        for (int i = 0; i < m_type->propertyRoles.size(); ++i) {
+            if (m_type->propertyRoles.at(i) == *it) {
+                m_cachedData[i] = value;
+                return;
+            }
+        }
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  const QMetaObject *QQmlDMAbstractItemModelData::metaObject() const

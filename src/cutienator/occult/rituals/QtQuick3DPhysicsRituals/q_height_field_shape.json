@@ -48,6 +48,7 @@
     ],
     "ritual_ZN17QHeightFieldShape13updateExtentsEv": ["nothing", "address"],
     "ritual_take_QHeightFieldShape": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHeightFieldShape": ["address"],
     "ritual_own_ZN17QHeightFieldShape16getPhysXGeometryEv": [
       "address", "address"
     ],

@@ -97,8 +97,8 @@ class ChangeCurrentPageCommand(qdesigner_internal.QDesignerFormWindowCommand):
   __qt_class__ = 'qdesigner_internal::ChangeCurrentPageCommand'
 
   #  A C++ qdesigner_internal::ChangeCurrentPageCommand Python makes is of a
-  #  C++ class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_qdesigner_internal_ChangeCurrentPageCommand'
 
   #  Fallback Variables

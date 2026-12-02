@@ -29,6 +29,7 @@
     "ritual_take_Qt3DRender_Render_QRendererPlugin": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_Render_QRendererPlugin": ["address"],
     "ritual_own_ZN10Qt3DRender6Render15QRendererPlugin6createERK7QString": [
       "address", "address", "text"
     ]

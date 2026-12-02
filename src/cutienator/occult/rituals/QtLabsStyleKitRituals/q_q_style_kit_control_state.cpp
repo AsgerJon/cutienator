@@ -6,6 +6,32 @@
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitcontrolstate_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtLabsStyleKit/private/qqstylekitcontrolstate_p.h>
+#include <QtLabsStyleKit/private/qqstylekitcontrol_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qtdeclarative/src/labs/stylekit/qqstylekitcontrolstate.cpp, line 137, as _ZNK22QQStyleKitControlState7controlEv
+inline QQStyleKitControl *QQStyleKitControlState::control() const
+{
+    if (m_nestedState == QQSK::StateFlag::Normal) {
+        Q_ASSERT(qobject_cast<const QQStyleKitControl *>(this));
+        auto *self = const_cast<QQStyleKitControlState *>(this);
+        return static_cast<QQStyleKitControl *>(self);
+    }
+    Q_ASSERT(qobject_cast<const QQStyleKitControl *>(parent()));
+    return static_cast<QQStyleKitControl *>(parent());
+}
+//  -----------------------------------------------------------------------
 
 //  const QMetaObject *QQStyleKitControlState::metaObject() const
 extern "C" Q_DECL_EXPORT

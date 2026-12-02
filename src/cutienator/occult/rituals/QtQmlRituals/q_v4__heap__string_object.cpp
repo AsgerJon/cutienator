@@ -74,6 +74,18 @@ inline uint Heap::StringObject::length() const
     return string->length();
 }
 }  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4stringobject.cpp, line 38, as _ZN3QV44Heap12StringObject4initEv
+namespace QV4 {
+using namespace Qt::Literals::StringLiterals;
+inline void Heap::StringObject::init()
+{
+    Object::init();
+    Q_ASSERT(vtable() == QV4::StringObject::staticVTable());
+    string.set(internalClass->engine, internalClass->engine->id_empty()->d());
+    setProperty(internalClass->engine, LengthPropertyIndex, Value::fromInt32(0));
+}
+}  // namespace QV4
 //  -----------------------------------------------------------------------
 
 //  void QV4::Heap::StringObject::markObjects(Heap::Base *b, MarkStack

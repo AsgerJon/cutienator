@@ -20,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from ..QtQml import QAbstractAnimationJob
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -88,7 +89,7 @@ class QQuickAnimatorJob(QAbstractAnimationJob):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAnimatorJob'
 
-  #  A C++ QQuickAnimatorJob Python makes is of a C++ class of ours, in which
+  #  A C++ QQuickAnimatorJob Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickAnimatorJob'
@@ -734,3 +735,16 @@ class QQuickAnimatorJob(QAbstractAnimationJob):
     """
     #  void QQuickAnimatorJob::boundValue()
     self.uglySide.call('ritual_ZN17QQuickAnimatorJob10boundValueEv')
+
+
+#  Qt's 'QSet<QQuickAnimatorJob *>': the set of QQuickAnimatorJob, which
+#  'QSet[QQuickAnimatorJob]' gives. It is made here, so that there is one as
+#  soon as there can be a QQuickAnimatorJob.
+QSet.createKind(
+    QQuickAnimatorJob, 'address',
+    make='ritual_qset_make_QQuickAnimatorJob_ptr',
+    add='ritual_qset_add_QQuickAnimatorJob_ptr',
+    size='ritual_qset_size_QQuickAnimatorJob_ptr',
+    at='ritual_qset_at_QQuickAnimatorJob_ptr',
+    drop='ritual_qset_drop_QQuickAnimatorJob_ptr',
+)

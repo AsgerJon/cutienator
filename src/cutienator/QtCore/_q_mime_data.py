@@ -138,20 +138,10 @@ class QMimeData(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMimeData'
 
-  #  A C++ QMimeData Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QMimeData Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QMimeData'
-
-  #  The functions Qt calls itself that QMimeData is the first to declare and
-  #  that cannot be handed to Python yet, each as Qt declares it. A class of
-  #  a program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'formats': (
-          'QStringList QMimeData::formats() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QMimeData is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
@@ -164,6 +154,11 @@ class QMimeData(QObject):
            (
                ('address', 'text', ''),
            )),
+      ),
+      'formats': (
+          ('_ZNK9QMimeData7formatsEv',
+           ('address', 'list', 'QList|text'),
+           ()),
       ),
       'retrieveData': (
           ('_ZNK9QMimeData12retrieveDataERK7QString9QMetaType',
@@ -389,7 +384,10 @@ class QMimeData(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QMimeData::formats() const
-    address = self.uglySide.call('ritual_ZNK9QMimeData7formatsEv')
+    ritual = 'ritual_ZNK9QMimeData7formatsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK9QMimeData7formatsEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(str, QMetaType)

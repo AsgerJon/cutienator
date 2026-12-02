@@ -74,6 +74,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QFile": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QFile": ["address"],
     "ritual_own_ZNK5QFile8fileNameEv": ["text", "address"],
     "ritual_own_ZN5QFile4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE": [
       "bool", "address", "int"

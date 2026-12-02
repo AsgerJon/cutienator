@@ -59,6 +59,7 @@
     ],
     "ritual_take_QHelpSearchEngineCore": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QHelpSearchEngineCore": ["address"]
   }
 }

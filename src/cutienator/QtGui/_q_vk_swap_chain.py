@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
+from ..QtCore import QSet
 from . import QRhiSwapChain
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -735,8 +736,8 @@ class QVkSwapChain(QRhiSwapChain):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QVkSwapChain'
 
-  #  A C++ QVkSwapChain Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QVkSwapChain Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QVkSwapChain'
 
@@ -1239,3 +1240,16 @@ class QVkSwapChain(QRhiSwapChain):
         "'QRhiVulkan::effectiveSampleCountBits(int)', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
+
+
+#  Qt's 'QSet<QVkSwapChain *>': the set of QVkSwapChain, which
+#  'QSet[QVkSwapChain]' gives. It is made here, so that there is one as soon
+#  as there can be a QVkSwapChain.
+QSet.createKind(
+    QVkSwapChain, 'address',
+    make='ritual_qset_make_QVkSwapChain_ptr',
+    add='ritual_qset_add_QVkSwapChain_ptr',
+    size='ritual_qset_size_QVkSwapChain_ptr',
+    at='ritual_qset_at_QVkSwapChain_ptr',
+    drop='ritual_qset_drop_QVkSwapChain_ptr',
+)

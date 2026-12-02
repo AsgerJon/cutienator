@@ -66,6 +66,7 @@
     ],
     "ritual_ZN12BarsRenderer16onPressedChangedEv": ["nothing", "address"],
     "ritual_take_BarsRenderer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_BarsRenderer": ["address"],
     "ritual_drop_BarsRenderer__BarsRenderer_PaintSnapshot": [
       "nothing", "address"
     ],

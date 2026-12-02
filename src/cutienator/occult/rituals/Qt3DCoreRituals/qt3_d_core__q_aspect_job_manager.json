@@ -37,6 +37,7 @@
     "ritual_take_Qt3DCore_QAspectJobManager": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DCore_QAspectJobManager": ["address"],
     "ritual_own_ZN8Qt3DCore17QAspectJobManager10initializeEv": [
       "nothing", "address"
     ],

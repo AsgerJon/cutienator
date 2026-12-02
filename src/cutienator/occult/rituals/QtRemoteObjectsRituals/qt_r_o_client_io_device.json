@@ -42,6 +42,16 @@
     "ritual_take_QtROClientIoDevice": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK18QtROClientIoDevice10deviceTypeEv": ["text", "address"]
+    "ritual_method_list_QtROClientIoDevice": ["address"],
+    "ritual_own_ZNK18QtROClientIoDevice10deviceTypeEv": ["text", "address"],
+    "ritual_qset_make_QtROClientIoDevice_ptr": ["address"],
+    "ritual_qset_add_QtROClientIoDevice_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QtROClientIoDevice_ptr": ["long long", "address"],
+    "ritual_qset_at_QtROClientIoDevice_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QtROClientIoDevice_ptr": ["nothing", "address"]
   }
 }

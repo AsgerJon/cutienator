@@ -36,6 +36,7 @@
       "nothing", "address", "address", "unsigned int", "unsigned int"
     ],
     "ritual_take_QWaylandTouch": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWaylandTouch": ["address"],
     "ritual_own_ZN13QWaylandTouch19sendTouchPointEventEP15QWaylandSurfaceiRK7QPointFN2Qt15TouchPointStateE": [
       "unsigned int", "address", "address", "int", "address", "int"
     ],

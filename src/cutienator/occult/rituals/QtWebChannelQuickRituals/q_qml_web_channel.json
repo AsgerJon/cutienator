@@ -61,6 +61,7 @@
       "nothing", "address"
     ],
     "ritual_take_QQmlWebChannel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlWebChannel": ["address"],
     "ritual_drop_QQmlWebChannel__QQmlListProperty_QObject": [
       "nothing", "address"
     ]

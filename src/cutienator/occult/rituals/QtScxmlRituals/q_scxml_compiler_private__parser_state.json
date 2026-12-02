@@ -55,6 +55,19 @@
     ],
     "ritual_set_21QScxmlCompilerPrivate11ParserState20instructionContainer": [
       "nothing", "address", "address"
+    ],
+    "ritual_list_make_QScxmlCompilerPrivate__ParserState": ["address"],
+    "ritual_list_add_QScxmlCompilerPrivate__ParserState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QScxmlCompilerPrivate__ParserState": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QScxmlCompilerPrivate__ParserState": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QScxmlCompilerPrivate__ParserState": [
+      "nothing", "address"
     ]
   }
 }

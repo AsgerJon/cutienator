@@ -27,6 +27,7 @@
     "ritual_take_QPlaceDetailsReply": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlaceDetailsReply": ["address"],
     "ritual_own_ZNK18QPlaceDetailsReply4typeEv": ["int", "address"]
   }
 }

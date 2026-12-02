@@ -53,6 +53,7 @@
     "ritual_ZN14QQuickDropArea6d_funcEv": ["address", "address"],
     "ritual_ZNK14QQuickDropArea6d_funcEv": ["address", "address"],
     "ritual_take_QQuickDropArea": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickDropArea": ["address"],
     "ritual_own_ZN14QQuickDropArea13dragMoveEventEP14QDragMoveEvent": [
       "nothing", "address", "address"
     ],

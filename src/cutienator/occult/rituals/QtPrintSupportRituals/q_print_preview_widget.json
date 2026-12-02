@@ -84,6 +84,7 @@
     "ritual_take_QPrintPreviewWidget": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPrintPreviewWidget": ["address"],
     "ritual_own_ZN19QPrintPreviewWidget10setVisibleEb": [
       "nothing", "address", "bool"
     ]

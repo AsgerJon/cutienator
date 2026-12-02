@@ -76,8 +76,8 @@ class QGeoAreaMonitorSource(QObject):
   ------------------
 
   5 of the 31 functions Qt declares: 2 not a gap; 2 forbidden; 1 the class is
-  abstract, so C++ cannot make one, and the C++ class of ours does not fill
-  in every function it leaves open.
+  abstract, so C++ cannot make one, and the Cute++ class does not fill in
+  every function it leaves open.
 
   What to expect
   --------------
@@ -279,8 +279,8 @@ class QGeoAreaMonitorSource(QObject):
       'areaEntered', 'areaExited', 'monitorExpired', 'errorOccurred',
   )
 
-  #  A C++ QGeoAreaMonitorSource Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QGeoAreaMonitorSource Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGeoAreaMonitorSource'
 
@@ -292,12 +292,6 @@ class QGeoAreaMonitorSource(QObject):
       'requestUpdate': (
           'bool QGeoAreaMonitorSource::requestUpdate(const '
           'QGeoAreaMonitorInfo &, const char *)',
-      ),
-      'activeMonitors': (
-          'QList<QGeoAreaMonitorInfo> '
-          'QGeoAreaMonitorSource::activeMonitors() const',
-          'QList<QGeoAreaMonitorInfo> '
-          'QGeoAreaMonitorSource::activeMonitors(const QGeoShape &) const',
       ),
   }
 
@@ -345,6 +339,16 @@ class QGeoAreaMonitorSource(QObject):
            ('bool', 'number', ''),
            (
                ('address', 'value', 'QtPositioning:QGeoAreaMonitorInfo'),
+           )),
+      ),
+      'activeMonitors': (
+          ('_ZNK21QGeoAreaMonitorSource14activeMonitorsEv',
+           ('address', 'list', 'QList|QtPositioning:QGeoAreaMonitorInfo'),
+           ()),
+          ('_ZNK21QGeoAreaMonitorSource14activeMonitorsERK9QGeoShape',
+           ('address', 'list', 'QList|QtPositioning:QGeoAreaMonitorInfo'),
+           (
+               ('address', 'value', 'QtPositioning:QGeoShape'),
            )),
       ),
       'setBackendProperty': (
@@ -479,10 +483,13 @@ class QGeoAreaMonitorSource(QObject):
     """
 
   @overload()
+  @abstract
   def activeMonitors(self) -> QList[QGeoAreaMonitorInfo]:
     """
-    Calls Qt's 'QList<QGeoAreaMonitorInfo>
-    QGeoAreaMonitorSource::activeMonitors() const'.
+    Qt's 'QList<QGeoAreaMonitorInfo> QGeoAreaMonitorSource::activeMonitors()
+    const', an abstract method: a class built on QGeoAreaMonitorSource writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoareamonitorsource.html#activeMonitors
@@ -493,23 +500,19 @@ class QGeoAreaMonitorSource(QObject):
     QList[QGeoAreaMonitorInfo]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QGeoAreaMonitorInfo> QGeoAreaMonitorSource::activeMonitors()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK21QGeoAreaMonitorSource14activeMonitorsEv',
-    )
-    from . import QGeoAreaMonitorInfo
-    return QList[QGeoAreaMonitorInfo]._cuteOwning(address)
 
   @overload(QGeoShape)
+  @abstract
   def activeMonitors(
       self,
       lookupArea: QGeoShape,
   ) -> QList[QGeoAreaMonitorInfo]:
     """
-    Calls Qt's 'QList<QGeoAreaMonitorInfo>
+    Qt's 'QList<QGeoAreaMonitorInfo>
     QGeoAreaMonitorSource::activeMonitors(const QGeoShape &lookupArea)
-    const'.
+    const', an abstract method: a class built on QGeoAreaMonitorSource writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoareamonitorsource.html#activeMonitors
@@ -527,14 +530,6 @@ class QGeoAreaMonitorSource(QObject):
     QList[QGeoAreaMonitorInfo]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QGeoAreaMonitorInfo> QGeoAreaMonitorSource::activeMonitors(const
-    #      QGeoShape &lookupArea) const
-    address = self.uglySide.call(
-        'ritual_ZNK21QGeoAreaMonitorSource14activeMonitorsERK9QGeoShape',
-        self._valueOf(lookupArea),
-    )
-    from . import QGeoAreaMonitorInfo
-    return QList[QGeoAreaMonitorInfo]._cuteOwning(address)
 
   @overload(str)
   def backendProperty(self, name: str) -> QVariant:
@@ -650,14 +645,14 @@ class QGeoAreaMonitorSource(QObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QGeoAreaMonitorSource::QGeoAreaMonitorSource(QObject *parent)': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    class is abstract, so C++ cannot make one, and the Cute++ class does not
+    fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QGeoAreaMonitorSource.__init__' has no cute function yet. Qt's "
         "'QGeoAreaMonitorSource::QGeoAreaMonitorSource(QObject *parent)': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+        "the class is abstract, so C++ cannot make one, and the Cute++ "
+        "class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

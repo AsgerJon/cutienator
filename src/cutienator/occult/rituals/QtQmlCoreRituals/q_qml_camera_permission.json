@@ -20,6 +20,7 @@
     "ritual_take_QQmlCameraPermission": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlCameraPermission": ["address"],
     "ritual_get_20QQmlCameraPermission12m_permission": ["address", "address"],
     "ritual_set_20QQmlCameraPermission12m_permission": [
       "nothing", "address", "address"

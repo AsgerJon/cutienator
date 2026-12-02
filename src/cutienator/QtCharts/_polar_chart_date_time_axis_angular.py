@@ -145,9 +145,9 @@ class PolarChartDateTimeAxisAngular(PolarChartAxisAngular):
   #  The class of Qt this class stands for.
   __qt_class__ = 'PolarChartDateTimeAxisAngular'
 
-  #  A C++ PolarChartDateTimeAxisAngular Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ PolarChartDateTimeAxisAngular Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_PolarChartDateTimeAxisAngular'
 
   #  Fallback Variables
@@ -199,9 +199,11 @@ class PolarChartDateTimeAxisAngular(PolarChartAxisAngular):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<qreal> PolarChartDateTimeAxisAngular::calculateLayout() const
-    address = self.uglySide.call(
-        'ritual_ZNK29PolarChartDateTimeAxisAngular15calculateLayoutEv',
-    )
+    ritual = 'ritual_ZNK29PolarChartDateTimeAxisAngular15calculateLayoutEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK29PolarChartDateTimeAxisAngular15calculateLayoutEv')
+    address = self.uglySide.call(ritual)
     return QList[float]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,11 +298,14 @@ class PolarChartDateTimeAxisAngular(PolarChartAxisAngular):
     """
     #  void PolarChartDateTimeAxisAngular::createAxisLabels(const
     #      QList<qreal> &layout)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN29PolarChartDateTimeAxisAngular16createAxisLabelsERK5QLis'
-        'tIdE',
-        self._valueOf(layout),
-    )
+        'tIdE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN29PolarChartDateTimeAxisAngular16createAxisLabelsER'
+          'K5QListIdE')
+    self.uglySide.call(ritual, self._valueOf(layout))
 
   @overload(int)
   def handleTickCountChanged(self, tick: int) -> None:

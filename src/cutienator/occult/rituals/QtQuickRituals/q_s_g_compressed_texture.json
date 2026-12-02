@@ -45,6 +45,7 @@
     "ritual_take_QSGCompressedTexture": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGCompressedTexture": ["address"],
     "ritual_own_ZNK20QSGCompressedTexture11textureSizeEv": [
       "address", "address"
     ],

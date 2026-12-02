@@ -129,7 +129,10 @@ class QTextEditMimeData(QMimeData):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QTextEditMimeData::formats() const
-    address = self.uglySide.call('ritual_ZNK17QTextEditMimeData7formatsEv')
+    ritual = 'ritual_ZNK17QTextEditMimeData7formatsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QTextEditMimeData7formatsEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(str)

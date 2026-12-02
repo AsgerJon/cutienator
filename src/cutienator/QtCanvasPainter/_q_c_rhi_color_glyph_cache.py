@@ -21,10 +21,11 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from ..QtGui import QFontEngine
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF, QRect, QSize
   from ..QtGui import QColor, QGlyphRun, QRhi, QRhiResourceUpdateBatch
@@ -59,14 +60,15 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCRhiColorGlyphCache that has a ritual and that
-  Python can call so far, 11 names in all: 'addGlyphRun',
+  Python can call so far, 12 names in all: 'addGlyphRun',
   'commitResourceUpdate', 'optimizeAfterRendering', 'texture', 'isEmpty',
   'ensureAtlas', 'growAtlas', 'ensureGlyph', 'useTextureResizeWorkaround',
-  'referenceGlyph', 'evictUntilAllocated'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QCRhiColorGlyphCache that
-  Python can read are attributes, 8 in all: 'm_rhi', 'm_atlas', 'm_batch',
-  'm_allocator', 'm_invalidGlyph', 'm_atlasSize', 'm_maxAtlasSize',
-  'm_atlasImage'; see the section 'NAMESPACE'.
+  'referenceGlyph', 'evictUntilAllocated', 'releaseGlyphs'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QCRhiColorGlyphCache that Python can read are attributes, 11 in all:
+  'm_rhi', 'm_atlas', 'm_batch', 'm_allocator', 'm_referencedThisFrame',
+  'm_referencedPrevFrame', 'm_unusedGlyphs', 'm_invalidGlyph', 'm_atlasSize',
+  'm_maxAtlasSize', 'm_atlasImage'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,9 +76,6 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCRhiColorGlyphCache::~QCRhiColorGlyphCache()': the destructor:
     Python removes its C++ QCRhiColorGlyphCache by it, and has no other use
     for it.
-  - Qt's 'void QCRhiColorGlyphCache::releaseGlyphs(const QSet<GlyphKey>
-    &glyphs)': names 'QSet<QCRhiColorGlyphCache::GlyphKey>', which has no
-    cute class yet.
 
   What to expect
   --------------
@@ -90,9 +89,6 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCRhiColorGlyphCache back gives a copy the ritual
     made for Python, in a new cute QCRhiColorGlyphCache.
-  - Each name of Qt's QCRhiColorGlyphCache that has no cute function yet,
-    'releaseGlyphs', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The classes Qt writes inside QCRhiColorGlyphCache, each a class in here
@@ -709,6 +705,19 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QSet<QCRhiColorGlyphCache::GlyphKey>': the set of
+  #  QCRhiColorGlyphCache::GlyphKey, which 'QSet[GlyphKey]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QCRhiColorGlyphCache::GlyphKey.
+  QSet.createKind(
+      GlyphKey, 'value',
+      make='ritual_qset_make_QCRhiColorGlyphCache__GlyphKey',
+      add='ritual_qset_add_QCRhiColorGlyphCache__GlyphKey',
+      size='ritual_qset_size_QCRhiColorGlyphCache__GlyphKey',
+      at='ritual_qset_at_QCRhiColorGlyphCache__GlyphKey',
+      drop='ritual_qset_drop_QCRhiColorGlyphCache__GlyphKey',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -746,6 +755,9 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
   m_atlas = Field()
   m_batch = Field()
   m_allocator = Field()
+  m_referencedThisFrame = Field()
+  m_referencedPrevFrame = Field()
+  m_unusedGlyphs = Field()
   m_invalidGlyph = Field()
   m_atlasSize = Field()
   m_maxAtlasSize = Field()
@@ -802,6 +814,51 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
     )
     from . import QCAreaAllocator
     return QCAreaAllocator._cuteAt(address)
+
+  @m_referencedThisFrame.GET
+  def _getM_referencedThisFrame(self) -> QSet[GlyphKey]:
+    """
+    Reads Qt's data member 'QSet<QCRhiColorGlyphCache::GlyphKey>
+    QCRhiColorGlyphCache::m_referencedThisFrame' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCRhiColorGlyphCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<GlyphKey>
+    #      QCRhiColorGlyphCache::m_referencedThisFrame
+    address = self.uglySide.call(
+        'ritual_get_20QCRhiColorGlyphCache21m_referencedThisFrame',
+    )
+    return QSet[QCRhiColorGlyphCache.GlyphKey]._cuteInside(address, self)
+
+  @m_referencedPrevFrame.GET
+  def _getM_referencedPrevFrame(self) -> QSet[GlyphKey]:
+    """
+    Reads Qt's data member 'QSet<QCRhiColorGlyphCache::GlyphKey>
+    QCRhiColorGlyphCache::m_referencedPrevFrame' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCRhiColorGlyphCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<GlyphKey>
+    #      QCRhiColorGlyphCache::m_referencedPrevFrame
+    address = self.uglySide.call(
+        'ritual_get_20QCRhiColorGlyphCache21m_referencedPrevFrame',
+    )
+    return QSet[QCRhiColorGlyphCache.GlyphKey]._cuteInside(address, self)
+
+  @m_unusedGlyphs.GET
+  def _getM_unusedGlyphs(self) -> QSet[GlyphKey]:
+    """
+    Reads Qt's data member 'QSet<QCRhiColorGlyphCache::GlyphKey>
+    QCRhiColorGlyphCache::m_unusedGlyphs' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QCRhiColorGlyphCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<GlyphKey>
+    #      QCRhiColorGlyphCache::m_unusedGlyphs
+    address = self.uglySide.call(
+        'ritual_get_20QCRhiColorGlyphCache14m_unusedGlyphs',
+    )
+    return QSet[QCRhiColorGlyphCache.GlyphKey]._cuteInside(address, self)
 
   @m_invalidGlyph.GET
   def _getM_invalidGlyph(self) -> GlyphData:
@@ -957,6 +1014,63 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_20QCRhiColorGlyphCache11m_allocator',
         self._addressOf(value),
+    )
+
+  @m_referencedThisFrame.SET
+  def _setM_referencedThisFrame(self, value: QSet[GlyphKey]) -> None:
+    """
+    Writes Qt's data member 'QSet<QCRhiColorGlyphCache::GlyphKey>
+    QCRhiColorGlyphCache::m_referencedThisFrame'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QCRhiColorGlyphCache.GlyphKey](value)
+    if not isinstance(value, QSet[QCRhiColorGlyphCache.GlyphKey]):
+      raise TypeException(
+          'm_referencedThisFrame', value, QSet[QCRhiColorGlyphCache.GlyphKey])
+    #  writes the data member QSet<GlyphKey>
+    #      QCRhiColorGlyphCache::m_referencedThisFrame
+    self.uglySide.call(
+        'ritual_set_20QCRhiColorGlyphCache21m_referencedThisFrame',
+        self._valueOf(value),
+    )
+
+  @m_referencedPrevFrame.SET
+  def _setM_referencedPrevFrame(self, value: QSet[GlyphKey]) -> None:
+    """
+    Writes Qt's data member 'QSet<QCRhiColorGlyphCache::GlyphKey>
+    QCRhiColorGlyphCache::m_referencedPrevFrame'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QCRhiColorGlyphCache.GlyphKey](value)
+    if not isinstance(value, QSet[QCRhiColorGlyphCache.GlyphKey]):
+      raise TypeException(
+          'm_referencedPrevFrame', value, QSet[QCRhiColorGlyphCache.GlyphKey])
+    #  writes the data member QSet<GlyphKey>
+    #      QCRhiColorGlyphCache::m_referencedPrevFrame
+    self.uglySide.call(
+        'ritual_set_20QCRhiColorGlyphCache21m_referencedPrevFrame',
+        self._valueOf(value),
+    )
+
+  @m_unusedGlyphs.SET
+  def _setM_unusedGlyphs(self, value: QSet[GlyphKey]) -> None:
+    """
+    Writes Qt's data member 'QSet<QCRhiColorGlyphCache::GlyphKey>
+    QCRhiColorGlyphCache::m_unusedGlyphs'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QCRhiColorGlyphCache.GlyphKey](value)
+    if not isinstance(value, QSet[QCRhiColorGlyphCache.GlyphKey]):
+      raise TypeException(
+          'm_unusedGlyphs', value, QSet[QCRhiColorGlyphCache.GlyphKey])
+    #  writes the data member QSet<GlyphKey>
+    #      QCRhiColorGlyphCache::m_unusedGlyphs
+    self.uglySide.call(
+        'ritual_set_20QCRhiColorGlyphCache14m_unusedGlyphs',
+        self._valueOf(value),
     )
 
   @m_atlasSize.SET
@@ -1343,16 +1457,26 @@ class QCRhiColorGlyphCache(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QRect
     return QRect._cuteOwning(address)
 
-  @staticmethod
-  def releaseGlyphs(*__, **_) -> Never:
+  @overload(QSet[GlyphKey])
+  def releaseGlyphs(self, glyphs: QSet[GlyphKey]) -> None:
     """
-    Qt's 'void QCRhiColorGlyphCache::releaseGlyphs(const QSet<GlyphKey>
-    &glyphs)': names 'QSet<QCRhiColorGlyphCache::GlyphKey>', which has no
-    cute class yet.
+    Calls Qt's 'void QCRhiColorGlyphCache::releaseGlyphs(const QSet<GlyphKey>
+    &glyphs)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcrhicolorglyphcache.html#releaseGlyphs
+
+    Parameters
+    ----------
+
+    glyphs : QSet[GlyphKey]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
     """
-    raise NotImplementedError(
-        "'QCRhiColorGlyphCache.releaseGlyphs' has no cute function yet. "
-        "Qt's 'void QCRhiColorGlyphCache::releaseGlyphs(const "
-        "QSet<GlyphKey> &glyphs)': names "
-        "'QSet<QCRhiColorGlyphCache::GlyphKey>', which has no cute class "
-        "yet.")
+    #  void QCRhiColorGlyphCache::releaseGlyphs(const QSet<GlyphKey> &glyphs)
+    self.uglySide.call(
+        'ritual_ZN20QCRhiColorGlyphCache13releaseGlyphsERK4QSetINS_8GlyphKe'
+        'yEE',
+        self._valueOf(glyphs),
+    )

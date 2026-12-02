@@ -20,6 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -53,17 +54,18 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRenderer that has a ritual and that Python can
-  call so far, 26 names in all: 'prepareLayerForRender', 'rhiPrepare',
+  call so far, 27 names in all: 'prepareLayerForRender', 'rhiPrepare',
   'rhiRender', 'beginFrame', 'endFrame', 'frameCount', 'setViewport',
   'viewport', 'setDpr', 'dpr', 'setScissorRect', 'scissorRect', 'frameDepth',
   'contextInterface', 'beginSubLayerRender', 'endSubLayerRender',
-  'releaseItem2DData', 'getOrCreateLayerRenderData', 'beginLayerRender',
-  'endLayerRender', 'addMaterialDirtyClear', 'cleanupUnreferencedBuffers',
-  'resetResourceCounters', 'releaseCachedResources', 'registerItem2DData',
-  'unregisterItem2DData'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QSSGRenderer that Python can read are
-  attributes, 8 in all: 'm_contextInterface', 'm_globalPickingEnabled',
-  'm_currentLayer', 'm_activeFrameRef', 'm_frameCount', 'm_viewport',
+  'releaseItem2DData', 'cleanupResources', 'getOrCreateLayerRenderData',
+  'beginLayerRender', 'endLayerRender', 'addMaterialDirtyClear',
+  'cleanupUnreferencedBuffers', 'resetResourceCounters',
+  'releaseCachedResources', 'registerItem2DData', 'unregisterItem2DData'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGRenderer that Python can read are attributes, 9 in all:
+  'm_contextInterface', 'm_globalPickingEnabled', 'm_currentLayer',
+  'm_materialClearDirty', 'm_activeFrameRef', 'm_frameCount', 'm_viewport',
   'm_dpr', 'm_scissorRect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -77,12 +79,10 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
   - Qt's 'const std::unique_ptr<QSSGRhiCubeRenderer>
     &QSSGRenderer::rhiCubeRenderer() const': gives
     'std::unique_ptr<QSSGRhiCubeRenderer>', which has no cute class yet.
-  - Qt's 'void QSSGRenderer::cleanupResources(QList<QSSGRenderGraphObject *>
-    &resources)': names 'QList<QSSGRenderGraphObject *>', which has no cute
-    class yet.
   - Qt's 'void QSSGRenderer::cleanupResources(QSet<QSSGRenderGraphObject *>
-    &resources)': names 'QSet<QSSGRenderGraphObject *>', which has no cute
-    class yet.
+    &resources)': takes in Python what 'void
+    QSSGRenderer::cleanupResources(QList<QSSGRenderGraphObject *>
+    &resources)' takes.
 
   What has no ritual
   ------------------
@@ -101,8 +101,8 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGRenderer.
   - Each name of Qt's QSSGRenderer that has no cute function yet,
-    'cleanupResources', 'rhiCubeRenderer', 'rhiQuadRenderer', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'rhiCubeRenderer', 'rhiQuadRenderer', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +130,7 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
   m_contextInterface = Field()
   m_globalPickingEnabled = Field()
   m_currentLayer = Field()
+  m_materialClearDirty = Field()
   m_activeFrameRef = Field()
   m_frameCount = Field()
   m_viewport = Field()
@@ -177,6 +178,22 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_12QSSGRenderer14m_currentLayer')
     from . import QSSGLayerRenderData
     return QSSGLayerRenderData._cuteAt(address)
+
+  @m_materialClearDirty.GET
+  def _getM_materialClearDirty(self) -> QSet[QSSGRenderGraphObject]:
+    """
+    Reads Qt's data member 'QSet<QSSGRenderGraphObject *>
+    QSSGRenderer::m_materialClearDirty' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QSSGRenderGraphObject *>
+    #      QSSGRenderer::m_materialClearDirty
+    address = self.uglySide.call(
+        'ritual_get_12QSSGRenderer20m_materialClearDirty',
+    )
+    from . import QSSGRenderGraphObject
+    return QSet[QSSGRenderGraphObject]._cuteInside(address, self)
 
   @m_activeFrameRef.GET
   def _getM_activeFrameRef(self) -> int:
@@ -361,6 +378,29 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
     #      QSSGRenderer::m_currentLayer
     self.uglySide.call(
         'ritual_set_12QSSGRenderer14m_currentLayer', self._addressOf(value),
+    )
+
+  @m_materialClearDirty.SET
+  def _setM_materialClearDirty(
+      self,
+      value: QSet[QSSGRenderGraphObject],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<QSSGRenderGraphObject *>
+    QSSGRenderer::m_materialClearDirty'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSSGRenderGraphObject
+    if isinstance(value, (list, tuple)):
+      value = QSet[QSSGRenderGraphObject](value)
+    if not isinstance(value, QSet[QSSGRenderGraphObject]):
+      raise TypeException(
+          'm_materialClearDirty', value, QSet[QSSGRenderGraphObject])
+    #  writes the data member QSet<QSSGRenderGraphObject *>
+    #      QSSGRenderer::m_materialClearDirty
+    self.uglySide.call(
+        'ritual_set_12QSSGRenderer20m_materialClearDirty',
+        self._valueOf(value),
     )
 
   @m_activeFrameRef.SET
@@ -712,6 +752,40 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
         self._addressOf(item2D),
     )
 
+  @overload(QList[QSSGRenderGraphObject])
+  def cleanupResources(
+      self,
+      resources: QList[QSSGRenderGraphObject],
+  ) -> QList[QSSGRenderGraphObject]:
+    """
+    Calls Qt's 'void
+    QSSGRenderer::cleanupResources(QList<QSSGRenderGraphObject *>
+    &resources)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderer.html#cleanupResources
+
+    Parameters
+    ----------
+
+    resources : QList[QSSGRenderGraphObject]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[QSSGRenderGraphObject]
+      What Qt left in 'resources', in that order.
+    """
+    #  void QSSGRenderer::cleanupResources(QList<QSSGRenderGraphObject *>
+    #      &resources)
+    self.uglySide.call(
+        'ritual_ZN12QSSGRenderer16cleanupResourcesER5QListIP21QSSGRenderGra'
+        'phObjectE',
+        self._valueOf(resources),
+    )
+    return resources
+
   @overload(QSSGRenderLayer)
   def getOrCreateLayerRenderData(
       self,
@@ -915,25 +989,6 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
         'ata',
         self._addressOf(data),
     )
-
-  @staticmethod
-  def cleanupResources(*__, **_) -> Never:
-    """
-    - Qt's 'void QSSGRenderer::cleanupResources(QList<QSSGRenderGraphObject
-      *> &resources)': names 'QList<QSSGRenderGraphObject *>', which has no
-      cute class yet.
-    - Qt's 'void QSSGRenderer::cleanupResources(QSet<QSSGRenderGraphObject *>
-      &resources)': names 'QSet<QSSGRenderGraphObject *>', which has no cute
-      class yet.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderer.cleanupResources' has no cute function yet. Qt's "
-        "'void QSSGRenderer::cleanupResources(QList<QSSGRenderGraphObject "
-        "*> &resources)': names 'QList<QSSGRenderGraphObject *>', which has "
-        "no cute class yet. Qt's 'void "
-        "QSSGRenderer::cleanupResources(QSet<QSSGRenderGraphObject *> "
-        "&resources)': names 'QSet<QSSGRenderGraphObject *>', which has no "
-        "cute class yet.")
 
   @staticmethod
   def rhiCubeRenderer(*__, **_) -> Never:

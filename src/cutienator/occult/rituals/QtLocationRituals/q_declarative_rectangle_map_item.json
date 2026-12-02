@@ -84,6 +84,7 @@
     "ritual_take_QDeclarativeRectangleMapItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeRectangleMapItem": ["address"],
     "ritual_own_ZN28QDeclarativeRectangleMapItem6setMapEP18QDeclarativeGeoMapP7QGeoMap": [
       "nothing", "address", "address", "address"
     ],

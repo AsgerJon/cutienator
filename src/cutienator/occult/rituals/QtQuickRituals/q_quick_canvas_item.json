@@ -99,6 +99,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QQuickCanvasItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickCanvasItem": ["address"],
     "ritual_own_ZNK16QQuickCanvasItem17isTextureProviderEv": [
       "bool", "address"
     ],

@@ -20,6 +20,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from . import QtMsgType
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -45,19 +46,17 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLoggingRegistry that has a ritual and that Python
-  can call so far, 8 names in all: 'initializeRules', 'unregisterCategory',
-  'registerEnvironmentOverrideForCategory', 'setApiRules', 'installFilter',
-  'instance', 'updateRules', 'defaultCategoryFilter'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QLoggingRegistry that Python can read are
-  attributes, 1 in all: 'categoryFilter'; see the section 'NAMESPACE'.
+  can call so far, 9 names in all: 'initializeRules', 'registerCategory',
+  'unregisterCategory', 'registerEnvironmentOverrideForCategory',
+  'setApiRules', 'installFilter', 'instance', 'updateRules',
+  'defaultCategoryFilter'. None can be made from Python: one comes out of a
+  function of another class that gives one back. The data members of Qt's
+  QLoggingRegistry that Python can read are attributes, 1 in all:
+  'categoryFilter'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QLoggingRegistry::registerCategory(QLoggingCategory *category,
-    QtMsgType enableForLevel)': names the enum 'QtMsgType', whose class
-    cannot be named here.
   - Qt's 'writes the data member QLoggingCategory::CategoryFilter
     QLoggingRegistry::categoryFilter': a data member of a type Python has no
     way to hand over yet.
@@ -80,8 +79,8 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QLoggingRegistry.
   - Each name of Qt's QLoggingRegistry that has no cute function yet,
-    '__init__', 'defaultCategory', 'registerCategory', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'defaultCategory', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QLoggingRegistry, each a class in here as in
@@ -264,6 +263,38 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
     #  void QLoggingRegistry::initializeRules()
     self.uglySide.call('ritual_ZN16QLoggingRegistry15initializeRulesEv')
 
+  @overload(QLoggingCategory, QtMsgType)
+  @overload(NoneType, QtMsgType)
+  def registerCategory(
+      self,
+      category: Optional[QLoggingCategory],
+      enableForLevel: QtMsgType,
+  ) -> None:
+    """
+    Calls Qt's 'void QLoggingRegistry::registerCategory(QLoggingCategory
+    *category, QtMsgType enableForLevel)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qloggingregistry.html#registerCategory
+
+    Parameters
+    ----------
+
+    category : Optional[QLoggingCategory]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    enableForLevel : QtMsgType
+      Passed on as its number.
+    """
+    #  void QLoggingRegistry::registerCategory(QLoggingCategory *category,
+    #      QtMsgType enableForLevel)
+    self.uglySide.call(
+        'ritual_ZN16QLoggingRegistry16registerCategoryEP16QLoggingCategory9'
+        'QtMsgType',
+        self._addressOf(category), enableForLevel.value,
+    )
+
   @overload(QLoggingCategory)
   @overload(NoneType)
   def unregisterCategory(self, category: Optional[QLoggingCategory]) -> None:
@@ -379,16 +410,3 @@ class QLoggingRegistry(CuteMixin, metaclass=MetaCute):
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: use of undeclared identifier "
         "'defaultLoggingCategory'; did you mean 'defaultCategory'?.")
-
-  @staticmethod
-  def registerCategory(*__, **_) -> Never:
-    """
-    Qt's 'void QLoggingRegistry::registerCategory(QLoggingCategory *category,
-    QtMsgType enableForLevel)': names the enum 'QtMsgType', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QLoggingRegistry.registerCategory' has no cute function yet. Qt's "
-        "'void QLoggingRegistry::registerCategory(QLoggingCategory "
-        "*category, QtMsgType enableForLevel)': names the enum 'QtMsgType', "
-        "whose class cannot be named here.")

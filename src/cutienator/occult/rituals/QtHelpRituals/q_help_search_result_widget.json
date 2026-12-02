@@ -28,6 +28,7 @@
     "ritual_take_QHelpSearchResultWidget": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QHelpSearchResultWidget": ["address"],
     "ritual_own_ZN23QHelpSearchResultWidget11changeEventEP6QEvent": [
       "nothing", "address", "address"
     ],

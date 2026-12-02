@@ -22,6 +22,7 @@
     ],
     "ritual_ZNK14QWebViewPlugin7prepareEv": ["nothing", "address"],
     "ritual_take_QWebViewPlugin": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWebViewPlugin": ["address"],
     "ritual_own_ZNK14QWebViewPlugin7prepareEv": ["nothing", "address"]
   }
 }

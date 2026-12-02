@@ -19,6 +19,10 @@
     ],
     "ritual_take_QQuickNinePatchImageSelector": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QQuickNinePatchImageSelector": ["address"],
+    "ritual_own_ZNK28QQuickNinePatchImageSelector14fileExtensionsEv": [
+      "address", "address"
     ]
   }
 }

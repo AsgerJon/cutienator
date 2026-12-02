@@ -19,6 +19,7 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QSet
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,7 +47,8 @@ class BaselineJIT(QV4.Moth.ByteCodeHandler):
   'generate_YieldStar', 'generate_Resume', 'endInstruction'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QV4::JIT::BaselineJIT that Python can read
-  are attributes, 1 in all: 'function'; see the section 'NAMESPACE'.
+  are attributes, 2 in all: 'function', 'labels'; see the section
+  'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -94,6 +96,7 @@ class BaselineJIT(QV4.Moth.ByteCodeHandler):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   function = Field()
+  labels = Field()
 
   #  Virtual Variables
 
@@ -109,6 +112,18 @@ class BaselineJIT(QV4.Moth.ByteCodeHandler):
     #  reads the data member QV4::Function * QV4::JIT::BaselineJIT::function
     address = self.uglySide.call('ritual_get_3QV43JIT11BaselineJIT8function')
     return QV4.Function._cuteAt(address)
+
+  @labels.GET
+  def _getLabels(self) -> QSet[int]:
+    """
+    Reads Qt's data member 'QSet<int> QV4::JIT::BaselineJIT::labels' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QV4::JIT::BaselineJIT. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSet<int> QV4::JIT::BaselineJIT::labels
+    address = self.uglySide.call('ritual_get_3QV43JIT11BaselineJIT6labels')
+    return QSet[int]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,6 +141,21 @@ class BaselineJIT(QV4.Moth.ByteCodeHandler):
     #  writes the data member QV4::Function * QV4::JIT::BaselineJIT::function
     self.uglySide.call(
         'ritual_set_3QV43JIT11BaselineJIT8function', self._addressOf(value),
+    )
+
+  @labels.SET
+  def _setLabels(self, value: QSet[int]) -> None:
+    """
+    Writes Qt's data member 'QSet<int> QV4::JIT::BaselineJIT::labels'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[int](value)
+    if not isinstance(value, QSet[int]):
+      raise TypeException('labels', value, QSet[int])
+    #  writes the data member QSet<int> QV4::JIT::BaselineJIT::labels
+    self.uglySide.call(
+        'ritual_set_3QV43JIT11BaselineJIT6labels', self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

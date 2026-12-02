@@ -42,6 +42,7 @@
     "ritual_ZN9QSizeGrip6d_funcEv": ["address", "address"],
     "ritual_ZNK9QSizeGrip6d_funcEv": ["address", "address"],
     "ritual_take_QSizeGrip": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSizeGrip": ["address"],
     "ritual_own_ZNK9QSizeGrip8sizeHintEv": ["address", "address"],
     "ritual_own_ZN9QSizeGrip10setVisibleEb": ["nothing", "address", "bool"],
     "ritual_own_ZN9QSizeGrip10paintEventEP11QPaintEvent": [

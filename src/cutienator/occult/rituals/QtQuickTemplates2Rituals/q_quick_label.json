@@ -75,6 +75,7 @@
     "ritual_ZN11QQuickLabel6d_funcEv": ["address", "address"],
     "ritual_ZNK11QQuickLabel6d_funcEv": ["address", "address"],
     "ritual_take_QQuickLabel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickLabel": ["address"],
     "ritual_own_ZN11QQuickLabel10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN11QQuickLabel17componentCompleteEv": [
       "nothing", "address"

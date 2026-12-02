@@ -24,6 +24,7 @@
     "ritual_take_QQuickShapeStrokeRunnable": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickShapeStrokeRunnable": ["address"],
     "ritual_get_25QQuickShapeStrokeRunnable8orphaned": ["bool", "address"],
     "ritual_set_25QQuickShapeStrokeRunnable8orphaned": [
       "nothing", "address", "bool"

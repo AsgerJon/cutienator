@@ -64,6 +64,110 @@ inline GLTFImporter::Node::Node()
 {
 }
 }  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 61, as local:gltfimporter.cpp:jsonArrayToSqt
+namespace Qt3DAnimation::Animation {
+namespace {
+inline void jsonArrayToSqt(const QJsonArray &jsonArray, Qt3DCore::Sqt &sqt)
+{
+    Q_ASSERT(jsonArray.size() == 16);
+    QMatrix4x4 m;
+    float *data = m.data();
+    int i = 0;
+    for (const auto element : jsonArray)
+        *(data + i++) = static_cast<float>(element.toDouble());
+
+    decomposeQMatrix4x4(m, sqt);
+}
+}  // namespace
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 73, as local:gltfimporter.cpp:jsonArrayToVector3D
+namespace Qt3DAnimation::Animation {
+namespace {
+inline void jsonArrayToVector3D(const QJsonArray &jsonArray, QVector3D &v)
+{
+    Q_ASSERT(jsonArray.size() == 3);
+    v.setX(static_cast<float>(jsonArray.at(0).toDouble()));
+    v.setY(static_cast<float>(jsonArray.at(1).toDouble()));
+    v.setZ(static_cast<float>(jsonArray.at(2).toDouble()));
+}
+}  // namespace
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 81, as local:gltfimporter.cpp:jsonArrayToQuaternion
+namespace Qt3DAnimation::Animation {
+namespace {
+inline void jsonArrayToQuaternion(const QJsonArray &jsonArray, QQuaternion &q)
+{
+    Q_ASSERT(jsonArray.size() == 4);
+    q.setX(static_cast<float>(jsonArray.at(0).toDouble()));
+    q.setY(static_cast<float>(jsonArray.at(1).toDouble()));
+    q.setZ(static_cast<float>(jsonArray.at(2).toDouble()));
+    q.setScalar(static_cast<float>(jsonArray.at(3).toDouble()));
+}
+}  // namespace
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 102, as local:gltfimporter.cpp:KEY_CAMERA
+#define KEY_CAMERA                  QLatin1String("camera")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 112, as local:gltfimporter.cpp:KEY_MESH
+#define KEY_MESH                    QLatin1String("mesh")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 122, as local:gltfimporter.cpp:KEY_SKIN
+#define KEY_SKIN                    QLatin1String("skin")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 291, as _ZN13Qt3DAnimation9Animation12GLTFImporter4NodeC1ERK11QJsonObject
+namespace Qt3DAnimation::Animation {
+inline GLTFImporter::Node::Node(const QJsonObject &json)
+    : localTransform()
+    , childNodeIndices()
+    , name(json.value(KEY_NAME).toString())
+    , parentNodeIndex(-1)
+    , cameraIndex(-1)
+    , meshIndex(-1)
+    , skinIndex(-1)
+{
+    // Child nodes - we setup the parent links in a later pass
+    QJsonArray childNodes = json.value(KEY_CHILDREN).toArray();
+    childNodeIndices.reserve(childNodes.size());
+    for (const auto childNodeValue : childNodes)
+        childNodeIndices.push_back(childNodeValue.toInt());
+
+    // Local transform - matrix or scale, rotation, translation
+    const auto matrixValue = json.value(KEY_MATRIX);
+    if (!matrixValue.isUndefined()) {
+        jsonArrayToSqt(matrixValue.toArray(), localTransform);
+    } else {
+        const auto scaleValue = json.value(KEY_SCALE);
+        const auto rotationValue = json.value(KEY_ROTATION);
+        const auto translationValue = json.value(KEY_TRANSLATION);
+
+        if (!scaleValue.isUndefined())
+            jsonArrayToVector3D(scaleValue.toArray(), localTransform.scale);
+
+        if (!rotationValue.isUndefined())
+            jsonArrayToQuaternion(json.value(KEY_ROTATION).toArray(), localTransform.rotation);
+
+        if (!translationValue.isUndefined())
+            jsonArrayToVector3D(json.value(KEY_TRANSLATION).toArray(), localTransform.translation);
+    }
+
+    // Referenced objects
+    const auto cameraValue = json.value(KEY_CAMERA);
+    if (!cameraValue.isUndefined())
+        cameraIndex = cameraValue.toInt();
+
+    const auto meshValue = json.value(KEY_MESH);
+    if (!meshValue.isUndefined())
+        meshIndex = meshValue.toInt();
+
+    const auto skinValue = json.value(KEY_SKIN);
+    if (!skinValue.isUndefined())
+        skinIndex = skinValue.toInt();
+}
+}  // namespace Qt3DAnimation::Animation
 //  -----------------------------------------------------------------------
 
 //  Qt3DAnimation::Animation::GLTFImporter::Node::Node()

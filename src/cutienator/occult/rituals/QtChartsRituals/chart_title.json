@@ -18,6 +18,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_ChartTitle": ["bool", "address", "chars", "address"],
+    "ritual_method_list_ChartTitle": ["address"],
     "ritual_get_10ChartTitle6m_text": ["text", "address"],
     "ritual_set_10ChartTitle6m_text": ["nothing", "address", "text"]
   }

@@ -59,6 +59,7 @@
     "ritual_take_QDeclarativeSearchSuggestionModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeSearchSuggestionModel": ["address"],
     "ritual_own_ZN33QDeclarativeSearchSuggestionModel9clearDataEb": [
       "nothing", "address", "bool"
     ],
@@ -79,6 +80,9 @@
     ],
     "ritual_set_33QDeclarativeSearchSuggestionModel13m_suggestions": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK33QDeclarativeSearchSuggestionModel9roleNamesEv": [
+      "address", "address"
     ]
   }
 }

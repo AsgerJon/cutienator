@@ -43,6 +43,7 @@
     "ritual_take_QCanvasPainterItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QCanvasPainterItem": ["address"],
     "ritual_own_ZN18QCanvasPainterItem5eventEP6QEvent": [
       "bool", "address", "address"
     ]

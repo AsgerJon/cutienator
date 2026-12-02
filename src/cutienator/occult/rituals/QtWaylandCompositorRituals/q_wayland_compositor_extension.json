@@ -58,6 +58,7 @@
     "ritual_take_QWaylandCompositorExtension": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWaylandCompositorExtension": ["address"],
     "ritual_own_ZN27QWaylandCompositorExtension10initializeEv": [
       "nothing", "address"
     ],

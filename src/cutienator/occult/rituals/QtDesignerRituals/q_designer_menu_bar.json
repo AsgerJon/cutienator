@@ -125,6 +125,7 @@
     ],
     "ritual_ZN16QDesignerMenuBar8moveNextEb": ["nothing", "address", "bool"],
     "ritual_take_QDesignerMenuBar": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDesignerMenuBar": ["address"],
     "ritual_own_ZN16QDesignerMenuBar11actionEventEP12QActionEvent": [
       "nothing", "address", "address"
     ],

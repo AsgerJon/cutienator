@@ -20,6 +20,7 @@
       "double", "address", "int", "double"
     ],
     "ritual_take_QQmlEasing": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlEasing": ["address"],
     "ritual_ZN10QQmlEasingC1Ev": ["address"]
   }
 }

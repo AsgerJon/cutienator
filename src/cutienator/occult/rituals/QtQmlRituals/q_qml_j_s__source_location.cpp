@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h, Qt 6.12.0. Changes
 //  made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -251,5 +253,47 @@ QQmlJS::SourceLocation *ritual_list_at_QQmlJS__SourceLocation(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQmlJS__SourceLocation(
     QList<QQmlJS::SourceLocation> *self) {
+  delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QQmlJS::SourceLocation>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QQmlJS::SourceLocation> *ritual_qset_make_QQmlJS__SourceLocation() {
+  return new QSet<QQmlJS::SourceLocation>();
+}
+
+//  void QSet<QQmlJS::SourceLocation>::insert(const QQmlJS::SourceLocation
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QQmlJS__SourceLocation(
+    QSet<QQmlJS::SourceLocation> *self,
+    const QQmlJS::SourceLocation *element) {
+  self->insert(*element);
+}
+
+//  qsizetype QSet<QQmlJS::SourceLocation>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QQmlJS__SourceLocation(
+    const QSet<QQmlJS::SourceLocation> *self) {
+  return self->size();
+}
+
+//  const QQmlJS::SourceLocation
+//      &QSet<QQmlJS::SourceLocation>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_qset_at_QQmlJS__SourceLocation(
+    const QSet<QQmlJS::SourceLocation> *self,
+    long long index) {
+  return new QQmlJS::SourceLocation(*std::next(self->cbegin(), index));
+}
+
+//  QSet<QQmlJS::SourceLocation>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QQmlJS__SourceLocation(
+    QSet<QQmlJS::SourceLocation> *self) {
   delete self;
 }

@@ -474,3 +474,45 @@ void ritual_set_21QScxmlCompilerPrivate11ParserState20instructionContainer(
     DocumentModel::InstructionSequence *value) {
   self->instructionContainer = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QScxmlCompilerPrivate::ParserState>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QScxmlCompilerPrivate::ParserState> *ritual_list_make_QScxmlCompilerPrivate__ParserState() {
+  return new QList<QScxmlCompilerPrivate::ParserState>();
+}
+
+//  void QList<QScxmlCompilerPrivate::ParserState>::append(const
+//      QScxmlCompilerPrivate::ParserState &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QScxmlCompilerPrivate__ParserState(
+    QList<QScxmlCompilerPrivate::ParserState> *self,
+    const QScxmlCompilerPrivate::ParserState *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QScxmlCompilerPrivate::ParserState>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QScxmlCompilerPrivate__ParserState(
+    const QList<QScxmlCompilerPrivate::ParserState> *self) {
+  return self->size();
+}
+
+//  const QScxmlCompilerPrivate::ParserState
+//      &QList<QScxmlCompilerPrivate::ParserState>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QScxmlCompilerPrivate::ParserState *ritual_list_at_QScxmlCompilerPrivate__ParserState(
+    const QList<QScxmlCompilerPrivate::ParserState> *self,
+    long long index) {
+  return new QScxmlCompilerPrivate::ParserState(self->at(index));
+}
+
+//  QList<QScxmlCompilerPrivate::ParserState>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QScxmlCompilerPrivate__ParserState(
+    QList<QScxmlCompilerPrivate::ParserState> *self) {
+  delete self;
+}

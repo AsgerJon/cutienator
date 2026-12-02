@@ -20,6 +20,21 @@
     ],
     "ritual_set_11QQmlJSScope29QmlIRCompatibilityBindingData20sourceLocationOffset": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_list_make_QQmlJSScope__QmlIRCompatibilityBindingData": [
+      "address"
+    ],
+    "ritual_list_add_QQmlJSScope__QmlIRCompatibilityBindingData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlJSScope__QmlIRCompatibilityBindingData": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQmlJSScope__QmlIRCompatibilityBindingData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlJSScope__QmlIRCompatibilityBindingData": [
+      "nothing", "address"
     ]
   }
 }

@@ -75,6 +75,12 @@
     ],
     "ritual_set_18qdesigner_internal9DialogGui14m_iconProvider": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN18qdesigner_internal9DialogGui16getOpenFileNamesEP7QWidgetRK7QStringS5_S5_PS3_6QFlagsIN11QFileDialog6OptionEE": [
+      "address", "address", "address", "text", "text", "text", "address", "int"
+    ],
+    "ritual_own_ZN18qdesigner_internal9DialogGui21getOpenImageFileNamesEP7QWidgetRK7QStringS5_S5_PS3_6QFlagsIN11QFileDialog6OptionEE": [
+      "address", "address", "address", "text", "text", "text", "address", "int"
     ]
   }
 }

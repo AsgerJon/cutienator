@@ -21,10 +21,10 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QQuickParticleData
 else:
@@ -51,17 +51,16 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickParticleDataHeap that has a ritual and that
-  Python can call so far, 10 names in all: 'insert', 'insertTimed', 'top',
-  'isEmpty', 'clear', 'contains', 'grow', 'swap', 'bubbleUp', 'bubbleDown'.
-  It can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QQuickParticleDataHeap that Python can read are attributes, 4 in all:
-  'm_size', 'm_end', 'm_tmp', 'm_data'; see the section 'NAMESPACE'.
+  Python can call so far, 11 names in all: 'insert', 'insertTimed', 'top',
+  'isEmpty', 'pop', 'clear', 'contains', 'grow', 'swap', 'bubbleUp',
+  'bubbleDown'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QQuickParticleDataHeap that Python can read are
+  attributes, 4 in all: 'm_size', 'm_end', 'm_tmp', 'm_data'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSet<QQuickParticleData *> QQuickParticleDataHeap::pop()': gives a
-    type Python has no way to take yet.
   - Qt's 'QQuickParticleDataHeap::~QQuickParticleDataHeap()': the destructor:
     Python removes its C++ QQuickParticleDataHeap by it, and has no other use
     for it.
@@ -78,9 +77,6 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQuickParticleDataHeap back gives a copy the ritual
     made for Python, in a new cute QQuickParticleDataHeap.
-  - Each name of Qt's QQuickParticleDataHeap that has no cute function yet,
-    'pop', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -382,6 +378,23 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
     #  int QQuickParticleDataHeap::top()
     return self.uglySide.call('ritual_ZN22QQuickParticleDataHeap3topEv')
 
+  def pop(self) -> QSet[QQuickParticleData]:
+    """
+    Calls Qt's 'QSet<QQuickParticleData *> QQuickParticleDataHeap::pop()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickparticledataheap.html#pop
+
+    Returns
+    -------
+
+    QSet[QQuickParticleData]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QQuickParticleData *> QQuickParticleDataHeap::pop()
+    address = self.uglySide.call('ritual_ZN22QQuickParticleDataHeap3popEv')
+    from . import QQuickParticleData
+    return QSet[QQuickParticleData]._cuteOwning(address)
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QQuickParticleDataHeap::clear()'.
@@ -477,14 +490,3 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN22QQuickParticleDataHeap10bubbleDownEi', idx,
     )
-
-  @staticmethod
-  def pop(*__, **_) -> Never:
-    """
-    Qt's 'QSet<QQuickParticleData *> QQuickParticleDataHeap::pop()': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickParticleDataHeap.pop' has no cute function yet. Qt's "
-        "'QSet<QQuickParticleData *> QQuickParticleDataHeap::pop()': gives "
-        "a type Python has no way to take yet.")

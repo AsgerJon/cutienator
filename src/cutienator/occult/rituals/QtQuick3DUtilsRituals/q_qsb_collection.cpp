@@ -12,23 +12,39 @@
 //  A QQsbCollection that Python can take functions over in. Every QQsbCollection
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef const QQsbCollection::Entry * (*CuteQQsbCollectionCall0)(const void *, const QByteArray *, const QQsbCollection::EntryDesc *, int *);
-typedef bool (*CuteQQsbCollectionCall1)(const void *, const QQsbCollection::Entry *, QQsbCollection::EntryDesc *, int *);
+typedef const QSet<QQsbCollection::Entry> * (*CuteQQsbCollectionCall0)(const void *, int *);
+typedef const QQsbCollection::Entry * (*CuteQQsbCollectionCall1)(const void *, const QByteArray *, const QQsbCollection::EntryDesc *, int *);
+typedef bool (*CuteQQsbCollectionCall2)(const void *, const QQsbCollection::Entry *, QQsbCollection::EntryDesc *, int *);
 class CuteQQsbCollection : public QQsbCollection {
 public:
   using QQsbCollection::QQsbCollection;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN14QQsbCollection8addEntryERK10QByteArrayRKNS_9EntryDescE")) {
+    if (!std::strcmp(key, "_ZNK14QQsbCollection16availableEntriesEv")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN14QQsbCollection12extractEntryENS_5EntryERNS_9EntryDescE")) {
+    if (!std::strcmp(key, "_ZN14QQsbCollection8addEntryERK10QByteArrayRKNS_9EntryDescE")) {
       taken[1] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZN14QQsbCollection12extractEntryENS_5EntryERNS_9EntryDescE")) {
+      taken[2] = call;
+      return true;
+    }
     return false;
+  }
+
+  //  EntryMap QQsbCollection::availableEntries() const
+  QQsbCollection::EntryMap availableEntries() const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQsbCollectionCall0 cuteCall = reinterpret_cast<CuteQQsbCollectionCall0>(taken[0]);
+      const QSet<QQsbCollection::Entry> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QQsbCollection::EntryMap();
   }
 
   //  Entry QQsbCollection::addEntry(const QByteArray &key, const EntryDesc
@@ -36,11 +52,11 @@ public:
   QQsbCollection::Entry addEntry(
       const QByteArray &key,
       const QQsbCollection::EntryDesc &entryDesc) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQQsbCollectionCall0 call = reinterpret_cast<CuteQQsbCollectionCall0>(taken[0]);
-      const QQsbCollection::Entry * given = call(this, &key, &entryDesc, &handled);
-      if (handled && given) return *given;
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQQsbCollectionCall1 cuteCall = reinterpret_cast<CuteQQsbCollectionCall1>(taken[1]);
+      const QQsbCollection::Entry * cuteGiven = cuteCall(this, &key, &entryDesc, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQsbCollection::Entry();
   }
@@ -49,11 +65,11 @@ public:
   bool extractEntry(
       QQsbCollection::Entry entry,
       QQsbCollection::EntryDesc &entryDesc) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQQsbCollectionCall1 call = reinterpret_cast<CuteQQsbCollectionCall1>(taken[1]);
-      bool given = call(this, &entry, &entryDesc, &handled);
-      if (handled) return given;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQQsbCollectionCall2 cuteCall = reinterpret_cast<CuteQQsbCollectionCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &entry, &entryDesc, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return bool();
   }
@@ -150,4 +166,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QQsbCollection__QQsbCollection_EntryMap(
     QQsbCollection::EntryMap *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQsbCollection::QQsbCollection()
+extern "C" Q_DECL_EXPORT
+QQsbCollection *ritual_ZN14QQsbCollectionC1Ev() {
+  return new CuteQQsbCollection();
 }

@@ -21,7 +21,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList
+from ..QtCore import QHash, QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -968,6 +968,19 @@ QList.createKind(
     size='ritual_list_size_QQmlJSRegisterContent',
     at='ritual_list_at_QQmlJSRegisterContent',
     drop='ritual_list_drop_QQmlJSRegisterContent',
+)
+
+
+#  Qt's 'QSet<QQmlJSRegisterContent>': the set of QQmlJSRegisterContent,
+#  which 'QSet[QQmlJSRegisterContent]' gives. It is made here, so that there
+#  is one as soon as there can be a QQmlJSRegisterContent.
+QSet.createKind(
+    QQmlJSRegisterContent, 'value',
+    make='ritual_qset_make_QQmlJSRegisterContent',
+    add='ritual_qset_add_QQmlJSRegisterContent',
+    size='ritual_qset_size_QQmlJSRegisterContent',
+    at='ritual_qset_at_QQmlJSRegisterContent',
+    drop='ritual_qset_drop_QQmlJSRegisterContent',
 )
 
 

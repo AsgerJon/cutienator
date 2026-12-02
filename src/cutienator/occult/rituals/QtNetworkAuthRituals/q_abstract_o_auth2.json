@@ -194,6 +194,7 @@
     "ritual_ZN15QAbstractOAuth26d_funcEv": ["address", "address"],
     "ritual_ZNK15QAbstractOAuth26d_funcEv": ["address", "address"],
     "ritual_take_QAbstractOAuth2": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAbstractOAuth2": ["address"],
     "ritual_own_ZN15QAbstractOAuth24postERK4QUrlRK10QByteArray": [
       "address", "address", "address", "address"
     ],
@@ -209,6 +210,24 @@
     "ritual_own_ZN15QAbstractOAuth214prepareRequestEP15QNetworkRequestRK10QByteArrayS4_": [
       "nothing", "address", "address", "address", "address"
     ],
-    "ritual_drop_QAbstractOAuth2__QSet_QByteArray": ["nothing", "address"]
+    "ritual_drop_QAbstractOAuth2__QSet_QByteArray": ["nothing", "address"],
+    "ritual_own_ZN15QAbstractOAuth222createAuthenticatedUrlERK4QUrlRK4QMapI7QString8QVariantE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN15QAbstractOAuth24headERK4QUrlRK4QMapI7QString8QVariantE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN15QAbstractOAuth23getERK4QUrlRK4QMapI7QString8QVariantE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN15QAbstractOAuth24postERK4QUrlRK4QMapI7QString8QVariantE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN15QAbstractOAuth23putERK4QUrlRK4QMapI7QString8QVariantE": [
+      "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN15QAbstractOAuth214deleteResourceERK4QUrlRK4QMapI7QString8QVariantE": [
+      "address", "address", "address", "address"
+    ]
   }
 }

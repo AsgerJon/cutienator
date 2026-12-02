@@ -64,8 +64,8 @@ class QUtf32BECodec(QUtf32Codec):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QUtf32BECodec'
 
-  #  A C++ QUtf32BECodec Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QUtf32BECodec Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QUtf32BECodec'
 
@@ -114,7 +114,10 @@ class QUtf32BECodec(QUtf32Codec):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QUtf32BECodec::aliases() const
-    address = self.uglySide.call('ritual_ZNK13QUtf32BECodec7aliasesEv')
+    ritual = 'ritual_ZNK13QUtf32BECodec7aliasesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK13QUtf32BECodec7aliasesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 

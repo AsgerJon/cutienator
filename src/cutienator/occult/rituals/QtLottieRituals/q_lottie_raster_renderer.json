@@ -126,6 +126,18 @@
     ],
     "ritual_set_21QLottieRasterRenderer22m_inverseFillTransform": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN21QLottieRasterRenderer6renderERK21QLottiePrecomposition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN21QLottieRasterRenderer6renderERK17QLottieSolidLayer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN21QLottieRasterRenderer6renderERK16QLottieTextLayer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN21QLottieRasterRenderer6renderERK12QLottieRound": [
+      "nothing", "address", "address"
     ]
   }
 }

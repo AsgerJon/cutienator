@@ -19,11 +19,19 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
-from . import QDBusLockerBase
+from . import ThreadAction, QDBusLockerBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+  from . import QDBusConnectionPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QDBusConnectionPrivate = WAIT['QDBusConnectionPrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,20 +53,16 @@ class QDBusWriteLocker(QDBusLockerBase):
   What exists
   -----------
 
-  No function of Qt's QDBusWriteLocker yet. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QDBusWriteLocker that Python
-  can read are attributes, 1 in all: 'self'; see the section 'NAMESPACE'.
+  No function of Qt's QDBusWriteLocker yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QDBusWriteLocker that Python
+  can read are attributes, 2 in all: 'self', 'action'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDBusWriteLocker::QDBusWriteLocker(ThreadAction a,
-    QDBusConnectionPrivate *s)': names the enum 'ThreadAction', whose class
-    cannot be named here.
   - Qt's 'QDBusWriteLocker::~QDBusWriteLocker()': the destructor: Python
     removes its C++ QDBusWriteLocker by it, and has no other use for it.
-  - Qt's 'reads the data member ThreadAction QDBusWriteLocker::action': gives
-    the enum 'ThreadAction', whose class cannot be named here.
 
   What to expect
   --------------
@@ -102,6 +106,7 @@ class QDBusWriteLocker(QDBusLockerBase):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   self = Field()
+  action = Field()
 
   #  Virtual Variables
 
@@ -118,6 +123,16 @@ class QDBusWriteLocker(QDBusLockerBase):
     address = self.uglySide.call('ritual_get_16QDBusWriteLocker4self')
     from . import QDBusConnectionPrivate
     return QDBusConnectionPrivate._cuteAt(address)
+
+  @action.GET
+  def _getAction(self) -> ThreadAction:
+    """
+    Reads Qt's data member 'ThreadAction QDBusWriteLocker::action'.
+    """
+    #  reads the data member ThreadAction QDBusWriteLocker::action
+    return ThreadAction(self.uglySide.call(
+        'ritual_get_16QDBusWriteLocker6action',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,6 +152,17 @@ class QDBusWriteLocker(QDBusLockerBase):
     self.uglySide.call(
         'ritual_set_16QDBusWriteLocker4self', self._addressOf(value),
     )
+
+  @action.SET
+  def _setAction(self, value: ThreadAction) -> None:
+    """
+    Writes Qt's data member 'ThreadAction QDBusWriteLocker::action'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, ThreadAction):
+      raise TypeException('action', value, ThreadAction)
+    #  writes the data member ThreadAction QDBusWriteLocker::action
+    self.uglySide.call('ritual_set_16QDBusWriteLocker6action', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,6 +187,39 @@ class QDBusWriteLocker(QDBusLockerBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(ThreadAction, QDBusConnectionPrivate)
+  @overload(ThreadAction, NoneType)
+  def __init__(
+      self,
+      a: ThreadAction,
+      s: Optional[QDBusConnectionPrivate],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDBusWriteLocker::QDBusWriteLocker(ThreadAction a,
+    QDBusConnectionPrivate *s)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbuswritelocker.html#QDBusWriteLocker
+
+    Parameters
+    ----------
+
+    a : ThreadAction
+      Passed on as its number.
+
+    s : Optional[QDBusConnectionPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QDBusWriteLocker::QDBusWriteLocker(ThreadAction a,
+    #      QDBusConnectionPrivate *s)
+    self._noteCreation(QDBusWriteLocker, lambda: Rituals.call(
+        'ritual_ZN16QDBusWriteLockerC1E12ThreadActionP22QDBusConnectionPriv'
+        'ate',
+        a.value, self._addressOf(s),
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusWriteLocker) -> None:

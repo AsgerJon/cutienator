@@ -108,6 +108,7 @@
       "address", "address", "text"
     ],
     "ritual_take_QGeoFileTileCache": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGeoFileTileCache": ["address"],
     "ritual_own_ZN17QGeoFileTileCache15setMaxDiskUsageEi": [
       "nothing", "address", "int"
     ],

@@ -55,6 +55,7 @@
     "ritual_take_Qt3DRender_QSceneImporter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_QSceneImporter": ["address"],
     "ritual_get_10Qt3DRender14QSceneImporter8m_status": ["int", "address"],
     "ritual_set_10Qt3DRender14QSceneImporter8m_status": [
       "nothing", "address", "int"
@@ -75,6 +76,7 @@
     "ritual_list_at_Qt3DRender__QSceneImporter_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_Qt3DRender__QSceneImporter_ptr": ["nothing", "address"]
+    "ritual_list_drop_Qt3DRender__QSceneImporter_ptr": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender14QSceneImporterC1Ev": ["address"]
   }
 }

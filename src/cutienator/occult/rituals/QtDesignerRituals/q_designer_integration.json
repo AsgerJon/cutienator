@@ -79,6 +79,7 @@
     "ritual_take_QDesignerIntegration": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDesignerIntegration": ["address"],
     "ritual_own_ZNK20QDesignerIntegration12headerSuffixEv": [
       "text", "address"
     ],

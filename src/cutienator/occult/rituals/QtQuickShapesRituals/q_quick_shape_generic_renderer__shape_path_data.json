@@ -119,6 +119,19 @@
     ],
     "ritual_set_26QQuickShapeGenericRenderer13ShapePathData13pendingStroke": [
       "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQuickShapeGenericRenderer__ShapePathData": ["address"],
+    "ritual_list_add_QQuickShapeGenericRenderer__ShapePathData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickShapeGenericRenderer__ShapePathData": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuickShapeGenericRenderer__ShapePathData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickShapeGenericRenderer__ShapePathData": [
+      "nothing", "address"
     ]
   }
 }

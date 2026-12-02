@@ -288,6 +288,7 @@
     "ritual_take_QQuick3DDefaultMaterial": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DDefaultMaterial": ["address"],
     "ritual_own_ZN23QQuick3DDefaultMaterial17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],

@@ -396,6 +396,7 @@
     ],
     "ritual_take_QQuickWebEngineSettings": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickWebEngineSettings": ["address"]
   }
 }

@@ -65,6 +65,7 @@
     "ritual_ZN13QQuickSideBar6d_funcEv": ["address", "address"],
     "ritual_ZNK13QQuickSideBar6d_funcEv": ["address", "address"],
     "ritual_take_QQuickSideBar": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickSideBar": ["address"],
     "ritual_own_ZN13QQuickSideBar17componentCompleteEv": [
       "nothing", "address"
     ],

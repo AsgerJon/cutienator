@@ -108,6 +108,7 @@
     "ritual_take_QPlaceManagerEngine": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlaceManagerEngine": ["address"],
     "ritual_own_ZN19QPlaceManagerEngine15getPlaceDetailsERK7QString": [
       "address", "address", "text"
     ],
@@ -152,6 +153,16 @@
     ],
     "ritual_get_19QPlaceManagerEngine5d_ptr": ["address", "address"],
     "ritual_set_19QPlaceManagerEngine5d_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK19QPlaceManagerEngine16childCategoryIdsERK7QString": [
+      "address", "address", "text"
+    ],
+    "ritual_own_ZNK19QPlaceManagerEngine15childCategoriesERK7QString": [
+      "address", "address", "text"
+    ],
+    "ritual_own_ZNK19QPlaceManagerEngine7localesEv": ["address", "address"],
+    "ritual_own_ZN19QPlaceManagerEngine10setLocalesERK5QListI7QLocaleE": [
       "nothing", "address", "address"
     ]
   }

@@ -35,6 +35,7 @@
     "ritual_take_QCategory3DAxisPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QCategory3DAxisPrivate": ["address"],
     "ritual_own_ZN22QCategory3DAxisPrivate9allowZeroEv": ["bool", "address"],
     "ritual_own_ZN22QCategory3DAxisPrivate14allowNegativesEv": [
       "bool", "address"

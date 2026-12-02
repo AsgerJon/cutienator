@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 __all__ = (
     'QList',
     'QStringList',
+    'QSet',
     'QMap',
     'QHash',
     'CalculateGrowingBlockSizeResult',
@@ -505,6 +506,20 @@ __all__ = (
     'QVariantMap',
     'QTranslatorList',
     'QFileInfoList',
+    'AceLeadingDot',
+    'AceOperation',
+    'DataEndianness',
+    'FilterMountInfo',
+    'QCborKnownTags',
+    'QCborSimpleType',
+    'QRandomGeneratorControl',
+    'QtMsgType',
+    'QtPluginMetaDataKeys',
+    'QtPrivate_6_12_0',
+    'RNGType',
+    'StrayCharacterMode',
+    'X86CpuArchitectures',
+    'X86CpuFeatures',
     'QHashPrivate',
     'QHooks',
     'QJsonPrivate',
@@ -542,6 +557,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ._q_list import QList
   from ._q_string_list import QStringList
+  from ._q_set import QSet
   from ._q_map import QMap
   from ._q_hash import QHash
   from ._calculate_growing_block_size_result import CalculateGrowingBlockSizeResult
@@ -1029,6 +1045,20 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_variant import QVariantMap
   from ._q_translator import QTranslatorList
   from ._q_file_info import QFileInfoList
+  from ._top_enums import AceLeadingDot
+  from ._top_enums import AceOperation
+  from ._top_enums import DataEndianness
+  from ._top_enums import FilterMountInfo
+  from ._top_enums import QCborKnownTags
+  from ._top_enums import QCborSimpleType
+  from ._top_enums import QRandomGeneratorControl
+  from ._top_enums import QtMsgType
+  from ._top_enums import QtPluginMetaDataKeys
+  from ._top_enums import QtPrivate_6_12_0
+  from ._top_enums import RNGType
+  from ._top_enums import StrayCharacterMode
+  from ._top_enums import X86CpuArchitectures
+  from ._top_enums import X86CpuFeatures
   from . import QHashPrivate
   from . import QHooks
   from . import QJsonPrivate
@@ -1065,6 +1095,7 @@ else:
   __class_files__ = {
       'QList': '_q_list',
       'QStringList': '_q_string_list',
+      'QSet': '_q_set',
       'QMap': '_q_map',
       'QHash': '_q_hash',
       'CalculateGrowingBlockSizeResult': '_calculate_growing_block_size_result',
@@ -1552,6 +1583,20 @@ else:
       'QVariantMap': '_q_variant',
       'QTranslatorList': '_q_translator',
       'QFileInfoList': '_q_file_info',
+      'AceLeadingDot': '_top_enums',
+      'AceOperation': '_top_enums',
+      'DataEndianness': '_top_enums',
+      'FilterMountInfo': '_top_enums',
+      'QCborKnownTags': '_top_enums',
+      'QCborSimpleType': '_top_enums',
+      'QRandomGeneratorControl': '_top_enums',
+      'QtMsgType': '_top_enums',
+      'QtPluginMetaDataKeys': '_top_enums',
+      'QtPrivate_6_12_0': '_top_enums',
+      'RNGType': '_top_enums',
+      'StrayCharacterMode': '_top_enums',
+      'X86CpuArchitectures': '_top_enums',
+      'X86CpuFeatures': '_top_enums',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QHashPrivate', 'QHooks', 'QJsonPrivate', 'QLocalTime', 'QOhosAppContext', 'QRangeModelDetails', 'QTest', 'QUnicodeTables', 'QUnicodeTools', 'Qt', 'QtCbor', 'QtFuture', 'QtGlobalStatic', 'QtIpcCommon', 'QtMetaContainerPrivate', 'QtMetaTypePrivate', 'QtMocConstants', 'QtMocHelpers', 'QtOrderingPrivate', 'QtParseCommon', 'QtParseQtTemporalFormat', 'QtParseTemporal', 'QtParseTimeZone', 'QtPrivate', 'QtSharedPointer', 'QtTemporalPattern', 'QtUniqueHandleTraits', 'q20', 'q23', 'qxp',)
@@ -1560,7 +1605,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtCore import QFileInfoList'. Python calls
+    as by 'from cutienator.QtCore import X86CpuFeatures'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

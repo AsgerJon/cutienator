@@ -33,6 +33,7 @@
     ],
     "ritual_take_QQmlEngineDebugService": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQmlEngineDebugService": ["address"]
   }
 }

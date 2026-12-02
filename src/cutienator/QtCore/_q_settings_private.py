@@ -48,14 +48,14 @@ class QSettingsPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QSettingsPrivate that has a ritual and that Python
-  can call so far, 20 names in all: 'q_func', 'remove', 'set', 'get',
+  can call so far, 21 names in all: 'q_func', 'remove', 'set', 'get',
   'children', 'clear', 'sync', 'flush', 'isWritable', 'fileName',
   'beginGroupOrArray', 'setStatus', 'requestUpdate', 'update',
-  'variantListToStringList', 'stringListToVariantList', 'variantToString',
-  'stringToVariant', 'iniUnescapedKey', 'splitArgs'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
-  The data members of Qt's QSettingsPrivate that Python can read are
-  attributes, 9 in all: 'format', 'scope', 'organizationName',
+  'processChild', 'variantListToStringList', 'stringListToVariantList',
+  'variantToString', 'stringToVariant', 'iniUnescapedKey', 'splitArgs'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QSettingsPrivate that Python can
+  read are attributes, 9 in all: 'format', 'scope', 'organizationName',
   'applicationName', 'groupPrefix', 'fallbacks', 'pendingChanges',
   'atomicSyncOnly', 'status'; see the section 'NAMESPACE'.
 
@@ -66,9 +66,6 @@ class QSettingsPrivate(QObjectPrivate):
     what 'QSettings *QSettingsPrivate::q_func()' takes.
   - Qt's 'QSettingsPrivate::~QSettingsPrivate()': the destructor: Python
     never removes a C++ QSettingsPrivate.
-  - Qt's 'void QSettingsPrivate::processChild(QStringView key, ChildSpec
-    spec, QStringList &result)': names 'QStringList', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -76,9 +73,8 @@ class QSettingsPrivate(QObjectPrivate):
   11 of the 34 functions Qt declares: 4 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 3 leans on
   'QSettingsPrivate; 2 the class is abstract, so C++ cannot make one, and the
-  C++ class of ours does not fill in every function it leaves open; 2 cannot
-  be called and cannot be called through the meta-object and cannot be
-  copied.
+  Cute++ class does not fill in every function it leaves open; 2 cannot be
+  called and cannot be called through the meta-object and cannot be copied.
 
   What to expect
   --------------
@@ -94,8 +90,8 @@ class QSettingsPrivate(QObjectPrivate):
   - Each name of Qt's QSettingsPrivate that has no cute function yet,
     '__init__', 'actualKey', 'create', 'iniEscapedKey', 'iniEscapedString',
     'iniEscapedStringList', 'iniUnescapedStringList', 'normalizedKey',
-    'processChild', 'value', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'value', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QSettingsPrivate, each a class in here as in
@@ -114,6 +110,47 @@ class QSettingsPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(str, ChildSpec, QStringList)
+  def processChild(
+      key: str,
+      spec: ChildSpec,
+      result: QStringList,
+  ) -> QStringList:
+    """
+    Calls Qt's 'void QSettingsPrivate::processChild(QStringView key,
+    ChildSpec spec, QStringList &result)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsettingsprivate.html#processChild
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    spec : ChildSpec
+      Passed on as its number.
+
+    result : QStringList
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QStringList
+      What Qt left in 'result', in that order.
+    """
+    #  void QSettingsPrivate::processChild(QStringView key, ChildSpec spec,
+    #      QStringList &result)
+    Rituals.call(
+        'ritual_ZN16QSettingsPrivate12processChildE11QStringViewNS_9ChildSp'
+        'ecER5QListI7QStringE',
+        key, spec.value, CuteMixin._valueOf(result),
+    )
+    return result
 
   @staticmethod
   @overload(QList[QVariant])
@@ -316,7 +353,7 @@ class QSettingsPrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSettingsPrivate'
 
-  #  A C++ QSettingsPrivate Python makes is of a C++ class of ours, in which
+  #  A C++ QSettingsPrivate Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSettingsPrivate'
@@ -329,10 +366,6 @@ class QSettingsPrivate(QObjectPrivate):
       'get': (
           'std::optional<QVariant> QSettingsPrivate::get(const QString &) '
           'const',
-      ),
-      'children': (
-          'QStringList QSettingsPrivate::children(const QString &, '
-          'ChildSpec) const',
       ),
   }
 
@@ -354,6 +387,14 @@ class QSettingsPrivate(QObjectPrivate):
            (
                ('address', 'text', ''),
                ('address', 'value', 'QtCore:QVariant'),
+           )),
+      ),
+      'children': (
+          ('_ZNK16QSettingsPrivate8childrenERK7QStringNS_9ChildSpecE',
+           ('address', 'list', 'QList|text'),
+           (
+               ('address', 'text', ''),
+               ('int', 'enum', 'QtCore:QSettingsPrivate.ChildSpec'),
            )),
       ),
       'clear': (
@@ -527,10 +568,13 @@ class QSettingsPrivate(QObjectPrivate):
     return QVariant._cuteOwning(address)
 
   @overload(str, ChildSpec)
+  @abstract
   def children(self, prefix: str, spec: ChildSpec) -> QStringList:
     """
-    Calls Qt's 'QStringList QSettingsPrivate::children(const QString &prefix,
-    ChildSpec spec) const'.
+    Qt's 'QStringList QSettingsPrivate::children(const QString &prefix,
+    ChildSpec spec) const', an abstract method: a class built on
+    QSettingsPrivate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qsettingsprivate.html#children
 
@@ -549,13 +593,6 @@ class QSettingsPrivate(QObjectPrivate):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QSettingsPrivate::children(const QString &prefix,
-    #      ChildSpec spec) const
-    address = self.uglySide.call(
-        'ritual_ZNK16QSettingsPrivate8childrenERK7QStringNS_9ChildSpecE',
-        prefix, spec.value,
-    )
-    return QStringList._cuteOwning(address)
 
   @abstract
   def isWritable(self) -> bool:
@@ -732,23 +769,22 @@ class QSettingsPrivate(QObjectPrivate):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QSettingsPrivate::QSettingsPrivate(QSettings::Format format)':
-      the class is abstract, so C++ cannot make one, and the C++ class of
-      ours does not fill in every function it leaves open.
+      the class is abstract, so C++ cannot make one, and the Cute++ class
+      does not fill in every function it leaves open.
     - Qt's 'QSettingsPrivate::QSettingsPrivate(QSettings::Format format,
       QSettings::Scope scope, const QString &organization, const QString
       &application)': the class is abstract, so C++ cannot make one, and the
-      C++ class of ours does not fill in every function it leaves open.
+      Cute++ class does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QSettingsPrivate.__init__' has no cute function yet. Qt's "
         "'QSettingsPrivate::QSettingsPrivate(QSettings::Format format)': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open. Qt's "
+        "the class is abstract, so C++ cannot make one, and the Cute++ "
+        "class does not fill in every function it leaves open. Qt's "
         "'QSettingsPrivate::QSettingsPrivate(QSettings::Format format, "
         "QSettings::Scope scope, const QString &organization, const QString "
         "&application)': the class is abstract, so C++ cannot make one, and "
-        "the C++ class of ours does not fill in every function it leaves "
-        "open.")
+        "the Cute++ class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1033,19 +1069,6 @@ class QSettingsPrivate(QObjectPrivate):
         "Qt's library has no name for it, and its code in Qt's source does "
         "not compile apart from its file: no matching function for call to "
         "'write'.")
-
-  @staticmethod
-  def processChild(*__, **_) -> Never:
-    """
-    Qt's 'void QSettingsPrivate::processChild(QStringView key, ChildSpec
-    spec, QStringList &result)': names 'QStringList', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSettingsPrivate.processChild' has no cute function yet. Qt's "
-        "'void QSettingsPrivate::processChild(QStringView key, ChildSpec "
-        "spec, QStringList &result)': names 'QStringList', which has no "
-        "cute class yet.")
 
   @staticmethod
   def value(*__, **_) -> Never:

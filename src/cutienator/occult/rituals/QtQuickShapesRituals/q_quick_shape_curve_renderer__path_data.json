@@ -119,6 +119,19 @@
     ],
     "ritual_set_24QQuickShapeCurveRenderer8PathData23fillTextureProviderItem": [
       "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQuickShapeCurveRenderer__PathData": ["address"],
+    "ritual_list_add_QQuickShapeCurveRenderer__PathData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickShapeCurveRenderer__PathData": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuickShapeCurveRenderer__PathData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickShapeCurveRenderer__PathData": [
+      "nothing", "address"
     ]
   }
 }

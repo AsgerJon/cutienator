@@ -45,6 +45,7 @@
     "ritual_take_Qt3DInput_QInputAspect": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DInput_QInputAspect": ["address"],
     "ritual_own_ZN9Qt3DInput12QInputAspect12onRegisteredEv": [
       "nothing", "address"
     ],

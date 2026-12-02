@@ -92,10 +92,10 @@ class QAbstractSocketEngine(QObject):
   ------------------
 
   11 of the 75 functions Qt declares: 4 forbidden; 2 not a gap; 2 the class
-  is abstract, so C++ cannot make one, and the C++ class of ours does not
-  fill in every function it leaves open; 2 Qt's library has no name for it,
-  and its code in Qt's source does not compile apart from its file; 1 leans
-  on 'QAbstractSocketEngine.
+  is abstract, so C++ cannot make one, and the Cute++ class does not fill in
+  every function it leaves open; 2 Qt's library has no name for it, and its
+  code in Qt's source does not compile apart from its file; 1 leans on
+  'QAbstractSocketEngine.
 
   What to expect
   --------------
@@ -1087,21 +1087,21 @@ class QAbstractSocketEngine(QObject):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QAbstractSocketEngine::QAbstractSocketEngine(QObject *parent)':
-      the class is abstract, so C++ cannot make one, and the C++ class of
-      ours does not fill in every function it leaves open.
+      the class is abstract, so C++ cannot make one, and the Cute++ class
+      does not fill in every function it leaves open.
     - Qt's 'QAbstractSocketEngine::QAbstractSocketEngine(
       QAbstractSocketEnginePrivate &dd, QObject *parent)': the class is
-      abstract, so C++ cannot make one, and the C++ class of ours does not
-      fill in every function it leaves open.
+      abstract, so C++ cannot make one, and the Cute++ class does not fill in
+      every function it leaves open.
     """
     raise NotImplementedError(
         "'QAbstractSocketEngine.__init__' has no cute function yet. Qt's "
         "'QAbstractSocketEngine::QAbstractSocketEngine(QObject *parent)': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open. Qt's "
+        "the class is abstract, so C++ cannot make one, and the Cute++ "
+        "class does not fill in every function it leaves open. Qt's "
         "'QAbstractSocketEngine::QAbstractSocketEngine(QAbstractSocketEngine"
         "Private &dd, QObject *parent)': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
+        "cannot make one, and the Cute++ class does not fill in every "
         "function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

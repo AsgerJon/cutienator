@@ -61,6 +61,7 @@
     "ritual_take_QScxmlEventConnection": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QScxmlEventConnection": ["address"],
     "ritual_own_ZN21QScxmlEventConnection10classBeginEv": [
       "nothing", "address"
     ],

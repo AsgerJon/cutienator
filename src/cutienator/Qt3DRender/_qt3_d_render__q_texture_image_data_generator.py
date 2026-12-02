@@ -52,8 +52,8 @@ class QTextureImageDataGenerator(Qt3DCore.QAbstractFunctor):
   ------------------
 
   1 of the 4 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -83,9 +83,9 @@ class QTextureImageDataGenerator(Qt3DCore.QAbstractFunctor):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QTextureImageDataGenerator'
 
-  #  A C++ Qt3DRender::QTextureImageDataGenerator Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ Qt3DRender::QTextureImageDataGenerator Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_QTextureImageDataGenerator'
 
   #  Fallback Variables
@@ -153,15 +153,15 @@ class QTextureImageDataGenerator(Qt3DCore.QAbstractFunctor):
     """
     Qt's
     'Qt3DRender::QTextureImageDataGenerator::QTextureImageDataGenerator()':
-    the class is abstract, so C++ cannot make one, and the C++ class of ours
-    does not fill in every function it leaves open.
+    the class is abstract, so C++ cannot make one, and the Cute++ class does
+    not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'Qt3DRender.QTextureImageDataGenerator.__init__' has no cute "
         "function yet. Qt's "
         "'Qt3DRender::QTextureImageDataGenerator::QTextureImageDataGenerator"
-        "()': the class is abstract, so C++ cannot make one, and the C++ "
-        "class of ours does not fill in every function it leaves open.")
+        "()': the class is abstract, so C++ cannot make one, and the Cute++ "
+        "class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

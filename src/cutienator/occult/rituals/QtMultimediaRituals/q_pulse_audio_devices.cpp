@@ -27,6 +27,19 @@
 #include <QtMultimedia/private/qpulseaudiosource_p.h>
 #include <QtMultimedia/private/qpulseaudiosink_p.h>
 #include <QtMultimedia/private/qpulseaudio_contextmanager_p.h>
+#include <QtMultimedia/private/qpulseaudio_contextmanager_p.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qtimer.h>
+#include <QtCore/private/qflatmap_p.h>
+#include <QtGui/qguiapplication.h>
+#include <QtGui/qicon.h>
+#include <QtMultimedia/qaudiodevice.h>
+#include <QtMultimedia/private/qaudiodevice_p.h>
+#include <QtMultimedia/private/qpulsehelpers_p.h>
+#include <QtMultimedia/private/qpulseaudiodevice_p.h>
+#include <sys/types.h>
+#include <unistd.h>
+#include <mutex> // for lock_guard
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -71,7 +84,30 @@ inline QList<QAudioDevice> QPulseAudioDevices::findAudioOutputs() const
 {
     return pulseEngine->availableDevices(QAudioDevice::Output);
 }
+
+//  from ../qtmultimedia/src/multimedia/pulseaudio/qpulseaudio_contextmanager.cpp, line 578, as _ZNK25QPulseAudioContextManager16availableDevicesEN12QAudioDevice4ModeE
+inline QList<QAudioDevice> QPulseAudioContextManager::availableDevices(QAudioDevice::Mode mode) const
+{
+    if (mode == QAudioDevice::Output) {
+        QReadLocker locker(&m_sinkLock);
+        return m_sinks.values();
+    }
+
+    if (mode == QAudioDevice::Input) {
+        QReadLocker locker(&m_sourceLock);
+        return m_sources.values();
+    }
+
+    return {};
+}
 //  -----------------------------------------------------------------------
+
+//  Only a class built on QPulseAudioDevices may call these functions of it.
+//  This one is, and makes them free for the rituals to call.
+struct OwnQPulseAudioDevices : QPulseAudioDevices {
+  using QPulseAudioDevices::findAudioInputs;
+  using QPulseAudioDevices::findAudioOutputs;
+};
 
 //  A QPulseAudioDevices that Python can take functions over in. Every QPulseAudioDevices
 //  Python makes is one. Each function below asks the Python
@@ -80,31 +116,33 @@ typedef void * (*CuteQPulseAudioDevicesCall0)(const void *, const QAudioDevice *
 typedef void * (*CuteQPulseAudioDevicesCall1)(const void *, const QAudioDevice *, const QAudioFormat *, QObject *, int *);
 typedef const QLatin1String * (*CuteQPulseAudioDevicesCall2)(const void *, int *);
 typedef bool (*CuteQPulseAudioDevicesCall3)(const void *, int *);
+typedef const QList<QAudioDevice> * (*CuteQPulseAudioDevicesCall4)(const void *, int *);
+typedef const QList<QAudioDevice> * (*CuteQPulseAudioDevicesCall5)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPulseAudioDevicesCall4)(const void *, QEvent *, int *);
+typedef bool (*CuteQPulseAudioDevicesCall6)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPulseAudioDevicesCall5)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQPulseAudioDevicesCall7)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPulseAudioDevicesCall6)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQPulseAudioDevicesCall8)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPulseAudioDevicesCall7)(const void *, QChildEvent *, int *);
+typedef void (*CuteQPulseAudioDevicesCall9)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPulseAudioDevicesCall8)(const void *, QEvent *, int *);
+typedef void (*CuteQPulseAudioDevicesCall10)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPulseAudioDevicesCall9)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQPulseAudioDevicesCall11)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPulseAudioDevicesCall10)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQPulseAudioDevicesCall12)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQPulseAudioDevices : public QPulseAudioDevices {
 public:
   using QPulseAudioDevices::QPulseAudioDevices;
-  void *taken[11] = {};
+  void *taken[13] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN21QPlatformAudioDevices17createAudioSourceERK12QAudioDeviceRK12QAudioFormatP7QObject")) {
@@ -123,45 +161,53 @@ public:
       taken[3] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZNK21QPlatformAudioDevices15findAudioInputsEv")) {
       taken[4] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZNK21QPlatformAudioDevices16findAudioOutputsEv")) {
       taken[5] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[10] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[11] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -175,10 +221,10 @@ public:
       const QAudioFormat &a1,
       QObject *parent) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPulseAudioDevicesCall0 call = reinterpret_cast<CuteQPulseAudioDevicesCall0>(taken[0]);
-      void * given = call(this, &a0, &a1, parent, &handled);
-      if (handled) return static_cast<QPlatformAudioSource *>(given);
+      int cuteHandled = 0;
+      CuteQPulseAudioDevicesCall0 cuteCall = reinterpret_cast<CuteQPulseAudioDevicesCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &a0, &a1, parent, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformAudioSource *>(cuteGiven);
     }
     return QPulseAudioDevices::createAudioSource(a0, a1, parent);
   }
@@ -190,10 +236,10 @@ public:
       const QAudioFormat &a1,
       QObject *parent) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPulseAudioDevicesCall1 call = reinterpret_cast<CuteQPulseAudioDevicesCall1>(taken[1]);
-      void * given = call(this, &a0, &a1, parent, &handled);
-      if (handled) return static_cast<QPlatformAudioSink *>(given);
+      int cuteHandled = 0;
+      CuteQPulseAudioDevicesCall1 cuteCall = reinterpret_cast<CuteQPulseAudioDevicesCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &a0, &a1, parent, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformAudioSink *>(cuteGiven);
     }
     return QPulseAudioDevices::createAudioSink(a0, a1, parent);
   }
@@ -201,10 +247,10 @@ public:
   //  QLatin1String QPulseAudioDevices::backendName() const
   QLatin1String backendName() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPulseAudioDevicesCall2 call = reinterpret_cast<CuteQPulseAudioDevicesCall2>(taken[2]);
-      const QLatin1String * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQPulseAudioDevicesCall2 cuteCall = reinterpret_cast<CuteQPulseAudioDevicesCall2>(taken[2]);
+      const QLatin1String * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPulseAudioDevices::backendName();
   }
@@ -212,22 +258,44 @@ public:
   //  bool QPulseAudioDevices::hasCallbackApi() const
   bool hasCallbackApi() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPulseAudioDevicesCall3 call = reinterpret_cast<CuteQPulseAudioDevicesCall3>(taken[3]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPulseAudioDevicesCall3 cuteCall = reinterpret_cast<CuteQPulseAudioDevicesCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPulseAudioDevices::hasCallbackApi();
+  }
+
+  //  QList<QAudioDevice> QPulseAudioDevices::findAudioInputs() const
+  QList<QAudioDevice> findAudioInputs() const override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQPulseAudioDevicesCall4 cuteCall = reinterpret_cast<CuteQPulseAudioDevicesCall4>(taken[4]);
+      const QList<QAudioDevice> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPulseAudioDevices::findAudioInputs();
+  }
+
+  //  QList<QAudioDevice> QPulseAudioDevices::findAudioOutputs() const
+  QList<QAudioDevice> findAudioOutputs() const override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQPulseAudioDevicesCall5 cuteCall = reinterpret_cast<CuteQPulseAudioDevicesCall5>(taken[5]);
+      const QList<QAudioDevice> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPulseAudioDevices::findAudioOutputs();
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQPulseAudioDevicesCall4 call = reinterpret_cast<CuteQPulseAudioDevicesCall4>(taken[4]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQPulseAudioDevicesCall6 cuteCall = reinterpret_cast<CuteQPulseAudioDevicesCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -236,11 +304,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQPulseAudioDevicesCall5 call = reinterpret_cast<CuteQPulseAudioDevicesCall5>(taken[5]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQPulseAudioDevicesCall7 cuteCall = reinterpret_cast<CuteQPulseAudioDevicesCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -249,11 +317,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQPulseAudioDevicesCall6 call = reinterpret_cast<CuteQPulseAudioDevicesCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQPulseAudioDevicesCall8 cuteCall = reinterpret_cast<CuteQPulseAudioDevicesCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -262,11 +330,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQPulseAudioDevicesCall7 call = reinterpret_cast<CuteQPulseAudioDevicesCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQPulseAudioDevicesCall9 cuteCall = reinterpret_cast<CuteQPulseAudioDevicesCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -275,11 +343,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQPulseAudioDevicesCall8 call = reinterpret_cast<CuteQPulseAudioDevicesCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQPulseAudioDevicesCall10 cuteCall = reinterpret_cast<CuteQPulseAudioDevicesCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -288,11 +356,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQPulseAudioDevicesCall9 call = reinterpret_cast<CuteQPulseAudioDevicesCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQPulseAudioDevicesCall11 cuteCall = reinterpret_cast<CuteQPulseAudioDevicesCall11>(taken[11]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -301,15 +369,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQPulseAudioDevicesCall10 call = reinterpret_cast<CuteQPulseAudioDevicesCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQPulseAudioDevicesCall12 cuteCall = reinterpret_cast<CuteQPulseAudioDevicesCall12>(taken[12]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QPulseAudioDevices::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QPulseAudioDevices::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  QPulseAudioDevices::~QPulseAudioDevices()
@@ -378,6 +489,13 @@ bool ritual_take_QPulseAudioDevices(
   return static_cast<CuteQPulseAudioDevices *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QPulseAudioDevices, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QPulseAudioDevices() {
+  return &QPulseAudioDevices::staticMetaObject;
+}
+
 //  QLatin1String QPulseAudioDevices::backendName() const
 extern "C" Q_DECL_EXPORT
 QLatin1String *ritual_own_ZNK18QPulseAudioDevices11backendNameEv(
@@ -420,3 +538,27 @@ void ritual_set_18QPulseAudioDevices11pulseEngine(
 
 #endif  // QT_CONFIG(pulseaudio)
 #endif  // QT_CONFIG(pulseaudio) && __has_include(<pulse/pulseaudio.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(pulseaudio)
+
+//  QList<QAudioDevice> QPulseAudioDevices::findAudioInputs() const
+extern "C" Q_DECL_EXPORT
+QList<QAudioDevice> *ritual_own_ZNK18QPulseAudioDevices15findAudioInputsEv(
+    const QPulseAudioDevices *self) {
+  return new QList<QAudioDevice>(
+      static_cast<const OwnQPulseAudioDevices *>(self)->OwnQPulseAudioDevices::findAudioInputs());
+}
+
+//  QList<QAudioDevice> QPulseAudioDevices::findAudioOutputs() const
+extern "C" Q_DECL_EXPORT
+QList<QAudioDevice> *ritual_own_ZNK18QPulseAudioDevices16findAudioOutputsEv(
+    const QPulseAudioDevices *self) {
+  return new QList<QAudioDevice>(
+      static_cast<const OwnQPulseAudioDevices *>(self)->OwnQPulseAudioDevices::findAudioOutputs());
+}
+
+#endif  // QT_CONFIG(pulseaudio)

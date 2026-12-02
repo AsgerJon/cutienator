@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import QCborValue, QCborValueConstRef
+from . import QCborSimpleType, QCborValue, QCborValueConstRef
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -58,15 +58,16 @@ class QCborValueRef(QCborValueConstRef):
   -----------
 
   Every function of Qt's QCborValueRef that has a ritual and that Python can
-  call so far, 41 names in all: '__getitem__', 'type', 'isInteger',
+  call so far, 42 names in all: '__getitem__', 'type', 'isInteger',
   'isByteArray', 'isString', 'isArray', 'isMap', 'isTag', 'isFalse',
   'isTrue', 'isBool', 'isNull', 'isUndefined', 'isDouble', 'isDateTime',
   'isUrl', 'isRegularExpression', 'isUuid', 'isInvalid', 'isContainer',
-  'isSimpleType', 'taggedValue', 'toInteger', 'toBool', 'toDouble',
-  'toByteArray', 'toString', 'toDateTime', 'toUrl', 'toRegularExpression',
-  'toUuid', 'toArray', 'toMap', 'compare', 'toVariant', 'toJsonValue',
-  'toCbor', 'toDiagnosticNotation', 'concrete', 'concreteType', 'assign'. It
-  can be made from Python, in 3 ways; see '__init__'.
+  'isSimpleType', 'toSimpleType', 'taggedValue', 'toInteger', 'toBool',
+  'toDouble', 'toByteArray', 'toString', 'toDateTime', 'toUrl',
+  'toRegularExpression', 'toUuid', 'toArray', 'toMap', 'compare',
+  'toVariant', 'toJsonValue', 'toCbor', 'toDiagnosticNotation', 'concrete',
+  'concreteType', 'assign'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,11 +82,6 @@ class QCborValueRef(QCborValueConstRef):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QCborValue QCborValueRef::operator QCborValue() const': an operator
     Python has no name for.
-  - Qt's 'bool QCborValueRef::isSimpleType(QCborSimpleType st) const': names
-    the enum 'QCborSimpleType', whose class cannot be named here.
-  - Qt's 'QCborSimpleType QCborValueRef::toSimpleType(QCborSimpleType
-    defaultValue) const': names the enum 'QCborSimpleType', whose class
-    cannot be named here.
   - Qt's 'QCborTag QCborValueRef::tag(QCborTag defaultValue) const': names
     the enum 'QCborTag', whose class cannot be named here.
   - Qt's 'const QCborValue QCborValueRef::operator[](const QString &key)
@@ -477,6 +473,7 @@ class QCborValueRef(QCborValueConstRef):
     #  bool QCborValueRef::isContainer() const
     return self.uglySide.call('ritual_ZNK13QCborValueRef11isContainerEv')
 
+  @overload()
   def isSimpleType(self) -> bool:
     """
     Calls Qt's 'bool QCborValueRef::isSimpleType() const'.
@@ -485,6 +482,59 @@ class QCborValueRef(QCborValueConstRef):
     """
     #  bool QCborValueRef::isSimpleType() const
     return self.uglySide.call('ritual_ZNK13QCborValueRef12isSimpleTypeEv')
+
+  @overload(QCborSimpleType)
+  def isSimpleType(self, st: QCborSimpleType) -> bool:
+    """
+    Calls Qt's 'bool QCborValueRef::isSimpleType(QCborSimpleType st) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborvalueref.html#isSimpleType
+
+    Parameters
+    ----------
+
+    st : QCborSimpleType
+      Passed on as its number.
+    """
+    #  bool QCborValueRef::isSimpleType(QCborSimpleType st) const
+    return self.uglySide.call(
+        'ritual_ZNK13QCborValueRef12isSimpleTypeE15QCborSimpleType',
+        st.value,
+    )
+
+  @overload()
+  @overload(QCborSimpleType)
+  def toSimpleType(
+      self,
+      defaultValue: QCborSimpleType = QCborSimpleType.Undefined,
+  ) -> QCborSimpleType:
+    """
+    Calls Qt's 'QCborSimpleType QCborValueRef::toSimpleType(QCborSimpleType
+    defaultValue) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborvalueref.html#toSimpleType
+
+    Parameters
+    ----------
+
+    defaultValue : QCborSimpleType
+      Passed on as its number. May be left out, as in Qt: it is then
+      QCborSimpleType.Undefined.
+
+    Returns
+    -------
+
+    QCborSimpleType
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QCborSimpleType(number)'
+      gives.
+    """
+    #  QCborSimpleType QCborValueRef::toSimpleType(QCborSimpleType
+    #      defaultValue) const
+    return QCborSimpleType(self.uglySide.call(
+        'ritual_ZNK13QCborValueRef12toSimpleTypeE15QCborSimpleType',
+        defaultValue.value,
+    ))
 
   @overload()
   @overload(QCborValue)

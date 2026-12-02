@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QtQuick3DXr
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -65,7 +65,7 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
   'unregisterController', 'isPoseInUse', 'leftHandInput', 'rightHandInput',
   'setupHandModel'. It can be made from Python, in 2 ways; see '__init__'.
   The data members of Qt's QQuick3DXrInputManagerPrivate that Python can read
-  are attributes, 5 in all: 'q_ptr', 'm_poseUsageDirty',
+  are attributes, 6 in all: 'q_ptr', 'm_controllers', 'm_poseUsageDirty',
   'm_handTrackingProvider', 'm_isHandTrackingSupported', 'm_initialized'; see
   the section 'NAMESPACE'.
 
@@ -422,6 +422,7 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   q_ptr = Field()
+  m_controllers = Field()
   m_poseUsageDirty = Field()
   m_handTrackingProvider = Field()
   m_isHandTrackingSupported = Field()
@@ -446,6 +447,23 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
     )
     from . import QQuick3DXrInputManager
     return QQuick3DXrInputManager._cuteAt(address)
+
+  @m_controllers.GET
+  def _getM_controllers(self) -> QSet[QQuick3DXrController]:
+    """
+    Reads Qt's data member 'QSet<QQuick3DXrController *>
+    QQuick3DXrInputManagerPrivate::m_controllers' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DXrInputManagerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<QQuick3DXrController *>
+    #      QQuick3DXrInputManagerPrivate::m_controllers
+    address = self.uglySide.call(
+        'ritual_get_29QQuick3DXrInputManagerPrivate13m_controllers',
+    )
+    from . import QQuick3DXrController
+    return QSet[QQuick3DXrController]._cuteInside(address, self)
 
   @m_poseUsageDirty.GET
   def _getM_poseUsageDirty(self) -> bool:
@@ -573,6 +591,25 @@ class QQuick3DXrInputManagerPrivate(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_29QQuick3DXrInputManagerPrivate5q_ptr',
         self._addressOf(value),
+    )
+
+  @m_controllers.SET
+  def _setM_controllers(self, value: QSet[QQuick3DXrController]) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuick3DXrController *>
+    QQuick3DXrInputManagerPrivate::m_controllers'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DXrController
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuick3DXrController](value)
+    if not isinstance(value, QSet[QQuick3DXrController]):
+      raise TypeException('m_controllers', value, QSet[QQuick3DXrController])
+    #  writes the data member QSet<QQuick3DXrController *>
+    #      QQuick3DXrInputManagerPrivate::m_controllers
+    self.uglySide.call(
+        'ritual_set_29QQuick3DXrInputManagerPrivate13m_controllers',
+        self._valueOf(value),
     )
 
   @m_poseUsageDirty.SET

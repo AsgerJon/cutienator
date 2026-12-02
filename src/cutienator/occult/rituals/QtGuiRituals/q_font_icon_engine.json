@@ -68,6 +68,9 @@
     "ritual_get_15QFontIconEngine7m_glyph": ["unsigned int", "address"],
     "ritual_set_15QFontIconEngine7m_glyph": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_own_ZN15QFontIconEngine14availableSizesEN5QIcon4ModeENS0_5StateE": [
+      "address", "address", "int", "int"
     ]
   }
 }

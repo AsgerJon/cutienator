@@ -65,6 +65,7 @@
     "ritual_take_QtBluetoothPrivate_OrgBluezLEAdvertisement1Adaptor": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtBluetoothPrivate_OrgBluezLEAdvertisement1Adaptor": ["address"],
     "ritual_drop_QtBluetoothPrivate_OrgBluezLEAdvertisement1Adaptor__ManufacturerDataList": [
       "nothing", "address"
     ]

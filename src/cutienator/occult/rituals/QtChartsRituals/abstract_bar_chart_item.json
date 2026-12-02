@@ -111,6 +111,7 @@
     "ritual_take_AbstractBarChartItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_AbstractBarChartItem": ["address"],
     "ritual_own_ZN20AbstractBarChartItem5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget": [
       "nothing", "address", "address", "address", "address"
     ],
@@ -192,6 +193,12 @@
     "ritual_get_20AbstractBarChartItem13m_seriesWidth": ["double", "address"],
     "ritual_set_20AbstractBarChartItem13m_seriesWidth": [
       "nothing", "address", "double"
+    ],
+    "ritual_ZN20AbstractBarChartItemC1EP18QAbstractBarSeriesP13QGraphicsItem": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZN20AbstractBarChartItem11applyLayoutERK5QListI6QRectFE": [
+      "nothing", "address", "address"
     ]
   }
 }

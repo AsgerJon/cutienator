@@ -85,8 +85,8 @@ class QFSCompleter(QCompleter):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFSCompleter'
 
-  #  A C++ QFSCompleter Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QFSCompleter Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QFSCompleter'
 
@@ -177,9 +177,10 @@ class QFSCompleter(QCompleter):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QFSCompleter::splitPath(const QString &path) const
-    address = self.uglySide.call(
-        'ritual_ZNK12QFSCompleter9splitPathERK7QString', path,
-    )
+    ritual = 'ritual_ZNK12QFSCompleter9splitPathERK7QString'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK12QFSCompleter9splitPathERK7QString'
+    address = self.uglySide.call(ritual, path)
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

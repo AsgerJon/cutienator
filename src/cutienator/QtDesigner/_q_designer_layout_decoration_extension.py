@@ -66,8 +66,8 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
   ------------------
 
   5 of the 21 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -111,8 +111,8 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDesignerLayoutDecorationExtension'
 
-  #  A C++ QDesignerLayoutDecorationExtension Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ QDesignerLayoutDecorationExtension Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDesignerLayoutDecorationExtension'
 
@@ -122,10 +122,6 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
   #  refused, since Qt would never call what it wrote; see
   #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'widgets': (
-          'QList<QWidget *> '
-          'QDesignerLayoutDecorationExtension::widgets(QLayout *) const',
-      ),
       'currentCell': (
           'QPair<int, int> '
           'QDesignerLayoutDecorationExtension::currentCell() const',
@@ -141,6 +137,13 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
   #  anew, and Qt then calls that. For each name: the key C++ knows the
   #  function by, what it gives, and what it takes.
   __virtual_functions__ = {
+      'widgets': (
+          ('_ZNK34QDesignerLayoutDecorationExtension7widgetsEP7QLayout',
+           ('address', 'list', 'QList|QtWidgets:QWidget'),
+           (
+               ('address', 'address', 'QtWidgets:QLayout'),
+           )),
+      ),
       'itemInfo': (
           ('_ZNK34QDesignerLayoutDecorationExtension8itemInfoEi',
            ('address', 'value', 'QtCore:QRect'),
@@ -235,10 +238,14 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
 
   @overload(QLayout)
   @overload(NoneType)
+  @abstract
   def widgets(self, layout: Optional[QLayout]) -> QList[QWidget]:
     """
-    Calls Qt's 'QList<QWidget *>
-    QDesignerLayoutDecorationExtension::widgets(QLayout *layout) const'.
+    Qt's 'QList<QWidget *>
+    QDesignerLayoutDecorationExtension::widgets(QLayout *layout) const', an
+    abstract method: a class built on QDesignerLayoutDecorationExtension
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerlayoutdecorationextension.html#widgets
@@ -256,15 +263,6 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
     QList[QWidget]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QWidget *> QDesignerLayoutDecorationExtension::widgets(QLayout
-    #      *layout) const
-    address = self._callAs(
-        'QDesignerLayoutDecorationExtension',
-        'ritual_ZNK34QDesignerLayoutDecorationExtension7widgetsEP7QLayout',
-        self._addressOf(layout),
-    )
-    from ..QtWidgets import QWidget
-    return QList[QWidget]._cuteOwning(address)
 
   @overload(int)
   @abstract
@@ -433,15 +431,15 @@ class QDesignerLayoutDecorationExtension(CuteMixin, metaclass=MetaCute):
     """
     Qt's
     'QDesignerLayoutDecorationExtension::QDesignerLayoutDecorationExtension(
-    )': the class is abstract, so C++ cannot make one, and the C++ class of
-    ours does not fill in every function it leaves open.
+    )': the class is abstract, so C++ cannot make one, and the Cute++ class
+    does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QDesignerLayoutDecorationExtension.__init__' has no cute function "
         "yet. Qt's "
         "'QDesignerLayoutDecorationExtension::QDesignerLayoutDecorationExten"
         "sion()': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+        "Cute++ class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

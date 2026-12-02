@@ -878,6 +878,418 @@ inline void QSGThreadedRenderLoop::releaseSwapchain(QQuickWindow *window)
     wd->depthStencilForSwapchain = nullptr;
     wd->hasActiveSwapchain = wd->hasRenderableSwapchain = wd->swapchainJustBecameRenderable = false;
 }
+
+//  from ../qtdeclarative/src/quick/scenegraph/qsgthreadedrenderloop.cpp, line 136, as local:qsgthreadedrenderloop.cpp:WMSyncEvent
+class WMSyncEvent : public WMWindowEvent
+{
+public:
+    WMSyncEvent(QQuickWindow *c, bool inExpose, bool force, const QRhiSwapChainProxyData &scProxyData)
+        : WMWindowEvent(c, QEvent::Type(WM_RequestSync))
+        , size(c->size())
+        , dpr(float(c->effectiveDevicePixelRatio()))
+        , syncInExpose(inExpose)
+        , forceRenderPass(force)
+        , scProxyData(scProxyData)
+    {}
+    QSize size;
+    float dpr;
+    bool syncInExpose;
+    bool forceRenderPass;
+    QRhiSwapChainProxyData scProxyData;
+};
+
+//  from ../qtdeclarative/src/quick/scenegraph/qsgthreadedrenderloop.cpp, line 314, as local:qsgthreadedrenderloop.cpp:QSGRenderThread::event
+inline bool QSGRenderThread::event(QEvent *e)
+{
+    switch ((int) e->type()) {
+
+    case WM_Obscure: {
+        qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "WM_Obscure");
+
+        Q_ASSERT(!window || window == static_cast<WMWindowEvent *>(e)->window);
+
+        mutex.lock();
+        if (window) {
+            QQuickWindowPrivate::get(window)->fireAboutToStop();
+            qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- window removed");
+            window = nullptr;
+        }
+        waitCondition.wakeOne();
+        mutex.unlock();
+
+        return true; }
+
+
+    case WM_Exposed: {
+        qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "WM_Exposed");
+
+        mutex.lock();
+        window = static_cast<WMWindowEvent *>(e)->window;
+        waitCondition.wakeOne();
+        mutex.unlock();
+
+        return true; }
+
+    case WM_RequestSync: {
+        qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "WM_RequestSync");
+        WMSyncEvent *se = static_cast<WMSyncEvent *>(e);
+        if (sleeping)
+            stopEventProcessing = true;
+        window = se->window;
+        windowSize = se->size;
+        dpr = se->dpr;
+        scProxyData = se->scProxyData;
+
+        pendingUpdate |= SyncRequest;
+        if (se->syncInExpose) {
+            qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- triggered from expose");
+            pendingUpdate |= ExposeRequest;
+        }
+        if (se->forceRenderPass) {
+            qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- repaint regardless");
+            pendingUpdate |= RepaintRequest;
+        }
+        return true; }
+
+    case WM_TryRelease: {
+        qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "WM_TryRelease");
+        mutex.lock();
+        wm->m_lockedForSync = true;
+        WMTryReleaseEvent *wme = static_cast<WMTryReleaseEvent *>(e);
+        if (!window || wme->inDestructor) {
+            qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- setting exit flag and invalidating");
+            invalidateGraphics(wme->window, wme->inDestructor);
+            active = rhi != nullptr;
+            Q_ASSERT_X(!wme->inDestructor || !active, "QSGRenderThread::invalidateGraphics()", "Thread's active state is not set to false when shutting down");
+            if (sleeping)
+                stopEventProcessing = true;
+        } else {
+            qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- not releasing because window is still active");
+            if (window) {
+                QQuickWindowPrivate *d = QQuickWindowPrivate::get(window);
+                qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- requesting external renderers such as Quick 3D to release cached resources");
+                emit d->context->releaseCachedResourcesRequested();
+                if (d->renderer) {
+                    qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- requesting renderer to release cached resources");
+                    d->renderer->releaseCachedResources();
+                }
+#if QT_CONFIG(quick_shadereffect)
+                QSGRhiShaderEffectNode::garbageCollectMaterialTypeCache(window);
+#endif
+            }
+        }
+        waitCondition.wakeOne();
+        wm->m_lockedForSync = false;
+        mutex.unlock();
+        return true;
+    }
+
+    case WM_Grab: {
+        qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "WM_Grab");
+        WMGrabEvent *ce = static_cast<WMGrabEvent *>(e);
+        Q_ASSERT(ce->window);
+        Q_ASSERT(ce->window == window || !window);
+        mutex.lock();
+        if (ce->window) {
+            if (rhi) {
+                QQuickWindowPrivate *cd = QQuickWindowPrivate::get(ce->window);
+                // The assumption is that the swapchain is usable, because on
+                // expose the thread starts up and renders a frame so one cannot
+                // get here without having done at least one on-screen frame.
+                cd->rhi->beginFrame(cd->swapchain);
+                cd->rhi->makeThreadLocalNativeContextCurrent(); // for custom GL rendering before/during/after sync
+                cd->syncSceneGraph();
+                sgrc->endSync();
+                cd->renderSceneGraph();
+                *ce->image = QSGRhiSupport::instance()->grabAndBlockInCurrentFrame(rhi, cd->swapchain->currentFrameCommandBuffer());
+                cd->rhi->endFrame(cd->swapchain, QRhi::SkipPresent);
+            }
+            ce->image->setDevicePixelRatio(ce->window->effectiveDevicePixelRatio());
+        }
+        qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- waking gui to handle result");
+        waitCondition.wakeOne();
+        mutex.unlock();
+        return true;
+    }
+
+    case WM_PostJob: {
+        qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "WM_PostJob");
+        WMJobEvent *ce = static_cast<WMJobEvent *>(e);
+        Q_ASSERT(ce->window == window);
+        if (window) {
+            if (rhi)
+                rhi->makeThreadLocalNativeContextCurrent();
+            ce->job->run();
+            delete ce->job;
+            ce->job = nullptr;
+            qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- job done");
+        }
+        return true;
+    }
+
+    case WM_ReleaseSwapchain: {
+        qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "WM_ReleaseSwapchain");
+        WMReleaseSwapchainEvent *ce = static_cast<WMReleaseSwapchainEvent *>(e);
+        // forget about 'window' here that may be null when already unexposed
+        Q_ASSERT(ce->window);
+        mutex.lock();
+        if (ce->window) {
+            wm->releaseSwapchain(ce->window);
+            qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- swapchain released");
+        }
+        waitCondition.wakeOne();
+        mutex.unlock();
+        return true;
+    }
+
+    default:
+        break;
+    }
+    return QThread::event(e);
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/qsgthreadedrenderloop.cpp, line 463, as local:qsgthreadedrenderloop.cpp:QSGRenderThread::invalidateGraphics
+inline void QSGRenderThread::invalidateGraphics(QQuickWindow *window, bool inDestructor)
+{
+    qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "invalidateGraphics()");
+
+    if (!rhi)
+        return;
+
+    if (!window) {
+        qCWarning(QSG_LOG_RENDERLOOP, "QSGThreadedRenderLoop:QSGRenderThread: no window to make current...");
+        return;
+    }
+
+    bool wipeSG = inDestructor || !window->isPersistentSceneGraph();
+    bool wipeGraphics = inDestructor || (wipeSG && !window->isPersistentGraphics());
+
+    rhi->makeThreadLocalNativeContextCurrent();
+
+    QQuickWindowPrivate *dd = QQuickWindowPrivate::get(window);
+
+    // The canvas nodes must be cleaned up regardless if we are in the destructor..
+    if (wipeSG) {
+        dd->cleanupNodesOnShutdown();
+#if QT_CONFIG(quick_shadereffect)
+        QSGRhiShaderEffectNode::resetMaterialTypeCache(window);
+#endif
+    } else {
+        qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- persistent SG, avoiding cleanup");
+        return;
+    }
+
+    sgrc->invalidate();
+    QCoreApplication::processEvents();
+    QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+    if (inDestructor)
+        dd->animationController.reset();
+
+    qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- invalidating scene graph");
+
+    if (wipeGraphics) {
+        if (dd->swapchain) {
+            if (window->handle()) {
+                // We get here when exiting via QCoreApplication::quit() instead of
+                // through QWindow::close().
+                wm->releaseSwapchain(window);
+            } else {
+                qWarning("QSGThreadedRenderLoop cleanup with QQuickWindow %p swapchain %p still alive, this should not happen.",
+                         window, dd->swapchain);
+            }
+        }
+        if (ownRhi)
+            QSGRhiSupport::instance()->destroyRhi(rhi, dd->graphicsConfig);
+        rhi = nullptr;
+        dd->rhi = nullptr;
+        qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- QRhi destroyed");
+    } else {
+        qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- persistent GL, avoiding cleanup");
+    }
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/qsgthreadedrenderloop.cpp, line 526, as local:qsgthreadedrenderloop.cpp:QSGRenderThread::sync
+inline void QSGRenderThread::sync(bool inExpose)
+{
+    qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "sync()");
+    mutex.lock();
+
+    Q_ASSERT_X(wm->m_lockedForSync, "QSGRenderThread::sync()", "sync triggered on bad terms as gui is not already locked...");
+
+    bool canSync = true;
+    if (rhi) {
+        if (windowSize.width() > 0 && windowSize.height() > 0) {
+            // With the rhi making the (OpenGL) context current serves only one
+            // purpose: to enable external OpenGL rendering connected to one of
+            // the QQuickWindow signals (beforeSynchronizing, beforeRendering,
+            // etc.) to function like it did on the direct OpenGL path. For our
+            // own rendering this call would not be necessary.
+            rhi->makeThreadLocalNativeContextCurrent();
+        } else {
+            // Zero size windows do not initialize a swapchain and
+            // rendercontext. So no sync or render can be done then.
+            canSync = false;
+        }
+    } else {
+        canSync = false;
+    }
+    if (canSync) {
+        QQuickWindowPrivate *d = QQuickWindowPrivate::get(window);
+        // If the scene graph was touched since the last sync() make sure it sends the
+        // changed signal.
+        if (d->renderer)
+            d->renderer->clearChangedFlag();
+        d->syncSceneGraph();
+        sgrc->endSync();
+
+        // Process deferred deletes now, directly after the sync as
+        // deleteLater on the GUI must now also have resulted in SG changes
+        // and the delete is a safe operation.
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+    } else {
+        qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- window has bad size, sync aborted");
+    }
+
+    // Two special cases: For grabs we do not care about blocking the gui
+    // (main) thread. When this is from an expose, we will keep locked until
+    // the frame is rendered (submitted), so in that case waking happens later
+    // in syncAndRender(). Otherwise, wake now and let the main thread go on
+    // while we render.
+    if (!inExpose) {
+        qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "- sync complete, waking Gui");
+        waitCondition.wakeOne();
+        mutex.unlock();
+    }
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/qsgthreadedrenderloop.cpp, line 856, as local:qsgthreadedrenderloop.cpp:QSGRenderThread::processEvents
+inline void QSGRenderThread::processEvents()
+{
+    qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "--- begin processEvents()");
+    while (eventQueue.hasMoreEvents()) {
+        QEvent *e = eventQueue.takeEvent(false);
+        event(e);
+        delete e;
+    }
+    qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "--- done processEvents()");
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/qsgthreadedrenderloop.cpp, line 867, as local:qsgthreadedrenderloop.cpp:QSGRenderThread::processEventsAndWaitForMore
+inline void QSGRenderThread::processEventsAndWaitForMore()
+{
+    qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "--- begin processEventsAndWaitForMore()");
+    stopEventProcessing = false;
+    while (!stopEventProcessing) {
+        QEvent *e = eventQueue.takeEvent(true);
+        event(e);
+        delete e;
+    }
+    qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "--- done processEventsAndWaitForMore()");
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/qsgthreadedrenderloop.cpp, line 955, as local:qsgthreadedrenderloop.cpp:QSGRenderThread::run
+#if defined(Q_OS_LINUX)
+inline void QSGRenderThread::run()
+{
+    qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "run()");
+    animatorDriver = sgrc->sceneGraphContext()->createAnimationDriver(nullptr);
+    animatorDriver->install();
+    if (QQmlDebugConnector::service<QQmlProfilerService>())
+        QQuickProfiler::registerAnimationCallback();
+
+    m_threadTimeBetweenRenders.start();
+
+    while (active) {
+#ifdef Q_OS_DARWIN
+        QMacAutoReleasePool frameReleasePool;
+#endif
+
+        if (window) {
+            ensureRhi();
+
+            // We absolutely have to syncAndRender() here, even when QRhi
+            // failed to initialize otherwise the gui thread will be left
+            // in a blocked state. It is up to syncAndRender() to
+            // gracefully skip all graphics stuff when rhi is null.
+
+            syncAndRender();
+
+            // Now we can do something about rhi init failures. (reinit
+            // failure after device reset does not count)
+            if (rhiDoomed && !guiNotifiedAboutRhiFailure) {
+                guiNotifiedAboutRhiFailure = true;
+                QEvent *e = new QEvent(QEvent::Type(QQuickWindowPrivate::TriggerContextCreationFailure));
+                QCoreApplication::postEvent(window, e);
+            }
+        }
+
+        processEvents();
+        QCoreApplication::processEvents();
+
+        if (active && (pendingUpdate == 0 || !window)) {
+            qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "done drawing, sleep...");
+            sleeping = true;
+            processEventsAndWaitForMore();
+            sleeping = false;
+        }
+    }
+
+    Q_ASSERT_X(!rhi, "QSGRenderThread::run()", "The graphics context should be cleaned up before exiting the render thread...");
+
+    qCDebug(QSG_LOG_RENDERLOOP, QSG_RT_PAD, "run() completed");
+
+    delete animatorDriver;
+    animatorDriver = nullptr;
+
+    sgrc->moveToThread(wm->thread());
+    moveToThread(wm->thread());
+}
+#endif  // defined(Q_OS_LINUX)
+
+//  from ../qtdeclarative/src/quick/scenegraph/qsgthreadedrenderloop.cpp, line 1416, as _ZN21QSGThreadedRenderLoop11maybeUpdateEP12QQuickWindow
+inline void QSGThreadedRenderLoop::maybeUpdate(QQuickWindow *window)
+{
+    Window *w = windowFor(window);
+    if (w)
+        maybeUpdate(w);
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/qsgthreadedrenderloop.cpp, line 1427, as _ZN21QSGThreadedRenderLoop11maybeUpdateEPNS_6WindowE
+inline void QSGThreadedRenderLoop::maybeUpdate(Window *w)
+{
+    if (!QCoreApplication::instance())
+        return;
+
+    if (!w || !w->thread->isRunning())
+        return;
+
+    QThread *current = QThread::currentThread();
+    if (current == w->thread && w->thread->rhi && w->thread->rhi->isDeviceLost())
+        return;
+    if (current != QCoreApplication::instance()->thread() && (current != w->thread || !m_lockedForSync)) {
+        qWarning() << "Updates can only be scheduled from GUI thread or from QQuickItem::updatePaintNode()";
+        return;
+    }
+
+    qCDebug(QSG_LOG_RENDERLOOP) << "update from item" << w->window;
+
+    // Call this function from the Gui thread later as startTimer cannot be
+    // called from the render thread.
+    if (current == w->thread) {
+        qCDebug(QSG_LOG_RENDERLOOP, "- on render thread");
+        w->updateDuringSync = true;
+        return;
+    }
+
+    // An updatePolish() implementation may call update() to get the QQuickItem
+    // dirtied. That's fine but it also leads to calling this function.
+    // Requesting another update is a waste then since the updatePolish() call
+    // will be followed up with a round of sync and render.
+    if (m_inPolish)
+        return;
+
+    postUpdateRequest(w);
+}
 //  -----------------------------------------------------------------------
 
 //  A QSGThreadedRenderLoop that Python can take functions over in. Every QSGThreadedRenderLoop
@@ -1320,6 +1732,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QSGThreadedRenderLoop::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QSGThreadedRenderLoop::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QSGThreadedRenderLoop::metaObject() const
@@ -1586,6 +2041,13 @@ bool ritual_take_QSGThreadedRenderLoop(
     const char *key,
     void *call) {
   return static_cast<CuteQSGThreadedRenderLoop *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QSGThreadedRenderLoop, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QSGThreadedRenderLoop() {
+  return &QSGThreadedRenderLoop::staticMetaObject;
 }
 
 //  void QSGThreadedRenderLoop::show(QQuickWindow *a0)

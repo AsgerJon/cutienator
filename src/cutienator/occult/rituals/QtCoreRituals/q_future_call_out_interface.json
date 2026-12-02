@@ -23,6 +23,7 @@
     "ritual_list_at_QFutureCallOutInterface_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QFutureCallOutInterface_ptr": ["nothing", "address"]
+    "ritual_list_drop_QFutureCallOutInterface_ptr": ["nothing", "address"],
+    "ritual_ZN23QFutureCallOutInterfaceC1Ev": ["address"]
   }
 }

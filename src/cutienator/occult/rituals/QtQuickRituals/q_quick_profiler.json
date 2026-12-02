@@ -46,6 +46,7 @@
       "address", "address"
     ],
     "ritual_take_QQuickProfiler": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickProfiler": ["address"],
     "ritual_ZN14QQuickProfiler10inputEventILN23QQmlProfilerDefinitions9EventTypeE1ELNS1_14InputEventTypeE3EEEvii": [
       "nothing", "int", "int"
     ],

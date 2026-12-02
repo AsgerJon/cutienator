@@ -115,7 +115,7 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
   #  The part of Qt it is of, as another part has a class of its name too.
   __qt_part__ = 'QtDataVisualization'
 
-  #  A C++ ScatterItemModelHandler Python makes is of a C++ class of ours, in
+  #  A C++ ScatterItemModelHandler Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_ScatterItemModelHandler'
@@ -730,9 +730,15 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
     #      &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)
     if roles is None:
       roles = QList[int]()
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN23ScatterItemModelHandler17handleDataChangedERK11QModelIn'
-        'dexS2_RK5QListIiE',
+        'dexS2_RK5QListIiE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN23ScatterItemModelHandler17handleDataChangedERK11QM'
+          'odelIndexS2_RK5QListIiE')
+    self.uglySide.call(
+        ritual,
         self._valueOf(topLeft), self._valueOf(bottomRight),
         self._valueOf(roles),
     )

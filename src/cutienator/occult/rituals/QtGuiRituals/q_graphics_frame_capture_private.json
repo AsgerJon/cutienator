@@ -88,6 +88,9 @@
     ],
     "ritual_set_28QGraphicsFrameCapturePrivate20m_capturedFilesNames": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK28QGraphicsFrameCapturePrivate18capturedFilesNamesEv": [
+      "address", "address"
     ]
   }
 }

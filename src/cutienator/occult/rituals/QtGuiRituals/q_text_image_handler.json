@@ -29,6 +29,7 @@
       "address", "address"
     ],
     "ritual_take_QTextImageHandler": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTextImageHandler": ["address"],
     "ritual_own_ZN17QTextImageHandler13intrinsicSizeEP13QTextDocumentiRK11QTextFormat": [
       "address", "address", "address", "int", "address"
     ],

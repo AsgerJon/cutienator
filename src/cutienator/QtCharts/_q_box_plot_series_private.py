@@ -173,8 +173,8 @@ class QBoxPlotSeriesPrivate(QAbstractSeriesPrivate):
   #  QBoxPlotSeriesPrivate is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QBoxPlotSeries',)
 
-  #  A C++ QBoxPlotSeriesPrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QBoxPlotSeriesPrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QBoxPlotSeriesPrivate'
 
@@ -713,10 +713,13 @@ class QBoxPlotSeriesPrivate(QAbstractSeriesPrivate):
     """
     #  QList<QLegendMarker *>
     #      QBoxPlotSeriesPrivate::createLegendMarkers(QLegend *legend)
-    address = self.uglySide.call(
-        'ritual_ZN21QBoxPlotSeriesPrivate19createLegendMarkersEP7QLegend',
-        self._addressOf(legend),
-    )
+    ritual = (
+        'ritual_ZN21QBoxPlotSeriesPrivate19createLegendMarkersEP7QLegend')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QBoxPlotSeriesPrivate19createLegendMarkersEP7QLeg'
+          'end')
+    address = self.uglySide.call(ritual, self._addressOf(legend))
     from . import QLegendMarker
     return QList[QLegendMarker]._cuteOwning(address)
 

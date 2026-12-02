@@ -43,6 +43,7 @@
     "ritual_ZNK21QGraphicsEffectSource6d_funcEv": ["address", "address"],
     "ritual_take_QGraphicsEffectSource": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QGraphicsEffectSource": ["address"]
   }
 }

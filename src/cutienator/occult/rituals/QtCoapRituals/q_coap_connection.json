@@ -53,6 +53,7 @@
     "ritual_ZN15QCoapConnection5closeEv": ["nothing", "address"],
     "ritual_ZN15QCoapConnection6d_funcEv": ["address", "address"],
     "ritual_ZNK15QCoapConnection6d_funcEv": ["address", "address"],
-    "ritual_take_QCoapConnection": ["bool", "address", "chars", "address"]
+    "ritual_take_QCoapConnection": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCoapConnection": ["address"]
   }
 }

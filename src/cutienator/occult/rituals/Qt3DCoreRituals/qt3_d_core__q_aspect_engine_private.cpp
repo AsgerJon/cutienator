@@ -14,22 +14,27 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQt3DCore_QAspectEnginePrivateCall0)(const void *, const Qt3DCore::QNodeId *, int *);
+typedef const QList<Qt3DCore::QNode *> * (*CuteQt3DCore_QAspectEnginePrivateCall1)(const void *, const QList<Qt3DCore::QNodeId> *, int *);
 #if !defined(QT_NO_DEBUG_STREAM)
-typedef void (*CuteQt3DCore_QAspectEnginePrivateCall1)(const void *, QDebug *, int *);
+typedef void (*CuteQt3DCore_QAspectEnginePrivateCall2)(const void *, QDebug *, int *);
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQt3DCore_QAspectEnginePrivate : public Qt3DCore::QAspectEnginePrivate {
 public:
   using Qt3DCore::QAspectEnginePrivate::QAspectEnginePrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK8Qt3DCore28QAbstractFrontEndNodeManager10lookupNodeENS_7QNodeIdE")) {
       taken[0] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZNK8Qt3DCore28QAbstractFrontEndNodeManager11lookupNodesERK5QListINS_7QNodeIdEE")) {
+      taken[1] = call;
+      return true;
+    }
 #if !defined(QT_NO_DEBUG_STREAM)
     if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
-      taken[1] = call;
+      taken[2] = call;
       return true;
     }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
@@ -39,22 +44,35 @@ public:
   //  QNode *Qt3DCore::QAspectEnginePrivate::lookupNode(QNodeId id) const
   Qt3DCore::QNode *lookupNode(Qt3DCore::QNodeId id) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DCore_QAspectEnginePrivateCall0 call = reinterpret_cast<CuteQt3DCore_QAspectEnginePrivateCall0>(taken[0]);
-      void * given = call(this, &id, &handled);
-      if (handled) return static_cast<Qt3DCore::QNode *>(given);
+      int cuteHandled = 0;
+      CuteQt3DCore_QAspectEnginePrivateCall0 cuteCall = reinterpret_cast<CuteQt3DCore_QAspectEnginePrivateCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &id, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt3DCore::QNode *>(cuteGiven);
     }
     return Qt3DCore::QAspectEnginePrivate::lookupNode(id);
+  }
+
+  //  QList<QNode *> Qt3DCore::QAspectEnginePrivate::lookupNodes(const
+  //      QList<QNodeId> &ids) const
+  QList<Qt3DCore::QNode *> lookupNodes(
+      const QList<Qt3DCore::QNodeId> &ids) const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAspectEnginePrivateCall1 cuteCall = reinterpret_cast<CuteQt3DCore_QAspectEnginePrivateCall1>(taken[1]);
+      const QList<Qt3DCore::QNode *> * cuteGiven = cuteCall(this, &ids, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return Qt3DCore::QAspectEnginePrivate::lookupNodes(ids);
   }
 
 #if !defined(QT_NO_DEBUG_STREAM)
   //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
   void writeToDebugStream(QDebug &a0) const override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQt3DCore_QAspectEnginePrivateCall1 call = reinterpret_cast<CuteQt3DCore_QAspectEnginePrivateCall1>(taken[1]);
-      call(this, &a0, &handled);
-      if (handled) return;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAspectEnginePrivateCall2 cuteCall = reinterpret_cast<CuteQt3DCore_QAspectEnginePrivateCall2>(taken[2]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObjectPrivate::writeToDebugStream(a0);
   }
@@ -311,4 +329,19 @@ void ritual_set_8Qt3DCore20QAspectEnginePrivate9m_runMode(
     Qt3DCore::QAspectEnginePrivate *self,
     Qt3DCore::QAspectEngine::RunMode value) {
   self->m_runMode = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QNode *> Qt3DCore::QAspectEnginePrivate::lookupNodes(const
+//      QList<QNodeId> &ids) const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNode *> *ritual_own_ZNK8Qt3DCore20QAspectEnginePrivate11lookupNodesERK5QListINS_7QNodeIdEE(
+    const Qt3DCore::QAspectEnginePrivate *self,
+    const QList<Qt3DCore::QNodeId> *ids) {
+  return new QList<Qt3DCore::QNode *>(
+      self->Qt3DCore::QAspectEnginePrivate::lookupNodes(
+          *ids));
 }

@@ -64,8 +64,8 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
   ------------------
 
   1 of the 28 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -95,9 +95,9 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTlsPrivate::X509Certificate'
 
-  #  A C++ QTlsPrivate::X509Certificate Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QTlsPrivate::X509Certificate Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTlsPrivate_X509Certificate'
 
   #  The functions Qt calls itself that QTlsPrivate::X509Certificate is the
@@ -109,28 +109,6 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
       'isEqual': (
           'bool QTlsPrivate::X509Certificate::isEqual(const '
           'X509Certificate &) const',
-      ),
-      'issuerInfo': (
-          'QStringList '
-          'QTlsPrivate::X509Certificate::issuerInfo(QSslCertificate::Subjec'
-          'tInfo) const',
-          'QStringList QTlsPrivate::X509Certificate::issuerInfo(const '
-          'QByteArray &) const',
-      ),
-      'subjectInfo': (
-          'QStringList '
-          'QTlsPrivate::X509Certificate::subjectInfo(QSslCertificate::Subje'
-          'ctInfo) const',
-          'QStringList QTlsPrivate::X509Certificate::subjectInfo(const '
-          'QByteArray &) const',
-      ),
-      'subjectInfoAttributes': (
-          'QList<QByteArray> '
-          'QTlsPrivate::X509Certificate::subjectInfoAttributes() const',
-      ),
-      'issuerInfoAttributes': (
-          'QList<QByteArray> '
-          'QTlsPrivate::X509Certificate::issuerInfoAttributes() const',
       ),
       'subjectAlternativeNames': (
           'QMultiMap<QSsl::AlternativeNameEntryType, QString> '
@@ -164,6 +142,42 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
       'serialNumber': (
           ('_ZNK11QTlsPrivate15X509Certificate12serialNumberEv',
            ('address', 'value', 'QtCore:QByteArray'),
+           ()),
+      ),
+      'issuerInfo': (
+          ('_ZNK11QTlsPrivate15X509Certificate10issuerInfoEN15QSslCertifica'
+           'te11SubjectInfoE',
+           ('address', 'list', 'QList|text'),
+           (
+               ('int', 'enum', 'QtNetwork:QSslCertificate.SubjectInfo'),
+           )),
+          ('_ZNK11QTlsPrivate15X509Certificate10issuerInfoERK10QByteArray',
+           ('address', 'list', 'QList|text'),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+           )),
+      ),
+      'subjectInfo': (
+          ('_ZNK11QTlsPrivate15X509Certificate11subjectInfoEN15QSslCertific'
+           'ate11SubjectInfoE',
+           ('address', 'list', 'QList|text'),
+           (
+               ('int', 'enum', 'QtNetwork:QSslCertificate.SubjectInfo'),
+           )),
+          ('_ZNK11QTlsPrivate15X509Certificate11subjectInfoERK10QByteArray',
+           ('address', 'list', 'QList|text'),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+           )),
+      ),
+      'subjectInfoAttributes': (
+          ('_ZNK11QTlsPrivate15X509Certificate21subjectInfoAttributesEv',
+           ('address', 'list', 'QList|QtCore:QByteArray'),
+           ()),
+      ),
+      'issuerInfoAttributes': (
+          ('_ZNK11QTlsPrivate15X509Certificate20issuerInfoAttributesEv',
+           ('address', 'list', 'QList|QtCore:QByteArray'),
            ()),
       ),
       'effectiveDate': (
@@ -338,11 +352,14 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(QSslCertificate.SubjectInfo)
+  @abstract
   def issuerInfo(self, subject: QSslCertificate.SubjectInfo) -> QStringList:
     """
-    Calls Qt's 'QStringList
+    Qt's 'QStringList
     QTlsPrivate::X509Certificate::issuerInfo(QSslCertificate::SubjectInfo
-    subject) const'.
+    subject) const', an abstract method: a class built on X509Certificate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#issuerInfo
@@ -359,20 +376,15 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QTlsPrivate::X509Certificate::issuerInfo(QSslCertificate::
-    #      SubjectInfo subject) const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate10issuerInfoEN15QSslCertif'
-        'icate11SubjectInfoE',
-        subject.value,
-    )
-    return QStringList._cuteOwning(address)
 
   @overload(QByteArray)
+  @abstract
   def issuerInfo(self, attribute: QByteArray) -> QStringList:
     """
-    Calls Qt's 'QStringList QTlsPrivate::X509Certificate::issuerInfo(const
-    QByteArray &attribute) const'.
+    Qt's 'QStringList QTlsPrivate::X509Certificate::issuerInfo(const
+    QByteArray &attribute) const', an abstract method: a class built on
+    X509Certificate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#issuerInfo
@@ -390,21 +402,16 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QTlsPrivate::X509Certificate::issuerInfo(const QByteArray
-    #      &attribute) const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate10issuerInfoERK10QByteArra'
-        'y',
-        self._valueOf(attribute),
-    )
-    return QStringList._cuteOwning(address)
 
   @overload(QSslCertificate.SubjectInfo)
+  @abstract
   def subjectInfo(self, subject: QSslCertificate.SubjectInfo) -> QStringList:
     """
-    Calls Qt's 'QStringList
+    Qt's 'QStringList
     QTlsPrivate::X509Certificate::subjectInfo(QSslCertificate::SubjectInfo
-    subject) const'.
+    subject) const', an abstract method: a class built on X509Certificate
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#subjectInfo
@@ -421,21 +428,15 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList
-    #      QTlsPrivate::X509Certificate::subjectInfo(QSslCertificate::
-    #      SubjectInfo subject) const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate11subjectInfoEN15QSslCerti'
-        'ficate11SubjectInfoE',
-        subject.value,
-    )
-    return QStringList._cuteOwning(address)
 
   @overload(QByteArray)
+  @abstract
   def subjectInfo(self, attribute: QByteArray) -> QStringList:
     """
-    Calls Qt's 'QStringList QTlsPrivate::X509Certificate::subjectInfo(const
-    QByteArray &attribute) const'.
+    Qt's 'QStringList QTlsPrivate::X509Certificate::subjectInfo(const
+    QByteArray &attribute) const', an abstract method: a class built on
+    X509Certificate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html#subjectInfo
@@ -453,19 +454,15 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QTlsPrivate::X509Certificate::subjectInfo(const QByteArray
-    #      &attribute) const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate11subjectInfoERK10QByteArr'
-        'ay',
-        self._valueOf(attribute),
-    )
-    return QStringList._cuteOwning(address)
 
+  @abstract
   def subjectInfoAttributes(self) -> QList[QByteArray]:
     """
-    Calls Qt's 'QList<QByteArray>
-    QTlsPrivate::X509Certificate::subjectInfoAttributes() const'.
+    Qt's 'QList<QByteArray>
+    QTlsPrivate::X509Certificate::subjectInfoAttributes() const', an abstract
+    method: a class built on X509Certificate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html
@@ -476,18 +473,15 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     QList[QByteArray]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QByteArray>
-    #      QTlsPrivate::X509Certificate::subjectInfoAttributes() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate21subjectInfoAttributesEv',
-    )
-    from ..QtCore import QByteArray
-    return QList[QByteArray]._cuteOwning(address)
 
+  @abstract
   def issuerInfoAttributes(self) -> QList[QByteArray]:
     """
-    Calls Qt's 'QList<QByteArray>
-    QTlsPrivate::X509Certificate::issuerInfoAttributes() const'.
+    Qt's 'QList<QByteArray>
+    QTlsPrivate::X509Certificate::issuerInfoAttributes() const', an abstract
+    method: a class built on X509Certificate writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-x509certificate.html
@@ -498,13 +492,6 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     QList[QByteArray]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QByteArray> QTlsPrivate::X509Certificate::issuerInfoAttributes()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15X509Certificate20issuerInfoAttributesEv',
-    )
-    from ..QtCore import QByteArray
-    return QList[QByteArray]._cuteOwning(address)
 
   @abstract
   def effectiveDate(self) -> QDateTime:
@@ -800,14 +787,14 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QTlsPrivate::X509Certificate::X509Certificate()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    abstract, so C++ cannot make one, and the Cute++ class does not fill in
+    every function it leaves open.
     """
     raise NotImplementedError(
         "'QTlsPrivate.X509Certificate.__init__' has no cute function yet. "
         "Qt's 'QTlsPrivate::X509Certificate::X509Certificate()': the class "
-        "is abstract, so C++ cannot make one, and the C++ class of ours "
-        "does not fill in every function it leaves open.")
+        "is abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

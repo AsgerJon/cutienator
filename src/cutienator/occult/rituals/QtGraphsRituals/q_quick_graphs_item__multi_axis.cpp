@@ -98,3 +98,49 @@ void ritual_set_16QQuickGraphsItem9MultiAxis11seriesIndex(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  QList<QQuickGraphsItem::MultiAxis>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickGraphsItem::MultiAxis> *ritual_list_make_QQuickGraphsItem__MultiAxis() {
+  return new QList<QQuickGraphsItem::MultiAxis>();
+}
+
+//  void QList<QQuickGraphsItem::MultiAxis>::append(const
+//      QQuickGraphsItem::MultiAxis &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickGraphsItem__MultiAxis(
+    QList<QQuickGraphsItem::MultiAxis> *self,
+    const QQuickGraphsItem::MultiAxis *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickGraphsItem::MultiAxis>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickGraphsItem__MultiAxis(
+    const QList<QQuickGraphsItem::MultiAxis> *self) {
+  return self->size();
+}
+
+//  const QQuickGraphsItem::MultiAxis
+//      &QList<QQuickGraphsItem::MultiAxis>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickGraphsItem::MultiAxis *ritual_list_at_QQuickGraphsItem__MultiAxis(
+    const QList<QQuickGraphsItem::MultiAxis> *self,
+    long long index) {
+  return new QQuickGraphsItem::MultiAxis(self->at(index));
+}
+
+//  QList<QQuickGraphsItem::MultiAxis>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickGraphsItem__MultiAxis(
+    QList<QQuickGraphsItem::MultiAxis> *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))

@@ -45,6 +45,7 @@
     "ritual_take_QmlAmbientTemperatureReading": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QmlAmbientTemperatureReading": ["address"],
     "ritual_own_ZNK28QmlAmbientTemperatureReading7readingEv": [
       "address", "address"
     ],

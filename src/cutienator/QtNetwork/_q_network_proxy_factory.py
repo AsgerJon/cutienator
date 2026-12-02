@@ -10,14 +10,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QNetworkProxy, QNetworkProxyQuery
 else:
@@ -42,22 +42,14 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QNetworkProxyFactory that has a ritual and that
   Python can call so far, 6 names in all: 'queryProxy',
   'usesSystemConfiguration', 'setUseSystemConfiguration',
-  'setApplicationProxyFactory', 'proxyForQuery', 'systemProxyForQuery'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'setApplicationProxyFactory', 'proxyForQuery', 'systemProxyForQuery'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QNetworkProxyFactory::~QNetworkProxyFactory()': the destructor:
     Python never removes a C++ QNetworkProxyFactory.
-
-  What has no ritual
-  ------------------
-
-  1 of the 8 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -70,9 +62,6 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QNetworkProxyFactory.
-  - Each name of Qt's QNetworkProxyFactory that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,14 +213,22 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNetworkProxyFactory'
 
+  #  A C++ QNetworkProxyFactory Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QNetworkProxyFactory'
+
   #  The functions Qt calls itself that QNetworkProxyFactory is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
       'queryProxy': (
-          'QList<QNetworkProxy> QNetworkProxyFactory::queryProxy(const '
-          'QNetworkProxyQuery &)',
+          ('_ZN20QNetworkProxyFactory10queryProxyERK18QNetworkProxyQuery',
+           ('address', 'list', 'QList|QtNetwork:QNetworkProxy'),
+           (
+               ('address', 'value', 'QtNetwork:QNetworkProxyQuery'),
+           )),
       ),
   }
 
@@ -263,18 +260,20 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QNetworkProxyFactory::QNetworkProxyFactory()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's
+    'QNetworkProxyFactory::QNetworkProxyFactory()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkproxyfactory.html#QNetworkProxyFactory
     """
-    raise NotImplementedError(
-        "'QNetworkProxyFactory.__init__' has no cute function yet. Qt's "
-        "'QNetworkProxyFactory::QNetworkProxyFactory()': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+    #  QNetworkProxyFactory::QNetworkProxyFactory()
+    self._noteCreation(QNetworkProxyFactory, lambda: Rituals.call(
+        'ritual_ZN20QNetworkProxyFactoryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,15 +295,14 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
   @overload(QNetworkProxyQuery)
-  def queryProxy(
-      self,
-      query: Optional[QNetworkProxyQuery] = None,
-  ) -> QList[QNetworkProxy]:
+  @abstract
+  def queryProxy(self, query: QNetworkProxyQuery) -> QList[QNetworkProxy]:
     """
-    Calls Qt's 'QList<QNetworkProxy> QNetworkProxyFactory::queryProxy(const
-    QNetworkProxyQuery &query)'.
+    Qt's 'QList<QNetworkProxy> QNetworkProxyFactory::queryProxy(const
+    QNetworkProxyQuery &query)', an abstract method: a class built on
+    QNetworkProxyFactory writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnetworkproxyfactory.html#queryProxy
@@ -312,10 +310,9 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    query : Optional[QNetworkProxyQuery]
+    query : QNetworkProxyQuery
       Passed on as a value: Qt reads the C++ QNetworkProxyQuery, which stays
-      Python's own. May be left out, as in Qt: a new 'QNetworkProxyQuery()'
-      is then passed on.
+      Python's own.
 
     Returns
     -------
@@ -323,14 +320,3 @@ class QNetworkProxyFactory(CuteMixin, metaclass=MetaCute):
     QList[QNetworkProxy]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QNetworkProxy> QNetworkProxyFactory::queryProxy(const
-    #      QNetworkProxyQuery &query)
-    if query is None:
-      from . import QNetworkProxyQuery
-      query = QNetworkProxyQuery()
-    address = self.uglySide.call(
-        'ritual_ZN20QNetworkProxyFactory10queryProxyERK18QNetworkProxyQuery',
-        self._valueOf(query),
-    )
-    from . import QNetworkProxy
-    return QList[QNetworkProxy]._cuteOwning(address)

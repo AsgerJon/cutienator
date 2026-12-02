@@ -337,8 +337,8 @@ class QUrlModel(QStandardItemModel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QUrlModel'
 
-  #  A C++ QUrlModel Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QUrlModel Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QUrlModel'
 
@@ -436,7 +436,10 @@ class QUrlModel(QStandardItemModel):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QUrlModel::mimeTypes() const
-    address = self.uglySide.call('ritual_ZNK9QUrlModel9mimeTypesEv')
+    ritual = 'ritual_ZNK9QUrlModel9mimeTypesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK9QUrlModel9mimeTypesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(QList[QModelIndex])
@@ -463,10 +466,10 @@ class QUrlModel(QStandardItemModel):
       no object.
     """
     #  QMimeData *QUrlModel::mimeData(const QModelIndexList &indexes) const
-    address = self.uglySide.call(
-        'ritual_ZNK9QUrlModel8mimeDataERK5QListI11QModelIndexE',
-        self._valueOf(indexes),
-    )
+    ritual = 'ritual_ZNK9QUrlModel8mimeDataERK5QListI11QModelIndexE'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK9QUrlModel8mimeDataERK5QListI11QModelIndexE'
+    address = self.uglySide.call(ritual, self._valueOf(indexes))
     from ..QtCore import QMimeData
     return QMimeData._cuteAt(address)
 

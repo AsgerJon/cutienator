@@ -51,6 +51,9 @@
     "ritual_set_17QIconLoaderEngine10m_iconName": [
       "nothing", "address", "text"
     ],
-    "ritual_get_17QIconLoaderEngine6m_info": ["address", "address"]
+    "ritual_get_17QIconLoaderEngine6m_info": ["address", "address"],
+    "ritual_own_ZN17QIconLoaderEngine14availableSizesEN5QIcon4ModeENS0_5StateE": [
+      "address", "address", "int", "int"
+    ]
   }
 }

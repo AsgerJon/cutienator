@@ -194,6 +194,7 @@
     ],
     "ritual_ZN11QMqttClient6d_funcEv": ["address", "address"],
     "ritual_ZNK11QMqttClient6d_funcEv": ["address", "address"],
-    "ritual_take_QMqttClient": ["bool", "address", "chars", "address"]
+    "ritual_take_QMqttClient": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QMqttClient": ["address"]
   }
 }

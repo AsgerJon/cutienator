@@ -27,6 +27,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractOAuthPrivate = WAIT['QAbstractOAuthPrivate']
   QAbstractOAuthReplyHandler = WAIT['QAbstractOAuthReplyHandler']
   QByteArray = WAIT['QByteArray']
   QNetworkAccessManager = WAIT['QNetworkAccessManager']
@@ -61,8 +62,8 @@ class QAbstractOAuth(QObject):
   'tokenChanged', 'statusChanged', 'authorizationUrlChanged',
   'extraTokensChanged', 'contentTypeChanged', 'authorizeWithBrowser',
   'granted', 'finished', 'replyDataReceived', 'setStatus', 'callback',
-  'generateRandomString', 'd_func'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'generateRandomString', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,9 +90,7 @@ class QAbstractOAuth(QObject):
   What has no ritual
   ------------------
 
-  5 of the 50 functions Qt declares: 2 not a gap; 2 forbidden; 1 the class is
-  abstract, so C++ cannot make one, and the C++ class of ours does not fill
-  in every function it leaves open.
+  4 of the 50 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -108,7 +107,7 @@ class QAbstractOAuth(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractOAuth that has no cute function yet,
-    '__init__', 'modifyParametersFunction', 'requestFailed',
+    'modifyParametersFunction', 'requestFailed',
     'resourceOwnerAuthorization', 'setModifyParametersFunction', holds a
     function that raises 'NotImplementedError', and its docstring says why.
   """
@@ -258,8 +257,8 @@ class QAbstractOAuth(QObject):
       'replyDataReceived',
   )
 
-  #  A C++ QAbstractOAuth Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractOAuth Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractOAuth'
 
@@ -268,26 +267,6 @@ class QAbstractOAuth(QObject):
   #  A class of a program that writes one of them anew is refused, since Qt
   #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'head': (
-          'QNetworkReply *QAbstractOAuth::head(const QUrl &, const '
-          'QVariantMap &)',
-      ),
-      'get': (
-          'QNetworkReply *QAbstractOAuth::get(const QUrl &, const '
-          'QVariantMap &)',
-      ),
-      'post': (
-          'QNetworkReply *QAbstractOAuth::post(const QUrl &, const '
-          'QVariantMap &)',
-      ),
-      'put': (
-          'QNetworkReply *QAbstractOAuth::put(const QUrl &, const '
-          'QVariantMap &)',
-      ),
-      'deleteResource': (
-          'QNetworkReply *QAbstractOAuth::deleteResource(const QUrl &, '
-          'const QVariantMap &)',
-      ),
       'resourceOwnerAuthorization': (
           'void QAbstractOAuth::resourceOwnerAuthorization(const QUrl &, '
           'const QMultiMap<QString, QVariant> &)',
@@ -299,6 +278,47 @@ class QAbstractOAuth(QObject):
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'head': (
+          ('_ZN14QAbstractOAuth4headERK4QUrlRK4QMapI7QString8QVariantE',
+           ('address', 'address', 'QtNetwork:QNetworkReply'),
+           (
+               ('address', 'value', 'QtCore:QUrl'),
+               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+           )),
+      ),
+      'get': (
+          ('_ZN14QAbstractOAuth3getERK4QUrlRK4QMapI7QString8QVariantE',
+           ('address', 'address', 'QtNetwork:QNetworkReply'),
+           (
+               ('address', 'value', 'QtCore:QUrl'),
+               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+           )),
+      ),
+      'post': (
+          ('_ZN14QAbstractOAuth4postERK4QUrlRK4QMapI7QString8QVariantE',
+           ('address', 'address', 'QtNetwork:QNetworkReply'),
+           (
+               ('address', 'value', 'QtCore:QUrl'),
+               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+           )),
+      ),
+      'put': (
+          ('_ZN14QAbstractOAuth3putERK4QUrlRK4QMapI7QString8QVariantE',
+           ('address', 'address', 'QtNetwork:QNetworkReply'),
+           (
+               ('address', 'value', 'QtCore:QUrl'),
+               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+           )),
+      ),
+      'deleteResource': (
+          ('_ZN14QAbstractOAuth14deleteResourceERK4QUrlRK4QMapI7QString8QVa'
+           'riantE',
+           ('address', 'address', 'QtNetwork:QNetworkReply'),
+           (
+               ('address', 'value', 'QtCore:QUrl'),
+               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+           )),
+      ),
       'prepareRequest': (
           ('_ZN14QAbstractOAuth14prepareRequestEP15QNetworkRequestRK10QByte'
            'ArrayS4_',
@@ -682,18 +702,38 @@ class QAbstractOAuth(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QAbstractOAuthPrivate)
+  @overload(QAbstractOAuthPrivate, QObject)
+  @overload(QAbstractOAuthPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAbstractOAuthPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    Qt's 'QAbstractOAuth::QAbstractOAuth(QAbstractOAuthPrivate &a0, QObject
-    *parent)': the class is abstract, so C++ cannot make one, and the C++
-    class of ours does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QAbstractOAuth::QAbstractOAuth(QAbstractOAuthPrivate &a0, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#QAbstractOAuth
+
+    Parameters
+    ----------
+
+    dd : QAbstractOAuthPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QAbstractOAuth.__init__' has no cute function yet. Qt's "
-        "'QAbstractOAuth::QAbstractOAuth(QAbstractOAuthPrivate &a0, QObject "
-        "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+    #  QAbstractOAuth::QAbstractOAuth(QAbstractOAuthPrivate &a0, QObject
+    #      *parent)
+    self._noteCreation(QAbstractOAuth, lambda: Rituals.call(
+        'ritual_ZN14QAbstractOAuthC1ER21QAbstractOAuthPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -715,16 +755,18 @@ class QAbstractOAuth(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
+  @abstract
   def head(
       self,
       url: QUrl,
-      parameters: Optional[QMap[str, QVariant]] = None,
+      parameters: QMap[str, QVariant],
   ) -> Optional[QNetworkReply]:
     """
-    Calls Qt's 'QNetworkReply *QAbstractOAuth::head(const QUrl &url, const
-    QVariantMap &parameters)'.
+    Qt's 'QNetworkReply *QAbstractOAuth::head(const QUrl &url, const
+    QVariantMap &parameters)', an abstract method: a class built on
+    QAbstractOAuth writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#head
 
@@ -734,11 +776,10 @@ class QAbstractOAuth(QObject):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : Optional[QMap[str, QVariant]]
+    parameters : QMap[str, QVariant]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
-      QVariant]()' is then passed on.
+      a value does not fit.
 
     Returns
     -------
@@ -747,28 +788,19 @@ class QAbstractOAuth(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QNetworkReply *QAbstractOAuth::head(const QUrl &url, const QVariantMap
-    #      &parameters)
-    if parameters is None:
-      from ..QtCore import QVariant
-      parameters = QMap[str, QVariant]()
-    address = self.uglySide.call(
-        'ritual_ZN14QAbstractOAuth4headERK4QUrlRK4QMapI7QString8QVariantE',
-        self._valueOf(url), self._valueOf(parameters),
-    )
-    from ..QtNetwork import QNetworkReply
-    return QNetworkReply._cuteAt(address)
 
-  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
+  @abstract
   def get(
       self,
       url: QUrl,
-      parameters: Optional[QMap[str, QVariant]] = None,
+      parameters: QMap[str, QVariant],
   ) -> Optional[QNetworkReply]:
     """
-    Calls Qt's 'QNetworkReply *QAbstractOAuth::get(const QUrl &url, const
-    QVariantMap &parameters)'.
+    Qt's 'QNetworkReply *QAbstractOAuth::get(const QUrl &url, const
+    QVariantMap &parameters)', an abstract method: a class built on
+    QAbstractOAuth writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#get
 
@@ -778,11 +810,10 @@ class QAbstractOAuth(QObject):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : Optional[QMap[str, QVariant]]
+    parameters : QMap[str, QVariant]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
-      QVariant]()' is then passed on.
+      a value does not fit.
 
     Returns
     -------
@@ -791,28 +822,19 @@ class QAbstractOAuth(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QNetworkReply *QAbstractOAuth::get(const QUrl &url, const QVariantMap
-    #      &parameters)
-    if parameters is None:
-      from ..QtCore import QVariant
-      parameters = QMap[str, QVariant]()
-    address = self.uglySide.call(
-        'ritual_ZN14QAbstractOAuth3getERK4QUrlRK4QMapI7QString8QVariantE',
-        self._valueOf(url), self._valueOf(parameters),
-    )
-    from ..QtNetwork import QNetworkReply
-    return QNetworkReply._cuteAt(address)
 
-  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
+  @abstract
   def post(
       self,
       url: QUrl,
-      parameters: Optional[QMap[str, QVariant]] = None,
+      parameters: QMap[str, QVariant],
   ) -> Optional[QNetworkReply]:
     """
-    Calls Qt's 'QNetworkReply *QAbstractOAuth::post(const QUrl &url, const
-    QVariantMap &parameters)'.
+    Qt's 'QNetworkReply *QAbstractOAuth::post(const QUrl &url, const
+    QVariantMap &parameters)', an abstract method: a class built on
+    QAbstractOAuth writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#post
 
@@ -822,11 +844,10 @@ class QAbstractOAuth(QObject):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : Optional[QMap[str, QVariant]]
+    parameters : QMap[str, QVariant]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
-      QVariant]()' is then passed on.
+      a value does not fit.
 
     Returns
     -------
@@ -835,28 +856,19 @@ class QAbstractOAuth(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QNetworkReply *QAbstractOAuth::post(const QUrl &url, const QVariantMap
-    #      &parameters)
-    if parameters is None:
-      from ..QtCore import QVariant
-      parameters = QMap[str, QVariant]()
-    address = self.uglySide.call(
-        'ritual_ZN14QAbstractOAuth4postERK4QUrlRK4QMapI7QString8QVariantE',
-        self._valueOf(url), self._valueOf(parameters),
-    )
-    from ..QtNetwork import QNetworkReply
-    return QNetworkReply._cuteAt(address)
 
-  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
+  @abstract
   def put(
       self,
       url: QUrl,
-      parameters: Optional[QMap[str, QVariant]] = None,
+      parameters: QMap[str, QVariant],
   ) -> Optional[QNetworkReply]:
     """
-    Calls Qt's 'QNetworkReply *QAbstractOAuth::put(const QUrl &url, const
-    QVariantMap &parameters)'.
+    Qt's 'QNetworkReply *QAbstractOAuth::put(const QUrl &url, const
+    QVariantMap &parameters)', an abstract method: a class built on
+    QAbstractOAuth writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#put
 
@@ -866,11 +878,10 @@ class QAbstractOAuth(QObject):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : Optional[QMap[str, QVariant]]
+    parameters : QMap[str, QVariant]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
-      QVariant]()' is then passed on.
+      a value does not fit.
 
     Returns
     -------
@@ -879,28 +890,19 @@ class QAbstractOAuth(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QNetworkReply *QAbstractOAuth::put(const QUrl &url, const QVariantMap
-    #      &parameters)
-    if parameters is None:
-      from ..QtCore import QVariant
-      parameters = QMap[str, QVariant]()
-    address = self.uglySide.call(
-        'ritual_ZN14QAbstractOAuth3putERK4QUrlRK4QMapI7QString8QVariantE',
-        self._valueOf(url), self._valueOf(parameters),
-    )
-    from ..QtNetwork import QNetworkReply
-    return QNetworkReply._cuteAt(address)
 
-  @overload(QUrl)
   @overload(QUrl, QMap[str, QVariant])
+  @abstract
   def deleteResource(
       self,
       url: QUrl,
-      parameters: Optional[QMap[str, QVariant]] = None,
+      parameters: QMap[str, QVariant],
   ) -> Optional[QNetworkReply]:
     """
-    Calls Qt's 'QNetworkReply *QAbstractOAuth::deleteResource(const QUrl
-    &url, const QVariantMap &parameters)'.
+    Qt's 'QNetworkReply *QAbstractOAuth::deleteResource(const QUrl &url,
+    const QVariantMap &parameters)', an abstract method: a class built on
+    QAbstractOAuth writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractoauth.html#deleteResource
 
@@ -910,11 +912,10 @@ class QAbstractOAuth(QObject):
     url : QUrl
       Passed on as a value: Qt reads the C++ QUrl, which stays Python's own.
 
-    parameters : Optional[QMap[str, QVariant]]
+    parameters : QMap[str, QVariant]
       Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
       own. A dict of Python is made into one first, and refused when a key or
-      a value does not fit. May be left out, as in Qt: a new 'QMap[str,
-      QVariant]()' is then passed on.
+      a value does not fit.
 
     Returns
     -------
@@ -923,18 +924,6 @@ class QAbstractOAuth(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QNetworkReply *QAbstractOAuth::deleteResource(const QUrl &url, const
-    #      QVariantMap &parameters)
-    if parameters is None:
-      from ..QtCore import QVariant
-      parameters = QMap[str, QVariant]()
-    address = self.uglySide.call(
-        'ritual_ZN14QAbstractOAuth14deleteResourceERK4QUrlRK4QMapI7QString8'
-        'QVariantE',
-        self._valueOf(url), self._valueOf(parameters),
-    )
-    from ..QtNetwork import QNetworkReply
-    return QNetworkReply._cuteAt(address)
 
   @overload(QNetworkRequest, QByteArray, QByteArray)
   @overload(NoneType, QByteArray, QByteArray)

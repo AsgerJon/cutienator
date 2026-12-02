@@ -47,6 +47,7 @@
     ],
     "ritual_take_QQuickScrollIndicatorAttached": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickScrollIndicatorAttached": ["address"]
   }
 }

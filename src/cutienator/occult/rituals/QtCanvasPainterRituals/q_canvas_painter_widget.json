@@ -65,6 +65,7 @@
     "ritual_take_QCanvasPainterWidget": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QCanvasPainterWidget": ["address"],
     "ritual_own_ZN20QCanvasPainterWidget19initializeResourcesEP14QCanvasPainter": [
       "nothing", "address", "address"
     ],

@@ -55,6 +55,7 @@
       "address", "address"
     ],
     "ritual_take_QQmlPartsModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlPartsModel": ["address"],
     "ritual_own_ZNK14QQmlPartsModel5countEv": ["int", "address"],
     "ritual_own_ZNK14QQmlPartsModel7isValidEv": ["bool", "address"],
     "ritual_own_ZNK14QQmlPartsModel7indexOfEP7QObjectS1_": [
@@ -99,6 +100,9 @@
     "ritual_list_add_QQmlPartsModel_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QQmlPartsModel_ptr": ["long long", "address"],
     "ritual_list_at_QQmlPartsModel_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_QQmlPartsModel_ptr": ["nothing", "address"]
+    "ritual_list_drop_QQmlPartsModel_ptr": ["nothing", "address"],
+    "ritual_own_ZN14QQmlPartsModel15setWatchedRolesERK5QListI10QByteArrayE": [
+      "nothing", "address", "address"
+    ]
   }
 }

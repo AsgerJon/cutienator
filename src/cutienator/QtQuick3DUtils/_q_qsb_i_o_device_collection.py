@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from . import QQsbCollection
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -47,19 +48,17 @@ class QQsbIODeviceCollection(QQsbCollection):
   -----------
 
   Every function of Qt's QQsbIODeviceCollection that has a ritual and that
-  Python can call so far, 5 names in all: 'map', 'unmap', 'addEntry',
-  'extractEntry', 'dumpInfo'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QQsbIODeviceCollection that Python can
-  read are attributes, 3 in all: 'device', 'devOwner', 'version'; see the
-  section 'NAMESPACE'.
+  Python can call so far, 6 names in all: 'map', 'unmap', 'availableEntries',
+  'addEntry', 'extractEntry', 'dumpInfo'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QQsbIODeviceCollection that
+  Python can read are attributes, 4 in all: 'device', 'devOwner', 'version',
+  'entries'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQsbIODeviceCollection::~QQsbIODeviceCollection()': the destructor:
     Python never removes a C++ QQsbIODeviceCollection.
-  - Qt's 'EntryMap QQsbIODeviceCollection::availableEntries() const': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -113,8 +112,8 @@ class QQsbIODeviceCollection(QQsbCollection):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQsbIODeviceCollection'
 
-  #  A C++ QQsbIODeviceCollection Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQsbIODeviceCollection Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQsbIODeviceCollection'
 
@@ -131,6 +130,7 @@ class QQsbIODeviceCollection(QQsbCollection):
   device = Field()
   devOwner = Field()
   version = Field()
+  entries = Field()
 
   #  Virtual Variables
 
@@ -169,6 +169,40 @@ class QQsbIODeviceCollection(QQsbCollection):
     #  reads the data member quint8 QQsbIODeviceCollection::version
     return self.uglySide.call('ritual_get_22QQsbIODeviceCollection7version')
 
+  @entries.GET
+  def _getEntries(self) -> QSet[QQsbCollection.Entry]:
+    """
+    Reads Qt's data member 'QQsbCollection::EntryMap
+    QQsbIODeviceCollection::entries' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQsbIODeviceCollection. It keeps this object alive while it is held.
+    """
+    #  reads the data member EntryMap QQsbIODeviceCollection::entries
+    address = self.uglySide.call(
+        'ritual_get_22QQsbIODeviceCollection7entries',
+    )
+    return QSet[QQsbCollection.Entry]._cuteInside(address, self)
+
+  def availableEntries(self) -> QSet[QQsbCollection.Entry]:
+    """
+    Calls Qt's 'EntryMap QQsbIODeviceCollection::availableEntries() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqsbiodevicecollection.html#availableEntries
+
+    Returns
+    -------
+
+    QSet[QQsbCollection.Entry]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  EntryMap QQsbIODeviceCollection::availableEntries() const
+    ritual = 'ritual_ZNK22QQsbIODeviceCollection16availableEntriesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK22QQsbIODeviceCollection16availableEntriesEv'
+    address = self.uglySide.call(ritual)
+    return QSet[QQsbCollection.Entry]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,6 +232,22 @@ class QQsbIODeviceCollection(QQsbCollection):
       raise TypeException('version', value, int)
     #  writes the data member quint8 QQsbIODeviceCollection::version
     self.uglySide.call('ritual_set_22QQsbIODeviceCollection7version', value)
+
+  @entries.SET
+  def _setEntries(self, value: QSet[QQsbCollection.Entry]) -> None:
+    """
+    Writes Qt's data member 'QQsbCollection::EntryMap
+    QQsbIODeviceCollection::entries'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQsbCollection.Entry](value)
+    if not isinstance(value, QSet[QQsbCollection.Entry]):
+      raise TypeException('entries', value, QSet[QQsbCollection.Entry])
+    #  writes the data member EntryMap QQsbIODeviceCollection::entries
+    self.uglySide.call(
+        'ritual_set_22QQsbIODeviceCollection7entries', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

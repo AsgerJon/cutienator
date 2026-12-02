@@ -18,6 +18,7 @@
     "ritual_take_QTableWidgetMimeData": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QTableWidgetMimeData": ["address"],
     "ritual_get_20QTableWidgetMimeData5items": ["address", "address"],
     "ritual_set_20QTableWidgetMimeData5items": [
       "nothing", "address", "address"

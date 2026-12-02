@@ -91,87 +91,96 @@ typedef QString * (*CuteQAccessibleQuickPopupItemCall10)(const void *, int, int 
 typedef void (*CuteQAccessibleQuickPopupItemCall11)(const void *, int, const QString *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void (*CuteQAccessibleQuickPopupItemCall12)(const void *, const QString *, int *);
+typedef const QList<QString> * (*CuteQAccessibleQuickPopupItemCall12)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QVariant * (*CuteQAccessibleQuickPopupItemCall13)(const void *, int *);
+typedef void (*CuteQAccessibleQuickPopupItemCall13)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void (*CuteQAccessibleQuickPopupItemCall14)(const void *, const QVariant *, int *);
+typedef const QList<QString> * (*CuteQAccessibleQuickPopupItemCall14)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 typedef const QVariant * (*CuteQAccessibleQuickPopupItemCall15)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QVariant * (*CuteQAccessibleQuickPopupItemCall16)(const void *, int *);
+typedef void (*CuteQAccessibleQuickPopupItemCall16)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 typedef const QVariant * (*CuteQAccessibleQuickPopupItemCall17)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef int (*CuteQAccessibleQuickPopupItemCall18)(const void *, int *);
+typedef const QVariant * (*CuteQAccessibleQuickPopupItemCall18)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void (*CuteQAccessibleQuickPopupItemCall19)(const void *, int, int, int *);
+typedef const QVariant * (*CuteQAccessibleQuickPopupItemCall19)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void (*CuteQAccessibleQuickPopupItemCall20)(const void *, int, int *);
+typedef int (*CuteQAccessibleQuickPopupItemCall20)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void (*CuteQAccessibleQuickPopupItemCall21)(const void *, int, int, int, int *);
+typedef void (*CuteQAccessibleQuickPopupItemCall21)(const void *, int, int, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef int (*CuteQAccessibleQuickPopupItemCall22)(const void *, int *);
+typedef void (*CuteQAccessibleQuickPopupItemCall22)(const void *, int, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void (*CuteQAccessibleQuickPopupItemCall23)(const void *, int, int *);
+typedef void (*CuteQAccessibleQuickPopupItemCall23)(const void *, int, int, int, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef QString * (*CuteQAccessibleQuickPopupItemCall24)(const void *, int, int, int *);
+typedef int (*CuteQAccessibleQuickPopupItemCall24)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef int (*CuteQAccessibleQuickPopupItemCall25)(const void *, int *);
+typedef void (*CuteQAccessibleQuickPopupItemCall25)(const void *, int, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QRect * (*CuteQAccessibleQuickPopupItemCall26)(const void *, int, int *);
+typedef QString * (*CuteQAccessibleQuickPopupItemCall26)(const void *, int, int, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef int (*CuteQAccessibleQuickPopupItemCall27)(const void *, const QPoint *, int *);
+typedef int (*CuteQAccessibleQuickPopupItemCall27)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void (*CuteQAccessibleQuickPopupItemCall28)(const void *, int, int, int *);
+typedef const QRect * (*CuteQAccessibleQuickPopupItemCall28)(const void *, int, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QVariant * (*CuteQAccessibleQuickPopupItemCall29)(const void *, int, int *);
+typedef int (*CuteQAccessibleQuickPopupItemCall29)(const void *, const QPoint *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void * (*CuteQAccessibleQuickPopupItemCall30)(const void *, int, int *);
+typedef void (*CuteQAccessibleQuickPopupItemCall30)(const void *, int, int, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void * (*CuteQAccessibleQuickPopupItemCall31)(const void *, int *);
+typedef const QList<QAccessible::Attribute> * (*CuteQAccessibleQuickPopupItemCall31)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void * (*CuteQAccessibleQuickPopupItemCall32)(const void *, int *);
+typedef const QVariant * (*CuteQAccessibleQuickPopupItemCall32)(const void *, int, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QColor * (*CuteQAccessibleQuickPopupItemCall33)(const void *, int *);
+typedef void * (*CuteQAccessibleQuickPopupItemCall33)(const void *, int, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QColor * (*CuteQAccessibleQuickPopupItemCall34)(const void *, int *);
+typedef void * (*CuteQAccessibleQuickPopupItemCall34)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void (*CuteQAccessibleQuickPopupItemCall35)(const void *, int, void *, int *);
+typedef void * (*CuteQAccessibleQuickPopupItemCall35)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef QString * (*CuteQAccessibleQuickPopupItemCall36)(const void *, const QString *, int *);
+typedef const QColor * (*CuteQAccessibleQuickPopupItemCall36)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef QString * (*CuteQAccessibleQuickPopupItemCall37)(const void *, const QString *, int *);
+typedef const QColor * (*CuteQAccessibleQuickPopupItemCall37)(const void *, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef void (*CuteQAccessibleQuickPopupItemCall38)(const void *, int, void *, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef QString * (*CuteQAccessibleQuickPopupItemCall39)(const void *, const QString *, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef QString * (*CuteQAccessibleQuickPopupItemCall40)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(accessibility)
 class CuteQAccessibleQuickPopupItem : public QAccessibleQuickPopupItem {
 public:
   using QAccessibleQuickPopupItem::QAccessibleQuickPopupItem;
-  void *taken[38] = {};
+  void *taken[41] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(accessibility)
@@ -247,158 +256,176 @@ public:
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN26QAccessibleActionInterface8doActionERK7QString")) {
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface11actionNamesEv")) {
       taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK25QAccessibleValueInterface12currentValueEv")) {
+    if (!std::strcmp(key, "_ZN26QAccessibleActionInterface8doActionERK7QString")) {
       taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN25QAccessibleValueInterface15setCurrentValueERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface20keyBindingsForActionERK7QString")) {
       taken[14] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK25QAccessibleValueInterface12maximumValueEv")) {
+    if (!std::strcmp(key, "_ZNK25QAccessibleValueInterface12currentValueEv")) {
       taken[15] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK25QAccessibleValueInterface12minimumValueEv")) {
+    if (!std::strcmp(key, "_ZN25QAccessibleValueInterface15setCurrentValueERK8QVariant")) {
       taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK25QAccessibleValueInterface15minimumStepSizeEv")) {
+    if (!std::strcmp(key, "_ZNK25QAccessibleValueInterface12maximumValueEv")) {
       taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface14selectionCountEv")) {
+    if (!std::strcmp(key, "_ZNK25QAccessibleValueInterface12minimumValueEv")) {
       taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface12addSelectionEii")) {
+    if (!std::strcmp(key, "_ZNK25QAccessibleValueInterface15minimumStepSizeEv")) {
       taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface15removeSelectionEi")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface14selectionCountEv")) {
       taken[20] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface12setSelectionEiii")) {
+    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface12addSelectionEii")) {
       taken[21] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface14cursorPositionEv")) {
+    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface15removeSelectionEi")) {
       taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface17setCursorPositionEi")) {
+    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface12setSelectionEiii")) {
       taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface4textEii")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface14cursorPositionEv")) {
       taken[24] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface14characterCountEv")) {
+    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface17setCursorPositionEi")) {
       taken[25] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface13characterRectEi")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface4textEii")) {
       taken[26] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface13offsetAtPointERK6QPoint")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface14characterCountEv")) {
       taken[27] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface17scrollToSubstringEii")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface13characterRectEi")) {
       taken[28] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK30QAccessibleAttributesInterface14attributeValueEN11QAccessible9AttributeE")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface13offsetAtPointERK6QPoint")) {
       taken[29] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN20QAccessibleInterface14interface_castEN11QAccessible13InterfaceTypeE")) {
+    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface17scrollToSubstringEii")) {
       taken[30] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface6objectEv")) {
+    if (!std::strcmp(key, "_ZNK30QAccessibleAttributesInterface13attributeKeysEv")) {
       taken[31] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface10focusChildEv")) {
+    if (!std::strcmp(key, "_ZNK30QAccessibleAttributesInterface14attributeValueEN11QAccessible9AttributeE")) {
       taken[32] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface15foregroundColorEv")) {
+    if (!std::strcmp(key, "_ZN20QAccessibleInterface14interface_castEN11QAccessible13InterfaceTypeE")) {
       taken[33] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface15backgroundColorEv")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface6objectEv")) {
       taken[34] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN20QAccessibleInterface12virtual_hookEiPv")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface10focusChildEv")) {
       taken[35] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface19localizedActionNameERK7QString")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface15foregroundColorEv")) {
       taken[36] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface26localizedActionDescriptionERK7QString")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface15backgroundColorEv")) {
       taken[37] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZN20QAccessibleInterface12virtual_hookEiPv")) {
+      taken[38] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface19localizedActionNameERK7QString")) {
+      taken[39] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface26localizedActionDescriptionERK7QString")) {
+      taken[40] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
@@ -409,10 +436,10 @@ public:
   //  QAccessible::State QAccessibleQuickPopupItem::state() const
   QAccessible::State state() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall0 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall0>(taken[0]);
-      const QAccessible::State * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall0 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall0>(taken[0]);
+      const QAccessible::State * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAccessibleQuickPopupItem::state();
   }
@@ -422,10 +449,10 @@ public:
   //  bool QAccessibleQuickItem::isValid() const
   bool isValid() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall1 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall1 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAccessibleQuickItem::isValid();
   }
@@ -435,10 +462,10 @@ public:
   //  QWindow *QAccessibleQuickItem::window() const
   QWindow *window() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall2 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall2>(taken[2]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QWindow *>(given);
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall2 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QWindow *>(cuteGiven);
     }
     return QAccessibleQuickItem::window();
   }
@@ -448,10 +475,10 @@ public:
   //  QRect QAccessibleQuickItem::rect() const
   QRect rect() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall3 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall3>(taken[3]);
-      const QRect * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall3 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall3>(taken[3]);
+      const QRect * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAccessibleQuickItem::rect();
   }
@@ -462,10 +489,10 @@ public:
   //      const
   QAccessibleInterface *childAt(int x, int y) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall4 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall4>(taken[4]);
-      void * given = call(this, x, y, &handled);
-      if (handled) return static_cast<QAccessibleInterface *>(given);
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall4 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, x, y, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
     return QAccessibleQuickItem::childAt(x, y);
   }
@@ -475,10 +502,10 @@ public:
   //  QAccessibleInterface *QAccessibleQuickItem::parent() const
   QAccessibleInterface *parent() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall5 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall5>(taken[5]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QAccessibleInterface *>(given);
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall5 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
     return QAccessibleQuickItem::parent();
   }
@@ -488,10 +515,10 @@ public:
   //  QAccessibleInterface *QAccessibleQuickItem::child(int index) const
   QAccessibleInterface *child(int index) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall6 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall6>(taken[6]);
-      void * given = call(this, index, &handled);
-      if (handled) return static_cast<QAccessibleInterface *>(given);
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall6 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall6>(taken[6]);
+      void * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
     return QAccessibleQuickItem::child(index);
   }
@@ -501,10 +528,10 @@ public:
   //  int QAccessibleQuickItem::childCount() const
   int childCount() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall7 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall7>(taken[7]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall7 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall7>(taken[7]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAccessibleQuickItem::childCount();
   }
@@ -515,10 +542,10 @@ public:
   //      *iface) const
   int indexOfChild(const QAccessibleInterface *iface) const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall8 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall8>(taken[8]);
-      int given = call(this, iface, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall8 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall8>(taken[8]);
+      int cuteGiven = cuteCall(this, iface, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAccessibleQuickItem::indexOfChild(iface);
   }
@@ -528,10 +555,10 @@ public:
   //  QAccessible::Role QAccessibleQuickItem::role() const
   QAccessible::Role role() const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall9 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall9>(taken[9]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QAccessible::Role>(given);
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall9 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall9>(taken[9]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessible::Role>(cuteGiven);
     }
     return QAccessibleQuickItem::role();
   }
@@ -541,13 +568,13 @@ public:
   //  QString QAccessibleQuickItem::text(QAccessible::Text a0) const
   QString text(QAccessible::Text a0) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall10 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall10>(taken[10]);
-      QString * given = call(this, static_cast<int>(a0), &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall10 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall10>(taken[10]);
+      QString * cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QAccessibleQuickItem::text(a0);
@@ -559,36 +586,64 @@ public:
   //      QString &text)
   void setText(QAccessible::Text a0, const QString &text) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall11 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall11>(taken[11]);
-      call(this, static_cast<int>(a0), &text, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall11 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall11>(taken[11]);
+      cuteCall(this, static_cast<int>(a0), &text, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAccessibleQuickItem::setText(a0, text);
   }
 #endif  // QT_CONFIG(accessibility)
 
 #if QT_CONFIG(accessibility)
+  //  QStringList QAccessibleQuickItem::actionNames() const
+  QStringList actionNames() const override {
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall12 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall12>(taken[12]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAccessibleQuickItem::actionNames();
+  }
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
   //  void QAccessibleQuickItem::doAction(const QString &actionName)
   void doAction(const QString &actionName) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall12 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall12>(taken[12]);
-      call(this, &actionName, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall13 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall13>(taken[13]);
+      cuteCall(this, &actionName, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAccessibleQuickItem::doAction(actionName);
   }
 #endif  // QT_CONFIG(accessibility)
 
 #if QT_CONFIG(accessibility)
+  //  QStringList QAccessibleQuickItem::keyBindingsForAction(const QString
+  //      &actionName) const
+  QStringList keyBindingsForAction(
+      const QString &actionName) const override {
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall14 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall14>(taken[14]);
+      const QList<QString> * cuteGiven = cuteCall(this, &actionName, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAccessibleQuickItem::keyBindingsForAction(actionName);
+  }
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
   //  QVariant QAccessibleQuickItem::currentValue() const
   QVariant currentValue() const override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall13 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall13>(taken[13]);
-      const QVariant * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall15 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall15>(taken[15]);
+      const QVariant * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAccessibleQuickItem::currentValue();
   }
@@ -597,11 +652,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  void QAccessibleQuickItem::setCurrentValue(const QVariant &value)
   void setCurrentValue(const QVariant &value) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall14 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall14>(taken[14]);
-      call(this, &value, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall16 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall16>(taken[16]);
+      cuteCall(this, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAccessibleQuickItem::setCurrentValue(value);
   }
@@ -610,11 +665,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  QVariant QAccessibleQuickItem::maximumValue() const
   QVariant maximumValue() const override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall15 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall15>(taken[15]);
-      const QVariant * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall17 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall17>(taken[17]);
+      const QVariant * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAccessibleQuickItem::maximumValue();
   }
@@ -623,11 +678,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  QVariant QAccessibleQuickItem::minimumValue() const
   QVariant minimumValue() const override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall16 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall16>(taken[16]);
-      const QVariant * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall18 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall18>(taken[18]);
+      const QVariant * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAccessibleQuickItem::minimumValue();
   }
@@ -636,11 +691,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  QVariant QAccessibleQuickItem::minimumStepSize() const
   QVariant minimumStepSize() const override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall17 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall17>(taken[17]);
-      const QVariant * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall19 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall19>(taken[19]);
+      const QVariant * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAccessibleQuickItem::minimumStepSize();
   }
@@ -649,11 +704,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  int QAccessibleQuickItem::selectionCount() const
   int selectionCount() const override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall18 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall18>(taken[18]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall20 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall20>(taken[20]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAccessibleQuickItem::selectionCount();
   }
@@ -663,11 +718,11 @@ public:
   //  void QAccessibleQuickItem::addSelection(int startOffset, int
   //      endOffset)
   void addSelection(int startOffset, int endOffset) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall19 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall19>(taken[19]);
-      call(this, startOffset, endOffset, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall21 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall21>(taken[21]);
+      cuteCall(this, startOffset, endOffset, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAccessibleQuickItem::addSelection(startOffset, endOffset);
   }
@@ -676,11 +731,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  void QAccessibleQuickItem::removeSelection(int selectionIndex)
   void removeSelection(int selectionIndex) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall20 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall20>(taken[20]);
-      call(this, selectionIndex, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall22 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall22>(taken[22]);
+      cuteCall(this, selectionIndex, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAccessibleQuickItem::removeSelection(selectionIndex);
   }
@@ -693,11 +748,11 @@ public:
       int selectionIndex,
       int startOffset,
       int endOffset) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall21 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall21>(taken[21]);
-      call(this, selectionIndex, startOffset, endOffset, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall23 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall23>(taken[23]);
+      cuteCall(this, selectionIndex, startOffset, endOffset, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAccessibleQuickItem::setSelection(selectionIndex, startOffset, endOffset);
   }
@@ -706,11 +761,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  int QAccessibleQuickItem::cursorPosition() const
   int cursorPosition() const override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall22 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall22>(taken[22]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall24 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall24>(taken[24]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAccessibleQuickItem::cursorPosition();
   }
@@ -719,11 +774,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  void QAccessibleQuickItem::setCursorPosition(int position)
   void setCursorPosition(int position) override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall23 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall23>(taken[23]);
-      call(this, position, &handled);
-      if (handled) return;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall25 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall25>(taken[25]);
+      cuteCall(this, position, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAccessibleQuickItem::setCursorPosition(position);
   }
@@ -733,14 +788,14 @@ public:
   //  QString QAccessibleQuickItem::text(int startOffset, int endOffset)
   //      const
   QString text(int startOffset, int endOffset) const override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall24 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall24>(taken[24]);
-      QString * given = call(this, startOffset, endOffset, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall26 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall26>(taken[26]);
+      QString * cuteGiven = cuteCall(this, startOffset, endOffset, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QAccessibleQuickItem::text(startOffset, endOffset);
@@ -750,11 +805,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  int QAccessibleQuickItem::characterCount() const
   int characterCount() const override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall25 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall25>(taken[25]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall27 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall27>(taken[27]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAccessibleQuickItem::characterCount();
   }
@@ -763,11 +818,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  QRect QAccessibleQuickItem::characterRect(int a0) const
   QRect characterRect(int a0) const override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall26 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall26>(taken[26]);
-      const QRect * given = call(this, a0, &handled);
-      if (handled && given) return *given;
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall28 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall28>(taken[28]);
+      const QRect * cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAccessibleQuickItem::characterRect(a0);
   }
@@ -776,11 +831,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  int QAccessibleQuickItem::offsetAtPoint(const QPoint &a0) const
   int offsetAtPoint(const QPoint &a0) const override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall27 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall27>(taken[27]);
-      int given = call(this, &a0, &handled);
-      if (handled) return given;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall29 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall29>(taken[29]);
+      int cuteGiven = cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAccessibleQuickItem::offsetAtPoint(a0);
   }
@@ -789,13 +844,27 @@ public:
 #if QT_CONFIG(accessibility)
   //  void QAccessibleQuickItem::scrollToSubstring(int a0, int a1)
   void scrollToSubstring(int a0, int a1) override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall28 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall28>(taken[28]);
-      call(this, a0, a1, &handled);
-      if (handled) return;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall30 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall30>(taken[30]);
+      cuteCall(this, a0, a1, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAccessibleQuickItem::scrollToSubstring(a0, a1);
+  }
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+  //  QList<QAccessible::Attribute> QAccessibleQuickItem::attributeKeys()
+  //      const
+  QList<QAccessible::Attribute> attributeKeys() const override {
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall31 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall31>(taken[31]);
+      const QList<QAccessible::Attribute> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAccessibleQuickItem::attributeKeys();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -803,11 +872,11 @@ public:
   //  QVariant QAccessibleQuickItem::attributeValue(QAccessible::Attribute
   //      key) const
   QVariant attributeValue(QAccessible::Attribute key) const override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall29 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall29>(taken[29]);
-      const QVariant * given = call(this, static_cast<int>(key), &handled);
-      if (handled && given) return *given;
+    if (taken[32]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall32 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall32>(taken[32]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(key), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAccessibleQuickItem::attributeValue(key);
   }
@@ -817,11 +886,11 @@ public:
   //  void *QAccessibleQuickItem::interface_cast(QAccessible::InterfaceType
   //      t)
   void *interface_cast(QAccessible::InterfaceType t) override {
-    if (taken[30]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall30 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall30>(taken[30]);
-      void * given = call(this, static_cast<int>(t), &handled);
-      if (handled) return static_cast<void *>(given);
+    if (taken[33]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall33 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall33>(taken[33]);
+      void * cuteGiven = cuteCall(this, static_cast<int>(t), &cuteHandled);
+      if (cuteHandled) return static_cast<void *>(cuteGiven);
     }
     return QAccessibleQuickItem::interface_cast(t);
   }
@@ -830,11 +899,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  QObject *QAccessibleObject::object() const
   QObject *object() const override {
-    if (taken[31]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall31 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall31>(taken[31]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QObject *>(given);
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall34 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall34>(taken[34]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QObject *>(cuteGiven);
     }
     return QAccessibleObject::object();
   }
@@ -843,11 +912,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  QAccessibleInterface *QAccessibleInterface::focusChild() const
   QAccessibleInterface *focusChild() const override {
-    if (taken[32]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall32 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall32>(taken[32]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QAccessibleInterface *>(given);
+    if (taken[35]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall35 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall35>(taken[35]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
     return QAccessibleInterface::focusChild();
   }
@@ -856,11 +925,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  QColor QAccessibleInterface::foregroundColor() const
   QColor foregroundColor() const override {
-    if (taken[33]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall33 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall33>(taken[33]);
-      const QColor * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[36]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall36 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall36>(taken[36]);
+      const QColor * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAccessibleInterface::foregroundColor();
   }
@@ -869,11 +938,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  QColor QAccessibleInterface::backgroundColor() const
   QColor backgroundColor() const override {
-    if (taken[34]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall34 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall34>(taken[34]);
-      const QColor * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall37 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall37>(taken[37]);
+      const QColor * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAccessibleInterface::backgroundColor();
   }
@@ -882,11 +951,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  void QAccessibleInterface::virtual_hook(int id, void *data)
   void virtual_hook(int id, void *data) override {
-    if (taken[35]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall35 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall35>(taken[35]);
-      call(this, id, data, &handled);
-      if (handled) return;
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall38 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall38>(taken[38]);
+      cuteCall(this, id, data, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAccessibleInterface::virtual_hook(id, data);
   }
@@ -896,14 +965,14 @@ public:
   //  QString QAccessibleActionInterface::localizedActionName(const QString
   //      &name) const
   QString localizedActionName(const QString &name) const override {
-    if (taken[36]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall36 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall36>(taken[36]);
-      QString * given = call(this, &name, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall39 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall39>(taken[39]);
+      QString * cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QAccessibleActionInterface::localizedActionName(name);
@@ -914,14 +983,14 @@ public:
   //  QString QAccessibleActionInterface::localizedActionDescription(const
   //      QString &name) const
   QString localizedActionDescription(const QString &name) const override {
-    if (taken[37]) {
-      int handled = 0;
-      CuteQAccessibleQuickPopupItemCall37 call = reinterpret_cast<CuteQAccessibleQuickPopupItemCall37>(taken[37]);
-      QString * given = call(this, &name, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteQAccessibleQuickPopupItemCall40 cuteCall = reinterpret_cast<CuteQAccessibleQuickPopupItemCall40>(taken[40]);
+      QString * cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QAccessibleActionInterface::localizedActionDescription(name);

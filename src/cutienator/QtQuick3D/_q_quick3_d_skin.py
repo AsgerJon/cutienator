@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -59,9 +59,9 @@ class QQuick3DSkin(QQuick3DObject):
   'setInverseBindPoses', 'inverseBindPosesChanged', 'qmlAppendJoint',
   'qmlJointAt', 'qmlJointsCount', 'qmlClearJoints', 'updateSpatialNode'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DSkin that Python can read are attributes, 4 in all: 'm_joints',
-  'm_boneData', 'm_inverseBindPoses', 'm_updatedByNewInverseBindPoses'; see
-  the section 'NAMESPACE'.
+  QQuick3DSkin that Python can read are attributes, 6 in all: 'm_joints',
+  'm_boneData', 'm_inverseBindPoses', 'm_dirtyJoints', 'm_removedJoints',
+  'm_updatedByNewInverseBindPoses'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -284,8 +284,8 @@ class QQuick3DSkin(QQuick3DObject):
   #  a 'Signal'.
   __qt_signals__ = ('inverseBindPosesChanged',)
 
-  #  A C++ QQuick3DSkin Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuick3DSkin Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuick3DSkin'
 
@@ -302,6 +302,8 @@ class QQuick3DSkin(QQuick3DObject):
   m_joints = Field()
   m_boneData = Field()
   m_inverseBindPoses = Field()
+  m_dirtyJoints = Field()
+  m_removedJoints = Field()
   m_updatedByNewInverseBindPoses = Field()
 
   #  Virtual Variables
@@ -350,6 +352,35 @@ class QQuick3DSkin(QQuick3DObject):
     )
     from ..QtGui import QMatrix4x4
     return QList[QMatrix4x4]._cuteInside(address, self)
+
+  @m_dirtyJoints.GET
+  def _getM_dirtyJoints(self) -> QSet[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QSet<QQuick3DNode *> QQuick3DSkin::m_dirtyJoints'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DSkin. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSet<QQuick3DNode *> QQuick3DSkin::m_dirtyJoints
+    address = self.uglySide.call('ritual_get_12QQuick3DSkin13m_dirtyJoints')
+    from . import QQuick3DNode
+    return QSet[QQuick3DNode]._cuteInside(address, self)
+
+  @m_removedJoints.GET
+  def _getM_removedJoints(self) -> QSet[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QSet<QQuick3DNode *>
+    QQuick3DSkin::m_removedJoints' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQuick3DSkin. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQuick3DNode *>
+    #      QQuick3DSkin::m_removedJoints
+    address = self.uglySide.call(
+        'ritual_get_12QQuick3DSkin15m_removedJoints',
+    )
+    from . import QQuick3DNode
+    return QSet[QQuick3DNode]._cuteInside(address, self)
 
   @m_updatedByNewInverseBindPoses.GET
   def _getM_updatedByNewInverseBindPoses(self) -> int:
@@ -450,6 +481,42 @@ class QQuick3DSkin(QQuick3DObject):
     self.uglySide.call(
         'ritual_set_12QQuick3DSkin18m_inverseBindPoses',
         self._valueOf(value),
+    )
+
+  @m_dirtyJoints.SET
+  def _setM_dirtyJoints(self, value: QSet[QQuick3DNode]) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuick3DNode *>
+    QQuick3DSkin::m_dirtyJoints'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DNode
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuick3DNode](value)
+    if not isinstance(value, QSet[QQuick3DNode]):
+      raise TypeException('m_dirtyJoints', value, QSet[QQuick3DNode])
+    #  writes the data member QSet<QQuick3DNode *>
+    #      QQuick3DSkin::m_dirtyJoints
+    self.uglySide.call(
+        'ritual_set_12QQuick3DSkin13m_dirtyJoints', self._valueOf(value),
+    )
+
+  @m_removedJoints.SET
+  def _setM_removedJoints(self, value: QSet[QQuick3DNode]) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuick3DNode *>
+    QQuick3DSkin::m_removedJoints'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DNode
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuick3DNode](value)
+    if not isinstance(value, QSet[QQuick3DNode]):
+      raise TypeException('m_removedJoints', value, QSet[QQuick3DNode])
+    #  writes the data member QSet<QQuick3DNode *>
+    #      QQuick3DSkin::m_removedJoints
+    self.uglySide.call(
+        'ritual_set_12QQuick3DSkin15m_removedJoints', self._valueOf(value),
     )
 
   @m_updatedByNewInverseBindPoses.SET

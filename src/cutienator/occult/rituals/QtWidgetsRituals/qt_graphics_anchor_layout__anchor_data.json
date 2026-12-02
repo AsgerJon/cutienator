@@ -140,6 +140,19 @@
     ],
     "ritual_list_drop_QtGraphicsAnchorLayout__AnchorData_ptr": [
       "nothing", "address"
+    ],
+    "ritual_qset_make_QtGraphicsAnchorLayout__AnchorData_ptr": ["address"],
+    "ritual_qset_add_QtGraphicsAnchorLayout__AnchorData_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QtGraphicsAnchorLayout__AnchorData_ptr": [
+      "long long", "address"
+    ],
+    "ritual_qset_at_QtGraphicsAnchorLayout__AnchorData_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QtGraphicsAnchorLayout__AnchorData_ptr": [
+      "nothing", "address"
     ]
   }
 }

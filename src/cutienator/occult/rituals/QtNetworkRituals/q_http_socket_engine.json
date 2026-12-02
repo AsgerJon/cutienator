@@ -151,6 +151,7 @@
     "ritual_ZN17QHttpSocketEngine6d_funcEv": ["address", "address"],
     "ritual_ZNK17QHttpSocketEngine6d_funcEv": ["address", "address"],
     "ritual_take_QHttpSocketEngine": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHttpSocketEngine": ["address"],
     "ritual_own_ZNK17QHttpSocketEngine16socketDescriptorEv": [
       "long long", "address"
     ],

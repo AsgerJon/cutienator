@@ -105,6 +105,7 @@
     "ritual_ZN16QStyleSheetStyle6d_funcEv": ["address", "address"],
     "ritual_ZNK16QStyleSheetStyle6d_funcEv": ["address", "address"],
     "ritual_take_QStyleSheetStyle": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QStyleSheetStyle": ["address"],
     "ritual_drop_QStyleSheetStyle__QList_QCss_StyleRule": [
       "nothing", "address"
     ],

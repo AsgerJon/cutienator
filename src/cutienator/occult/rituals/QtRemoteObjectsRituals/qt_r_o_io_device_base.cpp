@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtRemoteObjects/qconnectionfactories.h, Qt 6.12.0. Changes made here are
 //  lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtRemoteObjects/qconnectionfactories.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
@@ -305,6 +307,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QtROIoDeviceBase::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QtROIoDeviceBase::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QtROIoDeviceBase::metaObject() const
@@ -501,6 +546,13 @@ bool ritual_take_QtROIoDeviceBase(
   return static_cast<CuteQtROIoDeviceBase *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QtROIoDeviceBase, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QtROIoDeviceBase() {
+  return &QtROIoDeviceBase::staticMetaObject;
+}
+
 //  void QtROIoDeviceBase::write(const QByteArray &data)
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN16QtROIoDeviceBase5writeERK10QByteArray(
@@ -583,5 +635,45 @@ QtROIoDeviceBase *ritual_list_at_QtROIoDeviceBase_ptr(
 //  QList<QtROIoDeviceBase *>::~QList()
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QtROIoDeviceBase_ptr(QList<QtROIoDeviceBase *> *self) {
+  delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QtROIoDeviceBase *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QtROIoDeviceBase *> *ritual_qset_make_QtROIoDeviceBase_ptr() {
+  return new QSet<QtROIoDeviceBase *>();
+}
+
+//  void QSet<QtROIoDeviceBase *>::insert(const QtROIoDeviceBase * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QtROIoDeviceBase_ptr(
+    QSet<QtROIoDeviceBase *> *self,
+    QtROIoDeviceBase *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QtROIoDeviceBase *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QtROIoDeviceBase_ptr(
+    const QSet<QtROIoDeviceBase *> *self) {
+  return self->size();
+}
+
+//  const QtROIoDeviceBase * &QSet<QtROIoDeviceBase
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QtROIoDeviceBase *ritual_qset_at_QtROIoDeviceBase_ptr(
+    const QSet<QtROIoDeviceBase *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QtROIoDeviceBase *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QtROIoDeviceBase_ptr(QSet<QtROIoDeviceBase *> *self) {
   delete self;
 }

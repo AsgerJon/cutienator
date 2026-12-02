@@ -94,9 +94,9 @@ class DialogGui(QDesignerDialogGuiInterface):
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::DialogGui'
 
-  #  A C++ qdesigner_internal::DialogGui Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ qdesigner_internal::DialogGui Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_qdesigner_internal_DialogGui'
 
   #  Fallback Variables
@@ -734,9 +734,15 @@ class DialogGui(QDesignerDialogGuiInterface):
     #  QStringList qdesigner_internal::DialogGui::getOpenFileNames(QWidget
     #      *parent, const QString &caption, const QString &dir, const QString
     #      &filter, QString *selectedFilter, QFileDialog::Options options)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN18qdesigner_internal9DialogGui16getOpenFileNamesEP7QWidge'
-        'tRK7QStringS5_S5_PS3_6QFlagsIN11QFileDialog6OptionEE',
+        'tRK7QStringS5_S5_PS3_6QFlagsIN11QFileDialog6OptionEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18qdesigner_internal9DialogGui16getOpenFileNamesEP7'
+          'QWidgetRK7QStringS5_S5_PS3_6QFlagsIN11QFileDialog6OptionEE')
+    address = self.uglySide.call(
+        ritual,
         self._addressOf(parent), caption, dir, filter,
         self._addressOf(selectedFilter), options.value,
     )
@@ -982,9 +988,15 @@ class DialogGui(QDesignerDialogGuiInterface):
     #      qdesigner_internal::DialogGui::getOpenImageFileNames(QWidget
     #      *parent, const QString &caption, const QString &dir, const QString
     #      &filter, QString *selectedFilter, QFileDialog::Options options)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN18qdesigner_internal9DialogGui21getOpenImageFileNamesEP7Q'
-        'WidgetRK7QStringS5_S5_PS3_6QFlagsIN11QFileDialog6OptionEE',
+        'WidgetRK7QStringS5_S5_PS3_6QFlagsIN11QFileDialog6OptionEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18qdesigner_internal9DialogGui21getOpenImageFileNam'
+          'esEP7QWidgetRK7QStringS5_S5_PS3_6QFlagsIN11QFileDialog6OptionEE')
+    address = self.uglySide.call(
+        ritual,
         self._addressOf(parent), caption, dir, filter,
         self._addressOf(selectedFilter), options.value,
     )

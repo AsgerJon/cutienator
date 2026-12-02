@@ -11,6 +11,16 @@
 #include <QtCore/qstring.h>
 #include <QtCore/qlist.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtMultimedia/private/qmultimediautils_p.h>
+#include <QtMultimedia/qvideoframe.h>
+#include <QtMultimedia/qvideoframeformat.h>
+#include <QtCore/qdir.h>
+#include <QtCore/qfileinfo.h>
+#include <QtCore/qloggingcategory.h>
+#include <QtCore/qoperatingsystemversion.h>
+#include <QtCore/qtemporaryfile.h>
+#include <QtCore/quuid.h>
+#include <cmath>
 #include <QtMultimedia/private/qmediaplayer_p.h>
 #include <QtMultimedia/qaudiooutput.h>
 #include <QtMultimedia/qvideosink.h>
@@ -29,6 +39,9 @@
 //      GPL-3.0-only
 //  Each function is as Qt wrote it, with the word
 //  'inline' put before it where Qt did not write it.
+
+using namespace Qt::Literals;
+using namespace Qt::Literals;
 
 //  from ../qtmultimedia/src/multimedia/playback/qmediaplayer.cpp, line 171, as _ZNK19QMediaPlayerPrivate13trackMetaDataEN20QPlatformMediaPlayer9TrackTypeE
 inline QList<QMediaMetaData> QMediaPlayerPrivate::trackMetaData(QPlatformMediaPlayer::TrackType s) const
@@ -70,6 +83,129 @@ inline void QMediaPlayerPrivate::setError(QMediaPlayer::Error error, const QStri
     Q_Q(QMediaPlayer);
 
     this->error.setAndNotify(error, errorString, *q);
+}
+
+//  from ../qtmultimedia/src/multimedia/qmultimediautils.cpp, line 193, as _ZN19QtMultimediaPrivate23qCopyQrcToTemporaryFileER5QFileRK4QUrl
+namespace QtMultimediaPrivate {
+using namespace Qt::Literals;
+inline q23::expected<QrcMedia, QString> qCopyQrcToTemporaryFile([[maybe_unused]] QFile &qrcFile,
+                                                          [[maybe_unused]] const QUrl &qrcUrl)
+{
+#if QT_CONFIG(temporaryfile)
+    std::unique_ptr<QTemporaryFile> tempFile;
+
+    if constexpr (QOperatingSystemVersion::currentType() == QOperatingSystemVersion::Android) {
+        tempFile = std::unique_ptr<QTemporaryFile>(QTemporaryFile::createNativeFile(qrcFile));
+        if (!tempFile)
+            return q23::unexpected(u"Failed to establish temporary file during playback"_s);
+
+        // Use a temp path derived from the original resource path
+        const QFileInfo mediaInfo(qrcUrl.path());
+        const QString targetDirPath = QDir::tempPath() + mediaInfo.path();
+        if (!QDir().mkpath(targetDirPath))
+            return q23::unexpected(
+                    u"Could not create a temporary directory: %1"_s.arg(targetDirPath));
+
+        // Add a random suffix to avoid collisions
+        const QString baseName = mediaInfo.completeBaseName() + QLatin1Char('_')
+                + QUuid::createUuid().toString(QUuid::WithoutBraces);
+
+        // Keep extension suffix
+        const QString suffix = mediaInfo.suffix();
+
+        const QString newName = targetDirPath + QLatin1Char('/') + baseName
+                + (suffix.isEmpty() ? QString() : QLatin1Char('.') + suffix);
+
+        if (!tempFile->rename(newName))
+            return q23::unexpected(u"Could not rename temporary file to: %1"_s.arg(newName));
+    } else {
+        tempFile = std::make_unique<QTemporaryFile>();
+
+        // Preserve original file extension, some back ends might not load the file if it doesn't
+        // have an extension.
+        const QString suffix = QFileInfo(qrcFile).suffix();
+        if (!suffix.isEmpty())
+            tempFile->setFileTemplate(tempFile->fileTemplate() + QLatin1Char('.') + suffix);
+
+        if (!tempFile->open())
+            return q23::unexpected(tempFile->errorString());
+
+        // Copy the qrc data into the temporary file
+        char buffer[4096];
+        while (true) {
+            qint64 len = qrcFile.read(buffer, sizeof(buffer));
+            if (len < 1)
+                break;
+            tempFile->write(buffer, len);
+        }
+        tempFile->close();
+    }
+
+    QUrl url = QUrl::fromLocalFile(tempFile->fileName());
+    return QrcMedia{
+        std::move(url),
+        std::move(tempFile),
+    };
+#else
+    return q23::unexpected(u"Qt was built with -no-feature-temporaryfile: playback from "
+                           "resource file is not supported!"_s);
+#endif
+}
+}  // namespace QtMultimediaPrivate
+
+//  from ../qtmultimedia/src/multimedia/playback/qmediaplayer.cpp, line 117, as _ZN19QMediaPlayerPrivate8setMediaE4QUrlP9QIODevice
+inline void QMediaPlayerPrivate::setMedia(QUrl media, QIODevice *stream)
+{
+    using namespace QtMultimediaPrivate;
+
+    setError(QMediaPlayer::NoError, {});
+
+    if (!control)
+        return;
+
+    media = m_sourceResolver->resolve(media);
+
+    std::unique_ptr<QFile> file;
+
+    // Some backends can't play qrc files directly.
+    // If the back end supports StreamPlayback, we pass a QFile for that resource.
+    // If it doesn't, we copy the data to a temporary file and pass its path.
+    if (!media.isEmpty() && !stream && media.scheme() == u"qrc" && !control->canPlayQrc()) {
+        qrcMedia = media;
+
+        control->mediaStatusChanged(QMediaPlayer::LoadingMedia);
+
+        file.reset(new QFile(QLatin1Char(':') + media.path()));
+        if (!file->open(QFile::ReadOnly)) {
+            file.reset();
+            control->setInvalidMediaWithError(
+                    QMediaPlayer::ResourceError,
+                    QMediaPlayer::tr("Attempting to play invalid Qt resource"));
+
+        } else if (control->streamPlaybackSupported()) {
+            control->setMedia(media, file.get());
+        } else {
+            auto extractedQrcMedia = qCopyQrcToTemporaryFile(*file, media);
+            if (!extractedQrcMedia) {
+                control->setInvalidMediaWithError(QMediaPlayer::ResourceError,
+                                                  extractedQrcMedia.error());
+                return;
+            }
+            file = std::move(extractedQrcMedia->file);
+            control->setMedia(extractedQrcMedia->url, nullptr);
+        }
+    } else {
+        qrcMedia = QUrl();
+        QUrl url = qMediaFromUserInput(media);
+        if (url.scheme() == u"content" && !stream) {
+            file.reset(new QFile(media.url()));
+            stream = file.get();
+        }
+
+        control->setMedia(url, stream);
+    }
+
+    qrcFile.swap(file); // Cleans up any previous file
 }
 //  -----------------------------------------------------------------------
 

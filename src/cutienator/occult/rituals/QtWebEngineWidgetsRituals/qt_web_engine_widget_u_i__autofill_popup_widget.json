@@ -29,6 +29,7 @@
     "ritual_take_QtWebEngineWidgetUI_AutofillPopupWidget": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtWebEngineWidgetUI_AutofillPopupWidget": ["address"],
     "ritual_own_ZN19QtWebEngineWidgetUI19AutofillPopupWidget15keyReleaseEventEP9QKeyEvent": [
       "nothing", "address", "address"
     ],

@@ -102,6 +102,7 @@
     "ritual_take_QtVirtualKeyboard_PlatformInputContext": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtVirtualKeyboard_PlatformInputContext": ["address"],
     "ritual_own_ZNK17QtVirtualKeyboard20PlatformInputContext7isValidEv": [
       "bool", "address"
     ],

@@ -58,6 +58,7 @@
     "ritual_take_QQuick3DParticleModelShape": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DParticleModelShape": ["address"],
     "ritual_own_ZN26QQuick3DParticleModelShape11getPositionEi": [
       "address", "address", "int"
     ],

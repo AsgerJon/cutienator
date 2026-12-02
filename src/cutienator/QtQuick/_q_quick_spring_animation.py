@@ -16,15 +16,23 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
-from . import QQuickNumberAnimation
+from ..QtCore import QList, QObject
+from . import QQuickAbstractAnimation, QQuickNumberAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject
+  from ..QtQml import QAbstractAnimationJob, QQmlProperty
+  from . import QQuickStateAction
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQmlProperty = WAIT['QQmlProperty']
+  QQuickStateAction = WAIT['QQuickStateAction']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,11 +52,11 @@ class QQuickSpringAnimation(QQuickNumberAnimation):
   -----------
 
   Every function of Qt's QQuickSpringAnimation that has a ritual and that
-  Python can call so far, 18 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 19 names in all: 'metaObject', 'tr', 'd_func',
   'velocity', 'setVelocity', 'spring', 'setSpring', 'damping', 'setDamping',
   'epsilon', 'setEpsilon', 'mass', 'setMass', 'modulus', 'setModulus',
-  'modulusChanged', 'massChanged', 'syncChanged'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'transition', 'modulusChanged', 'massChanged', 'syncChanged'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,11 +70,6 @@ class QQuickSpringAnimation(QQuickNumberAnimation):
     *QQuickSpringAnimation::d_func()' takes.
   - Qt's 'QQuickSpringAnimation::~QQuickSpringAnimation()': the destructor:
     Python never removes a C++ QQuickSpringAnimation.
-  - Qt's 'QAbstractAnimationJob
-    *QQuickSpringAnimation::transition(QQuickStateActions &actions,
-    QQmlProperties &modified, TransitionDirection direction, QObject
-    *defaultTarget)': names 'QQuickStateActions', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -153,8 +156,8 @@ class QQuickSpringAnimation(QQuickNumberAnimation):
   #  QQuickSpringAnimation is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QObject',)
 
-  #  A C++ QQuickSpringAnimation Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickSpringAnimation Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickSpringAnimation'
 
@@ -435,6 +438,81 @@ class QQuickSpringAnimation(QQuickNumberAnimation):
     """
     #  QQuickSpringAnimationPrivate *QQuickSpringAnimation::d_func()
     return self.uglySide.call('ritual_ZN21QQuickSpringAnimation6d_funcEv')
+
+  @overload(
+      QList[QQuickStateAction], QList[QQmlProperty],
+      QQuickAbstractAnimation.TransitionDirection,
+  )
+  @overload(
+      QList[QQuickStateAction], QList[QQmlProperty],
+      QQuickAbstractAnimation.TransitionDirection, QObject,
+  )
+  @overload(
+      QList[QQuickStateAction], QList[QQmlProperty],
+      QQuickAbstractAnimation.TransitionDirection, NoneType,
+  )
+  def transition(
+      self,
+      actions: QList[QQuickStateAction],
+      modified: QList[QQmlProperty],
+      direction: QQuickAbstractAnimation.TransitionDirection,
+      defaultTarget: Optional[QObject] = None,
+  ) -> Tuple[Optional[QAbstractAnimationJob], QList[QQuickStateAction], QList[QQmlProperty]]:
+    """
+    Calls Qt's 'QAbstractAnimationJob
+    *QQuickSpringAnimation::transition(QQuickStateActions &actions,
+    QQmlProperties &modified, TransitionDirection direction, QObject
+    *defaultTarget)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickspringanimation.html#transition
+
+    Parameters
+    ----------
+
+    actions : QList[QQuickStateAction]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    modified : QList[QQmlProperty]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    direction : QQuickAbstractAnimation.TransitionDirection
+      Passed on as its number.
+
+    defaultTarget : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[Optional[QAbstractAnimationJob], QList[QQuickStateAction], QList[QQmlProperty]]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'actions' and 'modified'.
+    """
+    #  QAbstractAnimationJob
+    #      *QQuickSpringAnimation::transition(QQuickStateActions &actions,
+    #      QQmlProperties &modified, TransitionDirection direction, QObject
+    #      *defaultTarget)
+    ritual = (
+        'ritual_ZN21QQuickSpringAnimation10transitionER5QListI17QQuickState'
+        'ActionERS0_I12QQmlPropertyEN23QQuickAbstractAnimation19TransitionD'
+        'irectionEP7QObject')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QQuickSpringAnimation10transitionER5QListI17QQuic'
+          'kStateActionERS0_I12QQmlPropertyEN23QQuickAbstractAnimation19Tra'
+          'nsitionDirectionEP7QObject')
+    address = self.uglySide.call(
+        ritual,
+        self._valueOf(actions), self._valueOf(modified), direction.value,
+        self._addressOf(defaultTarget, 'QObject'),
+    )
+    from ..QtQml import QAbstractAnimationJob
+    given = QAbstractAnimationJob._cuteAt(address)
+    return given, actions, modified
 
   def modulusChanged(self) -> None:
     """

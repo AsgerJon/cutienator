@@ -26,7 +26,7 @@ from ..QtCore import QList, QObject, QStringList
 from ..Qt3DCore import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QUrl
 else:
@@ -56,10 +56,9 @@ class QSceneImporter(QObject):
   that Python can call so far, 14 names in all: 'metaObject', 'tr',
   'setSource', 'setData', 'areFileTypesSupported', 'scene', 'node', 'status',
   'errors', 'statusChanged', 'errorsChanged', 'setStatus', 'logError',
-  'logInfo'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
-  Qt3DRender::QSceneImporter that Python can read are attributes, 2 in all:
-  'm_status', 'm_errors'; see the section 'NAMESPACE'.
+  'logInfo'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Qt3DRender::QSceneImporter that Python can read are
+  attributes, 2 in all: 'm_status', 'm_errors'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,9 +73,7 @@ class QSceneImporter(QObject):
   What has no ritual
   ------------------
 
-  3 of the 20 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 20 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -92,9 +89,6 @@ class QSceneImporter(QObject):
   - Qt tells when it has removed the C++ Qt3DRender::QSceneImporter. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QSceneImporter that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::QSceneImporter, each a class in
@@ -171,22 +165,10 @@ class QSceneImporter(QObject):
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('statusChanged', 'errorsChanged')
 
-  #  A C++ Qt3DRender::QSceneImporter Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ Qt3DRender::QSceneImporter Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_QSceneImporter'
-
-  #  The functions Qt calls itself that Qt3DRender::QSceneImporter is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'areFileTypesSupported': (
-          'bool Qt3DRender::QSceneImporter::areFileTypesSupported(const '
-          'QStringList &) const',
-      ),
-  }
 
   #  The functions Qt calls itself that Qt3DRender::QSceneImporter is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -207,6 +189,14 @@ class QSceneImporter(QObject):
            (
                ('address', 'value', 'QtCore:QByteArray'),
                ('address', 'text', ''),
+           )),
+      ),
+      'areFileTypesSupported': (
+          ('_ZNK10Qt3DRender14QSceneImporter21areFileTypesSupportedERK5QLis'
+           'tI7QStringE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'list', 'QList|text'),
            )),
       ),
       'scene': (
@@ -293,10 +283,13 @@ class QSceneImporter(QObject):
     return QMetaObject._cuteAt(address)
 
   @overload(QStringList)
+  @abstract
   def areFileTypesSupported(self, extensions: QStringList) -> bool:
     """
-    Calls Qt's 'bool Qt3DRender::QSceneImporter::areFileTypesSupported(const
-    QStringList &extensions) const'.
+    Qt's 'bool Qt3DRender::QSceneImporter::areFileTypesSupported(const
+    QStringList &extensions) const', an abstract method: a class built on
+    QSceneImporter writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-qsceneimporter.html
@@ -309,13 +302,6 @@ class QSceneImporter(QObject):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  bool Qt3DRender::QSceneImporter::areFileTypesSupported(const
-    #      QStringList &extensions) const
-    return self.uglySide.call(
-        'ritual_ZNK10Qt3DRender14QSceneImporter21areFileTypesSupportedERK5Q'
-        'ListI7QStringE',
-        self._valueOf(extensions),
-    )
 
   def status(self) -> ParserStatus:
     """
@@ -469,18 +455,20 @@ class QSceneImporter(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'Qt3DRender::QSceneImporter::QSceneImporter()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's
+    'Qt3DRender::QSceneImporter::QSceneImporter()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qsceneimporter.html#QSceneImporter
     """
-    raise NotImplementedError(
-        "'Qt3DRender.QSceneImporter.__init__' has no cute function yet. "
-        "Qt's 'Qt3DRender::QSceneImporter::QSceneImporter()': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+    #  Qt3DRender::QSceneImporter::QSceneImporter()
+    self._noteCreation(QSceneImporter, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender14QSceneImporterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

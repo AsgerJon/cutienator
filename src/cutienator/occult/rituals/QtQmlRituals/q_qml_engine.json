@@ -121,6 +121,7 @@
     "ritual_ZN10QQmlEngine6d_funcEv": ["address", "address"],
     "ritual_ZNK10QQmlEngine6d_funcEv": ["address", "address"],
     "ritual_take_QQmlEngine": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlEngine": ["address"],
     "ritual_own_ZN10QQmlEngine5eventEP6QEvent": [
       "bool", "address", "address"
     ],

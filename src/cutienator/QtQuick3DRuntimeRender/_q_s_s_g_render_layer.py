@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QSSGRenderNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -2753,6 +2753,19 @@ class QSSGRenderLayer(QSSGRenderNode):
         'ritual_ZN15QSSGRenderLayer17removeImportSceneER14QSSGRenderNode',
         self._addressOf(importedNode),
     )
+
+
+#  Qt's 'QSet<QSSGRenderLayer *>': the set of QSSGRenderLayer, which
+#  'QSet[QSSGRenderLayer]' gives. It is made here, so that there is one as
+#  soon as there can be a QSSGRenderLayer.
+QSet.createKind(
+    QSSGRenderLayer, 'address',
+    make='ritual_qset_make_QSSGRenderLayer_ptr',
+    add='ritual_qset_add_QSSGRenderLayer_ptr',
+    size='ritual_qset_size_QSSGRenderLayer_ptr',
+    at='ritual_qset_at_QSSGRenderLayer_ptr',
+    drop='ritual_qset_drop_QSSGRenderLayer_ptr',
+)
 
 
 #  Qt's 'QList<QSSGRenderLayer *>': the list of QSSGRenderLayer, which

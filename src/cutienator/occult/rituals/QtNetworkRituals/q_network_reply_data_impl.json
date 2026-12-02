@@ -36,6 +36,7 @@
     "ritual_take_QNetworkReplyDataImpl": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QNetworkReplyDataImpl": ["address"],
     "ritual_own_ZN21QNetworkReplyDataImpl5abortEv": ["nothing", "address"],
     "ritual_own_ZN21QNetworkReplyDataImpl5closeEv": ["nothing", "address"],
     "ritual_own_ZNK21QNetworkReplyDataImpl14bytesAvailableEv": [

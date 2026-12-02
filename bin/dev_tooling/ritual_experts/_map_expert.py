@@ -14,6 +14,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   Record = Dict[str, Any]
   Taken = Tuple[str, str, Tuple[str, ...]]
   Given = Tuple[str, str, str, Tuple[str, ...]]
+  Handed = Tuple[str, str, Tuple[str, str, str]]
+  HandedBack = Tuple[str, Tuple[str, str, str], str]
 
 
 class MapExpert(TypeExpert):
@@ -167,6 +169,37 @@ class MapExpert(TypeExpert):
     className = giving['className']
     opening = 'return new %s(' % className
     return '%s *' % className, opening, '));', (giving['mapped']['holds'],)
+
+  def handOver(
+      self,
+      name: str,
+      written: str,
+      passing: Record,
+  ) -> Optional[Handed]:
+    """
+    A map Qt hands a function Python took over goes by the address of
+    the C++ map, as a list does: the Python function gets a cute map
+    standing for Qt's, for as long as the call lasts. For Python, its
+    word is 'map', with the kind of map as C++ writes it, as
+    'QMap<int, QVariant>'; the class generator says where Python finds
+    the class of that kind.
+    """
+    mapType = passing['className']
+    taken = 'const %s *' % mapType
+    return taken, '&%s' % name, ('address', 'map', mapType)
+
+  def handBack(self, written: str, giving: Record) -> Optional[HandedBack]:
+    """
+    Python gives the address of a C++ map, of a cute map or of one made
+    of a dict of Python, and the function gives a copy of it. A function
+    that gives a map it keeps, by reference, cannot give one made for
+    the call.
+    """
+    if '&' in written:
+      return None
+    mapType = giving['className']
+    given = 'const %s *' % mapType
+    return given, ('address', 'map', mapType), '*cuteGiven'
 
   def planMaps(self) -> List[Record]:
     """

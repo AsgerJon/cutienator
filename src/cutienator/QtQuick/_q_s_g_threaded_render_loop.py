@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QObject, QSet
 from . import QSGRenderLoop
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -65,9 +65,9 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
   'postUpdateRequest', 'releaseSwapchain', 'eventFilter'. None can be made
   from Python: one comes out of a function of another class that gives one
   back. The data members of Qt's QSGThreadedRenderLoop that Python can read
-  are attributes, 6 in all: 'sg', 'm_animation_driver', 'm_windows',
-  'm_animation_timer', 'm_lockedForSync', 'm_inPolish'; see the section
-  'NAMESPACE'.
+  are attributes, 7 in all: 'sg', 'pendingRenderContexts',
+  'm_animation_driver', 'm_windows', 'm_animation_timer', 'm_lockedForSync',
+  'm_inPolish'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -559,8 +559,8 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGThreadedRenderLoop'
 
-  #  A C++ QSGThreadedRenderLoop Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QSGThreadedRenderLoop Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSGThreadedRenderLoop'
 
@@ -575,6 +575,7 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   sg = Field()
+  pendingRenderContexts = Field()
   m_animation_driver = Field()
   m_windows = Field()
   m_animation_timer = Field()
@@ -596,6 +597,22 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     address = self.uglySide.call('ritual_get_21QSGThreadedRenderLoop2sg')
     from . import QSGContext
     return QSGContext._cuteAt(address)
+
+  @pendingRenderContexts.GET
+  def _getPendingRenderContexts(self) -> QSet[QSGRenderContext]:
+    """
+    Reads Qt's data member 'QSet<QSGRenderContext *>
+    QSGThreadedRenderLoop::pendingRenderContexts' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGThreadedRenderLoop. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QSGRenderContext *>
+    #      QSGThreadedRenderLoop::pendingRenderContexts
+    address = self.uglySide.call(
+        'ritual_get_21QSGThreadedRenderLoop21pendingRenderContexts',
+    )
+    from . import QSGRenderContext
+    return QSet[QSGRenderContext]._cuteInside(address, self)
 
   @m_animation_driver.GET
   def _getM_animation_driver(self) -> Optional[QAnimationDriver]:
@@ -805,6 +822,26 @@ class QSGThreadedRenderLoop(QSGRenderLoop):
     #  writes the data member QSGContext * QSGThreadedRenderLoop::sg
     self.uglySide.call(
         'ritual_set_21QSGThreadedRenderLoop2sg', self._addressOf(value),
+    )
+
+  @pendingRenderContexts.SET
+  def _setPendingRenderContexts(self, value: QSet[QSGRenderContext]) -> None:
+    """
+    Writes Qt's data member 'QSet<QSGRenderContext *>
+    QSGThreadedRenderLoop::pendingRenderContexts'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSGRenderContext
+    if isinstance(value, (list, tuple)):
+      value = QSet[QSGRenderContext](value)
+    if not isinstance(value, QSet[QSGRenderContext]):
+      raise TypeException(
+          'pendingRenderContexts', value, QSet[QSGRenderContext])
+    #  writes the data member QSet<QSGRenderContext *>
+    #      QSGThreadedRenderLoop::pendingRenderContexts
+    self.uglySide.call(
+        'ritual_set_21QSGThreadedRenderLoop21pendingRenderContexts',
+        self._valueOf(value),
     )
 
   @m_animation_driver.SET

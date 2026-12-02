@@ -28,6 +28,7 @@
     ],
     "ritual_take_Qt3DCore_PropertyChangeHandlerBase": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DCore_PropertyChangeHandlerBase": ["address"]
   }
 }

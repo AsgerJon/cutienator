@@ -33,6 +33,7 @@
     "ritual_take_ScatterItemModelHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_ScatterItemModelHandler": ["address"],
     "ritual_own_ZN23ScatterItemModelHandler18handleRowsInsertedERK11QModelIndexii": [
       "nothing", "address", "address", "int", "int"
     ],

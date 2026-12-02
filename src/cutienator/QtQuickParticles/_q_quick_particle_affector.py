@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QSet, QStringList
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -64,9 +64,10 @@ class QQuickParticleAffector(QQuickItem):
   'shouldAffect', 'postAffect', 'componentComplete', 'isAffectedConnected',
   'isColliding'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QQuickParticleAffector that Python can read are
-  attributes, 10 in all: 'm_needsReset', 'm_ignoresTime', 'm_onceOff',
-  'm_enabled', 'm_system', 'm_groups', 'm_offset', 'm_updateIntSet',
-  'm_shape', 'm_whenCollidingWith'; see the section 'NAMESPACE'.
+  attributes, 11 in all: 'm_needsReset', 'm_ignoresTime', 'm_onceOff',
+  'm_enabled', 'm_system', 'm_groups', 'm_offset', 'm_groupIds',
+  'm_updateIntSet', 'm_shape', 'm_whenCollidingWith'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -220,6 +221,7 @@ class QQuickParticleAffector(QQuickItem):
   m_system = Field()
   m_groups = Field()
   m_offset = Field()
+  m_groupIds = Field()
   m_updateIntSet = Field()
   m_shape = Field()
   m_whenCollidingWith = Field()
@@ -312,6 +314,20 @@ class QQuickParticleAffector(QQuickItem):
     )
     from ..QtCore import QPointF
     return QPointF._cuteInside(address, self)
+
+  @m_groupIds.GET
+  def _getM_groupIds(self) -> QSet[int]:
+    """
+    Reads Qt's data member 'QSet<int> QQuickParticleAffector::m_groupIds' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickParticleAffector. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSet<int> QQuickParticleAffector::m_groupIds
+    address = self.uglySide.call(
+        'ritual_get_22QQuickParticleAffector10m_groupIds',
+    )
+    return QSet[int]._cuteInside(address, self)
 
   @m_updateIntSet.GET
   def _getM_updateIntSet(self) -> bool:
@@ -599,6 +615,22 @@ class QQuickParticleAffector(QQuickItem):
     self.uglySide.call(
         'ritual_set_22QQuickParticleAffector8m_offset',
         self._valueOf(value, 'QPointF'),
+    )
+
+  @m_groupIds.SET
+  def _setM_groupIds(self, value: QSet[int]) -> None:
+    """
+    Writes Qt's data member 'QSet<int> QQuickParticleAffector::m_groupIds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[int](value)
+    if not isinstance(value, QSet[int]):
+      raise TypeException('m_groupIds', value, QSet[int])
+    #  writes the data member QSet<int> QQuickParticleAffector::m_groupIds
+    self.uglySide.call(
+        'ritual_set_22QQuickParticleAffector10m_groupIds',
+        self._valueOf(value),
     )
 
   @m_updateIntSet.SET

@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QMap, QObjectPrivate
+from ..QtCore import Qt, QList, QMap, QObjectPrivate, QSet
 from . import QTextDocument, QTextLayout, QTextUndoCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -93,12 +93,12 @@ class QTextDocumentPrivate(QObjectPrivate):
   'ensureMaximumBlockCount', 'get', 'canLayout', 'contentsChanged',
   'compressPieceTable', 'mergeCachedResources'. It can be made from Python,
   in 2 ways; see '__init__'. The data members of Qt's QTextDocumentPrivate
-  that Python can read are attributes, 38 in all: 'wasUndoAvailable',
+  that Python can read are attributes, 39 in all: 'wasUndoAvailable',
   'wasRedoAvailable', 'text', 'unreachableCharacterCount', 'undoStack',
   'undoEnabled', 'undoState', 'revision', 'modifiedState', 'modified',
   'editBlock', 'editBlockCursorPosition', 'docChangeFrom',
   'docChangeOldLength', 'docChangeLength', 'framesDirty', 'rtFrame', 'lout',
-  'initialBlockCharFormatIndex', 'objects', 'defaultStyleSheet',
+  'initialBlockCharFormatIndex', 'cursors', 'objects', 'defaultStyleSheet',
   'lastBlockCount', 'inContentsChange', 'layoutEnabled', 'defaultTextOption',
   'defaultCursorMoveStyle', 'parsedDefaultStyleSheet', 'maximumBlockCount',
   'needsEnsureMaximumBlockCount', 'blockCursorAdjustment', 'pageSize',
@@ -344,8 +344,8 @@ class QTextDocumentPrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTextDocumentPrivate'
 
-  #  A C++ QTextDocumentPrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QTextDocumentPrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTextDocumentPrivate'
 
@@ -383,6 +383,7 @@ class QTextDocumentPrivate(QObjectPrivate):
   rtFrame = Field()
   lout = Field()
   initialBlockCharFormatIndex = Field()
+  cursors = Field()
   objects = Field()
   defaultStyleSheet = Field()
   lastBlockCount = Field()
@@ -601,6 +602,20 @@ class QTextDocumentPrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_get_20QTextDocumentPrivate27initialBlockCharFormatIndex',
     )
+
+  @cursors.GET
+  def _getCursors(self) -> QSet[QTextCursorPrivate]:
+    """
+    Reads Qt's data member 'QSet<QTextCursorPrivate *>
+    QTextDocumentPrivate::cursors' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QTextDocumentPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QTextCursorPrivate *>
+    #      QTextDocumentPrivate::cursors
+    address = self.uglySide.call('ritual_get_20QTextDocumentPrivate7cursors')
+    from . import QTextCursorPrivate
+    return QSet[QTextCursorPrivate]._cuteInside(address, self)
 
   @objects.GET
   def _getObjects(self) -> QMap[int, QTextObject]:
@@ -1580,6 +1595,24 @@ class QTextDocumentPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_set_20QTextDocumentPrivate27initialBlockCharFormatIndex',
         value,
+    )
+
+  @cursors.SET
+  def _setCursors(self, value: QSet[QTextCursorPrivate]) -> None:
+    """
+    Writes Qt's data member 'QSet<QTextCursorPrivate *>
+    QTextDocumentPrivate::cursors'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QTextCursorPrivate
+    if isinstance(value, (list, tuple)):
+      value = QSet[QTextCursorPrivate](value)
+    if not isinstance(value, QSet[QTextCursorPrivate]):
+      raise TypeException('cursors', value, QSet[QTextCursorPrivate])
+    #  writes the data member QSet<QTextCursorPrivate *>
+    #      QTextDocumentPrivate::cursors
+    self.uglySide.call(
+        'ritual_set_20QTextDocumentPrivate7cursors', self._valueOf(value),
     )
 
   @objects.SET

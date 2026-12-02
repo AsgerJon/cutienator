@@ -198,6 +198,111 @@ inline QCylinderGeometryPrivate::QCylinderGeometryPrivate()
 {
 }
 }  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/geometries/qcylindergeometry.cpp, line 163, as _ZN10Qt3DExtras24QCylinderGeometryPrivate4initEv
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline void QCylinderGeometryPrivate::init()
+{
+    Q_Q(QCylinderGeometry);
+    m_positionAttribute = new QAttribute(q);
+    m_normalAttribute = new QAttribute(q);
+    m_texCoordAttribute = new QAttribute(q);
+    m_indexAttribute = new QAttribute(q);
+    m_vertexBuffer = new Qt3DCore::QBuffer(q);
+    m_indexBuffer = new Qt3DCore::QBuffer(q);
+
+    // vec3 pos, vec2 tex, vec3 normal
+    const quint32 elementSize = 3 + 2 + 3;
+    const quint32 stride = elementSize * sizeof(float);
+    const int nVerts = vertexCount(m_slices, m_rings);
+    const int faces = faceCount(m_slices, m_rings);
+
+    m_positionAttribute->setName(QAttribute::defaultPositionAttributeName());
+    m_positionAttribute->setVertexBaseType(QAttribute::Float);
+    m_positionAttribute->setVertexSize(3);
+    m_positionAttribute->setAttributeType(QAttribute::VertexAttribute);
+    m_positionAttribute->setBuffer(m_vertexBuffer);
+    m_positionAttribute->setByteStride(stride);
+    m_positionAttribute->setCount(nVerts);
+
+    m_texCoordAttribute->setName(QAttribute::defaultTextureCoordinateAttributeName());
+    m_texCoordAttribute->setVertexBaseType(QAttribute::Float);
+    m_texCoordAttribute->setVertexSize(2);
+    m_texCoordAttribute->setAttributeType(QAttribute::VertexAttribute);
+    m_texCoordAttribute->setBuffer(m_vertexBuffer);
+    m_texCoordAttribute->setByteStride(stride);
+    m_texCoordAttribute->setByteOffset(3 * sizeof(float));
+    m_texCoordAttribute->setCount(nVerts);
+
+    m_normalAttribute->setName(QAttribute::defaultNormalAttributeName());
+    m_normalAttribute->setVertexBaseType(QAttribute::Float);
+    m_normalAttribute->setVertexSize(3);
+    m_normalAttribute->setAttributeType(QAttribute::VertexAttribute);
+    m_normalAttribute->setBuffer(m_vertexBuffer);
+    m_normalAttribute->setByteStride(stride);
+    m_normalAttribute->setByteOffset(5 * sizeof(float));
+    m_normalAttribute->setCount(nVerts);
+
+    m_indexAttribute->setAttributeType(QAttribute::IndexAttribute);
+    m_indexAttribute->setVertexBaseType(QAttribute::UnsignedShort);
+    m_indexAttribute->setBuffer(m_indexBuffer);
+
+    m_indexAttribute->setCount(faces * 3);
+
+    m_vertexBuffer->setData(generateVertexData());
+    m_indexBuffer->setData(generateIndexData());
+
+    q->addAttribute(m_positionAttribute);
+    q->addAttribute(m_texCoordAttribute);
+    q->addAttribute(m_normalAttribute);
+    q->addAttribute(m_indexAttribute);
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/geometries/qcylindergeometry.cpp, line 220, as _ZNK10Qt3DExtras24QCylinderGeometryPrivate18generateVertexDataEv
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline QByteArray QCylinderGeometryPrivate::generateVertexData() const
+{
+    const int verticesCount = vertexCount(m_slices, m_rings);
+    // vec3 pos, vec2 texCoord, vec3 normal
+    const quint32 vertexSize = (3 + 2 + 3) * sizeof(float);
+
+    QByteArray verticesData;
+    verticesData.resize(vertexSize * verticesCount);
+    float *verticesPtr = reinterpret_cast<float*>(verticesData.data());
+
+    createSidesVertices(verticesPtr, m_rings, m_slices, m_radius, m_length);
+    createDiscVertices(verticesPtr, m_slices, m_radius, -m_length * 0.5f);
+    createDiscVertices(verticesPtr, m_slices, m_radius, m_length * 0.5f);
+
+    return verticesData;
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/geometries/qcylindergeometry.cpp, line 237, as _ZNK10Qt3DExtras24QCylinderGeometryPrivate17generateIndexDataEv
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline QByteArray QCylinderGeometryPrivate::generateIndexData() const
+{
+    const int facesCount = faceCount(m_slices, m_rings);
+    const int indicesCount = facesCount * 3;
+    const int indexSize = sizeof(quint16);
+    Q_ASSERT(indicesCount < 65536);
+
+    QByteArray indicesBytes;
+    indicesBytes.resize(indicesCount * indexSize);
+    quint16 *indicesPtr = reinterpret_cast<quint16*>(indicesBytes.data());
+
+    createSidesIndices(indicesPtr, m_rings, m_slices);
+    createDiscIndices(indicesPtr, m_rings * (m_slices + 1), m_slices, -m_length * 0.5);
+    createDiscIndices(indicesPtr, m_rings * (m_slices + 1) + m_slices + 2, m_slices, m_length * 0.5);
+    Q_ASSERT(indicesPtr == (reinterpret_cast<quint16*>(indicesBytes.data()) + indicesCount));
+
+    return indicesBytes;
+}
+}  // namespace Qt3DExtras
 //  -----------------------------------------------------------------------
 
 //  A Qt3DExtras::QCylinderGeometryPrivate that Python can take functions over in. Every Qt3DExtras::QCylinderGeometryPrivate

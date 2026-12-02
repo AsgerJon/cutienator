@@ -21,7 +21,7 @@ from ..occult import Rituals
 from ..QtCore import QMimeData, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QMetaType, QVariant
 else:
@@ -50,8 +50,7 @@ class QInternalMimeData(QMimeData):
   can call so far, 12 names in all: 'metaObject', 'tr', 'hasFormat',
   'formats', 'canReadData', 'formatsHelper', 'hasFormatHelper',
   'renderDataHelper', 'retrieveData', 'hasFormat_sys', 'formats_sys',
-  'retrieveData_sys'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'retrieveData_sys'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +65,7 @@ class QInternalMimeData(QMimeData):
   What has no ritual
   ------------------
 
-  3 of the 18 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 18 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -84,9 +81,6 @@ class QInternalMimeData(QMimeData):
   - Qt tells when it has removed the C++ QInternalMimeData. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QInternalMimeData that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,20 +258,10 @@ class QInternalMimeData(QMimeData):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QInternalMimeData'
 
-  #  A C++ QInternalMimeData Python makes is of a C++ class of ours, in which
+  #  A C++ QInternalMimeData Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QInternalMimeData'
-
-  #  The functions Qt calls itself that QInternalMimeData is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'formats_sys': (
-          'QStringList QInternalMimeData::formats_sys() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QInternalMimeData is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -290,6 +274,11 @@ class QInternalMimeData(QMimeData):
            (
                ('address', 'text', ''),
            )),
+      ),
+      'formats_sys': (
+          ('_ZNK17QInternalMimeData11formats_sysEv',
+           ('address', 'list', 'QList|text'),
+           ()),
       ),
       'retrieveData_sys': (
           ('_ZNK17QInternalMimeData16retrieveData_sysERK7QString9QMetaType',
@@ -366,7 +355,10 @@ class QInternalMimeData(QMimeData):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QInternalMimeData::formats() const
-    address = self.uglySide.call('ritual_ZNK17QInternalMimeData7formatsEv')
+    ritual = 'ritual_ZNK17QInternalMimeData7formatsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QInternalMimeData7formatsEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(str, QMetaType)
@@ -425,9 +417,13 @@ class QInternalMimeData(QMimeData):
       Passed on as it is: a QString is made of it for the call.
     """
 
+  @abstract
   def formats_sys(self) -> QStringList:
     """
-    Calls Qt's 'QStringList QInternalMimeData::formats_sys() const'.
+    Qt's 'QStringList QInternalMimeData::formats_sys() const', an abstract
+    method: a class built on QInternalMimeData writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qinternalmimedata.html#formats_sys
 
@@ -437,11 +433,6 @@ class QInternalMimeData(QMimeData):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QInternalMimeData::formats_sys() const
-    address = self.uglySide.call(
-        'ritual_ZNK17QInternalMimeData11formats_sysEv',
-    )
-    return QStringList._cuteOwning(address)
 
   @overload(str, QMetaType)
   @abstract
@@ -488,18 +479,19 @@ class QInternalMimeData(QMimeData):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QInternalMimeData::QInternalMimeData()': the class is abstract, so
-    C++ cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QInternalMimeData::QInternalMimeData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qinternalmimedata.html#QInternalMimeData
     """
-    raise NotImplementedError(
-        "'QInternalMimeData.__init__' has no cute function yet. Qt's "
-        "'QInternalMimeData::QInternalMimeData()': the class is abstract, "
-        "so C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+    #  QInternalMimeData::QInternalMimeData()
+    self._noteCreation(QInternalMimeData, lambda: Rituals.call(
+        'ritual_ZN17QInternalMimeDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,7 @@
     ],
     "ritual_take_QQuickLabsPlatformMenuSeparator": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickLabsPlatformMenuSeparator": ["address"]
   }
 }

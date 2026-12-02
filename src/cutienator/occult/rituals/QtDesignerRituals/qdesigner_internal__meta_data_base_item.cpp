@@ -16,12 +16,14 @@
 //  function handed over for it, and runs Qt's own without one.
 typedef QString * (*Cuteqdesigner_internal_MetaDataBaseItemCall0)(const void *, int *);
 typedef void (*Cuteqdesigner_internal_MetaDataBaseItemCall1)(const void *, const QString *, int *);
-typedef bool (*Cuteqdesigner_internal_MetaDataBaseItemCall2)(const void *, int *);
-typedef void (*Cuteqdesigner_internal_MetaDataBaseItemCall3)(const void *, bool, int *);
+typedef const QList<QWidget *> * (*Cuteqdesigner_internal_MetaDataBaseItemCall2)(const void *, int *);
+typedef void (*Cuteqdesigner_internal_MetaDataBaseItemCall3)(const void *, const QList<QWidget *> *, int *);
+typedef bool (*Cuteqdesigner_internal_MetaDataBaseItemCall4)(const void *, int *);
+typedef void (*Cuteqdesigner_internal_MetaDataBaseItemCall5)(const void *, bool, int *);
 class Cuteqdesigner_internal_MetaDataBaseItem : public qdesigner_internal::MetaDataBaseItem {
 public:
   using qdesigner_internal::MetaDataBaseItem::MetaDataBaseItem;
-  void *taken[4] = {};
+  void *taken[6] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK34QDesignerMetaDataBaseItemInterface4nameEv")) {
@@ -32,12 +34,20 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK34QDesignerMetaDataBaseItemInterface7enabledEv")) {
+    if (!std::strcmp(key, "_ZNK34QDesignerMetaDataBaseItemInterface8tabOrderEv")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN34QDesignerMetaDataBaseItemInterface10setEnabledEb")) {
+    if (!std::strcmp(key, "_ZN18qdesigner_internal16MetaDataBaseItem11setTabOrderERK5QListIP7QWidgetE")) {
       taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK34QDesignerMetaDataBaseItemInterface7enabledEv")) {
+      taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN34QDesignerMetaDataBaseItemInterface10setEnabledEb")) {
+      taken[5] = call;
       return true;
     }
     return false;
@@ -46,13 +56,13 @@ public:
   //  QString qdesigner_internal::MetaDataBaseItem::name() const
   QString name() const override {
     if (taken[0]) {
-      int handled = 0;
-      Cuteqdesigner_internal_MetaDataBaseItemCall0 call = reinterpret_cast<Cuteqdesigner_internal_MetaDataBaseItemCall0>(taken[0]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_MetaDataBaseItemCall0 cuteCall = reinterpret_cast<Cuteqdesigner_internal_MetaDataBaseItemCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return qdesigner_internal::MetaDataBaseItem::name();
@@ -62,32 +72,55 @@ public:
   //      &name)
   void setName(const QString &name) override {
     if (taken[1]) {
-      int handled = 0;
-      Cuteqdesigner_internal_MetaDataBaseItemCall1 call = reinterpret_cast<Cuteqdesigner_internal_MetaDataBaseItemCall1>(taken[1]);
-      call(this, &name, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_MetaDataBaseItemCall1 cuteCall = reinterpret_cast<Cuteqdesigner_internal_MetaDataBaseItemCall1>(taken[1]);
+      cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::MetaDataBaseItem::setName(name);
   }
 
+  //  QWidgetList qdesigner_internal::MetaDataBaseItem::tabOrder() const
+  QWidgetList tabOrder() const override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_MetaDataBaseItemCall2 cuteCall = reinterpret_cast<Cuteqdesigner_internal_MetaDataBaseItemCall2>(taken[2]);
+      const QList<QWidget *> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return qdesigner_internal::MetaDataBaseItem::tabOrder();
+  }
+
+  //  void qdesigner_internal::MetaDataBaseItem::setTabOrder(const
+  //      QWidgetList &tabOrder)
+  void setTabOrder(const QWidgetList &tabOrder) override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_MetaDataBaseItemCall3 cuteCall = reinterpret_cast<Cuteqdesigner_internal_MetaDataBaseItemCall3>(taken[3]);
+      cuteCall(this, &tabOrder, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    qdesigner_internal::MetaDataBaseItem::setTabOrder(tabOrder);
+  }
+
   //  bool qdesigner_internal::MetaDataBaseItem::enabled() const
   bool enabled() const override {
-    if (taken[2]) {
-      int handled = 0;
-      Cuteqdesigner_internal_MetaDataBaseItemCall2 call = reinterpret_cast<Cuteqdesigner_internal_MetaDataBaseItemCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_MetaDataBaseItemCall4 cuteCall = reinterpret_cast<Cuteqdesigner_internal_MetaDataBaseItemCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return qdesigner_internal::MetaDataBaseItem::enabled();
   }
 
   //  void qdesigner_internal::MetaDataBaseItem::setEnabled(bool b)
   void setEnabled(bool b) override {
-    if (taken[3]) {
-      int handled = 0;
-      Cuteqdesigner_internal_MetaDataBaseItemCall3 call = reinterpret_cast<Cuteqdesigner_internal_MetaDataBaseItemCall3>(taken[3]);
-      call(this, b, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_MetaDataBaseItemCall5 cuteCall = reinterpret_cast<Cuteqdesigner_internal_MetaDataBaseItemCall5>(taken[5]);
+      cuteCall(this, b, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::MetaDataBaseItem::setEnabled(b);
   }
@@ -345,4 +378,25 @@ void ritual_set_18qdesigner_internal16MetaDataBaseItem13m_fakeSignals(
     qdesigner_internal::MetaDataBaseItem *self,
     const QList<QString> *value) {
   self->m_fakeSignals = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QWidgetList qdesigner_internal::MetaDataBaseItem::tabOrder() const
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_own_ZNK18qdesigner_internal16MetaDataBaseItem8tabOrderEv(
+    const qdesigner_internal::MetaDataBaseItem *self) {
+  return new QList<QWidget *>(
+      self->qdesigner_internal::MetaDataBaseItem::tabOrder());
+}
+
+//  void qdesigner_internal::MetaDataBaseItem::setTabOrder(const QWidgetList
+//      &tabOrder)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN18qdesigner_internal16MetaDataBaseItem11setTabOrderERK5QListIP7QWidgetE(
+    qdesigner_internal::MetaDataBaseItem *self,
+    const QList<QWidget *> *tabOrder) {
+  self->qdesigner_internal::MetaDataBaseItem::setTabOrder(*tabOrder);
 }

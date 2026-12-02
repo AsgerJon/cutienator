@@ -138,6 +138,7 @@
     "ritual_ZN17QQuickRangeSlider6d_funcEv": ["address", "address"],
     "ritual_ZNK17QQuickRangeSlider6d_funcEv": ["address", "address"],
     "ritual_take_QQuickRangeSlider": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickRangeSlider": ["address"],
     "ritual_own_ZN17QQuickRangeSlider12focusInEventEP11QFocusEvent": [
       "nothing", "address", "address"
     ],

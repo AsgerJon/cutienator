@@ -74,6 +74,9 @@
       "bool", "address", "address", "int"
     ],
     "ritual_get_14QFontEngineBox5_size": ["int", "address"],
-    "ritual_set_14QFontEngineBox5_size": ["nothing", "address", "int"]
+    "ritual_set_14QFontEngineBox5_size": ["nothing", "address", "int"],
+    "ritual_own_ZN14QFontEngineBox11boundingBoxERK12QGlyphLayout": [
+      "address", "address", "address"
+    ]
   }
 }

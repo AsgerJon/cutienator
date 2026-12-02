@@ -102,3 +102,49 @@ void ritual_set_29QQuickShapeSoftwareRenderNode19ShapePathRenderData5brush(
     const QBrush *value) {
   self->brush = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQuickShapeSoftwareRenderNode::ShapePathRenderData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickShapeSoftwareRenderNode::ShapePathRenderData> *ritual_list_make_QQuickShapeSoftwareRenderNode__ShapePathRenderData() {
+  return new QList<QQuickShapeSoftwareRenderNode::ShapePathRenderData>();
+}
+
+//  void
+//      QList<QQuickShapeSoftwareRenderNode::ShapePathRenderData>::append(con
+//      st QQuickShapeSoftwareRenderNode::ShapePathRenderData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickShapeSoftwareRenderNode__ShapePathRenderData(
+    QList<QQuickShapeSoftwareRenderNode::ShapePathRenderData> *self,
+    const QQuickShapeSoftwareRenderNode::ShapePathRenderData *element) {
+  self->append(*element);
+}
+
+//  qsizetype
+//      QList<QQuickShapeSoftwareRenderNode::ShapePathRenderData>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickShapeSoftwareRenderNode__ShapePathRenderData(
+    const QList<QQuickShapeSoftwareRenderNode::ShapePathRenderData> *self) {
+  return self->size();
+}
+
+//  const QQuickShapeSoftwareRenderNode::ShapePathRenderData
+//      &QList<QQuickShapeSoftwareRenderNode::ShapePathRenderData>::at(qsizet
+//      ype i) const
+extern "C" Q_DECL_EXPORT
+QQuickShapeSoftwareRenderNode::ShapePathRenderData *ritual_list_at_QQuickShapeSoftwareRenderNode__ShapePathRenderData(
+    const QList<QQuickShapeSoftwareRenderNode::ShapePathRenderData> *self,
+    long long index) {
+  return new QQuickShapeSoftwareRenderNode::ShapePathRenderData(self->at(index));
+}
+
+//  QList<QQuickShapeSoftwareRenderNode::ShapePathRenderData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickShapeSoftwareRenderNode__ShapePathRenderData(
+    QList<QQuickShapeSoftwareRenderNode::ShapePathRenderData> *self) {
+  delete self;
+}

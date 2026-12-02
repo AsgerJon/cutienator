@@ -67,6 +67,7 @@
     "ritual_take_QRemoteObjectReplica": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QRemoteObjectReplica": ["address"],
     "ritual_own_ZN20QRemoteObjectReplica7setNodeEP17QRemoteObjectNode": [
       "nothing", "address", "address"
     ],

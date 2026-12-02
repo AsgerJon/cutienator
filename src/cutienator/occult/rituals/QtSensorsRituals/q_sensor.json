@@ -109,6 +109,7 @@
     "ritual_ZN7QSensor6d_funcEv": ["address", "address"],
     "ritual_ZNK7QSensor6d_funcEv": ["address", "address"],
     "ritual_take_QSensor": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSensor": ["address"],
     "ritual_drop_QSensor__qrangelist": ["nothing", "address"]
   }
 }

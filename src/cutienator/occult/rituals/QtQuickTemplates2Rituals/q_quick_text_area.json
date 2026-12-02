@@ -169,6 +169,7 @@
     "ritual_ZN14QQuickTextArea6d_funcEv": ["address", "address"],
     "ritual_ZNK14QQuickTextArea6d_funcEv": ["address", "address"],
     "ritual_take_QQuickTextArea": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickTextArea": ["address"],
     "ritual_own_ZNK14QQuickTextArea8containsERK7QPointF": [
       "bool", "address", "address"
     ],

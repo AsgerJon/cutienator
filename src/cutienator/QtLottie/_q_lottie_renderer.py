@@ -24,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QLottieBase, QLottieBasicTransform, QLottieEllipse
   from . import QLottieFill, QLottieFillEffect, QLottieFreeFormShape
@@ -76,24 +76,16 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QLottieRenderer that has a ritual and that Python
   can call so far, 10 names in all: 'saveState', 'restoreState',
   'setTrimmingState', 'trimmingState', 'render', 'renderPathElements',
-  'finish', 'saveTrimmingState', 'restoreTrimmingState', 'applyTransform'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QLottieRenderer that Python
-  can read are attributes, 1 in all: 'm_trimmingState'; see the section
-  'NAMESPACE'.
+  'finish', 'saveTrimmingState', 'restoreTrimmingState', 'applyTransform'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QLottieRenderer that Python can read are attributes, 1 in all:
+  'm_trimmingState'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QLottieRenderer::~QLottieRenderer()': the destructor: Python never
     removes a C++ QLottieRenderer.
-
-  What has no ritual
-  ------------------
-
-  1 of the 31 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -106,9 +98,6 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QLottieRenderer.
-  - Each name of Qt's QLottieRenderer that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QLottieRenderer, each a class in here as in
@@ -176,21 +165,10 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLottieRenderer'
 
-  #  A C++ QLottieRenderer Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QLottieRenderer Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QLottieRenderer'
-
-  #  The functions Qt calls itself that QLottieRenderer is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'renderPathElements': (
-          'void QLottieRenderer::renderPathElements(const '
-          'QList<QLottieBase *> &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QLottieRenderer is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -316,6 +294,14 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
                ('address', 'value', 'QtLottie:QLottieRepeater'),
            )),
       ),
+      'renderPathElements': (
+          ('_ZN15QLottieRenderer18renderPathElementsERK5QListIP11QLottieBas'
+           'eE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtLottie:QLottieBase'),
+           )),
+      ),
       'finish': (
           ('_ZN15QLottieRenderer6finishERK12QLottieLayer',
            ('nothing', 'nothing', ''),
@@ -433,18 +419,19 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QLottieRenderer::QLottieRenderer()': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QLottieRenderer::QLottieRenderer()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlottierenderer.html#QLottieRenderer
     """
-    raise NotImplementedError(
-        "'QLottieRenderer.__init__' has no cute function yet. Qt's "
-        "'QLottieRenderer::QLottieRenderer()': the class is abstract, so "
-        "C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+    #  QLottieRenderer::QLottieRenderer()
+    self._noteCreation(QLottieRenderer, lambda: Rituals.call(
+        'ritual_ZN15QLottieRendererC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -850,10 +837,13 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(QList[QLottieBase])
+  @abstract
   def renderPathElements(self, pathElements: QList[QLottieBase]) -> None:
     """
-    Calls Qt's 'void QLottieRenderer::renderPathElements(const
-    QList<QLottieBase *> &pathElements)'.
+    Qt's 'void QLottieRenderer::renderPathElements(const QList<QLottieBase *>
+    &pathElements)', an abstract method: a class built on QLottieRenderer
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qlottierenderer.html#renderPathElements
@@ -866,13 +856,6 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QLottieRenderer::renderPathElements(const QList<QLottieBase *>
-    #      &pathElements)
-    self.uglySide.call(
-        'ritual_ZN15QLottieRenderer18renderPathElementsERK5QListIP11QLottie'
-        'BaseE',
-        self._valueOf(pathElements),
-    )
 
   @overload(QLottieLayer)
   def finish(self, a0: QLottieLayer) -> None:

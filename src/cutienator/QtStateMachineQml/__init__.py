@@ -27,6 +27,7 @@ __all__ = (
     'TimeoutTransition',
     'SignalTransition',
     'SignalTransitionParser',
+    'ChildrenMode',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,6 +43,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._timeout_transition import TimeoutTransition
   from ._signal_transition import SignalTransition
   from ._signal_transition_parser import SignalTransitionParser
+  from ._top_enums import ChildrenMode
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
@@ -56,13 +58,14 @@ else:
       'TimeoutTransition': '_timeout_transition',
       'SignalTransition': '_signal_transition',
       'SignalTransitionParser': '_signal_transition_parser',
+      'ChildrenMode': '_top_enums',
   }
 
 
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtStateMachineQml import SignalTransitionParser'. Python calls
+    as by 'from cutienator.QtStateMachineQml import ChildrenMode'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

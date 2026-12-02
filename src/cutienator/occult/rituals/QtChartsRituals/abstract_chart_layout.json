@@ -108,6 +108,9 @@
     "ritual_get_19AbstractChartLayout13m_minAxisRect": ["address", "address"],
     "ritual_set_19AbstractChartLayout13m_minAxisRect": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN19AbstractChartLayoutC1EP14ChartPresenter": [
+      "address", "address"
     ]
   }
 }

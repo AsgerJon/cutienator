@@ -119,8 +119,8 @@ class QPlatformAudioSinkStream(QtMultimediaPrivate.QPlatformAudioIOStream):
   __qt_class__ = 'QtMultimediaPrivate::QPlatformAudioSinkStream'
 
   #  A C++ QtMultimediaPrivate::QPlatformAudioSinkStream Python makes is of a
-  #  C++ class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtMultimediaPrivate_QPlatformAudioSinkStream'
 
   #  The functions Qt calls itself that

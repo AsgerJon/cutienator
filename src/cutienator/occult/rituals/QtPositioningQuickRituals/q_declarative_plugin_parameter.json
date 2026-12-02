@@ -46,6 +46,7 @@
     "ritual_take_QDeclarativePluginParameter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativePluginParameter": ["address"],
     "ritual_get_27QDeclarativePluginParameter5name_": ["text", "address"],
     "ritual_set_27QDeclarativePluginParameter5name_": [
       "nothing", "address", "text"

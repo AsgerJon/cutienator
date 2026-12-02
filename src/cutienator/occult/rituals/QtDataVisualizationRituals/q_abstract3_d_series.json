@@ -143,6 +143,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_take_QAbstract3DSeries": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAbstract3DSeries": ["address"],
     "ritual_list_make_QAbstract3DSeries_ptr": ["address"],
     "ritual_list_add_QAbstract3DSeries_ptr": [
       "nothing", "address", "address"

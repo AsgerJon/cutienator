@@ -55,6 +55,7 @@
     "ritual_take_QPlatformSystemTrayIcon": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlatformSystemTrayIcon": ["address"],
     "ritual_own_ZNK23QPlatformSystemTrayIcon10createMenuEv": [
       "address", "address"
     ]

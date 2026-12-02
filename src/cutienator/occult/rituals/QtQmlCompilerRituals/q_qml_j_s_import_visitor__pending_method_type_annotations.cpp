@@ -31,3 +31,49 @@ void ritual_set_19QQmlJSImportVisitor28PendingMethodTypeAnnotations10methodName(
     const QString *value) {
   self->methodName = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations> *ritual_list_make_QQmlJSImportVisitor__PendingMethodTypeAnnotations() {
+  return new QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations>();
+}
+
+//  void
+//      QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations>::append(cons
+//      t QQmlJSImportVisitor::PendingMethodTypeAnnotations &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlJSImportVisitor__PendingMethodTypeAnnotations(
+    QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations> *self,
+    const QQmlJSImportVisitor::PendingMethodTypeAnnotations *element) {
+  self->append(*element);
+}
+
+//  qsizetype
+//      QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlJSImportVisitor__PendingMethodTypeAnnotations(
+    const QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations> *self) {
+  return self->size();
+}
+
+//  const QQmlJSImportVisitor::PendingMethodTypeAnnotations
+//      &QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations>::at(qsizety
+//      pe i) const
+extern "C" Q_DECL_EXPORT
+QQmlJSImportVisitor::PendingMethodTypeAnnotations *ritual_list_at_QQmlJSImportVisitor__PendingMethodTypeAnnotations(
+    const QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations> *self,
+    long long index) {
+  return new QQmlJSImportVisitor::PendingMethodTypeAnnotations(self->at(index));
+}
+
+//  QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlJSImportVisitor__PendingMethodTypeAnnotations(
+    QList<QQmlJSImportVisitor::PendingMethodTypeAnnotations> *self) {
+  delete self;
+}

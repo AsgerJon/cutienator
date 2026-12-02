@@ -51,3 +51,46 @@ void ritual_set_19QQmlJSImportVisitor19PendingPropertyType8location(
     const QQmlJS::SourceLocation *value) {
   self->location = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQmlJSImportVisitor::PendingPropertyType>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSImportVisitor::PendingPropertyType> *ritual_list_make_QQmlJSImportVisitor__PendingPropertyType() {
+  return new QList<QQmlJSImportVisitor::PendingPropertyType>();
+}
+
+//  void QList<QQmlJSImportVisitor::PendingPropertyType>::append(const
+//      QQmlJSImportVisitor::PendingPropertyType &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlJSImportVisitor__PendingPropertyType(
+    QList<QQmlJSImportVisitor::PendingPropertyType> *self,
+    const QQmlJSImportVisitor::PendingPropertyType *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlJSImportVisitor::PendingPropertyType>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlJSImportVisitor__PendingPropertyType(
+    const QList<QQmlJSImportVisitor::PendingPropertyType> *self) {
+  return self->size();
+}
+
+//  const QQmlJSImportVisitor::PendingPropertyType
+//      &QList<QQmlJSImportVisitor::PendingPropertyType>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQmlJSImportVisitor::PendingPropertyType *ritual_list_at_QQmlJSImportVisitor__PendingPropertyType(
+    const QList<QQmlJSImportVisitor::PendingPropertyType> *self,
+    long long index) {
+  return new QQmlJSImportVisitor::PendingPropertyType(self->at(index));
+}
+
+//  QList<QQmlJSImportVisitor::PendingPropertyType>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlJSImportVisitor__PendingPropertyType(
+    QList<QQmlJSImportVisitor::PendingPropertyType> *self) {
+  delete self;
+}

@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here are
 //  lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtOpenGL/qtopenglglobal.h>
 #if !defined(QT_NO_OPENGL)
 #include <QtOpenGL/qopenglversionfunctions.h>
@@ -139,6 +141,52 @@ void ritual_set_24QAbstractOpenGLFunctions5d_ptr(
     QAbstractOpenGLFunctions *self,
     QAbstractOpenGLFunctionsPrivate *value) {
   self->d_ptr = value;
+}
+
+#endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_OPENGL)
+
+//  QSet<QAbstractOpenGLFunctions *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QAbstractOpenGLFunctions *> *ritual_qset_make_QAbstractOpenGLFunctions_ptr() {
+  return new QSet<QAbstractOpenGLFunctions *>();
+}
+
+//  void QSet<QAbstractOpenGLFunctions *>::insert(const
+//      QAbstractOpenGLFunctions * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QAbstractOpenGLFunctions_ptr(
+    QSet<QAbstractOpenGLFunctions *> *self,
+    QAbstractOpenGLFunctions *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QAbstractOpenGLFunctions *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QAbstractOpenGLFunctions_ptr(
+    const QSet<QAbstractOpenGLFunctions *> *self) {
+  return self->size();
+}
+
+//  const QAbstractOpenGLFunctions * &QSet<QAbstractOpenGLFunctions
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QAbstractOpenGLFunctions *ritual_qset_at_QAbstractOpenGLFunctions_ptr(
+    const QSet<QAbstractOpenGLFunctions *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QAbstractOpenGLFunctions *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QAbstractOpenGLFunctions_ptr(
+    QSet<QAbstractOpenGLFunctions *> *self) {
+  delete self;
 }
 
 #endif  // !defined(QT_NO_OPENGL)

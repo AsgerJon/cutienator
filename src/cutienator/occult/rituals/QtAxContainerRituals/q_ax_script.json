@@ -24,6 +24,7 @@
     "ritual_ZN9QAxScript10findObjectERK7QString": [
       "address", "address", "text"
     ],
-    "ritual_take_QAxScript": ["bool", "address", "chars", "address"]
+    "ritual_take_QAxScript": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAxScript": ["address"]
   }
 }

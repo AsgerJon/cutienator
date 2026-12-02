@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QDesignerPromotionInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -57,13 +57,13 @@ class QDesignerPromotion(QDesignerPromotionInterface):
   -----------
 
   Every function of Qt's qdesigner_internal::QDesignerPromotion that has a
-  ritual and that Python can call so far, 7 names in all: 'addPromotedClass',
-  'removePromotedClass', 'changePromotedClassName',
-  'setPromotedClassIncludeFile', 'promotionBaseClasses', 'canBePromoted',
-  'refreshObjectInspector'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's qdesigner_internal::QDesignerPromotion
-  that Python can read are attributes, 1 in all: 'm_core'; see the section
-  'NAMESPACE'.
+  ritual and that Python can call so far, 8 names in all:
+  'referencedPromotedClassNames', 'addPromotedClass', 'removePromotedClass',
+  'changePromotedClassName', 'setPromotedClassIncludeFile',
+  'promotionBaseClasses', 'canBePromoted', 'refreshObjectInspector'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::QDesignerPromotion that Python can read are attributes,
+  1 in all: 'm_core'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,9 +72,6 @@ class QDesignerPromotion(QDesignerPromotionInterface):
     qdesigner_internal::QDesignerPromotion::promotedClasses() const': gives a
     list of 'QDesignerPromotionInterface::PromotedClass', whose class has no
     rituals of that list, so its cute class makes no kind of list of it.
-  - Qt's 'QSet<QString>
-    qdesigner_internal::QDesignerPromotion::referencedPromotedClassNames()
-    const': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -134,6 +131,33 @@ class QDesignerPromotion(QDesignerPromotionInterface):
     from . import QDesignerFormEditorInterface
     return QDesignerFormEditorInterface._cuteAt(address)
 
+  def referencedPromotedClassNames(self) -> QSet[str]:
+    """
+    Calls Qt's 'QSet<QString>
+    qdesigner_internal::QDesignerPromotion::referencedPromotedClassNames()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-qdesignerpromotion.html
+
+    Returns
+    -------
+
+    QSet[str]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QString> qdesigner_internal::QDesignerPromotion::
+    #      referencedPromotedClassNames() const
+    ritual = (
+        'ritual_ZNK18qdesigner_internal18QDesignerPromotion28referencedProm'
+        'otedClassNamesEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18qdesigner_internal18QDesignerPromotion28referenc'
+          'edPromotedClassNamesEv')
+    address = self.uglySide.call(ritual)
+    return QSet[str]._cuteOwning(address)
+
   def promotionBaseClasses(
       self,
   ) -> QList[QDesignerWidgetDataBaseItemInterface]:
@@ -153,10 +177,14 @@ class QDesignerPromotion(QDesignerPromotionInterface):
     #  QList<QDesignerWidgetDataBaseItemInterface *>
     #      qdesigner_internal::QDesignerPromotion::promotionBaseClasses()
     #      const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK18qdesigner_internal18QDesignerPromotion20promotionBaseC'
-        'lassesEv',
-    )
+        'lassesEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18qdesigner_internal18QDesignerPromotion20promotio'
+          'nBaseClassesEv')
+    address = self.uglySide.call(ritual)
     from . import QDesignerWidgetDataBaseItemInterface
     return QList[QDesignerWidgetDataBaseItemInterface]._cuteOwning(address)
 

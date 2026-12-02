@@ -119,6 +119,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QQuickContext2D": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickContext2D": ["address"],
     "ritual_own_ZN15QQuickContext2D7toImageERK6QRectF": [
       "address", "address", "address"
     ],
@@ -193,6 +194,7 @@
     "ritual_list_at_QQuickContext2D__PaintCommand": [
       "int", "address", "long long"
     ],
-    "ritual_list_drop_QQuickContext2D__PaintCommand": ["nothing", "address"]
+    "ritual_list_drop_QQuickContext2D__PaintCommand": ["nothing", "address"],
+    "ritual_own_ZNK15QQuickContext2D12contextNamesEv": ["address", "address"]
   }
 }

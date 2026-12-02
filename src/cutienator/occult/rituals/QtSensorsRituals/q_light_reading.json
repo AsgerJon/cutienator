@@ -20,6 +20,7 @@
     "ritual_ZNK13QLightReading3luxEv": ["double", "address"],
     "ritual_ZN13QLightReading6setLuxEd": ["nothing", "address", "double"],
     "ritual_take_QLightReading": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QLightReading": ["address"],
     "ritual_own_ZN13QLightReading14copyValuesFromEP14QSensorReading": [
       "nothing", "address", "address"
     ]

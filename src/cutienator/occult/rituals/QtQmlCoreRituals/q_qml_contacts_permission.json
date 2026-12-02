@@ -32,6 +32,7 @@
     "ritual_take_QQmlContactsPermission": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlContactsPermission": ["address"],
     "ritual_get_22QQmlContactsPermission12m_permission": [
       "address", "address"
     ],

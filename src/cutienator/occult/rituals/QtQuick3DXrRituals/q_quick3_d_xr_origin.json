@@ -38,6 +38,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_take_QQuick3DXrOrigin": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DXrOrigin": ["address"],
     "ritual_get_16QQuick3DXrOrigin8m_camera": ["address", "address"],
     "ritual_set_16QQuick3DXrOrigin8m_camera": [
       "nothing", "address", "address"

@@ -66,6 +66,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QScxmlDataModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QScxmlDataModel": ["address"],
     "ritual_drop_QScxmlDataModel__QBindable_QScxmlStateMachine": [
       "nothing", "address"
     ]

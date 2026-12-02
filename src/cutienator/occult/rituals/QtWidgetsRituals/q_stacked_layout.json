@@ -64,6 +64,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QStackedLayout": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QStackedLayout": ["address"],
     "ritual_own_ZNK14QStackedLayout5countEv": ["int", "address"],
     "ritual_own_ZN14QStackedLayout7addItemEP11QLayoutItem": [
       "nothing", "address", "address"

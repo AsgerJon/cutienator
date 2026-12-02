@@ -295,6 +295,118 @@ inline void QQuickMaterialRipple::exitWave()
         update();
     }
 }
+
+//  from ../qtdeclarative/src/quickcontrols/material/impl/qquickmaterialripple.cpp, line 16, as local:qquickmaterialripple.cpp:WavePhase
+enum WavePhase { WaveEnter, WaveExit };
+
+//  from ../qtdeclarative/src/quickcontrols/material/impl/qquickmaterialripple.cpp, line 20, as local:qquickmaterialripple.cpp:WAVE_OPACITY_DECAY_DURATION
+static const int WAVE_OPACITY_DECAY_DURATION = 333;
+
+//  from ../qtdeclarative/src/quickcontrols/material/impl/qquickmaterialripple.cpp, line 21, as local:qquickmaterialripple.cpp:WAVE_TOUCH_DOWN_ACCELERATION
+static const qreal WAVE_TOUCH_DOWN_ACCELERATION = 1024.0;
+
+//  from ../qtdeclarative/src/quickcontrols/material/impl/qquickmaterialripple.cpp, line 23, as local:qquickmaterialripple.cpp:QQuickMaterialRippleWaveNode
+class QQuickMaterialRippleWaveNode : public QQuickAnimatedNode
+{
+public:
+    QQuickMaterialRippleWaveNode(QQuickMaterialRipple *ripple);
+
+    void exit();
+    void updateCurrentTime(int time) override;
+    void sync(QQuickItem *item) override;
+
+private:
+    void updateWaveNode();
+
+    qreal m_from = 0;
+    qreal m_to = 0;
+    qreal m_value = 0;
+    qreal m_newValue = 0;
+
+    WavePhase m_phase = WaveEnter;
+    QPointF m_anchor;
+    QRectF m_bounds;
+
+    qreal m_opacity = 1.0;
+    qreal m_newOpacity = 1.0;
+
+    QQuickWindow *m_window = nullptr;
+    QMetaObject::Connection m_animationConnection;
+};
+
+//  from ../qtdeclarative/src/quickcontrols/material/impl/qquickmaterialripple.cpp, line 51, as local:qquickmaterialripple.cpp:QQuickMaterialRippleWaveNode::QQuickMaterialRippleWaveNode
+inline QQuickMaterialRippleWaveNode::QQuickMaterialRippleWaveNode(QQuickMaterialRipple *ripple)
+    : QQuickAnimatedNode(ripple)
+{
+    start(qRound(1000.0 * qSqrt(ripple->diameter() / 2.0 / WAVE_TOUCH_DOWN_ACCELERATION)));
+
+    QSGOpacityNode *opacityNode = new QSGOpacityNode;
+    appendChildNode(opacityNode);
+
+    QQuickItemPrivate *d = QQuickItemPrivate::get(ripple);
+    QSGInternalRectangleNode *rectNode = d->sceneGraphContext()->createInternalRectangleNode();
+    rectNode->setAntialiasing(true);
+    opacityNode->appendChildNode(rectNode);
+
+    m_window = ripple->window();
+
+    connect(this, &QQuickAnimatedNode::started, this, [this]() {
+        this->m_animationConnection = connect(
+            this->m_window,
+            &QQuickWindow::beforeFrameBegin,
+            this,
+            &QQuickMaterialRippleWaveNode::updateWaveNode,
+            Qt::DirectConnection);
+    });
+    connect(this, &QQuickAnimatedNode::stopped, this, [this]() {
+        disconnect(this->m_animationConnection);
+    });
+}
+
+//  from ../qtdeclarative/src/quickcontrols/material/impl/qquickmaterialripple.cpp, line 79, as local:qquickmaterialripple.cpp:QQuickMaterialRippleWaveNode::exit
+inline void QQuickMaterialRippleWaveNode::exit()
+{
+    m_phase = WaveExit;
+    m_from = m_value;
+    setDuration(WAVE_OPACITY_DECAY_DURATION);
+    restart();
+    connect(this, &QQuickAnimatedNode::stopped, this, &QObject::deleteLater);
+}
+
+//  from ../qtdeclarative/src/quickcontrols/material/impl/qquickmaterialripple.cpp, line 206, as local:qquickmaterialripple.cpp:QQuickMaterialRippleBackgroundNode::sync
+inline void QQuickMaterialRippleBackgroundNode::sync(QQuickItem *item)
+{
+    QQuickMaterialRipple *ripple = static_cast<QQuickMaterialRipple *>(item);
+    if (m_active != ripple->isActive()) {
+        m_active = ripple->isActive();
+        setDuration(m_active ? OPACITY_ENTER_DURATION_FAST : WAVE_OPACITY_DECAY_DURATION);
+        restart();
+    }
+
+    QSGOpacityNode *opacityNode = static_cast<QSGOpacityNode *>(firstChild());
+    Q_ASSERT(opacityNode->type() == QSGNode::OpacityNodeType);
+
+    QSGInternalRectangleNode *rectNode = static_cast<QSGInternalRectangleNode *>(opacityNode->firstChild());
+    Q_ASSERT(rectNode->type() == QSGNode::GeometryNodeType);
+
+    const qreal w = ripple->width();
+    const qreal h = ripple->height();
+    const qreal sz = qSqrt(w * w + h * h);
+
+    QMatrix4x4 matrix;
+    if (qFuzzyIsNull(ripple->clipRadius())) {
+        matrix.translate(qRound((w - sz) / 2), qRound((h - sz) / 2));
+        rectNode->setRect(QRectF(0, 0, sz, sz));
+        rectNode->setRadius(sz / 2);
+    } else {
+        rectNode->setRect(QRectF(0, 0, w, h));
+        rectNode->setRadius(ripple->clipRadius());
+    }
+
+    setMatrix(matrix);
+    rectNode->setColor(ripple->color());
+    rectNode->update();
+}
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QQuickMaterialRipple may call these functions of it.

@@ -45,6 +45,7 @@
     ],
     "ritual_take_Qt3DRender_QPolygonOffset": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DRender_QPolygonOffset": ["address"]
   }
 }

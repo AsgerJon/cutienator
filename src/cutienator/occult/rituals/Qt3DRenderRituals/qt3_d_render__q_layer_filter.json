@@ -42,6 +42,7 @@
     "ritual_take_Qt3DRender_QLayerFilter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_QLayerFilter": ["address"],
     "ritual_drop_Qt3DRender_QLayerFilter__QList_Qt3DRender_QLayer": [
       "nothing", "address"
     ]

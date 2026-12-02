@@ -98,6 +98,7 @@
     "ritual_take_QDeclarativeGeoMapCopyrightNotice": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeGeoMapCopyrightNotice": ["address"],
     "ritual_own_ZN33QDeclarativeGeoMapCopyrightNotice5paintEP8QPainter": [
       "nothing", "address", "address"
     ],

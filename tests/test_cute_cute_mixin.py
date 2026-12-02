@@ -704,6 +704,73 @@ class TestCuteCuteMixin(BaseTest):
     with self.assertRaises(TypeError):
       back('f', ('x', 'address', 'QtFake:Device'), base)
 
+  def test_lists_handed_over_and_back(self) -> None:
+    """The kind of a list or set found by its container and what it
+    holds; a list handed over as the cute list at the address; a cute
+    list, or a list of Python the kind takes, handed back by its
+    address, kept; anything else refused."""
+    from cutienator.QtCore import QList, QSet, QStringList
+    find = CuteMixin._findListKind
+    self.assertIs(find('QList|text'), QStringList)
+    self.assertIs(find('QList|number:quint32'), QList['quint32'])
+    self.assertIs(find('QList|number:int'), QList[int])
+    self.assertIs(find('QSet|number:int'), QSet[int])
+    self.assertIs(find('QSet|text'), QSet[str])
+    numbers = QList[int]()
+    with mock.patch.object(QList[int], '_cuteAt', return_value=numbers):
+      self.assertIs(
+          CuteMixin._cuteOfHanded('list', 'QList|number:int', 64), numbers)
+    back = CuteMixin._handBack
+    gives = ('address', 'list', 'QList|number:int')
+    kept = []
+    with mock.patch.object(Rituals, 'keepGiven', kept.append):
+      with mock.patch.object(CuteMixin, '_valueOf', return_value=42):
+        self.assertEqual(back('f', gives, numbers), 42)
+        self.assertEqual(back('f', gives, [1, 2]), 42)
+        self.assertEqual(back('f', gives, (3,)), 42)
+    self.assertIs(kept[0], numbers)
+    self.assertIsInstance(kept[1], QList[int])
+    self.assertIsInstance(kept[2], QList[int])
+    others = (['a'], 5, None, QList['quint32']())
+    for place, given in enumerate(others):
+      with self.subTest(place=place):
+        with self.assertRaises(TypeError):
+          back('f', gives, given)
+
+  def test_maps_handed_over_and_back(self) -> None:
+    """The kind of a map found by its pattern, keys and values; a map
+    handed over as the cute map at the address; a cute map, or a dict
+    the kind takes, handed back by its address; anything else
+    refused."""
+    from cutienator.QtCore import QHash, QMap
+    patcher = mock.patch.object(QMap, '__map_kinds__', dict())
+    patcher.start()
+    self.addCleanup(patcher.stop)
+    kind = QMap.createKind(
+        str, _Value, 'value',
+        **{role: 'map_%s' % role for role in (
+            'make', 'put', 'size', 'key', 'value', 'has', 'get', 'drop')})
+    where = 'QMap|str|QtFake:Value'
+    self.assertIs(CuteMixin._findMapKind(where), kind)
+    with self.assertRaises(TypeError):
+      CuteMixin._findMapKind('QHash|int|QtFake:Value')
+    self.assertIs(QHash, CuteMixin._findNamed('QtCore:QHash'))
+    made = kind()
+    with mock.patch.object(kind, '_cuteAt', return_value=made):
+      self.assertIs(CuteMixin._cuteOfHanded('map', where, 64), made)
+    gives = ('address', 'map', where)
+    kept = []
+    with mock.patch.object(Rituals, 'keepGiven', kept.append):
+      with mock.patch.object(CuteMixin, '_valueOf', return_value=42):
+        self.assertEqual(CuteMixin._handBack('f', gives, made), 42)
+        self.assertEqual(CuteMixin._handBack('f', gives, {}), 42)
+    self.assertIs(kept[0], made)
+    self.assertIsInstance(kept[1], kind)
+    for place, given in enumerate(({1: 2}, [1], None)):
+      with self.subTest(place=place):
+        with self.assertRaises(TypeError):
+          CuteMixin._handBack('f', gives, given)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OBJECTS C++ MADE   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

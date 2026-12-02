@@ -167,6 +167,7 @@
       "address", "address"
     ],
     "ritual_take_QWebEngineProfile": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWebEngineProfile": ["address"],
     "ritual_drop_QWebEngineProfile__std_function_void_std_unique_ptr_QWebEngineNotification": [
       "nothing", "address"
     ]

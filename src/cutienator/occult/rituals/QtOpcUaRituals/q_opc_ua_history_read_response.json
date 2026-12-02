@@ -51,6 +51,7 @@
     ],
     "ritual_take_QOpcUaHistoryReadResponse": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QOpcUaHistoryReadResponse": ["address"]
   }
 }

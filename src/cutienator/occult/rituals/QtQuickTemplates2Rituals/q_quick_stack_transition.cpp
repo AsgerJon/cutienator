@@ -74,6 +74,73 @@ inline QQuickStackTransition QQuickStackTransition::popExit(QQuickStackView::Ope
 {
     return exitTransition(operationTransition(operation, QQuickStackView::PopTransition), element, view);
 }
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstacktransition.cpp, line 45, as local:qquickstacktransition.cpp:enterTransition
+static QQuickStackTransition enterTransition(QQuickStackView::Operation operation, QQuickStackElement *element, QQuickStackView *view)
+{
+    QQuickStackTransition st;
+    st.status = QQuickStackView::Activating;
+    st.element = element;
+
+    const QQuickItemViewTransitioner *transitioner = QQuickStackViewPrivate::get(view)->transitioner;
+
+    switch (operation) {
+    case QQuickStackView::PushTransition:
+        st.target = true;
+        st.type = QQuickItemViewTransitioner::AddTransition;
+        st.viewBounds = view->boundingRect();
+        if (transitioner)
+            st.transition = transitioner->addTransition;
+        break;
+    case QQuickStackView::ReplaceTransition:
+        st.target = true;
+        st.type = QQuickItemViewTransitioner::MoveTransition;
+        st.viewBounds = view->boundingRect();
+        if (transitioner)
+            st.transition = transitioner->moveTransition;
+        break;
+    case QQuickStackView::PopTransition:
+        st.type = QQuickItemViewTransitioner::RemoveTransition;
+        if (transitioner)
+            st.transition = transitioner->removeDisplacedTransition;
+        break;
+    default:
+        Q_UNREACHABLE();
+        break;
+    }
+
+    return st;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstacktransition.cpp, line 93, as _ZN21QQuickStackTransition8popEnterEN15QQuickStackView9OperationEP18QQuickStackElementPS0_
+inline QQuickStackTransition QQuickStackTransition::popEnter(QQuickStackView::Operation operation, QQuickStackElement *element, QQuickStackView *view)
+{
+    return enterTransition(operationTransition(operation, QQuickStackView::PopTransition), element, view);
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstacktransition.cpp, line 98, as _ZN21QQuickStackTransition8pushExitEN15QQuickStackView9OperationEP18QQuickStackElementPS0_
+inline QQuickStackTransition QQuickStackTransition::pushExit(QQuickStackView::Operation operation, QQuickStackElement *element, QQuickStackView *view)
+{
+    return exitTransition(operationTransition(operation, QQuickStackView::PushTransition), element, view);
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstacktransition.cpp, line 103, as _ZN21QQuickStackTransition9pushEnterEN15QQuickStackView9OperationEP18QQuickStackElementPS0_
+inline QQuickStackTransition QQuickStackTransition::pushEnter(QQuickStackView::Operation operation, QQuickStackElement *element, QQuickStackView *view)
+{
+    return enterTransition(operationTransition(operation, QQuickStackView::PushTransition), element, view);
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstacktransition.cpp, line 108, as _ZN21QQuickStackTransition11replaceExitEN15QQuickStackView9OperationEP18QQuickStackElementPS0_
+inline QQuickStackTransition QQuickStackTransition::replaceExit(QQuickStackView::Operation operation, QQuickStackElement *element, QQuickStackView *view)
+{
+    return exitTransition(operationTransition(operation, QQuickStackView::ReplaceTransition), element, view);
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickstacktransition.cpp, line 113, as _ZN21QQuickStackTransition12replaceEnterEN15QQuickStackView9OperationEP18QQuickStackElementPS0_
+inline QQuickStackTransition QQuickStackTransition::replaceEnter(QQuickStackView::Operation operation, QQuickStackElement *element, QQuickStackView *view)
+{
+    return enterTransition(operationTransition(operation, QQuickStackView::ReplaceTransition), element, view);
+}
 //  -----------------------------------------------------------------------
 
 //  QQuickStackTransition

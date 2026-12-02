@@ -82,6 +82,15 @@
     "ritual_get_20QQuick3DXrController10m_isActive": ["bool", "address"],
     "ritual_set_20QQuick3DXrController10m_isActive": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_qset_make_QQuick3DXrController_ptr": ["address"],
+    "ritual_qset_add_QQuick3DXrController_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QQuick3DXrController_ptr": ["long long", "address"],
+    "ritual_qset_at_QQuick3DXrController_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QQuick3DXrController_ptr": ["nothing", "address"]
   }
 }

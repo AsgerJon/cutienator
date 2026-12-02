@@ -101,6 +101,7 @@
     "ritual_take_QDBusConnectionPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDBusConnectionPrivate": ["address"],
     "ritual_get_22QDBusConnectionPrivate3ref": ["address", "address"],
     "ritual_set_22QDBusConnectionPrivate3ref": [
       "nothing", "address", "address"

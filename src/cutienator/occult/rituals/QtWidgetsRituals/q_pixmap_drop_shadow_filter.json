@@ -47,6 +47,7 @@
     "ritual_take_QPixmapDropShadowFilter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPixmapDropShadowFilter": ["address"],
     "ritual_own_ZNK23QPixmapDropShadowFilter15boundingRectForERK6QRectF": [
       "address", "address", "address"
     ],

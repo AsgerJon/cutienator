@@ -92,6 +92,7 @@
     "ritual_ZN12QQuickDialog6d_funcEv": ["address", "address"],
     "ritual_ZNK12QQuickDialog6d_funcEv": ["address", "address"],
     "ritual_take_QQuickDialog": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickDialog": ["address"],
     "ritual_own_ZN12QQuickDialog10setOpacityEd": [
       "nothing", "address", "double"
     ],

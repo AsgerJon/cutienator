@@ -158,6 +158,7 @@
     "ritual_ZN11QListWidget6d_funcEv": ["address", "address"],
     "ritual_ZNK11QListWidget6d_funcEv": ["address", "address"],
     "ritual_take_QListWidget": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QListWidget": ["address"],
     "ritual_own_ZN11QListWidget17setSelectionModelEP19QItemSelectionModel": [
       "nothing", "address", "address"
     ],
@@ -175,6 +176,10 @@
     ],
     "ritual_own_ZN11QListWidget8setModelEP18QAbstractItemModel": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK11QListWidget9mimeTypesEv": ["address", "address"],
+    "ritual_own_ZNK11QListWidget8mimeDataERK5QListIP15QListWidgetItemE": [
+      "address", "address", "address"
     ]
   }
 }

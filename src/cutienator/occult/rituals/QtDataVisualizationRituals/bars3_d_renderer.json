@@ -150,6 +150,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_take_Bars3DRenderer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Bars3DRenderer": ["address"],
     "ritual_own_ZN14Bars3DRenderer10updateDataEv": ["nothing", "address"],
     "ritual_own_ZN14Bars3DRenderer14createNewCacheEP17QAbstract3DSeries": [
       "address", "address", "address"
@@ -436,6 +437,9 @@
     ],
     "ritual_own_ZN14Bars3DRenderer15fixMeshFileNameER7QStringN17QAbstract3DSeries4MeshE": [
       "nothing", "address", "address", "int"
+    ],
+    "ritual_own_ZN14Bars3DRenderer12updateSeriesERK5QListIP17QAbstract3DSeriesE": [
+      "nothing", "address", "address"
     ]
   }
 }

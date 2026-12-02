@@ -76,6 +76,7 @@
     "ritual_take_QOpcUaGenericStructHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QOpcUaGenericStructHandler": ["address"],
     "ritual_drop_QOpcUaGenericStructHandler__std_optional_QOpcUaGenericStructValue": [
       "nothing", "address"
     ],

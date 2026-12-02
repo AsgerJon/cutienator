@@ -32,6 +32,7 @@
       "address", "address", "address"
     ],
     "ritual_take_XYDomain": ["bool", "address", "chars", "address"],
+    "ritual_method_list_XYDomain": ["address"],
     "ritual_own_ZN8XYDomain4typeEv": ["int", "address"],
     "ritual_own_ZN8XYDomain8setRangeEdddd": [
       "nothing", "address", "double", "double", "double", "double"
@@ -50,6 +51,9 @@
     ],
     "ritual_own_ZNK8XYDomain22calculateGeometryPointERK7QPointFRb": [
       "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK8XYDomain23calculateGeometryPointsERK5QListI7QPointFE": [
+      "address", "address", "address"
     ]
   }
 }

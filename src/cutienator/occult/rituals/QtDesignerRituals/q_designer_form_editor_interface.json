@@ -146,6 +146,7 @@
     ],
     "ritual_take_QDesignerFormEditorInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QDesignerFormEditorInterface": ["address"]
   }
 }

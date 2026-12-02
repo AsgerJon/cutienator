@@ -40,6 +40,7 @@
     "ritual_take_QQmlXmlListModelRole": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlXmlListModelRole": ["address"],
     "ritual_get_20QQmlXmlListModelRole6m_name": ["text", "address"],
     "ritual_set_20QQmlXmlListModelRole6m_name": [
       "nothing", "address", "text"

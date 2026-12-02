@@ -137,6 +137,7 @@
     "ritual_take_QQmlTableInstanceModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlTableInstanceModel": ["address"],
     "ritual_own_ZNK22QQmlTableInstanceModel5countEv": ["int", "address"],
     "ritual_own_ZNK22QQmlTableInstanceModel7isValidEv": ["bool", "address"],
     "ritual_own_ZNK22QQmlTableInstanceModel17abstractItemModelEv": [
@@ -196,6 +197,9 @@
       "address", "address"
     ],
     "ritual_set_22QQmlTableInstanceModel25m_finishedIncubationTasks": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN22QQmlTableInstanceModel15setWatchedRolesERK5QListI10QByteArrayE": [
       "nothing", "address", "address"
     ]
   }

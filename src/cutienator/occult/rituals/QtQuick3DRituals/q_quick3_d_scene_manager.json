@@ -89,6 +89,7 @@
     "ritual_take_QQuick3DSceneManager": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DSceneManager": ["address"],
     "ritual_get_20QQuick3DSceneManager20dirtyBoundingBoxList": [
       "address", "address"
     ],

@@ -82,6 +82,7 @@
     ],
     "ritual_ZNK12AxisRenderer5themeEv": ["address", "address"],
     "ritual_take_AxisRenderer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_AxisRenderer": ["address"],
     "ritual_get_12AxisRenderer7m_graph": ["address", "address"],
     "ritual_set_12AxisRenderer7m_graph": ["nothing", "address", "address"],
     "ritual_get_12AxisRenderer13m_initialized": ["bool", "address"],

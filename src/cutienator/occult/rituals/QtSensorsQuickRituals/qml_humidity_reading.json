@@ -51,6 +51,7 @@
     "ritual_take_QmlHumidityReading": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QmlHumidityReading": ["address"],
     "ritual_own_ZNK18QmlHumidityReading7readingEv": ["address", "address"],
     "ritual_own_ZN18QmlHumidityReading13readingUpdateEv": [
       "nothing", "address"

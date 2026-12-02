@@ -25,6 +25,7 @@
     ],
     "ritual_ZN15QRotationSensor6d_funcEv": ["address", "address"],
     "ritual_ZNK15QRotationSensor6d_funcEv": ["address", "address"],
-    "ritual_take_QRotationSensor": ["bool", "address", "chars", "address"]
+    "ritual_take_QRotationSensor": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QRotationSensor": ["address"]
   }
 }

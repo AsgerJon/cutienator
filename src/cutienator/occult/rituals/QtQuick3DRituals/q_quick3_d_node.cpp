@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3D/6.12.0/QtQuick3D/private/qquick3dnode_p.h, Qt 6.12.0. Changes
 //  made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQuick3D/6.12.0/QtQuick3D/private/qtquick3dglobal_p.h>
 #include <QtQuick3D/QtQuick3D>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -291,6 +293,49 @@ public:
     QObject::customEvent(event);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QQuick3DNode::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QQuick3DNode::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QQuick3DNode::metaObject() const
@@ -830,6 +875,13 @@ bool ritual_take_QQuick3DNode(
   return static_cast<CuteQQuick3DNode *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QQuick3DNode, for the extra method lists of
+//      the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQuick3DNode() {
+  return &QQuick3DNode::staticMetaObject;
+}
+
 //  void QQuick3DNode::markAllDirty()
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN12QQuick3DNode12markAllDirtyEv(QQuick3DNode *self) {
@@ -911,5 +963,45 @@ QQuick3DNode *ritual_list_at_QQuick3DNode_ptr(
 //  QList<QQuick3DNode *>::~QList()
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQuick3DNode_ptr(QList<QQuick3DNode *> *self) {
+  delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QQuick3DNode *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QQuick3DNode *> *ritual_qset_make_QQuick3DNode_ptr() {
+  return new QSet<QQuick3DNode *>();
+}
+
+//  void QSet<QQuick3DNode *>::insert(const QQuick3DNode * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QQuick3DNode_ptr(
+    QSet<QQuick3DNode *> *self,
+    QQuick3DNode *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QQuick3DNode *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QQuick3DNode_ptr(
+    const QSet<QQuick3DNode *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DNode * &QSet<QQuick3DNode *>::const_iterator::operator*()
+//      const
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_qset_at_QQuick3DNode_ptr(
+    const QSet<QQuick3DNode *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QQuick3DNode *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QQuick3DNode_ptr(QSet<QQuick3DNode *> *self) {
   delete self;
 }

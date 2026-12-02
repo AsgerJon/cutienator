@@ -59,6 +59,7 @@
     ],
     "ritual_take_Qt3DExtras_QSphereGeometryView": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DExtras_QSphereGeometryView": ["address"]
   }
 }

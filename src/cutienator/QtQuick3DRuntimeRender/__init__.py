@@ -219,6 +219,21 @@ __all__ = (
     'QSSGRendererPrivate',
     'QSSGShaderDefineList',
     'QSSGRenderableObjectList',
+    'AllocateBufferFlagValues',
+    'CommandType',
+    'QSSGLayerRenderPreparationResultFlag',
+    'QSSGLightmapIODataTag',
+    'QSSGPrepContextId',
+    'QSSGPrepResultId',
+    'QSSGRenderBasisPlanes',
+    'QSSGRenderImageTextureFlagValue',
+    'QSSGRenderableObjectFlag',
+    'QSSGRenderablesFilter',
+    'QSSGRenderablesFilters',
+    'QSSGRenderablesId',
+    'QSSGRhiSamplerBindingHints',
+    'QSSGShaderGeneratorStage',
+    'QSSGShaderGeneratorStageFlags',
     'QSSGRenderGraphObjectUtils',
     'QSSGRenderResult',
     'QSSGRenderShaderMetadata',
@@ -430,6 +445,21 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_s_s_g_renderer_private import QSSGRendererPrivate
   from ._q_s_s_g_shader_define import QSSGShaderDefineList
   from ._q_s_s_g_renderable_object_handle import QSSGRenderableObjectList
+  from ._top_enums import AllocateBufferFlagValues
+  from ._top_enums import CommandType
+  from ._top_enums import QSSGLayerRenderPreparationResultFlag
+  from ._top_enums import QSSGLightmapIODataTag
+  from ._top_enums import QSSGPrepContextId
+  from ._top_enums import QSSGPrepResultId
+  from ._top_enums import QSSGRenderBasisPlanes
+  from ._top_enums import QSSGRenderImageTextureFlagValue
+  from ._top_enums import QSSGRenderableObjectFlag
+  from ._top_enums import QSSGRenderablesFilter
+  from ._top_enums import QSSGRenderablesFilters
+  from ._top_enums import QSSGRenderablesId
+  from ._top_enums import QSSGRhiSamplerBindingHints
+  from ._top_enums import QSSGShaderGeneratorStage
+  from ._top_enums import QSSGShaderGeneratorStageFlags
   from . import QSSGRenderGraphObjectUtils
   from . import QSSGRenderResult
   from . import QSSGRenderShaderMetadata
@@ -640,6 +670,21 @@ else:
       'QSSGRendererPrivate': '_q_s_s_g_renderer_private',
       'QSSGShaderDefineList': '_q_s_s_g_shader_define',
       'QSSGRenderableObjectList': '_q_s_s_g_renderable_object_handle',
+      'AllocateBufferFlagValues': '_top_enums',
+      'CommandType': '_top_enums',
+      'QSSGLayerRenderPreparationResultFlag': '_top_enums',
+      'QSSGLightmapIODataTag': '_top_enums',
+      'QSSGPrepContextId': '_top_enums',
+      'QSSGPrepResultId': '_top_enums',
+      'QSSGRenderBasisPlanes': '_top_enums',
+      'QSSGRenderImageTextureFlagValue': '_top_enums',
+      'QSSGRenderableObjectFlag': '_top_enums',
+      'QSSGRenderablesFilter': '_top_enums',
+      'QSSGRenderablesFilters': '_top_enums',
+      'QSSGRenderablesId': '_top_enums',
+      'QSSGRhiSamplerBindingHints': '_top_enums',
+      'QSSGShaderGeneratorStage': '_top_enums',
+      'QSSGShaderGeneratorStageFlags': '_top_enums',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QSSGRenderGraphObjectUtils', 'QSSGRenderResult', 'QSSGRenderShaderMetadata', 'QtQuick3DEditorHelpers',)
@@ -648,7 +693,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtQuick3DRuntimeRender import QSSGRenderableObjectList'. Python calls
+    as by 'from cutienator.QtQuick3DRuntimeRender import QSSGShaderGeneratorStageFlags'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

@@ -1783,6 +1783,242 @@ inline bool QMainWindowLayoutState::isValid() const
 {
     return rect.isValid();
 }
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1154, as local:qdockarealayout.cpp:dockedGeometry
+static QRect dockedGeometry(QWidget *widget)
+{
+    int titleHeight = 0;
+
+    QDockWidgetLayout *layout
+        = qobject_cast<QDockWidgetLayout*>(widget->layout());
+    if (layout && layout->nativeWindowDeco())
+        titleHeight = layout->titleHeight();
+
+    QRect result = widget->geometry();
+    result.adjust(0, -titleHeight, 0, 0);
+    return result;
+}
+
+//  from src/widgets/widgets/qtoolbararealayout.cpp, line 1154, as local:qtoolbararealayout.cpp:unpackRect
+static QRect unpackRect(uint geom0, uint geom1, bool *floating)
+{
+    *floating = geom0 & 1;
+    if (!*floating)
+        return QRect();
+
+    geom0 >>= 1;
+
+    int x = (int)(geom0 & 0x0000ffff) - 0x7FFF;
+    int y = (int)(geom1 & 0x0000ffff) - 0x7FFF;
+
+    geom0 >>= 16;
+    geom1 >>= 16;
+
+    int w = geom0 & 0x0000ffff;
+    int h = geom1 & 0x0000ffff;
+
+    return QRect(x, y, w, h);
+}
+
+//  from src/widgets/widgets/qtoolbararealayout.cpp, line 1026, as _ZN18QToolBarAreaLayout6removeERK5QListIiE
+inline void QToolBarAreaLayout::remove(const QList<int> &path)
+{
+    Q_ASSERT(path.size() == 3);
+    QToolBarAreaLayoutInfo &dock = docks[path.at(0)];
+    QToolBarAreaLayoutLine &line = dock.lines[path.at(1)];
+    line.toolBarItems.removeAt(path.at(2));
+    if (line.toolBarItems.isEmpty())
+        dock.lines.removeAt(path.at(1));
+}
+
+//  from src/widgets/widgets/qtoolbararealayout.cpp, line 1036, as _ZN18QToolBarAreaLayout6removeEP11QLayoutItem
+inline void QToolBarAreaLayout::remove(QLayoutItem *item)
+{
+    for (int i = 0; i < QInternal::DockCount; ++i) {
+        QToolBarAreaLayoutInfo &dock = docks[i];
+
+        for (int j = 0; j < dock.lines.size(); ++j) {
+            QToolBarAreaLayoutLine &line = dock.lines[j];
+
+            for (int k = 0; k < line.toolBarItems.size(); k++) {
+                if (line.toolBarItems[k].widgetItem == item) {
+                    line.toolBarItems.removeAt(k);
+                    if (line.toolBarItems.isEmpty())
+                        dock.lines.removeAt(j);
+                    return;
+                }
+            }
+        }
+    }
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1040, as _ZN19QDockAreaLayoutInfo6removeERK5QListIiE
+inline void QDockAreaLayoutInfo::remove(const QList<int> &path)
+{
+    Q_ASSERT(!path.isEmpty());
+
+    if (path.size() > 1) {
+        const int index = path.first();
+        QDockAreaLayoutItem &item = item_list[index];
+        Q_ASSERT(item.subinfo != nullptr);
+        item.subinfo->remove(path.mid(1));
+        unnest(index);
+    } else {
+        int index = path.first();
+        item_list.removeAt(index);
+    }
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 80, as _ZN19QDockAreaLayoutItemC1ERKS_
+inline QDockAreaLayoutItem::QDockAreaLayoutItem(const QDockAreaLayoutItem &other)
+    : widgetItem(other.widgetItem), subinfo(nullptr), placeHolderItem(nullptr), pos(other.pos),
+        size(other.size), flags(other.flags)
+{
+    if (other.subinfo != nullptr)
+        subinfo = new QDockAreaLayoutInfo(*other.subinfo);
+    else if (other.placeHolderItem != nullptr)
+        placeHolderItem = new QPlaceHolderItem(*other.placeHolderItem);
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 1014, as _ZN19QDockAreaLayoutInfo6unnestEi
+inline void QDockAreaLayoutInfo::unnest(int index)
+{
+    QDockAreaLayoutItem &item = item_list[index];
+    if (item.subinfo == nullptr)
+        return;
+    if (item.subinfo->item_list.size() > 1)
+        return;
+
+    if (item.subinfo->item_list.size() == 0) {
+        item_list.removeAt(index);
+    } else if (item.subinfo->item_list.size() == 1) {
+        QDockAreaLayoutItem &child = item.subinfo->item_list.first();
+        if (child.widgetItem != nullptr) {
+            item.widgetItem = child.widgetItem;
+            delete item.subinfo;
+            item.subinfo = nullptr;
+        } else if (child.subinfo != nullptr) {
+            QDockAreaLayoutInfo *tmp = item.subinfo;
+            item.subinfo = child.subinfo;
+            child.subinfo = nullptr;
+            tmp->item_list.clear();
+            delete tmp;
+        }
+    }
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 162, as _ZN19QDockAreaLayoutItemaSERKS_
+inline QDockAreaLayoutItem
+    &QDockAreaLayoutItem::operator = (const QDockAreaLayoutItem &other)
+{
+    if (this == &other)
+        return *this;
+
+    widgetItem = other.widgetItem;
+    delete subinfo;
+    if (other.subinfo == nullptr)
+        subinfo = nullptr;
+    else
+        subinfo = new QDockAreaLayoutInfo(*other.subinfo);
+
+    delete placeHolderItem;
+    if (other.placeHolderItem == nullptr)
+        placeHolderItem = nullptr;
+    else
+        placeHolderItem = new QPlaceHolderItem(*other.placeHolderItem);
+
+    pos = other.pos;
+    size = other.size;
+    flags = other.flags;
+
+    return *this;
+}
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 958, as _ZN22QMainWindowLayoutState20deleteAllLayoutItemsEv
+inline void QMainWindowLayoutState::deleteAllLayoutItems()
+{
+#if QT_CONFIG(toolbar)
+    toolBarAreaLayout.deleteAllLayoutItems();
+#endif
+
+#if QT_CONFIG(dockwidget)
+    dockAreaLayout.deleteAllLayoutItems();
+#endif
+}
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 1207, as _ZN22QMainWindowLayoutState4itemERK5QListIiE
+inline QLayoutItem *QMainWindowLayoutState::item(const QList<int> &path)
+{
+    int i = path.first();
+
+#if QT_CONFIG(toolbar)
+    if (i == 0) {
+        const QToolBarAreaLayoutItem *tbItem = toolBarAreaLayout.item(path.mid(1));
+        Q_ASSERT(tbItem);
+        return tbItem->widgetItem;
+    }
+#endif
+
+#if QT_CONFIG(dockwidget)
+    if (i == 1)
+        return dockAreaLayout.item(path.mid(1)).widgetItem;
+#endif // QT_CONFIG(dockwidget)
+
+    return nullptr;
+}
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 1156, as _ZN22QMainWindowLayoutState6removeERK5QListIiE
+inline void QMainWindowLayoutState::remove(const QList<int> &path)
+{
+    int i = path.first();
+
+#if QT_CONFIG(toolbar)
+    if (i == 0)
+        toolBarAreaLayout.remove(path.mid(1));
+#endif
+
+#if QT_CONFIG(dockwidget)
+    if (i == 1)
+        dockAreaLayout.remove(path.mid(1));
+#endif // QT_CONFIG(dockwidget)
+}
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 1171, as _ZN22QMainWindowLayoutState6removeEP11QLayoutItem
+inline void QMainWindowLayoutState::remove(QLayoutItem *item)
+{
+#if QT_CONFIG(toolbar)
+    toolBarAreaLayout.remove(item);
+#endif
+
+#if QT_CONFIG(dockwidget)
+    // is it a dock widget?
+    if (QDockWidget *dockWidget = qobject_cast<QDockWidget *>(item->widget())) {
+        QList<int> path = dockAreaLayout.indexOf(dockWidget);
+        if (!path.isEmpty())
+            dockAreaLayout.remove(path);
+    }
+#endif // QT_CONFIG(dockwidget)
+}
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 1278, as _ZN22QMainWindowLayoutState6unplugERK5QListIiEPS_
+inline QLayoutItem *QMainWindowLayoutState::unplug(const QList<int> &path, QMainWindowLayoutState *other)
+{
+    int i = path.first();
+
+#if !QT_CONFIG(toolbar)
+    Q_UNUSED(other);
+#else
+    if (i == 0)
+        return toolBarAreaLayout.unplug(path.mid(1), other ? &other->toolBarAreaLayout : nullptr);
+#endif
+
+#if QT_CONFIG(dockwidget)
+    if (i == 1)
+        return dockAreaLayout.unplug(path.mid(1));
+#endif // QT_CONFIG(dockwidget)
+
+    return nullptr;
+}
 //  -----------------------------------------------------------------------
 
 //  void QMainWindowLayoutState::deleteCentralWidgetItem()

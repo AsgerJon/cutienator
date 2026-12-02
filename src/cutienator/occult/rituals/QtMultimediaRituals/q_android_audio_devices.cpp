@@ -93,6 +93,13 @@ inline QList<QAudioDevice> QAndroidAudioDevices::findAudioOutputs() const
 }
 //  -----------------------------------------------------------------------
 
+//  Only a class built on QAndroidAudioDevices may call these functions of it.
+//  This one is, and makes them free for the rituals to call.
+struct OwnQAndroidAudioDevices : QAndroidAudioDevices {
+  using QAndroidAudioDevices::findAudioInputs;
+  using QAndroidAudioDevices::findAudioOutputs;
+};
+
 //  A QAndroidAudioDevices that Python can take functions over in. Every QAndroidAudioDevices
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
@@ -100,31 +107,33 @@ typedef void * (*CuteQAndroidAudioDevicesCall0)(const void *, const QAudioDevice
 typedef void * (*CuteQAndroidAudioDevicesCall1)(const void *, const QAudioDevice *, const QAudioFormat *, QObject *, int *);
 typedef const QLatin1String * (*CuteQAndroidAudioDevicesCall2)(const void *, int *);
 typedef bool (*CuteQAndroidAudioDevicesCall3)(const void *, int *);
+typedef const QList<QAudioDevice> * (*CuteQAndroidAudioDevicesCall4)(const void *, int *);
+typedef const QList<QAudioDevice> * (*CuteQAndroidAudioDevicesCall5)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQAndroidAudioDevicesCall4)(const void *, QEvent *, int *);
+typedef bool (*CuteQAndroidAudioDevicesCall6)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQAndroidAudioDevicesCall5)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQAndroidAudioDevicesCall7)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAndroidAudioDevicesCall6)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQAndroidAudioDevicesCall8)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAndroidAudioDevicesCall7)(const void *, QChildEvent *, int *);
+typedef void (*CuteQAndroidAudioDevicesCall9)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAndroidAudioDevicesCall8)(const void *, QEvent *, int *);
+typedef void (*CuteQAndroidAudioDevicesCall10)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAndroidAudioDevicesCall9)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQAndroidAudioDevicesCall11)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAndroidAudioDevicesCall10)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQAndroidAudioDevicesCall12)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQAndroidAudioDevices : public QAndroidAudioDevices {
 public:
   using QAndroidAudioDevices::QAndroidAudioDevices;
-  void *taken[11] = {};
+  void *taken[13] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN21QPlatformAudioDevices17createAudioSourceERK12QAudioDeviceRK12QAudioFormatP7QObject")) {
@@ -143,45 +152,53 @@ public:
       taken[3] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZNK21QPlatformAudioDevices15findAudioInputsEv")) {
       taken[4] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZNK21QPlatformAudioDevices16findAudioOutputsEv")) {
       taken[5] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[10] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[11] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -195,10 +212,10 @@ public:
       const QAudioFormat &a1,
       QObject *parent) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAndroidAudioDevicesCall0 call = reinterpret_cast<CuteQAndroidAudioDevicesCall0>(taken[0]);
-      void * given = call(this, &a0, &a1, parent, &handled);
-      if (handled) return static_cast<QPlatformAudioSource *>(given);
+      int cuteHandled = 0;
+      CuteQAndroidAudioDevicesCall0 cuteCall = reinterpret_cast<CuteQAndroidAudioDevicesCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &a0, &a1, parent, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformAudioSource *>(cuteGiven);
     }
     return QAndroidAudioDevices::createAudioSource(a0, a1, parent);
   }
@@ -210,10 +227,10 @@ public:
       const QAudioFormat &a1,
       QObject *parent) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAndroidAudioDevicesCall1 call = reinterpret_cast<CuteQAndroidAudioDevicesCall1>(taken[1]);
-      void * given = call(this, &a0, &a1, parent, &handled);
-      if (handled) return static_cast<QPlatformAudioSink *>(given);
+      int cuteHandled = 0;
+      CuteQAndroidAudioDevicesCall1 cuteCall = reinterpret_cast<CuteQAndroidAudioDevicesCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &a0, &a1, parent, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformAudioSink *>(cuteGiven);
     }
     return QAndroidAudioDevices::createAudioSink(a0, a1, parent);
   }
@@ -221,10 +238,10 @@ public:
   //  QLatin1String QAndroidAudioDevices::backendName() const
   QLatin1String backendName() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAndroidAudioDevicesCall2 call = reinterpret_cast<CuteQAndroidAudioDevicesCall2>(taken[2]);
-      const QLatin1String * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAndroidAudioDevicesCall2 cuteCall = reinterpret_cast<CuteQAndroidAudioDevicesCall2>(taken[2]);
+      const QLatin1String * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAndroidAudioDevices::backendName();
   }
@@ -232,22 +249,44 @@ public:
   //  bool QAndroidAudioDevices::hasCallbackApi() const
   bool hasCallbackApi() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAndroidAudioDevicesCall3 call = reinterpret_cast<CuteQAndroidAudioDevicesCall3>(taken[3]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAndroidAudioDevicesCall3 cuteCall = reinterpret_cast<CuteQAndroidAudioDevicesCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAndroidAudioDevices::hasCallbackApi();
+  }
+
+  //  QList<QAudioDevice> QAndroidAudioDevices::findAudioInputs() const
+  QList<QAudioDevice> findAudioInputs() const override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQAndroidAudioDevicesCall4 cuteCall = reinterpret_cast<CuteQAndroidAudioDevicesCall4>(taken[4]);
+      const QList<QAudioDevice> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAndroidAudioDevices::findAudioInputs();
+  }
+
+  //  QList<QAudioDevice> QAndroidAudioDevices::findAudioOutputs() const
+  QList<QAudioDevice> findAudioOutputs() const override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQAndroidAudioDevicesCall5 cuteCall = reinterpret_cast<CuteQAndroidAudioDevicesCall5>(taken[5]);
+      const QList<QAudioDevice> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAndroidAudioDevices::findAudioOutputs();
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQAndroidAudioDevicesCall4 call = reinterpret_cast<CuteQAndroidAudioDevicesCall4>(taken[4]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQAndroidAudioDevicesCall6 cuteCall = reinterpret_cast<CuteQAndroidAudioDevicesCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -256,11 +295,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQAndroidAudioDevicesCall5 call = reinterpret_cast<CuteQAndroidAudioDevicesCall5>(taken[5]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQAndroidAudioDevicesCall7 cuteCall = reinterpret_cast<CuteQAndroidAudioDevicesCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -269,11 +308,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQAndroidAudioDevicesCall6 call = reinterpret_cast<CuteQAndroidAudioDevicesCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQAndroidAudioDevicesCall8 cuteCall = reinterpret_cast<CuteQAndroidAudioDevicesCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -282,11 +321,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQAndroidAudioDevicesCall7 call = reinterpret_cast<CuteQAndroidAudioDevicesCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQAndroidAudioDevicesCall9 cuteCall = reinterpret_cast<CuteQAndroidAudioDevicesCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -295,11 +334,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQAndroidAudioDevicesCall8 call = reinterpret_cast<CuteQAndroidAudioDevicesCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQAndroidAudioDevicesCall10 cuteCall = reinterpret_cast<CuteQAndroidAudioDevicesCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -308,11 +347,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQAndroidAudioDevicesCall9 call = reinterpret_cast<CuteQAndroidAudioDevicesCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQAndroidAudioDevicesCall11 cuteCall = reinterpret_cast<CuteQAndroidAudioDevicesCall11>(taken[11]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -321,15 +360,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQAndroidAudioDevicesCall10 call = reinterpret_cast<CuteQAndroidAudioDevicesCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQAndroidAudioDevicesCall12 cuteCall = reinterpret_cast<CuteQAndroidAudioDevicesCall12>(taken[12]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QAndroidAudioDevices::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QAndroidAudioDevices::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  QAndroidAudioDevices::QAndroidAudioDevices()
@@ -410,6 +492,13 @@ bool ritual_take_QAndroidAudioDevices(
   return static_cast<CuteQAndroidAudioDevices *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QAndroidAudioDevices, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QAndroidAudioDevices() {
+  return &QAndroidAudioDevices::staticMetaObject;
+}
+
 //  QPlatformAudioSource *QAndroidAudioDevices::createAudioSource(const
 //      QAudioDevice &a0, const QAudioFormat &a1, QObject *parent)
 extern "C" Q_DECL_EXPORT
@@ -444,6 +533,30 @@ extern "C" Q_DECL_EXPORT
 bool ritual_own_ZNK20QAndroidAudioDevices14hasCallbackApiEv(
     const QAndroidAudioDevices *self) {
   return self->QAndroidAudioDevices::hasCallbackApi();
+}
+
+#endif  // defined(Q_OS_ANDROID)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if defined(Q_OS_ANDROID)
+
+//  QList<QAudioDevice> QAndroidAudioDevices::findAudioInputs() const
+extern "C" Q_DECL_EXPORT
+QList<QAudioDevice> *ritual_own_ZNK20QAndroidAudioDevices15findAudioInputsEv(
+    const QAndroidAudioDevices *self) {
+  return new QList<QAudioDevice>(
+      static_cast<const OwnQAndroidAudioDevices *>(self)->OwnQAndroidAudioDevices::findAudioInputs());
+}
+
+//  QList<QAudioDevice> QAndroidAudioDevices::findAudioOutputs() const
+extern "C" Q_DECL_EXPORT
+QList<QAudioDevice> *ritual_own_ZNK20QAndroidAudioDevices16findAudioOutputsEv(
+    const QAndroidAudioDevices *self) {
+  return new QList<QAudioDevice>(
+      static_cast<const OwnQAndroidAudioDevices *>(self)->OwnQAndroidAudioDevices::findAudioOutputs());
 }
 
 #endif  // defined(Q_OS_ANDROID)

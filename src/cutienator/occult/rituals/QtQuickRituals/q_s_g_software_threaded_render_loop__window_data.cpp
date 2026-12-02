@@ -86,3 +86,50 @@ void ritual_set_29QSGSoftwareThreadedRenderLoop10WindowData15forceRenderPass(
 }
 
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(thread)
+
+//  QList<QSGSoftwareThreadedRenderLoop::WindowData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSGSoftwareThreadedRenderLoop::WindowData> *ritual_list_make_QSGSoftwareThreadedRenderLoop__WindowData() {
+  return new QList<QSGSoftwareThreadedRenderLoop::WindowData>();
+}
+
+//  void QList<QSGSoftwareThreadedRenderLoop::WindowData>::append(const
+//      QSGSoftwareThreadedRenderLoop::WindowData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSGSoftwareThreadedRenderLoop__WindowData(
+    QList<QSGSoftwareThreadedRenderLoop::WindowData> *self,
+    const QSGSoftwareThreadedRenderLoop::WindowData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSGSoftwareThreadedRenderLoop::WindowData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSGSoftwareThreadedRenderLoop__WindowData(
+    const QList<QSGSoftwareThreadedRenderLoop::WindowData> *self) {
+  return self->size();
+}
+
+//  const QSGSoftwareThreadedRenderLoop::WindowData
+//      &QList<QSGSoftwareThreadedRenderLoop::WindowData>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QSGSoftwareThreadedRenderLoop::WindowData *ritual_list_at_QSGSoftwareThreadedRenderLoop__WindowData(
+    const QList<QSGSoftwareThreadedRenderLoop::WindowData> *self,
+    long long index) {
+  return new QSGSoftwareThreadedRenderLoop::WindowData(self->at(index));
+}
+
+//  QList<QSGSoftwareThreadedRenderLoop::WindowData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSGSoftwareThreadedRenderLoop__WindowData(
+    QList<QSGSoftwareThreadedRenderLoop::WindowData> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(thread)

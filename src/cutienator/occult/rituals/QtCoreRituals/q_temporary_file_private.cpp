@@ -249,6 +249,70 @@ inline QString QTemporaryFilePrivate::defaultTemplateName()
     return QDir::tempPath() + u'/' + baseName + ".XXXXXX"_L1;
 }
 #endif  // QT_CONFIG(temporaryfile)
+
+//  from src/corelib/io/qfiledevice.cpp, line 17, as local:qfiledevice.cpp:QFILE_WRITEBUFFER_SIZE
+#define QFILE_WRITEBUFFER_SIZE 16384
+
+//  from src/corelib/io/qtemporaryfile.cpp, line 37, as local:qtemporaryfile.cpp:NativeFileHandle
+#if defined(Q_OS_WIN)
+typedef HANDLE NativeFileHandle;
+#endif  // defined(Q_OS_WIN)
+
+//  from src/corelib/io/qfiledevice.cpp, line 58, as _ZN18QFileDevicePrivate8setErrorEN11QFileDevice9FileErrorE7QString
+inline void QFileDevicePrivate::setError(QFileDevice::FileError err, QString errStr)
+{
+    error = err;
+    errorString = std::move(errStr);
+}
+
+//  from src/corelib/io/qfilesystementry.cpp, line 58, as _ZN16QFileSystemEntryC1ERK7QString
+inline QFileSystemEntry::QFileSystemEntry(const QString &filePath)
+    : m_filePath(QDir::fromNativeSeparators(filePath)),
+    m_lastSeparator(Uninitialized),
+    m_firstDotInFileName(Uninitialized),
+    m_lastDotInFileName(0)
+{
+}
+
+//  from src/corelib/io/qtemporaryfile.cpp, line 902, as _ZN21QTemporaryFilePrivate6renameERK7QStringb
+#if QT_CONFIG(temporaryfile)
+inline bool QTemporaryFilePrivate::rename(const QString &newName, bool overwrite)
+{
+    Q_Q(QTemporaryFile);
+    auto tef = static_cast<QTemporaryFileEngine *>(fileEngine.get());
+    if (!tef || !tef->isReallyOpen() || !tef->filePathWasTemplate)
+        return q->QFile::rename(newName);
+
+    q->unsetError();
+    q->close();
+    if (q->error() == QFile::NoError) {
+        if (overwrite ? tef->renameOverwrite(newName) : tef->rename(newName)) {
+            q->unsetError();
+            // engine was able to handle the new name so we just reset it
+            fileName = newName;
+            return true;
+        }
+
+        setError(QFile::RenameError, tef->errorString());
+    }
+    return false;
+}
+#endif  // QT_CONFIG(temporaryfile)
+
+//  from src/corelib/io/qtemporaryfile.cpp, line 529, as _ZNK21QTemporaryFilePrivate15resetFileEngineEv
+#if QT_CONFIG(temporaryfile)
+inline void QTemporaryFilePrivate::resetFileEngine() const
+{
+    if (!fileEngine)
+        return;
+
+    QTemporaryFileEngine *tef = static_cast<QTemporaryFileEngine *>(fileEngine.get());
+    if (fileName.isEmpty())
+        tef->initialize(templateName, 0600);
+    else
+        tef->initialize(fileName, 0600, false);
+}
+#endif  // QT_CONFIG(temporaryfile)
 //  -----------------------------------------------------------------------
 
 //  A QTemporaryFilePrivate that Python can take functions over in. Every QTemporaryFilePrivate

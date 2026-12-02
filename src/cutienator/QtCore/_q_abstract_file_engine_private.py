@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QFileDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -54,8 +55,8 @@ class QAbstractFileEnginePrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QAbstractFileEnginePrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QAbstractFileEnginePrivate that Python can read are attributes, 2 in all:
-  'errorString', 'q_ptr'; see the section 'NAMESPACE'.
+  QAbstractFileEnginePrivate that Python can read are attributes, 3 in all:
+  'fileError', 'errorString', 'q_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,6 +67,9 @@ class QAbstractFileEnginePrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QAbstractFileEngine *QAbstractFileEnginePrivate::q_func()
     const': takes in Python what 'QAbstractFileEngine
     *QAbstractFileEnginePrivate::q_func()' takes.
+  - Qt's 'writes the data member QFile::FileError
+    QAbstractFileEnginePrivate::fileError': names the enum
+    'QFile::FileError', whose class cannot be named here.
 
   What to expect
   --------------
@@ -115,6 +119,7 @@ class QAbstractFileEnginePrivate(CuteMixin, metaclass=MetaCute):
   #  read in place: what reading it gives stands for the member itself, so a
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
+  fileError = Field()
   errorString = Field()
   q_ptr = Field()
 
@@ -123,6 +128,18 @@ class QAbstractFileEnginePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fileError.GET
+  def _getFileError(self) -> QFileDevice.FileError:
+    """
+    Reads Qt's data member 'QFile::FileError
+    QAbstractFileEnginePrivate::fileError'.
+    """
+    #  reads the data member QFile::FileError
+    #      QAbstractFileEnginePrivate::fileError
+    return QFileDevice.FileError(self.uglySide.call(
+        'ritual_get_26QAbstractFileEnginePrivate9fileError',
+    ))
 
   @errorString.GET
   def _getErrorString(self) -> str:

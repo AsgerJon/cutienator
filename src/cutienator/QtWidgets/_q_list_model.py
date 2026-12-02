@@ -118,8 +118,8 @@ class QListModel(QAbstractListModel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QListModel'
 
-  #  A C++ QListModel Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QListModel Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QListModel'
 
@@ -387,10 +387,10 @@ class QListModel(QAbstractListModel):
     """
     #  QMap<int, QVariant> QListModel::itemData(const QModelIndex &index)
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK10QListModel8itemDataERK11QModelIndex',
-        self._valueOf(index),
-    )
+    ritual = 'ritual_ZNK10QListModel8itemDataERK11QModelIndex'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK10QListModel8itemDataERK11QModelIndex'
+    address = self.uglySide.call(ritual, self._valueOf(index))
     from ..QtCore import QVariant
     return QMap[int, QVariant]._cuteOwning(address)
 
@@ -434,7 +434,10 @@ class QListModel(QAbstractListModel):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QListModel::mimeTypes() const
-    address = self.uglySide.call('ritual_ZNK10QListModel9mimeTypesEv')
+    ritual = 'ritual_ZNK10QListModel9mimeTypesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK10QListModel9mimeTypesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(QList[QModelIndex])
@@ -461,10 +464,10 @@ class QListModel(QAbstractListModel):
       no object.
     """
     #  QMimeData *QListModel::mimeData(const QModelIndexList &indexes) const
-    address = self.uglySide.call(
-        'ritual_ZNK10QListModel8mimeDataERK5QListI11QModelIndexE',
-        self._valueOf(indexes),
-    )
+    ritual = 'ritual_ZNK10QListModel8mimeDataERK5QListI11QModelIndexE'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK10QListModel8mimeDataERK5QListI11QModelIndexE'
+    address = self.uglySide.call(ritual, self._valueOf(indexes))
     from ..QtCore import QMimeData
     return QMimeData._cuteAt(address)
 

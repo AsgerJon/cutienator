@@ -55,6 +55,7 @@
     "ritual_take_QPlatformAudioSource": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlatformAudioSource": ["address"],
     "ritual_own_ZN20QPlatformAudioSource14hasCallbackAPIEv": [
       "bool", "address"
     ],

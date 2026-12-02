@@ -38,6 +38,7 @@
     "ritual_take_CandlestickAnimation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_CandlestickAnimation": ["address"],
     "ritual_get_20CandlestickAnimation6m_item": ["address", "address"],
     "ritual_set_20CandlestickAnimation6m_item": [
       "nothing", "address", "address"

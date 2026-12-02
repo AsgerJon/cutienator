@@ -160,6 +160,18 @@
     "ritual_own_ZN16QAccessibleTable11modelChangeEP32QAccessibleTableModelChangeEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_drop_QAccessibleTable__QList_int": ["nothing", "address"]
+    "ritual_drop_QAccessibleTable__QList_int": ["nothing", "address"],
+    "ritual_own_ZNK16QAccessibleTable13selectedCellsEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK16QAccessibleTable15selectedColumnsEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK16QAccessibleTable12selectedRowsEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK16QAccessibleTable13selectedItemsEv": [
+      "address", "address"
+    ]
   }
 }

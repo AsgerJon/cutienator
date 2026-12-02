@@ -67,6 +67,7 @@
     "ritual_ZNK17LocationSingleton15coordToMercatorERK14QGeoCoordinate": [
       "address", "address", "address"
     ],
-    "ritual_take_LocationSingleton": ["bool", "address", "chars", "address"]
+    "ritual_take_LocationSingleton": ["bool", "address", "chars", "address"],
+    "ritual_method_list_LocationSingleton": ["address"]
   }
 }

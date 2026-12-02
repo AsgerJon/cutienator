@@ -29,6 +29,7 @@
     "ritual_take_QDeclarativeContactDetails": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeContactDetails": ["address"],
     "ritual_own_ZN26QDeclarativeContactDetails11updateValueERK7QStringRK8QVariant": [
       "address", "address", "text", "address"
     ]

@@ -6,6 +6,50 @@
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/6.12.0/QtGui/private/qgridlayoutengine_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/qglobal.h>
+#include <QtGui/private/qgridlayoutengine_p.h>
+#include <QtCore/qvarlengtharray.h>
+#include <QtCore/QtDebug>
+#include <QtCore/qmath.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+using namespace Qt::StringLiterals;
+
+//  from src/gui/util/qgridlayoutengine.cpp, line 19, as local:qgridlayoutengine.cpp:insertOrRemoveItems
+template<typename T>
+static void insertOrRemoveItems(QList<T> &items, int index, int delta)
+{
+    int count = items.size();
+    if (index < count) {
+        if (delta > 0) {
+            items.insert(index, delta, T());
+        } else if (delta < 0) {
+            items.remove(index, qMin(-delta, count - index));
+        }
+    }
+}
+
+//  from src/gui/util/qgridlayoutengine.cpp, line 729, as _ZN18QGridLayoutRowInfo18insertOrRemoveRowsEii
+inline void QGridLayoutRowInfo::insertOrRemoveRows(int row, int delta)
+{
+    count += delta;
+
+    insertOrRemoveItems(stretches, row, delta);
+    insertOrRemoveItems(spacings, row, delta);
+    insertOrRemoveItems(alignments, row, delta);
+    insertOrRemoveItems(boxes, row, delta);
+}
+//  -----------------------------------------------------------------------
 
 //  QGridLayoutRowInfo::QGridLayoutRowInfo()
 extern "C" Q_DECL_EXPORT

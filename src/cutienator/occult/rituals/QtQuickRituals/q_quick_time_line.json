@@ -80,6 +80,7 @@
       "address", "address"
     ],
     "ritual_take_QQuickTimeLine": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickTimeLine": ["address"],
     "ritual_own_ZNK14QQuickTimeLine8durationEv": ["int", "address"],
     "ritual_own_ZN14QQuickTimeLine17updateCurrentTimeEi": [
       "nothing", "address", "int"

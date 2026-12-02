@@ -5,6 +5,19 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN20QLottieFreeFormShape10VertexInfoC1Ev": ["address"]
+    "ritual_ZN20QLottieFreeFormShape10VertexInfoC1Ev": ["address"],
+    "ritual_list_make_QLottieFreeFormShape__VertexInfo": ["address"],
+    "ritual_list_add_QLottieFreeFormShape__VertexInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QLottieFreeFormShape__VertexInfo": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QLottieFreeFormShape__VertexInfo": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QLottieFreeFormShape__VertexInfo": [
+      "nothing", "address"
+    ]
   }
 }

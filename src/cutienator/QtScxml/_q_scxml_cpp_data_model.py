@@ -67,8 +67,8 @@ class QScxmlCppDataModel(QScxmlDataModel):
   ------------------
 
   3 of the 19 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -144,8 +144,8 @@ class QScxmlCppDataModel(QScxmlDataModel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlCppDataModel'
 
-  #  A C++ QScxmlCppDataModel Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QScxmlCppDataModel Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QScxmlCppDataModel'
 
@@ -350,14 +350,14 @@ class QScxmlCppDataModel(QScxmlDataModel):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QScxmlCppDataModel::QScxmlCppDataModel(QObject *parent)': the class
-    is abstract, so C++ cannot make one, and the C++ class of ours does not
-    fill in every function it leaves open.
+    is abstract, so C++ cannot make one, and the Cute++ class does not fill
+    in every function it leaves open.
     """
     raise NotImplementedError(
         "'QScxmlCppDataModel.__init__' has no cute function yet. Qt's "
         "'QScxmlCppDataModel::QScxmlCppDataModel(QObject *parent)': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+        "class is abstract, so C++ cannot make one, and the Cute++ class "
+        "does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -414,10 +414,12 @@ class QScxmlCppDataModel(QScxmlDataModel):
       a value does not fit.
     """
     #  bool QScxmlCppDataModel::setup(const QVariantMap &initialDataValues)
-    return self.uglySide.call(
-        'ritual_ZN18QScxmlCppDataModel5setupERK4QMapI7QString8QVariantE',
-        self._valueOf(initialDataValues),
-    )
+    ritual = 'ritual_ZN18QScxmlCppDataModel5setupERK4QMapI7QString8QVariantE'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QScxmlCppDataModel5setupERK4QMapI7QString8QVarian'
+          'tE')
+    return self.uglySide.call(ritual, self._valueOf(initialDataValues))
 
   @overload(int)
   def evaluateAssignment(self, id: int) -> bool:

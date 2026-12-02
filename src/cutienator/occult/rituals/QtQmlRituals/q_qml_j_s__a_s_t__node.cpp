@@ -14,6 +14,8 @@
 //  that day: written by dev_tooling.RitualGenerator, with its probe compiled
 //  as the summon compiles the file, which its probe of every part at once
 //  refused.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/6.12.0/QtQml/private/qqmljsast_p.h>
 #include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
@@ -397,4 +399,45 @@ int ritual_get_6QQmlJS3AST4Node4kind(QQmlJS::AST::Node *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_set_6QQmlJS3AST4Node4kind(QQmlJS::AST::Node *self, int value) {
   self->kind = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QQmlJS::AST::Node *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QQmlJS::AST::Node *> *ritual_qset_make_QQmlJS__AST__Node_ptr() {
+  return new QSet<QQmlJS::AST::Node *>();
+}
+
+//  void QSet<QQmlJS::AST::Node *>::insert(const QQmlJS::AST::Node * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QQmlJS__AST__Node_ptr(
+    QSet<QQmlJS::AST::Node *> *self,
+    QQmlJS::AST::Node *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QQmlJS::AST::Node *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QQmlJS__AST__Node_ptr(
+    const QSet<QQmlJS::AST::Node *> *self) {
+  return self->size();
+}
+
+//  const QQmlJS::AST::Node * &QSet<QQmlJS::AST::Node
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Node *ritual_qset_at_QQmlJS__AST__Node_ptr(
+    const QSet<QQmlJS::AST::Node *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QQmlJS::AST::Node *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QQmlJS__AST__Node_ptr(
+    QSet<QQmlJS::AST::Node *> *self) {
+  delete self;
 }

@@ -48,6 +48,7 @@
     ],
     "ritual_ZN9QUrlModel7changedERK7QString": ["nothing", "address", "text"],
     "ritual_take_QUrlModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QUrlModel": ["address"],
     "ritual_own_ZN9QUrlModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex": [
       "bool", "address", "address", "int", "int", "int", "address"
     ],
@@ -64,6 +65,10 @@
       "nothing", "address", "address"
     ],
     "ritual_get_9QUrlModel11invalidUrls": ["address", "address"],
-    "ritual_set_9QUrlModel11invalidUrls": ["nothing", "address", "address"]
+    "ritual_set_9QUrlModel11invalidUrls": ["nothing", "address", "address"],
+    "ritual_own_ZNK9QUrlModel9mimeTypesEv": ["address", "address"],
+    "ritual_own_ZNK9QUrlModel8mimeDataERK5QListI11QModelIndexE": [
+      "address", "address", "address"
+    ]
   }
 }

@@ -75,9 +75,8 @@ class QGraphicsSceneIndex(QObject):
   What has no ritual
   ------------------
 
-  9 of the 31 functions Qt declares: 4 forbidden; 2 not a gap; 2 the class is
-  abstract, so C++ cannot make one, and the C++ class of ours does not fill
-  in every function it leaves open; 1 leans on 'QGraphicsSceneIndex.
+  9 of the 31 functions Qt declares: 4 forbidden; 3 leans on
+  'QGraphicsSceneIndex; 2 not a gap.
 
   What to expect
   --------------
@@ -110,8 +109,8 @@ class QGraphicsSceneIndex(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsSceneIndex'
 
-  #  A C++ QGraphicsSceneIndex Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QGraphicsSceneIndex Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGraphicsSceneIndex'
 
@@ -120,33 +119,6 @@ class QGraphicsSceneIndex(QObject):
   #  A class of a program that writes one of them anew is refused, since Qt
   #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'items': (
-          'QList<QGraphicsItem *> '
-          'QGraphicsSceneIndex::items(Qt::SortOrder) const',
-          'QList<QGraphicsItem *> QGraphicsSceneIndex::items(const QPointF '
-          '&, Qt::ItemSelectionMode, Qt::SortOrder, const QTransform &) '
-          'const',
-          'QList<QGraphicsItem *> QGraphicsSceneIndex::items(const QRectF '
-          '&, Qt::ItemSelectionMode, Qt::SortOrder, const QTransform &) '
-          'const',
-          'QList<QGraphicsItem *> QGraphicsSceneIndex::items(const '
-          'QPolygonF &, Qt::ItemSelectionMode, Qt::SortOrder, const '
-          'QTransform &) const',
-          'QList<QGraphicsItem *> QGraphicsSceneIndex::items(const '
-          'QPainterPath &, Qt::ItemSelectionMode, Qt::SortOrder, const '
-          'QTransform &) const',
-      ),
-      'estimateItems': (
-          'QList<QGraphicsItem *> QGraphicsSceneIndex::estimateItems(const '
-          'QPointF &, Qt::SortOrder) const',
-          'QList<QGraphicsItem *> QGraphicsSceneIndex::estimateItems(const '
-          'QRectF &, Qt::SortOrder) const',
-      ),
-      'estimateTopLevelItems': (
-          'QList<QGraphicsItem *> '
-          'QGraphicsSceneIndex::estimateTopLevelItems(const QRectF &, '
-          'Qt::SortOrder) const',
-      ),
       'itemChange': (
           'void QGraphicsSceneIndex::itemChange(const QGraphicsItem *, '
           'QGraphicsItem::GraphicsItemChange, const void *const)',
@@ -158,6 +130,74 @@ class QGraphicsSceneIndex(QObject):
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'items': (
+          ('_ZNK19QGraphicsSceneIndex5itemsEN2Qt9SortOrderE',
+           ('address', 'list', 'QList|QtWidgets:QGraphicsItem'),
+           (
+               ('int', 'enum', 'QtCore:Qt.SortOrder'),
+           )),
+          ('_ZNK19QGraphicsSceneIndex5itemsERK7QPointFN2Qt17ItemSelectionMo'
+           'deENS3_9SortOrderERK10QTransform',
+           ('address', 'list', 'QList|QtWidgets:QGraphicsItem'),
+           (
+               ('address', 'value', 'QtCore:QPointF'),
+               ('int', 'enum', 'QtCore:Qt.ItemSelectionMode'),
+               ('int', 'enum', 'QtCore:Qt.SortOrder'),
+               ('address', 'value', 'QtGui:QTransform'),
+           )),
+          ('_ZNK19QGraphicsSceneIndex5itemsERK6QRectFN2Qt17ItemSelectionMod'
+           'eENS3_9SortOrderERK10QTransform',
+           ('address', 'list', 'QList|QtWidgets:QGraphicsItem'),
+           (
+               ('address', 'value', 'QtCore:QRectF'),
+               ('int', 'enum', 'QtCore:Qt.ItemSelectionMode'),
+               ('int', 'enum', 'QtCore:Qt.SortOrder'),
+               ('address', 'value', 'QtGui:QTransform'),
+           )),
+          ('_ZNK19QGraphicsSceneIndex5itemsERK9QPolygonFN2Qt17ItemSelection'
+           'ModeENS3_9SortOrderERK10QTransform',
+           ('address', 'list', 'QList|QtWidgets:QGraphicsItem'),
+           (
+               ('address', 'value', 'QtGui:QPolygonF'),
+               ('int', 'enum', 'QtCore:Qt.ItemSelectionMode'),
+               ('int', 'enum', 'QtCore:Qt.SortOrder'),
+               ('address', 'value', 'QtGui:QTransform'),
+           )),
+          ('_ZNK19QGraphicsSceneIndex5itemsERK12QPainterPathN2Qt17ItemSelec'
+           'tionModeENS3_9SortOrderERK10QTransform',
+           ('address', 'list', 'QList|QtWidgets:QGraphicsItem'),
+           (
+               ('address', 'value', 'QtGui:QPainterPath'),
+               ('int', 'enum', 'QtCore:Qt.ItemSelectionMode'),
+               ('int', 'enum', 'QtCore:Qt.SortOrder'),
+               ('address', 'value', 'QtGui:QTransform'),
+           )),
+      ),
+      'estimateItems': (
+          ('_ZNK19QGraphicsSceneIndex13estimateItemsERK7QPointFN2Qt9SortOrd'
+           'erE',
+           ('address', 'list', 'QList|QtWidgets:QGraphicsItem'),
+           (
+               ('address', 'value', 'QtCore:QPointF'),
+               ('int', 'enum', 'QtCore:Qt.SortOrder'),
+           )),
+          ('_ZNK19QGraphicsSceneIndex13estimateItemsERK6QRectFN2Qt9SortOrde'
+           'rE',
+           ('address', 'list', 'QList|QtWidgets:QGraphicsItem'),
+           (
+               ('address', 'value', 'QtCore:QRectF'),
+               ('int', 'enum', 'QtCore:Qt.SortOrder'),
+           )),
+      ),
+      'estimateTopLevelItems': (
+          ('_ZNK19QGraphicsSceneIndex21estimateTopLevelItemsERK6QRectFN2Qt9'
+           'SortOrderE',
+           ('address', 'list', 'QList|QtWidgets:QGraphicsItem'),
+           (
+               ('address', 'value', 'QtCore:QRectF'),
+               ('int', 'enum', 'QtCore:Qt.SortOrder'),
+           )),
+      ),
       'updateSceneRect': (
           ('_ZN19QGraphicsSceneIndex15updateSceneRectERK6QRectF',
            ('nothing', 'nothing', ''),
@@ -252,15 +292,14 @@ class QGraphicsSceneIndex(QObject):
     from . import QGraphicsScene
     return QGraphicsScene._cuteAt(address)
 
-  @overload()
   @overload(Qt.SortOrder)
-  def items(
-      self,
-      order: Qt.SortOrder = Qt.SortOrder.DescendingOrder,
-  ) -> QList[QGraphicsItem]:
+  @abstract
+  def items(self, order: Qt.SortOrder) -> QList[QGraphicsItem]:
     """
-    Calls Qt's 'QList<QGraphicsItem *>
-    QGraphicsSceneIndex::items(Qt::SortOrder order) const'.
+    Qt's 'QList<QGraphicsItem *> QGraphicsSceneIndex::items(Qt::SortOrder
+    order) const', an abstract method: a class built on QGraphicsSceneIndex
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qgraphicssceneindex.html#items
 
@@ -268,8 +307,7 @@ class QGraphicsSceneIndex(QObject):
     ----------
 
     order : Qt.SortOrder
-      Passed on as its number. May be left out, as in Qt: it is then
-      Qt.SortOrder.DescendingOrder.
+      Passed on as its number.
 
     Returns
     -------
@@ -277,12 +315,6 @@ class QGraphicsSceneIndex(QObject):
     QList[QGraphicsItem]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QGraphicsItem *> QGraphicsSceneIndex::items(Qt::SortOrder order)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK19QGraphicsSceneIndex5itemsEN2Qt9SortOrderE', order.value,
-    )
-    return QList[QGraphicsItem]._cuteOwning(address)
 
   @overload(QPointF, Qt.ItemSelectionMode, Qt.SortOrder)
   @overload(QPointF, Qt.ItemSelectionMode, Qt.SortOrder, QTransform)
@@ -329,9 +361,15 @@ class QGraphicsSceneIndex(QObject):
     if deviceTransform is None:
       from ..QtGui import QTransform
       deviceTransform = QTransform()
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK19QGraphicsSceneIndex5itemsERK7QPointFN2Qt17ItemSelectio'
-        'nModeENS3_9SortOrderERK10QTransform',
+        'nModeENS3_9SortOrderERK10QTransform')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QGraphicsSceneIndex5itemsERK7QPointFN2Qt17ItemSe'
+          'lectionModeENS3_9SortOrderERK10QTransform')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(pos, 'QPointF'), mode.value, order.value,
         self._valueOf(deviceTransform),
     )
@@ -382,9 +420,15 @@ class QGraphicsSceneIndex(QObject):
     if deviceTransform is None:
       from ..QtGui import QTransform
       deviceTransform = QTransform()
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK19QGraphicsSceneIndex5itemsERK6QRectFN2Qt17ItemSelection'
-        'ModeENS3_9SortOrderERK10QTransform',
+        'ModeENS3_9SortOrderERK10QTransform')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QGraphicsSceneIndex5itemsERK6QRectFN2Qt17ItemSel'
+          'ectionModeENS3_9SortOrderERK10QTransform')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(rect), mode.value, order.value,
         self._valueOf(deviceTransform),
     )
@@ -435,9 +479,15 @@ class QGraphicsSceneIndex(QObject):
     if deviceTransform is None:
       from ..QtGui import QTransform
       deviceTransform = QTransform()
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK19QGraphicsSceneIndex5itemsERK9QPolygonFN2Qt17ItemSelect'
-        'ionModeENS3_9SortOrderERK10QTransform',
+        'ionModeENS3_9SortOrderERK10QTransform')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QGraphicsSceneIndex5itemsERK9QPolygonFN2Qt17Item'
+          'SelectionModeENS3_9SortOrderERK10QTransform')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(polygon), mode.value, order.value,
         self._valueOf(deviceTransform),
     )
@@ -488,9 +538,15 @@ class QGraphicsSceneIndex(QObject):
     if deviceTransform is None:
       from ..QtGui import QTransform
       deviceTransform = QTransform()
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK19QGraphicsSceneIndex5itemsERK12QPainterPathN2Qt17ItemSe'
-        'lectionModeENS3_9SortOrderERK10QTransform',
+        'lectionModeENS3_9SortOrderERK10QTransform')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QGraphicsSceneIndex5itemsERK12QPainterPathN2Qt17'
+          'ItemSelectionModeENS3_9SortOrderERK10QTransform')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(path), mode.value, order.value,
         self._valueOf(deviceTransform),
     )
@@ -528,23 +584,31 @@ class QGraphicsSceneIndex(QObject):
     """
     #  QList<QGraphicsItem *> QGraphicsSceneIndex::estimateItems(const
     #      QPointF &point, Qt::SortOrder order) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK19QGraphicsSceneIndex13estimateItemsERK7QPointFN2Qt9Sort'
-        'OrderE',
-        self._valueOf(point, 'QPointF'), order.value,
+        'OrderE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QGraphicsSceneIndex13estimateItemsERK7QPointFN2Q'
+          't9SortOrderE')
+    address = self.uglySide.call(
+        ritual, self._valueOf(point, 'QPointF'), order.value,
     )
     return QList[QGraphicsItem]._cuteOwning(address)
 
   @overload(QRectF, Qt.SortOrder)
+  @abstract
   def estimateItems(
       self,
       rect: QRectF,
       order: Qt.SortOrder,
   ) -> QList[QGraphicsItem]:
     """
-    Calls Qt's 'QList<QGraphicsItem *>
-    QGraphicsSceneIndex::estimateItems(const QRectF &rect, Qt::SortOrder
-    order) const'.
+    Qt's 'QList<QGraphicsItem *> QGraphicsSceneIndex::estimateItems(const
+    QRectF &rect, Qt::SortOrder order) const', an abstract method: a class
+    built on QGraphicsSceneIndex writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgraphicssceneindex.html#estimateItems
@@ -565,14 +629,6 @@ class QGraphicsSceneIndex(QObject):
     QList[QGraphicsItem]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QGraphicsItem *> QGraphicsSceneIndex::estimateItems(const QRectF
-    #      &rect, Qt::SortOrder order) const
-    address = self.uglySide.call(
-        'ritual_ZNK19QGraphicsSceneIndex13estimateItemsERK6QRectFN2Qt9SortO'
-        'rderE',
-        self._valueOf(rect), order.value,
-    )
-    return QList[QGraphicsItem]._cuteOwning(address)
 
   @overload(QRectF, Qt.SortOrder)
   def estimateTopLevelItems(
@@ -607,11 +663,14 @@ class QGraphicsSceneIndex(QObject):
     #  QList<QGraphicsItem *>
     #      QGraphicsSceneIndex::estimateTopLevelItems(const QRectF &a0,
     #      Qt::SortOrder order) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK19QGraphicsSceneIndex21estimateTopLevelItemsERK6QRectFN2'
-        'Qt9SortOrderE',
-        self._valueOf(rect), order.value,
-    )
+        'Qt9SortOrderE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QGraphicsSceneIndex21estimateTopLevelItemsERK6QR'
+          'ectFN2Qt9SortOrderE')
+    address = self.uglySide.call(ritual, self._valueOf(rect), order.value)
     return QList[QGraphicsItem]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -634,23 +693,27 @@ class QGraphicsSceneIndex(QObject):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QGraphicsSceneIndex::QGraphicsSceneIndex(QGraphicsScene *scene)':
-      the class is abstract, so C++ cannot make one, and the C++ class of
-      ours does not fill in every function it leaves open.
+      leans on 'QGraphicsSceneIndex::qt_metacall(QMetaObject::Call, int,
+      void**)', which Qt's source does not mark for use from outside Qt and
+      has no code for that could be taken.
     - Qt's
       'QGraphicsSceneIndex::QGraphicsSceneIndex(QGraphicsSceneIndexPrivate
-      &dd, QGraphicsScene *scene)': the class is abstract, so C++ cannot make
-      one, and the C++ class of ours does not fill in every function it
-      leaves open.
+      &dd, QGraphicsScene *scene)': leans on
+      'QGraphicsSceneIndex::qt_metacall(QMetaObject::Call, int, void**)',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
     """
     raise NotImplementedError(
         "'QGraphicsSceneIndex.__init__' has no cute function yet. Qt's "
         "'QGraphicsSceneIndex::QGraphicsSceneIndex(QGraphicsScene *scene)': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open. Qt's "
+        "leans on 'QGraphicsSceneIndex::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken. Qt's "
         "'QGraphicsSceneIndex::QGraphicsSceneIndex(QGraphicsSceneIndexPrivat"
-        "e &dd, QGraphicsScene *scene)': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+        "e &dd, QGraphicsScene *scene)': leans on "
+        "'QGraphicsSceneIndex::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

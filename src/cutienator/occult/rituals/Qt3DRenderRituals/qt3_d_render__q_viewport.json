@@ -41,6 +41,7 @@
     "ritual_ZNK10Qt3DRender9QViewport6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QViewport": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DRender_QViewport": ["address"]
   }
 }

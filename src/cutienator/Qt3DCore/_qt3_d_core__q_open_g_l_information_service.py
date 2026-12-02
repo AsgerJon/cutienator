@@ -142,8 +142,8 @@ class QOpenGLInformationService(Qt3DCore.QAbstractServiceProvider):
   #  see 'CuteSpace'.
   __implicit_from__ = ('str', 'Qt3DCore.QOpenGLInformationServicePrivate',)
 
-  #  A C++ Qt3DCore::QOpenGLInformationService Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ Qt3DCore::QOpenGLInformationService Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DCore_QOpenGLInformationService'
 

@@ -154,8 +154,8 @@ class QQuick3DShaderUtilsRenderPassColorAttachment(QQuick3DShaderUtilsRenderComm
   __qt_class__ = 'QQuick3DShaderUtilsRenderPassColorAttachment'
 
   #  A C++ QQuick3DShaderUtilsRenderPassColorAttachment Python makes is of a
-  #  C++ class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuick3DShaderUtilsRenderPassColorAttachment'
 
   #  Fallback Variables

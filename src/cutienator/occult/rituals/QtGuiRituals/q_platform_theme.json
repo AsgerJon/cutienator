@@ -129,6 +129,9 @@
     "ritual_own_ZNK14QPlatformTheme18contrastPreferenceEv": [
       "int", "address"
     ],
-    "ritual_own_ZNK14QPlatformTheme16motionPreferenceEv": ["int", "address"]
+    "ritual_own_ZNK14QPlatformTheme16motionPreferenceEv": ["int", "address"],
+    "ritual_own_ZNK14QPlatformTheme11keyBindingsEN12QKeySequence11StandardKeyE": [
+      "address", "address", "int"
+    ]
   }
 }

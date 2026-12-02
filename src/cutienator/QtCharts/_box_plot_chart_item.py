@@ -163,18 +163,20 @@ class BoxPlotChartItem(ChartItem):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QBoxPlotSeries',)
 
-  #  A C++ BoxPlotChartItem Python makes is of a C++ class of ours, in which
+  #  A C++ BoxPlotChartItem Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_BoxPlotChartItem'
 
   #  The functions Qt calls itself that BoxPlotChartItem is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
       'calculateLayout': (
-          'QList<QRectF> BoxPlotChartItem::calculateLayout()',
+          ('_ZN16BoxPlotChartItem15calculateLayoutEv',
+           ('address', 'list', 'QList|QtCore:QRectF'),
+           ()),
       ),
   }
 
@@ -642,9 +644,10 @@ class BoxPlotChartItem(ChartItem):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QRectF> BoxPlotChartItem::calculateLayout()
-    address = self.uglySide.call(
-        'ritual_ZN16BoxPlotChartItem15calculateLayoutEv',
-    )
+    ritual = 'ritual_ZN16BoxPlotChartItem15calculateLayoutEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN16BoxPlotChartItem15calculateLayoutEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QRectF
     return QList[QRectF]._cuteOwning(address)
 

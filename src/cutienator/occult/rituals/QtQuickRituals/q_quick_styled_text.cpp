@@ -450,6 +450,257 @@ inline QQuickStyledText::~QQuickStyledText()
 {
     delete d;
 }
+
+//  from ../qtdeclarative/src/quick/util/qquickstyledtext.cpp, line 17, as local:qquickstyledtext.cpp:QQUICKSTYLEDPARSER_COORD_LIMIT
+#  define QQUICKSTYLEDPARSER_COORD_LIMIT QT_RASTER_COORD_LIMIT
+
+//  from ../qtdeclarative/src/quick/util/qquickstyledtext.cpp, line 327, as local:qquickstyledtext.cpp:QQuickStyledTextPrivate::parseTag
+inline bool QQuickStyledTextPrivate::parseTag(const QChar *&ch, const QString &textIn, QString &textOut, QTextCharFormat &format)
+{
+    skipSpace(ch);
+
+    int tagStart = ch - textIn.constData();
+    int tagLength = 0;
+    while (!ch->isNull()) {
+        if (*ch == greaterThan) {
+            if (tagLength == 0)
+                return false;
+            auto tag = QStringView(textIn).mid(tagStart, tagLength);
+            switch (lookupHtmlTag(tag)) {
+            case Html_b:
+                format.setFontWeight(QFont::Bold);
+                return true;
+            case Html_br:
+                textOut.append(QChar(QChar::LineSeparator));
+                hasSpace = true;
+                prependSpace = false;
+                return false;
+            case Html_i:
+                format.setFontItalic(true);
+                return true;
+            case Html_p:
+                if (!hasNewLine)
+                    textOut.append(QChar::LineSeparator);
+                hasSpace = true;
+                prependSpace = false;
+                return false;
+            case Html_pre:
+                preFormat = true;
+                if (!hasNewLine)
+                    textOut.append(QChar::LineSeparator);
+                format.setFontFamilies(QStringList {QString::fromLatin1("Courier New"), QString::fromLatin1("courier")});
+                format.setFontFixedPitch(true);
+                return true;
+            case Html_u:
+                format.setFontUnderline(true);
+                return true;
+            case Html_ul: {
+                List listItem;
+                listItem.level = 0;
+                listItem.type = Unordered;
+                listItem.format = Bullet;
+                listStack.push(listItem);
+                return false;
+            }
+            case Html_h1:
+            case Html_h2:
+            case Html_h3:
+            case Html_h4:
+            case Html_h5:
+            case Html_h6: {
+                int level = tag.at(1).digitValue();
+                if (!hasNewLine)
+                    textOut.append(QChar::LineSeparator);
+                hasSpace = true;
+                prependSpace = false;
+                setFontSize(7 - level, format);
+                format.setFontWeight(QFont::Bold);
+                return true;
+            }
+            case Html_s:
+                format.setFontStrikeOut(true);
+                return true;
+            case Html_strong:
+                format.setFontWeight(QFont::Bold);
+                return true;
+            case Html_del:
+                format.setFontStrikeOut(true);
+                return true;
+            case Html_ol: {
+                List listItem;
+                listItem.level = 0;
+                listItem.type = Ordered;
+                listItem.format = Decimal;
+                listStack.push(listItem);
+                return false;
+            }
+            case Html_li:
+                if (!hasNewLine)
+                    textOut.append(QChar(QChar::LineSeparator));
+                if (!listStack.isEmpty()) {
+                    int count = ++listStack.top().level;
+                    for (int i = 0; i < listStack.size(); ++i)
+                        textOut += QString(tabsize, QChar::Nbsp);
+                    switch (listStack.top().format) {
+                    case Decimal:
+                        textOut += QString::number(count) % QLatin1Char('.');
+                        break;
+                    case LowerAlpha:
+                        textOut += toAlpha(count, false) % QLatin1Char('.');
+                        break;
+                    case UpperAlpha:
+                        textOut += toAlpha(count, true) % QLatin1Char('.');
+                        break;
+                    case LowerRoman:
+                        textOut += toRoman(count, false) % QLatin1Char('.');
+                        break;
+                    case UpperRoman:
+                        textOut += toRoman(count, true) % QLatin1Char('.');
+                        break;
+                    case Bullet:
+                        textOut += bullet;
+                        break;
+                    case Disc:
+                        textOut += disc;
+                        break;
+                    case Square:
+                        textOut += square;
+                        break;
+                    }
+                    textOut += QString(2, QChar::Nbsp);
+                }
+                return false;
+            default:
+                break;
+            }
+            return false;
+        } else if (ch->isSpace()) {
+            // may have params.
+            auto tag = QStringView(textIn).mid(tagStart, tagLength);
+            switch (lookupHtmlTag(tag)) {
+            case Html_font:
+                return parseFontAttributes(ch, textIn, format);
+            case Html_ol:
+                parseOrderedListAttributes(ch, textIn);
+                return false;
+            case Html_ul:
+                parseUnorderedListAttributes(ch, textIn);
+                return false;
+            case Html_a:
+                return parseAnchorAttributes(ch, textIn, format);
+            case Html_img:
+                parseImageAttributes(ch, textIn, textOut);
+                return false;
+            default:
+                if (*ch == greaterThan || ch->isNull())
+                    continue;
+                break;
+            }
+        } else if (*ch != slash) {
+            tagLength++;
+        }
+        ++ch;
+    }
+    return false;
+}
+
+//  from ../qtdeclarative/src/quick/util/qquickstyledtext.cpp, line 570, as local:qquickstyledtext.cpp:QQuickStyledTextPrivate::parseFontAttributes
+inline bool QQuickStyledTextPrivate::parseFontAttributes(const QChar *&ch, const QString &textIn, QTextCharFormat &format)
+{
+    bool valid = false;
+    std::pair<QStringView,QStringView> attr;
+    do {
+        attr = parseAttribute(ch, textIn);
+        if (is_equal_ignoring_case(attr.first, QLatin1String("color"))) {
+            valid = true;
+            format.setForeground(QColor::fromString(attr.second));
+        } else if (is_equal_ignoring_case(attr.first, QLatin1String("size"))) {
+            valid = true;
+            int size = attr.second.toInt();
+            if (attr.second.at(0) == QLatin1Char('-') || attr.second.at(0) == QLatin1Char('+'))
+                size += 3;
+            if (size >= 1 && size <= 7)
+                setFontSize(size, format);
+        }
+    } while (!ch->isNull() && !attr.first.isEmpty());
+
+    return valid;
+}
+
+//  from ../qtdeclarative/src/quick/util/qquickstyledtext.cpp, line 592, as local:qquickstyledtext.cpp:QQuickStyledTextPrivate::parseOrderedListAttributes
+inline bool QQuickStyledTextPrivate::parseOrderedListAttributes(const QChar *&ch, const QString &textIn)
+{
+    bool valid = false;
+
+    List listItem;
+    listItem.level = 0;
+    listItem.type = Ordered;
+    listItem.format = Decimal;
+
+    std::pair<QStringView,QStringView> attr;
+    do {
+        attr = parseAttribute(ch, textIn);
+        if (is_equal_ignoring_case(attr.first, QLatin1String("type"))) {
+            valid = true;
+            if (attr.second == QLatin1String("a"))
+                listItem.format = LowerAlpha;
+            else if (attr.second == QLatin1String("A"))
+                listItem.format = UpperAlpha;
+            else if (attr.second == QLatin1String("i"))
+                listItem.format = LowerRoman;
+            else if (attr.second == QLatin1String("I"))
+                listItem.format = UpperRoman;
+        }
+    } while (!ch->isNull() && !attr.first.isEmpty());
+
+    listStack.push(listItem);
+    return valid;
+}
+
+//  from ../qtdeclarative/src/quick/util/qquickstyledtext.cpp, line 621, as local:qquickstyledtext.cpp:QQuickStyledTextPrivate::parseUnorderedListAttributes
+inline bool QQuickStyledTextPrivate::parseUnorderedListAttributes(const QChar *&ch, const QString &textIn)
+{
+    bool valid = false;
+
+    List listItem;
+    listItem.level = 0;
+    listItem.type = Unordered;
+    listItem.format = Bullet;
+
+    std::pair<QStringView,QStringView> attr;
+    do {
+        attr = parseAttribute(ch, textIn);
+        if (is_equal_ignoring_case(attr.first, QLatin1String("type"))) {
+            valid = true;
+            if (is_equal_ignoring_case(attr.second, QLatin1String("disc")))
+                listItem.format = Disc;
+            else if (is_equal_ignoring_case(attr.second, QLatin1String("square")))
+                listItem.format = Square;
+        }
+    } while (!ch->isNull() && !attr.first.isEmpty());
+
+    listStack.push(listItem);
+    return valid;
+}
+
+//  from ../qtdeclarative/src/quick/util/qquickstyledtext.cpp, line 646, as local:qquickstyledtext.cpp:QQuickStyledTextPrivate::parseAnchorAttributes
+inline bool QQuickStyledTextPrivate::parseAnchorAttributes(const QChar *&ch, const QString &textIn, QTextCharFormat &format)
+{
+    bool valid = false;
+
+    std::pair<QStringView,QStringView> attr;
+    do {
+        attr = parseAttribute(ch, textIn);
+        if (is_equal_ignoring_case(attr.first, QLatin1String("href"))) {
+            format.setAnchorHref(attr.second.toString());
+            format.setAnchor(true);
+            format.setFontUnderline(true);
+            valid = true;
+        }
+    } while (!ch->isNull() && !attr.first.isEmpty());
+
+    return valid;
+}
 //  -----------------------------------------------------------------------
 
 //  QQuickStyledText::~QQuickStyledText()

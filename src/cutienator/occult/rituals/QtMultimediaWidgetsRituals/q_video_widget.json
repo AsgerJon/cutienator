@@ -46,6 +46,7 @@
     "ritual_ZN12QVideoWidget6d_funcEv": ["address", "address"],
     "ritual_ZNK12QVideoWidget6d_funcEv": ["address", "address"],
     "ritual_take_QVideoWidget": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QVideoWidget": ["address"],
     "ritual_own_ZNK12QVideoWidget8sizeHintEv": ["address", "address"],
     "ritual_own_ZN12QVideoWidget5eventEP6QEvent": [
       "bool", "address", "address"

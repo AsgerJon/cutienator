@@ -174,9 +174,10 @@ class QAccessibleGroupBox(QAccessibleWidgetV2):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QAccessibleGroupBox::actionNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QAccessibleGroupBox11actionNamesEv',
-    )
+    ritual = 'ritual_ZNK19QAccessibleGroupBox11actionNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK19QAccessibleGroupBox11actionNamesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(str)
@@ -202,10 +203,13 @@ class QAccessibleGroupBox(QAccessibleWidgetV2):
     """
     #  QStringList QAccessibleGroupBox::keyBindingsForAction(const QString
     #      &a0) const
-    address = self.uglySide.call(
-        'ritual_ZNK19QAccessibleGroupBox20keyBindingsForActionERK7QString',
-        a0,
-    )
+    ritual = (
+        'ritual_ZNK19QAccessibleGroupBox20keyBindingsForActionERK7QString')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QAccessibleGroupBox20keyBindingsForActionERK7QSt'
+          'ring')
+    address = self.uglySide.call(ritual, a0)
     return QStringList._cuteOwning(address)
 
   def groupBox(self) -> Optional[QGroupBox]:

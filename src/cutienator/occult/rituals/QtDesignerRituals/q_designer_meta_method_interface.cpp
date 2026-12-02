@@ -15,14 +15,16 @@
 //  function handed over for it, and runs Qt's own without one.
 typedef int (*CuteQDesignerMetaMethodInterfaceCall0)(const void *, int *);
 typedef int (*CuteQDesignerMetaMethodInterfaceCall1)(const void *, int *);
-typedef QString * (*CuteQDesignerMetaMethodInterfaceCall2)(const void *, int *);
-typedef QString * (*CuteQDesignerMetaMethodInterfaceCall3)(const void *, int *);
+typedef const QList<QString> * (*CuteQDesignerMetaMethodInterfaceCall2)(const void *, int *);
+typedef const QList<QString> * (*CuteQDesignerMetaMethodInterfaceCall3)(const void *, int *);
 typedef QString * (*CuteQDesignerMetaMethodInterfaceCall4)(const void *, int *);
 typedef QString * (*CuteQDesignerMetaMethodInterfaceCall5)(const void *, int *);
+typedef QString * (*CuteQDesignerMetaMethodInterfaceCall6)(const void *, int *);
+typedef QString * (*CuteQDesignerMetaMethodInterfaceCall7)(const void *, int *);
 class CuteQDesignerMetaMethodInterface : public QDesignerMetaMethodInterface {
 public:
   using QDesignerMetaMethodInterface::QDesignerMetaMethodInterface;
-  void *taken[6] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK28QDesignerMetaMethodInterface6accessEv")) {
@@ -33,20 +35,28 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerMetaMethodInterface9signatureEv")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerMetaMethodInterface14parameterNamesEv")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerMetaMethodInterface19normalizedSignatureEv")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerMetaMethodInterface14parameterTypesEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerMetaMethodInterface3tagEv")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerMetaMethodInterface9signatureEv")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerMetaMethodInterface8typeNameEv")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerMetaMethodInterface19normalizedSignatureEv")) {
       taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK28QDesignerMetaMethodInterface3tagEv")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK28QDesignerMetaMethodInterface8typeNameEv")) {
+      taken[7] = call;
       return true;
     }
     return false;
@@ -55,83 +65,105 @@ public:
   //  Access QDesignerMetaMethodInterface::access() const
   QDesignerMetaMethodInterface::Access access() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerMetaMethodInterfaceCall0 call = reinterpret_cast<CuteQDesignerMetaMethodInterfaceCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QDesignerMetaMethodInterface::Access>(given);
+      int cuteHandled = 0;
+      CuteQDesignerMetaMethodInterfaceCall0 cuteCall = reinterpret_cast<CuteQDesignerMetaMethodInterfaceCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QDesignerMetaMethodInterface::Access>(cuteGiven);
     }
-    return {};
+    return QDesignerMetaMethodInterface::Access();
   }
 
   //  MethodType QDesignerMetaMethodInterface::methodType() const
   QDesignerMetaMethodInterface::MethodType methodType() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerMetaMethodInterfaceCall1 call = reinterpret_cast<CuteQDesignerMetaMethodInterfaceCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QDesignerMetaMethodInterface::MethodType>(given);
+      int cuteHandled = 0;
+      CuteQDesignerMetaMethodInterfaceCall1 cuteCall = reinterpret_cast<CuteQDesignerMetaMethodInterfaceCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QDesignerMetaMethodInterface::MethodType>(cuteGiven);
     }
-    return {};
+    return QDesignerMetaMethodInterface::MethodType();
+  }
+
+  //  QStringList QDesignerMetaMethodInterface::parameterNames() const
+  QStringList parameterNames() const override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQDesignerMetaMethodInterfaceCall2 cuteCall = reinterpret_cast<CuteQDesignerMetaMethodInterfaceCall2>(taken[2]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QStringList();
+  }
+
+  //  QStringList QDesignerMetaMethodInterface::parameterTypes() const
+  QStringList parameterTypes() const override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQDesignerMetaMethodInterfaceCall3 cuteCall = reinterpret_cast<CuteQDesignerMetaMethodInterfaceCall3>(taken[3]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QStringList();
   }
 
   //  QString QDesignerMetaMethodInterface::signature() const
   QString signature() const override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerMetaMethodInterfaceCall2 call = reinterpret_cast<CuteQDesignerMetaMethodInterfaceCall2>(taken[2]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQDesignerMetaMethodInterfaceCall4 cuteCall = reinterpret_cast<CuteQDesignerMetaMethodInterfaceCall4>(taken[4]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QString QDesignerMetaMethodInterface::normalizedSignature() const
   QString normalizedSignature() const override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerMetaMethodInterfaceCall3 call = reinterpret_cast<CuteQDesignerMetaMethodInterfaceCall3>(taken[3]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQDesignerMetaMethodInterfaceCall5 cuteCall = reinterpret_cast<CuteQDesignerMetaMethodInterfaceCall5>(taken[5]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QString QDesignerMetaMethodInterface::tag() const
   QString tag() const override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQDesignerMetaMethodInterfaceCall4 call = reinterpret_cast<CuteQDesignerMetaMethodInterfaceCall4>(taken[4]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQDesignerMetaMethodInterfaceCall6 cuteCall = reinterpret_cast<CuteQDesignerMetaMethodInterfaceCall6>(taken[6]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QString QDesignerMetaMethodInterface::typeName() const
   QString typeName() const override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQDesignerMetaMethodInterfaceCall5 call = reinterpret_cast<CuteQDesignerMetaMethodInterfaceCall5>(taken[5]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQDesignerMetaMethodInterfaceCall7 cuteCall = reinterpret_cast<CuteQDesignerMetaMethodInterfaceCall7>(taken[7]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 };
 
@@ -206,4 +238,14 @@ bool ritual_take_QDesignerMetaMethodInterface(
     const char *key,
     void *call) {
   return static_cast<CuteQDesignerMetaMethodInterface *>(self)->take(key, call);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QDesignerMetaMethodInterface::QDesignerMetaMethodInterface()
+extern "C" Q_DECL_EXPORT
+QDesignerMetaMethodInterface *ritual_ZN28QDesignerMetaMethodInterfaceC1Ev() {
+  return new CuteQDesignerMetaMethodInterface();
 }

@@ -31,6 +31,8 @@
     ],
     "ritual_take_QNetworkInformationBackendFactory": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QNetworkInformationBackendFactory": ["address"],
+    "ritual_ZN33QNetworkInformationBackendFactoryC1Ev": ["address"]
   }
 }

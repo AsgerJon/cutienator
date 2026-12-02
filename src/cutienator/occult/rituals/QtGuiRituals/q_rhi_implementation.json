@@ -289,6 +289,9 @@
     ],
     "ritual_ZN18QRhiImplementation28sanityCheckResourceOwnershipEP12QRhiResource": [
       "bool", "address", "address"
+    ],
+    "ritual_own_ZNK18QRhiImplementation29enumerateAdaptersBeforeCreateEP17QRhiNativeHandles": [
+      "address", "address", "address"
     ]
   }
 }

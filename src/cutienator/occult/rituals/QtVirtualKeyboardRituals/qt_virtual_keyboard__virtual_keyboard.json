@@ -29,6 +29,7 @@
     "ritual_take_QtVirtualKeyboard_VirtualKeyboard": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtVirtualKeyboard_VirtualKeyboard": ["address"],
     "ritual_ZN17QtVirtualKeyboard15VirtualKeyboardC1Ev": ["address"]
   }
 }

@@ -185,21 +185,10 @@ class XYChart(ChartItem):
       'clicked', 'hovered', 'pressed', 'released', 'doubleClicked',
   )
 
-  #  A C++ XYChart Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ XYChart Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_XYChart'
-
-  #  The functions Qt calls itself that XYChart is the first to declare and
-  #  that cannot be handed to Python yet, each as Qt declares it. A class of
-  #  a program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'updateChart': (
-          'void XYChart::updateChart(const QList<QPointF> &, const '
-          'QList<QPointF> &, int)',
-      ),
-  }
 
   #  The functions Qt calls itself that XYChart is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
@@ -215,6 +204,15 @@ class XYChart(ChartItem):
           ('_ZN7XYChart19handleSeriesUpdatedEv',
            ('nothing', 'nothing', ''),
            ()),
+      ),
+      'updateChart': (
+          ('_ZN7XYChart11updateChartERK5QListI7QPointFES4_i',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtCore:QPointF'),
+               ('address', 'list', 'QList|QtCore:QPointF'),
+               ('int', 'number', ''),
+           )),
       ),
       'updateGlChart': (
           ('_ZN7XYChart13updateGlChartEv',
@@ -910,9 +908,11 @@ class XYChart(ChartItem):
     """
     #  void XYChart::updateChart(const QList<QPointF> &oldPoints, const
     #      QList<QPointF> &newPoints, int index)
+    ritual = 'ritual_ZN7XYChart11updateChartERK5QListI7QPointFES4_i'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN7XYChart11updateChartERK5QListI7QPointFES4_i'
     self.uglySide.call(
-        'ritual_ZN7XYChart11updateChartERK5QListI7QPointFES4_i',
-        self._valueOf(oldPoints), self._valueOf(newPoints), index,
+        ritual, self._valueOf(oldPoints), self._valueOf(newPoints), index,
     )
 
   def updateGlChart(self) -> None:

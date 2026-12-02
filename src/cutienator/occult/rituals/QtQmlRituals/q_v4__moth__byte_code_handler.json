@@ -433,6 +433,7 @@
     "ritual_get_3QV44Moth15ByteCodeHandler11_nextOffset": ["int", "address"],
     "ritual_set_3QV44Moth15ByteCodeHandler11_nextOffset": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN3QV44Moth15ByteCodeHandlerC1Ev": ["address"]
   }
 }

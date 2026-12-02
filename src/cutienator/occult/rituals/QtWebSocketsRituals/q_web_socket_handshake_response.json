@@ -47,6 +47,7 @@
     "ritual_take_QWebSocketHandshakeResponse": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWebSocketHandshakeResponse": ["address"],
     "ritual_get_27QWebSocketHandshakeResponse9m_isValid": ["bool", "address"],
     "ritual_set_27QWebSocketHandshakeResponse9m_isValid": [
       "nothing", "address", "bool"

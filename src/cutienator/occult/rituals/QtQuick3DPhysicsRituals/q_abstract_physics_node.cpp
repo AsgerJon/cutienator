@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuick3DPhysi
 //  cs/6.12.0/QtQuick3DPhysics/private/qabstractphysicsnode_p.h, Qt 6.12.0.
 //  Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qtquick3dphysicsglobal_p.h>
 #include <QtQuick3DPhysics/QtQuick3DPhysics>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -294,6 +296,49 @@ public:
     QObject::customEvent(event);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QAbstractPhysicsNode::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QAbstractPhysicsNode::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QAbstractPhysicsNode::metaObject() const
@@ -635,6 +680,13 @@ bool ritual_take_QAbstractPhysicsNode(
   return static_cast<CuteQAbstractPhysicsNode *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QAbstractPhysicsNode, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QAbstractPhysicsNode() {
+  return &QAbstractPhysicsNode::staticMetaObject;
+}
+
 //  a QQmlListProperty<QAbstractCollisionShape> a ritual of
 //      QAbstractPhysicsNode gave
 extern "C" Q_DECL_EXPORT
@@ -854,5 +906,47 @@ QAbstractPhysicsNode *ritual_list_at_QAbstractPhysicsNode_ptr(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QAbstractPhysicsNode_ptr(
     QList<QAbstractPhysicsNode *> *self) {
+  delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QAbstractPhysicsNode *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QAbstractPhysicsNode *> *ritual_qset_make_QAbstractPhysicsNode_ptr() {
+  return new QSet<QAbstractPhysicsNode *>();
+}
+
+//  void QSet<QAbstractPhysicsNode *>::insert(const QAbstractPhysicsNode *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QAbstractPhysicsNode_ptr(
+    QSet<QAbstractPhysicsNode *> *self,
+    QAbstractPhysicsNode *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QAbstractPhysicsNode *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QAbstractPhysicsNode_ptr(
+    const QSet<QAbstractPhysicsNode *> *self) {
+  return self->size();
+}
+
+//  const QAbstractPhysicsNode * &QSet<QAbstractPhysicsNode
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QAbstractPhysicsNode *ritual_qset_at_QAbstractPhysicsNode_ptr(
+    const QSet<QAbstractPhysicsNode *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QAbstractPhysicsNode *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QAbstractPhysicsNode_ptr(
+    QSet<QAbstractPhysicsNode *> *self) {
   delete self;
 }

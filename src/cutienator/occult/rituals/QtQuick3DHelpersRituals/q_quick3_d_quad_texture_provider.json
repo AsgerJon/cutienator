@@ -54,6 +54,7 @@
     "ritual_take_QQuick3DQuadTextureProvider": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DQuadTextureProvider": ["address"],
     "ritual_own_ZN27QQuick3DQuadTextureProvider24markTrackedPropertyDirtyE13QMetaPropertyN30QQuick3DPropertyChangedTracker17DirtyPropertyHintE": [
       "nothing", "address", "address", "int"
     ],

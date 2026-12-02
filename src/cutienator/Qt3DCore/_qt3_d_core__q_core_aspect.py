@@ -140,8 +140,8 @@ class QCoreAspect(Qt3DCore.QAbstractAspect):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QCoreAspect'
 
-  #  A C++ Qt3DCore::QCoreAspect Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ Qt3DCore::QCoreAspect Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DCore_QCoreAspect'
 
@@ -282,10 +282,13 @@ class QCoreAspect(Qt3DCore.QAbstractAspect):
     """
     #  QVariant Qt3DCore::QCoreAspect::executeCommand(const QStringList
     #      &args)
-    address = self.uglySide.call(
-        'ritual_ZN8Qt3DCore11QCoreAspect14executeCommandERK5QListI7QStringE',
-        self._valueOf(args),
-    )
+    ritual = (
+        'ritual_ZN8Qt3DCore11QCoreAspect14executeCommandERK5QListI7QStringE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN8Qt3DCore11QCoreAspect14executeCommandERK5QListI7QS'
+          'tringE')
+    address = self.uglySide.call(ritual, self._valueOf(args))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 

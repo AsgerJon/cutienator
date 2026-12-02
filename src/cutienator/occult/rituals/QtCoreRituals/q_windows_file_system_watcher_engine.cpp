@@ -68,15 +68,8 @@
 //  of each file it comes from, as its own SPDX line has it:
 //    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
 //      GPL-3.0-only
-//  Taken by hand on 2026-11-30: the whole of
-//  src/corelib/io/qfilesystemwatcher_win.cpp, from line 29 to its end,
-//  as Qt wrote it (nothing made 'inline': this is the one definition the
-//  target file has of each function, which the ritual files of the
-//  other classes of these files call), and then, where Qt's file pulls
-//  them in, what the moc of Qt 6.12.0 writes for that file and for
-//  qfilesystemwatcher_win_p.h. Qt's library for Windows exports nothing
-//  of these classes. A copy of a meta-object is a second one:
-//  'qobject_cast' between it and Qt's own does not match.
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
 #include <QtCore/qdebug.h>
 #include <QtCore/qfileinfo.h>
 #include <QtCore/qstringlist.h>
@@ -1226,91 +1219,175 @@ void QWindowsFileSystemWatcherEngineThread::directoryChanged(const QString & _t1
 }
 QT_WARNING_POP
 #undef DEBUG
+
+//  from src/corelib/io/qfilesystemwatcher_win.cpp, line 298, as _ZN31QWindowsFileSystemWatcherEngineC1EP7QObject
+inline QWindowsFileSystemWatcherEngine::QWindowsFileSystemWatcherEngine(QObject *parent)
+    : QFileSystemWatcherEngine(parent)
+{
+    if (QAbstractEventDispatcher *eventDispatcher = QAbstractEventDispatcher::instance()) {
+        m_driveListener = new QWindowsRemovableDriveListener(this);
+        eventDispatcher->installNativeEventFilter(m_driveListener);
+        parent->setProperty("_q_driveListener",
+                            QVariant::fromValue(static_cast<QObject *>(m_driveListener)));
+        QObject::connect(m_driveListener, &QWindowsRemovableDriveListener::driveLockForRemoval,
+                         this, &QWindowsFileSystemWatcherEngine::driveLockForRemoval);
+        QObject::connect(m_driveListener, &QWindowsRemovableDriveListener::driveLockForRemovalFailed,
+                         this, &QWindowsFileSystemWatcherEngine::driveLockForRemovalFailed);
+        QObject::connect(m_driveListener,
+                         QOverload<const QString &>::of(&QWindowsRemovableDriveListener::driveRemoved),
+                         this, &QWindowsFileSystemWatcherEngine::driveRemoved);
+    } else {
+        qWarning("QFileSystemWatcher: Removable drive notification will not work"
+                 " if there is no QCoreApplication instance.");
+    }
+}
+
+//  from src/corelib/io/qfilesystemwatcher_win.cpp, line 319, as _ZN31QWindowsFileSystemWatcherEngineD1Ev
+inline QWindowsFileSystemWatcherEngine::~QWindowsFileSystemWatcherEngine()
+{
+    for (auto *thread : std::as_const(threads))
+        thread->stop();
+    for (auto *thread : std::as_const(threads))
+        thread->wait();
+    qDeleteAll(threads);
+}
 //  -----------------------------------------------------------------------
 
 //  A QWindowsFileSystemWatcherEngine that Python can take functions over in. Every QWindowsFileSystemWatcherEngine
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
+#if QT_CONFIG(filesystemwatcher)
+typedef const QList<QString> * (*CuteQWindowsFileSystemWatcherEngineCall0)(const void *, const QList<QString> *, QStringList *, QStringList *, int *);
+#endif  // QT_CONFIG(filesystemwatcher)
+#if QT_CONFIG(filesystemwatcher)
+typedef const QList<QString> * (*CuteQWindowsFileSystemWatcherEngineCall1)(const void *, const QList<QString> *, QStringList *, QStringList *, int *);
+#endif  // QT_CONFIG(filesystemwatcher)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQWindowsFileSystemWatcherEngineCall0)(const void *, QEvent *, int *);
+typedef bool (*CuteQWindowsFileSystemWatcherEngineCall2)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQWindowsFileSystemWatcherEngineCall1)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQWindowsFileSystemWatcherEngineCall3)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWindowsFileSystemWatcherEngineCall2)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQWindowsFileSystemWatcherEngineCall4)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWindowsFileSystemWatcherEngineCall3)(const void *, QChildEvent *, int *);
+typedef void (*CuteQWindowsFileSystemWatcherEngineCall5)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWindowsFileSystemWatcherEngineCall4)(const void *, QEvent *, int *);
+typedef void (*CuteQWindowsFileSystemWatcherEngineCall6)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWindowsFileSystemWatcherEngineCall5)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQWindowsFileSystemWatcherEngineCall7)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWindowsFileSystemWatcherEngineCall6)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQWindowsFileSystemWatcherEngineCall8)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQWindowsFileSystemWatcherEngine : public QWindowsFileSystemWatcherEngine {
 public:
   using QWindowsFileSystemWatcherEngine::QWindowsFileSystemWatcherEngine;
-  void *taken[7] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+#if QT_CONFIG(filesystemwatcher)
+    if (!std::strcmp(key, "_ZN24QFileSystemWatcherEngine8addPathsERK5QListI7QStringEPS2_S5_")) {
       taken[0] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+#endif  // QT_CONFIG(filesystemwatcher)
+#if QT_CONFIG(filesystemwatcher)
+    if (!std::strcmp(key, "_ZN24QFileSystemWatcherEngine11removePathsERK5QListI7QStringEPS2_S5_")) {
       taken[1] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
+#endif  // QT_CONFIG(filesystemwatcher)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[2] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[3] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[6] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[7] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
     return false;
   }
 
+#if QT_CONFIG(filesystemwatcher)
+  //  QStringList QWindowsFileSystemWatcherEngine::addPaths(const
+  //      QStringList &paths, QStringList *files, QStringList *directories)
+  QStringList addPaths(
+      const QStringList &paths,
+      QStringList *files,
+      QStringList *directories) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQWindowsFileSystemWatcherEngineCall0 cuteCall = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall0>(taken[0]);
+      const QList<QString> * cuteGiven = cuteCall(this, &paths, files, directories, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QWindowsFileSystemWatcherEngine::addPaths(paths, files, directories);
+  }
+#endif  // QT_CONFIG(filesystemwatcher)
+
+#if QT_CONFIG(filesystemwatcher)
+  //  QStringList QWindowsFileSystemWatcherEngine::removePaths(const
+  //      QStringList &paths, QStringList *files, QStringList *directories)
+  QStringList removePaths(
+      const QStringList &paths,
+      QStringList *files,
+      QStringList *directories) override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQWindowsFileSystemWatcherEngineCall1 cuteCall = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall1>(taken[1]);
+      const QList<QString> * cuteGiven = cuteCall(this, &paths, files, directories, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QWindowsFileSystemWatcherEngine::removePaths(paths, files, directories);
+  }
+#endif  // QT_CONFIG(filesystemwatcher)
+
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQWindowsFileSystemWatcherEngineCall0 call = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQWindowsFileSystemWatcherEngineCall2 cuteCall = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -1319,11 +1396,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQWindowsFileSystemWatcherEngineCall1 call = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQWindowsFileSystemWatcherEngineCall3 cuteCall = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -1332,11 +1409,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQWindowsFileSystemWatcherEngineCall2 call = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQWindowsFileSystemWatcherEngineCall4 cuteCall = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -1345,11 +1422,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQWindowsFileSystemWatcherEngineCall3 call = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQWindowsFileSystemWatcherEngineCall5 cuteCall = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -1358,11 +1435,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQWindowsFileSystemWatcherEngineCall4 call = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQWindowsFileSystemWatcherEngineCall6 cuteCall = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1371,11 +1448,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQWindowsFileSystemWatcherEngineCall5 call = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQWindowsFileSystemWatcherEngineCall7 cuteCall = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1384,15 +1461,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQWindowsFileSystemWatcherEngineCall6 call = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQWindowsFileSystemWatcherEngineCall8 cuteCall = reinterpret_cast<CuteQWindowsFileSystemWatcherEngineCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QWindowsFileSystemWatcherEngine::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QWindowsFileSystemWatcherEngine::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QWindowsFileSystemWatcherEngine::metaObject() const
@@ -1417,6 +1537,13 @@ bool ritual_take_QWindowsFileSystemWatcherEngine(
     const char *key,
     void *call) {
   return static_cast<CuteQWindowsFileSystemWatcherEngine *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QWindowsFileSystemWatcherEngine, for the
+//      extra method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWindowsFileSystemWatcherEngine() {
+  return &QWindowsFileSystemWatcherEngine::staticMetaObject;
 }
 
 
@@ -1562,6 +1689,44 @@ void ritual_set_31QWindowsFileSystemWatcherEngine15m_driveListener(
     QWindowsFileSystemWatcherEngine *self,
     QWindowsRemovableDriveListener *value) {
   self->m_driveListener = value;
+}
+
+#endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)
+
+//  QStringList QWindowsFileSystemWatcherEngine::addPaths(const QStringList
+//      &paths, QStringList *files, QStringList *directories)
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZN31QWindowsFileSystemWatcherEngine8addPathsERK5QListI7QStringEPS2_S5_(
+    QWindowsFileSystemWatcherEngine *self,
+    const QList<QString> *paths,
+    QStringList *files,
+    QStringList *directories) {
+  return new QList<QString>(
+      self->QWindowsFileSystemWatcherEngine::addPaths(
+          *paths,
+          files,
+          directories));
+}
+
+//  QStringList QWindowsFileSystemWatcherEngine::removePaths(const
+//      QStringList &paths, QStringList *files, QStringList *directories)
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZN31QWindowsFileSystemWatcherEngine11removePathsERK5QListI7QStringEPS2_S5_(
+    QWindowsFileSystemWatcherEngine *self,
+    const QList<QString> *paths,
+    QStringList *files,
+    QStringList *directories) {
+  return new QList<QString>(
+      self->QWindowsFileSystemWatcherEngine::removePaths(
+          *paths,
+          files,
+          directories));
 }
 
 #endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)

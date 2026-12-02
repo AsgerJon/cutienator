@@ -29,6 +29,7 @@
     "ritual_take_QtBluetoothPrivate_OrgFreedesktopDBusObjectManagerInterface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtBluetoothPrivate_OrgFreedesktopDBusObjectManagerInterface": ["address"],
     "ritual_drop_QtBluetoothPrivate_OrgFreedesktopDBusObjectManagerInterface__QDBusPendingReply_ManagedObjectList": [
       "nothing", "address"
     ]

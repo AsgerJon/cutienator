@@ -73,9 +73,8 @@ class QTlsBackend(QObject):
   'storePeerCertificate', 'storePeerCertificateChain',
   'clearPeerCertificates', 'setPeerSessionShared', 'setSessionAsn1',
   'setSessionLifetimeHint', 'setAlpnStatus', 'setNegotiatedProtocol',
-  'addTrustedRoot', 'setEphemeralKey', 'forceAutotestSecurityLevel'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'addTrustedRoot', 'setEphemeralKey', 'forceAutotestSecurityLevel'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,9 +109,7 @@ class QTlsBackend(QObject):
   What has no ritual
   ------------------
 
-  8 of the 76 functions Qt declares: 4 forbidden; 2 not a gap; 1 the class is
-  abstract, so C++ cannot make one, and the C++ class of ours does not fill
-  in every function it leaves open; 1 a template.
+  7 of the 76 functions Qt declares: 4 forbidden; 2 not a gap; 1 a template.
 
   What to expect
   --------------
@@ -128,10 +125,9 @@ class QTlsBackend(QObject):
   - Qt tells when it has removed the C++ QTlsBackend. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QTlsBackend that has no cute function yet, '__init__',
-    'backend', 'implementedClasses', 'supportedFeatures',
-    'supportedProtocols', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+  - Each name of Qt's QTlsBackend that has no cute function yet, 'backend',
+    'implementedClasses', 'supportedFeatures', 'supportedProtocols', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1116,8 +1112,8 @@ class QTlsBackend(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTlsBackend'
 
-  #  A C++ QTlsBackend Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QTlsBackend Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTlsBackend'
 
@@ -1126,20 +1122,6 @@ class QTlsBackend(QObject):
   #  of a program that writes one of them anew is refused, since Qt would
   #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'supportedProtocols': (
-          'QList<QSsl::SslProtocol> QTlsBackend::supportedProtocols() const',
-      ),
-      'supportedFeatures': (
-          'QList<QSsl::SupportedFeature> QTlsBackend::supportedFeatures() '
-          'const',
-      ),
-      'implementedClasses': (
-          'QList<QSsl::ImplementedClass> QTlsBackend::implementedClasses() '
-          'const',
-      ),
-      'systemCaCertificates': (
-          'QList<QSslCertificate> QTlsBackend::systemCaCertificates() const',
-      ),
       'createDtlsCryptograph': (
           'QTlsPrivate::DtlsCryptograph '
           '*QTlsBackend::createDtlsCryptograph(class QDtls *, int) const',
@@ -1157,9 +1139,6 @@ class QTlsBackend(QObject):
       'X509Pkcs12Reader': (
           'QTlsPrivate::X509Pkcs12ReaderPtr '
           'QTlsBackend::X509Pkcs12Reader() const',
-      ),
-      'ellipticCurvesIds': (
-          'QList<int> QTlsBackend::ellipticCurvesIds() const',
       ),
   }
 
@@ -1203,6 +1182,21 @@ class QTlsBackend(QObject):
            ('address', 'text', ''),
            ()),
       ),
+      'supportedProtocols': (
+          ('_ZNK11QTlsBackend18supportedProtocolsEv',
+           ('address', 'list', 'QList|QtNetwork:QSsl.SslProtocol'),
+           ()),
+      ),
+      'supportedFeatures': (
+          ('_ZNK11QTlsBackend17supportedFeaturesEv',
+           ('address', 'list', 'QList|QtNetwork:QSsl.SupportedFeature'),
+           ()),
+      ),
+      'implementedClasses': (
+          ('_ZNK11QTlsBackend18implementedClassesEv',
+           ('address', 'list', 'QList|QtNetwork:QSsl.ImplementedClass'),
+           ()),
+      ),
       'createKey': (
           ('_ZNK11QTlsBackend9createKeyEv',
            ('address', 'address', 'QtNetwork:QTlsPrivate.TlsKey'),
@@ -1211,6 +1205,11 @@ class QTlsBackend(QObject):
       'createCertificate': (
           ('_ZNK11QTlsBackend17createCertificateEv',
            ('address', 'address', 'QtNetwork:QTlsPrivate.X509Certificate'),
+           ()),
+      ),
+      'systemCaCertificates': (
+          ('_ZNK11QTlsBackend20systemCaCertificatesEv',
+           ('address', 'list', 'QList|QtNetwork:QSslCertificate'),
            ()),
       ),
       'createTlsCryptograph': (
@@ -1222,6 +1221,11 @@ class QTlsBackend(QObject):
           ('_ZNK11QTlsBackend24createDtlsCookieVerifierEv',
            ('address', 'address',
             'QtNetwork:QTlsPrivate.DtlsCookieVerifier'),
+           ()),
+      ),
+      'ellipticCurvesIds': (
+          ('_ZNK11QTlsBackend17ellipticCurvesIdsEv',
+           ('address', 'list', 'QList|number:int'),
            ()),
       ),
       'curveIdFromShortName': (
@@ -1461,9 +1465,10 @@ class QTlsBackend(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSslCertificate> QTlsBackend::systemCaCertificates() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsBackend20systemCaCertificatesEv',
-    )
+    ritual = 'ritual_ZNK11QTlsBackend20systemCaCertificatesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QTlsBackend20systemCaCertificatesEv'
+    address = self.uglySide.call(ritual)
     from . import QSslCertificate
     return QList[QSslCertificate]._cuteOwning(address)
 
@@ -1637,9 +1642,10 @@ class QTlsBackend(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<int> QTlsBackend::ellipticCurvesIds() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsBackend17ellipticCurvesIdsEv',
-    )
+    ritual = 'ritual_ZNK11QTlsBackend17ellipticCurvesIdsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QTlsBackend17ellipticCurvesIdsEv'
+    address = self.uglySide.call(ritual)
     return QList[int]._cuteOwning(address)
 
   @overload(str)
@@ -1843,18 +1849,18 @@ class QTlsBackend(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QTlsBackend::QTlsBackend()': the class is abstract, so C++ cannot
-    make one, and the C++ class of ours does not fill in every function it
-    leaves open.
+    Notes what was given, for Qt's 'QTlsBackend::QTlsBackend()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtlsbackend.html#QTlsBackend
     """
-    raise NotImplementedError(
-        "'QTlsBackend.__init__' has no cute function yet. Qt's "
-        "'QTlsBackend::QTlsBackend()': the class is abstract, so C++ cannot "
-        "make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  QTlsBackend::QTlsBackend()
+    self._noteCreation(QTlsBackend, lambda: Rituals.call(
+        'ritual_ZN11QTlsBackendC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

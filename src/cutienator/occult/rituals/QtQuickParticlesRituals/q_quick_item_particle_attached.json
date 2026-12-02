@@ -34,6 +34,7 @@
     "ritual_take_QQuickItemParticleAttached": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickItemParticleAttached": ["address"],
     "ritual_get_26QQuickItemParticleAttached4m_mp": ["address", "address"],
     "ritual_set_26QQuickItemParticleAttached4m_mp": [
       "nothing", "address", "address"

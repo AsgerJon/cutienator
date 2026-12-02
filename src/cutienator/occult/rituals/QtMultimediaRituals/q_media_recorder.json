@@ -135,6 +135,7 @@
     "ritual_ZN14QMediaRecorder6d_funcEv": ["address", "address"],
     "ritual_ZNK14QMediaRecorder6d_funcEv": ["address", "address"],
     "ritual_take_QMediaRecorder": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QMediaRecorder": ["address"],
     "ritual_get_14QMediaRecorder5d_ptr": ["address", "address"],
     "ritual_set_14QMediaRecorder5d_ptr": ["nothing", "address", "address"]
   }

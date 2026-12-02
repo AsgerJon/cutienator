@@ -63,6 +63,7 @@
       "nothing", "address", "float", "float", "int", "int"
     ],
     "ritual_take_CylinderGeometry": ["bool", "address", "chars", "address"],
+    "ritual_method_list_CylinderGeometry": ["address"],
     "ritual_drop_CylinderGeometry__CylinderGeometry_GeometryData": [
       "nothing", "address"
     ],

@@ -126,6 +126,25 @@ inline QSocks5SocketEnginePrivate::QSocks5SocketEnginePrivate()
 inline QSocks5SocketEnginePrivate::~QSocks5SocketEnginePrivate()
 {
 }
+
+//  from src/network/socket/qsocks5socketengine.cpp, line 281, as local:qsocks5socketengine.cpp:QSocks5RevivedDatagram
+struct QSocks5RevivedDatagram
+{
+    QByteArray data;
+    QHostAddress address;
+    quint16 port = 0;
+};
+
+//  from src/network/socket/qsocks5socketengine.cpp, line 289, as local:qsocks5socketengine.cpp:QSocks5UdpAssociateData
+#if !defined(QT_NO_UDPSOCKET)
+struct QSocks5UdpAssociateData : public QSocks5Data
+{
+    QUdpSocket *udpSocket = nullptr;
+    QHostAddress associateAddress;
+    quint16 associatePort = 0;
+    QQueue<QSocks5RevivedDatagram> pendingDatagrams;
+};
+#endif  // !defined(QT_NO_UDPSOCKET)
 //  -----------------------------------------------------------------------
 
 //  QSocks5SocketEngine *QSocks5SocketEnginePrivate::q_func()

@@ -21,13 +21,13 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtPositioning import QDoubleVector3D
-  from . import Frustum, QGeoCameraTiles
+  from . import Frustum, QGeoCameraTiles, QGeoTileSpec
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -54,14 +54,14 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoCameraTilesPrivate that has a ritual and that
-  Python can call so far, 6 names in all: 'updateMetadata', 'updateGeometry',
-  'createFrustum', 'frustumFootprint', 'clipFootprintToMap', 'get'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QGeoCameraTilesPrivate that Python can read are attributes, 12 in all:
-  'm_pluginString', 'm_mapType', 'm_mapVersion', 'm_camera', 'm_screenSize',
-  'm_visibleArea', 'm_tileSize', 'm_intZoomLevel', 'm_sideLength',
-  'm_dirtyGeometry', 'm_dirtyMetadata', 'm_viewExpansion'; see the section
-  'NAMESPACE'.
+  Python can call so far, 7 names in all: 'updateMetadata', 'updateGeometry',
+  'createFrustum', 'frustumFootprint', 'clipFootprintToMap',
+  'tilesFromPolygon', 'get'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QGeoCameraTilesPrivate that Python can
+  read are attributes, 13 in all: 'm_pluginString', 'm_mapType',
+  'm_mapVersion', 'm_camera', 'm_screenSize', 'm_visibleArea', 'm_tileSize',
+  'm_tiles', 'm_intZoomLevel', 'm_sideLength', 'm_dirtyGeometry',
+  'm_dirtyMetadata', 'm_viewExpansion'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,9 +73,6 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<QPair<double, int>>
     QGeoCameraTilesPrivate::tileIntersections(double p1, int t1, double p2,
     int t2) const': gives a type Python has no way to take yet.
-  - Qt's 'QSet<QGeoTileSpec> QGeoCameraTilesPrivate::tilesFromPolygon(const
-    PolygonVector &polygon) const': gives a type Python has no way to take
-    yet.
   - Qt's 'QGeoCameraTilesPrivate::~QGeoCameraTilesPrivate()': the destructor:
     Python removes its C++ QGeoCameraTilesPrivate by it, and has no other use
     for it.
@@ -93,8 +90,8 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QGeoCameraTilesPrivate back gives a copy the ritual
     made for Python, in a new cute QGeoCameraTilesPrivate.
   - Each name of Qt's QGeoCameraTilesPrivate that has no cute function yet,
-    'splitPolygonAtAxisValue', 'tileIntersections', 'tilesFromPolygon', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'splitPolygonAtAxisValue', 'tileIntersections', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QGeoCameraTilesPrivate, each a class in
@@ -685,6 +682,7 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
   m_screenSize = Field()
   m_visibleArea = Field()
   m_tileSize = Field()
+  m_tiles = Field()
   m_intZoomLevel = Field()
   m_sideLength = Field()
   m_dirtyGeometry = Field()
@@ -786,6 +784,22 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_22QGeoCameraTilesPrivate10m_tileSize',
     )
+
+  @m_tiles.GET
+  def _getM_tiles(self) -> QSet[QGeoTileSpec]:
+    """
+    Reads Qt's data member 'QSet<QGeoTileSpec>
+    QGeoCameraTilesPrivate::m_tiles' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGeoCameraTilesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QGeoTileSpec>
+    #      QGeoCameraTilesPrivate::m_tiles
+    address = self.uglySide.call(
+        'ritual_get_22QGeoCameraTilesPrivate7m_tiles',
+    )
+    from . import QGeoTileSpec
+    return QSet[QGeoTileSpec]._cuteInside(address, self)
 
   @m_intZoomLevel.GET
   def _getM_intZoomLevel(self) -> int:
@@ -934,6 +948,43 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
     )
     return QGeoCameraTilesPrivate.ClippedFootprint._cuteOwning(address)
 
+  @overload(QList[QDoubleVector3D])
+  def tilesFromPolygon(
+      self,
+      polygon: QList[QDoubleVector3D],
+  ) -> QSet[QGeoTileSpec]:
+    """
+    Calls Qt's 'QSet<QGeoTileSpec>
+    QGeoCameraTilesPrivate::tilesFromPolygon(const PolygonVector &polygon)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeocameratilesprivate.html#tilesFromPolygon
+
+    Parameters
+    ----------
+
+    polygon : QList[QDoubleVector3D]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QSet[QGeoTileSpec]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QGeoTileSpec> QGeoCameraTilesPrivate::tilesFromPolygon(const
+    #      PolygonVector &polygon) const
+    address = self.uglySide.call(
+        'ritual_ZNK22QGeoCameraTilesPrivate16tilesFromPolygonERK5QListI15QD'
+        'oubleVector3DE',
+        self._valueOf(polygon),
+    )
+    from . import QGeoTileSpec
+    return QSet[QGeoTileSpec]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1035,6 +1086,24 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
     #  writes the data member int QGeoCameraTilesPrivate::m_tileSize
     self.uglySide.call(
         'ritual_set_22QGeoCameraTilesPrivate10m_tileSize', value,
+    )
+
+  @m_tiles.SET
+  def _setM_tiles(self, value: QSet[QGeoTileSpec]) -> None:
+    """
+    Writes Qt's data member 'QSet<QGeoTileSpec>
+    QGeoCameraTilesPrivate::m_tiles'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGeoTileSpec
+    if isinstance(value, (list, tuple)):
+      value = QSet[QGeoTileSpec](value)
+    if not isinstance(value, QSet[QGeoTileSpec]):
+      raise TypeException('m_tiles', value, QSet[QGeoTileSpec])
+    #  writes the data member QSet<QGeoTileSpec>
+    #      QGeoCameraTilesPrivate::m_tiles
+    self.uglySide.call(
+        'ritual_set_22QGeoCameraTilesPrivate7m_tiles', self._valueOf(value),
     )
 
   @m_intZoomLevel.SET
@@ -1232,16 +1301,3 @@ class QGeoCameraTilesPrivate(CuteMixin, metaclass=MetaCute):
         "QGeoCameraTilesPrivate::tileIntersections(double p1, int t1, "
         "double p2, int t2) const': gives a type Python has no way to take "
         "yet.")
-
-  @staticmethod
-  def tilesFromPolygon(*__, **_) -> Never:
-    """
-    Qt's 'QSet<QGeoTileSpec> QGeoCameraTilesPrivate::tilesFromPolygon(const
-    PolygonVector &polygon) const': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QGeoCameraTilesPrivate.tilesFromPolygon' has no cute function "
-        "yet. Qt's 'QSet<QGeoTileSpec> "
-        "QGeoCameraTilesPrivate::tilesFromPolygon(const PolygonVector "
-        "&polygon) const': gives a type Python has no way to take yet.")

@@ -59,6 +59,88 @@ inline QChannelMappingPrivate::QChannelMappingPrivate()
     m_mappingType = ChannelMapping;
 }
 }  // namespace Qt3DAnimation
+
+//  from ../qt3d/src/animation/frontend/qchannelmapping.cpp, line 35, as local:qchannelmapping.cpp:componentCountForType
+namespace Qt3DAnimation {
+namespace {
+inline int componentCountForType(int type, const QVariant &value)
+{
+    const int vectorOfFloatTypeId = qMetaTypeId<QList<float>>();
+
+    if (type == vectorOfFloatTypeId)
+        return componentCountForValue<QList<float>>(value.value<QList<float>>());
+
+    switch (type) {
+    case QMetaType::Float:
+    case QMetaType::Double:
+        return 1;
+
+    case QMetaType::QVector2D:
+        return 2;
+
+    case QMetaType::QVector3D:
+    case QMetaType::QColor:
+        return 3;
+
+    case QMetaType::QVector4D:
+    case QMetaType::QQuaternion:
+        return 4;
+
+    case QMetaType::QVariantList:
+        return componentCountForValue<QVariantList>(value.toList());
+
+    default:
+        qWarning() << "Unhandled animation type";
+        return 0;
+    }
+}
+}  // namespace
+}  // namespace Qt3DAnimation
+
+//  from ../qt3d/src/animation/frontend/qchannelmapping.cpp, line 86, as _ZN13Qt3DAnimation22QChannelMappingPrivate39updatePropertyNameTypeAndComponentCountEv
+namespace Qt3DAnimation {
+inline void QChannelMappingPrivate::updatePropertyNameTypeAndComponentCount()
+{
+    int type;
+    int componentCount = 0;
+    const char *propertyName = nullptr;
+
+    if (!m_target || m_property.isNull()) {
+         type = QMetaType::UnknownType;
+    } else {
+        const QMetaObject *mo = m_target->metaObject();
+        const int propertyIndex = mo->indexOfProperty(m_property.toLocal8Bit());
+        QMetaProperty mp = mo->property(propertyIndex);
+        propertyName = mp.name();
+        type = mp.userType();
+        const QVariant currentValue = m_target->property(mp.name());
+        if (type == QMetaType::QVariant) {
+            if (currentValue.isValid()) {
+                type = currentValue.userType();
+            } else {
+                qWarning("QChannelMapping: Attempted to target QVariant property with no value set. "
+                         "Set a value first in order to be able to determine the type.");
+            }
+        }
+        componentCount = componentCountForType(type, currentValue);
+    }
+
+    if (m_type != type) {
+        m_type = type;
+        update();
+    }
+
+    if (m_componentCount != componentCount) {
+        m_componentCount = componentCount;
+        update();
+    }
+
+    if (qstrcmp(m_propertyName, propertyName) != 0) {
+        m_propertyName = propertyName;
+        update();
+    }
+}
+}  // namespace Qt3DAnimation
 //  -----------------------------------------------------------------------
 
 //  A Qt3DAnimation::QChannelMappingPrivate that Python can take functions over in. Every Qt3DAnimation::QChannelMappingPrivate

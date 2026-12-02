@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuick3DRunti
 //  meRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendergraphobject.h, Qt
 //  6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -189,4 +191,46 @@ void ritual_set_21QSSGRenderGraphObject11profilingId(
     QSSGRenderGraphObject *self,
     qint32 value) {
   self->profilingId = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QSSGRenderGraphObject *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QSSGRenderGraphObject *> *ritual_qset_make_QSSGRenderGraphObject_ptr() {
+  return new QSet<QSSGRenderGraphObject *>();
+}
+
+//  void QSet<QSSGRenderGraphObject *>::insert(const QSSGRenderGraphObject *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QSSGRenderGraphObject_ptr(
+    QSet<QSSGRenderGraphObject *> *self,
+    QSSGRenderGraphObject *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QSSGRenderGraphObject *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QSSGRenderGraphObject_ptr(
+    const QSet<QSSGRenderGraphObject *> *self) {
+  return self->size();
+}
+
+//  const QSSGRenderGraphObject * &QSet<QSSGRenderGraphObject
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QSSGRenderGraphObject *ritual_qset_at_QSSGRenderGraphObject_ptr(
+    const QSet<QSSGRenderGraphObject *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QSSGRenderGraphObject *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QSSGRenderGraphObject_ptr(
+    QSet<QSSGRenderGraphObject *> *self) {
+  delete self;
 }

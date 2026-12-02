@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QQuickText, QSGDistanceFieldGlyphCache
 from . import QSGDistanceFieldGlyphConsumer, QSGGlyphNode
 
@@ -65,11 +65,12 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
   'recycle', 'cleanup', 'setGlyphNodeType', 'updateMaterial'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's QSGDistanceFieldGlyphNode that Python
-  can read are attributes, 17 in all: 'm_glyphNodeType', 'm_color',
+  can read are attributes, 18 in all: 'm_glyphNodeType', 'm_color',
   'm_baseLine', 'm_context', 'm_material', 'm_originalPosition',
   'm_position', 'm_glyphs', 'm_glyph_cache', 'm_style', 'm_styleColor',
   'm_antialiasingMode', 'm_boundingRect', 'm_texture', 'm_renderTypeQuality',
-  'm_dirtyGeometry', 'm_dirtyMaterial'; see the section 'NAMESPACE'.
+  'm_allGlyphIndexesLookup', 'm_dirtyGeometry', 'm_dirtyMaterial'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -376,8 +377,8 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
           'ritual_cast_QSGDistanceFieldGlyphNode_QSGDistanceFieldGlyphConsumer',
   }
 
-  #  A C++ QSGDistanceFieldGlyphNode Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QSGDistanceFieldGlyphNode Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSGDistanceFieldGlyphNode'
 
@@ -406,6 +407,7 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
   m_boundingRect = Field()
   m_texture = Field()
   m_renderTypeQuality = Field()
+  m_allGlyphIndexesLookup = Field()
   m_dirtyGeometry = Field()
   m_dirtyMaterial = Field()
 
@@ -624,6 +626,22 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
     return self.uglySide.call(
         'ritual_get_25QSGDistanceFieldGlyphNode19m_renderTypeQuality',
     )
+
+  @m_allGlyphIndexesLookup.GET
+  def _getM_allGlyphIndexesLookup(self) -> QSet['quint32']:
+    """
+    Reads Qt's data member 'QSet<quint32>
+    QSGDistanceFieldGlyphNode::m_allGlyphIndexesLookup' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSGDistanceFieldGlyphNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<quint32>
+    #      QSGDistanceFieldGlyphNode::m_allGlyphIndexesLookup
+    address = self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode23m_allGlyphIndexesLookup',
+    )
+    return QSet['quint32']._cuteInside(address, self)
 
   @m_dirtyGeometry.GET
   def _getM_dirtyGeometry(self) -> int:
@@ -914,6 +932,24 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
     #      QSGDistanceFieldGlyphNode::m_renderTypeQuality
     self.uglySide.call(
         'ritual_set_25QSGDistanceFieldGlyphNode19m_renderTypeQuality', value,
+    )
+
+  @m_allGlyphIndexesLookup.SET
+  def _setM_allGlyphIndexesLookup(self, value: QSet['quint32']) -> None:
+    """
+    Writes Qt's data member 'QSet<quint32>
+    QSGDistanceFieldGlyphNode::m_allGlyphIndexesLookup'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet['quint32'](value)
+    if not isinstance(value, QSet['quint32']):
+      raise TypeException('m_allGlyphIndexesLookup', value, QSet['quint32'])
+    #  writes the data member QSet<quint32>
+    #      QSGDistanceFieldGlyphNode::m_allGlyphIndexesLookup
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode23m_allGlyphIndexesLookup',
+        self._valueOf(value),
     )
 
   @m_dirtyGeometry.SET
@@ -1218,10 +1254,13 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
     """
     #  void QSGDistanceFieldGlyphNode::invalidateGlyphs(const QList<quint32>
     #      &glyphs)
-    self.uglySide.call(
-        'ritual_ZN25QSGDistanceFieldGlyphNode16invalidateGlyphsERK5QListIjE',
-        self._valueOf(glyphs),
-    )
+    ritual = (
+        'ritual_ZN25QSGDistanceFieldGlyphNode16invalidateGlyphsERK5QListIjE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN25QSGDistanceFieldGlyphNode16invalidateGlyphsERK5QL'
+          'istIjE')
+    self.uglySide.call(ritual, self._valueOf(glyphs))
 
   def recycle(self) -> None:
     """

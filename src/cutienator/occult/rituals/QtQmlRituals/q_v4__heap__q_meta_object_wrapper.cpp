@@ -8,6 +8,21 @@
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qmetatype.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQml/private/qqmlpropertycache_p.h>
+#include <QtQml/private/qqmlengine_p.h>
+#include <QtQml/private/qqmlbinding_p.h>
+#include <QtQml/private/qqmlvmemetaobject_p.h>
+#include <QtCore/private/qmetaobject_p.h>
+#include <QtCore/private/qmetaobjectbuilder_p.h>
+#include <QtQml/private/qqmlpropertycachemethodarguments_p.h>
+#include <QtQml/private/qqmlsignalnames_p.h>
+#include <QtQml/private/qv4codegen_p.h>
+#include <QtQml/private/qv4value_p.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/QCryptographicHash>
+#include <QtCore/private/qtools_p.h>
+#include <limits.h>
+#include <algorithm>
 #include <QtQml/private/qv4qmetaobjectwrapper_p.h>
 #include <QtQml/private/qqmlobjectorgadget_p.h>
 #include <QtQml/private/qv4jscall_p.h>
@@ -44,6 +59,52 @@ inline void Heap::QMetaObjectWrapper::destroy()
     FunctionObject::destroy();
 }
 }  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/qml/qqmlpropertycache.cpp, line 207, as _ZN16QQmlPropertyData4loadERK11QMetaMethod
+inline void QQmlPropertyData::load(const QMetaMethod &m)
+{
+    setCoreIndex(m.methodIndex());
+    m_flags.setType(Flags::FunctionType);
+
+    // We need to set the constructor, signal, constant, arguments, V4Function, cloned flags.
+    // These are specific to methods and change with each method.
+    // The same QQmlPropertyData may be loaded with multiple methods in sequence.
+
+    switch (m.methodType()) {
+    case QMetaMethod::Signal:
+        m_flags.setIsSignal(true);
+        m_flags.setIsConstructor(false);
+        setPropType(m.returnMetaType());
+        break;
+    case QMetaMethod::Constructor:
+        m_flags.setIsSignal(false);
+        m_flags.setIsConstructor(true);
+        break;
+    default:
+        m_flags.setIsSignal(false);
+        m_flags.setIsConstructor(false);
+        setPropType(m.returnMetaType());
+        break;
+    }
+
+    m_flags.setIsConstant(m.isConst());
+
+    const int paramCount = m.parameterCount();
+    if (paramCount) {
+        m_flags.setHasArguments(true);
+        m_flags.setIsV4Function(
+                paramCount == 1 &&
+                m.parameterMetaType(0) == QMetaType::fromType<QQmlV4FunctionPtr>());
+    } else {
+        m_flags.setHasArguments(false);
+        m_flags.setIsV4Function(false);
+    }
+
+    m_flags.setIsCloned(m.attributes() & QMetaMethod::Cloned);
+
+    Q_ASSERT(m.revision() <= std::numeric_limits<quint16>::max());
+    setRevision(QTypeRevision::fromEncodedVersion(m.revision()));
+}
 //  -----------------------------------------------------------------------
 
 //  void QV4::Heap::QMetaObjectWrapper::init(const QMetaObject *metaObject)

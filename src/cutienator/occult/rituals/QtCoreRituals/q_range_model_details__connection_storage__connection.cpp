@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qrangemodel_impl.h, Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(rangemodel)
 #if !defined(Q_QDOC)
@@ -76,6 +78,57 @@ void ritual_set_18QRangeModelDetails17ConnectionStorage10Connection4role(
     QRangeModelDetails::ConnectionStorage::Connection *self,
     int value) {
   self->role = value;
+}
+
+#endif  // !defined(Q_QDOC)
+#endif  // QT_CONFIG(rangemodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(rangemodel)
+#if !defined(Q_QDOC)
+
+//  QSet<QRangeModelDetails::ConnectionStorage::Connection>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QRangeModelDetails::ConnectionStorage::Connection> *ritual_qset_make_QRangeModelDetails__ConnectionStorage__Connection() {
+  return new QSet<QRangeModelDetails::ConnectionStorage::Connection>();
+}
+
+//  void
+//      QSet<QRangeModelDetails::ConnectionStorage::Connection>::insert(const
+//      QRangeModelDetails::ConnectionStorage::Connection &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QRangeModelDetails__ConnectionStorage__Connection(
+    QSet<QRangeModelDetails::ConnectionStorage::Connection> *self,
+    const QRangeModelDetails::ConnectionStorage::Connection *element) {
+  self->insert(*element);
+}
+
+//  qsizetype QSet<QRangeModelDetails::ConnectionStorage::Connection>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QRangeModelDetails__ConnectionStorage__Connection(
+    const QSet<QRangeModelDetails::ConnectionStorage::Connection> *self) {
+  return self->size();
+}
+
+//  const QRangeModelDetails::ConnectionStorage::Connection &QSet<QRangeModel
+//      Details::ConnectionStorage::Connection>::const_iterator::operator*()
+//      const
+extern "C" Q_DECL_EXPORT
+QRangeModelDetails::ConnectionStorage::Connection *ritual_qset_at_QRangeModelDetails__ConnectionStorage__Connection(
+    const QSet<QRangeModelDetails::ConnectionStorage::Connection> *self,
+    long long index) {
+  return new QRangeModelDetails::ConnectionStorage::Connection(*std::next(self->cbegin(), index));
+}
+
+//  QSet<QRangeModelDetails::ConnectionStorage::Connection>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QRangeModelDetails__ConnectionStorage__Connection(
+    QSet<QRangeModelDetails::ConnectionStorage::Connection> *self) {
+  delete self;
 }
 
 #endif  // !defined(Q_QDOC)

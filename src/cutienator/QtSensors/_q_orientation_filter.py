@@ -49,8 +49,8 @@ class QOrientationFilter(QSensorFilter):
   ------------------
 
   1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -126,13 +126,13 @@ class QOrientationFilter(QSensorFilter):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QOrientationFilter::QOrientationFilter()': the class is abstract,
-    so C++ cannot make one, and the C++ class of ours does not fill in every
+    so C++ cannot make one, and the Cute++ class does not fill in every
     function it leaves open.
     """
     raise NotImplementedError(
         "'QOrientationFilter.__init__' has no cute function yet. Qt's "
         "'QOrientationFilter::QOrientationFilter()': the class is abstract, "
-        "so C++ cannot make one, and the C++ class of ours does not fill in "
+        "so C++ cannot make one, and the Cute++ class does not fill in "
         "every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

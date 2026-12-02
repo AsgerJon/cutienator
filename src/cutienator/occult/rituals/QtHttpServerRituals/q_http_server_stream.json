@@ -52,6 +52,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_take_QHttpServerStream": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHttpServerStream": ["address"],
     "ritual_get_17QHttpServerStream6parser": ["address", "address"],
     "ritual_set_17QHttpServerStream6parser": [
       "nothing", "address", "address"

@@ -611,3 +611,42 @@ QTextCharFormat *ritual_ZN15QTextCharFormatC1ERKS_(
     const QTextCharFormat *other) {
   return new QTextCharFormat(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QTextCharFormat>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QTextCharFormat> *ritual_list_make_QTextCharFormat() {
+  return new QList<QTextCharFormat>();
+}
+
+//  void QList<QTextCharFormat>::append(const QTextCharFormat &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QTextCharFormat(
+    QList<QTextCharFormat> *self,
+    const QTextCharFormat *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QTextCharFormat>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QTextCharFormat(
+    const QList<QTextCharFormat> *self) {
+  return self->size();
+}
+
+//  const QTextCharFormat &QList<QTextCharFormat>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QTextCharFormat *ritual_list_at_QTextCharFormat(
+    const QList<QTextCharFormat> *self,
+    long long index) {
+  return new QTextCharFormat(self->at(index));
+}
+
+//  QList<QTextCharFormat>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QTextCharFormat(QList<QTextCharFormat> *self) {
+  delete self;
+}

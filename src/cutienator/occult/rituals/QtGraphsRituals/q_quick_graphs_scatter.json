@@ -303,6 +303,7 @@
     "ritual_take_QQuickGraphsScatter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickGraphsScatter": ["address"],
     "ritual_own_ZN19QQuickGraphsScatter14clearSelectionEv": [
       "nothing", "address"
     ],

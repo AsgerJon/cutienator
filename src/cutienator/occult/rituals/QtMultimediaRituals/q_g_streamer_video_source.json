@@ -53,6 +53,7 @@
     "ritual_ZNK21QGStreamerVideoSource6d_funcEv": ["address", "address"],
     "ritual_take_QGStreamerVideoSource": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QGStreamerVideoSource": ["address"]
   }
 }

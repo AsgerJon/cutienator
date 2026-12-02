@@ -211,34 +211,10 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
       'QOpenGLFunctions': 'ritual_cast_Abstract3DRenderer_QOpenGLFunctions',
   }
 
-  #  A C++ Abstract3DRenderer Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ Abstract3DRenderer Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Abstract3DRenderer'
-
-  #  The functions Qt calls itself that Abstract3DRenderer is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'updateSeries': (
-          'void Abstract3DRenderer::updateSeries(const '
-          'QList<QAbstract3DSeries *> &)',
-      ),
-      'updateCustomData': (
-          'void Abstract3DRenderer::updateCustomData(const '
-          'QList<QCustom3DItem *> &)',
-      ),
-      'updateAxisLabels': (
-          'void '
-          'Abstract3DRenderer::updateAxisLabels(QAbstract3DAxis::AxisOrient'
-          'ation, const QStringList &)',
-      ),
-      'modifiedSeriesList': (
-          'void Abstract3DRenderer::modifiedSeriesList(const '
-          'QList<QAbstract3DSeries *> &)',
-      ),
-  }
 
   #  The functions Qt calls itself that Abstract3DRenderer is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -249,6 +225,24 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
           ('_ZN18Abstract3DRenderer10updateDataEv',
            ('nothing', 'nothing', ''),
            ()),
+      ),
+      'updateSeries': (
+          ('_ZN18Abstract3DRenderer12updateSeriesERK5QListIP17QAbstract3DSe'
+           'riesE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list',
+                'QList|QtDataVisualization:QAbstract3DSeries'),
+           )),
+      ),
+      'updateCustomData': (
+          ('_ZN18Abstract3DRenderer16updateCustomDataERK5QListIP13QCustom3D'
+           'ItemE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list',
+                'QList|QtDataVisualization:QCustom3DItem'),
+           )),
       ),
       'updateCustomItems': (
           ('_ZN18Abstract3DRenderer17updateCustomItemsEv',
@@ -447,6 +441,16 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
                ('address', 'text', ''),
            )),
       ),
+      'updateAxisLabels': (
+          ('_ZN18Abstract3DRenderer16updateAxisLabelsEN15QAbstract3DAxis15A'
+           'xisOrientationERK5QListI7QStringE',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'enum',
+                'QtDataVisualization:QAbstract3DAxis.AxisOrientation'),
+               ('address', 'list', 'QList|text'),
+           )),
+      ),
       'updateAxisRange': (
           ('_ZN18Abstract3DRenderer15updateAxisRangeEN15QAbstract3DAxis15Ax'
            'isOrientationEff',
@@ -537,6 +541,15 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
                ('int', 'enum',
                 'QtDataVisualization:QAbstract3DAxis.AxisOrientation'),
                ('bool', 'number', ''),
+           )),
+      ),
+      'modifiedSeriesList': (
+          ('_ZN18Abstract3DRenderer18modifiedSeriesListERK5QListIP17QAbstra'
+           'ct3DSeriesE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list',
+                'QList|QtDataVisualization:QAbstract3DSeries'),
            )),
       ),
       'fixMeshFileName': (
@@ -3015,11 +3028,14 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     """
     #  void Abstract3DRenderer::updateSeries(const QList<QAbstract3DSeries *>
     #      &seriesList)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18Abstract3DRenderer12updateSeriesERK5QListIP17QAbstract3'
-        'DSeriesE',
-        self._valueOf(seriesList),
-    )
+        'DSeriesE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18Abstract3DRenderer12updateSeriesERK5QListIP17QAbs'
+          'tract3DSeriesE')
+    self.uglySide.call(ritual, self._valueOf(seriesList))
 
   @overload(QList[QCustom3DItem])
   def updateCustomData(self, customItems: QList[QCustom3DItem]) -> None:
@@ -3040,11 +3056,14 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     """
     #  void Abstract3DRenderer::updateCustomData(const QList<QCustom3DItem *>
     #      &customItems)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18Abstract3DRenderer16updateCustomDataERK5QListIP13QCusto'
-        'm3DItemE',
-        self._valueOf(customItems),
-    )
+        'm3DItemE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18Abstract3DRenderer16updateCustomDataERK5QListIP13'
+          'QCustom3DItemE')
+    self.uglySide.call(ritual, self._valueOf(customItems))
 
   def updateCustomItems(self) -> None:
     """
@@ -4058,11 +4077,14 @@ class Abstract3DRenderer(QObject, QOpenGLFunctions):
     """
     #  void Abstract3DRenderer::modifiedSeriesList(const
     #      QList<QAbstract3DSeries *> &seriesList)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18Abstract3DRenderer18modifiedSeriesListERK5QListIP17QAbs'
-        'tract3DSeriesE',
-        self._valueOf(seriesList),
-    )
+        'tract3DSeriesE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18Abstract3DRenderer18modifiedSeriesListERK5QListIP'
+          '17QAbstract3DSeriesE')
+    self.uglySide.call(ritual, self._valueOf(seriesList))
 
   @overload(str, QAbstract3DSeries.Mesh)
   def fixMeshFileName(

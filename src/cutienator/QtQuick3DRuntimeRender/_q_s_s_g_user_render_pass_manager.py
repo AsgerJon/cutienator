@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -56,8 +56,8 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
   'maxUserPassSlots', 'acquireUserPassSlot', 'resetForFrame', 'derefTexture',
   'refTexture'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QSSGUserRenderPassManager that Python can read are
-  attributes, 3 in all: 'm_scheduledUserPasses', 'm_userPassSlotsUsed',
-  'm_passlistDirty'; see the section 'NAMESPACE'.
+  attributes, 4 in all: 'm_scheduledUserPasses', 'm_deferredReleaseTextures',
+  'm_userPassSlotsUsed', 'm_passlistDirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,6 +153,7 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_scheduledUserPasses = Field()
+  m_deferredReleaseTextures = Field()
   m_userPassSlotsUsed = Field()
   m_passlistDirty = Field()
 
@@ -177,6 +178,24 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
     )
     from . import QSSGRenderUserPass
     return QList[QSSGRenderUserPass]._cuteInside(address, self)
+
+  @m_deferredReleaseTextures.GET
+  def _getM_deferredReleaseTextures(self) -> QSet[QRhiTexture]:
+    """
+    Reads Qt's data member
+    'QSSGUserRenderPassManager::DeferredReleaseTextures
+    QSSGUserRenderPassManager::m_deferredReleaseTextures' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSSGUserRenderPassManager. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member DeferredReleaseTextures
+    #      QSSGUserRenderPassManager::m_deferredReleaseTextures
+    address = self.uglySide.call(
+        'ritual_get_25QSSGUserRenderPassManager25m_deferredReleaseTextures',
+    )
+    from ..QtGui import QRhiTexture
+    return QSet[QRhiTexture]._cuteInside(address, self)
 
   @m_userPassSlotsUsed.GET
   def _getM_userPassSlotsUsed(self) -> int:
@@ -246,6 +265,27 @@ class QSSGUserRenderPassManager(CuteMixin, metaclass=MetaCute):
     #      QSSGUserRenderPassManager::m_scheduledUserPasses
     self.uglySide.call(
         'ritual_set_25QSSGUserRenderPassManager21m_scheduledUserPasses',
+        self._valueOf(value),
+    )
+
+  @m_deferredReleaseTextures.SET
+  def _setM_deferredReleaseTextures(self, value: QSet[QRhiTexture]) -> None:
+    """
+    Writes Qt's data member
+    'QSSGUserRenderPassManager::DeferredReleaseTextures
+    QSSGUserRenderPassManager::m_deferredReleaseTextures'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if isinstance(value, (list, tuple)):
+      value = QSet[QRhiTexture](value)
+    if not isinstance(value, QSet[QRhiTexture]):
+      raise TypeException(
+          'm_deferredReleaseTextures', value, QSet[QRhiTexture])
+    #  writes the data member DeferredReleaseTextures
+    #      QSSGUserRenderPassManager::m_deferredReleaseTextures
+    self.uglySide.call(
+        'ritual_set_25QSSGUserRenderPassManager25m_deferredReleaseTextures',
         self._valueOf(value),
     )
 

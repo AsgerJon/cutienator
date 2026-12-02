@@ -53,6 +53,7 @@
     "ritual_take_QQuickSinglePointHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickSinglePointHandler": ["address"],
     "ritual_own_ZN24QQuickSinglePointHandler17wantsPointerEventEP13QPointerEvent": [
       "bool", "address", "address"
     ],

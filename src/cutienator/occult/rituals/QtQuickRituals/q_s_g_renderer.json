@@ -70,6 +70,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QSGRenderer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSGRenderer": ["address"],
     "ritual_own_ZN11QSGRenderer11renderSceneEv": ["nothing", "address"],
     "ritual_own_ZN11QSGRenderer18prepareSceneInlineEv": [
       "nothing", "address"

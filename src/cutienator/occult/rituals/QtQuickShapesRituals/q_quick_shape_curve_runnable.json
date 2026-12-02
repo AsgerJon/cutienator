@@ -23,6 +23,7 @@
     "ritual_take_QQuickShapeCurveRunnable": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickShapeCurveRunnable": ["address"],
     "ritual_get_24QQuickShapeCurveRunnable13isInitialized": [
       "bool", "address"
     ],

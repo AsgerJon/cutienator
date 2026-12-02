@@ -7,33 +7,50 @@
 #include <Qt3DCore/qnodeid.h>
 #include <cstring>
 
-//  A Qt3DCore::QScene that Python can take functions over in. Every
-//  Qt3DCore::QScene Python makes is one. Each function below asks the
-//  Python function handed over for it, and runs Qt's own without one.
+//  A Qt3DCore::QScene that Python can take functions over in. Every Qt3DCore::QScene
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQt3DCore_QSceneCall0)(const void *, const Qt3DCore::QNodeId *, int *);
+typedef const QList<Qt3DCore::QNode *> * (*CuteQt3DCore_QSceneCall1)(const void *, const QList<Qt3DCore::QNodeId> *, int *);
 class CuteQt3DCore_QScene : public Qt3DCore::QScene {
 public:
   using Qt3DCore::QScene::QScene;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK8Qt3DCore28QAbstractFrontEndNodeManager10lookupNodeENS_7QNodeIdE")) {
       taken[0] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZNK8Qt3DCore28QAbstractFrontEndNodeManager11lookupNodesERK5QListINS_7QNodeIdEE")) {
+      taken[1] = call;
+      return true;
+    }
     return false;
   }
 
-  //  QNode *Qt3DCore::QAbstractFrontEndNodeManager::lookupNode(QNodeId id)
-  //      const
+  //  QNode *Qt3DCore::QScene::lookupNode(QNodeId id) const
   Qt3DCore::QNode *lookupNode(Qt3DCore::QNodeId id) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DCore_QSceneCall0 call = reinterpret_cast<CuteQt3DCore_QSceneCall0>(taken[0]);
-      void *given = call(this, &id, &handled);
-      if (handled) return static_cast<Qt3DCore::QNode *>(given);
+      int cuteHandled = 0;
+      CuteQt3DCore_QSceneCall0 cuteCall = reinterpret_cast<CuteQt3DCore_QSceneCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &id, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt3DCore::QNode *>(cuteGiven);
     }
     return Qt3DCore::QScene::lookupNode(id);
+  }
+
+  //  QList<QNode *> Qt3DCore::QScene::lookupNodes(const QList<QNodeId>
+  //      &ids) const
+  QList<Qt3DCore::QNode *> lookupNodes(
+      const QList<Qt3DCore::QNodeId> &ids) const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QSceneCall1 cuteCall = reinterpret_cast<CuteQt3DCore_QSceneCall1>(taken[1]);
+      const QList<Qt3DCore::QNode *> * cuteGiven = cuteCall(this, &ids, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return Qt3DCore::QScene::lookupNodes(ids);
   }
 };
 
@@ -226,4 +243,19 @@ QList<Qt3DCore::QNodeId> *ritual_ZNK8Qt3DCore6QScene20entitiesForComponentENS_7Q
     const Qt3DCore::QScene *self,
     const Qt3DCore::QNodeId *id) {
   return new QList<Qt3DCore::QNodeId>(self->entitiesForComponent(*id));
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QNode *> Qt3DCore::QScene::lookupNodes(const QList<QNodeId> &ids)
+//      const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNode *> *ritual_own_ZNK8Qt3DCore6QScene11lookupNodesERK5QListINS_7QNodeIdEE(
+    const Qt3DCore::QScene *self,
+    const QList<Qt3DCore::QNodeId> *ids) {
+  return new QList<Qt3DCore::QNode *>(
+      self->Qt3DCore::QScene::lookupNodes(
+          *ids));
 }

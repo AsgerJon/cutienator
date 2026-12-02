@@ -57,6 +57,7 @@
     "ritual_take_QEventDispatcherCoreFoundation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QEventDispatcherCoreFoundation": ["address"],
     "ritual_own_ZN30QEventDispatcherCoreFoundation10startingUpEv": [
       "nothing", "address"
     ],

@@ -69,8 +69,8 @@ class QtBluezPeripheralGattObject(QObject):
   7 of the 13 functions Qt declares: 2 not a gap; 2 Qt's library has no name
   for it, and its code in Qt's source does not compile apart from its file; 2
   leans on 'QtBluezPeripheralGattObject; 1 the class is abstract, so C++
-  cannot make one, and the C++ class of ours does not fill in every function
-  it leaves open.
+  cannot make one, and the Cute++ class does not fill in every function it
+  leaves open.
 
   What to expect
   --------------
@@ -107,9 +107,9 @@ class QtBluezPeripheralGattObject(QObject):
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('remoteDeviceAccessEvent',)
 
-  #  A C++ QtBluezPeripheralGattObject Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QtBluezPeripheralGattObject Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtBluezPeripheralGattObject'
 
   #  The functions Qt calls itself that QtBluezPeripheralGattObject is the
@@ -325,7 +325,7 @@ class QtBluezPeripheralGattObject(QObject):
     Qt's 'QtBluezPeripheralGattObject::QtBluezPeripheralGattObject(const
     QString &objectPath, const QString &uuid, QLowEnergyHandle handle,
     QObject *parent)': the class is abstract, so C++ cannot make one, and the
-    C++ class of ours does not fill in every function it leaves open.
+    Cute++ class does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QtBluezPeripheralGattObject.__init__' has no cute function yet. "
@@ -333,8 +333,8 @@ class QtBluezPeripheralGattObject(QObject):
         "'QtBluezPeripheralGattObject::QtBluezPeripheralGattObject(const "
         "QString &objectPath, const QString &uuid, QLowEnergyHandle handle, "
         "QObject *parent)': the class is abstract, so C++ cannot make one, "
-        "and the C++ class of ours does not fill in every function it "
-        "leaves open.")
+        "and the Cute++ class does not fill in every function it leaves "
+        "open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

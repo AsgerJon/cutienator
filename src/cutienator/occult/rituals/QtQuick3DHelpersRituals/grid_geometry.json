@@ -43,6 +43,7 @@
     "ritual_ZN12GridGeometry19verticalStepChangedEv": ["nothing", "address"],
     "ritual_ZN12GridGeometry10updateDataEv": ["nothing", "address"],
     "ritual_take_GridGeometry": ["bool", "address", "chars", "address"],
+    "ritual_method_list_GridGeometry": ["address"],
     "ritual_get_12GridGeometry10m_horLines": ["int", "address"],
     "ritual_set_12GridGeometry10m_horLines": ["nothing", "address", "int"],
     "ritual_get_12GridGeometry11m_vertLines": ["int", "address"],

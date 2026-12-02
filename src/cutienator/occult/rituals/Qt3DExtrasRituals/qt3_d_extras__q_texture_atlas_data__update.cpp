@@ -46,3 +46,45 @@ void ritual_set_10Qt3DExtras17QTextureAtlasData6Update5image(
     const QImage *value) {
   self->image = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<Qt3DExtras::QTextureAtlasData::Update>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DExtras::QTextureAtlasData::Update> *ritual_list_make_Qt3DExtras__QTextureAtlasData__Update() {
+  return new QList<Qt3DExtras::QTextureAtlasData::Update>();
+}
+
+//  void QList<Qt3DExtras::QTextureAtlasData::Update>::append(const
+//      Qt3DExtras::QTextureAtlasData::Update &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DExtras__QTextureAtlasData__Update(
+    QList<Qt3DExtras::QTextureAtlasData::Update> *self,
+    const Qt3DExtras::QTextureAtlasData::Update *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<Qt3DExtras::QTextureAtlasData::Update>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DExtras__QTextureAtlasData__Update(
+    const QList<Qt3DExtras::QTextureAtlasData::Update> *self) {
+  return self->size();
+}
+
+//  const Qt3DExtras::QTextureAtlasData::Update
+//      &QList<Qt3DExtras::QTextureAtlasData::Update>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::QTextureAtlasData::Update *ritual_list_at_Qt3DExtras__QTextureAtlasData__Update(
+    const QList<Qt3DExtras::QTextureAtlasData::Update> *self,
+    long long index) {
+  return new Qt3DExtras::QTextureAtlasData::Update(self->at(index));
+}
+
+//  QList<Qt3DExtras::QTextureAtlasData::Update>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DExtras__QTextureAtlasData__Update(
+    QList<Qt3DExtras::QTextureAtlasData::Update> *self) {
+  delete self;
+}

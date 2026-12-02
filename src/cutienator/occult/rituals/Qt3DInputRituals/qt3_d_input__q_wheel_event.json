@@ -31,6 +31,7 @@
     "ritual_ZNK9Qt3DInput11QWheelEvent4typeEv": ["int", "address"],
     "ritual_take_Qt3DInput_QWheelEvent": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DInput_QWheelEvent": ["address"]
   }
 }

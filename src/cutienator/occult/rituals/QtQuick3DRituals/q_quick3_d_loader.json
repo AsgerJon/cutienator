@@ -80,6 +80,7 @@
     ],
     "ritual_ZN14QQuick3DLoader15createComponentEv": ["nothing", "address"],
     "ritual_take_QQuick3DLoader": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DLoader": ["address"],
     "ritual_own_ZN14QQuick3DLoader17componentCompleteEv": [
       "nothing", "address"
     ],

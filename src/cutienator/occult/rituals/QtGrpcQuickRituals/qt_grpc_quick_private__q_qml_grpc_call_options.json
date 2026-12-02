@@ -21,6 +21,7 @@
     "ritual_take_QtGrpcQuickPrivate_QQmlGrpcCallOptions": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtGrpcQuickPrivate_QQmlGrpcCallOptions": ["address"],
     "ritual_ZN18QtGrpcQuickPrivate19QQmlGrpcCallOptionsC1EP7QObject": [
       "address", "address"
     ],

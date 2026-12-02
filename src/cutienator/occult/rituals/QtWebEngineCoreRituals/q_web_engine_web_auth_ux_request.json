@@ -51,6 +51,7 @@
     ],
     "ritual_take_QWebEngineWebAuthUxRequest": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QWebEngineWebAuthUxRequest": ["address"]
   }
 }

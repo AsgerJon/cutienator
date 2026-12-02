@@ -46,6 +46,7 @@
     "ritual_take_Qt3DCore_QThreadPooler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DCore_QThreadPooler": ["address"],
     "ritual_drop_Qt3DCore_QThreadPooler__QFuture_void": [
       "nothing", "address"
     ],

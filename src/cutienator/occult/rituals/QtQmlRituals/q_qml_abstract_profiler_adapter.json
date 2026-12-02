@@ -72,6 +72,7 @@
     "ritual_take_QQmlAbstractProfilerAdapter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlAbstractProfilerAdapter": ["address"],
     "ritual_get_27QQmlAbstractProfilerAdapter7service": [
       "address", "address"
     ],

@@ -145,6 +145,128 @@
 #include <QtWidgets/private/qtoolbarlayout_p.h>
 #include <QtWidgets/private/qtoolbarseparator_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtWidgets/private/qmainwindowlayout_p.h>
+#if QT_CONFIG(dockwidget)
+#include <QtWidgets/private/qdockarealayout_p.h>
+#include <QtWidgets/qdockwidget.h>
+#include <QtWidgets/private/qdockwidget_p.h>
+#endif
+#if QT_CONFIG(toolbar)
+#include <QtWidgets/private/qtoolbar_p.h>
+#include <QtWidgets/qtoolbar.h>
+#include <QtWidgets/private/qtoolbarlayout_p.h>
+#endif
+#include <QtWidgets/qmainwindow.h>
+#if QT_CONFIG(rubberband)
+#include <QtWidgets/qrubberband.h>
+#endif
+#if QT_CONFIG(tabbar)
+#include <QtWidgets/private/qtabbar_p.h>
+#endif
+#include <QtWidgets/qapplication.h>
+#if QT_CONFIG(draganddrop)
+#include <QtGui/qdrag.h>
+#endif
+#include <QtCore/qmimedata.h>
+#if QT_CONFIG(statusbar)
+#include <QtWidgets/qstatusbar.h>
+#endif
+#include <QtCore/qstring.h>
+#include <QtWidgets/qstyle.h>
+#include <QtWidgets/qstylepainter.h>
+#include <QtCore/qvarlengtharray.h>
+#include <QtCore/qstack.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qpointer.h>
+#ifndef QT_NO_DEBUG_STREAM
+#  include <QtCore/qdebug.h>
+#  include <QtCore/qtextstream.h>
+#endif
+#include <QtWidgets/private/qmenu_p.h>
+#include <QtWidgets/private/qapplication_p.h>
+#include <QtWidgets/private/qlayoutengine_p.h>
+#include <QtWidgets/private/qwidgetresizehandler_p.h>
+#include <QtGui/qpa/qplatformwindow_p.h>
+#include <QtCore/QScopedValueRollback>
+#include <QtCore/private/qoffsetstringarray_p.h>
+#include <optional>
+#include <QtWidgets/QWidgetItem>
+#include <QtWidgets/QToolBar>
+#include <QtWidgets/QStyleOption>
+#include <QtWidgets/QApplication>
+#include <QtCore/qdebug.h>
+#include <QtWidgets/private/qtoolbararealayout_p.h>
+#include <QtWidgets/private/qmainwindowlayout_p.h>
+#include <QtWidgets/private/qtoolbarlayout_p.h>
+#include <QtWidgets/private/qtoolbar_p.h>
+#include <QtWidgets/qtoolbar.h>
+#include <QtWidgets/qapplication.h>
+#if QT_CONFIG(draganddrop)
+#include <QtGui/qdrag.h>
+#endif
+#include <QtGui/qevent.h>
+#include <QtWidgets/qlayout.h>
+#include <QtWidgets/qmainwindow.h>
+#include <QtWidgets/qmenu.h>
+#include <QtCore/qmimedata.h>
+#include <QtWidgets/qstylepainter.h>
+#include <QtWidgets/qstyleoption.h>
+#include <QtWidgets/qtoolbutton.h>
+#include <QtWidgets/qwidgetaction.h>
+#include <QtWidgets/private/qwidgetaction_p.h>
+#include <QtWidgets/private/qmainwindowlayout_p.h>
+#include <QtGui/private/qhighdpiscaling_p.h>
+#ifdef Q_OS_MACOS
+#include <QtGui/qpa/qplatformnativeinterface.h>
+#endif
+#include <QtWidgets/private/qtoolbar_p.h>
+#include <QtWidgets/private/qtoolbarseparator_p.h>
+#include <QtWidgets/private/qtoolbarlayout_p.h>
+#include  <QtCore/qdebug.h>
+#include <QtWidgets/qdockwidget.h>
+#include <QtWidgets/qaction.h>
+#include <QtWidgets/qapplication.h>
+#if QT_CONFIG(accessibility)
+#include <QtGui/qaccessible.h>
+#endif
+#include <QtWidgets/qdrawutil.h>
+#include <QtGui/qevent.h>
+#include <QtGui/qfontmetrics.h>
+#include <QtWidgets/qproxystyle.h>
+#include <QtGui/qwindow.h>
+#include <QtGui/qscreen.h>
+#include <QtWidgets/qmainwindow.h>
+#include <QtWidgets/qstylepainter.h>
+#include <QtWidgets/qtoolbutton.h>
+#include <QtCore/qdebug.h>
+#include <QtWidgets/private/qwidgetresizehandler_p.h>
+#include <QtGui/qpa/qplatformtheme.h>
+#include <QtGui/private/qhighdpiscaling_p.h>
+#include <QtWidgets/private/qdockwidget_p.h>
+#include <QtWidgets/private/qmainwindowlayout_p.h>
+#include "QtWidgets/qapplication.h"
+#include "QtWidgets/qwidget.h"
+#if QT_CONFIG(tabbar)
+#include "QtWidgets/qtabbar.h"
+#endif
+#include "QtWidgets/qstyle.h"
+#include "QtWidgets/qapplication.h"
+#include "QtCore/qvariant.h"
+#include <QtWidgets/private/qdockarealayout_p.h>
+#include <QtWidgets/qdockwidget.h>
+#include <QtWidgets/qmainwindow.h>
+#include <QtWidgets/private/qmainwindowlayout_p.h>
+#include <QtWidgets/private/qmenu_p.h>
+#include <QtWidgets/private/qdockwidget_p.h>
+#include <QtWidgets/private/qlayoutengine_p.h>
+#if QT_CONFIG(toolbar)
+#include <QtWidgets/qtoolbar.h>
+#include <QtWidgets/private/qtoolbarlayout_p.h>
+#endif
+#include <QtGui/qpainter.h>
+#include <QtWidgets/qstyleoption.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
 //  Qt's source, because Qt's library carries it under no name.
@@ -2448,6 +2570,309 @@ inline void QMainWindowLayout::showTabBars()
 }
 #endif  // QT_CONFIG(tabbar)
 #endif  // QT_CONFIG(dockwidget)
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 246, as local:qdockarealayout.cpp:tabId
+#if QT_CONFIG(tabbar)
+static quintptr tabId(const QDockAreaLayoutItem &item)
+{
+    if (item.widgetItem == nullptr)
+        return 0;
+    return reinterpret_cast<quintptr>(item.widgetItem->widget());
+}
+#endif  // QT_CONFIG(tabbar)
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 254, as local:qdockarealayout.cpp:zero
+static const int zero = 0;
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 521, as local:qdockarealayout.cpp:realMinSize
+static int realMinSize(const QDockAreaLayoutInfo &info)
+{
+    int result = 0;
+    bool first = true;
+    for (int i = 0; i < info.item_list.size(); ++i) {
+        const QDockAreaLayoutItem &item = info.item_list.at(i);
+        if (item.skip())
+            continue;
+
+        int min = 0;
+        if ((item.flags & QDockAreaLayoutItem::KeepSize) && item.size != -1)
+            min = item.size;
+        else
+            min = pick(info.o, item.minimumSize());
+
+        if (!first)
+            result += *info.sep;
+        result += min;
+
+        first = false;
+    }
+
+    return result;
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 546, as local:qdockarealayout.cpp:realMaxSize
+static int realMaxSize(const QDockAreaLayoutInfo &info)
+{
+    int result = 0;
+    bool first = true;
+    for (int i = 0; i < info.item_list.size(); ++i) {
+        const QDockAreaLayoutItem &item = info.item_list.at(i);
+        if (item.skip())
+            continue;
+
+        int max = 0;
+        if ((item.flags & QDockAreaLayoutItem::KeepSize) && item.size != -1)
+            max = item.size;
+        else
+            max = pick(info.o, item.maximumSize());
+
+        if (!first)
+            result += *info.sep;
+        result += max;
+
+        if (result >= QWIDGETSIZE_MAX)
+            return QWIDGETSIZE_MAX;
+
+        first = false;
+    }
+
+    return result;
+}
+
+//  from src/widgets/widgets/qdockwidget.cpp, line 57, as local:qdockwidget.cpp:hasFeature@57
+static inline bool hasFeature(const QDockWidget *dockwidget, QDockWidget::DockWidgetFeature feature)
+{ return (dockwidget->features() & feature) == feature; }
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 1524, as local:qmainwindowlayout.cpp:toToolBarArea
+#if QT_CONFIG(toolbar)
+static Qt::ToolBarArea toToolBarArea(QInternal::DockPosition pos)
+{
+    switch (pos) {
+        case QInternal::LeftDock:   return Qt::LeftToolBarArea;
+        case QInternal::RightDock:  return Qt::RightToolBarArea;
+        case QInternal::TopDock:    return Qt::TopToolBarArea;
+        case QInternal::BottomDock: return Qt::BottomToolBarArea;
+        default: break;
+    }
+    return Qt::NoToolBarArea;
+}
+#endif  // QT_CONFIG(toolbar)
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 1536, as local:qmainwindowlayout.cpp:toToolBarArea@1536
+#if QT_CONFIG(toolbar)
+static inline Qt::ToolBarArea toToolBarArea(int pos)
+{
+    return toToolBarArea(static_cast<QInternal::DockPosition>(pos));
+}
+#endif  // QT_CONFIG(toolbar)
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 1687, as local:qmainwindowlayout.cpp:toDockPos@1687
+#if QT_CONFIG(dockwidget)
+static std::optional<QInternal::DockPosition> toDockPos(Qt::DockWidgetArea area)
+{
+    switch (area) {
+        case Qt::LeftDockWidgetArea: return QInternal::LeftDock;
+        case Qt::RightDockWidgetArea: return QInternal::RightDock;
+        case Qt::TopDockWidgetArea: return QInternal::TopDock;
+        case Qt::BottomDockWidgetArea: return QInternal::BottomDock;
+        case Qt::DockWidgetArea::NoDockWidgetArea:
+        case Qt::DockWidgetArea::AllDockWidgetAreas:
+            break;
+    }
+
+    return std::nullopt;
+}
+#endif  // QT_CONFIG(dockwidget)
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 1702, as local:qmainwindowlayout.cpp:WarnInvalidDockAreaLocation
+#if QT_CONFIG(dockwidget)
+enum class WarnInvalidDockAreaLocation {
+    DockWidgetAreaRect,
+    AddDockWidget,
+    TabPosition,
+};
+#endif  // QT_CONFIG(dockwidget)
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 1708, as local:qmainwindowlayout.cpp:warn_invalid_dock_area
+#if QT_CONFIG(dockwidget)
+Q_DECL_COLD_FUNCTION
+static void warn_invalid_dock_area(Qt::DockWidgetArea area, WarnInvalidDockAreaLocation loc)
+{
+    constexpr auto strings = qOffsetStringArray(
+        "dockWidgetAreaRect",
+        "addDockWidget",
+        "tabPosition"
+    );
+
+    qCWarning(lcQpaDockWidgets,
+              "QMainWindowLayout::%s: called with out-of-bounds area value '%d'",
+              strings[qToUnderlying(loc)],
+              int(area));
+}
+#endif  // QT_CONFIG(dockwidget)
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 1730, as local:qmainwindowlayout.cpp:isAreaAllowed
+#if QT_CONFIG(dockwidget)
+static bool isAreaAllowed(QWidget *widget, const QList<int> &path)
+{
+    Q_ASSERT_X((path.size() > 1), "isAreaAllowed", "invalid path size");
+    const Qt::DockWidgetArea area = toDockWidgetArea(path[1]);
+
+    // Read permissions directly from a single dock widget
+    if (QDockWidget *dw = qobject_cast<QDockWidget *>(widget)) {
+        const bool allowed = dw->isAreaAllowed(area);
+        if (!allowed)
+            qCDebug(lcQpaDockWidgets) << "No permission for single DockWidget" << widget << "to dock on" << area;
+        return allowed;
+    }
+
+    // Read permissions from a DockWidgetGroupWindow depending on its DockWidget children
+    if (QDockWidgetGroupWindow *dwgw = qobject_cast<QDockWidgetGroupWindow *>(widget)) {
+        const QList<QDockWidget *> children = dwgw->findChildren<QDockWidget *>(QString(), Qt::FindDirectChildrenOnly);
+
+        if (children.size() == 1) {
+            // Group window has a single child => read its permissions
+            const bool allowed = children.at(0)->isAreaAllowed(area);
+            if (!allowed)
+                qCDebug(lcQpaDockWidgets) << "No permission for DockWidgetGroupWindow" << widget << "to dock on" << area;
+            return allowed;
+        } else {
+            // Group window has more than one or no children => dock it anywhere
+            qCDebug(lcQpaDockWidgets) << "DockWidgetGroupWindow" << widget << "has" << children.size() << "children:";
+            qCDebug(lcQpaDockWidgets) << children;
+            qCDebug(lcQpaDockWidgets) << "DockWidgetGroupWindow" << widget << "can dock at" << area << "and anywhere else.";
+            return true;
+        }
+    }
+    qCDebug(lcQpaDockWidgets) << "Docking requested for invalid widget type (coding error)." << widget << area;
+    return false;
+}
+#endif  // QT_CONFIG(dockwidget)
+
+//  from src/widgets/widgets/qtoolbararealayout.cpp, line 801, as _ZN18QToolBarAreaLayout15addToolBarBreakEN9QInternal12DockPositionE
+inline void QToolBarAreaLayout::addToolBarBreak(QInternal::DockPosition pos)
+{
+    docks[pos].insertToolBarBreak(nullptr);
+}
+
+//  from src/widgets/widgets/qtoolbar.cpp, line 98, as _ZN15QToolBarPrivate17updateWindowFlagsEbb
+inline void QToolBarPrivate::updateWindowFlags(bool floating, bool unplug)
+{
+    Q_Q(QToolBar);
+    Qt::WindowFlags flags = floating ? Qt::Tool : Qt::Widget;
+
+    flags |= Qt::FramelessWindowHint;
+
+#if QT_CONFIG(draganddrop)
+    // If we are performing a platform drag the flag is not needed and we want to avoid recreating
+    // the platform window when it would be removed later
+    if (unplug && !QMainWindowLayout::needsPlatformDrag())
+        flags |= Qt::X11BypassWindowManagerHint;
+#else
+    Q_UNUSED(unplug);
+#endif
+
+    q->setWindowFlags(flags);
+}
+
+//  from src/widgets/widgets/qtoolbararealayout.cpp, line 784, as _ZN18QToolBarAreaLayout10addToolBarEN9QInternal12DockPositionEP8QToolBar
+inline QLayoutItem *QToolBarAreaLayout::addToolBar(QInternal::DockPosition pos, QToolBar *toolBar)
+{
+    return docks[pos].insertToolBar(nullptr, toolBar);
+}
+
+//  from src/widgets/widgets/qtoolbararealayout.cpp, line 813, as _ZN18QToolBarAreaLayout10insertItemEN9QInternal12DockPositionEP11QLayoutItem
+inline void QToolBarAreaLayout::insertItem(QInternal::DockPosition pos, QLayoutItem *item)
+{
+    if (docks[pos].lines.isEmpty())
+        docks[pos].lines.append(QToolBarAreaLayoutLine(docks[pos].o));
+    docks[pos].lines.last().toolBarItems.append(item);
+}
+
+//  from src/widgets/widgets/qtoolbararealayout.cpp, line 260, as _ZN22QToolBarAreaLayoutInfo13insertToolBarEP8QToolBarS1_
+inline QLayoutItem *QToolBarAreaLayoutInfo::insertToolBar(QToolBar *before, QToolBar *toolBar)
+{
+    toolBar->setOrientation(o);
+    QLayoutItem *item = new QWidgetItemV2(toolBar);
+    insertItem(before, item);
+    return item;
+}
+
+//  from src/widgets/widgets/qtoolbararealayout.cpp, line 268, as _ZN22QToolBarAreaLayoutInfo10insertItemEP8QToolBarP11QLayoutItem
+inline void QToolBarAreaLayoutInfo::insertItem(QToolBar *before, QLayoutItem *item)
+{
+    if (before == nullptr) {
+        if (lines.isEmpty())
+            lines.append(QToolBarAreaLayoutLine(o));
+        lines.last().toolBarItems.append(item);
+        return;
+    }
+
+    for (int j = 0; j < lines.size(); ++j) {
+        QToolBarAreaLayoutLine &line = lines[j];
+
+        for (int k = 0; k < line.toolBarItems.size(); ++k) {
+            if (line.toolBarItems.at(k).widgetItem->widget() == before) {
+                line.toolBarItems.insert(k, item);
+                return;
+            }
+        }
+    }
+}
+
+//  from src/widgets/widgets/qdockarealayout.cpp, line 80, as _ZN19QDockAreaLayoutItemC1ERKS_
+inline QDockAreaLayoutItem::QDockAreaLayoutItem(const QDockAreaLayoutItem &other)
+    : widgetItem(other.widgetItem), subinfo(nullptr), placeHolderItem(nullptr), pos(other.pos),
+        size(other.size), flags(other.flags)
+{
+    if (other.subinfo != nullptr)
+        subinfo = new QDockAreaLayoutInfo(*other.subinfo);
+    else if (other.placeHolderItem != nullptr)
+        placeHolderItem = new QPlaceHolderItem(*other.placeHolderItem);
+}
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 1541, as _ZN17QMainWindowLayout15addToolBarBreakEN2Qt11ToolBarAreaE
+#if QT_CONFIG(toolbar)
+inline void QMainWindowLayout::addToolBarBreak(Qt::ToolBarArea area)
+{
+    area = validateToolBarArea(area);
+
+    layoutState.toolBarAreaLayout.addToolBarBreak(toDockPos(area));
+    if (savedState.isValid())
+        savedState.toolBarAreaLayout.addToolBarBreak(toDockPos(area));
+
+    invalidate();
+}
+#endif  // QT_CONFIG(toolbar)
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 1599, as _ZN17QMainWindowLayout10addToolBarEN2Qt11ToolBarAreaEP8QToolBarb
+#if QT_CONFIG(toolbar)
+inline void QMainWindowLayout::addToolBar(Qt::ToolBarArea area,
+                                   QToolBar *toolbar,
+                                   bool)
+{
+    area = validateToolBarArea(area);
+    // let's add the toolbar to the layout
+    addChildWidget(toolbar);
+    QLayoutItem *item = layoutState.toolBarAreaLayout.addToolBar(toDockPos(area), toolbar);
+    if (savedState.isValid() && item) {
+        // copy the toolbar also in the saved state
+        savedState.toolBarAreaLayout.insertItem(toDockPos(area), item);
+    }
+    invalidate();
+
+    // this ensures that the toolbar has the right window flags (not floating any more)
+    toolbar->d_func()->updateWindowFlags(false /*floating*/);
+}
+#endif  // QT_CONFIG(toolbar)
+
+//  from src/widgets/widgets/qmainwindowlayout.cpp, line 2059, as _ZN17QMainWindowLayout8keepSizeEP11QDockWidget
+#if QT_CONFIG(dockwidget)
+inline void QMainWindowLayout::keepSize(QDockWidget *w)
+{
+    layoutState.dockAreaLayout.keepSize(w);
+}
+#endif  // QT_CONFIG(dockwidget)
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QMainWindowLayout may call these functions of it.
@@ -3063,6 +3488,49 @@ public:
     }
     return QLayoutItem::spacerItem();
   }
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QMainWindowLayout::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QMainWindowLayout::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QMainWindowLayout::metaObject() const
@@ -3532,6 +4000,13 @@ bool ritual_take_QMainWindowLayout(
     const char *key,
     void *call) {
   return static_cast<CuteQMainWindowLayout *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QMainWindowLayout, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QMainWindowLayout() {
+  return &QMainWindowLayout::staticMetaObject;
 }
 
 //  void QMainWindowLayout::addItem(QLayoutItem *item)

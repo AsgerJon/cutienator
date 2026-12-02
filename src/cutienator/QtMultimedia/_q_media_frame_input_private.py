@@ -61,7 +61,7 @@ class QMediaFrameInputPrivate(QObjectPrivate):
   ------------------
 
   4 of the 11 functions Qt declares: 3 a template; 1 the class is abstract,
-  so C++ cannot make one, and the C++ class of ours does not fill in every
+  so C++ cannot make one, and the Cute++ class does not fill in every
   function it leaves open.
 
   What to expect
@@ -311,14 +311,14 @@ class QMediaFrameInputPrivate(QObjectPrivate):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QMediaFrameInputPrivate::QMediaFrameInputPrivate()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    abstract, so C++ cannot make one, and the Cute++ class does not fill in
+    every function it leaves open.
     """
     raise NotImplementedError(
         "'QMediaFrameInputPrivate.__init__' has no cute function yet. Qt's "
         "'QMediaFrameInputPrivate::QMediaFrameInputPrivate()': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+        "abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

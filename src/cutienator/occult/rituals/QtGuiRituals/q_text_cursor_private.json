@@ -91,6 +91,15 @@
     "ritual_get_18QTextCursorPrivate7changed": ["unsigned int", "address"],
     "ritual_set_18QTextCursorPrivate7changed": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_qset_make_QTextCursorPrivate_ptr": ["address"],
+    "ritual_qset_add_QTextCursorPrivate_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QTextCursorPrivate_ptr": ["long long", "address"],
+    "ritual_qset_at_QTextCursorPrivate_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QTextCursorPrivate_ptr": ["nothing", "address"]
   }
 }

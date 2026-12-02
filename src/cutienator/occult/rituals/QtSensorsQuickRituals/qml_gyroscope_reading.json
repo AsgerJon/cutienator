@@ -39,6 +39,7 @@
     "ritual_take_QmlGyroscopeReading": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QmlGyroscopeReading": ["address"],
     "ritual_own_ZNK19QmlGyroscopeReading7readingEv": ["address", "address"],
     "ritual_own_ZN19QmlGyroscopeReading13readingUpdateEv": [
       "nothing", "address"

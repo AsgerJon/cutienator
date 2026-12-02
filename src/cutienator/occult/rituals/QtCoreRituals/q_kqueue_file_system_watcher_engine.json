@@ -36,9 +36,16 @@
     "ritual_take_QKqueueFileSystemWatcherEngine": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QKqueueFileSystemWatcherEngine": ["address"],
     "ritual_get_30QKqueueFileSystemWatcherEngine4kqfd": ["int", "address"],
     "ritual_set_30QKqueueFileSystemWatcherEngine4kqfd": [
       "nothing", "address", "int"
+    ],
+    "ritual_own_ZN30QKqueueFileSystemWatcherEngine8addPathsERK5QListI7QStringEPS2_S5_": [
+      "address", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN30QKqueueFileSystemWatcherEngine11removePathsERK5QListI7QStringEPS2_S5_": [
+      "address", "address", "address", "address", "address"
     ]
   }
 }

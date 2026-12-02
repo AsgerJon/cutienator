@@ -78,6 +78,58 @@ inline void QPanGestureRecognizer::reset(QGesture *state)
     QGestureRecognizer::reset(state);
 }
 #endif  // !defined(QT_NO_GESTURES)
+
+//  from src/widgets/kernel/qstandardgestures.cpp, line 52, as _ZN21QPanGestureRecognizer9recognizeEP8QGestureP7QObjectP6QEvent
+#if !defined(QT_NO_GESTURES)
+inline QGestureRecognizer::Result QPanGestureRecognizer::recognize(QGesture *state,
+                                                            QObject *,
+                                                            QEvent *event)
+{
+    QPanGesture *q = static_cast<QPanGesture *>(state);
+    QPanGesturePrivate *d = q->d_func();
+
+    QGestureRecognizer::Result result = QGestureRecognizer::Ignore;
+    switch (event->type()) {
+    case QEvent::TouchBegin: {
+        result = QGestureRecognizer::MayBeGesture;
+        d->lastOffset = d->offset = QPointF();
+        d->pointCount = m_pointCount;
+        break;
+    }
+    case QEvent::TouchEnd: {
+        if (q->state() != Qt::NoGesture) {
+            const QTouchEvent *ev = static_cast<const QTouchEvent *>(event);
+            if (ev->points().size() == d->pointCount) {
+                d->lastOffset = d->offset;
+                d->offset = panOffset(ev->points(), d->pointCount);
+            }
+            result = QGestureRecognizer::FinishGesture;
+        } else {
+            result = QGestureRecognizer::CancelGesture;
+        }
+        break;
+    }
+    case QEvent::TouchUpdate: {
+        const QTouchEvent *ev = static_cast<const QTouchEvent *>(event);
+        if (ev->points().size() >= d->pointCount) {
+            d->lastOffset = d->offset;
+            d->offset = panOffset(ev->points(), d->pointCount);
+            if (d->offset.x() > 10  || d->offset.y() > 10 ||
+                d->offset.x() < -10 || d->offset.y() < -10) {
+                q->setHotSpot(ev->points().first().globalPressPosition());
+                result = QGestureRecognizer::TriggerGesture;
+            } else {
+                result = QGestureRecognizer::MayBeGesture;
+            }
+        }
+        break;
+    }
+    default:
+        break;
+    }
+    return result;
+}
+#endif  // !defined(QT_NO_GESTURES)
 //  -----------------------------------------------------------------------
 
 //  QGesture *QPanGestureRecognizer::create(QObject *target)

@@ -33,11 +33,8 @@
 //  of each file it comes from, as its own SPDX line has it:
 //    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
 //      GPL-3.0-only
-//  Taken by hand on 2026-11-30: the whole of ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitemscrollviewcorner.cpp,
-//  as Qt wrote it, its includes of its own folder made the part's
-//  private ones and moc's code (Qt 6.12.0) put where it includes it.
-//  Nothing is made inline: this is the one definition of each function
-//  in the target file, which the other ritual files of the part call.
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
 #include <QtQuickNativeStyle/private/qquickstyleitemscrollviewcorner_p.h>
 
 #include <QtGui/qpainter.h>
@@ -216,6 +213,19 @@ int QQuickStyleItemScrollViewCorner::qt_metacall(QMetaObject::Call _c, int _id, 
     return _id;
 }
 QT_WARNING_POP
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitemscrollviewcorner.cpp, line 80, as _ZNK31QQuickStyleItemScrollViewCorner15initStyleOptionERN4QQC218QStyleOptionSliderE
+inline void QQuickStyleItemScrollViewCorner::initStyleOption(QStyleOptionSlider &styleOption) const
+{
+    initStyleOptionBase(styleOption);
+
+    styleOption.subControls = QStyle::SC_ScrollBarGroove;
+    styleOption.activeSubControls = QStyle::SC_None;
+    styleOption.pageStep = 1000;
+    styleOption.minimum = 0;
+    styleOption.maximum = 1;
+    styleOption.sliderValue = 0;
+}
 //  -----------------------------------------------------------------------
 #endif  // defined(Q_OS_MACOS)
 

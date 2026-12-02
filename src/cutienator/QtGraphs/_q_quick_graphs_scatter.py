@@ -119,9 +119,6 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   - Qt's 'QQmlListProperty<QScatter3DSeries>
     QQuickGraphsScatter::seriesList()': gives a type Python has no way to
     take yet.
-  - Qt's 'void QQuickGraphsScatter::removeDataItems(QList<QQuick3DModel *>
-    &items, qsizetype count)': names 'QList<QQuick3DModel *>', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -1701,8 +1698,8 @@ class QQuickGraphsScatter(QQuickGraphsItem):
       'selectedSeriesChanged',
   )
 
-  #  A C++ QQuickGraphsScatter Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickGraphsScatter Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickGraphsScatter'
 
@@ -3827,6 +3824,44 @@ class QQuickGraphsScatter(QQuickGraphsItem):
         'EN10QtGraphs3D16OptimizationHintE',
         self._addressOf(graphModel), optimizationHint.value,
     )
+
+  @overload(QList[QQuick3DModel], int)
+  def removeDataItems(
+      self,
+      items: QList[QQuick3DModel],
+      count: int,
+  ) -> QList[QQuick3DModel]:
+    """
+    Calls Qt's 'void QQuickGraphsScatter::removeDataItems(QList<QQuick3DModel
+    *> &items, qsizetype count)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickgraphsscatter.html#removeDataItems
+
+    Parameters
+    ----------
+
+    items : QList[QQuick3DModel]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    count : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QList[QQuick3DModel]
+      What Qt left in 'items', in that order.
+    """
+    #  void QQuickGraphsScatter::removeDataItems(QList<QQuick3DModel *>
+    #      &items, qsizetype count)
+    self.uglySide.call(
+        'ritual_ZN19QQuickGraphsScatter15removeDataItemsER5QListIP13QQuick3'
+        'DModelEx',
+        self._valueOf(items), count,
+    )
+    return items
 
   @overload(str, QAbstract3DSeries)
   @overload(str, NoneType)

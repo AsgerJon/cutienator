@@ -16,6 +16,7 @@
       "text", "chars", "chars", "int"
     ],
     "ritual_ZN14QLottieLiteralC1EP7QObject": ["address", "address"],
-    "ritual_take_QLottieLiteral": ["bool", "address", "chars", "address"]
+    "ritual_take_QLottieLiteral": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QLottieLiteral": ["address"]
   }
 }

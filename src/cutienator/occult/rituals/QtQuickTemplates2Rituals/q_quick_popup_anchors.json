@@ -39,6 +39,7 @@
     "ritual_take_QQuickPopupAnchors": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickPopupAnchors": ["address"],
     "ritual_own_ZN18QQuickPopupAnchors13itemDestroyedEP10QQuickItem": [
       "nothing", "address", "address"
     ]

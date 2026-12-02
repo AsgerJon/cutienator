@@ -30,6 +30,14 @@ inline qreal QQC2::QWindowsStylePrivate::appDevicePixelRatio()
     return qApp->devicePixelRatio();
 }
 #endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/qstyle/windows/qquickwindowsstyle.cpp, line 140, as _ZN4QQC220QWindowsStylePrivate19appDevicePixelRatioEv
+namespace QQC2 {
+inline qreal QWindowsStylePrivate::appDevicePixelRatio()
+{
+    return qApp->devicePixelRatio();
+}
+}  // namespace QQC2
 //  -----------------------------------------------------------------------
 
 //  QWindowsStyle *QQC2::QWindowsStylePrivate::q_func()

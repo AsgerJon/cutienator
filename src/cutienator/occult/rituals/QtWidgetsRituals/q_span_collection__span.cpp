@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/6.12.0/QtWidgets/private/qtableview_p.h, Qt 6.12.0. Changes
 //  made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(tableview)
@@ -162,6 +164,54 @@ void ritual_set_15QSpanCollection4Span15will_be_deleted(
     QSpanCollection::Span *self,
     bool value) {
   self->will_be_deleted = value;
+}
+
+#endif  // QT_CONFIG(tableview)
+#endif  // QT_CONFIG(tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(tableview)
+#if QT_CONFIG(tableview)
+
+//  QSet<QSpanCollection::Span *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QSpanCollection::Span *> *ritual_qset_make_QSpanCollection__Span_ptr() {
+  return new QSet<QSpanCollection::Span *>();
+}
+
+//  void QSet<QSpanCollection::Span *>::insert(const QSpanCollection::Span *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QSpanCollection__Span_ptr(
+    QSet<QSpanCollection::Span *> *self,
+    QSpanCollection::Span *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QSpanCollection::Span *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QSpanCollection__Span_ptr(
+    const QSet<QSpanCollection::Span *> *self) {
+  return self->size();
+}
+
+//  const QSpanCollection::Span * &QSet<QSpanCollection::Span
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QSpanCollection::Span *ritual_qset_at_QSpanCollection__Span_ptr(
+    const QSet<QSpanCollection::Span *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QSpanCollection::Span *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QSpanCollection__Span_ptr(
+    QSet<QSpanCollection::Span *> *self) {
+  delete self;
 }
 
 #endif  // QT_CONFIG(tableview)

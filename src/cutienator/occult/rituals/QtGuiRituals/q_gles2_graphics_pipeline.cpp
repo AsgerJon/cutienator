@@ -94,6 +94,69 @@ inline QGles2GraphicsPipeline::~QGles2GraphicsPipeline()
 {
     destroy();
 }
+
+//  from src/gui/rhi/qrhigles2.cpp, line 674, as local:qrhigles2.cpp:currentSurfaceForCurrentContext
+static inline QSurface *currentSurfaceForCurrentContext(QOpenGLContext *ctx)
+{
+    static const bool doNotTrustCurrentContext =
+        qEnvironmentVariableIntValue("QT_GL_BROKEN_CONTEXT_TRACKING") != 0;
+    if (doNotTrustCurrentContext)
+        return nullptr; // -> makeCurrent all the time -> may have perf. implications
+
+    if (QOpenGLContext::currentContext() != ctx)
+        return nullptr;
+
+    QSurface *currentSurface = ctx->surface();
+    if (!currentSurface)
+        return nullptr;
+
+    if (currentSurface->surfaceClass() == QSurface::Window && !currentSurface->surfaceHandle())
+        return nullptr;
+
+    return currentSurface;
+}
+
+//  from src/gui/rhi/qrhigles2.cpp, line 5388, as local:qrhigles2.cpp:toGlShaderType
+static inline GLenum toGlShaderType(QRhiShaderStage::Type type)
+{
+    switch (type) {
+    case QRhiShaderStage::Vertex:
+        return GL_VERTEX_SHADER;
+    case QRhiShaderStage::TessellationControl:
+        return GL_TESS_CONTROL_SHADER;
+    case QRhiShaderStage::TessellationEvaluation:
+        return GL_TESS_EVALUATION_SHADER;
+    case QRhiShaderStage::Geometry:
+        return GL_GEOMETRY_SHADER;
+    case QRhiShaderStage::Fragment:
+        return GL_FRAGMENT_SHADER;
+    case QRhiShaderStage::Compute:
+        return GL_COMPUTE_SHADER;
+    default:
+        Q_UNREACHABLE_RETURN(GL_VERTEX_SHADER);
+    }
+}
+
+//  from src/gui/rhi/qrhigles2.cpp, line 5728, as local:qrhigles2.cpp:toShaderStage
+static inline QShader::Stage toShaderStage(QRhiShaderStage::Type type)
+{
+    switch (type) {
+    case QRhiShaderStage::Vertex:
+        return QShader::VertexStage;
+    case QRhiShaderStage::TessellationControl:
+        return QShader::TessellationControlStage;
+    case QRhiShaderStage::TessellationEvaluation:
+        return QShader::TessellationEvaluationStage;
+    case QRhiShaderStage::Geometry:
+        return QShader::GeometryStage;
+    case QRhiShaderStage::Fragment:
+        return QShader::FragmentStage;
+    case QRhiShaderStage::Compute:
+        return QShader::ComputeStage;
+    default:
+        Q_UNREACHABLE_RETURN(QShader::VertexStage);
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  A QGles2GraphicsPipeline that Python can take functions over in. Every QGles2GraphicsPipeline

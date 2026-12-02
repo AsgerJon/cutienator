@@ -31,6 +31,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QSingleShotTimer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSingleShotTimer": ["address"],
     "ritual_own_ZN16QSingleShotTimer10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ]

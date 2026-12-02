@@ -17,6 +17,9 @@
     "ritual_ZNK11QSvgFeMerge19requiresSourceAlphaEv": ["bool", "address"],
     "ritual_take_QSvgFeMerge": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK11QSvgFeMerge4typeEv": ["int", "address"],
-    "ritual_own_ZNK11QSvgFeMerge19requiresSourceAlphaEv": ["bool", "address"]
+    "ritual_own_ZNK11QSvgFeMerge19requiresSourceAlphaEv": ["bool", "address"],
+    "ritual_own_ZNK11QSvgFeMerge5applyERK4QMapI7QString6QImageEP8QPainterRK6QRectFSA_N5QtSvg9UnitTypesESC_": [
+      "address", "address", "address", "address", "address", "address", "unsigned int", "unsigned int"
+    ]
   }
 }

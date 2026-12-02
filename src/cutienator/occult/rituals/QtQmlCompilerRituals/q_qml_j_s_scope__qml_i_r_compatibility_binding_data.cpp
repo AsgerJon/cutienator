@@ -57,3 +57,46 @@ void ritual_set_11QQmlJSScope29QmlIRCompatibilityBindingData20sourceLocationOffs
     quint32 value) {
   self->sourceLocationOffset = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQmlJSScope::QmlIRCompatibilityBindingData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSScope::QmlIRCompatibilityBindingData> *ritual_list_make_QQmlJSScope__QmlIRCompatibilityBindingData() {
+  return new QList<QQmlJSScope::QmlIRCompatibilityBindingData>();
+}
+
+//  void QList<QQmlJSScope::QmlIRCompatibilityBindingData>::append(const
+//      QQmlJSScope::QmlIRCompatibilityBindingData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlJSScope__QmlIRCompatibilityBindingData(
+    QList<QQmlJSScope::QmlIRCompatibilityBindingData> *self,
+    const QQmlJSScope::QmlIRCompatibilityBindingData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlJSScope::QmlIRCompatibilityBindingData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlJSScope__QmlIRCompatibilityBindingData(
+    const QList<QQmlJSScope::QmlIRCompatibilityBindingData> *self) {
+  return self->size();
+}
+
+//  const QQmlJSScope::QmlIRCompatibilityBindingData
+//      &QList<QQmlJSScope::QmlIRCompatibilityBindingData>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQmlJSScope::QmlIRCompatibilityBindingData *ritual_list_at_QQmlJSScope__QmlIRCompatibilityBindingData(
+    const QList<QQmlJSScope::QmlIRCompatibilityBindingData> *self,
+    long long index) {
+  return new QQmlJSScope::QmlIRCompatibilityBindingData(self->at(index));
+}
+
+//  QList<QQmlJSScope::QmlIRCompatibilityBindingData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlJSScope__QmlIRCompatibilityBindingData(
+    QList<QQmlJSScope::QmlIRCompatibilityBindingData> *self) {
+  delete self;
+}

@@ -18,7 +18,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -54,10 +54,11 @@ class QGeoTileFetcher(QObject):
   -----------
 
   Every function of Qt's QGeoTileFetcher that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'd_func',
-  'requestNextTile', 'finished', 'tileFinished', 'tileError', 'timerEvent',
-  'initialized', 'fetchingEnabled', 'getTileImage', 'handleReply'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  can call so far, 14 names in all: 'metaObject', 'tr', 'd_func',
+  'updateTileRequests', 'cancelTileRequests', 'requestNextTile', 'finished',
+  'tileFinished', 'tileError', 'timerEvent', 'initialized',
+  'fetchingEnabled', 'getTileImage', 'handleReply'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,11 +72,6 @@ class QGeoTileFetcher(QObject):
     takes.
   - Qt's 'QGeoTileFetcher::~QGeoTileFetcher()': the destructor: Python never
     removes a C++ QGeoTileFetcher.
-  - Qt's 'void QGeoTileFetcher::updateTileRequests(const QSet<QGeoTileSpec>
-    &tilesAdded, const QSet<QGeoTileSpec> &tilesRemoved)': names
-    'QSet<QGeoTileSpec>', which has no cute class yet.
-  - Qt's 'void QGeoTileFetcher::cancelTileRequests(const QSet<QGeoTileSpec>
-    &tiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -98,8 +94,8 @@ class QGeoTileFetcher(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QGeoTileFetcher that has no cute function yet,
-    'cacheHint', 'cancelTileRequests', 'updateTileRequests', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'cacheHint', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,8 +162,8 @@ class QGeoTileFetcher(QObject):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QGeoMappingManagerEngine',)
 
-  #  A C++ QGeoTileFetcher Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QGeoTileFetcher Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGeoTileFetcher'
 
@@ -371,6 +367,65 @@ class QGeoTileFetcher(QObject):
     from . import QGeoTileFetcherPrivate
     return QGeoTileFetcherPrivate._cuteAt(address)
 
+  @overload(QSet[QGeoTileSpec], QSet[QGeoTileSpec])
+  def updateTileRequests(
+      self,
+      tilesAdded: QSet[QGeoTileSpec],
+      tilesRemoved: QSet[QGeoTileSpec],
+  ) -> None:
+    """
+    Calls Qt's 'void QGeoTileFetcher::updateTileRequests(const
+    QSet<QGeoTileSpec> &tilesAdded, const QSet<QGeoTileSpec> &tilesRemoved)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotilefetcher.html#updateTileRequests
+
+    Parameters
+    ----------
+
+    tilesAdded : QSet[QGeoTileSpec]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+
+    tilesRemoved : QSet[QGeoTileSpec]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QGeoTileFetcher::updateTileRequests(const QSet<QGeoTileSpec>
+    #      &tilesAdded, const QSet<QGeoTileSpec> &tilesRemoved)
+    self.uglySide.call(
+        'ritual_ZN15QGeoTileFetcher18updateTileRequestsERK4QSetI12QGeoTileS'
+        'pecES4_',
+        self._valueOf(tilesAdded), self._valueOf(tilesRemoved),
+    )
+
+  @overload(QSet[QGeoTileSpec])
+  def cancelTileRequests(self, tiles: QSet[QGeoTileSpec]) -> None:
+    """
+    Calls Qt's 'void QGeoTileFetcher::cancelTileRequests(const
+    QSet<QGeoTileSpec> &tiles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotilefetcher.html#cancelTileRequests
+
+    Parameters
+    ----------
+
+    tiles : QSet[QGeoTileSpec]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QGeoTileFetcher::cancelTileRequests(const QSet<QGeoTileSpec>
+    #      &tiles)
+    self.uglySide.call(
+        'ritual_ZN15QGeoTileFetcher18cancelTileRequestsERK4QSetI12QGeoTileS'
+        'pecE',
+        self._valueOf(tiles),
+    )
+
   def requestNextTile(self) -> None:
     """
     Calls Qt's 'void QGeoTileFetcher::requestNextTile()'.
@@ -553,29 +608,3 @@ class QGeoTileFetcher(QObject):
         "invokable function giving back nothing, of a class built on "
         "QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def cancelTileRequests(*__, **_) -> Never:
-    """
-    Qt's 'void QGeoTileFetcher::cancelTileRequests(const QSet<QGeoTileSpec>
-    &tiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGeoTileFetcher.cancelTileRequests' has no cute function yet. "
-        "Qt's 'void QGeoTileFetcher::cancelTileRequests(const "
-        "QSet<QGeoTileSpec> &tiles)': names 'QSet<QGeoTileSpec>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def updateTileRequests(*__, **_) -> Never:
-    """
-    Qt's 'void QGeoTileFetcher::updateTileRequests(const QSet<QGeoTileSpec>
-    &tilesAdded, const QSet<QGeoTileSpec> &tilesRemoved)': names
-    'QSet<QGeoTileSpec>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGeoTileFetcher.updateTileRequests' has no cute function yet. "
-        "Qt's 'void QGeoTileFetcher::updateTileRequests(const "
-        "QSet<QGeoTileSpec> &tilesAdded, const QSet<QGeoTileSpec> "
-        "&tilesRemoved)': names 'QSet<QGeoTileSpec>', which has no cute "
-        "class yet.")

@@ -31,6 +31,7 @@
     ],
     "ritual_ZN15Q3DThemePrivate10needRenderEv": ["nothing", "address"],
     "ritual_take_Q3DThemePrivate": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Q3DThemePrivate": ["address"],
     "ritual_get_15Q3DThemePrivate9m_themeId": ["int", "address"],
     "ritual_set_15Q3DThemePrivate9m_themeId": ["nothing", "address", "int"],
     "ritual_get_15Q3DThemePrivate11m_dirtyBits": ["address", "address"],

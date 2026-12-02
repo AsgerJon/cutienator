@@ -72,6 +72,7 @@
     ],
     "ritual_ZN13QCoapProtocol6d_funcEv": ["address", "address"],
     "ritual_ZNK13QCoapProtocol6d_funcEv": ["address", "address"],
-    "ritual_take_QCoapProtocol": ["bool", "address", "chars", "address"]
+    "ritual_take_QCoapProtocol": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCoapProtocol": ["address"]
   }
 }

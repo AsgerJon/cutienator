@@ -28,6 +28,7 @@
     "ritual_take_QQuickImageResponse": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickImageResponse": ["address"],
     "ritual_own_ZNK19QQuickImageResponse11errorStringEv": [
       "text", "address"
     ],

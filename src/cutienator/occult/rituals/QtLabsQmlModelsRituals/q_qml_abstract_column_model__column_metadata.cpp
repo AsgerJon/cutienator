@@ -18,3 +18,50 @@ QQmlAbstractColumnModel::ColumnMetadata *ritual_ZN23QQmlAbstractColumnModel14Col
 }
 
 #endif  // QT_CONFIG(qml_table_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_table_model)
+
+//  QList<QQmlAbstractColumnModel::ColumnMetadata>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlAbstractColumnModel::ColumnMetadata> *ritual_list_make_QQmlAbstractColumnModel__ColumnMetadata() {
+  return new QList<QQmlAbstractColumnModel::ColumnMetadata>();
+}
+
+//  void QList<QQmlAbstractColumnModel::ColumnMetadata>::append(const
+//      QQmlAbstractColumnModel::ColumnMetadata &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlAbstractColumnModel__ColumnMetadata(
+    QList<QQmlAbstractColumnModel::ColumnMetadata> *self,
+    const QQmlAbstractColumnModel::ColumnMetadata *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlAbstractColumnModel::ColumnMetadata>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlAbstractColumnModel__ColumnMetadata(
+    const QList<QQmlAbstractColumnModel::ColumnMetadata> *self) {
+  return self->size();
+}
+
+//  const QQmlAbstractColumnModel::ColumnMetadata
+//      &QList<QQmlAbstractColumnModel::ColumnMetadata>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQmlAbstractColumnModel::ColumnMetadata *ritual_list_at_QQmlAbstractColumnModel__ColumnMetadata(
+    const QList<QQmlAbstractColumnModel::ColumnMetadata> *self,
+    long long index) {
+  return new QQmlAbstractColumnModel::ColumnMetadata(self->at(index));
+}
+
+//  QList<QQmlAbstractColumnModel::ColumnMetadata>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlAbstractColumnModel__ColumnMetadata(
+    QList<QQmlAbstractColumnModel::ColumnMetadata> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qml_table_model)

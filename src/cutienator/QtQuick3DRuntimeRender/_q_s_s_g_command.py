@@ -17,9 +17,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import CommandType
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -46,17 +49,15 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGCommand that has a ritual and that Python can
   call so far, 3 names in all: 'typeAsString', 'debugString', 'addDebug'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QSSGCommand that Python can read are attributes, 1 in all: 'm_type';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGCommand::QSSGCommand(CommandType inType)': names the enum
-    'CommandType', whose class cannot be named here.
   - Qt's 'QSSGCommand::~QSSGCommand()': the destructor: Python removes its
     C++ QSSGCommand by it, and has no other use for it.
-  - Qt's 'reads the data member CommandType QSSGCommand::m_type': gives the
-    enum 'CommandType', whose class cannot be named here.
 
   What to expect
   --------------
@@ -84,6 +85,12 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSSGCommand'
 
+  #  What C++ makes a QSSGCommand of, unasked, where a QSSGCommand is taken:
+  #  the one argument of each constructor Qt does not declare 'explicit'. A
+  #  call given one of these where a QSSGCommand is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('CommandType',)
+
   #  Qt's '~QSSGCommand()'. Naming it makes this a value class: Python owns
   #  every C++ QSSGCommand behind a cute one, and removes it by this ritual.
   __delete_ritual__ = 'ritual_ZN11QSSGCommandD1Ev'
@@ -93,12 +100,26 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGCommand, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_type = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> CommandType:
+    """
+    Reads Qt's data member 'CommandType QSSGCommand::m_type'.
+    """
+    #  reads the data member CommandType QSSGCommand::m_type
+    return CommandType(self.uglySide.call('ritual_get_11QSSGCommand6m_type'))
 
   def typeAsString(self) -> Optional[str]:
     """
@@ -135,6 +156,17 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_type.SET
+  def _setM_type(self, value: CommandType) -> None:
+    """
+    Writes Qt's data member 'CommandType QSSGCommand::m_type'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, CommandType):
+      raise TypeException('m_type', value, CommandType)
+    #  writes the data member CommandType QSSGCommand::m_type
+    self.uglySide.call('ritual_set_11QSSGCommand6m_type', value.value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,6 +189,25 @@ class QSSGCommand(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(CommandType)
+  def __init__(self, inType: CommandType) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGCommand::QSSGCommand(CommandType
+    inType)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgcommand.html#QSSGCommand
+
+    Parameters
+    ----------
+
+    inType : CommandType
+      Passed on as its number.
+    """
+    #  QSSGCommand::QSSGCommand(CommandType inType)
+    self._noteCreation(QSSGCommand, lambda: Rituals.call(
+        'ritual_ZN11QSSGCommandC1E11CommandType', inType.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QSSGCommand) -> None:

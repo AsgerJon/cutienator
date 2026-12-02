@@ -143,6 +143,7 @@
     "ritual_take_QNetworkAccessBackend": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QNetworkAccessBackend": ["address"],
     "ritual_own_ZN21QNetworkAccessBackend5startEv": ["bool", "address"],
     "ritual_own_ZN21QNetworkAccessBackend19setSslConfigurationERK17QSslConfiguration": [
       "nothing", "address", "address"
@@ -162,6 +163,9 @@
     "ritual_own_ZN21QNetworkAccessBackend4readEPcx": [
       "long long", "address", "address", "long long"
     ],
-    "ritual_own_ZN21QNetworkAccessBackend10wantToReadEv": ["bool", "address"]
+    "ritual_own_ZN21QNetworkAccessBackend10wantToReadEv": ["bool", "address"],
+    "ritual_own_ZN21QNetworkAccessBackend15ignoreSslErrorsERK5QListI9QSslErrorE": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -79,6 +79,7 @@
       "nothing", "address", "int", "unsigned int"
     ],
     "ritual_take_QDBusPlatformMenu": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDBusPlatformMenu": ["address"],
     "ritual_own_ZN17QDBusPlatformMenu25syncSeparatorsCollapsibleEb": [
       "nothing", "address", "bool"
     ],

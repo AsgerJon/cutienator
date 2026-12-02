@@ -21,6 +21,7 @@
       "nothing", "address"
     ],
     "ritual_take_QQuickColumn": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickColumn": ["address"],
     "ritual_own_ZN12QQuickColumn13doPositioningEP6QSizeF": [
       "nothing", "address", "address"
     ],

@@ -139,6 +139,30 @@ inline void QWaylandBufferMaterialShader::setupExternalOESShader(const QString &
 #endif
 }
 #endif  // QT_CONFIG(opengl)
+
+//  from ../qtwayland/src/compositor/compositor_api/qwaylandquickitem.cpp, line 207, as _ZN28QWaylandBufferMaterialShader17updateUniformDataERN17QSGMaterialShader11RenderStateEP11QSGMaterialS4_
+#if QT_CONFIG(opengl)
+inline bool QWaylandBufferMaterialShader::updateUniformData(RenderState &state, QSGMaterial *, QSGMaterial *)
+{
+    bool changed = false;
+    QByteArray *buf = state.uniformData();
+    Q_ASSERT(buf->size() >= 68);
+
+    if (state.isMatrixDirty()) {
+        const QMatrix4x4 m = state.combinedMatrix();
+        memcpy(buf->data(), m.constData(), 64);
+        changed = true;
+    }
+
+    if (state.isOpacityDirty()) {
+        const float opacity = state.opacity();
+        memcpy(buf->data() + 64, &opacity, 4);
+        changed = true;
+    }
+
+    return changed;
+}
+#endif  // QT_CONFIG(opengl)
 //  -----------------------------------------------------------------------
 
 #if QT_CONFIG(opengl)

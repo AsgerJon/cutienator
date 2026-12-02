@@ -32,6 +32,7 @@
     "ritual_ZN11QTranslator6d_funcEv": ["address", "address"],
     "ritual_ZNK11QTranslator6d_funcEv": ["address", "address"],
     "ritual_take_QTranslator": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTranslator": ["address"],
     "ritual_own_ZNK11QTranslator7isEmptyEv": ["bool", "address"],
     "ritual_list_make_QTranslator_ptr": ["address"],
     "ritual_list_add_QTranslator_ptr": ["nothing", "address", "address"],

@@ -101,3 +101,50 @@ void ritual_set_19QQuickGraphsScatter18InsertRemoveRecord8m_series(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  QList<QQuickGraphsScatter::InsertRemoveRecord>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickGraphsScatter::InsertRemoveRecord> *ritual_list_make_QQuickGraphsScatter__InsertRemoveRecord() {
+  return new QList<QQuickGraphsScatter::InsertRemoveRecord>();
+}
+
+//  void QList<QQuickGraphsScatter::InsertRemoveRecord>::append(const
+//      QQuickGraphsScatter::InsertRemoveRecord &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickGraphsScatter__InsertRemoveRecord(
+    QList<QQuickGraphsScatter::InsertRemoveRecord> *self,
+    const QQuickGraphsScatter::InsertRemoveRecord *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickGraphsScatter::InsertRemoveRecord>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickGraphsScatter__InsertRemoveRecord(
+    const QList<QQuickGraphsScatter::InsertRemoveRecord> *self) {
+  return self->size();
+}
+
+//  const QQuickGraphsScatter::InsertRemoveRecord
+//      &QList<QQuickGraphsScatter::InsertRemoveRecord>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQuickGraphsScatter::InsertRemoveRecord *ritual_list_at_QQuickGraphsScatter__InsertRemoveRecord(
+    const QList<QQuickGraphsScatter::InsertRemoveRecord> *self,
+    long long index) {
+  return new QQuickGraphsScatter::InsertRemoveRecord(self->at(index));
+}
+
+//  QList<QQuickGraphsScatter::InsertRemoveRecord>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickGraphsScatter__InsertRemoveRecord(
+    QList<QQuickGraphsScatter::InsertRemoveRecord> *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))

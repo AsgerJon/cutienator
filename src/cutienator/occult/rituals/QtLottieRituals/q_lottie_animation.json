@@ -105,6 +105,7 @@
     "ritual_ZN16QLottieAnimation9gotoFrameEi": ["nothing", "address", "int"],
     "ritual_ZN16QLottieAnimation5resetEv": ["nothing", "address"],
     "ritual_take_QLottieAnimation": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QLottieAnimation": ["address"],
     "ritual_own_ZN16QLottieAnimation5paintEP8QPainter": [
       "nothing", "address", "address"
     ],

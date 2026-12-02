@@ -19,16 +19,17 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import Qt, QList
-from . import QListView
+from . import QAbstractItemView, QListView
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QModelIndex, QPoint, QRect, QSize
   from ..QtGui import QDragLeaveEvent, QDragMoveEvent, QDropEvent, QPainter
   from . import QAbstractItemDelegate, QListViewItem, QListViewLayoutInfo
-  from . import QScrollBar, QStyleOptionViewItem, QWidget
+  from . import QListViewPrivate, QScrollBar, QStyleOptionViewItem, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -38,6 +39,7 @@ else:
   QDropEvent = WAIT['QDropEvent']
   QListViewItem = WAIT['QListViewItem']
   QListViewLayoutInfo = WAIT['QListViewLayoutInfo']
+  QListViewPrivate = WAIT['QListViewPrivate']
   QModelIndex = WAIT['QModelIndex']
   QPainter = WAIT['QPainter']
   QPoint = WAIT['QPoint']
@@ -59,47 +61,29 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCommonListViewBase that has a ritual and that
-  Python can call so far, 44 names in all: 'itemIndex',
+  Python can call so far, 48 names in all: 'itemIndex',
   'indexToListViewItem', 'doBatchedItemLayout', 'clear', 'setRowCount',
-  'intersectingSet', 'dataChanged', 'scrollContentsBy', 'mapToViewport',
+  'intersectingSet', 'dataChanged', 'horizontalScrollToValue',
+  'verticalScrollToValue', 'scrollContentsBy', 'mapToViewport',
   'horizontalOffset', 'verticalOffset', 'updateHorizontalScrollBar',
   'updateVerticalScrollBar', 'appendHiddenRow', 'removeHiddenRow',
   'setPositionForIndex', 'paintDragDrop', 'filterDragMoveEvent',
   'filterDragLeaveEvent', 'filterDropEvent', 'filterStartDrag', 'spacing',
   'isWrapping', 'gridSize', 'flow', 'movement', 'offset', 'pressedPosition',
   'uniformItemSizes', 'column', 'verticalScrollBar', 'horizontalScrollBar',
-  'modelIndex', 'rowCount', 'initViewItemOption', 'viewport', 'clipRect',
-  'cachedItemSize', 'viewItemRect', 'itemSize', 'delegate', 'isHidden',
-  'hiddenCount', 'isRightToLeft'. None can be made from Python: one comes out
-  of a function of another class that gives one back. The data members of
-  Qt's QCommonListViewBase that Python can read are attributes, 5 in all:
-  'dd', 'qq', 'contentsSize', 'batchStartRow', 'batchSavedDeltaSeg'; see the
-  section 'NAMESPACE'.
+  'verticalScrollMode', 'horizontalScrollMode', 'modelIndex', 'rowCount',
+  'initViewItemOption', 'viewport', 'clipRect', 'cachedItemSize',
+  'viewItemRect', 'itemSize', 'delegate', 'isHidden', 'hiddenCount',
+  'isRightToLeft'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QCommonListViewBase that Python can read are
+  attributes, 5 in all: 'dd', 'qq', 'contentsSize', 'batchStartRow',
+  'batchSavedDeltaSeg'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCommonListViewBase::~QCommonListViewBase()': the destructor:
     Python never removes a C++ QCommonListViewBase.
-  - Qt's 'int QCommonListViewBase::horizontalScrollToValue(int index,
-    QListView::ScrollHint hint, bool leftOf, bool rightOf, const QRect &area,
-    const QRect &rect) const': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'int QCommonListViewBase::verticalScrollToValue(int index,
-    QListView::ScrollHint hint, bool above, bool below, const QRect &area,
-    const QRect &rect) const': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'QListView::ScrollMode QCommonListViewBase::verticalScrollMode()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QListView::ScrollMode QCommonListViewBase::horizontalScrollMode()
-    const': gives a type Python has no way to take yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 50 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -112,10 +96,6 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QCommonListViewBase.
-  - Each name of Qt's QCommonListViewBase that has no cute function yet,
-    '__init__', 'horizontalScrollMode', 'horizontalScrollToValue',
-    'verticalScrollMode', 'verticalScrollToValue', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,31 +110,10 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCommonListViewBase'
 
-  #  A C++ QCommonListViewBase Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QCommonListViewBase Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QCommonListViewBase'
-
-  #  The functions Qt calls itself that QCommonListViewBase is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'intersectingSet': (
-          'QList<QModelIndex> QCommonListViewBase::intersectingSet(const '
-          'QRect &) const',
-      ),
-      'horizontalScrollToValue': (
-          'int QCommonListViewBase::horizontalScrollToValue(int, '
-          'QListView::ScrollHint, bool, bool, const QRect &, const QRect '
-          '&) const',
-      ),
-      'verticalScrollToValue': (
-          'int QCommonListViewBase::verticalScrollToValue(int, '
-          'QListView::ScrollHint, bool, bool, const QRect &, const QRect '
-          '&) const',
-      ),
-  }
 
   #  The functions Qt calls itself that QCommonListViewBase is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -196,12 +155,45 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
                ('int', 'number', ''),
            )),
       ),
+      'intersectingSet': (
+          ('_ZNK19QCommonListViewBase15intersectingSetERK5QRect',
+           ('address', 'list', 'QList|QtCore:QModelIndex'),
+           (
+               ('address', 'value', 'QtCore:QRect'),
+           )),
+      ),
       'dataChanged': (
           ('_ZN19QCommonListViewBase11dataChangedERK11QModelIndexS2_',
            ('nothing', 'nothing', ''),
            (
                ('address', 'value', 'QtCore:QModelIndex'),
                ('address', 'value', 'QtCore:QModelIndex'),
+           )),
+      ),
+      'horizontalScrollToValue': (
+          ('_ZNK19QCommonListViewBase23horizontalScrollToValueEiN17QAbstrac'
+           'tItemView10ScrollHintEbbRK5QRectS4_',
+           ('int', 'number', ''),
+           (
+               ('int', 'number', ''),
+               ('int', 'enum', 'QtWidgets:QListView.ScrollHint'),
+               ('bool', 'number', ''),
+               ('bool', 'number', ''),
+               ('address', 'value', 'QtCore:QRect'),
+               ('address', 'value', 'QtCore:QRect'),
+           )),
+      ),
+      'verticalScrollToValue': (
+          ('_ZNK19QCommonListViewBase21verticalScrollToValueEiN17QAbstractI'
+           'temView10ScrollHintEbbRK5QRectS4_',
+           ('int', 'number', ''),
+           (
+               ('int', 'number', ''),
+               ('int', 'enum', 'QtWidgets:QListView.ScrollHint'),
+               ('bool', 'number', ''),
+               ('bool', 'number', ''),
+               ('address', 'value', 'QtCore:QRect'),
+               ('address', 'value', 'QtCore:QRect'),
            )),
       ),
       'scrollContentsBy': (
@@ -428,10 +420,13 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(QRect)
+  @abstract
   def intersectingSet(self, area: QRect) -> QList[QModelIndex]:
     """
-    Calls Qt's 'QList<QModelIndex> QCommonListViewBase::intersectingSet(const
-    QRect &area) const'.
+    Qt's 'QList<QModelIndex> QCommonListViewBase::intersectingSet(const QRect
+    &area) const', an abstract method: a class built on QCommonListViewBase
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcommonlistviewbase.html#intersectingSet
@@ -448,14 +443,116 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     QList[QModelIndex]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QModelIndex> QCommonListViewBase::intersectingSet(const QRect
-    #      &area) const
-    address = self.uglySide.call(
-        'ritual_ZNK19QCommonListViewBase15intersectingSetERK5QRect',
-        self._valueOf(area),
+
+  @overload(int, QAbstractItemView.ScrollHint, bool, bool, QRect, QRect)
+  def horizontalScrollToValue(
+      self,
+      index: int,
+      hint: QAbstractItemView.ScrollHint,
+      leftOf: bool,
+      rightOf: bool,
+      area: QRect,
+      rect: QRect,
+  ) -> int:
+    """
+    Calls Qt's 'int QCommonListViewBase::horizontalScrollToValue(int index,
+    QListView::ScrollHint hint, bool leftOf, bool rightOf, const QRect &area,
+    const QRect &rect) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcommonlistviewbase.html#horizontalScrollToValue
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    hint : QAbstractItemView.ScrollHint
+      Passed on as its number.
+
+    leftOf : bool
+      Passed on as it is.
+
+    rightOf : bool
+      Passed on as it is.
+
+    area : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    rect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+    """
+    #  int QCommonListViewBase::horizontalScrollToValue(int index,
+    #      QListView::ScrollHint hint, bool leftOf, bool rightOf, const QRect
+    #      &area, const QRect &rect) const
+    ritual = (
+        'ritual_ZNK19QCommonListViewBase23horizontalScrollToValueEiN17QAbst'
+        'ractItemView10ScrollHintEbbRK5QRectS4_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QCommonListViewBase23horizontalScrollToValueEiN1'
+          '7QAbstractItemView10ScrollHintEbbRK5QRectS4_')
+    return self.uglySide.call(
+        ritual,
+        index, hint.value, leftOf, rightOf, self._valueOf(area),
+        self._valueOf(rect),
     )
-    from ..QtCore import QModelIndex
-    return QList[QModelIndex]._cuteOwning(address)
+
+  @overload(int, QAbstractItemView.ScrollHint, bool, bool, QRect, QRect)
+  def verticalScrollToValue(
+      self,
+      index: int,
+      hint: QAbstractItemView.ScrollHint,
+      above: bool,
+      below: bool,
+      area: QRect,
+      rect: QRect,
+  ) -> int:
+    """
+    Calls Qt's 'int QCommonListViewBase::verticalScrollToValue(int index,
+    QListView::ScrollHint hint, bool above, bool below, const QRect &area,
+    const QRect &rect) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcommonlistviewbase.html#verticalScrollToValue
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    hint : QAbstractItemView.ScrollHint
+      Passed on as its number.
+
+    above : bool
+      Passed on as it is.
+
+    below : bool
+      Passed on as it is.
+
+    area : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    rect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+    """
+    #  int QCommonListViewBase::verticalScrollToValue(int index,
+    #      QListView::ScrollHint hint, bool above, bool below, const QRect
+    #      &area, const QRect &rect) const
+    ritual = (
+        'ritual_ZNK19QCommonListViewBase21verticalScrollToValueEiN17QAbstra'
+        'ctItemView10ScrollHintEbbRK5QRectS4_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QCommonListViewBase21verticalScrollToValueEiN17Q'
+          'AbstractItemView10ScrollHintEbbRK5QRectS4_')
+    return self.uglySide.call(
+        ritual,
+        index, hint.value, above, below, self._valueOf(area),
+        self._valueOf(rect),
+    )
 
   @overload(QRect)
   def mapToViewport(self, rect: QRect) -> QRect:
@@ -690,6 +787,49 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
     )
     from . import QScrollBar
     return QScrollBar._cuteAt(address)
+
+  def verticalScrollMode(self) -> QAbstractItemView.ScrollMode:
+    """
+    Calls Qt's 'QListView::ScrollMode
+    QCommonListViewBase::verticalScrollMode() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcommonlistviewbase.html#verticalScrollMode
+
+    Returns
+    -------
+
+    QAbstractItemView.ScrollMode
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QAbstractItemView.ScrollMode(number)' gives.
+    """
+    #  QListView::ScrollMode QCommonListViewBase::verticalScrollMode() const
+    return QAbstractItemView.ScrollMode(self.uglySide.call(
+        'ritual_ZNK19QCommonListViewBase18verticalScrollModeEv',
+    ))
+
+  def horizontalScrollMode(self) -> QAbstractItemView.ScrollMode:
+    """
+    Calls Qt's 'QListView::ScrollMode
+    QCommonListViewBase::horizontalScrollMode() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcommonlistviewbase.html#horizontalScrollMode
+
+    Returns
+    -------
+
+    QAbstractItemView.ScrollMode
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QAbstractItemView.ScrollMode(number)' gives.
+    """
+    #  QListView::ScrollMode QCommonListViewBase::horizontalScrollMode()
+    #      const
+    return QAbstractItemView.ScrollMode(self.uglySide.call(
+        'ritual_ZNK19QCommonListViewBase20horizontalScrollModeEv',
+    ))
 
   @overload(int)
   def modelIndex(self, row: int) -> QModelIndex:
@@ -1063,19 +1203,40 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QListView, QListViewPrivate)
+  @overload(QListView, NoneType)
+  @overload(NoneType, QListViewPrivate)
+  @overload(NoneType, NoneType)
+  def __init__(
+      self,
+      q: Optional[QListView],
+      d: Optional[QListViewPrivate],
+  ) -> None:
     """
-    Qt's 'QCommonListViewBase::QCommonListViewBase(QListView *q,
-    QListViewPrivate *d)': the class is abstract, so C++ cannot make one, and
-    the C++ class of ours does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QCommonListViewBase::QCommonListViewBase(QListView *q, QListViewPrivate
+    *d)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcommonlistviewbase.html#QCommonListViewBase
+
+    Parameters
+    ----------
+
+    q : Optional[QListView]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    d : Optional[QListViewPrivate]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QCommonListViewBase.__init__' has no cute function yet. Qt's "
-        "'QCommonListViewBase::QCommonListViewBase(QListView *q, "
-        "QListViewPrivate *d)': the class is abstract, so C++ cannot make "
-        "one, and the C++ class of ours does not fill in every function it "
-        "leaves open.")
+    #  QCommonListViewBase::QCommonListViewBase(QListView *q,
+    #      QListViewPrivate *d)
+    self._noteCreation(QCommonListViewBase, lambda: Rituals.call(
+        'ritual_ZN19QCommonListViewBaseC1EP9QListViewP16QListViewPrivate',
+        self._addressOf(q), self._addressOf(d),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1433,57 +1594,3 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
         'nViewItem',
         self._addressOf(option),
     )
-
-  @staticmethod
-  def horizontalScrollMode(*__, **_) -> Never:
-    """
-    Qt's 'QListView::ScrollMode QCommonListViewBase::horizontalScrollMode()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QCommonListViewBase.horizontalScrollMode' has no cute function "
-        "yet. Qt's 'QListView::ScrollMode "
-        "QCommonListViewBase::horizontalScrollMode() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def horizontalScrollToValue(*__, **_) -> Never:
-    """
-    Qt's 'int QCommonListViewBase::horizontalScrollToValue(int index,
-    QListView::ScrollHint hint, bool leftOf, bool rightOf, const QRect &area,
-    const QRect &rect) const': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QCommonListViewBase.horizontalScrollToValue' has no cute function "
-        "yet. Qt's 'int QCommonListViewBase::horizontalScrollToValue(int "
-        "index, QListView::ScrollHint hint, bool leftOf, bool rightOf, "
-        "const QRect &area, const QRect &rect) const': takes a type Python "
-        "has no way to hand over yet.")
-
-  @staticmethod
-  def verticalScrollMode(*__, **_) -> Never:
-    """
-    Qt's 'QListView::ScrollMode QCommonListViewBase::verticalScrollMode()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QCommonListViewBase.verticalScrollMode' has no cute function yet. "
-        "Qt's 'QListView::ScrollMode "
-        "QCommonListViewBase::verticalScrollMode() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def verticalScrollToValue(*__, **_) -> Never:
-    """
-    Qt's 'int QCommonListViewBase::verticalScrollToValue(int index,
-    QListView::ScrollHint hint, bool above, bool below, const QRect &area,
-    const QRect &rect) const': takes a type Python has no way to hand over
-    yet.
-    """
-    raise NotImplementedError(
-        "'QCommonListViewBase.verticalScrollToValue' has no cute function "
-        "yet. Qt's 'int QCommonListViewBase::verticalScrollToValue(int "
-        "index, QListView::ScrollHint hint, bool above, bool below, const "
-        "QRect &area, const QRect &rect) const': takes a type Python has no "
-        "way to hand over yet.")

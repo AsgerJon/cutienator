@@ -111,6 +111,7 @@
     "ritual_take_QQuickApplicationWindow": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickApplicationWindow": ["address"],
     "ritual_own_ZN23QQuickApplicationWindow10classBeginEv": [
       "nothing", "address"
     ],

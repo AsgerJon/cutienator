@@ -59,6 +59,7 @@
     "ritual_take_QQuickAnimatorProxyJob": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickAnimatorProxyJob": ["address"],
     "ritual_own_ZNK22QQuickAnimatorProxyJob8durationEv": ["int", "address"],
     "ritual_own_ZN22QQuickAnimatorProxyJob17updateCurrentTimeEi": [
       "nothing", "address", "int"

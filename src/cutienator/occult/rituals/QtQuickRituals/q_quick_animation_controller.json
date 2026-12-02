@@ -60,6 +60,7 @@
     "ritual_take_QQuickAnimationController": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickAnimationController": ["address"],
     "ritual_own_ZN25QQuickAnimationController18componentFinalizedEv": [
       "nothing", "address"
     ]

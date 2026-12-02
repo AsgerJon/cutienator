@@ -18,13 +18,29 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuickAbstractAnimationPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
-  from . import QQuickAnimator
+  from ..QtCore import QObject
+  from ..QtQml import QQmlProperty
+  from . import QQuickAnimator, QQuickAnimatorJob, QQuickStateAction
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QObject = WAIT['QObject']
+  QQmlProperty = WAIT['QQmlProperty']
+  QQuickAnimatorJob = WAIT['QQuickAnimatorJob']
+  QQuickStateAction = WAIT['QQuickStateAction']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickAnimatorPrivate(QQuickAbstractAnimationPrivate):
@@ -40,8 +56,8 @@ class QQuickAnimatorPrivate(QQuickAbstractAnimationPrivate):
   -----------
 
   Every function of Qt's QQuickAnimatorPrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
+  Python can call so far, 2 names in all: 'q_func', 'apply'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
   QQuickAnimatorPrivate that Python can read are attributes, 6 in all:
   'duration', 'easing', 'from_', 'to', 'fromIsDefined', 'toIsDefined'; see
   the section 'NAMESPACE'.
@@ -51,10 +67,6 @@ class QQuickAnimatorPrivate(QQuickAbstractAnimationPrivate):
 
   - Qt's 'const QQuickAnimator *QQuickAnimatorPrivate::q_func() const': takes
     in Python what 'QQuickAnimator *QQuickAnimatorPrivate::q_func()' takes.
-  - Qt's 'void QQuickAnimatorPrivate::apply(QQuickAnimatorJob *job, const
-    QString &propertyName, QQuickStateActions &actions, QQmlProperties
-    &modified, QObject *defaultTarget)': names 'QQuickStateActions', which
-    has no cute class yet.
 
   What to expect
   --------------
@@ -67,9 +79,6 @@ class QQuickAnimatorPrivate(QQuickAbstractAnimationPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickAnimatorPrivate.
-  - Each name of Qt's QQuickAnimatorPrivate that has no cute function yet,
-    'apply', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -84,8 +93,8 @@ class QQuickAnimatorPrivate(QQuickAbstractAnimationPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAnimatorPrivate'
 
-  #  A C++ QQuickAnimatorPrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickAnimatorPrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickAnimatorPrivate'
 
@@ -311,17 +320,70 @@ class QQuickAnimatorPrivate(QQuickAbstractAnimationPrivate):
     from . import QQuickAnimator
     return QQuickAnimator._cuteAt(address)
 
-  @staticmethod
-  def apply(*__, **_) -> Never:
+  @overload(
+      QQuickAnimatorJob, str, QList[QQuickStateAction], QList[QQmlProperty],
+      QObject,
+  )
+  @overload(
+      QQuickAnimatorJob, str, QList[QQuickStateAction], QList[QQmlProperty],
+      NoneType,
+  )
+  @overload(
+      NoneType, str, QList[QQuickStateAction], QList[QQmlProperty], QObject,
+  )
+  @overload(
+      NoneType, str, QList[QQuickStateAction], QList[QQmlProperty], NoneType,
+  )
+  def apply(
+      self,
+      job: Optional[QQuickAnimatorJob],
+      propertyName: str,
+      actions: QList[QQuickStateAction],
+      modified: QList[QQmlProperty],
+      defaultTarget: Optional[QObject],
+  ) -> Tuple[QList[QQuickStateAction], QList[QQmlProperty]]:
     """
-    Qt's 'void QQuickAnimatorPrivate::apply(QQuickAnimatorJob *job, const
-    QString &propertyName, QQuickStateActions &actions, QQmlProperties
-    &modified, QObject *defaultTarget)': names 'QQuickStateActions', which
-    has no cute class yet.
+    Calls Qt's 'void QQuickAnimatorPrivate::apply(QQuickAnimatorJob *job,
+    const QString &propertyName, QQuickStateActions &actions, QQmlProperties
+    &modified, QObject *defaultTarget)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickanimatorprivate.html#apply
+
+    Parameters
+    ----------
+
+    job : Optional[QQuickAnimatorJob]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    propertyName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    actions : QList[QQuickStateAction]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    modified : QList[QQmlProperty]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    defaultTarget : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    Tuple[QList[QQuickStateAction], QList[QQmlProperty]]
+      What Qt left in 'actions' and 'modified', in that order.
     """
-    raise NotImplementedError(
-        "'QQuickAnimatorPrivate.apply' has no cute function yet. Qt's 'void "
-        "QQuickAnimatorPrivate::apply(QQuickAnimatorJob *job, const QString "
-        "&propertyName, QQuickStateActions &actions, QQmlProperties "
-        "&modified, QObject *defaultTarget)': names 'QQuickStateActions', "
-        "which has no cute class yet.")
+    #  void QQuickAnimatorPrivate::apply(QQuickAnimatorJob *job, const
+    #      QString &propertyName, QQuickStateActions &actions, QQmlProperties
+    #      &modified, QObject *defaultTarget)
+    self.uglySide.call(
+        'ritual_ZN21QQuickAnimatorPrivate5applyEP17QQuickAnimatorJobRK7QStr'
+        'ingR5QListI17QQuickStateActionERS5_I12QQmlPropertyEP7QObject',
+        self._addressOf(job), propertyName, self._valueOf(actions),
+        self._valueOf(modified), self._addressOf(defaultTarget, 'QObject'),
+    )
+    return actions, modified

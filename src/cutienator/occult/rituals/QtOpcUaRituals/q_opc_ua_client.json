@@ -167,6 +167,7 @@
       "nothing", "address", "address", "unsigned int"
     ],
     "ritual_take_QOpcUaClient": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QOpcUaClient": ["address"],
     "ritual_drop_QOpcUaClient__QList_QOpcUaUserTokenPolicy_TokenType": [
       "nothing", "address"
     ]

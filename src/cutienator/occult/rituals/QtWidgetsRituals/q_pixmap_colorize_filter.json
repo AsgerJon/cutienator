@@ -35,6 +35,7 @@
     "ritual_take_QPixmapColorizeFilter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPixmapColorizeFilter": ["address"],
     "ritual_own_ZNK21QPixmapColorizeFilter4drawEP8QPainterRK7QPointFRK7QPixmapRK6QRectF": [
       "nothing", "address", "address", "address", "address", "address"
     ]

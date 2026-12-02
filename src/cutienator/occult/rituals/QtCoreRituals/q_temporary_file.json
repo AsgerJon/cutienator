@@ -49,6 +49,7 @@
       "bool", "address", "int"
     ],
     "ritual_take_QTemporaryFile": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTemporaryFile": ["address"],
     "ritual_own_ZNK14QTemporaryFile8fileNameEv": ["text", "address"],
     "ritual_own_ZN14QTemporaryFile4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE": [
       "bool", "address", "int"

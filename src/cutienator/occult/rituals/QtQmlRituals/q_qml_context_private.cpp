@@ -89,6 +89,50 @@ inline QQmlContextPrivate::QQmlContextPrivate(
 {
     Q_ASSERT(publicContext != nullptr);
 }
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4identifierhash.cpp, line 77, as _ZNK3QV414IdentifierHash12toIdentifierERK7QString
+namespace QV4 {
+inline PropertyKey IdentifierHash::toIdentifier(const QString &str) const
+{
+    Q_ASSERT(d);
+    return d->identifierTable->asPropertyKey(str, IdentifierTable::ForceConversionToId);
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4identifierhash.cpp, line 60, as _ZNK3QV414IdentifierHash6lookupENS_11PropertyKeyE
+namespace QV4 {
+inline int IdentifierHash::lookup(PropertyKey identifier) const
+{
+    if (!d || !identifier.isStringOrSymbol())
+        return -1;
+    Q_ASSERT(d->entries);
+
+    uint idx = identifier.id() % d->alloc;
+    while (1) {
+        if (!d->entries[idx].identifier.isValid())
+            return -1;
+        if (d->entries[idx].identifier == identifier)
+            return (d->entries + idx)->value;
+        ++idx;
+        idx %= d->alloc;
+    }
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/qml/qqmlcontext.cpp, line 579, as _ZN18QQmlContextPrivate20dropDestroyedQObjectERK7QStringP7QObject
+inline void QQmlContextPrivate::dropDestroyedQObject(const QString &name, QObject *destroyed)
+{
+    if (!m_data->isValid())
+        return;
+
+    const int idx = m_data->propertyIndex(name);
+    Q_ASSERT(idx >= 0);
+    if (qvariant_cast<QObject *>(propertyValue(idx)) != destroyed)
+        return;
+
+    setPropertyValue(idx, QVariant::fromValue<QObject *>(nullptr));
+    QMetaObject::activate(q_func(), notifyIndex(), idx, nullptr);
+}
 //  -----------------------------------------------------------------------
 
 //  QQmlContext *QQmlContextPrivate::q_func()

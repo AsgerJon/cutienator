@@ -96,6 +96,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QPlaceManager": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPlaceManager": ["address"],
     "ritual_get_13QPlaceManager1d": ["address", "address"],
     "ritual_set_13QPlaceManager1d": ["nothing", "address", "address"]
   }

@@ -41,6 +41,7 @@
     "ritual_take_QGraphicsColorizeEffect": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGraphicsColorizeEffect": ["address"],
     "ritual_own_ZN23QGraphicsColorizeEffect4drawEP8QPainter": [
       "nothing", "address", "address"
     ]

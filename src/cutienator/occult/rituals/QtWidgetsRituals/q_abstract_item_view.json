@@ -379,6 +379,7 @@
     "ritual_ZN17QAbstractItemView6d_funcEv": ["address", "address"],
     "ritual_ZNK17QAbstractItemView6d_funcEv": ["address", "address"],
     "ritual_take_QAbstractItemView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAbstractItemView": ["address"],
     "ritual_own_ZN17QAbstractItemView8setModelEP18QAbstractItemModel": [
       "nothing", "address", "address"
     ],
@@ -527,6 +528,16 @@
     "ritual_list_at_QAbstractItemView_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QAbstractItemView_ptr": ["nothing", "address"]
+    "ritual_list_drop_QAbstractItemView_ptr": ["nothing", "address"],
+    "ritual_ZN17QAbstractItemViewC1EP7QWidget": ["address", "address"],
+    "ritual_ZN17QAbstractItemViewC1ER24QAbstractItemViewPrivateP7QWidget": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZN17QAbstractItemView11dataChangedERK11QModelIndexS2_RK5QListIiE": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK17QAbstractItemView15selectedIndexesEv": [
+      "address", "address"
+    ]
   }
 }

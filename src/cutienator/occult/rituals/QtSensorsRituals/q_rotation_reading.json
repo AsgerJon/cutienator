@@ -27,6 +27,7 @@
       "nothing", "address", "double", "double", "double"
     ],
     "ritual_take_QRotationReading": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QRotationReading": ["address"],
     "ritual_own_ZN16QRotationReading14copyValuesFromEP14QSensorReading": [
       "nothing", "address", "address"
     ]

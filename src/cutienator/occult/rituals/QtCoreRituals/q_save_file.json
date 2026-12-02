@@ -36,6 +36,7 @@
     ],
     "ritual_ZN9QSaveFile5closeEv": ["nothing", "address"],
     "ritual_take_QSaveFile": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSaveFile": ["address"],
     "ritual_own_ZNK9QSaveFile8fileNameEv": ["text", "address"],
     "ritual_own_ZN9QSaveFile4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE": [
       "bool", "address", "int"

@@ -250,15 +250,16 @@ typedef void (*CuteQSGDistanceFieldGlyphNodeCall5)(const void *, int, int *);
 typedef void (*CuteQSGDistanceFieldGlyphNodeCall6)(const void *, const QColor *, int *);
 typedef void (*CuteQSGDistanceFieldGlyphNodeCall7)(const void *, int *);
 typedef void (*CuteQSGDistanceFieldGlyphNodeCall8)(const void *, int *);
-typedef void (*CuteQSGDistanceFieldGlyphNodeCall9)(const void *, int *);
-typedef const QRectF * (*CuteQSGDistanceFieldGlyphNodeCall10)(const void *, int *);
-typedef void (*CuteQSGDistanceFieldGlyphNodeCall11)(const void *, const QRectF *, int *);
-typedef void (*CuteQSGDistanceFieldGlyphNodeCall12)(const void *, QSGNodeVisitorEx *, int *);
-typedef bool (*CuteQSGDistanceFieldGlyphNodeCall13)(const void *, int *);
+typedef void (*CuteQSGDistanceFieldGlyphNodeCall9)(const void *, const QList<quint32> *, int *);
+typedef void (*CuteQSGDistanceFieldGlyphNodeCall10)(const void *, int *);
+typedef const QRectF * (*CuteQSGDistanceFieldGlyphNodeCall11)(const void *, int *);
+typedef void (*CuteQSGDistanceFieldGlyphNodeCall12)(const void *, const QRectF *, int *);
+typedef void (*CuteQSGDistanceFieldGlyphNodeCall13)(const void *, QSGNodeVisitorEx *, int *);
+typedef bool (*CuteQSGDistanceFieldGlyphNodeCall14)(const void *, int *);
 class CuteQSGDistanceFieldGlyphNode : public QSGDistanceFieldGlyphNode {
 public:
   using QSGDistanceFieldGlyphNode::QSGDistanceFieldGlyphNode;
-  void *taken[14] = {};
+  void *taken[15] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK12QSGGlyphNode8baseLineEv")) {
@@ -297,24 +298,28 @@ public:
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QSGGlyphNode7recycleEv")) {
+    if (!std::strcmp(key, "_ZN29QSGDistanceFieldGlyphConsumer16invalidateGlyphsERK5QListIjE")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QSGGlyphNode12boundingRectEv")) {
+    if (!std::strcmp(key, "_ZN12QSGGlyphNode7recycleEv")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN12QSGGlyphNode15setBoundingRectERK6QRectF")) {
+    if (!std::strcmp(key, "_ZNK12QSGGlyphNode12boundingRectEv")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QSGVisitableNode6acceptEP16QSGNodeVisitorEx")) {
+    if (!std::strcmp(key, "_ZN12QSGGlyphNode15setBoundingRectERK6QRectF")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QSGNode16isSubtreeBlockedEv")) {
+    if (!std::strcmp(key, "_ZN16QSGVisitableNode6acceptEP16QSGNodeVisitorEx")) {
       taken[13] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK7QSGNode16isSubtreeBlockedEv")) {
+      taken[14] = call;
       return true;
     }
     return false;
@@ -323,10 +328,10 @@ public:
   //  QPointF QSGDistanceFieldGlyphNode::baseLine() const
   QPointF baseLine() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphNodeCall0 call = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall0>(taken[0]);
-      const QPointF * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphNodeCall0 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall0>(taken[0]);
+      const QPointF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSGDistanceFieldGlyphNode::baseLine();
   }
@@ -335,10 +340,10 @@ public:
   //      const QGlyphRun &glyphs)
   void setGlyphs(const QPointF &position, const QGlyphRun &glyphs) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphNodeCall1 call = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall1>(taken[1]);
-      call(this, &position, &glyphs, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphNodeCall1 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall1>(taken[1]);
+      cuteCall(this, &position, &glyphs, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGDistanceFieldGlyphNode::setGlyphs(position, glyphs);
   }
@@ -346,10 +351,10 @@ public:
   //  void QSGDistanceFieldGlyphNode::setColor(const QColor &color)
   void setColor(const QColor &color) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphNodeCall2 call = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall2>(taken[2]);
-      call(this, &color, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphNodeCall2 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall2>(taken[2]);
+      cuteCall(this, &color, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGDistanceFieldGlyphNode::setColor(color);
   }
@@ -359,10 +364,10 @@ public:
   void setPreferredAntialiasingMode(
       QSGGlyphNode::AntialiasingMode mode) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphNodeCall3 call = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall3>(taken[3]);
-      call(this, static_cast<int>(mode), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphNodeCall3 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall3>(taken[3]);
+      cuteCall(this, static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGDistanceFieldGlyphNode::setPreferredAntialiasingMode(mode);
   }
@@ -371,10 +376,10 @@ public:
   //      renderTypeQuality)
   void setRenderTypeQuality(int renderTypeQuality) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphNodeCall4 call = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall4>(taken[4]);
-      call(this, renderTypeQuality, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphNodeCall4 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall4>(taken[4]);
+      cuteCall(this, renderTypeQuality, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGDistanceFieldGlyphNode::setRenderTypeQuality(renderTypeQuality);
   }
@@ -382,10 +387,10 @@ public:
   //  void QSGDistanceFieldGlyphNode::setStyle(QQuickText::TextStyle style)
   void setStyle(QQuickText::TextStyle style) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphNodeCall5 call = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall5>(taken[5]);
-      call(this, static_cast<int>(style), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphNodeCall5 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall5>(taken[5]);
+      cuteCall(this, static_cast<int>(style), &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGDistanceFieldGlyphNode::setStyle(style);
   }
@@ -393,10 +398,10 @@ public:
   //  void QSGDistanceFieldGlyphNode::setStyleColor(const QColor &color)
   void setStyleColor(const QColor &color) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphNodeCall6 call = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall6>(taken[6]);
-      call(this, &color, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphNodeCall6 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall6>(taken[6]);
+      cuteCall(this, &color, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGDistanceFieldGlyphNode::setStyleColor(color);
   }
@@ -404,10 +409,10 @@ public:
   //  void QSGDistanceFieldGlyphNode::update()
   void update() override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphNodeCall7 call = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphNodeCall7 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall7>(taken[7]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGDistanceFieldGlyphNode::update();
   }
@@ -415,65 +420,77 @@ public:
   //  void QSGDistanceFieldGlyphNode::preprocess()
   void preprocess() override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphNodeCall8 call = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall8>(taken[8]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphNodeCall8 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall8>(taken[8]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGDistanceFieldGlyphNode::preprocess();
   }
 
+  //  void QSGDistanceFieldGlyphNode::invalidateGlyphs(const QList<quint32>
+  //      &glyphs)
+  void invalidateGlyphs(const QList<quint32> &glyphs) override {
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphNodeCall9 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall9>(taken[9]);
+      cuteCall(this, &glyphs, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QSGDistanceFieldGlyphNode::invalidateGlyphs(glyphs);
+  }
+
   //  void QSGDistanceFieldGlyphNode::recycle()
   void recycle() override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphNodeCall9 call = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall9>(taken[9]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphNodeCall10 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall10>(taken[10]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGDistanceFieldGlyphNode::recycle();
   }
 
   //  QRectF QSGGlyphNode::boundingRect() const
   QRectF boundingRect() const override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphNodeCall10 call = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall10>(taken[10]);
-      const QRectF * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphNodeCall11 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall11>(taken[11]);
+      const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSGGlyphNode::boundingRect();
   }
 
   //  void QSGGlyphNode::setBoundingRect(const QRectF &bounds)
   void setBoundingRect(const QRectF &bounds) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphNodeCall11 call = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall11>(taken[11]);
-      call(this, &bounds, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphNodeCall12 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall12>(taken[12]);
+      cuteCall(this, &bounds, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGGlyphNode::setBoundingRect(bounds);
   }
 
   //  void QSGGlyphNode::accept(QSGNodeVisitorEx *visitor)
   void accept(QSGNodeVisitorEx *visitor) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphNodeCall12 call = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall12>(taken[12]);
-      call(this, visitor, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphNodeCall13 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall13>(taken[13]);
+      cuteCall(this, visitor, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGGlyphNode::accept(visitor);
   }
 
   //  bool QSGNode::isSubtreeBlocked() const
   bool isSubtreeBlocked() const override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQSGDistanceFieldGlyphNodeCall13 call = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall13>(taken[13]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQSGDistanceFieldGlyphNodeCall14 cuteCall = reinterpret_cast<CuteQSGDistanceFieldGlyphNodeCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGNode::isSubtreeBlocked();
   }
@@ -965,4 +982,17 @@ void ritual_set_25QSGDistanceFieldGlyphNode15m_dirtyMaterial(
     QSGDistanceFieldGlyphNode *self,
     uint value) {
   self->m_dirtyMaterial = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QSGDistanceFieldGlyphNode::invalidateGlyphs(const QList<quint32>
+//      &glyphs)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN25QSGDistanceFieldGlyphNode16invalidateGlyphsERK5QListIjE(
+    QSGDistanceFieldGlyphNode *self,
+    const QList<quint32> *glyphs) {
+  self->QSGDistanceFieldGlyphNode::invalidateGlyphs(*glyphs);
 }

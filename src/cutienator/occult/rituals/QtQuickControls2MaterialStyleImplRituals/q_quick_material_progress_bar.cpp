@@ -221,6 +221,21 @@ inline void QQuickMaterialProgressBar::setIndeterminate(bool indeterminate)
     m_indeterminate = indeterminate;
     update();
 }
+
+//  from ../qtdeclarative/src/quickcontrols/material/impl/qquickmaterialprogressbar.cpp, line 199, as _ZN25QQuickMaterialProgressBar15updatePaintNodeEP7QSGNodePN10QQuickItem19UpdatePaintNodeDataE
+inline QSGNode *QQuickMaterialProgressBar::updatePaintNode(QSGNode *oldNode, QQuickItem::UpdatePaintNodeData *)
+{
+    QQuickMaterialProgressBarNode *node = static_cast<QQuickMaterialProgressBarNode *>(oldNode);
+    if (isVisible() && width() > 0 && height() > 0) {
+        if (!node)
+            node = new QQuickMaterialProgressBarNode(this);
+        node->sync(this);
+    } else {
+        delete node;
+        node = nullptr;
+    }
+    return node;
+}
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QQuickMaterialProgressBar may call these functions of it.

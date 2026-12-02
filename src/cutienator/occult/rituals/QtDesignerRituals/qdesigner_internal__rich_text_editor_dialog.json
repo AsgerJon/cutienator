@@ -47,6 +47,7 @@
     "ritual_take_qdesigner_internal_RichTextEditorDialog": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_RichTextEditorDialog": ["address"],
     "ritual_get_18qdesigner_internal20RichTextEditorDialog11m_text_edit": [
       "address", "address"
     ],

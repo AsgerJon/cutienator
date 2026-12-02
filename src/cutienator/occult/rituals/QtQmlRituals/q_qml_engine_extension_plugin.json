@@ -29,6 +29,7 @@
     ],
     "ritual_take_QQmlEngineExtensionPlugin": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQmlEngineExtensionPlugin": ["address"]
   }
 }

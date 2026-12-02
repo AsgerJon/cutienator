@@ -76,9 +76,9 @@ class StateContainer(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'DocumentModel::StateContainer'
 
-  #  A C++ DocumentModel::StateContainer Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ DocumentModel::StateContainer Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_DocumentModel_StateContainer'
 
   #  The functions Qt calls itself that DocumentModel::StateContainer is the

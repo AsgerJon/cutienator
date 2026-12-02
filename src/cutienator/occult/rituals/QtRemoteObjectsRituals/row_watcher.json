@@ -17,6 +17,7 @@
       "address", "address", "address", "address", "address"
     ],
     "ritual_take_RowWatcher": ["bool", "address", "chars", "address"],
+    "ritual_method_list_RowWatcher": ["address"],
     "ritual_get_10RowWatcher5start": ["address", "address"],
     "ritual_set_10RowWatcher5start": ["nothing", "address", "address"],
     "ritual_get_10RowWatcher3end": ["address", "address"],

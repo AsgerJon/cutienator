@@ -42,6 +42,7 @@
     "ritual_ZN17QNetworkCookieJar6d_funcEv": ["address", "address"],
     "ritual_ZNK17QNetworkCookieJar6d_funcEv": ["address", "address"],
     "ritual_take_QNetworkCookieJar": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QNetworkCookieJar": ["address"],
     "ritual_own_ZN17QNetworkCookieJar12insertCookieERK14QNetworkCookie": [
       "bool", "address", "address"
     ],
@@ -52,6 +53,12 @@
       "bool", "address", "address"
     ],
     "ritual_own_ZNK17QNetworkCookieJar14validateCookieERK14QNetworkCookieRK4QUrl": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_own_ZNK17QNetworkCookieJar13cookiesForUrlERK4QUrl": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZN17QNetworkCookieJar17setCookiesFromUrlERK5QListI14QNetworkCookieERK4QUrl": [
       "bool", "address", "address", "address"
     ]
   }

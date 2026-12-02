@@ -36,6 +36,7 @@
     "ritual_take_QV4_Debugging_Debugger": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QV4_Debugging_Debugger": ["address"],
     "ritual_ZN3QV49Debugging8DebuggerC1Ev": ["address"]
   }
 }

@@ -25,20 +25,23 @@ typedef bool (*CuteQFontconfigDatabaseCall2)(const void *, int *);
 typedef void * (*CuteQFontconfigDatabaseCall3)(const void *, QFontEngine *, int, int *);
 typedef void * (*CuteQFontconfigDatabaseCall4)(const void *, const QFontDef *, void *, int *);
 typedef void * (*CuteQFontconfigDatabaseCall5)(const void *, const QByteArray *, qreal, int, int *);
-typedef QString * (*CuteQFontconfigDatabaseCall6)(const void *, const QString *, int *);
-typedef const QFont * (*CuteQFontconfigDatabaseCall7)(const void *, int *);
-typedef void (*CuteQFontconfigDatabaseCall8)(const void *, void *, int *);
-typedef bool (*CuteQFontconfigDatabaseCall9)(const void *, int *);
-typedef bool (*CuteQFontconfigDatabaseCall10)(const void *, const QString *, int *);
-typedef void (*CuteQFontconfigDatabaseCall11)(const void *, const QString *, int *);
-typedef QString * (*CuteQFontconfigDatabaseCall12)(const void *, int *);
-typedef bool (*CuteQFontconfigDatabaseCall13)(const void *, const QString *, int *);
-typedef bool (*CuteQFontconfigDatabaseCall14)(const void *, int *);
+typedef const QList<QString> * (*CuteQFontconfigDatabaseCall6)(const void *, const QString *, int, int, int, int *);
+typedef const QList<QString> * (*CuteQFontconfigDatabaseCall7)(const void *, const QByteArray *, const QString *, QFontDatabasePrivate::ApplicationFont *, int *);
+typedef QString * (*CuteQFontconfigDatabaseCall8)(const void *, const QString *, int *);
+typedef const QFont * (*CuteQFontconfigDatabaseCall9)(const void *, int *);
+typedef void (*CuteQFontconfigDatabaseCall10)(const void *, void *, int *);
+typedef bool (*CuteQFontconfigDatabaseCall11)(const void *, int *);
+typedef bool (*CuteQFontconfigDatabaseCall12)(const void *, const QString *, int *);
+typedef void (*CuteQFontconfigDatabaseCall13)(const void *, const QString *, int *);
+typedef QString * (*CuteQFontconfigDatabaseCall14)(const void *, int *);
+typedef bool (*CuteQFontconfigDatabaseCall15)(const void *, const QString *, int *);
+typedef bool (*CuteQFontconfigDatabaseCall16)(const void *, int *);
+typedef const QList<int> * (*CuteQFontconfigDatabaseCall17)(const void *, int *);
 class CuteQFontconfigDatabase : public QFontconfigDatabase {
 public:
   using QFontconfigDatabase::QFontconfigDatabase;
   CuteQFontconfigDatabase(const QFontconfigDatabase & other) : QFontconfigDatabase(other) {}
-  void *taken[15] = {};
+  void *taken[18] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN21QPlatformFontDatabase20populateFontDatabaseEv")) {
@@ -65,40 +68,52 @@ public:
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK21QPlatformFontDatabase22resolveFontFamilyAliasERK7QString")) {
+    if (!std::strcmp(key, "_ZNK21QPlatformFontDatabase18fallbacksForFamilyERK7QStringN5QFont5StyleENS3_9StyleHintEN20QFontDatabasePrivate14ExtendedScriptE")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK21QPlatformFontDatabase11defaultFontEv")) {
+    if (!std::strcmp(key, "_ZN21QPlatformFontDatabase18addApplicationFontERK10QByteArrayRK7QStringPN20QFontDatabasePrivate15ApplicationFontE")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN21QPlatformFontDatabase13releaseHandleEPv")) {
+    if (!std::strcmp(key, "_ZNK21QPlatformFontDatabase22resolveFontFamilyAliasERK7QString")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK21QPlatformFontDatabase19supportsColrv0FontsEv")) {
+    if (!std::strcmp(key, "_ZNK21QPlatformFontDatabase11defaultFontEv")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN21QPlatformFontDatabase21populateFamilyAliasesERK7QString")) {
+    if (!std::strcmp(key, "_ZN21QPlatformFontDatabase13releaseHandleEPv")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN21QPlatformFontDatabase14populateFamilyERK7QString")) {
+    if (!std::strcmp(key, "_ZNK21QPlatformFontDatabase19supportsColrv0FontsEv")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK21QPlatformFontDatabase7fontDirEv")) {
+    if (!std::strcmp(key, "_ZN21QPlatformFontDatabase21populateFamilyAliasesERK7QString")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK21QPlatformFontDatabase19isPrivateFontFamilyERK7QString")) {
+    if (!std::strcmp(key, "_ZN21QPlatformFontDatabase14populateFamilyERK7QString")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK21QPlatformFontDatabase19fontsAlwaysScalableEv")) {
+    if (!std::strcmp(key, "_ZNK21QPlatformFontDatabase7fontDirEv")) {
       taken[14] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK21QPlatformFontDatabase19isPrivateFontFamilyERK7QString")) {
+      taken[15] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK21QPlatformFontDatabase19fontsAlwaysScalableEv")) {
+      taken[16] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK21QPlatformFontDatabase13standardSizesEv")) {
+      taken[17] = call;
       return true;
     }
     return false;
@@ -107,10 +122,10 @@ public:
   //  void QFontconfigDatabase::populateFontDatabase()
   void populateFontDatabase() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQFontconfigDatabaseCall0 call = reinterpret_cast<CuteQFontconfigDatabaseCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall0 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFontconfigDatabase::populateFontDatabase();
   }
@@ -118,10 +133,10 @@ public:
   //  void QFontconfigDatabase::invalidate()
   void invalidate() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQFontconfigDatabaseCall1 call = reinterpret_cast<CuteQFontconfigDatabaseCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall1 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFontconfigDatabase::invalidate();
   }
@@ -129,10 +144,10 @@ public:
   //  bool QFontconfigDatabase::supportsVariableApplicationFonts() const
   bool supportsVariableApplicationFonts() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQFontconfigDatabaseCall2 call = reinterpret_cast<CuteQFontconfigDatabaseCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall2 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFontconfigDatabase::supportsVariableApplicationFonts();
   }
@@ -143,10 +158,10 @@ public:
       QFontEngine *fontEngine,
       QFontDatabasePrivate::ExtendedScript script) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQFontconfigDatabaseCall3 call = reinterpret_cast<CuteQFontconfigDatabaseCall3>(taken[3]);
-      void * given = call(this, fontEngine, static_cast<int>(script), &handled);
-      if (handled) return static_cast<QFontEngineMulti *>(given);
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall3 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, fontEngine, static_cast<int>(script), &cuteHandled);
+      if (cuteHandled) return static_cast<QFontEngineMulti *>(cuteGiven);
     }
     return QFontconfigDatabase::fontEngineMulti(fontEngine, script);
   }
@@ -155,10 +170,10 @@ public:
   //      void *handle)
   QFontEngine *fontEngine(const QFontDef &fontDef, void *handle) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQFontconfigDatabaseCall4 call = reinterpret_cast<CuteQFontconfigDatabaseCall4>(taken[4]);
-      void * given = call(this, &fontDef, handle, &handled);
-      if (handled) return static_cast<QFontEngine *>(given);
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall4 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, &fontDef, handle, &cuteHandled);
+      if (cuteHandled) return static_cast<QFontEngine *>(cuteGiven);
     }
     return QFontconfigDatabase::fontEngine(fontDef, handle);
   }
@@ -171,25 +186,58 @@ public:
       qreal pixelSize,
       QFont::HintingPreference hintingPreference) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQFontconfigDatabaseCall5 call = reinterpret_cast<CuteQFontconfigDatabaseCall5>(taken[5]);
-      void * given = call(this, &fontData, pixelSize, static_cast<int>(hintingPreference), &handled);
-      if (handled) return static_cast<QFontEngine *>(given);
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall5 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &fontData, pixelSize, static_cast<int>(hintingPreference), &cuteHandled);
+      if (cuteHandled) return static_cast<QFontEngine *>(cuteGiven);
     }
     return QFontconfigDatabase::fontEngine(fontData, pixelSize, hintingPreference);
+  }
+
+  //  QStringList QFontconfigDatabase::fallbacksForFamily(const QString
+  //      &family, QFont::Style style, QFont::StyleHint styleHint,
+  //      QFontDatabasePrivate::ExtendedScript script) const
+  QStringList fallbacksForFamily(
+      const QString &family,
+      QFont::Style style,
+      QFont::StyleHint styleHint,
+      QFontDatabasePrivate::ExtendedScript script) const override {
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall6 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall6>(taken[6]);
+      const QList<QString> * cuteGiven = cuteCall(this, &family, static_cast<int>(style), static_cast<int>(styleHint), static_cast<int>(script), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QFontconfigDatabase::fallbacksForFamily(family, style, styleHint, script);
+  }
+
+  //  QStringList QFontconfigDatabase::addApplicationFont(const QByteArray
+  //      &fontData, const QString &fileName,
+  //      QFontDatabasePrivate::ApplicationFont *applicationFont)
+  QStringList addApplicationFont(
+      const QByteArray &fontData,
+      const QString &fileName,
+      QFontDatabasePrivate::ApplicationFont *applicationFont) override {
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall7 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall7>(taken[7]);
+      const QList<QString> * cuteGiven = cuteCall(this, &fontData, &fileName, applicationFont, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QFontconfigDatabase::addApplicationFont(fontData, fileName, applicationFont);
   }
 
   //  QString QFontconfigDatabase::resolveFontFamilyAlias(const QString
   //      &family) const
   QString resolveFontFamilyAlias(const QString &family) const override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQFontconfigDatabaseCall6 call = reinterpret_cast<CuteQFontconfigDatabaseCall6>(taken[6]);
-      QString * given = call(this, &family, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall8 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall8>(taken[8]);
+      QString * cuteGiven = cuteCall(this, &family, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QFontconfigDatabase::resolveFontFamilyAlias(family);
@@ -197,33 +245,33 @@ public:
 
   //  QFont QFontconfigDatabase::defaultFont() const
   QFont defaultFont() const override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQFontconfigDatabaseCall7 call = reinterpret_cast<CuteQFontconfigDatabaseCall7>(taken[7]);
-      const QFont * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall9 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall9>(taken[9]);
+      const QFont * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFontconfigDatabase::defaultFont();
   }
 
   //  void QFreeTypeFontDatabase::releaseHandle(void *handle)
   void releaseHandle(void *handle) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQFontconfigDatabaseCall8 call = reinterpret_cast<CuteQFontconfigDatabaseCall8>(taken[8]);
-      call(this, handle, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall10 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall10>(taken[10]);
+      cuteCall(this, handle, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFreeTypeFontDatabase::releaseHandle(handle);
   }
 
   //  bool QFreeTypeFontDatabase::supportsColrv0Fonts() const
   bool supportsColrv0Fonts() const override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQFontconfigDatabaseCall9 call = reinterpret_cast<CuteQFontconfigDatabaseCall9>(taken[9]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall11 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFreeTypeFontDatabase::supportsColrv0Fonts();
   }
@@ -231,36 +279,36 @@ public:
   //  bool QPlatformFontDatabase::populateFamilyAliases(const QString
   //      &missingFamily)
   bool populateFamilyAliases(const QString &missingFamily) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQFontconfigDatabaseCall10 call = reinterpret_cast<CuteQFontconfigDatabaseCall10>(taken[10]);
-      bool given = call(this, &missingFamily, &handled);
-      if (handled) return given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall12 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, &missingFamily, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlatformFontDatabase::populateFamilyAliases(missingFamily);
   }
 
   //  void QPlatformFontDatabase::populateFamily(const QString &familyName)
   void populateFamily(const QString &familyName) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQFontconfigDatabaseCall11 call = reinterpret_cast<CuteQFontconfigDatabaseCall11>(taken[11]);
-      call(this, &familyName, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall13 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall13>(taken[13]);
+      cuteCall(this, &familyName, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformFontDatabase::populateFamily(familyName);
   }
 
   //  QString QPlatformFontDatabase::fontDir() const
   QString fontDir() const override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQFontconfigDatabaseCall12 call = reinterpret_cast<CuteQFontconfigDatabaseCall12>(taken[12]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall14 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall14>(taken[14]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QPlatformFontDatabase::fontDir();
@@ -269,24 +317,35 @@ public:
   //  bool QPlatformFontDatabase::isPrivateFontFamily(const QString
   //      &family) const
   bool isPrivateFontFamily(const QString &family) const override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQFontconfigDatabaseCall13 call = reinterpret_cast<CuteQFontconfigDatabaseCall13>(taken[13]);
-      bool given = call(this, &family, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall15 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, &family, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlatformFontDatabase::isPrivateFontFamily(family);
   }
 
   //  bool QPlatformFontDatabase::fontsAlwaysScalable() const
   bool fontsAlwaysScalable() const override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQFontconfigDatabaseCall14 call = reinterpret_cast<CuteQFontconfigDatabaseCall14>(taken[14]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall16 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall16>(taken[16]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlatformFontDatabase::fontsAlwaysScalable();
+  }
+
+  //  QList<int> QPlatformFontDatabase::standardSizes() const
+  QList<int> standardSizes() const override {
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQFontconfigDatabaseCall17 cuteCall = reinterpret_cast<CuteQFontconfigDatabaseCall17>(taken[17]);
+      const QList<int> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPlatformFontDatabase::standardSizes();
   }
 };
 
@@ -511,6 +570,48 @@ extern "C" Q_DECL_EXPORT
 QFontconfigDatabase *ritual_ZN19QFontconfigDatabaseC1ERKS_(
     const QFontconfigDatabase *other) {
   return new CuteQFontconfigDatabase(*other);
+}
+
+#endif  // QT_CONFIG(fontconfig) && QT_CONFIG(freetype) && defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(fontconfig) && QT_CONFIG(freetype) && defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)
+
+//  QStringList QFontconfigDatabase::fallbacksForFamily(const QString
+//      &family, QFont::Style style, QFont::StyleHint styleHint,
+//      QFontDatabasePrivate::ExtendedScript script) const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK19QFontconfigDatabase18fallbacksForFamilyERK7QStringN5QFont5StyleENS3_9StyleHintEN20QFontDatabasePrivate14ExtendedScriptE(
+    const QFontconfigDatabase *self,
+    const QString *family,
+    QFont::Style style,
+    QFont::StyleHint styleHint,
+    QFontDatabasePrivate::ExtendedScript script) {
+  return new QList<QString>(
+      self->QFontconfigDatabase::fallbacksForFamily(
+          *family,
+          style,
+          styleHint,
+          script));
+}
+
+//  QStringList QFontconfigDatabase::addApplicationFont(const QByteArray
+//      &fontData, const QString &fileName,
+//      QFontDatabasePrivate::ApplicationFont *applicationFont)
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZN19QFontconfigDatabase18addApplicationFontERK10QByteArrayRK7QStringPN20QFontDatabasePrivate15ApplicationFontE(
+    QFontconfigDatabase *self,
+    const QByteArray *fontData,
+    const QString *fileName,
+    QFontDatabasePrivate::ApplicationFont *applicationFont) {
+  return new QList<QString>(
+      self->QFontconfigDatabase::addApplicationFont(
+          *fontData,
+          *fileName,
+          applicationFont));
 }
 
 #endif  // QT_CONFIG(fontconfig) && QT_CONFIG(freetype) && defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)

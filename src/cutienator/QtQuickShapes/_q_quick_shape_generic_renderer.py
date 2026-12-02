@@ -1358,8 +1358,8 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickShapeGenericRenderer'
 
-  #  A C++ QQuickShapeGenericRenderer Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickShapeGenericRenderer Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickShapeGenericRenderer'
 
@@ -1927,9 +1927,15 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
     #  void QQuickShapeGenericRenderer::setStrokeStyle(int index,
     #      QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
     #      QList<qreal> &dashPattern)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN26QQuickShapeGenericRenderer14setStrokeStyleEiN15QQuickSh'
-        'apePath11StrokeStyleEdRK5QListIdE',
+        'apePath11StrokeStyleEdRK5QListIdE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN26QQuickShapeGenericRenderer14setStrokeStyleEiN15QQ'
+          'uickShapePath11StrokeStyleEdRK5QListIdE')
+    self.uglySide.call(
+        ritual,
         index, strokeStyle.value, dashOffset, self._valueOf(dashPattern),
     )
 

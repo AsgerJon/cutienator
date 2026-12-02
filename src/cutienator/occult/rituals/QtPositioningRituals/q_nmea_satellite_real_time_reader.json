@@ -11,6 +11,10 @@
     "ritual_ZN28QNmeaSatelliteRealTimeReaderD1Ev": ["nothing", "address"],
     "ritual_take_QNmeaSatelliteRealTimeReader": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN28QNmeaSatelliteRealTimeReaderC1EP31QNmeaSatelliteInfoSourcePrivate": [
+      "address", "address"
+    ],
+    "ritual_ZN28QNmeaSatelliteRealTimeReaderC1ERKS_": ["address", "address"]
   }
 }

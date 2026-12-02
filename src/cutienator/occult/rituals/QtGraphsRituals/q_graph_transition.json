@@ -31,6 +31,7 @@
     ],
     "ritual_cast_QGraphTransition_QQmlParserStatus": ["address", "address"],
     "ritual_take_QGraphTransition": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGraphTransition": ["address"],
     "ritual_own_ZN16QGraphTransition10classBeginEv": ["nothing", "address"],
     "ritual_drop_QGraphTransition__QQmlListProperty_QObject": [
       "nothing", "address"

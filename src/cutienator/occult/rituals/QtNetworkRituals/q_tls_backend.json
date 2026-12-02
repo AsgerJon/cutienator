@@ -158,6 +158,7 @@
       "nothing", "address"
     ],
     "ritual_take_QTlsBackend": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTlsBackend": ["address"],
     "ritual_own_ZNK11QTlsBackend7isValidEv": ["bool", "address"],
     "ritual_own_ZNK11QTlsBackend23tlsLibraryVersionNumberEv": [
       "long", "address"
@@ -220,6 +221,13 @@
     "ritual_drop_QTlsBackend__QList_QSsl_ImplementedClass": [
       "nothing", "address"
     ],
-    "ritual_drop_QTlsBackend__QList_int": ["nothing", "address"]
+    "ritual_drop_QTlsBackend__QList_int": ["nothing", "address"],
+    "ritual_ZN11QTlsBackendC1Ev": ["address"],
+    "ritual_own_ZNK11QTlsBackend20systemCaCertificatesEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK11QTlsBackend17ellipticCurvesIdsEv": [
+      "address", "address"
+    ]
   }
 }

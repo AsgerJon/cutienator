@@ -58,6 +58,7 @@
     "ritual_take_QQuickWanderAffector": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWanderAffector": ["address"],
     "ritual_own_ZN20QQuickWanderAffector14affectParticleEP18QQuickParticleDatad": [
       "bool", "address", "address", "double"
     ],

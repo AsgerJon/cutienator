@@ -197,6 +197,13 @@ inline int QQuickImageSelector::calculateScore(const QStringList &states) const
         score += (m_activeStates.size() - m_activeStates.indexOf(states.at(i))) << 1;
     return score;
 }
+
+//  from ../qtdeclarative/src/quickcontrolsimpl/qquickimageselector.cpp, line 192, as _ZNK19QQuickImageSelector14fileExtensionsEv
+inline QStringList QQuickImageSelector::fileExtensions() const
+{
+    static const QStringList extensions = QStringList() << QStringLiteral("png");
+    return extensions;
+}
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QQuickImageSelector may call these functions of it.

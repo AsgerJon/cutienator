@@ -71,6 +71,7 @@
     "ritual_ZN15QPieModelMapperC1ER22QPieModelMapperPrivateP7QObject": [
       "address", "address", "address"
     ],
-    "ritual_take_QPieModelMapper": ["bool", "address", "chars", "address"]
+    "ritual_take_QPieModelMapper": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPieModelMapper": ["address"]
   }
 }

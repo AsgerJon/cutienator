@@ -18,28 +18,44 @@
 //  A QPlatformCapturableWindows that Python can take functions over in. Every QPlatformCapturableWindows
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef bool (*CuteQPlatformCapturableWindowsCall0)(const void *, const QCapturableWindowPrivate *, int *);
+typedef const QList<QCapturableWindow> * (*CuteQPlatformCapturableWindowsCall0)(const void *, int *);
+typedef bool (*CuteQPlatformCapturableWindowsCall1)(const void *, const QCapturableWindowPrivate *, int *);
 class CuteQPlatformCapturableWindows : public QPlatformCapturableWindows {
 public:
   using QPlatformCapturableWindows::QPlatformCapturableWindows;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK26QPlatformCapturableWindows13isWindowValidERK24QCapturableWindowPrivate")) {
+    if (!std::strcmp(key, "_ZNK26QPlatformCapturableWindows7windowsEv")) {
       taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK26QPlatformCapturableWindows13isWindowValidERK24QCapturableWindowPrivate")) {
+      taken[1] = call;
       return true;
     }
     return false;
   }
 
+  //  QList<QCapturableWindow> QPlatformCapturableWindows::windows() const
+  QList<QCapturableWindow> windows() const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQPlatformCapturableWindowsCall0 cuteCall = reinterpret_cast<CuteQPlatformCapturableWindowsCall0>(taken[0]);
+      const QList<QCapturableWindow> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPlatformCapturableWindows::windows();
+  }
+
   //  bool QPlatformCapturableWindows::isWindowValid(const
   //      QCapturableWindowPrivate &a0) const
   bool isWindowValid(const QCapturableWindowPrivate &a0) const override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQPlatformCapturableWindowsCall0 call = reinterpret_cast<CuteQPlatformCapturableWindowsCall0>(taken[0]);
-      bool given = call(this, &a0, &handled);
-      if (handled) return given;
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQPlatformCapturableWindowsCall1 cuteCall = reinterpret_cast<CuteQPlatformCapturableWindowsCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlatformCapturableWindows::isWindowValid(a0);
   }
@@ -110,4 +126,16 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QPlatformCapturableWindows__q23_expected_QCapturableWindow_QString(
     q23::expected<QCapturableWindow, QString> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QCapturableWindow> QPlatformCapturableWindows::windows() const
+extern "C" Q_DECL_EXPORT
+QList<QCapturableWindow> *ritual_own_ZNK26QPlatformCapturableWindows7windowsEv(
+    const QPlatformCapturableWindows *self) {
+  return new QList<QCapturableWindow>(
+      self->QPlatformCapturableWindows::windows());
 }

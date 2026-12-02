@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QFormBuilder, qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -76,9 +76,9 @@ class QDesignerFormBuilder(QFormBuilder):
   'applyProperties', 'loadExtraInfo', 'internalResourceSet', 'deviceProfile'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
   Qt's qdesigner_internal::QDesignerFormBuilder that Python can read are
-  attributes, 5 in all: 'm_core', 'm_deviceProfile',
-  'm_ignoreCreateResources', 'm_tempResourceSet', 'm_mainWidget'; see the
-  section 'NAMESPACE'.
+  attributes, 6 in all: 'm_core', 'm_customWidgetsWithScript',
+  'm_deviceProfile', 'm_ignoreCreateResources', 'm_tempResourceSet',
+  'm_mainWidget'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -436,6 +436,7 @@ class QDesignerFormBuilder(QFormBuilder):
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
   m_core = Field()
+  m_customWidgetsWithScript = Field()
   m_deviceProfile = Field()
   m_ignoreCreateResources = Field()
   m_tempResourceSet = Field()
@@ -460,6 +461,26 @@ class QDesignerFormBuilder(QFormBuilder):
     )
     from . import QDesignerFormEditorInterface
     return QDesignerFormEditorInterface._cuteAt(address)
+
+  @m_customWidgetsWithScript.GET
+  def _getM_customWidgetsWithScript(self) -> QSet[QWidget]:
+    """
+    Reads Qt's data member
+    'qdesigner_internal::QDesignerFormBuilder::WidgetSet
+    qdesigner_internal::QDesignerFormBuilder::m_customWidgetsWithScript' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this qdesigner_internal::QDesignerFormBuilder. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member WidgetSet
+    #      qdesigner_internal::QDesignerFormBuilder::
+    #      m_customWidgetsWithScript
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20QDesignerFormBuilder25m_customWid'
+        'getsWithScript',
+    )
+    from ..QtWidgets import QWidget
+    return QSet[QWidget]._cuteInside(address, self)
 
   @m_deviceProfile.GET
   def _getM_deviceProfile(self) -> qdesigner_internal.DeviceProfile:
@@ -627,6 +648,28 @@ class QDesignerFormBuilder(QFormBuilder):
     self.uglySide.call(
         'ritual_set_18qdesigner_internal20QDesignerFormBuilder6m_core',
         self._addressOf(value),
+    )
+
+  @m_customWidgetsWithScript.SET
+  def _setM_customWidgetsWithScript(self, value: QSet[QWidget]) -> None:
+    """
+    Writes Qt's data member
+    'qdesigner_internal::QDesignerFormBuilder::WidgetSet
+    qdesigner_internal::QDesignerFormBuilder::m_customWidgetsWithScript'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QSet[QWidget](value)
+    if not isinstance(value, QSet[QWidget]):
+      raise TypeException('m_customWidgetsWithScript', value, QSet[QWidget])
+    #  writes the data member WidgetSet
+    #      qdesigner_internal::QDesignerFormBuilder::
+    #      m_customWidgetsWithScript
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal20QDesignerFormBuilder25m_customWid'
+        'getsWithScript',
+        self._valueOf(value),
     )
 
   @m_ignoreCreateResources.SET
@@ -1317,10 +1360,15 @@ class QDesignerFormBuilder(QFormBuilder):
     """
     #  void qdesigner_internal::QDesignerFormBuilder::applyProperties(QObject
     #      *o, const QList<DomProperty *> &properties)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18qdesigner_internal20QDesignerFormBuilder15applyProperti'
-        'esEP7QObjectRK5QListIP11DomPropertyE',
-        self._addressOf(o, 'QObject'), self._valueOf(properties),
+        'esEP7QObjectRK5QListIP11DomPropertyE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18qdesigner_internal20QDesignerFormBuilder15applyPr'
+          'opertiesEP7QObjectRK5QListIP11DomPropertyE')
+    self.uglySide.call(
+        ritual, self._addressOf(o, 'QObject'), self._valueOf(properties),
     )
 
   @overload(DomWidget, QWidget, QWidget)

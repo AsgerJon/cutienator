@@ -83,6 +83,7 @@
     "ritual_take_QQuickLabsPlatformDialog": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickLabsPlatformDialog": ["address"],
     "ritual_own_ZN24QQuickLabsPlatformDialog6acceptEv": [
       "nothing", "address"
     ],

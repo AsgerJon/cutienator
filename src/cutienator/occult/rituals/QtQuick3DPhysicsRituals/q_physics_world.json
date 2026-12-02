@@ -175,6 +175,7 @@
     "ritual_ZN13QPhysicsWorld10getCookingEv": ["address"],
     "ritual_cast_QPhysicsWorld_QQmlParserStatus": ["address", "address"],
     "ritual_take_QPhysicsWorld": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPhysicsWorld": ["address"],
     "ritual_own_ZN13QPhysicsWorld10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN13QPhysicsWorld17componentCompleteEv": [
       "nothing", "address"

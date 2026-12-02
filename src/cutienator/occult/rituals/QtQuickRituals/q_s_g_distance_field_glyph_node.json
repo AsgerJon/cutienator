@@ -170,6 +170,9 @@
     ],
     "ritual_set_25QSGDistanceFieldGlyphNode15m_dirtyMaterial": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_own_ZN25QSGDistanceFieldGlyphNode16invalidateGlyphsERK5QListIjE": [
+      "nothing", "address", "address"
     ]
   }
 }

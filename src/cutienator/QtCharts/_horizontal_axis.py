@@ -17,18 +17,26 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import Qt
+from ..QtWidgets import QGraphicsItem
 from . import CartesianChartAxis
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QSizeF
+  from . import QAbstractAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractAxis = WAIT['QtCharts:QAbstractAxis']
   QSizeF = WAIT['QSizeF']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class HorizontalAxis(CartesianChartAxis):
@@ -44,21 +52,14 @@ class HorizontalAxis(CartesianChartAxis):
 
   Every function of Qt's HorizontalAxis that has a ritual and that Python can
   call so far, 3 names in all: 'sizeHint', 'updateGeometry',
-  'updateMinorTickGeometry'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'updateMinorTickGeometry'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'HorizontalAxis::~HorizontalAxis()': the destructor: Python never
     removes a C++ HorizontalAxis.
-
-  What has no ritual
-  ------------------
-
-  1 of the 5 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -74,9 +75,6 @@ class HorizontalAxis(CartesianChartAxis):
   - Qt tells when it has removed the C++ HorizontalAxis. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's HorizontalAxis that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,8 +89,14 @@ class HorizontalAxis(CartesianChartAxis):
   #  The class of Qt this class stands for.
   __qt_class__ = 'HorizontalAxis'
 
-  #  A C++ HorizontalAxis Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  What C++ makes a HorizontalAxis of, unasked, where a HorizontalAxis is
+  #  taken: the one argument of each constructor Qt does not declare
+  #  'explicit'. A call given one of these where a HorizontalAxis is taken
+  #  makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractAxis',)
+
+  #  A C++ HorizontalAxis Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_HorizontalAxis'
 
@@ -168,20 +172,50 @@ class HorizontalAxis(CartesianChartAxis):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QAbstractAxis)
+  @overload(NoneType)
+  @overload(QAbstractAxis, QGraphicsItem)
+  @overload(QAbstractAxis, NoneType)
+  @overload(NoneType, QGraphicsItem)
+  @overload(NoneType, NoneType)
+  @overload(QAbstractAxis, QGraphicsItem, bool)
+  @overload(QAbstractAxis, NoneType, bool)
+  @overload(NoneType, QGraphicsItem, bool)
+  @overload(NoneType, NoneType, bool)
+  def __init__(
+      self,
+      axis: Optional[QAbstractAxis],
+      item: Optional[QGraphicsItem] = None,
+      intervalAxis: bool = False,
+  ) -> None:
     """
-    Qt's 'HorizontalAxis::HorizontalAxis(QAbstractAxis *axis, QGraphicsItem
-    *item, bool intervalAxis)': the class is abstract, so C++ cannot make
-    one, and the C++ class of ours does not fill in every function it leaves
-    open.
+    Notes what was given, for Qt's
+    'HorizontalAxis::HorizontalAxis(QAbstractAxis *axis, QGraphicsItem *item,
+    bool intervalAxis)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/horizontalaxis.html#HorizontalAxis
+
+    Parameters
+    ----------
+
+    axis : Optional[QAbstractAxis]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    item : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    intervalAxis : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
     """
-    raise NotImplementedError(
-        "'HorizontalAxis.__init__' has no cute function yet. Qt's "
-        "'HorizontalAxis::HorizontalAxis(QAbstractAxis *axis, QGraphicsItem "
-        "*item, bool intervalAxis)': the class is abstract, so C++ cannot "
-        "make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  HorizontalAxis::HorizontalAxis(QAbstractAxis *axis, QGraphicsItem
+    #      *item, bool intervalAxis)
+    self._noteCreation(HorizontalAxis, lambda: Rituals.call(
+        'ritual_ZN14HorizontalAxisC1EP13QAbstractAxisP13QGraphicsItemb',
+        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
+        intervalAxis,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

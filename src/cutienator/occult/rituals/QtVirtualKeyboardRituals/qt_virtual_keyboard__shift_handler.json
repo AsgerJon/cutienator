@@ -101,6 +101,7 @@
     ],
     "ritual_take_QtVirtualKeyboard_ShiftHandler": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QtVirtualKeyboard_ShiftHandler": ["address"]
   }
 }

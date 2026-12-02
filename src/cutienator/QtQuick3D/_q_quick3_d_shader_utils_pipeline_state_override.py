@@ -231,9 +231,9 @@ class QQuick3DShaderUtilsPipelineStateOverride(QQuick3DShaderUtilsRenderCommand)
       'targetBlend6Changed', 'targetBlend7Changed',
   )
 
-  #  A C++ QQuick3DShaderUtilsPipelineStateOverride Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ QQuick3DShaderUtilsPipelineStateOverride Python makes is of a
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuick3DShaderUtilsPipelineStateOverride'
 
   #  Fallback Variables

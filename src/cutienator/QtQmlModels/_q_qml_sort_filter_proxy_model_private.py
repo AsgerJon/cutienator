@@ -58,7 +58,7 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
   -----------
 
   Every function of Qt's QQmlSortFilterProxyModelPrivate that has a ritual
-  and that Python can call so far, 43 names in all: 'q_func',
+  and that Python can call so far, 44 names in all: 'q_func',
   'containRoleForRecursiveFilter', 'recursiveParentAcceptsRow',
   'recursiveChildAcceptsRow', 'needsReorder', 'updatePrimaryColumn',
   'findPrimarySortColumn', 'changePersistentIndexList', 'beginInsertRows',
@@ -75,14 +75,15 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
   '_q_sourceColumnsAboutToBeRemoved', '_q_sourceColumnsRemoved',
   '_q_sourceColumnsAboutToBeMoved', '_q_sourceColumnsMoved', 'proxyModel',
   'filterAcceptsRowInternal', 'filterAcceptsRow',
-  'filterAcceptsColumnInternal', 'filterAcceptsColumn', 'lessThan'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QQmlSortFilterProxyModelPrivate
-  that Python can read are attributes, 13 in all: 'm_lastTopSource',
-  'm_itemsBeingRemoved', 'm_completeInsert', 'm_savedLayoutChangeParents',
-  'm_componentCompleted', 'm_filters', 'm_sorters', 'm_dynamicSortFilter',
-  'm_recursiveFiltering', 'm_autoAcceptChildRows', 'm_primarySortColumn',
-  'm_proxySortColumn', 'm_sortOrder'; see the section 'NAMESPACE'.
+  'filterAcceptsColumnInternal', 'filterAcceptsColumn', 'sort_source_rows',
+  'lessThan'. None can be made from Python: one comes out of a function of
+  another class that gives one back. The data members of Qt's
+  QQmlSortFilterProxyModelPrivate that Python can read are attributes, 13 in
+  all: 'm_lastTopSource', 'm_itemsBeingRemoved', 'm_completeInsert',
+  'm_savedLayoutChangeParents', 'm_componentCompleted', 'm_filters',
+  'm_sorters', 'm_dynamicSortFilter', 'm_recursiveFiltering',
+  'm_autoAcceptChildRows', 'm_primarySortColumn', 'm_proxySortColumn',
+  'm_sortOrder'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,9 +104,6 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
     QSortFilterProxyModelHelper::Mapping *>::const_iterator', which has no
     cute class: '__iter__' goes through the elements where the class has 'at'
     and 'size'.
-  - Qt's 'void QQmlSortFilterProxyModelPrivate::sort_source_rows(QList<int>
-    &source_rows, const QModelIndex &source_parent) const': names
-    'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -152,9 +150,9 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
           'ritual_cast_QQmlSortFilterProxyModelPrivate_QSortFilterProxyModelHelper',
   }
 
-  #  A C++ QQmlSortFilterProxyModelPrivate Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QQmlSortFilterProxyModelPrivate Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlSortFilterProxyModelPrivate'
 
   #  The functions Qt calls itself that QQmlSortFilterProxyModelPrivate is
@@ -956,20 +954,22 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
     Qt's
     'QQmlSortFilterProxyModelPrivate::QQmlSortFilterProxyModelPrivate()':
     leans on 'non-virtual thunk to
-    QQmlSortFilterProxyModelPrivate::changePersistentIndexList(
-    QList<QModelIndex> const&, QList<QModelIndex> const&)', which Qt's source
-    does not mark for use from outside Qt and has no code for that could be
-    taken.
+    QQmlSortFilterProxyModelPrivate::createIndex(int, int,
+    QHash<QtPrivate::QModelIndexWrapper,
+    QSortFilterProxyModelHelper::Mapping*>::const_iterator) const', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
     """
     raise NotImplementedError(
         "'QQmlSortFilterProxyModelPrivate.__init__' has no cute function "
         "yet. Qt's "
         "'QQmlSortFilterProxyModelPrivate::QQmlSortFilterProxyModelPrivate()"
         "': leans on 'non-virtual thunk to "
-        "QQmlSortFilterProxyModelPrivate::changePersistentIndexList(QList<QM"
-        "odelIndex> const&, QList<QModelIndex> const&)', which Qt's source "
-        "does not mark for use from outside Qt and has no code for that "
-        "could be taken.")
+        "QQmlSortFilterProxyModelPrivate::createIndex(int, int, "
+        "QHash<QtPrivate::QModelIndexWrapper, "
+        "QSortFilterProxyModelHelper::Mapping*>::const_iterator) const', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1054,11 +1054,14 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
     """
     #  void QQmlSortFilterProxyModelPrivate::changePersistentIndexList(const
     #      QModelIndexList &from, const QModelIndexList &to)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN31QQmlSortFilterProxyModelPrivate25changePersistentIndexL'
-        'istERK5QListI11QModelIndexES4_',
-        self._valueOf(from_), self._valueOf(to),
-    )
+        'istERK5QListI11QModelIndexES4_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN31QQmlSortFilterProxyModelPrivate25changePersistent'
+          'IndexListERK5QListI11QModelIndexES4_')
+    self.uglySide.call(ritual, self._valueOf(from_), self._valueOf(to))
 
   @overload(QModelIndex, int, int)
   def beginInsertRows(
@@ -1974,6 +1977,51 @@ class QQmlSortFilterProxyModelPrivate(QAbstractProxyModelPrivate, QSortFilterPro
         self._valueOf(sourceParent), sourceStart, sourceEnd,
         self._valueOf(destParent), dest,
     )
+
+  @overload(QList[int], QModelIndex)
+  def sort_source_rows(
+      self,
+      source_rows: QList[int],
+      source_parent: QModelIndex,
+  ) -> QList[int]:
+    """
+    Calls Qt's 'void
+    QQmlSortFilterProxyModelPrivate::sort_source_rows(QList<int>
+    &source_rows, const QModelIndex &source_parent) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsortfilterproxymodelprivate.html
+
+    Parameters
+    ----------
+
+    source_rows : QList[int]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    source_parent : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QList[int]
+      What Qt left in 'source_rows', in that order.
+    """
+    #  void QQmlSortFilterProxyModelPrivate::sort_source_rows(QList<int>
+    #      &source_rows, const QModelIndex &source_parent) const
+    ritual = (
+        'ritual_ZNK31QQmlSortFilterProxyModelPrivate16sort_source_rowsER5QL'
+        'istIiERK11QModelIndex')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK31QQmlSortFilterProxyModelPrivate16sort_source_row'
+          'sER5QListIiERK11QModelIndex')
+    self.uglySide.call(
+        ritual, self._valueOf(source_rows), self._valueOf(source_parent),
+    )
+    return source_rows
 
   @staticmethod
   def init(*__, **_) -> Never:

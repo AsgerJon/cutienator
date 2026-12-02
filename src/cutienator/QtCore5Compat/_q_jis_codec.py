@@ -132,8 +132,8 @@ class QJisCodec(QTextCodec):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QJisCodec'
 
-  #  A C++ QJisCodec Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QJisCodec Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QJisCodec'
 
@@ -198,7 +198,10 @@ class QJisCodec(QTextCodec):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QJisCodec::aliases() const
-    address = self.uglySide.call('ritual_ZNK9QJisCodec7aliasesEv')
+    ritual = 'ritual_ZNK9QJisCodec7aliasesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK9QJisCodec7aliasesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 

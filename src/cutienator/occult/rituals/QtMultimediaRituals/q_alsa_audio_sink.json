@@ -25,6 +25,7 @@
     "ritual_ZN14QAlsaAudioSink9setFormatEv": ["int", "address"],
     "ritual_ZN14QAlsaAudioSink5closeEv": ["nothing", "address"],
     "ritual_take_QAlsaAudioSink": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAlsaAudioSink": ["address"],
     "ritual_own_ZN14QAlsaAudioSink4stopEv": ["nothing", "address"],
     "ritual_own_ZN14QAlsaAudioSink5resetEv": ["nothing", "address"],
     "ritual_own_ZN14QAlsaAudioSink7suspendEv": ["nothing", "address"],

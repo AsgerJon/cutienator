@@ -151,6 +151,7 @@
     "ritual_take_QWaylandCompositor": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWaylandCompositor": ["address"],
     "ritual_own_ZN18QWaylandCompositor6createEv": ["nothing", "address"],
     "ritual_own_ZN18QWaylandCompositor11grabSurfaceEP22QWaylandSurfaceGrabberRK17QWaylandBufferRef": [
       "nothing", "address", "address", "address"

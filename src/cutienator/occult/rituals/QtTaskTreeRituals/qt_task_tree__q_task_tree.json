@@ -19,6 +19,7 @@
     "ritual_take_QtTaskTree_QTaskTree": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtTaskTree_QTaskTree": ["address"],
     "ritual_own_ZN10QtTaskTree9QTaskTree5eventEP6QEvent": [
       "bool", "address", "address"
     ],

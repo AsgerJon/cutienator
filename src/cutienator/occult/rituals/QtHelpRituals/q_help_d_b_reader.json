@@ -46,6 +46,7 @@
     ],
     "ritual_ZN13QHelpDBReader6initDBEv": ["bool", "address"],
     "ritual_take_QHelpDBReader": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHelpDBReader": ["address"],
     "ritual_drop_QHelpDBReader__QList_QStringList": ["nothing", "address"],
     "ritual_drop_QHelpDBReader__QMultiMap_QString_QByteArray": [
       "nothing", "address"

@@ -48,6 +48,7 @@
     "ritual_ZN9QShortcut20activatedAmbiguouslyEv": ["nothing", "address"],
     "ritual_ZN9QShortcut5eventEP6QEvent": ["bool", "address", "address"],
     "ritual_take_QShortcut": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QShortcut": ["address"],
     "ritual_own_ZN9QShortcut5eventEP6QEvent": ["bool", "address", "address"],
     "ritual_ZNK9QShortcut12parentWidgetIP7QObjectEET_v": [
       "address", "address"

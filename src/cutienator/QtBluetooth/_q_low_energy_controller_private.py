@@ -107,9 +107,9 @@ class QLowEnergyControllerPrivate(QObject):
   ------------------
 
   6 of the 35 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open; 1 Qt's library has no name for it, and its code in
-  Qt's source does not compile apart from its file; 1 leans on
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open; 1 Qt's library has no name for it, and its code in Qt's
+  source does not compile apart from its file; 1 leans on
   'QLowEnergyControllerPrivate; 1 leans on 'QLowEnergyServicePrivate.
 
   What to expect
@@ -145,9 +145,9 @@ class QLowEnergyControllerPrivate(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QLowEnergyControllerPrivate'
 
-  #  A C++ QLowEnergyControllerPrivate Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QLowEnergyControllerPrivate Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QLowEnergyControllerPrivate'
 
   #  The functions Qt calls itself that QLowEnergyControllerPrivate is the
@@ -692,14 +692,14 @@ class QLowEnergyControllerPrivate(QObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QLowEnergyControllerPrivate::QLowEnergyControllerPrivate()': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    class is abstract, so C++ cannot make one, and the Cute++ class does not
+    fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QLowEnergyControllerPrivate.__init__' has no cute function yet. "
         "Qt's 'QLowEnergyControllerPrivate::QLowEnergyControllerPrivate()': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+        "the class is abstract, so C++ cannot make one, and the Cute++ "
+        "class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

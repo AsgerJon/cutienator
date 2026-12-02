@@ -147,9 +147,9 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QConcatenateTablesProxyModel'
 
-  #  A C++ QConcatenateTablesProxyModel Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QConcatenateTablesProxyModel Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QConcatenateTablesProxyModel'
 
   #  Fallback Variables
@@ -333,10 +333,13 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
     """
     #  QMap<int, QVariant> QConcatenateTablesProxyModel::itemData(const
     #      QModelIndex &proxyIndex) const
-    address = self.uglySide.call(
-        'ritual_ZNK28QConcatenateTablesProxyModel8itemDataERK11QModelIndex',
-        self._valueOf(proxyIndex),
-    )
+    ritual = (
+        'ritual_ZNK28QConcatenateTablesProxyModel8itemDataERK11QModelIndex')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK28QConcatenateTablesProxyModel8itemDataERK11QModel'
+          'Index')
+    address = self.uglySide.call(ritual, self._valueOf(proxyIndex))
     from . import QVariant
     return QMap[int, QVariant]._cuteOwning(address)
 
@@ -578,9 +581,10 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QConcatenateTablesProxyModel::mimeTypes() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QConcatenateTablesProxyModel9mimeTypesEv',
-    )
+    ritual = 'ritual_ZNK28QConcatenateTablesProxyModel9mimeTypesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK28QConcatenateTablesProxyModel9mimeTypesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(QList[QModelIndex])
@@ -609,11 +613,14 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
     """
     #  QMimeData *QConcatenateTablesProxyModel::mimeData(const
     #      QModelIndexList &indexes) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK28QConcatenateTablesProxyModel8mimeDataERK5QListI11QMode'
-        'lIndexE',
-        self._valueOf(indexes),
-    )
+        'lIndexE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK28QConcatenateTablesProxyModel8mimeDataERK5QListI1'
+          '1QModelIndexE')
+    address = self.uglySide.call(ritual, self._valueOf(indexes))
     from . import QMimeData
     return QMimeData._cuteAt(address)
 
@@ -719,9 +726,10 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> QConcatenateTablesProxyModel::roleNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK28QConcatenateTablesProxyModel9roleNamesEv',
-    )
+    ritual = 'ritual_ZNK28QConcatenateTablesProxyModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK28QConcatenateTablesProxyModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from . import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 
@@ -798,10 +806,15 @@ class QConcatenateTablesProxyModel(QAbstractItemModel):
     """
     #  bool QConcatenateTablesProxyModel::setItemData(const QModelIndex
     #      &index, const QMap<int, QVariant> &roles)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN28QConcatenateTablesProxyModel11setItemDataERK11QModelInd'
-        'exRK4QMapIi8QVariantE',
-        self._valueOf(index), self._valueOf(roles),
+        'exRK4QMapIi8QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN28QConcatenateTablesProxyModel11setItemDataERK11QMo'
+          'delIndexRK4QMapIi8QVariantE')
+    return self.uglySide.call(
+        ritual, self._valueOf(index), self._valueOf(roles),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

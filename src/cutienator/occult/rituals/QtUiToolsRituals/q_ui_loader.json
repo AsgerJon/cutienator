@@ -50,6 +50,7 @@
     "ritual_ZN9QUiLoader6d_funcEv": ["address", "address"],
     "ritual_ZNK9QUiLoader6d_funcEv": ["address", "address"],
     "ritual_take_QUiLoader": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QUiLoader": ["address"],
     "ritual_own_ZN9QUiLoader12createWidgetERK7QStringP7QWidgetS2_": [
       "address", "address", "text", "address", "text"
     ],

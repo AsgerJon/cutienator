@@ -26,6 +26,7 @@
     "ritual_take_QQuickPathCatmullRomCurve": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickPathCatmullRomCurve": ["address"],
     "ritual_own_ZN25QQuickPathCatmullRomCurve9addToPathER12QPainterPathRK14QQuickPathData": [
       "nothing", "address", "address", "address"
     ]

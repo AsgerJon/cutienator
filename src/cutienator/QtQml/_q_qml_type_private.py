@@ -74,8 +74,8 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     removes a C++ QQmlTypePrivate.
   - Qt's 'void QQmlTypePrivate::createListOfPossibleConflictingItems(const
     QMetaObject *metaObject, QList<EnumInfo> &enumInfoList, QStringList path)
-    const': names 'QList<QQmlTypePrivate::EnumInfo>', which has no cute class
-    yet.
+    const': names a list of 'QQmlTypePrivate::EnumInfo', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -2560,16 +2560,17 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'void QQmlTypePrivate::createListOfPossibleConflictingItems(const
     QMetaObject *metaObject, QList<EnumInfo> &enumInfoList, QStringList path)
-    const': names 'QList<QQmlTypePrivate::EnumInfo>', which has no cute class
-    yet.
+    const': names a list of 'QQmlTypePrivate::EnumInfo', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
     """
     raise NotImplementedError(
         "'QQmlTypePrivate.createListOfPossibleConflictingItems' has no cute "
         "function yet. Qt's 'void "
         "QQmlTypePrivate::createListOfPossibleConflictingItems(const "
         "QMetaObject *metaObject, QList<EnumInfo> &enumInfoList, "
-        "QStringList path) const': names "
-        "'QList<QQmlTypePrivate::EnumInfo>', which has no cute class yet.")
+        "QStringList path) const': names a list of "
+        "'QQmlTypePrivate::EnumInfo', whose class has no rituals of that "
+        "list, so its cute class makes no kind of list of it.")
 
   @staticmethod
   def doGetEnumOp(*__, **_) -> Never:

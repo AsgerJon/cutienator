@@ -54,6 +54,7 @@
     "ritual_ZN11QScrollArea6d_funcEv": ["address", "address"],
     "ritual_ZNK11QScrollArea6d_funcEv": ["address", "address"],
     "ritual_take_QScrollArea": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QScrollArea": ["address"],
     "ritual_own_ZNK11QScrollArea8sizeHintEv": ["address", "address"],
     "ritual_own_ZN11QScrollArea18focusNextPrevChildEb": [
       "bool", "address", "bool"

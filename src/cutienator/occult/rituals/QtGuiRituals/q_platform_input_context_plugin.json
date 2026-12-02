@@ -23,6 +23,10 @@
     ],
     "ritual_take_QPlatformInputContextPlugin": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QPlatformInputContextPlugin": ["address"],
+    "ritual_ZN27QPlatformInputContextPluginC1EP7QObject": [
+      "address", "address"
     ]
   }
 }

@@ -61,6 +61,7 @@
     "ritual_ZN9QGroupBox6d_funcEv": ["address", "address"],
     "ritual_ZNK9QGroupBox6d_funcEv": ["address", "address"],
     "ritual_take_QGroupBox": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGroupBox": ["address"],
     "ritual_own_ZNK9QGroupBox15minimumSizeHintEv": ["address", "address"],
     "ritual_own_ZN9QGroupBox5eventEP6QEvent": ["bool", "address", "address"],
     "ritual_own_ZN9QGroupBox10childEventEP11QChildEvent": [

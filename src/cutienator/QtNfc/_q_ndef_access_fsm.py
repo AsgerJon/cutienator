@@ -18,6 +18,7 @@ from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,8 +44,8 @@ class QNdefAccessFsm(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QNdefAccessFsm that has a ritual and that Python can
   call so far, 4 names in all: 'provideResponse', 'detectNdefSupport',
-  'readMessages', 'writeMessages'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'readMessages', 'writeMessages'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,9 +60,7 @@ class QNdefAccessFsm(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 12 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  4 of the 12 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -75,7 +74,7 @@ class QNdefAccessFsm(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QNdefAccessFsm.
   - Each name of Qt's QNdefAccessFsm that has no cute function yet,
-    '__init__', 'getCommand', 'getMessage', holds a function that raises
+    'getCommand', 'getMessage', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -106,8 +105,8 @@ class QNdefAccessFsm(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNdefAccessFsm'
 
-  #  A C++ QNdefAccessFsm Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QNdefAccessFsm Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QNdefAccessFsm'
 
@@ -121,10 +120,6 @@ class QNdefAccessFsm(CuteMixin, metaclass=MetaCute):
       ),
       'getMessage': (
           'QNdefMessage QNdefAccessFsm::getMessage(Action &)',
-      ),
-      'writeMessages': (
-          'Action QNdefAccessFsm::writeMessages(const QList<QNdefMessage> '
-          '&)',
       ),
   }
 
@@ -149,6 +144,13 @@ class QNdefAccessFsm(CuteMixin, metaclass=MetaCute):
           ('_ZN14QNdefAccessFsm12readMessagesEv',
            ('int', 'enum', 'QtNfc:QNdefAccessFsm.Action'),
            ()),
+      ),
+      'writeMessages': (
+          ('_ZN14QNdefAccessFsm13writeMessagesERK5QListI12QNdefMessageE',
+           ('int', 'enum', 'QtNfc:QNdefAccessFsm.Action'),
+           (
+               ('address', 'list', 'QList|QtNfc:QNdefMessage'),
+           )),
       ),
   }
 
@@ -180,18 +182,18 @@ class QNdefAccessFsm(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QNdefAccessFsm::QNdefAccessFsm()': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QNdefAccessFsm::QNdefAccessFsm()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qndefaccessfsm.html#QNdefAccessFsm
     """
-    raise NotImplementedError(
-        "'QNdefAccessFsm.__init__' has no cute function yet. Qt's "
-        "'QNdefAccessFsm::QNdefAccessFsm()': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  QNdefAccessFsm::QNdefAccessFsm()
+    self._noteCreation(QNdefAccessFsm, lambda: Rituals.call(
+        'ritual_ZN14QNdefAccessFsmC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,10 +279,13 @@ class QNdefAccessFsm(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(QList[QNdefMessage])
+  @abstract
   def writeMessages(self, messages: QList[QNdefMessage]) -> Action:
     """
-    Calls Qt's 'Action QNdefAccessFsm::writeMessages(const
-    QList<QNdefMessage> &messages)'.
+    Qt's 'Action QNdefAccessFsm::writeMessages(const QList<QNdefMessage>
+    &messages)', an abstract method: a class built on QNdefAccessFsm writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qndefaccessfsm.html#writeMessages
 
@@ -299,12 +304,6 @@ class QNdefAccessFsm(CuteMixin, metaclass=MetaCute):
       The member standing for the number Qt gave back. For a number Qt gives
       no name it is the member without a name that 'Action(number)' gives.
     """
-    #  Action QNdefAccessFsm::writeMessages(const QList<QNdefMessage>
-    #      &messages)
-    return QNdefAccessFsm.Action(self.uglySide.call(
-        'ritual_ZN14QNdefAccessFsm13writeMessagesERK5QListI12QNdefMessageE',
-        self._valueOf(messages),
-    ))
 
   @staticmethod
   def getCommand(*__, **_) -> Never:

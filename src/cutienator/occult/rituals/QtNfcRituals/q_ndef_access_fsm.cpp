@@ -20,10 +20,11 @@ typedef int (*CuteQNdefAccessFsmCall1)(const void *, const QByteArray *, int *);
 typedef const QNdefMessage * (*CuteQNdefAccessFsmCall2)(const void *, QNdefAccessFsm::Action *, int *);
 typedef int (*CuteQNdefAccessFsmCall3)(const void *, int *);
 typedef int (*CuteQNdefAccessFsmCall4)(const void *, int *);
+typedef int (*CuteQNdefAccessFsmCall5)(const void *, const QList<QNdefMessage> *, int *);
 class CuteQNdefAccessFsm : public QNdefAccessFsm {
 public:
   using QNdefAccessFsm::QNdefAccessFsm;
-  void *taken[5] = {};
+  void *taken[6] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN14QNdefAccessFsm10getCommandERNS_6ActionE")) {
@@ -46,16 +47,20 @@ public:
       taken[4] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZN14QNdefAccessFsm13writeMessagesERK5QListI12QNdefMessageE")) {
+      taken[5] = call;
+      return true;
+    }
     return false;
   }
 
   //  QByteArray QNdefAccessFsm::getCommand(Action &nextAction)
   QByteArray getCommand(QNdefAccessFsm::Action &nextAction) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQNdefAccessFsmCall0 call = reinterpret_cast<CuteQNdefAccessFsmCall0>(taken[0]);
-      const QByteArray * given = call(this, &nextAction, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQNdefAccessFsmCall0 cuteCall = reinterpret_cast<CuteQNdefAccessFsmCall0>(taken[0]);
+      const QByteArray * cuteGiven = cuteCall(this, &nextAction, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QByteArray();
   }
@@ -64,10 +69,10 @@ public:
   QNdefAccessFsm::Action provideResponse(
       const QByteArray &response) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQNdefAccessFsmCall1 call = reinterpret_cast<CuteQNdefAccessFsmCall1>(taken[1]);
-      int given = call(this, &response, &handled);
-      if (handled) return static_cast<QNdefAccessFsm::Action>(given);
+      int cuteHandled = 0;
+      CuteQNdefAccessFsmCall1 cuteCall = reinterpret_cast<CuteQNdefAccessFsmCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &response, &cuteHandled);
+      if (cuteHandled) return static_cast<QNdefAccessFsm::Action>(cuteGiven);
     }
     return QNdefAccessFsm::Action();
   }
@@ -75,10 +80,10 @@ public:
   //  QNdefMessage QNdefAccessFsm::getMessage(Action &nextAction)
   QNdefMessage getMessage(QNdefAccessFsm::Action &nextAction) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQNdefAccessFsmCall2 call = reinterpret_cast<CuteQNdefAccessFsmCall2>(taken[2]);
-      const QNdefMessage * given = call(this, &nextAction, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQNdefAccessFsmCall2 cuteCall = reinterpret_cast<CuteQNdefAccessFsmCall2>(taken[2]);
+      const QNdefMessage * cuteGiven = cuteCall(this, &nextAction, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QNdefMessage();
   }
@@ -86,10 +91,10 @@ public:
   //  Action QNdefAccessFsm::detectNdefSupport()
   QNdefAccessFsm::Action detectNdefSupport() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQNdefAccessFsmCall3 call = reinterpret_cast<CuteQNdefAccessFsmCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QNdefAccessFsm::Action>(given);
+      int cuteHandled = 0;
+      CuteQNdefAccessFsmCall3 cuteCall = reinterpret_cast<CuteQNdefAccessFsmCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QNdefAccessFsm::Action>(cuteGiven);
     }
     return QNdefAccessFsm::Action();
   }
@@ -97,10 +102,23 @@ public:
   //  Action QNdefAccessFsm::readMessages()
   QNdefAccessFsm::Action readMessages() override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQNdefAccessFsmCall4 call = reinterpret_cast<CuteQNdefAccessFsmCall4>(taken[4]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QNdefAccessFsm::Action>(given);
+      int cuteHandled = 0;
+      CuteQNdefAccessFsmCall4 cuteCall = reinterpret_cast<CuteQNdefAccessFsmCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QNdefAccessFsm::Action>(cuteGiven);
+    }
+    return QNdefAccessFsm::Action();
+  }
+
+  //  Action QNdefAccessFsm::writeMessages(const QList<QNdefMessage>
+  //      &messages)
+  QNdefAccessFsm::Action writeMessages(
+      const QList<QNdefMessage> &messages) override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQNdefAccessFsmCall5 cuteCall = reinterpret_cast<CuteQNdefAccessFsmCall5>(taken[5]);
+      int cuteGiven = cuteCall(this, &messages, &cuteHandled);
+      if (cuteHandled) return static_cast<QNdefAccessFsm::Action>(cuteGiven);
     }
     return QNdefAccessFsm::Action();
   }

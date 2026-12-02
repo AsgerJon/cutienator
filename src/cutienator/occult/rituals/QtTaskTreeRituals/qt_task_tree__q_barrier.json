@@ -16,6 +16,7 @@
     "ritual_take_QtTaskTree_QBarrier": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtTaskTree_QBarrier": ["address"],
     "ritual_own_ZN10QtTaskTree8QBarrier5eventEP6QEvent": [
       "bool", "address", "address"
     ],

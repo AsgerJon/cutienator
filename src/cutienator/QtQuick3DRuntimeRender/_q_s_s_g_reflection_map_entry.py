@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QMap
+from ..QtQuick3DUtils import QSSGRenderTextureCubeFace
 from . import QSSGRenderReflectionProbe
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -58,14 +59,15 @@ class QSSGReflectionMapEntry(CuteMixin, metaclass=MetaCute):
   Python can call so far, 4 names in all: 'withRhiTexturedCubeMap',
   'withRhiCubeMap', 'renderMips', 'destroyRhiResources'. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGReflectionMapEntry that Python can read are attributes, 20 in all:
+  QSSGReflectionMapEntry that Python can read are attributes, 21 in all:
   'm_probeIndex', 'm_rhiCube', 'm_rhiPrefilteredCube', 'm_rhiDepthStencil',
   'm_rhiRenderPassDesc', 'm_prefilterPipeline', 'm_irradiancePipeline',
   'm_prefilterSrb', 'm_irradianceSrb', 'm_prefilterVertBuffer',
   'm_prefilterFragBuffer', 'm_irradianceFragBuffer',
   'm_rhiPrefilterRenderPassDesc', 'm_prefilterMipLevelSizes',
   'm_viewProjection', 'm_needsRender', 'm_rendered', 'm_timeSlicing',
-  'm_timeSliceFrame', 'profilingId'; see the section 'NAMESPACE'.
+  'm_timeSliceFrame', 'm_timeSliceFace', 'profilingId'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,9 +75,6 @@ class QSSGReflectionMapEntry(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGReflectionMapEntry::~QSSGReflectionMapEntry()': the destructor:
     Python removes its C++ QSSGReflectionMapEntry by it, and has no other use
     for it.
-  - Qt's 'reads the data member QSSGRenderTextureCubeFace
-    QSSGReflectionMapEntry::m_timeSliceFace': gives the enum
-    'QSSGRenderTextureCubeFace', whose class cannot be named here.
 
   What to expect
   --------------
@@ -239,6 +238,7 @@ class QSSGReflectionMapEntry(CuteMixin, metaclass=MetaCute):
   m_rendered = Field()
   m_timeSlicing = Field()
   m_timeSliceFrame = Field()
+  m_timeSliceFace = Field()
   profilingId = Field()
 
   #  Virtual Variables
@@ -501,6 +501,18 @@ class QSSGReflectionMapEntry(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_22QSSGReflectionMapEntry16m_timeSliceFrame',
     )
+
+  @m_timeSliceFace.GET
+  def _getM_timeSliceFace(self) -> QSSGRenderTextureCubeFace:
+    """
+    Reads Qt's data member 'QSSGRenderTextureCubeFace
+    QSSGReflectionMapEntry::m_timeSliceFace'.
+    """
+    #  reads the data member QSSGRenderTextureCubeFace
+    #      QSSGReflectionMapEntry::m_timeSliceFace
+    return QSSGRenderTextureCubeFace(self.uglySide.call(
+        'ritual_get_22QSSGReflectionMapEntry15m_timeSliceFace',
+    ))
 
   @profilingId.GET
   def _getProfilingId(self) -> int:
@@ -840,6 +852,22 @@ class QSSGReflectionMapEntry(CuteMixin, metaclass=MetaCute):
     #  writes the data member int QSSGReflectionMapEntry::m_timeSliceFrame
     self.uglySide.call(
         'ritual_set_22QSSGReflectionMapEntry16m_timeSliceFrame', value,
+    )
+
+  @m_timeSliceFace.SET
+  def _setM_timeSliceFace(self, value: QSSGRenderTextureCubeFace) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureCubeFace
+    QSSGReflectionMapEntry::m_timeSliceFace'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderTextureCubeFace):
+      raise TypeException(
+          'm_timeSliceFace', value, QSSGRenderTextureCubeFace)
+    #  writes the data member QSSGRenderTextureCubeFace
+    #      QSSGReflectionMapEntry::m_timeSliceFace
+    self.uglySide.call(
+        'ritual_set_22QSSGReflectionMapEntry15m_timeSliceFace', value.value,
     )
 
   @profilingId.SET

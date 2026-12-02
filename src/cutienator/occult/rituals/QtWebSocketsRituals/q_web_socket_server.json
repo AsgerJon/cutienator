@@ -129,6 +129,7 @@
     ],
     "ritual_ZN16QWebSocketServer6closedEv": ["nothing", "address"],
     "ritual_take_QWebSocketServer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWebSocketServer": ["address"],
     "ritual_own_ZN16QWebSocketServer21nextPendingConnectionEv": [
       "address", "address"
     ],

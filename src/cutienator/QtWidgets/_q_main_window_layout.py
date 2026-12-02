@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt, QList, QSet
 from . import QLayout, QLayoutItem, QMainWindow, QTabWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -76,11 +76,11 @@ class QMainWindowLayout(QLayout):
   'tabChanged', 'tabMoved', 'tabifyWhileFloating', 'showTabBars'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's QMainWindowLayout that Python can read
-  are attributes, 16 in all: 'layoutState', 'savedState', 'dockOptions',
-  'statusbar', '_documentMode', 'verticalTabsEnabled', 'sep', '_tabShape',
-  'szHint', 'minSize', 'currentGapPos', 'currentGapRect', 'pluggingWidget',
-  'isInApplyState', 'draggingWidget', 'isInRestoreState'; see the section
-  'NAMESPACE'.
+  are attributes, 18 in all: 'layoutState', 'savedState', 'dockOptions',
+  'statusbar', '_documentMode', 'usedTabBars', 'verticalTabsEnabled',
+  'usedSeparatorWidgets', 'sep', '_tabShape', 'szHint', 'minSize',
+  'currentGapPos', 'currentGapRect', 'pluggingWidget', 'isInApplyState',
+  'draggingWidget', 'isInRestoreState'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -176,7 +176,7 @@ class QMainWindowLayout(QLayout):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMainWindowLayout'
 
-  #  A C++ QMainWindowLayout Python makes is of a C++ class of ours, in which
+  #  A C++ QMainWindowLayout Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QMainWindowLayout'
@@ -196,7 +196,9 @@ class QMainWindowLayout(QLayout):
   dockOptions = Field()
   statusbar = Field()
   _documentMode = Field()
+  usedTabBars = Field()
   verticalTabsEnabled = Field()
+  usedSeparatorWidgets = Field()
   sep = Field()
   _tabShape = Field()
   szHint = Field()
@@ -277,6 +279,21 @@ class QMainWindowLayout(QLayout):
         'ritual_get_17QMainWindowLayout13_documentMode',
     )
 
+  @usedTabBars.GET
+  def _getUsedTabBars(self) -> QSet[QTabBar]:
+    """
+    Reads Qt's data member 'QSet<QTabBar *> QMainWindowLayout::usedTabBars'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QMainWindowLayout. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSet<QTabBar *> QMainWindowLayout::usedTabBars
+    address = self.uglySide.call(
+        'ritual_get_17QMainWindowLayout11usedTabBars',
+    )
+    from . import QTabBar
+    return QSet[QTabBar]._cuteInside(address, self)
+
   @verticalTabsEnabled.GET
   def _getVerticalTabsEnabled(self) -> bool:
     """
@@ -286,6 +303,22 @@ class QMainWindowLayout(QLayout):
     return self.uglySide.call(
         'ritual_get_17QMainWindowLayout19verticalTabsEnabled',
     )
+
+  @usedSeparatorWidgets.GET
+  def _getUsedSeparatorWidgets(self) -> QSet[QWidget]:
+    """
+    Reads Qt's data member 'QSet<QWidget *>
+    QMainWindowLayout::usedSeparatorWidgets' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QMainWindowLayout. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QWidget *>
+    #      QMainWindowLayout::usedSeparatorWidgets
+    address = self.uglySide.call(
+        'ritual_get_17QMainWindowLayout20usedSeparatorWidgets',
+    )
+    from . import QWidget
+    return QSet[QWidget]._cuteInside(address, self)
 
   @sep.GET
   def _getSep(self) -> int:
@@ -761,6 +794,22 @@ class QMainWindowLayout(QLayout):
         'ritual_set_17QMainWindowLayout13_documentMode', value,
     )
 
+  @usedTabBars.SET
+  def _setUsedTabBars(self, value: QSet[QTabBar]) -> None:
+    """
+    Writes Qt's data member 'QSet<QTabBar *> QMainWindowLayout::usedTabBars'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTabBar
+    if isinstance(value, (list, tuple)):
+      value = QSet[QTabBar](value)
+    if not isinstance(value, QSet[QTabBar]):
+      raise TypeException('usedTabBars', value, QSet[QTabBar])
+    #  writes the data member QSet<QTabBar *> QMainWindowLayout::usedTabBars
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout11usedTabBars', self._valueOf(value),
+    )
+
   @verticalTabsEnabled.SET
   def _setVerticalTabsEnabled(self, value: bool) -> None:
     """
@@ -772,6 +821,25 @@ class QMainWindowLayout(QLayout):
     #  writes the data member bool QMainWindowLayout::verticalTabsEnabled
     self.uglySide.call(
         'ritual_set_17QMainWindowLayout19verticalTabsEnabled', value,
+    )
+
+  @usedSeparatorWidgets.SET
+  def _setUsedSeparatorWidgets(self, value: QSet[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QSet<QWidget *>
+    QMainWindowLayout::usedSeparatorWidgets'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QSet[QWidget](value)
+    if not isinstance(value, QSet[QWidget]):
+      raise TypeException('usedSeparatorWidgets', value, QSet[QWidget])
+    #  writes the data member QSet<QWidget *>
+    #      QMainWindowLayout::usedSeparatorWidgets
+    self.uglySide.call(
+        'ritual_set_17QMainWindowLayout20usedSeparatorWidgets',
+        self._valueOf(value),
     )
 
   @sep.SET

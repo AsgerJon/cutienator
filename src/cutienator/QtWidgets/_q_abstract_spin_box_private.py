@@ -23,7 +23,7 @@ from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QMetaType
 from ..QtGui import QValidator
-from . import QAbstractSpinBox, QStyle, QWidgetPrivate
+from . import EmitPolicy, QAbstractSpinBox, QStyle, QWidgetPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -53,17 +53,17 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
   -----------
 
   Every function of Qt's QAbstractSpinBoxPrivate that has a ritual and that
-  Python can call so far, 21 names in all: 'q_func', 'init', 'reset',
-  'stripped', 'specialValue', 'getZeroVariant', 'setRange', 'bound',
-  'roundValue', 'updateEdit', 'textFromValue', 'valueFromText',
-  'editorTextChanged', 'editorCursorPositionChanged', 'newHoverControl',
-  'updateHoverControl', 'clearCache', 'updateEditFieldGeometry',
-  'variantCompare', 'variantBound', 'calculateAdaptiveDecimalStep'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QAbstractSpinBoxPrivate that
-  Python can read are attributes, 38 in all: 'prefix', 'suffix',
-  'specialValueText', 'value', 'minimum', 'maximum', 'singleStep',
-  'hoverRect', 'cachedText', 'cachedValue', 'cachedSizeHint',
+  Python can call so far, 24 names in all: 'q_func', 'init', 'reset',
+  'stripped', 'specialValue', 'getZeroVariant', 'setRange', 'setValue',
+  'bound', 'roundValue', 'updateEdit', 'emitSignals', 'interpret',
+  'textFromValue', 'valueFromText', 'editorTextChanged',
+  'editorCursorPositionChanged', 'newHoverControl', 'updateHoverControl',
+  'clearCache', 'updateEditFieldGeometry', 'variantCompare', 'variantBound',
+  'calculateAdaptiveDecimalStep'. None can be made from Python: one comes out
+  of a function of another class that gives one back. The data members of
+  Qt's QAbstractSpinBoxPrivate that Python can read are attributes, 38 in
+  all: 'prefix', 'suffix', 'specialValueText', 'value', 'minimum', 'maximum',
+  'singleStep', 'hoverRect', 'cachedText', 'cachedValue', 'cachedSizeHint',
   'cachedMinimumSizeHint', 'edit', 'validator', 'type',
   'spinClickTimerInterval', 'spinClickThresholdTimerInterval',
   'effectiveSpinRepeatRate', 'acceleration', 'wheelDeltaRemainder',
@@ -81,14 +81,6 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
     *QAbstractSpinBoxPrivate::q_func()' takes.
   - Qt's 'QAbstractSpinBoxPrivate::~QAbstractSpinBoxPrivate()': the
     destructor: Python never removes a C++ QAbstractSpinBoxPrivate.
-  - Qt's 'void QAbstractSpinBoxPrivate::setValue(const QVariant &val,
-    EmitPolicy ep, bool updateEdit)': names the enum 'EmitPolicy', whose
-    class cannot be named here.
-  - Qt's 'void QAbstractSpinBoxPrivate::emitSignals(EmitPolicy ep, const
-    QVariant &old)': names the enum 'EmitPolicy', whose class cannot be named
-    here.
-  - Qt's 'void QAbstractSpinBoxPrivate::interpret(EmitPolicy ep)': names the
-    enum 'EmitPolicy', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -109,8 +101,8 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
     is as in C++.
   - Python never removes the C++ QAbstractSpinBoxPrivate.
   - Each name of Qt's QAbstractSpinBoxPrivate that has no cute function yet,
-    '__init__', 'emitSignals', 'interpret', 'setValue', 'updateState', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'updateState', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,24 +190,10 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractSpinBoxPrivate'
 
-  #  A C++ QAbstractSpinBoxPrivate Python makes is of a C++ class of ours, in
+  #  A C++ QAbstractSpinBoxPrivate Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractSpinBoxPrivate'
-
-  #  The functions Qt calls itself that QAbstractSpinBoxPrivate is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'emitSignals': (
-          'void QAbstractSpinBoxPrivate::emitSignals(EmitPolicy, const '
-          'QVariant &)',
-      ),
-      'interpret': (
-          'void QAbstractSpinBoxPrivate::interpret(EmitPolicy)',
-      ),
-  }
 
   #  The functions Qt calls itself that QAbstractSpinBoxPrivate is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
@@ -255,6 +233,22 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
           ('_ZN23QAbstractSpinBoxPrivate10updateEditEv',
            ('nothing', 'nothing', ''),
            ()),
+      ),
+      'emitSignals': (
+          ('_ZN23QAbstractSpinBoxPrivate11emitSignalsE10EmitPolicyRK8QVaria'
+           'nt',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'enum', 'QtWidgets:EmitPolicy'),
+               ('address', 'value', 'QtCore:QVariant'),
+           )),
+      ),
+      'interpret': (
+          ('_ZN23QAbstractSpinBoxPrivate9interpretE10EmitPolicy',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'enum', 'QtWidgets:EmitPolicy'),
+           )),
       ),
       'textFromValue': (
           ('_ZNK23QAbstractSpinBoxPrivate13textFromValueERK8QVariant',
@@ -1622,6 +1616,42 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
           'ritual_own_ZN23QAbstractSpinBoxPrivate8setRangeERK8QVariantS2_')
     self.uglySide.call(ritual, self._valueOf(min), self._valueOf(max))
 
+  @overload(QVariant, EmitPolicy)
+  @overload(QVariant, EmitPolicy, bool)
+  def setValue(
+      self,
+      val: QVariant,
+      ep: EmitPolicy,
+      updateEdit: bool = True,
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstractSpinBoxPrivate::setValue(const QVariant &val,
+    EmitPolicy ep, bool updateEdit)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractspinboxprivate.html#setValue
+
+    Parameters
+    ----------
+
+    val : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    ep : EmitPolicy
+      Passed on as its number.
+
+    updateEdit : bool
+      Passed on as it is. May be left out, as in Qt: it is then True.
+    """
+    #  void QAbstractSpinBoxPrivate::setValue(const QVariant &val, EmitPolicy
+    #      ep, bool updateEdit)
+    self.uglySide.call(
+        'ritual_ZN23QAbstractSpinBoxPrivate8setValueERK8QVariant10EmitPolic'
+        'yb',
+        self._valueOf(val), ep.value, updateEdit,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1718,6 +1748,56 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN23QAbstractSpinBoxPrivate10updateEditEv'
     self.uglySide.call(ritual)
+
+  @overload(EmitPolicy, QVariant)
+  def emitSignals(self, ep: EmitPolicy, old: QVariant) -> None:
+    """
+    Calls Qt's 'void QAbstractSpinBoxPrivate::emitSignals(EmitPolicy ep,
+    const QVariant &old)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractspinboxprivate.html#emitSignals
+
+    Parameters
+    ----------
+
+    ep : EmitPolicy
+      Passed on as its number.
+
+    old : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  void QAbstractSpinBoxPrivate::emitSignals(EmitPolicy ep, const
+    #      QVariant &old)
+    ritual = (
+        'ritual_ZN23QAbstractSpinBoxPrivate11emitSignalsE10EmitPolicyRK8QVa'
+        'riant')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN23QAbstractSpinBoxPrivate11emitSignalsE10EmitPolicy'
+          'RK8QVariant')
+    self.uglySide.call(ritual, ep.value, self._valueOf(old))
+
+  @overload(EmitPolicy)
+  def interpret(self, ep: EmitPolicy) -> None:
+    """
+    Calls Qt's 'void QAbstractSpinBoxPrivate::interpret(EmitPolicy ep)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractspinboxprivate.html#interpret
+
+    Parameters
+    ----------
+
+    ep : EmitPolicy
+      Passed on as its number.
+    """
+    #  void QAbstractSpinBoxPrivate::interpret(EmitPolicy ep)
+    self.uglySide.call(
+        'ritual_ZN23QAbstractSpinBoxPrivate9interpretE10EmitPolicy',
+        ep.value,
+    )
 
   @overload(str)
   def editorTextChanged(self, t: str) -> None:
@@ -1850,43 +1930,6 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
           'ritual_own_ZN23QAbstractSpinBoxPrivate23updateEditFieldGeometryE'
           'v')
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def emitSignals(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractSpinBoxPrivate::emitSignals(EmitPolicy ep, const
-    QVariant &old)': names the enum 'EmitPolicy', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QAbstractSpinBoxPrivate.emitSignals' has no cute function yet. "
-        "Qt's 'void QAbstractSpinBoxPrivate::emitSignals(EmitPolicy ep, "
-        "const QVariant &old)': names the enum 'EmitPolicy', whose class "
-        "cannot be named here.")
-
-  @staticmethod
-  def interpret(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractSpinBoxPrivate::interpret(EmitPolicy ep)': names the
-    enum 'EmitPolicy', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QAbstractSpinBoxPrivate.interpret' has no cute function yet. Qt's "
-        "'void QAbstractSpinBoxPrivate::interpret(EmitPolicy ep)': names "
-        "the enum 'EmitPolicy', whose class cannot be named here.")
-
-  @staticmethod
-  def setValue(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractSpinBoxPrivate::setValue(const QVariant &val,
-    EmitPolicy ep, bool updateEdit)': names the enum 'EmitPolicy', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QAbstractSpinBoxPrivate.setValue' has no cute function yet. Qt's "
-        "'void QAbstractSpinBoxPrivate::setValue(const QVariant &val, "
-        "EmitPolicy ep, bool updateEdit)': names the enum 'EmitPolicy', "
-        "whose class cannot be named here.")
 
   @staticmethod
   def updateState(*__, **_) -> Never:

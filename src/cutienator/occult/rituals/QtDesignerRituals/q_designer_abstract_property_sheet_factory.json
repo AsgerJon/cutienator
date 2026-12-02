@@ -35,6 +35,7 @@
     "ritual_take_QDesignerAbstractPropertySheetFactory": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDesignerAbstractPropertySheetFactory": ["address"],
     "ritual_own_ZNK37QDesignerAbstractPropertySheetFactory9extensionEP7QObjectRK7QString": [
       "address", "address", "address", "text"
     ]

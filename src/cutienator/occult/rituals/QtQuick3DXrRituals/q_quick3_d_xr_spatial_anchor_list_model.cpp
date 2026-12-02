@@ -195,6 +195,14 @@ inline bool QQuick3DXrSpatialAnchorListModel::matchesAnchorFilter(QQuick3DXrSpat
     // 'All' mode
     return true;
 }
+
+//  from ../qtquick3d/src/xr/quick3dxr/qquick3dxrspatialanchorlistmodel.cpp, line 139, as _ZNK32QQuick3DXrSpatialAnchorListModel9roleNamesEv
+inline QHash<int, QByteArray> QQuick3DXrSpatialAnchorListModel::roleNames() const
+{
+    QHash<int, QByteArray> roles;
+    roles[Anchor] = "anchor";
+    return roles;
+}
 //  -----------------------------------------------------------------------
 
 //  const QMetaObject *QQuick3DXrSpatialAnchorListModel::metaObject() const

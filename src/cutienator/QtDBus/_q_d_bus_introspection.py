@@ -602,8 +602,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     ------------------
 
     7 of the 8 functions Qt declares: 4 forbidden; 2 takes any number of
-    arguments; 1 the class is abstract, so C++ cannot make one, and the C++
-    class of ours does not fill in every function it leaves open.
+    arguments; 1 the class is abstract, so C++ cannot make one, and the
+    Cute++ class does not fill in every function it leaves open.
 
     What to expect
     --------------
@@ -681,15 +681,15 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     def __init__(*__, **_) -> Never:
       """
       Qt's 'QDBusIntrospection::DiagnosticsReporter::DiagnosticsReporter()':
-      the class is abstract, so C++ cannot make one, and the C++ class of
-      ours does not fill in every function it leaves open.
+      the class is abstract, so C++ cannot make one, and the Cute++ class
+      does not fill in every function it leaves open.
       """
       raise NotImplementedError(
           "'QDBusIntrospection.DiagnosticsReporter.__init__' has no cute "
           "function yet. Qt's "
           "'QDBusIntrospection::DiagnosticsReporter::DiagnosticsReporter()':"
-          " the class is abstract, so C++ cannot make one, and the C++ "
-          "class of ours does not fill in every function it leaves open.")
+          " the class is abstract, so C++ cannot make one, and the Cute++ "
+          "class does not fill in every function it leaves open.")
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

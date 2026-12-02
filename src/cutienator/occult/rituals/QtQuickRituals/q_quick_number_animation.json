@@ -35,6 +35,7 @@
     "ritual_ZN21QQuickNumberAnimation4initEv": ["nothing", "address"],
     "ritual_take_QQuickNumberAnimation": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickNumberAnimation": ["address"]
   }
 }

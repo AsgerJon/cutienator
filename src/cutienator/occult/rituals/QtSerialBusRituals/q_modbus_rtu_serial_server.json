@@ -41,6 +41,7 @@
     "ritual_take_QModbusRtuSerialServer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QModbusRtuSerialServer": ["address"],
     "ritual_own_ZNK22QModbusRtuSerialServer18processesBroadcastEv": [
       "bool", "address"
     ],

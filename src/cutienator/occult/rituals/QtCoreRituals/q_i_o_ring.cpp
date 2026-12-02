@@ -129,6 +129,37 @@ inline void QIORing::finalizeReadWriteCompletion(GenericRequestType *request, Re
     }
     }
 }
+
+//  from src/corelib/io/qioring.cpp, line 86, as local:qioring.cpp:DetectResult
+namespace QtPrivate {
+template <typename T>
+using DetectResult = decltype(std::declval<const T &>().result);
+}  // namespace QtPrivate
+
+//  from src/corelib/io/qioring.cpp, line 89, as local:qioring.cpp:HasResultMember
+namespace QtPrivate {
+template <typename T>
+constexpr bool HasResultMember = qxp::is_detected_v<DetectResult, T>;
+}  // namespace QtPrivate
+
+//  from src/corelib/io/qioring.cpp, line 93, as _ZN7QIORing18setFileErrorResultERNS_18GenericRequestTypeEN11QFileDevice9FileErrorE
+inline void QIORing::setFileErrorResult(QIORing::GenericRequestType &req, QFileDevice::FileError error)
+{
+    invokeOnOp(req, [error](auto *concreteRequest) {
+        if constexpr (QtPrivate::HasResultMember<decltype(*concreteRequest)>)
+            setFileErrorResult(*concreteRequest, error);
+    });
+}
+
+//  from src/corelib/io/qioring.cpp, line 101, as _ZN7QIORing22finishRequestWithErrorERNS_18GenericRequestTypeEN11QFileDevice9FileErrorE
+inline void QIORing::finishRequestWithError(QIORing::GenericRequestType &req, QFileDevice::FileError error)
+{
+    invokeOnOp(req, [error](auto *concreteRequest) {
+        if constexpr (QtPrivate::HasResultMember<decltype(*concreteRequest)>)
+            setFileErrorResult(*concreteRequest, error);
+        invokeCallback(*concreteRequest);
+    });
+}
 //  -----------------------------------------------------------------------
 
 //  QIORing::QIORing(quint32 submissionQueueSize, quint32

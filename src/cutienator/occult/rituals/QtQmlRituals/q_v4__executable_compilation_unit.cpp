@@ -20,6 +20,11 @@
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qlist.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQml/private/qv4identifierhash_p.h>
+#include <QtQml/private/qv4identifiertable_p.h>
+#include <QtQml/private/qv4string_p.h>
+#include <QtQml/private/qv4identifierhashdata_p.h>
+#include <QtQml/private/qprimefornumbits_p.h>
 #include <QtQml/private/qv4compileddata_p.h>
 #include <QtQml/private/inlinecomponentutils_p.h>
 #include <QtQml/private/qqmlscriptdata_p.h>
@@ -50,6 +55,14 @@ inline QQmlType CompilationUnit::qmlTypeForComponent(const QString &inlineCompon
     return inlineComponentData[inlineComponentName].qmlType;
 }
 }  // namespace QV4::CompiledData
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4identifierhash.cpp, line 113, as _ZN3QV414IdentifierHashC1ERKS0_
+inline QV4::IdentifierHash::IdentifierHash(const IdentifierHash &other)
+{
+    d = other.d;
+    if (d)
+        d->refCount.ref();
+}
 //  -----------------------------------------------------------------------
 
 //  QString QV4::ExecutableCompilationUnit::finalUrlString() const

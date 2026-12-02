@@ -66,8 +66,8 @@ class QAbstractPhysicsBody(QAbstractPhysicsNode):
   ------------------
 
   6 of the 14 functions Qt declares: 3 leans on 'QAbstractPhysicsBody; 2 not
-  a gap; 1 the class is abstract, so C++ cannot make one, and the C++ class
-  of ours does not fill in every function it leaves open.
+  a gap; 1 the class is abstract, so C++ cannot make one, and the Cute++
+  class does not fill in every function it leaves open.
 
   What to expect
   --------------
@@ -264,14 +264,14 @@ class QAbstractPhysicsBody(QAbstractPhysicsNode):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QAbstractPhysicsBody::QAbstractPhysicsBody()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    abstract, so C++ cannot make one, and the Cute++ class does not fill in
+    every function it leaves open.
     """
     raise NotImplementedError(
         "'QAbstractPhysicsBody.__init__' has no cute function yet. Qt's "
         "'QAbstractPhysicsBody::QAbstractPhysicsBody()': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+        "abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

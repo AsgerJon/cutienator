@@ -338,39 +338,10 @@ class QAbstractItemModel(QObject):
   #  QAbstractItemModel is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QAbstractItemModelPrivate',)
 
-  #  A C++ QAbstractItemModel Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractItemModel Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractItemModel'
-
-  #  The functions Qt calls itself that QAbstractItemModel is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'itemData': (
-          'QMap<int, QVariant> QAbstractItemModel::itemData(const '
-          'QModelIndex &) const',
-      ),
-      'setItemData': (
-          'bool QAbstractItemModel::setItemData(const QModelIndex &, const '
-          'QMap<int, QVariant> &)',
-      ),
-      'mimeTypes': (
-          'QStringList QAbstractItemModel::mimeTypes() const',
-      ),
-      'mimeData': (
-          'QMimeData *QAbstractItemModel::mimeData(const QModelIndexList '
-          '&) const',
-      ),
-      'match': (
-          'QModelIndexList QAbstractItemModel::match(const QModelIndex &, '
-          'int, const QVariant &, int, Qt::MatchFlags) const',
-      ),
-      'roleNames': (
-          'QHash<int, QByteArray> QAbstractItemModel::roleNames() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QAbstractItemModel is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -460,11 +431,39 @@ class QAbstractItemModel(QObject):
                ('int', 'number', ''),
            )),
       ),
+      'itemData': (
+          ('_ZNK18QAbstractItemModel8itemDataERK11QModelIndex',
+           ('address', 'map', 'QMap|int|QtCore:QVariant'),
+           (
+               ('address', 'value', 'QtCore:QModelIndex'),
+           )),
+      ),
+      'setItemData': (
+          ('_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapIi8Q'
+           'VariantE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtCore:QModelIndex'),
+               ('address', 'map', 'QMap|int|QtCore:QVariant'),
+           )),
+      ),
       'clearItemData': (
           ('_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex',
            ('bool', 'number', ''),
            (
                ('address', 'value', 'QtCore:QModelIndex'),
+           )),
+      ),
+      'mimeTypes': (
+          ('_ZNK18QAbstractItemModel9mimeTypesEv',
+           ('address', 'list', 'QList|text'),
+           ()),
+      ),
+      'mimeData': (
+          ('_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE',
+           ('address', 'address', 'QtCore:QMimeData'),
+           (
+               ('address', 'list', 'QList|QtCore:QModelIndex'),
            )),
       ),
       'canDropMimeData': (
@@ -595,12 +594,29 @@ class QAbstractItemModel(QObject):
                ('address', 'value', 'QtCore:QModelIndex'),
            )),
       ),
+      'match': (
+          ('_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6QFl'
+           'agsIN2Qt9MatchFlagEE',
+           ('address', 'list', 'QList|QtCore:QModelIndex'),
+           (
+               ('address', 'value', 'QtCore:QModelIndex'),
+               ('int', 'number', ''),
+               ('address', 'value', 'QtCore:QVariant'),
+               ('int', 'number', ''),
+               ('int', 'flags', 'QtCore:Qt.MatchFlag'),
+           )),
+      ),
       'span': (
           ('_ZNK18QAbstractItemModel4spanERK11QModelIndex',
            ('address', 'value', 'QtCore:QSize'),
            (
                ('address', 'value', 'QtCore:QModelIndex'),
            )),
+      ),
+      'roleNames': (
+          ('_ZNK18QAbstractItemModel9roleNamesEv',
+           ('address', 'map', 'QHash|int|QtCore:QByteArray'),
+           ()),
       ),
       'multiData': (
           ('_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleD'
@@ -952,10 +968,10 @@ class QAbstractItemModel(QObject):
     """
     #  QMap<int, QVariant> QAbstractItemModel::itemData(const QModelIndex
     #      &index) const
-    address = self.uglySide.call(
-        'ritual_ZNK18QAbstractItemModel8itemDataERK11QModelIndex',
-        self._valueOf(index),
-    )
+    ritual = 'ritual_ZNK18QAbstractItemModel8itemDataERK11QModelIndex'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK18QAbstractItemModel8itemDataERK11QModelIndex'
+    address = self.uglySide.call(ritual, self._valueOf(index))
     from . import QVariant
     return QMap[int, QVariant]._cuteOwning(address)
 
@@ -972,9 +988,10 @@ class QAbstractItemModel(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QAbstractItemModel::mimeTypes() const
-    address = self.uglySide.call(
-        'ritual_ZNK18QAbstractItemModel9mimeTypesEv',
-    )
+    ritual = 'ritual_ZNK18QAbstractItemModel9mimeTypesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK18QAbstractItemModel9mimeTypesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(QList[QModelIndex])
@@ -1002,10 +1019,13 @@ class QAbstractItemModel(QObject):
     """
     #  QMimeData *QAbstractItemModel::mimeData(const QModelIndexList
     #      &indexes) const
-    address = self.uglySide.call(
-        'ritual_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE',
-        self._valueOf(indexes),
-    )
+    ritual = (
+        'ritual_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelInd'
+          'exE')
+    address = self.uglySide.call(ritual, self._valueOf(indexes))
     from . import QMimeData
     return QMimeData._cuteAt(address)
 
@@ -1232,9 +1252,15 @@ class QAbstractItemModel(QObject):
     #  QModelIndexList QAbstractItemModel::match(const QModelIndex &start,
     #      int role, const QVariant &value, int hits, Qt::MatchFlags flags)
     #      const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6'
-        'QFlagsIN2Qt9MatchFlagEE',
+        'QFlagsIN2Qt9MatchFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVar'
+          'ianti6QFlagsIN2Qt9MatchFlagEE')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(start), role, self._valueOf(value), hits, flags.value,
     )
     from . import QModelIndex
@@ -1283,9 +1309,10 @@ class QAbstractItemModel(QObject):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> QAbstractItemModel::roleNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK18QAbstractItemModel9roleNamesEv',
-    )
+    ritual = 'ritual_ZNK18QAbstractItemModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK18QAbstractItemModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from . import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 
@@ -1540,10 +1567,15 @@ class QAbstractItemModel(QObject):
     """
     #  bool QAbstractItemModel::setItemData(const QModelIndex &index, const
     #      QMap<int, QVariant> &roles)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapI'
-        'i8QVariantE',
-        self._valueOf(index), self._valueOf(roles),
+        'i8QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK'
+          '4QMapIi8QVariantE')
+    return self.uglySide.call(
+        ritual, self._valueOf(index), self._valueOf(roles),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

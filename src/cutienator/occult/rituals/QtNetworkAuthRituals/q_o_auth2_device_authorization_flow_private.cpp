@@ -484,6 +484,181 @@ inline QRestAccessManager *QOAuth2DeviceAuthorizationFlowPrivate::network()
     }
     return restAccessManager;
 }
+
+//  from ../qtnetworkauth/src/oauth/qoauth2deviceauthorizationflow.cpp, line 28, as local:qoauth2deviceauthorizationflow.cpp:Stage
+using Stage = QAbstractOAuth::Stage;
+
+//  from ../qtnetworkauth/src/oauth/qabstractoauth2.cpp, line 875, as _ZN22QAbstractOAuth2Private20logTokenStageWarningE13QLatin1String
+inline void QAbstractOAuth2Private::logTokenStageWarning(QLatin1StringView message)
+{
+    static constexpr auto base = "Token stage: %s";
+    qCWarning(loggingCategory, base, message.latin1());
+}
+
+//  from ../qtnetworkauth/src/oauth/qabstractoauth2.cpp, line 863, as _ZN22QAbstractOAuth2Private28logAuthorizationStageWarningE13QLatin1String
+inline void QAbstractOAuth2Private::logAuthorizationStageWarning(QLatin1StringView message)
+{
+    static constexpr auto base = "Authorization stage: %s";
+    qCWarning(loggingCategory, base, message.latin1());
+}
+
+//  from ../qtnetworkauth/src/oauth/qabstractoauth2.cpp, line 869, as _ZN22QAbstractOAuth2Private28logAuthorizationStageWarningE13QLatin1Stringi
+inline void QAbstractOAuth2Private::logAuthorizationStageWarning(QLatin1StringView message, int detail)
+{
+    static constexpr auto base = "Authorization stage: %s: %d";
+    qCWarning(loggingCategory, base, message.latin1(), detail);
+}
+
+//  from ../qtnetworkauth/src/oauth/qoauth2deviceauthorizationflow.cpp, line 173, as _ZN37QOAuth2DeviceAuthorizationFlowPrivate26authorizationReplyFinishedER10QRestReply
+inline void QOAuth2DeviceAuthorizationFlowPrivate::authorizationReplyFinished(QRestReply &reply)
+{
+    Q_Q(QOAuth2DeviceAuthorizationFlow);
+
+    if (status != Status::NotAuthenticated) {
+        logAuthorizationStageWarning("reply finished in unexpected flow status"_L1,
+                                  static_cast<int>(status));
+        return;
+    }
+    // HTTP status is not checked, because, while RFC states that 400 (Bad Request)
+    // should be used, it also says 'unless specified otherwise'. And indeed authorization
+    // servers do use different statuses (eg. 428). So we only concern ourselves
+    // with network errors and what the body data says.
+    // https://datatracker.ietf.org/doc/html/rfc6749#section-5.2
+    if (reply.hasError()) {
+        logAuthorizationStageWarning("network error"_L1);
+        emit q->requestFailed(Error::NetworkError);
+        return;
+    }
+    const auto jsonDoc = reply.readJson();
+    if (!jsonDoc || !jsonDoc->isObject()) {
+        logAuthorizationStageWarning("invalid response format"_L1);
+        emit q->requestFailed(Error::ServerError);
+        return;
+    }
+    const auto data = jsonDoc->object();
+    if (handleRfcErrorResponseIfPresent(data.toVariantMap()))
+        return;
+
+    // https://datatracker.ietf.org/doc/html/rfc8628#section-3.2 REQUIRED parameters
+    const auto receivedDeviceCode = data.value(QtOAuth2RfcKeywords::deviceCode).toString();
+    auto receivedUserCode = data.value(QtOAuth2RfcKeywords::userCode).toString();
+    const auto receivedExpiresIn = data.value(QtOAuth2RfcKeywords::expiresIn).toInt();
+    QUrl receivedVerificationUrl;
+    // The RFC keyword is 'verification_uri', but some auth servers provide 'verification_url'
+    if (auto it = data.find(QtOAuth2RfcKeywords::verificationUri); it != data.end())
+        receivedVerificationUrl.setUrl(it->toString());
+    else if (auto it = data.find(QtOAuth2RfcKeywords::verificationUrl); it != data.end())
+        receivedVerificationUrl.setUrl(it->toString());
+
+    if (receivedDeviceCode.isEmpty() || receivedUserCode.isEmpty()
+        || receivedVerificationUrl.isEmpty() || receivedExpiresIn <= 0) {
+        logAuthorizationStageWarning("required data not received"_L1);
+        emit q->requestFailed(Error::OAuthTokenNotFoundError);
+        return;
+    }
+
+    const int receivedMinimumInterval = data.value(QtOAuth2RfcKeywords::interval).toInt();
+    if (receivedMinimumInterval > 0) {
+        if (useAutoTestDurations)
+            tokenPollingTimer.setInterval(std::chrono::milliseconds(receivedMinimumInterval));
+        else
+            tokenPollingTimer.setInterval(std::chrono::seconds(receivedMinimumInterval));
+    } else {
+        tokenPollingTimer.setInterval(defaultPollingInterval);
+    }
+
+    // Store the expiration time
+    QDateTime newCodeExpiration;
+    if (useAutoTestDurations)
+        newCodeExpiration = QDateTime::currentDateTimeUtc().addMSecs(receivedExpiresIn);
+    else
+        newCodeExpiration = QDateTime::currentDateTimeUtc().addSecs(receivedExpiresIn);
+    setUserCodeExpiration(newCodeExpiration);
+
+    if (isNextPollAfterExpiration()) {
+        logAuthorizationStageWarning("code expired"_L1);
+        emit q->requestFailed(Error::ExpiredError);
+        return;
+    }
+
+    QUrl receivedVerificationUrlComplete;
+    // The RFC keyword is 'verification_uri_complete', but some auth servers
+    // use 'verification_url_complete'
+    if (auto it = data.find(QtOAuth2RfcKeywords::completeVerificationUri); it != data.end())
+        receivedVerificationUrlComplete.setUrl(it->toString());
+    else if (auto it = data.find(QtOAuth2RfcKeywords::completeVerificationUrl); it != data.end())
+        receivedVerificationUrlComplete.setUrl(it->toString());
+
+    deviceCode = std::move(receivedDeviceCode);
+    setUserCode(receivedUserCode);
+    setVerificationUrl(receivedVerificationUrl);
+    setVerificationUrlComplete(receivedVerificationUrlComplete);
+
+    QVariantMap copy(data.toVariantMap());
+    copy.remove(QtOAuth2RfcKeywords::deviceCode);
+    copy.remove(QtOAuth2RfcKeywords::userCode);
+    copy.remove(QtOAuth2RfcKeywords::verificationUrl);
+    copy.remove(QtOAuth2RfcKeywords::completeVerificationUrl);
+    setExtraTokens(copy);
+
+    setStatus(Status::TemporaryCredentialsReceived);
+    // Signal that user needs to authorize next, and start polling for tokens
+    emit q->authorizeWithUserCode(verificationUrl, userCode, completeVerificationUrl);
+    (void)startTokenPolling();
+}
+
+//  from ../qtnetworkauth/src/oauth/qoauth2deviceauthorizationflow.cpp, line 377, as _ZN37QOAuth2DeviceAuthorizationFlowPrivate17startTokenPollingEv
+inline bool QOAuth2DeviceAuthorizationFlowPrivate::startTokenPolling()
+{
+    Q_Q(QOAuth2DeviceAuthorizationFlow);
+
+    if (q->isPolling()) {
+        qCDebug(loggingCategory, "Token stage: polling already active");
+        return true;
+    }
+    if (deviceCode.isEmpty()) {
+        logTokenStageWarning("missing device code for polling"_L1);
+        emit q->requestFailed(Error::ClientError);
+        return false;
+    }
+    if (tokenUrl.isEmpty()) {
+        logTokenStageWarning("token URL is empty"_L1);
+        emit q->requestFailed(Error::ClientError);
+        return false;
+    }
+    if (isNextPollAfterExpiration()) {
+        logTokenStageWarning("code expired"_L1);
+        emit q->requestFailed(Error::ExpiredError);
+        return false;
+    }
+
+    qCDebug(loggingCategory) << "Token stage: starting polling with interval:"
+             << std::chrono::duration_cast<std::chrono::milliseconds>(tokenPollingTimer.interval());
+    tokenPollingTimer.start();
+    emit q->pollingChanged(true);
+    return true;
+}
+
+//  from ../qtnetworkauth/src/oauth/qoauth2deviceauthorizationflow.cpp, line 476, as _ZN37QOAuth2DeviceAuthorizationFlowPrivate5resetEv
+inline void QOAuth2DeviceAuthorizationFlowPrivate::reset()
+{
+    Q_Q(QOAuth2DeviceAuthorizationFlow);
+    resetCurrentAuthorizationReply();
+    resetCurrentTokenReply();
+    setUserCode({});
+    setVerificationUrl({});
+    setVerificationUrlComplete({});
+    setUserCodeExpiration(QDateTime());
+    setExtraTokens({});
+    setExpiresAt(QDateTime());
+    deviceCode.clear();
+    if (q->isPolling()) {
+        tokenPollingTimer.stop();
+        emit q->pollingChanged(false);
+    }
+    tokenPollingTimer.setInterval(defaultPollingInterval);
+    setStatus(Status::NotAuthenticated);
+}
 //  -----------------------------------------------------------------------
 
 //  QOAuth2DeviceAuthorizationFlow

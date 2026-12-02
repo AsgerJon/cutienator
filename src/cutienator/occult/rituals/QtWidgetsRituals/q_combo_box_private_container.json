@@ -89,6 +89,7 @@
     "ritual_take_QComboBoxPrivateContainer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QComboBoxPrivateContainer": ["address"],
     "ritual_own_ZN25QComboBoxPrivateContainer11changeEventEP6QEvent": [
       "nothing", "address", "address"
     ],

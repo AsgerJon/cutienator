@@ -80,6 +80,7 @@
     "ritual_take_QQuickStochasticEngine": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickStochasticEngine": ["address"],
     "ritual_own_ZN22QQuickStochasticEngine7restartEi": [
       "nothing", "address", "int"
     ],

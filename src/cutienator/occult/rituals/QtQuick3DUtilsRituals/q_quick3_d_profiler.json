@@ -47,6 +47,7 @@
       "address", "address"
     ],
     "ritual_take_QQuick3DProfiler": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DProfiler": ["address"],
     "ritual_get_16QQuick3DProfiler7m_timer": ["address", "address"],
     "ritual_set_16QQuick3DProfiler7m_timer": [
       "nothing", "address", "address"

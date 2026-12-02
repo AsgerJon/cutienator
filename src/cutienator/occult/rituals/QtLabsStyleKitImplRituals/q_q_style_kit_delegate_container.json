@@ -39,6 +39,7 @@
     "ritual_take_QQStyleKitDelegateContainer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQStyleKitDelegateContainer": ["address"],
     "ritual_own_ZN27QQStyleKitDelegateContainer14geometryChangeERK6QRectFS2_": [
       "nothing", "address", "address", "address"
     ],

@@ -10,14 +10,19 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQCanBusFactoryCall0)(const void *, const QString *, QString *, int *);
+typedef const QList<QCanBusDeviceInfo> * (*CuteQCanBusFactoryCall1)(const void *, QString *, int *);
 class CuteQCanBusFactory : public QCanBusFactory {
 public:
   using QCanBusFactory::QCanBusFactory;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK14QCanBusFactory12createDeviceERK7QStringPS0_")) {
       taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK14QCanBusFactory16availableDevicesEP7QString")) {
+      taken[1] = call;
       return true;
     }
     return false;
@@ -29,12 +34,25 @@ public:
       const QString &interfaceName,
       QString *errorMessage) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQCanBusFactoryCall0 call = reinterpret_cast<CuteQCanBusFactoryCall0>(taken[0]);
-      void * given = call(this, &interfaceName, errorMessage, &handled);
-      if (handled) return static_cast<QCanBusDevice *>(given);
+      int cuteHandled = 0;
+      CuteQCanBusFactoryCall0 cuteCall = reinterpret_cast<CuteQCanBusFactoryCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &interfaceName, errorMessage, &cuteHandled);
+      if (cuteHandled) return static_cast<QCanBusDevice *>(cuteGiven);
     }
-    return {};
+    return nullptr;
+  }
+
+  //  QList<QCanBusDeviceInfo> QCanBusFactory::availableDevices(QString
+  //      *errorMessage) const
+  QList<QCanBusDeviceInfo> availableDevices(
+      QString *errorMessage) const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQCanBusFactoryCall1 cuteCall = reinterpret_cast<CuteQCanBusFactoryCall1>(taken[1]);
+      const QList<QCanBusDeviceInfo> * cuteGiven = cuteCall(this, errorMessage, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QList<QCanBusDeviceInfo>();
   }
 };
 
@@ -71,4 +89,14 @@ bool ritual_take_QCanBusFactory(
     const char *key,
     void *call) {
   return static_cast<CuteQCanBusFactory *>(self)->take(key, call);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QCanBusFactory::QCanBusFactory()
+extern "C" Q_DECL_EXPORT
+QCanBusFactory *ritual_ZN14QCanBusFactoryC1Ev() {
+  return new CuteQCanBusFactory();
 }

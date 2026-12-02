@@ -102,6 +102,7 @@
     "ritual_take_QItemSelectionModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QItemSelectionModel": ["address"],
     "ritual_own_ZN19QItemSelectionModel15setCurrentIndexERK11QModelIndex6QFlagsINS_13SelectionFlagEE": [
       "nothing", "address", "address", "int"
     ],

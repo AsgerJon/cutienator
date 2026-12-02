@@ -241,6 +241,7 @@
     "ritual_ZN17QQuickMultiEffect6d_funcEv": ["address", "address"],
     "ritual_ZNK17QQuickMultiEffect6d_funcEv": ["address", "address"],
     "ritual_take_QQuickMultiEffect": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickMultiEffect": ["address"],
     "ritual_own_ZN17QQuickMultiEffect17componentCompleteEv": [
       "nothing", "address"
     ],

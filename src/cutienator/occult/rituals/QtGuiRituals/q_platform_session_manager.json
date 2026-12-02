@@ -110,6 +110,21 @@
     "ritual_get_23QPlatformSessionManager13m_restartHint": ["int", "address"],
     "ritual_set_23QPlatformSessionManager13m_restartHint": [
       "nothing", "address", "int"
+    ],
+    "ritual_own_ZN23QPlatformSessionManager17setRestartCommandERK5QListI7QStringE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK23QPlatformSessionManager14restartCommandEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZN23QPlatformSessionManager17setDiscardCommandERK5QListI7QStringE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK23QPlatformSessionManager14discardCommandEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZN23QPlatformSessionManager18setManagerPropertyERK7QStringRK5QListIS0_E": [
+      "nothing", "address", "text", "address"
     ]
   }
 }

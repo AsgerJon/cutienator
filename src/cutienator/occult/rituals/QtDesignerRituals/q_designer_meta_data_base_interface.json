@@ -38,6 +38,10 @@
     ],
     "ritual_take_QDesignerMetaDataBaseInterface": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QDesignerMetaDataBaseInterface": ["address"],
+    "ritual_ZN30QDesignerMetaDataBaseInterfaceC1EP7QObject": [
+      "address", "address"
     ]
   }
 }

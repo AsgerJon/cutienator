@@ -37,6 +37,7 @@
     "ritual_take_Qt3DRender_QRenderTarget": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_QRenderTarget": ["address"],
     "ritual_drop_Qt3DRender_QRenderTarget__QList_Qt3DRender_QRenderTargetOutput": [
       "nothing", "address"
     ]

@@ -27,6 +27,7 @@
     "ritual_take_QQuickTextImageHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickTextImageHandler": ["address"],
     "ritual_own_ZN22QQuickTextImageHandler13intrinsicSizeEP13QTextDocumentiRK11QTextFormat": [
       "address", "address", "address", "int", "address"
     ],

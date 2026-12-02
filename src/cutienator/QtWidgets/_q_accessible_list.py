@@ -74,8 +74,8 @@ class QAccessibleList(QAccessibleTable):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAccessibleList'
 
-  #  A C++ QAccessibleList Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QAccessibleList Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAccessibleList'
 
@@ -178,9 +178,10 @@ class QAccessibleList(QAccessibleTable):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QAccessibleInterface *> QAccessibleList::selectedCells() const
-    address = self.uglySide.call(
-        'ritual_ZNK15QAccessibleList13selectedCellsEv',
-    )
+    ritual = 'ritual_ZNK15QAccessibleList13selectedCellsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QAccessibleList13selectedCellsEv'
+    address = self.uglySide.call(ritual)
     return QList[QAccessibleInterface]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,16 +204,16 @@ class QAccessibleList(QAccessibleTable):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QAccessibleList::QAccessibleList(QWidget *w)': leans on
-    'non-virtual thunk to QAccessibleTable::selectedItems() const', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    'non-virtual thunk to QAccessibleTable::child(int) const', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QAccessibleList.__init__' has no cute function yet. Qt's "
         "'QAccessibleList::QAccessibleList(QWidget *w)': leans on "
-        "'non-virtual thunk to QAccessibleTable::selectedItems() const', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+        "'non-virtual thunk to QAccessibleTable::child(int) const', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

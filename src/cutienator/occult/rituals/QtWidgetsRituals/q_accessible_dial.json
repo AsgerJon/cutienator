@@ -12,6 +12,7 @@
     "ritual_take_QAccessibleDial": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK15QAccessibleDial4textEN11QAccessible4TextE": [
       "text", "address", "int"
-    ]
+    ],
+    "ritual_ZN15QAccessibleDialC1EP7QWidget": ["address", "address"]
   }
 }

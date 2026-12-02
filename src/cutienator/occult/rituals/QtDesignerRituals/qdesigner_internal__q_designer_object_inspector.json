@@ -32,6 +32,7 @@
     "ritual_take_qdesigner_internal_QDesignerObjectInspector": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_QDesignerObjectInspector": ["address"],
     "ritual_own_ZN18qdesigner_internal24QDesignerObjectInspector20mainContainerChangedEv": [
       "nothing", "address"
     ],

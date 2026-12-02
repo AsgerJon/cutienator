@@ -29,6 +29,7 @@
     "ritual_take_QtVirtualKeyboard_InputView": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtVirtualKeyboard_InputView": ["address"],
     "ritual_own_ZN17QtVirtualKeyboard9InputView11resizeEventEP12QResizeEvent": [
       "nothing", "address", "address"
     ]

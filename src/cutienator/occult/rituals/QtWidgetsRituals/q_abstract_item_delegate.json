@@ -69,6 +69,7 @@
     "ritual_take_QAbstractItemDelegate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstractItemDelegate": ["address"],
     "ritual_own_ZNK21QAbstractItemDelegate12createEditorEP7QWidgetRK20QStyleOptionViewItemRK11QModelIndex": [
       "address", "address", "address", "address", "address"
     ],
@@ -90,6 +91,9 @@
     "ritual_own_ZN21QAbstractItemDelegate9helpEventEP10QHelpEventP17QAbstractItemViewRK20QStyleOptionViewItemRK11QModelIndex": [
       "bool", "address", "address", "address", "address", "address"
     ],
-    "ritual_drop_QAbstractItemDelegate__QList_int": ["nothing", "address"]
+    "ritual_drop_QAbstractItemDelegate__QList_int": ["nothing", "address"],
+    "ritual_own_ZNK21QAbstractItemDelegate13paintingRolesEv": [
+      "address", "address"
+    ]
   }
 }

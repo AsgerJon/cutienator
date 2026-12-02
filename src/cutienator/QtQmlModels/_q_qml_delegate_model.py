@@ -245,7 +245,7 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
   #  QQmlDelegateModel is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QQmlContext',)
 
-  #  A C++ QQmlDelegateModel Python makes is of a C++ class of ours, in which
+  #  A C++ QQmlDelegateModel Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlDelegateModel'
@@ -645,11 +645,14 @@ class QQmlDelegateModel(QQmlInstanceModel, QQmlParserStatus):
     """
     #  void QQmlDelegateModel::setWatchedRoles(const QList<QByteArray>
     #      &roles)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN17QQmlDelegateModel15setWatchedRolesERK5QListI10QByteArra'
-        'yE',
-        self._valueOf(roles),
-    )
+        'yE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QQmlDelegateModel15setWatchedRolesERK5QListI10QBy'
+          'teArrayE')
+    self.uglySide.call(ritual, self._valueOf(roles))
 
   @overload(str)
   def setFilterGroup(self, group: str) -> None:

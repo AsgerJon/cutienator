@@ -54,6 +54,7 @@
     "ritual_take_QPlainTextEditControl": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlainTextEditControl": ["address"],
     "ritual_own_ZNK21QPlainTextEditControl27createMimeDataFromSelectionEv": [
       "address", "address"
     ],

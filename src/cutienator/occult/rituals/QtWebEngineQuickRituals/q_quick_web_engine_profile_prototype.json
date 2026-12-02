@@ -84,6 +84,7 @@
     "ritual_take_QQuickWebEngineProfilePrototype": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWebEngineProfilePrototype": ["address"],
     "ritual_own_ZN31QQuickWebEngineProfilePrototype17componentCompleteEv": [
       "nothing", "address"
     ],

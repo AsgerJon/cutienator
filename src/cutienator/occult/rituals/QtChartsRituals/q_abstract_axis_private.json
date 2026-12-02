@@ -65,6 +65,7 @@
     "ritual_take_QAbstractAxisPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstractAxisPrivate": ["address"],
     "ritual_own_ZN20QAbstractAxisPrivate15initializeThemeEP10ChartThemeb": [
       "nothing", "address", "address", "bool"
     ],

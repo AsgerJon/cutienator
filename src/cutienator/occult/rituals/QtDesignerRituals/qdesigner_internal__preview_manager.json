@@ -23,6 +23,7 @@
     "ritual_take_qdesigner_internal_PreviewManager": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_PreviewManager": ["address"],
     "ritual_own_ZN18qdesigner_internal14PreviewManager11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
     ],

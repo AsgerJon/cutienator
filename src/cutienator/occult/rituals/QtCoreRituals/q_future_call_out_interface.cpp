@@ -151,3 +151,19 @@ void ritual_list_drop_QFutureCallOutInterface_ptr(
 
 #endif  // QT_CONFIG(future)
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+
+//  QFutureCallOutInterface::QFutureCallOutInterface()
+extern "C" Q_DECL_EXPORT
+QFutureCallOutInterface *ritual_ZN23QFutureCallOutInterfaceC1Ev() {
+  return new CuteQFutureCallOutInterface();
+}
+
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)

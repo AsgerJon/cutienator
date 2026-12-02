@@ -53,6 +53,7 @@
       "bool", "address", "bool"
     ],
     "ritual_take_QWindowsPipeWriter": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWindowsPipeWriter": ["address"],
     "ritual_own_ZN18QWindowsPipeWriter5eventEP6QEvent": [
       "bool", "address", "address"
     ]

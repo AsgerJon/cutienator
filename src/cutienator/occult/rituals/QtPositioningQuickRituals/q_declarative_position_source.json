@@ -186,6 +186,7 @@
     "ritual_take_QDeclarativePositionSource": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativePositionSource": ["address"],
     "ritual_own_ZN26QDeclarativePositionSource10classBeginEv": [
       "nothing", "address"
     ],

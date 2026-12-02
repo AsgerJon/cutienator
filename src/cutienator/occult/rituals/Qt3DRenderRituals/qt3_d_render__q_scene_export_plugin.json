@@ -26,6 +26,10 @@
     ],
     "ritual_take_Qt3DRender_QSceneExportPlugin": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_Qt3DRender_QSceneExportPlugin": ["address"],
+    "ritual_own_ZN10Qt3DRender18QSceneExportPlugin6createERK7QStringRK5QListIS1_E": [
+      "address", "address", "text", "address"
     ]
   }
 }

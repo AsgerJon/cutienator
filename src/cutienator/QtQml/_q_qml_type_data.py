@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QQmlDataBlob, QQmlNotifyingBlob, QQmlPrivate, QQmlType, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -62,9 +62,10 @@ class QQmlTypeData(QQmlNotifyingBlob):
   'checkCompositeSingletons', 'createQQmlType', 'rebuildFromSource'. None can
   be made from Python: one comes out of a function of another class that
   gives one back. The data members of Qt's QQmlTypeData that Python can read
-  are attributes, 8 in all: 'm_backupSourceCode', 'm_typeReferences',
-  'm_scripts', 'm_compositeSingletons', 'm_typesResolved', 'm_qmlType',
-  'm_typeClassName', 'm_implicitImportLoaded'; see the section 'NAMESPACE'.
+  are attributes, 9 in all: 'm_backupSourceCode', 'm_typeReferences',
+  'm_scripts', 'm_namespaces', 'm_compositeSingletons', 'm_typesResolved',
+  'm_qmlType', 'm_typeClassName', 'm_implicitImportLoaded'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -782,8 +783,8 @@ class QQmlTypeData(QQmlNotifyingBlob):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlTypeData'
 
-  #  A C++ QQmlTypeData Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QQmlTypeData Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlTypeData'
 
@@ -800,6 +801,7 @@ class QQmlTypeData(QQmlNotifyingBlob):
   m_backupSourceCode = Field()
   m_typeReferences = Field()
   m_scripts = Field()
+  m_namespaces = Field()
   m_compositeSingletons = Field()
   m_typesResolved = Field()
   m_qmlType = Field()
@@ -852,6 +854,18 @@ class QQmlTypeData(QQmlNotifyingBlob):
     #  reads the data member QList<ScriptReference> QQmlTypeData::m_scripts
     address = self.uglySide.call('ritual_get_12QQmlTypeData9m_scripts')
     return QList[QQmlTypeData.ScriptReference]._cuteInside(address, self)
+
+  @m_namespaces.GET
+  def _getM_namespaces(self) -> QSet[str]:
+    """
+    Reads Qt's data member 'QSet<QString> QQmlTypeData::m_namespaces' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlTypeData. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSet<QString> QQmlTypeData::m_namespaces
+    address = self.uglySide.call('ritual_get_12QQmlTypeData12m_namespaces')
+    return QSet[str]._cuteInside(address, self)
 
   @m_compositeSingletons.GET
   def _getM_compositeSingletons(self) -> QList[TypeReference]:
@@ -1129,6 +1143,21 @@ class QQmlTypeData(QQmlNotifyingBlob):
     #  writes the data member QList<ScriptReference> QQmlTypeData::m_scripts
     self.uglySide.call(
         'ritual_set_12QQmlTypeData9m_scripts', self._valueOf(value),
+    )
+
+  @m_namespaces.SET
+  def _setM_namespaces(self, value: QSet[str]) -> None:
+    """
+    Writes Qt's data member 'QSet<QString> QQmlTypeData::m_namespaces'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[str](value)
+    if not isinstance(value, QSet[str]):
+      raise TypeException('m_namespaces', value, QSet[str])
+    #  writes the data member QSet<QString> QQmlTypeData::m_namespaces
+    self.uglySide.call(
+        'ritual_set_12QQmlTypeData12m_namespaces', self._valueOf(value),
     )
 
   @m_compositeSingletons.SET

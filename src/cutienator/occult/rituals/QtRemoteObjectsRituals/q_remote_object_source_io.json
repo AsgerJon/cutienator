@@ -45,6 +45,7 @@
     "ritual_take_QRemoteObjectSourceIo": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QRemoteObjectSourceIo": ["address"],
     "ritual_get_21QRemoteObjectSourceIo15m_sourceObjects": [
       "address", "address"
     ],

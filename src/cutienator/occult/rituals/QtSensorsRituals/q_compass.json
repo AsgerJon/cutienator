@@ -13,6 +13,7 @@
     "ritual_ZN8QCompassC1EP7QObject": ["address", "address"],
     "ritual_ZN8QCompassD1Ev": ["nothing", "address"],
     "ritual_ZNK8QCompass7readingEv": ["address", "address"],
-    "ritual_take_QCompass": ["bool", "address", "chars", "address"]
+    "ritual_take_QCompass": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCompass": ["address"]
   }
 }

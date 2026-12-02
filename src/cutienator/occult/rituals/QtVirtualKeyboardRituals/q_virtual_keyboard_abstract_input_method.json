@@ -101,6 +101,7 @@
     "ritual_take_QVirtualKeyboardAbstractInputMethod": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QVirtualKeyboardAbstractInputMethod": ["address"],
     "ritual_own_ZN35QVirtualKeyboardAbstractInputMethod22selectionListItemCountEN34QVirtualKeyboardSelectionListModel4TypeE": [
       "int", "address", "int"
     ],
@@ -139,6 +140,21 @@
     ],
     "ritual_own_ZN35QVirtualKeyboardAbstractInputMethod8reselectEiRK6QFlagsIN27QVirtualKeyboardInputEngine12ReselectFlagEE": [
       "bool", "address", "int", "address"
+    ],
+    "ritual_ZN35QVirtualKeyboardAbstractInputMethodC1ER42QVirtualKeyboardAbstractInputMethodPrivateP7QObject": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN35QVirtualKeyboardAbstractInputMethodC1EP7QObject": [
+      "address", "address"
+    ],
+    "ritual_own_ZN35QVirtualKeyboardAbstractInputMethod14selectionListsEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK35QVirtualKeyboardAbstractInputMethod23patternRecognitionModesEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZN35QVirtualKeyboardAbstractInputMethod10traceBeginEiN27QVirtualKeyboardInputEngine22PatternRecognitionModeERK4QMapI7QString8QVariantES7_": [
+      "address", "address", "int", "int", "address", "address"
     ]
   }
 }

@@ -9,13 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import abstract
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QAccessibleInterface
 
@@ -31,8 +32,8 @@ class QAccessibleTableCellInterface(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QAccessibleTableCellInterface that has a ritual and
   that Python can call so far, 8 names in all: 'isSelected',
   'columnHeaderCells', 'rowHeaderCells', 'columnIndex', 'rowIndex',
-  'columnExtent', 'rowExtent', 'table'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'columnExtent', 'rowExtent', 'table'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,9 +44,7 @@ class QAccessibleTableCellInterface(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 14 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  4 of the 14 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -58,9 +57,6 @@ class QAccessibleTableCellInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAccessibleTableCellInterface.
-  - Each name of Qt's QAccessibleTableCellInterface that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -75,26 +71,10 @@ class QAccessibleTableCellInterface(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAccessibleTableCellInterface'
 
-  #  A C++ QAccessibleTableCellInterface Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QAccessibleTableCellInterface Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAccessibleTableCellInterface'
-
-  #  The functions Qt calls itself that QAccessibleTableCellInterface is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'columnHeaderCells': (
-          'QList<QAccessibleInterface *> '
-          'QAccessibleTableCellInterface::columnHeaderCells() const',
-      ),
-      'rowHeaderCells': (
-          'QList<QAccessibleInterface *> '
-          'QAccessibleTableCellInterface::rowHeaderCells() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QAccessibleTableCellInterface is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -104,6 +84,16 @@ class QAccessibleTableCellInterface(CuteMixin, metaclass=MetaCute):
       'isSelected': (
           ('_ZNK29QAccessibleTableCellInterface10isSelectedEv',
            ('bool', 'number', ''),
+           ()),
+      ),
+      'columnHeaderCells': (
+          ('_ZNK29QAccessibleTableCellInterface17columnHeaderCellsEv',
+           ('address', 'list', 'QList|QtGui:QAccessibleInterface'),
+           ()),
+      ),
+      'rowHeaderCells': (
+          ('_ZNK29QAccessibleTableCellInterface14rowHeaderCellsEv',
+           ('address', 'list', 'QList|QtGui:QAccessibleInterface'),
            ()),
       ),
       'columnIndex': (
@@ -157,10 +147,14 @@ class QAccessibleTableCellInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qaccessibletablecellinterface.html#isSelected
     """
 
+  @abstract
   def columnHeaderCells(self) -> QList[QAccessibleInterface]:
     """
-    Calls Qt's 'QList<QAccessibleInterface *>
-    QAccessibleTableCellInterface::columnHeaderCells() const'.
+    Qt's 'QList<QAccessibleInterface *>
+    QAccessibleTableCellInterface::columnHeaderCells() const', an abstract
+    method: a class built on QAccessibleTableCellInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletablecellinterface.html
@@ -171,19 +165,15 @@ class QAccessibleTableCellInterface(CuteMixin, metaclass=MetaCute):
     QList[QAccessibleInterface]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QAccessibleInterface *>
-    #      QAccessibleTableCellInterface::columnHeaderCells() const
-    address = self._callAs(
-        'QAccessibleTableCellInterface',
-        'ritual_ZNK29QAccessibleTableCellInterface17columnHeaderCellsEv',
-    )
-    from . import QAccessibleInterface
-    return QList[QAccessibleInterface]._cuteOwning(address)
 
+  @abstract
   def rowHeaderCells(self) -> QList[QAccessibleInterface]:
     """
-    Calls Qt's 'QList<QAccessibleInterface *>
-    QAccessibleTableCellInterface::rowHeaderCells() const'.
+    Qt's 'QList<QAccessibleInterface *>
+    QAccessibleTableCellInterface::rowHeaderCells() const', an abstract
+    method: a class built on QAccessibleTableCellInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletablecellinterface.html#rowHeaderCells
@@ -194,14 +184,6 @@ class QAccessibleTableCellInterface(CuteMixin, metaclass=MetaCute):
     QList[QAccessibleInterface]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QAccessibleInterface *>
-    #      QAccessibleTableCellInterface::rowHeaderCells() const
-    address = self._callAs(
-        'QAccessibleTableCellInterface',
-        'ritual_ZNK29QAccessibleTableCellInterface14rowHeaderCellsEv',
-    )
-    from . import QAccessibleInterface
-    return QList[QAccessibleInterface]._cuteOwning(address)
 
   @abstract
   def columnIndex(self) -> int:
@@ -287,19 +269,20 @@ class QAccessibleTableCellInterface(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QAccessibleTableCellInterface::QAccessibleTableCellInterface()':
-    the class is abstract, so C++ cannot make one, and the C++ class of ours
-    does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QAccessibleTableCellInterface::QAccessibleTableCellInterface()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletablecellinterface.html
     """
-    raise NotImplementedError(
-        "'QAccessibleTableCellInterface.__init__' has no cute function yet. "
-        "Qt's "
-        "'QAccessibleTableCellInterface::QAccessibleTableCellInterface()': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+    #  QAccessibleTableCellInterface::QAccessibleTableCellInterface()
+    self._noteCreation(QAccessibleTableCellInterface, lambda: Rituals.call(
+        'ritual_ZN29QAccessibleTableCellInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

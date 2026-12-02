@@ -548,10 +548,15 @@ class QNfcTagType4NdefFsm(QNdefAccessFsm):
     """
     #  Action QNfcTagType4NdefFsm::writeMessages(const QList<QNdefMessage>
     #      &messages)
-    return QNdefAccessFsm.Action(self.uglySide.call(
+    ritual = (
         'ritual_ZN19QNfcTagType4NdefFsm13writeMessagesERK5QListI12QNdefMess'
-        'ageE',
-        self._valueOf(messages),
+        'ageE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QNfcTagType4NdefFsm13writeMessagesERK5QListI12QNd'
+          'efMessageE')
+    return QNdefAccessFsm.Action(self.uglySide.call(
+        ritual, self._valueOf(messages),
     ))
 
   @overload(QResponseApdu, State, State)

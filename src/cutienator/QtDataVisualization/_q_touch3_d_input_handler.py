@@ -134,8 +134,8 @@ class QTouch3DInputHandler(Q3DInputHandler):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTouch3DInputHandler'
 
-  #  A C++ QTouch3DInputHandler Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QTouch3DInputHandler Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTouch3DInputHandler'
 

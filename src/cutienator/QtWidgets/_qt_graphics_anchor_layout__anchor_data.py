@@ -20,7 +20,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QSimplexVariable
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -118,8 +118,8 @@ class AnchorData(QSimplexVariable):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtGraphicsAnchorLayout::AnchorData'
 
-  #  A C++ QtGraphicsAnchorLayout::AnchorData Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ QtGraphicsAnchorLayout::AnchorData Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtGraphicsAnchorLayout_AnchorData'
 
@@ -803,6 +803,20 @@ class AnchorData(QSimplexVariable):
         "signal, slot or invokable function giving back nothing, of a class "
         "built on QObject, and Qt's source has no code for it that could be "
         "told from the rest.")
+
+
+#  Qt's 'QSet<QtGraphicsAnchorLayout::AnchorData *>': the set of
+#  QtGraphicsAnchorLayout::AnchorData, which 'QSet[AnchorData]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  QtGraphicsAnchorLayout::AnchorData.
+QSet.createKind(
+    AnchorData, 'address',
+    make='ritual_qset_make_QtGraphicsAnchorLayout__AnchorData_ptr',
+    add='ritual_qset_add_QtGraphicsAnchorLayout__AnchorData_ptr',
+    size='ritual_qset_size_QtGraphicsAnchorLayout__AnchorData_ptr',
+    at='ritual_qset_at_QtGraphicsAnchorLayout__AnchorData_ptr',
+    drop='ritual_qset_drop_QtGraphicsAnchorLayout__AnchorData_ptr',
+)
 
 
 #  Qt's 'QList<QtGraphicsAnchorLayout::AnchorData *>': the list of

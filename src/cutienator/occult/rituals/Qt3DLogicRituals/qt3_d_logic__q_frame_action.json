@@ -33,6 +33,7 @@
     ],
     "ritual_take_Qt3DLogic_QFrameAction": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DLogic_QFrameAction": ["address"]
   }
 }

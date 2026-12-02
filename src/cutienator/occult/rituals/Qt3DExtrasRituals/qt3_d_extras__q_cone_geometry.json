@@ -102,6 +102,7 @@
     "ritual_ZNK10Qt3DExtras13QConeGeometry6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DExtras_QConeGeometry": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DExtras_QConeGeometry": ["address"]
   }
 }

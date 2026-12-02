@@ -21,6 +21,7 @@ __all__ = (
     'QWebChannel',
     'QMetaObjectPublisher',
     'QWebChannelPropertyChangeNotifier',
+    'MessageType',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -31,6 +32,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_web_channel import QWebChannel
   from ._q_meta_object_publisher import QMetaObjectPublisher
   from ._q_web_channel_property_change_notifier import QWebChannelPropertyChangeNotifier
+  from ._top_enums import MessageType
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
@@ -40,13 +42,14 @@ else:
       'QWebChannel': '_q_web_channel',
       'QMetaObjectPublisher': '_q_meta_object_publisher',
       'QWebChannelPropertyChangeNotifier': '_q_web_channel_property_change_notifier',
+      'MessageType': '_top_enums',
   }
 
 
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtWebChannel import QWebChannelPropertyChangeNotifier'. Python calls
+    as by 'from cutienator.QtWebChannel import MessageType'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

@@ -25,7 +25,7 @@ from ..QtCore import Qt, QList, QStringList
 from . import QCss
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -45,24 +45,16 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
   'declarationsForNode', 'nodeNameEquals', 'attributeValue', 'hasAttributes',
   'nodeIds', 'nodeNames', 'isNullNode', 'parentNode', 'previousSiblingNode',
   'duplicateNode', 'freeNode', 'matchRule', 'selectorMatches',
-  'basicSelectorMatches'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QCss::StyleSelector that Python can read are attributes, 3 in all:
-  'styleSheets', 'medium', 'nameCaseSensitivity'; see the section
-  'NAMESPACE'.
+  'basicSelectorMatches'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QCss::StyleSelector that Python can
+  read are attributes, 3 in all: 'styleSheets', 'medium',
+  'nameCaseSensitivity'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCss::StyleSelector::~StyleSelector()': the destructor: Python
     never removes a C++ QCss::StyleSelector.
-
-  What has no ritual
-  ------------------
-
-  1 of the 17 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -75,9 +67,6 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QCss::StyleSelector.
-  - Each name of Qt's QCss::StyleSelector that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The classes Qt writes inside QCss::StyleSelector, each a class in here
@@ -290,23 +279,10 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCss::StyleSelector'
 
-  #  A C++ QCss::StyleSelector Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QCss::StyleSelector Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QCss_StyleSelector'
-
-  #  The functions Qt calls itself that QCss::StyleSelector is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'nodeIds': (
-          'QStringList QCss::StyleSelector::nodeIds(NodePtr) const',
-      ),
-      'nodeNames': (
-          'QStringList QCss::StyleSelector::nodeNames(NodePtr) const',
-      ),
-  }
 
   #  The functions Qt calls itself that QCss::StyleSelector is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -334,6 +310,20 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
       'hasAttributes': (
           ('_ZNK4QCss13StyleSelector13hasAttributesENS0_7NodePtrE',
            ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtGui:QCss.StyleSelector.NodePtr'),
+           )),
+      ),
+      'nodeIds': (
+          ('_ZNK4QCss13StyleSelector7nodeIdsENS0_7NodePtrE',
+           ('address', 'list', 'QList|text'),
+           (
+               ('address', 'value', 'QtGui:QCss.StyleSelector.NodePtr'),
+           )),
+      ),
+      'nodeNames': (
+          ('_ZNK4QCss13StyleSelector9nodeNamesENS0_7NodePtrE',
+           ('address', 'list', 'QList|text'),
            (
                ('address', 'value', 'QtGui:QCss.StyleSelector.NodePtr'),
            )),
@@ -536,17 +526,20 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QCss::StyleSelector::nodeIds(NodePtr node) const
-    address = self.uglySide.call(
-        'ritual_ZNK4QCss13StyleSelector7nodeIdsENS0_7NodePtrE',
-        self._valueOf(node),
-    )
+    ritual = 'ritual_ZNK4QCss13StyleSelector7nodeIdsENS0_7NodePtrE'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK4QCss13StyleSelector7nodeIdsENS0_7NodePtrE'
+    address = self.uglySide.call(ritual, self._valueOf(node))
     return QStringList._cuteOwning(address)
 
   @overload(NodePtr)
+  @abstract
   def nodeNames(self, node: NodePtr) -> QStringList:
     """
-    Calls Qt's 'QStringList QCss::StyleSelector::nodeNames(NodePtr node)
-    const'.
+    Qt's 'QStringList QCss::StyleSelector::nodeNames(NodePtr node) const', an
+    abstract method: a class built on StyleSelector writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qcss-styleselector.html#nodeNames
 
@@ -563,12 +556,6 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QCss::StyleSelector::nodeNames(NodePtr node) const
-    address = self.uglySide.call(
-        'ritual_ZNK4QCss13StyleSelector9nodeNamesENS0_7NodePtrE',
-        self._valueOf(node),
-    )
-    return QStringList._cuteOwning(address)
 
   @overload(NodePtr)
   @abstract
@@ -788,18 +775,19 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QCss::StyleSelector::StyleSelector()': the class is abstract, so
-    C++ cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QCss::StyleSelector::StyleSelector()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-styleselector.html#StyleSelector
     """
-    raise NotImplementedError(
-        "'QCss.StyleSelector.__init__' has no cute function yet. Qt's "
-        "'QCss::StyleSelector::StyleSelector()': the class is abstract, so "
-        "C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+    #  QCss::StyleSelector::StyleSelector()
+    self._noteCreation(StyleSelector, lambda: Rituals.call(
+        'ritual_ZN4QCss13StyleSelectorC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

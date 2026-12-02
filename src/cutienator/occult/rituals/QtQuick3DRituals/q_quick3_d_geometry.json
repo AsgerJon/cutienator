@@ -103,6 +103,7 @@
     ],
     "ritual_ZN16QQuick3DGeometry12markAllDirtyEv": ["nothing", "address"],
     "ritual_take_QQuick3DGeometry": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DGeometry": ["address"],
     "ritual_own_ZN16QQuick3DGeometry17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],

@@ -49,6 +49,7 @@
     "ritual_take_QNearFieldManagerPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QNearFieldManagerPrivate": ["address"],
     "ritual_own_ZNK24QNearFieldManagerPrivate9isEnabledEv": [
       "bool", "address"
     ],

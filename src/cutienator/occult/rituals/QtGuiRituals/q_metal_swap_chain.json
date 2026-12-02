@@ -39,6 +39,11 @@
     "ritual_get_15QMetalSwapChain2ds": ["address", "address"],
     "ritual_set_15QMetalSwapChain2ds": ["nothing", "address", "address"],
     "ritual_get_15QMetalSwapChain1d": ["address", "address"],
-    "ritual_set_15QMetalSwapChain1d": ["nothing", "address", "address"]
+    "ritual_set_15QMetalSwapChain1d": ["nothing", "address", "address"],
+    "ritual_qset_make_QMetalSwapChain_ptr": ["address"],
+    "ritual_qset_add_QMetalSwapChain_ptr": ["nothing", "address", "address"],
+    "ritual_qset_size_QMetalSwapChain_ptr": ["long long", "address"],
+    "ritual_qset_at_QMetalSwapChain_ptr": ["address", "address", "long long"],
+    "ritual_qset_drop_QMetalSwapChain_ptr": ["nothing", "address"]
   }
 }

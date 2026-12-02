@@ -51,6 +51,7 @@
     "ritual_ZN12QValue3DAxis4dptrEv": ["address", "address"],
     "ritual_ZNK12QValue3DAxis5dptrcEv": ["address", "address"],
     "ritual_take_QValue3DAxis": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QValue3DAxis": ["address"],
     "ritual_list_make_QValue3DAxis_ptr": ["address"],
     "ritual_list_add_QValue3DAxis_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QValue3DAxis_ptr": ["long long", "address"],

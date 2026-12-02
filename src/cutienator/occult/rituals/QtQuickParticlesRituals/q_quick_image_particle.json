@@ -244,6 +244,7 @@
     "ritual_take_QQuickImageParticle": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickImageParticle": ["address"],
     "ritual_own_ZN19QQuickImageParticle5resetEv": ["nothing", "address"],
     "ritual_own_ZN19QQuickImageParticle10initializeEii": [
       "nothing", "address", "int", "int"

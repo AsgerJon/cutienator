@@ -45,6 +45,7 @@
     ],
     "ritual_cast_GLWidget_QOpenGLFunctions": ["address", "address"],
     "ritual_take_GLWidget": ["bool", "address", "chars", "address"],
+    "ritual_method_list_GLWidget": ["address"],
     "ritual_own_ZN8GLWidget12initializeGLEv": ["nothing", "address"],
     "ritual_own_ZN8GLWidget7paintGLEv": ["nothing", "address"],
     "ritual_own_ZN8GLWidget8resizeGLEii": [

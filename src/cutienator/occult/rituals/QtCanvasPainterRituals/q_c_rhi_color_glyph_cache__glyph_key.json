@@ -36,6 +36,17 @@
     ],
     "ritual_set_20QCRhiColorGlyphCache8GlyphKey5color": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_qset_make_QCRhiColorGlyphCache__GlyphKey": ["address"],
+    "ritual_qset_add_QCRhiColorGlyphCache__GlyphKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QCRhiColorGlyphCache__GlyphKey": [
+      "long long", "address"
+    ],
+    "ritual_qset_at_QCRhiColorGlyphCache__GlyphKey": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QCRhiColorGlyphCache__GlyphKey": ["nothing", "address"]
   }
 }

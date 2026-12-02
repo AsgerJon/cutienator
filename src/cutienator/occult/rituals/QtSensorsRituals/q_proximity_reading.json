@@ -25,6 +25,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_take_QProximityReading": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QProximityReading": ["address"],
     "ritual_own_ZN17QProximityReading14copyValuesFromEP14QSensorReading": [
       "nothing", "address", "address"
     ]

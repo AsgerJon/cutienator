@@ -47,6 +47,7 @@
     "ritual_ZNK11QQuickColor4tintERK6QColorS2_": [
       "address", "address", "address", "address"
     ],
-    "ritual_take_QQuickColor": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickColor": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickColor": ["address"]
   }
 }

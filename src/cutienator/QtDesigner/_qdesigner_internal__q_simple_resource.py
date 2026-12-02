@@ -21,16 +21,17 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList, QStringList
 from . import QAbstractFormBuilder, qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QObject
   from ..QtGui import QBrush
   from ..QtWidgets import QWidget
-  from . import DomBrush, DomCustomWidget, DomCustomWidgets, DomWidget
-  from . import QDesignerFormEditorInterface
+  from . import DomBrush, DomCustomWidget, DomCustomWidgets, DomSlots
+  from . import DomWidget, QDesignerFormEditorInterface
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -38,6 +39,7 @@ else:
   DomBrush = WAIT['DomBrush']
   DomCustomWidget = WAIT['DomCustomWidget']
   DomCustomWidgets = WAIT['DomCustomWidgets']
+  DomSlots = WAIT['DomSlots']
   DomWidget = WAIT['DomWidget']
   QBrush = WAIT['QBrush']
   QDesignerFormEditorInterface = WAIT['QDesignerFormEditorInterface']
@@ -62,9 +64,10 @@ class QSimpleResource(QAbstractFormBuilder):
   -----------
 
   Every function of Qt's qdesigner_internal::QSimpleResource that has a
-  ritual and that Python can call so far, 9 names in all: 'setupBrush',
+  ritual and that Python can call so far, 11 names in all: 'setupBrush',
   'saveBrush', 'core', 'addExtensionDataToDOM', 'applyExtensionDataFromDOM',
   'customWidgetScript', 'hasCustomWidgetScript', 'handleDomCustomWidgets',
+  'addFakeMethods', 'addCustomWidgetsToWidgetDatabase',
   'addFakeMethodsToWidgetDataBase'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's qdesigner_internal::QSimpleResource
   that Python can read are attributes, 1 in all: 'm_core'; see the section
@@ -76,14 +79,6 @@ class QSimpleResource(QAbstractFormBuilder):
   - Qt's 'qdesigner_internal::QSimpleResource::~QSimpleResource()': the
     destructor: Python never removes a C++
     qdesigner_internal::QSimpleResource.
-  - Qt's 'bool qdesigner_internal::QSimpleResource::addFakeMethods(const
-    DomSlots *domSlots, QStringList &fakeSlots, QStringList &fakeSignals)':
-    names 'QStringList', which has no cute class yet.
-  - Qt's 'void
-    qdesigner_internal::QSimpleResource::addCustomWidgetsToWidgetDatabase(
-    const QDesignerFormEditorInterface *core, QList<DomCustomWidget *>
-    &custom_widget_list)': names 'QList<DomCustomWidget *>', which has no
-    cute class yet.
 
   What to expect
   --------------
@@ -96,9 +91,6 @@ class QSimpleResource(QAbstractFormBuilder):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ qdesigner_internal::QSimpleResource.
-  - Each name of Qt's qdesigner_internal::QSimpleResource that has no cute
-    function yet, 'addCustomWidgetsToWidgetDatabase', 'addFakeMethods', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -403,6 +395,99 @@ class QSimpleResource(QAbstractFormBuilder):
     )
 
   @staticmethod
+  @overload(DomSlots, QStringList, QStringList)
+  @overload(NoneType, QStringList, QStringList)
+  def addFakeMethods(
+      domSlots: Optional[DomSlots],
+      fakeSlots: QStringList,
+      fakeSignals: QStringList,
+  ) -> Tuple[bool, QStringList, QStringList]:
+    """
+    Calls Qt's 'bool
+    qdesigner_internal::QSimpleResource::addFakeMethods(const DomSlots
+    *domSlots, QStringList &fakeSlots, QStringList &fakeSignals)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-qsimpleresource.html
+
+    Parameters
+    ----------
+
+    domSlots : Optional[DomSlots]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    fakeSlots : QStringList
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    fakeSignals : QStringList
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[bool, QStringList, QStringList]
+      What Qt gave back. Then what Qt left in 'fakeSlots' and 'fakeSignals'.
+    """
+    #  bool qdesigner_internal::QSimpleResource::addFakeMethods(const
+    #      DomSlots *domSlots, QStringList &fakeSlots, QStringList
+    #      &fakeSignals)
+    given = Rituals.call(
+        'ritual_ZN18qdesigner_internal15QSimpleResource14addFakeMethodsEPK8'
+        'DomSlotsR5QListI7QStringES7_',
+        CuteMixin._addressOf(domSlots), CuteMixin._valueOf(fakeSlots),
+        CuteMixin._valueOf(fakeSignals),
+    )
+    return given, fakeSlots, fakeSignals
+
+  @staticmethod
+  @overload(QDesignerFormEditorInterface, QList[DomCustomWidget])
+  @overload(NoneType, QList[DomCustomWidget])
+  def addCustomWidgetsToWidgetDatabase(
+      core: Optional[QDesignerFormEditorInterface],
+      custom_widget_list: QList[DomCustomWidget],
+  ) -> QList[DomCustomWidget]:
+    """
+    Calls Qt's 'void
+    qdesigner_internal::QSimpleResource::addCustomWidgetsToWidgetDatabase(
+    const QDesignerFormEditorInterface *core, QList<DomCustomWidget *>
+    &custom_widget_list)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-qsimpleresource.html
+
+    Parameters
+    ----------
+
+    core : Optional[QDesignerFormEditorInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    custom_widget_list : QList[DomCustomWidget]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[DomCustomWidget]
+      What Qt left in 'custom_widget_list', in that order.
+    """
+    #  void qdesigner_internal::QSimpleResource::
+    #      addCustomWidgetsToWidgetDatabase(const
+    #      QDesignerFormEditorInterface *core, QList<DomCustomWidget *>
+    #      &custom_widget_list)
+    Rituals.call(
+        'ritual_ZN18qdesigner_internal15QSimpleResource32addCustomWidgetsTo'
+        'WidgetDatabaseEPK28QDesignerFormEditorInterfaceR5QListIP15DomCusto'
+        'mWidgetE',
+        CuteMixin._addressOf(core), CuteMixin._valueOf(custom_widget_list),
+    )
+    return custom_widget_list
+
+  @staticmethod
   @overload(DomCustomWidget, WAIT['qdesigner_internal.WidgetDataBaseItem'])
   @overload(DomCustomWidget, NoneType)
   @overload(NoneType, WAIT['qdesigner_internal.WidgetDataBaseItem'])
@@ -447,8 +532,8 @@ class QSimpleResource(QAbstractFormBuilder):
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::QSimpleResource'
 
-  #  A C++ qdesigner_internal::QSimpleResource Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ qdesigner_internal::QSimpleResource Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_qdesigner_internal_QSimpleResource'
 
@@ -651,34 +736,3 @@ class QSimpleResource(QAbstractFormBuilder):
     )
     from . import DomBrush
     return DomBrush._cuteAt(address)
-
-  @staticmethod
-  def addCustomWidgetsToWidgetDatabase(*__, **_) -> Never:
-    """
-    Qt's 'void
-    qdesigner_internal::QSimpleResource::addCustomWidgetsToWidgetDatabase(
-    const QDesignerFormEditorInterface *core, QList<DomCustomWidget *>
-    &custom_widget_list)': names 'QList<DomCustomWidget *>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.QSimpleResource.addCustomWidgetsToWidgetDatabas"
-        "e' has no cute function yet. Qt's 'void "
-        "qdesigner_internal::QSimpleResource::addCustomWidgetsToWidgetDataba"
-        "se(const QDesignerFormEditorInterface *core, QList<DomCustomWidget "
-        "*> &custom_widget_list)': names 'QList<DomCustomWidget *>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def addFakeMethods(*__, **_) -> Never:
-    """
-    Qt's 'bool qdesigner_internal::QSimpleResource::addFakeMethods(const
-    DomSlots *domSlots, QStringList &fakeSlots, QStringList &fakeSignals)':
-    names 'QStringList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.QSimpleResource.addFakeMethods' has no cute "
-        "function yet. Qt's 'bool "
-        "qdesigner_internal::QSimpleResource::addFakeMethods(const DomSlots "
-        "*domSlots, QStringList &fakeSlots, QStringList &fakeSignals)': "
-        "names 'QStringList', which has no cute class yet.")

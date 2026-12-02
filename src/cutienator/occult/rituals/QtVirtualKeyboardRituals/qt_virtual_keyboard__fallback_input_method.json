@@ -41,6 +41,7 @@
     "ritual_take_QtVirtualKeyboard_FallbackInputMethod": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtVirtualKeyboard_FallbackInputMethod": ["address"],
     "ritual_own_ZN17QtVirtualKeyboard19FallbackInputMethod12setInputModeERK7QStringN27QVirtualKeyboardInputEngine9InputModeE": [
       "bool", "address", "text", "int"
     ],
@@ -58,6 +59,9 @@
     ],
     "ritual_drop_QtVirtualKeyboard_FallbackInputMethod__QList_QVirtualKeyboardInputEngine_InputMode": [
       "nothing", "address"
+    ],
+    "ritual_own_ZN17QtVirtualKeyboard19FallbackInputMethod10inputModesERK7QString": [
+      "address", "address", "text"
     ]
   }
 }

@@ -23,7 +23,7 @@ from ..QtCore import QFactoryInterface, QObject
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -48,8 +48,7 @@ class QGeometryLoaderFactory(QObject, QFactoryInterface):
 
   Every function of Qt's Qt3DRender::QGeometryLoaderFactory that has a ritual
   and that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'create'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'create'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +65,7 @@ class QGeometryLoaderFactory(QObject, QFactoryInterface):
   What has no ritual
   ------------------
 
-  3 of the 9 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 9 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -84,9 +81,6 @@ class QGeometryLoaderFactory(QObject, QFactoryInterface):
   - Qt tells when it has removed the C++ Qt3DRender::QGeometryLoaderFactory.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QGeometryLoaderFactory that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,8 +149,8 @@ class QGeometryLoaderFactory(QObject, QFactoryInterface):
           'ritual_cast_Qt3DRender_QGeometryLoaderFactory_QFactoryInterface',
   }
 
-  #  A C++ Qt3DRender::QGeometryLoaderFactory Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ Qt3DRender::QGeometryLoaderFactory Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_QGeometryLoaderFactory'
 
@@ -226,19 +220,31 @@ class QGeometryLoaderFactory(QObject, QFactoryInterface):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'Qt3DRender::QGeometryLoaderFactory::QGeometryLoaderFactory(QObject
-    *parent)': the class is abstract, so C++ cannot make one, and the C++
-    class of ours does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'Qt3DRender::QGeometryLoaderFactory::QGeometryLoaderFactory(QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qgeometryloaderfactory.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'Qt3DRender.QGeometryLoaderFactory.__init__' has no cute function "
-        "yet. Qt's "
-        "'Qt3DRender::QGeometryLoaderFactory::QGeometryLoaderFactory(QObject"
-        " *parent)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+    #  Qt3DRender::QGeometryLoaderFactory::QGeometryLoaderFactory(QObject
+    #      *parent)
+    self._noteCreation(QGeometryLoaderFactory, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender22QGeometryLoaderFactoryC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

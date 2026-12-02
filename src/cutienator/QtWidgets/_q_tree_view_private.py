@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QAbstractAnimation, QItemSelectionModel, QList
-from ..QtCore import QMetaObject, QVariantAnimation
+from ..QtCore import QMetaObject, QSet, QVariantAnimation
 from . import QAbstractItemViewPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -64,17 +64,17 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
   -----------
 
   Every function of Qt's QTreeViewPrivate that has a ritual and that Python
-  can call so far, 57 names in all: 'q_func', 'initialize',
+  can call so far, 58 names in all: 'q_func', 'initialize',
   'clearConnections', 'logicalIndexForTree', 'isTreePosition',
   'draggablePaintPairs', 'adjustViewOptionsForIndex',
-  'beginAnimatedOperation', 'drawAnimatedOperation',
-  'renderTreeToPixmapForAnimation', 'endAnimatedOperation', 'expand',
-  'collapse', 'columnsAboutToBeRemoved', 'columnsRemoved',
-  'modelAboutToBeReset', 'sortIndicatorChanged', 'modelDestroyed',
-  'intersectedRect', 'layout', 'doItemsLayout', 'pageUp', 'pageDown',
-  'itemForKeyHome', 'itemForKeyEnd', 'itemHeight', 'indentationForItem',
-  'coordinateForItem', 'itemAtCoordinate', 'viewIndex', 'modelIndex',
-  'insertViewItems', 'removeViewItems', 'firstVisibleItem',
+  'prepareAnimatedOperation', 'beginAnimatedOperation',
+  'drawAnimatedOperation', 'renderTreeToPixmapForAnimation',
+  'endAnimatedOperation', 'expand', 'collapse', 'columnsAboutToBeRemoved',
+  'columnsRemoved', 'modelAboutToBeReset', 'sortIndicatorChanged',
+  'modelDestroyed', 'intersectedRect', 'layout', 'doItemsLayout', 'pageUp',
+  'pageDown', 'itemForKeyHome', 'itemForKeyEnd', 'itemHeight',
+  'indentationForItem', 'coordinateForItem', 'itemAtCoordinate', 'viewIndex',
+  'modelIndex', 'insertViewItems', 'removeViewItems', 'firstVisibleItem',
   'lastVisibleItem', 'columnAt', 'hasVisibleChildren',
   'expandOrCollapseItemAtPos', 'updateScrollBars', 'itemDecorationAt',
   'itemDecorationRect', 'select', 'paintAlternatingRowColors',
@@ -84,12 +84,13 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
   'accessibleChildIndex', 'updateIndentationFromStyle',
   'updateAccessibility'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QTreeViewPrivate that Python can read
-  are attributes, 25 in all: 'header', 'indent', 'viewItems',
+  are attributes, 28 in all: 'header', 'indent', 'viewItems',
   'lastViewedItem', 'defaultItemHeight', 'uniformRowHeights',
   'rootDecoration', 'itemsExpandable', 'sortingEnabled',
   'expandsOnDoubleClick', 'allColumnsShowFocus', 'customIndent', 'current',
-  'spanning', 'animationsEnabled', 'columnsToUpdate', 'autoExpandDelay',
-  'hoverBranch', 'geometryRecursionBlock', 'hasRemovedItems', 'treePosition',
+  'spanning', 'expandedIndexes', 'animationsEnabled', 'hiddenIndexes',
+  'spanningIndexes', 'columnsToUpdate', 'autoExpandDelay', 'hoverBranch',
+  'geometryRecursionBlock', 'hasRemovedItems', 'treePosition',
   'pendingAccessibilityUpdate', 'animationConnection',
   'selectionmodelConnection', 'sortHeaderConnection'; see the section
   'NAMESPACE'.
@@ -101,9 +102,6 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     what 'QTreeView *QTreeViewPrivate::q_func()' takes.
   - Qt's 'QTreeViewPrivate::~QTreeViewPrivate()': the destructor: Python
     never removes a C++ QTreeViewPrivate.
-  - Qt's 'void QTreeViewPrivate::prepareAnimatedOperation(int item,
-    QVariantAnimation::Direction d)': takes a type Python has no way to hand
-    over yet.
   - Qt's 'QList<std::pair<int, int>> QTreeViewPrivate::columnRanges(const
     QModelIndex &topIndex, const QModelIndex &bottomIndex) const': gives a
     type Python has no way to take yet.
@@ -128,9 +126,8 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     is as in C++.
   - Python never removes the C++ QTreeViewPrivate.
   - Each name of Qt's QTreeViewPrivate that has no cute function yet,
-    'columnRanges', 'prepareAnimatedOperation', 'startAndEndColumns',
-    'updateChildCount', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'columnRanges', 'startAndEndColumns', 'updateChildCount', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTreeViewPrivate, each a class in here as in
@@ -224,9 +221,9 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     #  The class of Qt this class stands for.
     __qt_class__ = 'QTreeViewPrivate::AnimatedOperation'
 
-    #  A C++ QTreeViewPrivate::AnimatedOperation Python makes is of a C++
-    #  class of ours, in which Python can take functions over. This ritual
-    #  hands one over; see 'CuteMixin._takeOver'.
+    #  A C++ QTreeViewPrivate::AnimatedOperation Python makes is of a Cute++
+    #  class, in which Python can take functions over. This ritual hands one
+    #  over; see 'CuteMixin._takeOver'.
     __take_ritual__ = 'ritual_take_QTreeViewPrivate_AnimatedOperation'
 
     #  Fallback Variables
@@ -531,7 +528,7 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTreeViewPrivate'
 
-  #  A C++ QTreeViewPrivate Python makes is of a C++ class of ours, in which
+  #  A C++ QTreeViewPrivate Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTreeViewPrivate'
@@ -560,7 +557,10 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
   customIndent = Field()
   current = Field()
   spanning = Field()
+  expandedIndexes = Field()
   animationsEnabled = Field()
+  hiddenIndexes = Field()
+  spanningIndexes = Field()
   columnsToUpdate = Field()
   autoExpandDelay = Field()
   hoverBranch = Field()
@@ -713,6 +713,22 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     #  reads the data member bool QTreeViewPrivate::spanning
     return self.uglySide.call('ritual_get_16QTreeViewPrivate8spanning')
 
+  @expandedIndexes.GET
+  def _getExpandedIndexes(self) -> QSet[QPersistentModelIndex]:
+    """
+    Reads Qt's data member 'QSet<QPersistentModelIndex>
+    QTreeViewPrivate::expandedIndexes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QTreeViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QPersistentModelIndex>
+    #      QTreeViewPrivate::expandedIndexes
+    address = self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate15expandedIndexes',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QSet[QPersistentModelIndex]._cuteInside(address, self)
+
   @animationsEnabled.GET
   def _getAnimationsEnabled(self) -> bool:
     """
@@ -722,6 +738,38 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     return self.uglySide.call(
         'ritual_get_16QTreeViewPrivate17animationsEnabled',
     )
+
+  @hiddenIndexes.GET
+  def _getHiddenIndexes(self) -> QSet[QPersistentModelIndex]:
+    """
+    Reads Qt's data member 'QSet<QPersistentModelIndex>
+    QTreeViewPrivate::hiddenIndexes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QTreeViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QPersistentModelIndex>
+    #      QTreeViewPrivate::hiddenIndexes
+    address = self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate13hiddenIndexes',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QSet[QPersistentModelIndex]._cuteInside(address, self)
+
+  @spanningIndexes.GET
+  def _getSpanningIndexes(self) -> QSet[QPersistentModelIndex]:
+    """
+    Reads Qt's data member 'QSet<QPersistentModelIndex>
+    QTreeViewPrivate::spanningIndexes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QTreeViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QPersistentModelIndex>
+    #      QTreeViewPrivate::spanningIndexes
+    address = self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate15spanningIndexes',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QSet[QPersistentModelIndex]._cuteInside(address, self)
 
   @columnsToUpdate.GET
   def _getColumnsToUpdate(self) -> QList[int]:
@@ -907,10 +955,15 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     """
     #  QItemViewPaintPairs QTreeViewPrivate::draggablePaintPairs(const
     #      QModelIndexList &indexes, QRect *r) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK16QTreeViewPrivate19draggablePaintPairsERK5QListI11QMode'
-        'lIndexEP5QRect',
-        self._valueOf(indexes), self._addressOf(r),
+        'lIndexEP5QRect')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK16QTreeViewPrivate19draggablePaintPairsERK5QListI1'
+          '1QModelIndexEP5QRect')
+    address = self.uglySide.call(
+        ritual, self._valueOf(indexes), self._addressOf(r),
     )
     from . import QItemViewPaintPair
     return QList[QItemViewPaintPair]._cuteOwning(address)
@@ -1755,6 +1808,26 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     #  writes the data member bool QTreeViewPrivate::spanning
     self.uglySide.call('ritual_set_16QTreeViewPrivate8spanning', value)
 
+  @expandedIndexes.SET
+  def _setExpandedIndexes(self, value: QSet[QPersistentModelIndex]) -> None:
+    """
+    Writes Qt's data member 'QSet<QPersistentModelIndex>
+    QTreeViewPrivate::expandedIndexes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if isinstance(value, (list, tuple)):
+      value = QSet[QPersistentModelIndex](value)
+    if not isinstance(value, QSet[QPersistentModelIndex]):
+      raise TypeException(
+          'expandedIndexes', value, QSet[QPersistentModelIndex])
+    #  writes the data member QSet<QPersistentModelIndex>
+    #      QTreeViewPrivate::expandedIndexes
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate15expandedIndexes',
+        self._valueOf(value),
+    )
+
   @animationsEnabled.SET
   def _setAnimationsEnabled(self, value: bool) -> None:
     """
@@ -1766,6 +1839,45 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     #  writes the data member bool QTreeViewPrivate::animationsEnabled
     self.uglySide.call(
         'ritual_set_16QTreeViewPrivate17animationsEnabled', value,
+    )
+
+  @hiddenIndexes.SET
+  def _setHiddenIndexes(self, value: QSet[QPersistentModelIndex]) -> None:
+    """
+    Writes Qt's data member 'QSet<QPersistentModelIndex>
+    QTreeViewPrivate::hiddenIndexes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if isinstance(value, (list, tuple)):
+      value = QSet[QPersistentModelIndex](value)
+    if not isinstance(value, QSet[QPersistentModelIndex]):
+      raise TypeException(
+          'hiddenIndexes', value, QSet[QPersistentModelIndex])
+    #  writes the data member QSet<QPersistentModelIndex>
+    #      QTreeViewPrivate::hiddenIndexes
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate13hiddenIndexes', self._valueOf(value),
+    )
+
+  @spanningIndexes.SET
+  def _setSpanningIndexes(self, value: QSet[QPersistentModelIndex]) -> None:
+    """
+    Writes Qt's data member 'QSet<QPersistentModelIndex>
+    QTreeViewPrivate::spanningIndexes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if isinstance(value, (list, tuple)):
+      value = QSet[QPersistentModelIndex](value)
+    if not isinstance(value, QSet[QPersistentModelIndex]):
+      raise TypeException(
+          'spanningIndexes', value, QSet[QPersistentModelIndex])
+    #  writes the data member QSet<QPersistentModelIndex>
+    #      QTreeViewPrivate::spanningIndexes
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate15spanningIndexes',
+        self._valueOf(value),
     )
 
   @columnsToUpdate.SET
@@ -2034,6 +2146,36 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
           'StyleOptionViewItemRK11QModelIndex')
     self.uglySide.call(
         ritual, self._addressOf(option), self._valueOf(current),
+    )
+
+  @overload(int, QAbstractAnimation.Direction)
+  def prepareAnimatedOperation(
+      self,
+      item: int,
+      d: QAbstractAnimation.Direction,
+  ) -> None:
+    """
+    Calls Qt's 'void QTreeViewPrivate::prepareAnimatedOperation(int item,
+    QVariantAnimation::Direction d)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtreeviewprivate.html#prepareAnimatedOperation
+
+    Parameters
+    ----------
+
+    item : int
+      Passed on as it is.
+
+    d : QAbstractAnimation.Direction
+      Passed on as its number.
+    """
+    #  void QTreeViewPrivate::prepareAnimatedOperation(int item,
+    #      QVariantAnimation::Direction d)
+    self.uglySide.call(
+        'ritual_ZN16QTreeViewPrivate24prepareAnimatedOperationEiN18QAbstrac'
+        'tAnimation9DirectionE',
+        item, d.value,
     )
 
   def beginAnimatedOperation(self) -> None:
@@ -2597,19 +2739,6 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
         "'QList<std::pair<int, int>> QTreeViewPrivate::columnRanges(const "
         "QModelIndex &topIndex, const QModelIndex &bottomIndex) const': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def prepareAnimatedOperation(*__, **_) -> Never:
-    """
-    Qt's 'void QTreeViewPrivate::prepareAnimatedOperation(int item,
-    QVariantAnimation::Direction d)': takes a type Python has no way to hand
-    over yet.
-    """
-    raise NotImplementedError(
-        "'QTreeViewPrivate.prepareAnimatedOperation' has no cute function "
-        "yet. Qt's 'void QTreeViewPrivate::prepareAnimatedOperation(int "
-        "item, QVariantAnimation::Direction d)': takes a type Python has no "
-        "way to hand over yet.")
 
   @staticmethod
   def startAndEndColumns(*__, **_) -> Never:

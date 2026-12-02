@@ -12,6 +12,7 @@ QSSGRenderRay binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -22,9 +23,11 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtQuick3DUtils import QSSGCullFaceMode
+from . import QSSGRenderBasisPlanes
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtGui import QMatrix4x4, QVector2D, QVector3D
   from ..QtQuick3DUtils import QSSGBounds3, QSSGPlane
@@ -55,19 +58,15 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRenderRay that has a ritual and that Python can
-  call so far, 5 names in all: 'intersect', 'createRayData',
-  'createIntersectionResult', 'intersectWithAABBv2', 'relativeXY'. It can be
-  made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QSSGRenderRay that Python can read are attributes, 2 in all: 'origin',
-  'direction'; see the section 'NAMESPACE'.
+  call so far, 7 names in all: 'intersect', 'triangleIntersect',
+  'createRayData', 'createIntersectionResult', 'intersectWithAABBv2',
+  'relative', 'relativeXY'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's QSSGRenderRay that Python can read are
+  attributes, 2 in all: 'origin', 'direction'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QSSGRenderRay::triangleIntersect(const QSSGRenderRay &ray,
-    const QVector3D &v0, const QVector3D &v1, const QVector3D &v2, float &u,
-    float &v, QVector3D &normal, QSSGCullFaceMode cullMode)': names the enum
-    'QSSGCullFaceMode', whose class cannot be named here.
   - Qt's 'void QSSGRenderRay::intersectWithBVH(const RayData &data, const
     QSSGMeshBVHNode *bvh, const QSSGRenderMesh *mesh,
     QVector<IntersectionResult> &intersections, QSSGCullFaceMode cullMode,
@@ -78,10 +77,6 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     std::vector<QSSGMeshBVHTriangle> &bvhTriangles, int triangleOffset, int
     triangleCount, QSSGCullFaceMode cullMode)': names
     'std::vector<QSSGMeshBVHTriangle>', which has no cute class yet.
-  - Qt's 'std::optional<QVector2D> QSSGRenderRay::relative(const QMatrix4x4
-    &inGlobalTransform, const QSSGBounds3 &inBounds, QSSGRenderBasisPlanes
-    inPlane) const': names the enum 'QSSGRenderBasisPlanes', whose class
-    cannot be named here.
   - Qt's 'QSSGRenderRay::~QSSGRenderRay()': the destructor: Python removes
     its C++ QSSGRenderRay by it, and has no other use for it.
 
@@ -98,9 +93,8 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGRenderRay back gives a copy the ritual made for
     Python, in a new cute QSSGRenderRay.
   - Each name of Qt's QSSGRenderRay that has no cute function yet,
-    'intersectWithBVH', 'intersectWithBVHTriangles', 'relative',
-    'triangleIntersect', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'intersectWithBVH', 'intersectWithBVHTriangles', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QSSGRenderRay, each a class in here as in
@@ -1093,6 +1087,85 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     return QVector3D._cuteOwning(address)
 
   @staticmethod
+  @overload(THIS, QVector3D, QVector3D, QVector3D, float, float, QVector3D)
+  @overload(
+      THIS, QVector3D, QVector3D, QVector3D, float, float, QVector3D,
+      QSSGCullFaceMode,
+  )
+  def triangleIntersect(
+      ray: QSSGRenderRay,
+      v0: QVector3D,
+      v1: QVector3D,
+      v2: QVector3D,
+      u: float,
+      v: float,
+      normal: QVector3D,
+      cullMode: QSSGCullFaceMode = QSSGCullFaceMode.Back,
+  ) -> Tuple[bool, float, float]:
+    """
+    Calls Qt's 'bool QSSGRenderRay::triangleIntersect(const QSSGRenderRay
+    &ray, const QVector3D &v0, const QVector3D &v1, const QVector3D &v2,
+    float &u, float &v, QVector3D &normal, QSSGCullFaceMode cullMode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderray.html#triangleIntersect
+
+    Parameters
+    ----------
+
+    ray : QSSGRenderRay
+      Passed on as a value: Qt reads the C++ QSSGRenderRay, which stays
+      Python's own.
+
+    v0 : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+
+    v1 : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+
+    v2 : QVector3D
+      Passed on as a value: Qt reads the C++ QVector3D, which stays Python's
+      own.
+
+    u : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    v : float
+      Qt reads it and may change it: the number as Qt left it is given back
+      after the result.
+
+    normal : QVector3D
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    cullMode : QSSGCullFaceMode
+      Passed on as its number. May be left out, as in Qt: it is then
+      QSSGCullFaceMode.Back.
+
+    Returns
+    -------
+
+    Tuple[bool, float, float]
+      What Qt gave back. Then what Qt left in 'u' and 'v'.
+    """
+    #  bool QSSGRenderRay::triangleIntersect(const QSSGRenderRay &ray, const
+    #      QVector3D &v0, const QVector3D &v1, const QVector3D &v2, float &u,
+    #      float &v, QVector3D &normal, QSSGCullFaceMode cullMode)
+    u = ctypes.c_float(u)
+    v = ctypes.c_float(v)
+    given = Rituals.call(
+        'ritual_ZN13QSSGRenderRay17triangleIntersectERKS_RK9QVector3DS4_S4_'
+        'RfS5_RS2_16QSSGCullFaceMode',
+        CuteMixin._valueOf(ray), CuteMixin._valueOf(v0),
+        CuteMixin._valueOf(v1), CuteMixin._valueOf(v2), ctypes.addressof(u),
+        ctypes.addressof(v), CuteMixin._addressOf(normal), cullMode.value,
+    )
+    return given, u.value, v.value
+
+  @staticmethod
   @overload(QMatrix4x4, THIS)
   def createRayData(
       globalTransform: QMatrix4x4,
@@ -1263,6 +1336,55 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_13QSSGRenderRay9direction')
     from ..QtGui import QVector3D
     return QVector3D._cuteInside(address, self)
+
+  @overload(QMatrix4x4, QSSGBounds3, QSSGRenderBasisPlanes)
+  def relative(
+      self,
+      inGlobalTransform: QMatrix4x4,
+      inBounds: QSSGBounds3,
+      inPlane: QSSGRenderBasisPlanes,
+  ) -> Optional[QVector2D]:
+    """
+    Calls Qt's 'std::optional<QVector2D> QSSGRenderRay::relative(const
+    QMatrix4x4 &inGlobalTransform, const QSSGBounds3 &inBounds,
+    QSSGRenderBasisPlanes inPlane) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderray.html#relative
+
+    Parameters
+    ----------
+
+    inGlobalTransform : QMatrix4x4
+      Passed on as a value: Qt reads the C++ QMatrix4x4, which stays Python's
+      own.
+
+    inBounds : QSSGBounds3
+      Passed on as a value: Qt reads the C++ QSSGBounds3, which stays
+      Python's own.
+
+    inPlane : QSSGRenderBasisPlanes
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QVector2D]
+      A new cute QVector2D around the copy Qt gave back. Python owns it. None
+      where Qt gave back none.
+    """
+    #  std::optional<QVector2D> QSSGRenderRay::relative(const QMatrix4x4
+    #      &inGlobalTransform, const QSSGBounds3 &inBounds,
+    #      QSSGRenderBasisPlanes inPlane) const
+    address = self.uglySide.call(
+        'ritual_ZNK13QSSGRenderRay8relativeERK10QMatrix4x4RK11QSSGBounds321'
+        'QSSGRenderBasisPlanes',
+        self._valueOf(inGlobalTransform), self._valueOf(inBounds),
+        inPlane.value,
+    )
+    if address is None:
+      return None
+    from ..QtGui import QVector2D
+    return QVector2D._cuteOwning(address)
 
   @overload(QMatrix4x4, QSSGBounds3)
   def relativeXY(
@@ -1476,34 +1598,3 @@ class QSSGRenderRay(CuteMixin, metaclass=MetaCute):
         "triangleOffset, int triangleCount, QSSGCullFaceMode cullMode)': "
         "names 'std::vector<QSSGMeshBVHTriangle>', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def relative(*__, **_) -> Never:
-    """
-    Qt's 'std::optional<QVector2D> QSSGRenderRay::relative(const QMatrix4x4
-    &inGlobalTransform, const QSSGBounds3 &inBounds, QSSGRenderBasisPlanes
-    inPlane) const': names the enum 'QSSGRenderBasisPlanes', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderRay.relative' has no cute function yet. Qt's "
-        "'std::optional<QVector2D> QSSGRenderRay::relative(const QMatrix4x4 "
-        "&inGlobalTransform, const QSSGBounds3 &inBounds, "
-        "QSSGRenderBasisPlanes inPlane) const': names the enum "
-        "'QSSGRenderBasisPlanes', whose class cannot be named here.")
-
-  @staticmethod
-  def triangleIntersect(*__, **_) -> Never:
-    """
-    Qt's 'bool QSSGRenderRay::triangleIntersect(const QSSGRenderRay &ray,
-    const QVector3D &v0, const QVector3D &v1, const QVector3D &v2, float &u,
-    float &v, QVector3D &normal, QSSGCullFaceMode cullMode)': names the enum
-    'QSSGCullFaceMode', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderRay.triangleIntersect' has no cute function yet. Qt's "
-        "'bool QSSGRenderRay::triangleIntersect(const QSSGRenderRay &ray, "
-        "const QVector3D &v0, const QVector3D &v1, const QVector3D &v2, "
-        "float &u, float &v, QVector3D &normal, QSSGCullFaceMode "
-        "cullMode)': names the enum 'QSSGCullFaceMode', whose class cannot "
-        "be named here.")

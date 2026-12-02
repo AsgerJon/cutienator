@@ -19,6 +19,7 @@
     "ritual_take_Qt3DRender_QAlphaCoverage": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_QAlphaCoverage": ["address"],
     "ritual_ZN10Qt3DRender14QAlphaCoverageC1EPN8Qt3DCore5QNodeE": [
       "address", "address"
     ]

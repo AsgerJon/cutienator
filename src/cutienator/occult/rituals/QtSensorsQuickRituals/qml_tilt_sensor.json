@@ -19,6 +19,7 @@
     "ritual_ZNK13QmlTiltSensor6sensorEv": ["address", "address"],
     "ritual_ZNK13QmlTiltSensor13createReadingEv": ["address", "address"],
     "ritual_take_QmlTiltSensor": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QmlTiltSensor": ["address"],
     "ritual_own_ZNK13QmlTiltSensor6sensorEv": ["address", "address"],
     "ritual_own_ZNK13QmlTiltSensor13createReadingEv": ["address", "address"],
     "ritual_get_13QmlTiltSensor8m_sensor": ["address", "address"],

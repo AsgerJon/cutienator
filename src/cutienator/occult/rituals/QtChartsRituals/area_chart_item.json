@@ -73,6 +73,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_AreaChartItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_AreaChartItem": ["address"],
     "ritual_own_ZNK13AreaChartItem12boundingRectEv": ["address", "address"],
     "ritual_own_ZN13AreaChartItem5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget": [
       "nothing", "address", "address", "address", "address"

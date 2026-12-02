@@ -32,6 +32,7 @@
     "ritual_ZN16QQuickFontLoader11nameChangedEv": ["nothing", "address"],
     "ritual_ZN16QQuickFontLoader11fontChangedEv": ["nothing", "address"],
     "ritual_ZN16QQuickFontLoader13statusChangedEv": ["nothing", "address"],
-    "ritual_take_QQuickFontLoader": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickFontLoader": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickFontLoader": ["address"]
   }
 }

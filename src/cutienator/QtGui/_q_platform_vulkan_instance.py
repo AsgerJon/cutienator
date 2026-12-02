@@ -79,8 +79,8 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
   ------------------
 
   3 of the 23 functions Qt declares: 2 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -112,7 +112,7 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformVulkanInstance'
 
-  #  A C++ QPlatformVulkanInstance Python makes is of a C++ class of ours, in
+  #  A C++ QPlatformVulkanInstance Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlatformVulkanInstance'
@@ -135,13 +135,6 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
       ),
       'vkInstance': (
           'VkInstance QPlatformVulkanInstance::vkInstance() const',
-      ),
-      'enabledLayers': (
-          'QByteArrayList QPlatformVulkanInstance::enabledLayers() const',
-      ),
-      'enabledExtensions': (
-          'QByteArrayList QPlatformVulkanInstance::enabledExtensions() '
-          'const',
       ),
       'getInstanceProcAddr': (
           'PFN_vkVoidFunction '
@@ -179,6 +172,16 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
       'isValid': (
           ('_ZNK23QPlatformVulkanInstance7isValidEv',
            ('bool', 'number', ''),
+           ()),
+      ),
+      'enabledLayers': (
+          ('_ZNK23QPlatformVulkanInstance13enabledLayersEv',
+           ('address', 'list', 'QList|QtCore:QByteArray'),
+           ()),
+      ),
+      'enabledExtensions': (
+          ('_ZNK23QPlatformVulkanInstance17enabledExtensionsEv',
+           ('address', 'list', 'QList|QtCore:QByteArray'),
            ()),
       ),
       'presentAboutToBeQueued': (
@@ -253,10 +256,13 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qplatformvulkaninstance.html#isValid
     """
 
+  @abstract
   def enabledLayers(self) -> QList[QByteArray]:
     """
-    Calls Qt's 'QByteArrayList QPlatformVulkanInstance::enabledLayers()
-    const'.
+    Qt's 'QByteArrayList QPlatformVulkanInstance::enabledLayers() const', an
+    abstract method: a class built on QPlatformVulkanInstance writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformvulkaninstance.html#enabledLayers
@@ -267,17 +273,14 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
     QList[QByteArray]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QByteArrayList QPlatformVulkanInstance::enabledLayers() const
-    address = self.uglySide.call(
-        'ritual_ZNK23QPlatformVulkanInstance13enabledLayersEv',
-    )
-    from ..QtCore import QByteArray
-    return QList[QByteArray]._cuteOwning(address)
 
+  @abstract
   def enabledExtensions(self) -> QList[QByteArray]:
     """
-    Calls Qt's 'QByteArrayList QPlatformVulkanInstance::enabledExtensions()
-    const'.
+    Qt's 'QByteArrayList QPlatformVulkanInstance::enabledExtensions() const',
+    an abstract method: a class built on QPlatformVulkanInstance writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformvulkaninstance.html#enabledExtensions
@@ -288,12 +291,6 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
     QList[QByteArray]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QByteArrayList QPlatformVulkanInstance::enabledExtensions() const
-    address = self.uglySide.call(
-        'ritual_ZNK23QPlatformVulkanInstance17enabledExtensionsEv',
-    )
-    from ..QtCore import QByteArray
-    return QList[QByteArray]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,14 +312,14 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QPlatformVulkanInstance::QPlatformVulkanInstance()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    abstract, so C++ cannot make one, and the Cute++ class does not fill in
+    every function it leaves open.
     """
     raise NotImplementedError(
         "'QPlatformVulkanInstance.__init__' has no cute function yet. Qt's "
         "'QPlatformVulkanInstance::QPlatformVulkanInstance()': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+        "abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

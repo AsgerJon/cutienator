@@ -492,6 +492,68 @@ inline bool QStandardItemPrivate::insertColumns(int column, int count, const QLi
         model->d_func()->columnsInserted(q, column, count);
     return true;
 }
+
+//  from src/gui/itemmodels/qstandarditemmodel.cpp, line 291, as _ZN20QStandardItemPrivate12sortChildrenEiN2Qt9SortOrderE
+inline void QStandardItemPrivate::sortChildren(int column, Qt::SortOrder order)
+{
+    Q_Q(QStandardItem);
+    if (column >= columnCount())
+        return;
+
+    QList<std::pair<QStandardItem*, int> > sortable;
+    QList<int> unsortable;
+
+    sortable.reserve(rowCount());
+    unsortable.reserve(rowCount());
+
+    for (int row = 0; row < rowCount(); ++row) {
+        QStandardItem *itm = q->child(row, column);
+        if (itm)
+            sortable.emplace_back(itm, row);
+        else
+            unsortable.append(row);
+    }
+
+    if (order == Qt::AscendingOrder) {
+        QStandardItemModelLessThan lt;
+        std::stable_sort(sortable.begin(), sortable.end(), lt);
+    } else {
+        QStandardItemModelGreaterThan gt;
+        std::stable_sort(sortable.begin(), sortable.end(), gt);
+    }
+
+    QModelIndexList changedPersistentIndexesFrom, changedPersistentIndexesTo;
+    QList<QStandardItem*> sorted_children(children.size());
+    for (int i = 0; i < rowCount(); ++i) {
+        int r = (i < sortable.size()
+                 ? sortable.at(i).second
+                 : unsortable.at(i - sortable.size()));
+        for (int c = 0; c < columnCount(); ++c) {
+            QStandardItem *itm = q->child(r, c);
+            sorted_children[childIndex(i, c)] = itm;
+            if (model) {
+                QModelIndex from = model->createIndex(r, c, q);
+                if (model->d_func()->persistent.indexes.contains(from)) {
+                    QModelIndex to = model->createIndex(i, c, q);
+                    changedPersistentIndexesFrom.append(from);
+                    changedPersistentIndexesTo.append(to);
+                }
+            }
+        }
+    }
+
+    children = sorted_children;
+
+    if (model) {
+        model->changePersistentIndexList(changedPersistentIndexesFrom, changedPersistentIndexesTo);
+    }
+
+    QList<QStandardItem*>::iterator it;
+    for (it = children.begin(); it != children.end(); ++it) {
+        if (*it)
+            (*it)->d_func()->sortChildren(column, order);
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  QStandardItem *QStandardItemPrivate::q_func()

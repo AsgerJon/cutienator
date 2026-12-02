@@ -1098,6 +1098,24 @@ inline void QMdiAreaPrivate::disconnectSubWindow(QObject *subWindow)
     QObject::disconnect(subWindow, nullptr, q, nullptr);
     subWindow->removeEventFilter(q);
 }
+
+//  from src/widgets/widgets/qmdiarea.cpp, line 158, as local:qmdiarea.cpp:sanityCheck@158
+static bool sanityCheck(const QList<QWidget *> &widgets, const int index, const char *where)
+{
+    if (Q_UNLIKELY(index < 0 || index >= widgets.size())) {
+        const char error[] = "index out of range";
+        Q_ASSERT_X(false, where, error);
+        qWarning("%s:%s", where, error);
+        return false;
+    }
+    if (Q_UNLIKELY(!widgets.at(index))) {
+        const char error[] = "null pointer";
+        Q_ASSERT_X(false, where, error);
+        qWarning("%s:%s", where, error);
+        return false;
+    }
+    return true;
+}
 //  -----------------------------------------------------------------------
 
 //  A QMdiAreaPrivate that Python can take functions over in. Every QMdiAreaPrivate

@@ -372,6 +372,33 @@ inline QMenu *QAccessibleToolButton::menu() const
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(toolbutton)
 #endif  // QT_CONFIG(accessibility)
+
+//  from src/widgets/accessible/simplewidgets.cpp, line 210, as _ZNK17QAccessibleButton11actionNamesEv
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(abstractbutton)
+inline QStringList QAccessibleButton::actionNames() const
+{
+    QStringList names;
+    if (widget()->isEnabled()) {
+        switch (role()) {
+        case QAccessible::ButtonMenu:
+            names << showMenuAction();
+            break;
+        case QAccessible::RadioButton:
+            names << toggleAction();
+            break;
+        default:
+            if (button()->isCheckable())
+                names <<  toggleAction();
+            names << pressAction();
+            break;
+        }
+    }
+    names << QAccessibleWidgetV2::actionNames();
+    return names;
+}
+#endif  // QT_CONFIG(abstractbutton)
+#endif  // QT_CONFIG(accessibility)
 //  -----------------------------------------------------------------------
 
 //  A QAccessibleToolButton that Python can take functions over in. Every QAccessibleToolButton
@@ -399,68 +426,81 @@ typedef void * (*CuteQAccessibleToolButtonCall3)(const void *, int, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(toolbutton)
-typedef void (*CuteQAccessibleToolButtonCall4)(const void *, const QString *, int *);
+typedef const QList<QString> * (*CuteQAccessibleToolButtonCall4)(const void *, int *);
+#endif  // QT_CONFIG(toolbutton)
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(toolbutton)
+typedef void (*CuteQAccessibleToolButtonCall5)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(toolbutton)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(abstractbutton)
-typedef QString * (*CuteQAccessibleToolButtonCall5)(const void *, int, int *);
+typedef QString * (*CuteQAccessibleToolButtonCall6)(const void *, int, int *);
 #endif  // QT_CONFIG(abstractbutton)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(abstractbutton)
-typedef const QRect * (*CuteQAccessibleToolButtonCall6)(const void *, int *);
+typedef const QRect * (*CuteQAccessibleToolButtonCall7)(const void *, int *);
 #endif  // QT_CONFIG(abstractbutton)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void * (*CuteQAccessibleToolButtonCall7)(const void *, int, int *);
+#if QT_CONFIG(abstractbutton)
+typedef const QList<QString> * (*CuteQAccessibleToolButtonCall8)(const void *, const QString *, int *);
+#endif  // QT_CONFIG(abstractbutton)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QVariant * (*CuteQAccessibleToolButtonCall8)(const void *, int, int *);
+typedef void * (*CuteQAccessibleToolButtonCall9)(const void *, int, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef bool (*CuteQAccessibleToolButtonCall9)(const void *, int *);
+typedef const QList<QAccessible::Attribute> * (*CuteQAccessibleToolButtonCall10)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void * (*CuteQAccessibleToolButtonCall10)(const void *, int *);
+typedef const QVariant * (*CuteQAccessibleToolButtonCall11)(const void *, int, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef int (*CuteQAccessibleToolButtonCall11)(const void *, const QAccessibleInterface *, int *);
-#endif  // QT_CONFIG(accessibility)
-#if QT_CONFIG(accessibility)
-typedef void * (*CuteQAccessibleToolButtonCall12)(const void *, int *);
+typedef bool (*CuteQAccessibleToolButtonCall12)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 typedef void * (*CuteQAccessibleToolButtonCall13)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QColor * (*CuteQAccessibleToolButtonCall14)(const void *, int *);
+typedef int (*CuteQAccessibleToolButtonCall14)(const void *, const QAccessibleInterface *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QColor * (*CuteQAccessibleToolButtonCall15)(const void *, int *);
+typedef void * (*CuteQAccessibleToolButtonCall15)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 typedef void * (*CuteQAccessibleToolButtonCall16)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void (*CuteQAccessibleToolButtonCall17)(const void *, int, const QString *, int *);
+typedef const QColor * (*CuteQAccessibleToolButtonCall17)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void * (*CuteQAccessibleToolButtonCall18)(const void *, int, int, int *);
+typedef const QColor * (*CuteQAccessibleToolButtonCall18)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void (*CuteQAccessibleToolButtonCall19)(const void *, int, void *, int *);
+typedef void * (*CuteQAccessibleToolButtonCall19)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef QString * (*CuteQAccessibleToolButtonCall20)(const void *, const QString *, int *);
+typedef void (*CuteQAccessibleToolButtonCall20)(const void *, int, const QString *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef QString * (*CuteQAccessibleToolButtonCall21)(const void *, const QString *, int *);
+typedef void * (*CuteQAccessibleToolButtonCall21)(const void *, int, int, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef void (*CuteQAccessibleToolButtonCall22)(const void *, int, void *, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef QString * (*CuteQAccessibleToolButtonCall23)(const void *, const QString *, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef QString * (*CuteQAccessibleToolButtonCall24)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(accessibility)
 class CuteQAccessibleToolButton : public QAccessibleToolButton {
 public:
   using QAccessibleToolButton::QAccessibleToolButton;
-  void *taken[22] = {};
+  void *taken[25] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(accessibility)
@@ -497,8 +537,16 @@ public:
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(toolbutton)
-    if (!std::strcmp(key, "_ZN26QAccessibleActionInterface8doActionERK7QString")) {
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface11actionNamesEv")) {
       taken[4] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(toolbutton)
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(toolbutton)
+    if (!std::strcmp(key, "_ZN26QAccessibleActionInterface8doActionERK7QString")) {
+      taken[5] = call;
       return true;
     }
 #endif  // QT_CONFIG(toolbutton)
@@ -506,7 +554,7 @@ public:
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(abstractbutton)
     if (!std::strcmp(key, "_ZNK20QAccessibleInterface4textEN11QAccessible4TextE")) {
-      taken[5] = call;
+      taken[6] = call;
       return true;
     }
 #endif  // QT_CONFIG(abstractbutton)
@@ -514,98 +562,112 @@ public:
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(abstractbutton)
     if (!std::strcmp(key, "_ZNK20QAccessibleInterface4rectEv")) {
-      taken[6] = call;
+      taken[7] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(abstractbutton)
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(abstractbutton)
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface20keyBindingsForActionERK7QString")) {
+      taken[8] = call;
       return true;
     }
 #endif  // QT_CONFIG(abstractbutton)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
     if (!std::strcmp(key, "_ZN20QAccessibleInterface14interface_castEN11QAccessible13InterfaceTypeE")) {
-      taken[7] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(accessibility)
-#if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK30QAccessibleAttributesInterface14attributeValueEN11QAccessible9AttributeE")) {
-      taken[8] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(accessibility)
-#if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface7isValidEv")) {
       taken[9] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface6windowEv")) {
+    if (!std::strcmp(key, "_ZNK30QAccessibleAttributesInterface13attributeKeysEv")) {
       taken[10] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface12indexOfChildEPKS_")) {
+    if (!std::strcmp(key, "_ZNK30QAccessibleAttributesInterface14attributeValueEN11QAccessible9AttributeE")) {
       taken[11] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface10focusChildEv")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface7isValidEv")) {
       taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface6parentEv")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface6windowEv")) {
       taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface15foregroundColorEv")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface12indexOfChildEPKS_")) {
       taken[14] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface15backgroundColorEv")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface10focusChildEv")) {
       taken[15] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface6objectEv")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface6parentEv")) {
       taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN20QAccessibleInterface7setTextEN11QAccessible4TextERK7QString")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface15foregroundColorEv")) {
       taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface7childAtEii")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface15backgroundColorEv")) {
       taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN20QAccessibleInterface12virtual_hookEiPv")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface6objectEv")) {
       taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface19localizedActionNameERK7QString")) {
+    if (!std::strcmp(key, "_ZN20QAccessibleInterface7setTextEN11QAccessible4TextERK7QString")) {
       taken[20] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface26localizedActionDescriptionERK7QString")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface7childAtEii")) {
       taken[21] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZN20QAccessibleInterface12virtual_hookEiPv")) {
+      taken[22] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface19localizedActionNameERK7QString")) {
+      taken[23] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface26localizedActionDescriptionERK7QString")) {
+      taken[24] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
@@ -617,10 +679,10 @@ public:
   //  QAccessible::State QAccessibleToolButton::state() const
   QAccessible::State state() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall0 call = reinterpret_cast<CuteQAccessibleToolButtonCall0>(taken[0]);
-      const QAccessible::State * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall0 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall0>(taken[0]);
+      const QAccessible::State * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAccessibleToolButton::state();
   }
@@ -632,10 +694,10 @@ public:
   //  QAccessible::Role QAccessibleToolButton::role() const
   QAccessible::Role role() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall1 call = reinterpret_cast<CuteQAccessibleToolButtonCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QAccessible::Role>(given);
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall1 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessible::Role>(cuteGiven);
     }
     return QAccessibleToolButton::role();
   }
@@ -647,10 +709,10 @@ public:
   //  int QAccessibleToolButton::childCount() const
   int childCount() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall2 call = reinterpret_cast<CuteQAccessibleToolButtonCall2>(taken[2]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall2 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAccessibleToolButton::childCount();
   }
@@ -662,10 +724,10 @@ public:
   //  QAccessibleInterface *QAccessibleToolButton::child(int index) const
   QAccessibleInterface *child(int index) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall3 call = reinterpret_cast<CuteQAccessibleToolButtonCall3>(taken[3]);
-      void * given = call(this, index, &handled);
-      if (handled) return static_cast<QAccessibleInterface *>(given);
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall3 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
     return QAccessibleToolButton::child(index);
   }
@@ -674,13 +736,28 @@ public:
 
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(toolbutton)
+  //  QStringList QAccessibleToolButton::actionNames() const
+  QStringList actionNames() const override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall4 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall4>(taken[4]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAccessibleToolButton::actionNames();
+  }
+#endif  // QT_CONFIG(toolbutton)
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(toolbutton)
   //  void QAccessibleToolButton::doAction(const QString &actionName)
   void doAction(const QString &actionName) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall4 call = reinterpret_cast<CuteQAccessibleToolButtonCall4>(taken[4]);
-      call(this, &actionName, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall5 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall5>(taken[5]);
+      cuteCall(this, &actionName, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAccessibleToolButton::doAction(actionName);
   }
@@ -691,14 +768,14 @@ public:
 #if QT_CONFIG(abstractbutton)
   //  QString QAccessibleButton::text(QAccessible::Text t) const
   QString text(QAccessible::Text t) const override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall5 call = reinterpret_cast<CuteQAccessibleToolButtonCall5>(taken[5]);
-      QString * given = call(this, static_cast<int>(t), &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall6 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall6>(taken[6]);
+      QString * cuteGiven = cuteCall(this, static_cast<int>(t), &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QAccessibleButton::text(t);
@@ -710,13 +787,30 @@ public:
 #if QT_CONFIG(abstractbutton)
   //  QRect QAccessibleButton::rect() const
   QRect rect() const override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall6 call = reinterpret_cast<CuteQAccessibleToolButtonCall6>(taken[6]);
-      const QRect * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall7 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall7>(taken[7]);
+      const QRect * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAccessibleButton::rect();
+  }
+#endif  // QT_CONFIG(abstractbutton)
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(abstractbutton)
+  //  QStringList QAccessibleButton::keyBindingsForAction(const QString
+  //      &actionName) const
+  QStringList keyBindingsForAction(
+      const QString &actionName) const override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall8 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall8>(taken[8]);
+      const QList<QString> * cuteGiven = cuteCall(this, &actionName, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAccessibleButton::keyBindingsForAction(actionName);
   }
 #endif  // QT_CONFIG(abstractbutton)
 #endif  // QT_CONFIG(accessibility)
@@ -725,13 +819,27 @@ public:
   //  void *QAccessibleWidgetV2::interface_cast(QAccessible::InterfaceType
   //      t)
   void *interface_cast(QAccessible::InterfaceType t) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall7 call = reinterpret_cast<CuteQAccessibleToolButtonCall7>(taken[7]);
-      void * given = call(this, static_cast<int>(t), &handled);
-      if (handled) return static_cast<void *>(given);
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall9 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall9>(taken[9]);
+      void * cuteGiven = cuteCall(this, static_cast<int>(t), &cuteHandled);
+      if (cuteHandled) return static_cast<void *>(cuteGiven);
     }
     return QAccessibleWidgetV2::interface_cast(t);
+  }
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+  //  QList<QAccessible::Attribute> QAccessibleWidgetV2::attributeKeys()
+  //      const
+  QList<QAccessible::Attribute> attributeKeys() const override {
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall10 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall10>(taken[10]);
+      const QList<QAccessible::Attribute> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAccessibleWidgetV2::attributeKeys();
   }
 #endif  // QT_CONFIG(accessibility)
 
@@ -739,11 +847,11 @@ public:
   //  QVariant QAccessibleWidgetV2::attributeValue(QAccessible::Attribute
   //      key) const
   QVariant attributeValue(QAccessible::Attribute key) const override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall8 call = reinterpret_cast<CuteQAccessibleToolButtonCall8>(taken[8]);
-      const QVariant * given = call(this, static_cast<int>(key), &handled);
-      if (handled && given) return *given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall11 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall11>(taken[11]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(key), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAccessibleWidgetV2::attributeValue(key);
   }
@@ -752,11 +860,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  bool QAccessibleWidget::isValid() const
   bool isValid() const override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall9 call = reinterpret_cast<CuteQAccessibleToolButtonCall9>(taken[9]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall12 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAccessibleWidget::isValid();
   }
@@ -765,11 +873,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  QWindow *QAccessibleWidget::window() const
   QWindow *window() const override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall10 call = reinterpret_cast<CuteQAccessibleToolButtonCall10>(taken[10]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QWindow *>(given);
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall13 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall13>(taken[13]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QWindow *>(cuteGiven);
     }
     return QAccessibleWidget::window();
   }
@@ -779,11 +887,11 @@ public:
   //  int QAccessibleWidget::indexOfChild(const QAccessibleInterface
   //      *child) const
   int indexOfChild(const QAccessibleInterface *child) const override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall11 call = reinterpret_cast<CuteQAccessibleToolButtonCall11>(taken[11]);
-      int given = call(this, child, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall14 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall14>(taken[14]);
+      int cuteGiven = cuteCall(this, child, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAccessibleWidget::indexOfChild(child);
   }
@@ -792,11 +900,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  QAccessibleInterface *QAccessibleWidget::focusChild() const
   QAccessibleInterface *focusChild() const override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall12 call = reinterpret_cast<CuteQAccessibleToolButtonCall12>(taken[12]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QAccessibleInterface *>(given);
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall15 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall15>(taken[15]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
     return QAccessibleWidget::focusChild();
   }
@@ -805,11 +913,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  QAccessibleInterface *QAccessibleWidget::parent() const
   QAccessibleInterface *parent() const override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall13 call = reinterpret_cast<CuteQAccessibleToolButtonCall13>(taken[13]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QAccessibleInterface *>(given);
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall16 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall16>(taken[16]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
     return QAccessibleWidget::parent();
   }
@@ -818,11 +926,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  QColor QAccessibleWidget::foregroundColor() const
   QColor foregroundColor() const override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall14 call = reinterpret_cast<CuteQAccessibleToolButtonCall14>(taken[14]);
-      const QColor * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall17 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall17>(taken[17]);
+      const QColor * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAccessibleWidget::foregroundColor();
   }
@@ -831,11 +939,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  QColor QAccessibleWidget::backgroundColor() const
   QColor backgroundColor() const override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall15 call = reinterpret_cast<CuteQAccessibleToolButtonCall15>(taken[15]);
-      const QColor * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall18 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall18>(taken[18]);
+      const QColor * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAccessibleWidget::backgroundColor();
   }
@@ -844,11 +952,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  QObject *QAccessibleObject::object() const
   QObject *object() const override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall16 call = reinterpret_cast<CuteQAccessibleToolButtonCall16>(taken[16]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QObject *>(given);
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall19 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall19>(taken[19]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QObject *>(cuteGiven);
     }
     return QAccessibleObject::object();
   }
@@ -858,11 +966,11 @@ public:
   //  void QAccessibleObject::setText(QAccessible::Text t, const QString
   //      &text)
   void setText(QAccessible::Text t, const QString &text) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall17 call = reinterpret_cast<CuteQAccessibleToolButtonCall17>(taken[17]);
-      call(this, static_cast<int>(t), &text, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall20 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall20>(taken[20]);
+      cuteCall(this, static_cast<int>(t), &text, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAccessibleObject::setText(t, text);
   }
@@ -871,11 +979,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  QAccessibleInterface *QAccessibleObject::childAt(int x, int y) const
   QAccessibleInterface *childAt(int x, int y) const override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall18 call = reinterpret_cast<CuteQAccessibleToolButtonCall18>(taken[18]);
-      void * given = call(this, x, y, &handled);
-      if (handled) return static_cast<QAccessibleInterface *>(given);
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall21 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall21>(taken[21]);
+      void * cuteGiven = cuteCall(this, x, y, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
     return QAccessibleObject::childAt(x, y);
   }
@@ -884,11 +992,11 @@ public:
 #if QT_CONFIG(accessibility)
   //  void QAccessibleInterface::virtual_hook(int id, void *data)
   void virtual_hook(int id, void *data) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall19 call = reinterpret_cast<CuteQAccessibleToolButtonCall19>(taken[19]);
-      call(this, id, data, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall22 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall22>(taken[22]);
+      cuteCall(this, id, data, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAccessibleInterface::virtual_hook(id, data);
   }
@@ -898,14 +1006,14 @@ public:
   //  QString QAccessibleActionInterface::localizedActionName(const QString
   //      &name) const
   QString localizedActionName(const QString &name) const override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall20 call = reinterpret_cast<CuteQAccessibleToolButtonCall20>(taken[20]);
-      QString * given = call(this, &name, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall23 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall23>(taken[23]);
+      QString * cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QAccessibleActionInterface::localizedActionName(name);
@@ -916,14 +1024,14 @@ public:
   //  QString QAccessibleActionInterface::localizedActionDescription(const
   //      QString &name) const
   QString localizedActionDescription(const QString &name) const override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQAccessibleToolButtonCall21 call = reinterpret_cast<CuteQAccessibleToolButtonCall21>(taken[21]);
-      QString * given = call(this, &name, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQAccessibleToolButtonCall24 cuteCall = reinterpret_cast<CuteQAccessibleToolButtonCall24>(taken[24]);
+      QString * cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QAccessibleActionInterface::localizedActionDescription(name);
@@ -1086,6 +1194,31 @@ void ritual_own_ZN21QAccessibleToolButton8doActionERK7QString(
     QAccessibleToolButton *self,
     const QString *actionName) {
   self->QAccessibleToolButton::doAction(*actionName);
+}
+#endif  // QT_CONFIG(toolbutton)
+#endif  // QT_CONFIG(abstractbutton)
+#endif  // QT_CONFIG(accessibility)
+
+#endif  // QT_CONFIG(toolbutton)
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(toolbutton)
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(abstractbutton)
+#if QT_CONFIG(toolbutton)
+//  QStringList QAccessibleToolButton::actionNames() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK21QAccessibleToolButton11actionNamesEv(
+    const QAccessibleToolButton *self) {
+  return new QList<QString>(self->QAccessibleToolButton::actionNames());
 }
 #endif  // QT_CONFIG(toolbutton)
 #endif  // QT_CONFIG(abstractbutton)

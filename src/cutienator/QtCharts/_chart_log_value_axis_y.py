@@ -145,8 +145,8 @@ class ChartLogValueAxisY(VerticalAxis):
   #  The class of Qt this class stands for.
   __qt_class__ = 'ChartLogValueAxisY'
 
-  #  A C++ ChartLogValueAxisY Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ ChartLogValueAxisY Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_ChartLogValueAxisY'
 
@@ -250,9 +250,10 @@ class ChartLogValueAxisY(VerticalAxis):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<qreal> ChartLogValueAxisY::calculateLayout() const
-    address = self.uglySide.call(
-        'ritual_ZNK18ChartLogValueAxisY15calculateLayoutEv',
-    )
+    ritual = 'ritual_ZNK18ChartLogValueAxisY15calculateLayoutEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK18ChartLogValueAxisY15calculateLayoutEv'
+    address = self.uglySide.call(ritual)
     return QList[float]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

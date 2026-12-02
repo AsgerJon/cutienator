@@ -148,6 +148,7 @@
     "ritual_take_QQuick3DParticleSystem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DParticleSystem": ["address"],
     "ritual_own_ZN22QQuick3DParticleSystem17componentCompleteEv": [
       "nothing", "address"
     ],

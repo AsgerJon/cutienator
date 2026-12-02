@@ -146,7 +146,7 @@ class ValueExpert(TypeExpert):
     """
     Python gives the address of an object, and the function gives a
     copy of it. Python makes a text of Qt for what it gives, and the
-    C++ class of ours copies it and removes it. A function that gives
+    Cute++ class copies it and removes it. A function that gives
     the text it keeps, as 'const QString &', cannot give one made for
     the call; a look at text is not taken back yet.
     """

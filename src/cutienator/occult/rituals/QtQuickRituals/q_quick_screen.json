@@ -23,6 +23,7 @@
       "address", "address"
     ],
     "ritual_take_QQuickScreen": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickScreen": ["address"],
     "ritual_ZN12QQuickScreenC1Ev": ["address"]
   }
 }

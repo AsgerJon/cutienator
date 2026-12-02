@@ -58,6 +58,7 @@
     "ritual_ZNK22QQmlGrpcChannelOptions6d_funcEv": ["address", "address"],
     "ritual_take_QQmlGrpcChannelOptions": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQmlGrpcChannelOptions": ["address"]
   }
 }

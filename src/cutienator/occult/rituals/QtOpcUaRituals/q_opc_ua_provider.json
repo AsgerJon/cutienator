@@ -20,6 +20,7 @@
     "ritual_ZN14QOpcUaProvider12createClientERK7QStringRK4QMapIS0_8QVariantE": [
       "address", "address", "text", "address"
     ],
-    "ritual_take_QOpcUaProvider": ["bool", "address", "chars", "address"]
+    "ritual_take_QOpcUaProvider": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QOpcUaProvider": ["address"]
   }
 }

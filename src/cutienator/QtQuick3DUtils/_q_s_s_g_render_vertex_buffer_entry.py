@@ -20,8 +20,17 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QSSGRenderComponentType
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from ..QtCore import QByteArray
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
 
 
 class QSSGRenderVertexBufferEntry(CuteMixin, metaclass=MetaCute):
@@ -38,27 +47,20 @@ class QSSGRenderVertexBufferEntry(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSSGRenderVertexBufferEntry yet. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGRenderVertexBufferEntry that Python can read are attributes, 3 in all:
-  'm_name', 'm_numComponents', 'm_firstItemOffset'; see the section
-  'NAMESPACE'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QSSGRenderVertexBufferEntry that Python can read are attributes, 4 in all:
+  'm_name', 'm_componentType', 'm_numComponents', 'm_firstItemOffset'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGRenderVertexBufferEntry::QSSGRenderVertexBufferEntry(const
-    QByteArray &nm, QSSGRenderComponentType type, quint32 numComponents,
-    quint32 firstItemOffset)': names the enum 'QSSGRenderComponentType',
-    whose class cannot be named here.
   - Qt's 'QSSGRenderVertexBufferEntry
     &QSSGRenderVertexBufferEntry::operator=(const QSSGRenderVertexBufferEntry
     &inOther)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QSSGRenderVertexBufferEntry::~QSSGRenderVertexBufferEntry()': the
     destructor: Python removes its C++ QSSGRenderVertexBufferEntry by it, and
     has no other use for it.
-  - Qt's 'reads the data member QSSGRenderComponentType
-    QSSGRenderVertexBufferEntry::m_componentType': gives the enum
-    'QSSGRenderComponentType', whose class cannot be named here.
 
   What to expect
   --------------
@@ -102,6 +104,7 @@ class QSSGRenderVertexBufferEntry(CuteMixin, metaclass=MetaCute):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_name = Field()
+  m_componentType = Field()
   m_numComponents = Field()
   m_firstItemOffset = Field()
 
@@ -125,6 +128,18 @@ class QSSGRenderVertexBufferEntry(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteInside(address, self)
+
+  @m_componentType.GET
+  def _getM_componentType(self) -> QSSGRenderComponentType:
+    """
+    Reads Qt's data member 'QSSGRenderComponentType
+    QSSGRenderVertexBufferEntry::m_componentType'.
+    """
+    #  reads the data member QSSGRenderComponentType
+    #      QSSGRenderVertexBufferEntry::m_componentType
+    return QSSGRenderComponentType(self.uglySide.call(
+        'ritual_get_27QSSGRenderVertexBufferEntry15m_componentType',
+    ))
 
   @m_numComponents.GET
   def _getM_numComponents(self) -> int:
@@ -167,6 +182,22 @@ class QSSGRenderVertexBufferEntry(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_27QSSGRenderVertexBufferEntry6m_name',
         self._valueOf(value),
+    )
+
+  @m_componentType.SET
+  def _setM_componentType(self, value: QSSGRenderComponentType) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderComponentType
+    QSSGRenderVertexBufferEntry::m_componentType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderComponentType):
+      raise TypeException('m_componentType', value, QSSGRenderComponentType)
+    #  writes the data member QSSGRenderComponentType
+    #      QSSGRenderVertexBufferEntry::m_componentType
+    self.uglySide.call(
+        'ritual_set_27QSSGRenderVertexBufferEntry15m_componentType',
+        value.value,
     )
 
   @m_numComponents.SET
@@ -222,6 +253,49 @@ class QSSGRenderVertexBufferEntry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QByteArray, QSSGRenderComponentType, int)
+  @overload(QByteArray, QSSGRenderComponentType, int, int)
+  def __init__(
+      self,
+      nm: QByteArray,
+      type: QSSGRenderComponentType,
+      numComponents: int,
+      firstItemOffset: int = 0,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderVertexBufferEntry::QSSGRenderVertexBufferEntry(const
+    QByteArray &nm, QSSGRenderComponentType type, quint32 numComponents,
+    quint32 firstItemOffset)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendervertexbufferentry.html
+
+    Parameters
+    ----------
+
+    nm : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    type : QSSGRenderComponentType
+      Passed on as its number.
+
+    numComponents : int
+      Passed on as it is.
+
+    firstItemOffset : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+    """
+    #  QSSGRenderVertexBufferEntry::QSSGRenderVertexBufferEntry(const
+    #      QByteArray &nm, QSSGRenderComponentType type, quint32
+    #      numComponents, quint32 firstItemOffset)
+    self._noteCreation(QSSGRenderVertexBufferEntry, lambda: Rituals.call(
+        'ritual_ZN27QSSGRenderVertexBufferEntryC1ERK10QByteArray23QSSGRende'
+        'rComponentTypejj',
+        self._valueOf(nm), type.value, numComponents, firstItemOffset,
+    ))
 
   @overload()
   def __init__(self) -> None:

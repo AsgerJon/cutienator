@@ -30,6 +30,7 @@
     "ritual_take_QQuickParallelAnimation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickParallelAnimation": ["address"],
     "ritual_own_ZNK23QQuickParallelAnimation14threadingModelEv": [
       "int", "address"
     ],

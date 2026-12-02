@@ -55,6 +55,7 @@
       "address", "address", "int", "address"
     ],
     "ritual_take_QQC2_QCommonStyle": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQC2_QCommonStyle": ["address"],
     "ritual_own_ZNK4QQC212QCommonStyle13drawPrimitiveENS_6QStyle16PrimitiveElementEPKNS_12QStyleOptionEP8QPainter": [
       "nothing", "address", "int", "address", "address"
     ],

@@ -141,6 +141,36 @@ inline bool QReadWriteLockPrivate::recursiveLockForRead(QDeadlineTimer timeout)
     currentReaders.append(std::move(r));
     return true;
 }
+
+//  from src/corelib/thread/qreadwritelock.cpp, line 541, as _ZN21QReadWriteLockPrivate15recursiveUnlockEv
+inline void QReadWriteLockPrivate::recursiveUnlock()
+{
+    Q_ASSERT(recursive);
+    auto lock = qt_unique_lock(mutex);
+
+    Qt::HANDLE self = QThread::currentThreadId();
+    if (self == currentWriter) {
+        if (--writerCount > 0)
+            return;
+        currentWriter = nullptr;
+    } else {
+        auto it = std::find_if(currentReaders.begin(), currentReaders.end(),
+                               handleEquals(self));
+        if (it == currentReaders.end()) {
+            qWarning("QReadWriteLock::unlock: unlocking from a thread that did not lock");
+            return;
+        } else {
+            if (--it->recursionLevel <= 0) {
+                currentReaders.erase(it);
+                readerCount--;
+            }
+            if (readerCount)
+                return;
+        }
+    }
+
+    unlock();
+}
 //  -----------------------------------------------------------------------
 
 //  QReadWriteLockPrivate::QReadWriteLockPrivate(bool isRecursive)

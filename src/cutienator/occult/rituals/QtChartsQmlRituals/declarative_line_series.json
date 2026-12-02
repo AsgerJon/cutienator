@@ -132,6 +132,7 @@
     "ritual_take_DeclarativeLineSeries": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_DeclarativeLineSeries": ["address"],
     "ritual_own_ZN21DeclarativeLineSeries8xySeriesEv": [
       "address", "address"
     ],

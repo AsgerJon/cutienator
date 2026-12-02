@@ -23,6 +23,7 @@
     ],
     "ritual_take_QQuickEventReplayService": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickEventReplayService": ["address"]
   }
 }

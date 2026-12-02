@@ -25,6 +25,7 @@
       "nothing", "address"
     ],
     "ritual_take_QQStyleKitAttached": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQStyleKitAttached": ["address"],
     "ritual_get_18QQStyleKitAttached11m_ownsStyle": ["bool", "address"],
     "ritual_set_18QQStyleKitAttached11m_ownsStyle": [
       "nothing", "address", "bool"

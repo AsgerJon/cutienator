@@ -90,3 +90,45 @@ void ritual_set_20QQuickTextNodeEngine14TextDecoration5color(
     const QColor *value) {
   self->color = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQuickTextNodeEngine::TextDecoration>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickTextNodeEngine::TextDecoration> *ritual_list_make_QQuickTextNodeEngine__TextDecoration() {
+  return new QList<QQuickTextNodeEngine::TextDecoration>();
+}
+
+//  void QList<QQuickTextNodeEngine::TextDecoration>::append(const
+//      QQuickTextNodeEngine::TextDecoration &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickTextNodeEngine__TextDecoration(
+    QList<QQuickTextNodeEngine::TextDecoration> *self,
+    const QQuickTextNodeEngine::TextDecoration *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickTextNodeEngine::TextDecoration>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickTextNodeEngine__TextDecoration(
+    const QList<QQuickTextNodeEngine::TextDecoration> *self) {
+  return self->size();
+}
+
+//  const QQuickTextNodeEngine::TextDecoration
+//      &QList<QQuickTextNodeEngine::TextDecoration>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickTextNodeEngine::TextDecoration *ritual_list_at_QQuickTextNodeEngine__TextDecoration(
+    const QList<QQuickTextNodeEngine::TextDecoration> *self,
+    long long index) {
+  return new QQuickTextNodeEngine::TextDecoration(self->at(index));
+}
+
+//  QList<QQuickTextNodeEngine::TextDecoration>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickTextNodeEngine__TextDecoration(
+    QList<QQuickTextNodeEngine::TextDecoration> *self) {
+  delete self;
+}

@@ -35,6 +35,7 @@
     ],
     "ritual_own_ZNK29QAccessibleSelectionInterface10isSelectedEP20QAccessibleInterface": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_ZN29QAccessibleSelectionInterfaceC1Ev": ["address"]
   }
 }

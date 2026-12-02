@@ -22,9 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from . import QSSGShaderGeneratorStage
 
 
 class InputOutput(CuteMixin, metaclass=MetaCute):
@@ -40,24 +38,19 @@ class InputOutput(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGRenderShaderMetadata::InputOutput yet. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGRenderShaderMetadata::InputOutput that Python can read are attributes,
-  3 in all: 'type', 'name', 'flat'; see the section 'NAMESPACE'.
+  Every function of Qt's QSSGRenderShaderMetadata::InputOutput that has a
+  ritual and that Python can call so far, 1 name in all: 'stageFromString'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QSSGRenderShaderMetadata::InputOutput that Python can read are
+  attributes, 4 in all: 'type', 'stage', 'name', 'flat'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGShaderGeneratorStage
-    QSSGRenderShaderMetadata::InputOutput::stageFromString(const QString
-    &stage)': gives the enum 'QSSGShaderGeneratorStage', whose class cannot
-    be named here.
   - Qt's 'QSSGRenderShaderMetadata::InputOutput::~InputOutput()': the
     destructor: Python removes its C++ QSSGRenderShaderMetadata::InputOutput
     by it, and has no other use for it.
-  - Qt's 'reads the data member QSSGShaderGeneratorStage
-    QSSGRenderShaderMetadata::InputOutput::stage': gives the enum
-    'QSSGShaderGeneratorStage', whose class cannot be named here.
 
   What to expect
   --------------
@@ -72,14 +65,45 @@ class InputOutput(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGRenderShaderMetadata::InputOutput back gives a
     copy the ritual made for Python, in a new cute
     QSSGRenderShaderMetadata::InputOutput.
-  - Each name of Qt's QSSGRenderShaderMetadata::InputOutput that has no cute
-    function yet, 'stageFromString', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(str)
+  def stageFromString(stage: str) -> QSSGShaderGeneratorStage:
+    """
+    Calls Qt's 'QSSGShaderGeneratorStage
+    QSSGRenderShaderMetadata::InputOutput::stageFromString(const QString
+    &stage)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendershadermetadata-inputoutput.html
+
+    Parameters
+    ----------
+
+    stage : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QSSGShaderGeneratorStage
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QSSGShaderGeneratorStage(number)' gives.
+    """
+    #  QSSGShaderGeneratorStage
+    #      QSSGRenderShaderMetadata::InputOutput::stageFromString(const
+    #      QString &stage)
+    return QSSGShaderGeneratorStage(Rituals.call(
+        'ritual_ZN24QSSGRenderShaderMetadata11InputOutput15stageFromStringE'
+        'RK7QString',
+        stage,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,6 +130,7 @@ class InputOutput(CuteMixin, metaclass=MetaCute):
   #  that cannot be changed has no function writing it, and writing it is
   #  refused.
   type = Field()
+  stage = Field()
   name = Field()
   flat = Field()
 
@@ -131,6 +156,18 @@ class InputOutput(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteInside(address, self)
+
+  @stage.GET
+  def _getStage(self) -> QSSGShaderGeneratorStage:
+    """
+    Reads Qt's data member 'QSSGShaderGeneratorStage
+    QSSGRenderShaderMetadata::InputOutput::stage'.
+    """
+    #  reads the data member QSSGShaderGeneratorStage
+    #      QSSGRenderShaderMetadata::InputOutput::stage
+    return QSSGShaderGeneratorStage(self.uglySide.call(
+        'ritual_get_24QSSGRenderShaderMetadata11InputOutput5stage',
+    ))
 
   @name.GET
   def _getName(self) -> QByteArray:
@@ -179,6 +216,22 @@ class InputOutput(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_24QSSGRenderShaderMetadata11InputOutput4type',
         self._valueOf(value),
+    )
+
+  @stage.SET
+  def _setStage(self, value: QSSGShaderGeneratorStage) -> None:
+    """
+    Writes Qt's data member 'QSSGShaderGeneratorStage
+    QSSGRenderShaderMetadata::InputOutput::stage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGShaderGeneratorStage):
+      raise TypeException('stage', value, QSSGShaderGeneratorStage)
+    #  writes the data member QSSGShaderGeneratorStage
+    #      QSSGRenderShaderMetadata::InputOutput::stage
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderShaderMetadata11InputOutput5stage',
+        value.value,
     )
 
   @name.SET
@@ -296,18 +349,3 @@ class InputOutput(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def stageFromString(*__, **_) -> Never:
-    """
-    Qt's 'QSSGShaderGeneratorStage
-    QSSGRenderShaderMetadata::InputOutput::stageFromString(const QString
-    &stage)': gives the enum 'QSSGShaderGeneratorStage', whose class cannot
-    be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderShaderMetadata.InputOutput.stageFromString' has no cute "
-        "function yet. Qt's 'QSSGShaderGeneratorStage "
-        "QSSGRenderShaderMetadata::InputOutput::stageFromString(const "
-        "QString &stage)': gives the enum 'QSSGShaderGeneratorStage', whose "
-        "class cannot be named here.")

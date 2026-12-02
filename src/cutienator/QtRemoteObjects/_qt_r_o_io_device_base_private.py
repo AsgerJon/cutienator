@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..QtCore import QObjectPrivate
+from ..QtCore import QObjectPrivate, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -41,8 +41,8 @@ class QtROIoDeviceBasePrivate(QObjectPrivate):
   Python can call so far, 2 names in all: 'stream', 'q_func'. None can be
   made from Python: one comes out of a function of another class that gives
   one back. The data members of Qt's QtROIoDeviceBasePrivate that Python can
-  read are attributes, 2 in all: 'm_isClosing', 'm_curReadSize'; see the
-  section 'NAMESPACE'.
+  read are attributes, 3 in all: 'm_isClosing', 'm_curReadSize',
+  'm_remoteObjects'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,7 +85,7 @@ class QtROIoDeviceBasePrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtROIoDeviceBasePrivate'
 
-  #  A C++ QtROIoDeviceBasePrivate Python makes is of a C++ class of ours, in
+  #  A C++ QtROIoDeviceBasePrivate Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtROIoDeviceBasePrivate'
@@ -102,6 +102,7 @@ class QtROIoDeviceBasePrivate(QObjectPrivate):
   #  changed has no function writing it, and writing it is refused.
   m_isClosing = Field()
   m_curReadSize = Field()
+  m_remoteObjects = Field()
 
   #  Virtual Variables
 
@@ -128,6 +129,21 @@ class QtROIoDeviceBasePrivate(QObjectPrivate):
     return self.uglySide.call(
         'ritual_get_23QtROIoDeviceBasePrivate13m_curReadSize',
     )
+
+  @m_remoteObjects.GET
+  def _getM_remoteObjects(self) -> QSet[str]:
+    """
+    Reads Qt's data member 'QSet<QString>
+    QtROIoDeviceBasePrivate::m_remoteObjects' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QtROIoDeviceBasePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QString>
+    #      QtROIoDeviceBasePrivate::m_remoteObjects
+    address = self.uglySide.call(
+        'ritual_get_23QtROIoDeviceBasePrivate15m_remoteObjects',
+    )
+    return QSet[str]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,6 +173,24 @@ class QtROIoDeviceBasePrivate(QObjectPrivate):
     #  writes the data member quint32 QtROIoDeviceBasePrivate::m_curReadSize
     self.uglySide.call(
         'ritual_set_23QtROIoDeviceBasePrivate13m_curReadSize', value,
+    )
+
+  @m_remoteObjects.SET
+  def _setM_remoteObjects(self, value: QSet[str]) -> None:
+    """
+    Writes Qt's data member 'QSet<QString>
+    QtROIoDeviceBasePrivate::m_remoteObjects'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[str](value)
+    if not isinstance(value, QSet[str]):
+      raise TypeException('m_remoteObjects', value, QSet[str])
+    #  writes the data member QSet<QString>
+    #      QtROIoDeviceBasePrivate::m_remoteObjects
+    self.uglySide.call(
+        'ritual_set_23QtROIoDeviceBasePrivate15m_remoteObjects',
+        self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

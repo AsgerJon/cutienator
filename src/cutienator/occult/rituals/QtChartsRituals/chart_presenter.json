@@ -167,6 +167,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_ChartPresenter": ["bool", "address", "chars", "address"],
+    "ritual_method_list_ChartPresenter": ["address"],
     "ritual_get_14ChartPresenter7m_chart": ["address", "address"],
     "ritual_set_14ChartPresenter7m_chart": ["nothing", "address", "address"],
     "ritual_get_14ChartPresenter12m_chartItems": ["address", "address"],

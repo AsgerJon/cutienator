@@ -32,6 +32,15 @@
     "ritual_get_3QV418IdentifierHashData7entries": ["address", "address"],
     "ritual_set_3QV418IdentifierHashData7entries": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_qset_make_QV4__IdentifierHashData_ptr": ["address"],
+    "ritual_qset_add_QV4__IdentifierHashData_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QV4__IdentifierHashData_ptr": ["long long", "address"],
+    "ritual_qset_at_QV4__IdentifierHashData_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QV4__IdentifierHashData_ptr": ["nothing", "address"]
   }
 }

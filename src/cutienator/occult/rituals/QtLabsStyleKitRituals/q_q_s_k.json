@@ -11,6 +11,7 @@
       "int", "address", "int", "int", "address"
     ],
     "ritual_ZN4QQSK2trEPKcS1_i": ["text", "chars", "chars", "int"],
-    "ritual_take_QQSK": ["bool", "address", "chars", "address"]
+    "ritual_take_QQSK": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQSK": ["address"]
   }
 }

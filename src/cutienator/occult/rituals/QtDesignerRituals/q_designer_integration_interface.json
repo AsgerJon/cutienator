@@ -122,6 +122,7 @@
     ],
     "ritual_take_QDesignerIntegrationInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QDesignerIntegrationInterface": ["address"]
   }
 }

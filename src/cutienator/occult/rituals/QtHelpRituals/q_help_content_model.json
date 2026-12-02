@@ -49,6 +49,7 @@
       "address", "address"
     ],
     "ritual_take_QHelpContentModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHelpContentModel": ["address"],
     "ritual_own_ZNK17QHelpContentModel4dataERK11QModelIndexi": [
       "address", "address", "address", "int"
     ],

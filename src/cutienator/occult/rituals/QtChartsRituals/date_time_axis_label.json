@@ -39,6 +39,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_take_DateTimeAxisLabel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_DateTimeAxisLabel": ["address"],
     "ritual_own_ZN17DateTimeAxisLabel13keyPressEventEP9QKeyEvent": [
       "nothing", "address", "address"
     ],

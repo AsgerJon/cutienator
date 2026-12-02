@@ -51,9 +51,8 @@ class QRtAudioEngineVoice(CuteMixin, metaclass=MetaCute):
 
   8 of the 10 functions Qt declares: 4 forbidden; 2 the compiler refuses its
   ritual as it would be written here; 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open; 1 takes or gives a number that is not equally wide on every
-  system.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open; 1 takes or gives a number that is not equally wide on every system.
 
   What to expect
   --------------
@@ -83,9 +82,9 @@ class QRtAudioEngineVoice(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtMultimediaPrivate::QRtAudioEngineVoice'
 
-  #  A C++ QtMultimediaPrivate::QRtAudioEngineVoice Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ QtMultimediaPrivate::QRtAudioEngineVoice Python makes is of a
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtMultimediaPrivate_QRtAudioEngineVoice'
 
   #  The functions Qt calls itself that
@@ -151,15 +150,15 @@ class QRtAudioEngineVoice(CuteMixin, metaclass=MetaCute):
     """
     Qt's
     'QtMultimediaPrivate::QRtAudioEngineVoice::QRtAudioEngineVoice(VoiceId
-    id)': the class is abstract, so C++ cannot make one, and the C++ class of
-    ours does not fill in every function it leaves open.
+    id)': the class is abstract, so C++ cannot make one, and the Cute++ class
+    does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QtMultimediaPrivate.QRtAudioEngineVoice.__init__' has no cute "
         "function yet. Qt's "
         "'QtMultimediaPrivate::QRtAudioEngineVoice::QRtAudioEngineVoice(Voic"
         "eId id)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+        "Cute++ class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

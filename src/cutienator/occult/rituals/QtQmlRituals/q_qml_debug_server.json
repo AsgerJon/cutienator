@@ -19,6 +19,8 @@
     "ritual_ZN15QQmlDebugServer9setDeviceEP9QIODevice": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QQmlDebugServer": ["bool", "address", "chars", "address"]
+    "ritual_take_QQmlDebugServer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlDebugServer": ["address"],
+    "ritual_ZN15QQmlDebugServerC1Ev": ["address"]
   }
 }

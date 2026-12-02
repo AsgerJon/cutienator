@@ -568,6 +568,422 @@ inline GLTFImporter::RawData GLTFImporter::accessorData(int accessorIndex, int i
     return rd;
 }
 }  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 61, as local:gltfimporter.cpp:jsonArrayToSqt
+namespace Qt3DAnimation::Animation {
+namespace {
+inline void jsonArrayToSqt(const QJsonArray &jsonArray, Qt3DCore::Sqt &sqt)
+{
+    Q_ASSERT(jsonArray.size() == 16);
+    QMatrix4x4 m;
+    float *data = m.data();
+    int i = 0;
+    for (const auto element : jsonArray)
+        *(data + i++) = static_cast<float>(element.toDouble());
+
+    decomposeQMatrix4x4(m, sqt);
+}
+}  // namespace
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 73, as local:gltfimporter.cpp:jsonArrayToVector3D
+namespace Qt3DAnimation::Animation {
+namespace {
+inline void jsonArrayToVector3D(const QJsonArray &jsonArray, QVector3D &v)
+{
+    Q_ASSERT(jsonArray.size() == 3);
+    v.setX(static_cast<float>(jsonArray.at(0).toDouble()));
+    v.setY(static_cast<float>(jsonArray.at(1).toDouble()));
+    v.setZ(static_cast<float>(jsonArray.at(2).toDouble()));
+}
+}  // namespace
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 81, as local:gltfimporter.cpp:jsonArrayToQuaternion
+namespace Qt3DAnimation::Animation {
+namespace {
+inline void jsonArrayToQuaternion(const QJsonArray &jsonArray, QQuaternion &q)
+{
+    Q_ASSERT(jsonArray.size() == 4);
+    q.setX(static_cast<float>(jsonArray.at(0).toDouble()));
+    q.setY(static_cast<float>(jsonArray.at(1).toDouble()));
+    q.setZ(static_cast<float>(jsonArray.at(2).toDouble()));
+    q.setScalar(static_cast<float>(jsonArray.at(3).toDouble()));
+}
+}  // namespace
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 95, as local:gltfimporter.cpp:KEY_BUFFER
+#define KEY_BUFFER                  QLatin1String("buffer")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 101, as local:gltfimporter.cpp:KEY_BYTE_STRIDE
+#define KEY_BYTE_STRIDE             QLatin1String("byteStride")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 102, as local:gltfimporter.cpp:KEY_CAMERA
+#define KEY_CAMERA                  QLatin1String("camera")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 103, as local:gltfimporter.cpp:KEY_CHANNELS
+#define KEY_CHANNELS                QLatin1String("channels")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 107, as local:gltfimporter.cpp:KEY_JOINTS
+#define KEY_JOINTS                  QLatin1String("joints")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 108, as local:gltfimporter.cpp:KEY_INPUT
+#define KEY_INPUT                   QLatin1String("input")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 109, as local:gltfimporter.cpp:KEY_INTERPOLATION
+#define KEY_INTERPOLATION           QLatin1String("interpolation")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 110, as local:gltfimporter.cpp:KEY_INVERSE_BIND_MATRICES
+#define KEY_INVERSE_BIND_MATRICES   QLatin1String("inverseBindMatrices")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 112, as local:gltfimporter.cpp:KEY_MESH
+#define KEY_MESH                    QLatin1String("mesh")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 114, as local:gltfimporter.cpp:KEY_NODE
+#define KEY_NODE                    QLatin1String("node")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 116, as local:gltfimporter.cpp:KEY_OUTPUT
+#define KEY_OUTPUT                  QLatin1String("output")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 117, as local:gltfimporter.cpp:KEY_PATH
+#define KEY_PATH                    QLatin1String("path")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 119, as local:gltfimporter.cpp:KEY_SAMPLER
+#define KEY_SAMPLER                 QLatin1String("sampler")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 120, as local:gltfimporter.cpp:KEY_SAMPLERS
+#define KEY_SAMPLERS                QLatin1String("samplers")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 122, as local:gltfimporter.cpp:KEY_SKIN
+#define KEY_SKIN                    QLatin1String("skin")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 124, as local:gltfimporter.cpp:KEY_TARGET
+#define KEY_TARGET                  QLatin1String("target")
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 151, as _ZN13Qt3DAnimation9Animation12GLTFImporter10BufferViewC1ERK11QJsonObject
+namespace Qt3DAnimation::Animation {
+inline GLTFImporter::BufferView::BufferView(const QJsonObject &json)
+    : byteOffset(json.value(KEY_BYTE_OFFSET).toInt())
+    , byteLength(json.value(KEY_BYTE_LENGTH).toInt())
+    , bufferIndex(json.value(KEY_BUFFER).toInt())
+    , target(0)
+{
+    const auto targetValue = json.value(KEY_TARGET);
+    if (!targetValue.isUndefined())
+        target = targetValue.toInt();
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 171, as _ZN13Qt3DAnimation9Animation12GLTFImporter12AccessorDataC1ERK11QJsonObject
+namespace Qt3DAnimation::Animation {
+inline GLTFImporter::AccessorData::AccessorData(const QJsonObject &json)
+    : bufferViewIndex(json.value(KEY_BUFFER_VIEW).toInt(-1))
+    , type(accessorTypeFromJSON(json.value(KEY_COMPONENT_TYPE).toInt()))
+    , dataSize(accessorDataSizeFromJson(json.value(KEY_TYPE).toString()))
+    , count(json.value(KEY_COUNT).toInt())
+    , byteOffset(0)
+    , byteStride(0)
+{
+    const auto byteOffsetValue = json.value(KEY_BYTE_OFFSET);
+    if (!byteOffsetValue.isUndefined())
+        byteOffset = byteOffsetValue.toInt();
+    const auto byteStrideValue = json.value(KEY_BYTE_STRIDE);
+    if (!byteStrideValue.isUndefined())
+        byteStride = byteStrideValue.toInt();
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 291, as _ZN13Qt3DAnimation9Animation12GLTFImporter4NodeC1ERK11QJsonObject
+namespace Qt3DAnimation::Animation {
+inline GLTFImporter::Node::Node(const QJsonObject &json)
+    : localTransform()
+    , childNodeIndices()
+    , name(json.value(KEY_NAME).toString())
+    , parentNodeIndex(-1)
+    , cameraIndex(-1)
+    , meshIndex(-1)
+    , skinIndex(-1)
+{
+    // Child nodes - we setup the parent links in a later pass
+    QJsonArray childNodes = json.value(KEY_CHILDREN).toArray();
+    childNodeIndices.reserve(childNodes.size());
+    for (const auto childNodeValue : childNodes)
+        childNodeIndices.push_back(childNodeValue.toInt());
+
+    // Local transform - matrix or scale, rotation, translation
+    const auto matrixValue = json.value(KEY_MATRIX);
+    if (!matrixValue.isUndefined()) {
+        jsonArrayToSqt(matrixValue.toArray(), localTransform);
+    } else {
+        const auto scaleValue = json.value(KEY_SCALE);
+        const auto rotationValue = json.value(KEY_ROTATION);
+        const auto translationValue = json.value(KEY_TRANSLATION);
+
+        if (!scaleValue.isUndefined())
+            jsonArrayToVector3D(scaleValue.toArray(), localTransform.scale);
+
+        if (!rotationValue.isUndefined())
+            jsonArrayToQuaternion(json.value(KEY_ROTATION).toArray(), localTransform.rotation);
+
+        if (!translationValue.isUndefined())
+            jsonArrayToVector3D(json.value(KEY_TRANSLATION).toArray(), localTransform.translation);
+    }
+
+    // Referenced objects
+    const auto cameraValue = json.value(KEY_CAMERA);
+    if (!cameraValue.isUndefined())
+        cameraIndex = cameraValue.toInt();
+
+    const auto meshValue = json.value(KEY_MESH);
+    if (!meshValue.isUndefined())
+        meshIndex = meshValue.toInt();
+
+    const auto skinValue = json.value(KEY_SKIN);
+    if (!skinValue.isUndefined())
+        skinIndex = skinValue.toInt();
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 193, as _ZN13Qt3DAnimation9Animation12GLTFImporter4SkinC1ERK11QJsonObject
+namespace Qt3DAnimation::Animation {
+inline GLTFImporter::Skin::Skin(const QJsonObject &json)
+    : name(json.value(KEY_NAME).toString())
+    , inverseBindAccessorIndex(json.value(KEY_INVERSE_BIND_MATRICES).toInt())
+{
+    QJsonArray jointNodes = json.value(KEY_JOINTS).toArray();
+    jointNodeIndices.reserve(jointNodes.size());
+    for (const auto jointNodeValue : jointNodes)
+        jointNodeIndices.push_back(jointNodeValue.toInt());
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 262, as _ZN13Qt3DAnimation9Animation12GLTFImporter9AnimationC1ERK11QJsonObject
+namespace Qt3DAnimation::Animation {
+inline GLTFImporter::Animation::Animation(const QJsonObject &json)
+    : name(json.value(KEY_NAME).toString())
+{
+    QJsonArray channelsArray = json.value(KEY_CHANNELS).toArray();
+    channels.reserve(channelsArray.size());
+    for (const auto channelValue : channelsArray) {
+        Channel channel(channelValue.toObject());
+        channels.push_back(channel);
+    }
+
+    QJsonArray samplersArray = json.value(KEY_SAMPLERS).toArray();
+    samplers.reserve(samplersArray.size());
+    for (const auto samplerValue : samplersArray) {
+        Sampler sampler(samplerValue.toObject());
+        samplers.push_back(sampler);
+    }
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 210, as _ZN13Qt3DAnimation9Animation12GLTFImporter7ChannelC1ERK11QJsonObject
+namespace Qt3DAnimation::Animation {
+inline GLTFImporter::Channel::Channel(const QJsonObject &json)
+    : samplerIndex(json.value(KEY_SAMPLER).toInt())
+    , targetNodeIndex(-1)
+    , targetProperty()
+{
+    const auto targetJson = json.value(KEY_TARGET).toObject();
+    targetNodeIndex = targetJson.value(KEY_NODE).toInt();
+    targetProperty = targetJson.value(KEY_PATH).toString();
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 227, as _ZN13Qt3DAnimation9Animation12GLTFImporter7SamplerC1ERK11QJsonObject
+namespace Qt3DAnimation::Animation {
+inline GLTFImporter::Sampler::Sampler(const QJsonObject &json)
+    : inputAccessorIndex(json.value(KEY_INPUT).toInt())
+    , outputAccessorIndex(json.value(KEY_OUTPUT).toInt())
+    , interpolationMode(Linear)
+{
+    const auto interpolation = json.value(KEY_INTERPOLATION).toString();
+    if (interpolation == QLatin1String("LINEAR"))
+        interpolationMode = Linear;
+    else if (interpolation == QLatin1String("STEP"))
+        interpolationMode = Step;
+    else if (interpolation == QLatin1String("CATMULLROMSPLINE"))
+        interpolationMode = CatmullRomSpline;
+    else if (interpolation == QLatin1String("CUBICSPLINE"))
+        interpolationMode = CubicSpline;
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 405, as _ZN13Qt3DAnimation9Animation12GLTFImporter4loadEP9QIODevice
+namespace Qt3DAnimation::Animation {
+inline bool GLTFImporter::load(QIODevice *ioDev)
+{
+    if (Q_UNLIKELY(!setJSON(qLoadGLTF(ioDev->readAll())))) {
+        qWarning("not a JSON document");
+        return false;
+    }
+
+    auto file = qobject_cast<QFile*>(ioDev);
+    if (file) {
+        QFileInfo finfo(file->fileName());
+        setBasePath(finfo.dir().absolutePath());
+    }
+
+    return parse();
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 637, as _ZN13Qt3DAnimation9Animation12GLTFImporter5parseEv
+namespace Qt3DAnimation::Animation {
+inline bool GLTFImporter::parse()
+{
+    // Find the glTF version
+    const QJsonObject asset = m_json.object().value(KEY_ASSET).toObject();
+    const QString versionString = asset.value(KEY_VERSION).toString();
+    const auto version = QVersionNumber::fromString(versionString);
+    switch (version.majorVersion()) {
+    case 2:
+        return parseGLTF2();
+
+    default:
+        qWarning() << "Unsupported version of glTF" << versionString;
+        return false;
+    }
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 653, as _ZN13Qt3DAnimation9Animation12GLTFImporter10parseGLTF2Ev
+namespace Qt3DAnimation::Animation {
+inline bool GLTFImporter::parseGLTF2()
+{
+    bool success = true;
+    const QJsonArray buffers = m_json.object().value(KEY_BUFFERS).toArray();
+    for (const auto bufferValue : buffers)
+        success &= processJSONBuffer(bufferValue.toObject());
+
+    const QJsonArray bufferViews = m_json.object().value(KEY_BUFFER_VIEWS).toArray();
+    for (const auto bufferViewValue : bufferViews)
+        success &= processJSONBufferView(bufferViewValue.toObject());
+
+    const QJsonArray accessors = m_json.object().value(KEY_ACCESSORS).toArray();
+    for (const auto accessorValue : accessors)
+        success &= processJSONAccessor(accessorValue.toObject());
+
+    const QJsonArray skins = m_json.object().value(KEY_SKINS).toArray();
+    for (const auto skinValue : skins)
+        success &= processJSONSkin(skinValue.toObject());
+
+    const QJsonArray animations = m_json.object().value(KEY_ANIMATIONS).toArray();
+    for (const auto animationValue : animations)
+        success &= processJSONAnimation(animationValue.toObject());
+
+    const QJsonArray nodes = m_json.object().value(KEY_NODES).toArray();
+    for (const auto nodeValue : nodes)
+        success &= processJSONNode(nodeValue.toObject());
+    setupNodeParentLinks();
+
+    // TODO: Make a complete GLTF 2 parser by extending to other top level elements:
+    // scenes, animations, meshes etc.
+
+    return success;
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 706, as _ZN13Qt3DAnimation9Animation12GLTFImporter21processJSONBufferViewERK11QJsonObject
+namespace Qt3DAnimation::Animation {
+inline bool GLTFImporter::processJSONBufferView(const QJsonObject &json)
+{
+    BufferView bufferView(json);
+
+    // Perform sanity checks
+    const auto bufferIndex = bufferView.bufferIndex;
+    if (Q_UNLIKELY(bufferIndex) >= m_bufferDatas.size()) {
+        qWarning("Unknown buffer %d when processing buffer view", bufferIndex);
+        return false;
+    }
+
+    const auto &bufferData = m_bufferDatas[bufferIndex];
+    if (bufferView.byteOffset > bufferData.byteLength) {
+        qWarning("Bufferview has offset greater than buffer %d length", bufferIndex);
+        return false;
+    }
+
+    if (Q_UNLIKELY(bufferView.byteOffset + bufferView.byteLength > bufferData.byteLength)) {
+        qWarning("BufferView extends beyond end of buffer %d", bufferIndex);
+        return false;
+    }
+
+    m_bufferViews.push_back(bufferView);
+    return true;
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 732, as _ZN13Qt3DAnimation9Animation12GLTFImporter19processJSONAccessorERK11QJsonObject
+namespace Qt3DAnimation::Animation {
+inline bool GLTFImporter::processJSONAccessor(const QJsonObject &json)
+{
+    AccessorData accessor(json);
+
+    // TODO: Perform sanity checks
+
+    m_accessors.push_back(accessor);
+    return true;
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 742, as _ZN13Qt3DAnimation9Animation12GLTFImporter15processJSONSkinERK11QJsonObject
+namespace Qt3DAnimation::Animation {
+inline bool GLTFImporter::processJSONSkin(const QJsonObject &json)
+{
+    Skin skin(json);
+
+    // TODO: Perform sanity checks
+
+    m_skins.push_back(skin);
+    return true;
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 752, as _ZN13Qt3DAnimation9Animation12GLTFImporter20processJSONAnimationERK11QJsonObject
+namespace Qt3DAnimation::Animation {
+inline bool GLTFImporter::processJSONAnimation(const QJsonObject &json)
+{
+    const Animation animation(json);
+
+    for (const auto &channel : animation.channels) {
+        if (channel.samplerIndex == -1)
+            qWarning() << "Invalid sampler index in animation"
+                       << animation.name << "for channel targeting node"
+                       << channel.targetNodeIndex << " and property"
+                       << channel.targetProperty;
+    }
+
+    for (const auto &sampler : animation.samplers) {
+        if (sampler.inputAccessorIndex == -1) {
+            qWarning() << "Sampler for animaton" << animation.name
+                       << "references has an invalid input accessor index";
+        }
+
+        if (sampler.outputAccessorIndex == -1) {
+            qWarning() << "Sampler for animaton" << animation.name
+                       << "references has an invalid output accessor index";
+        }
+    }
+
+    m_animations.push_back(animation);
+    return true;
+}
+}  // namespace Qt3DAnimation::Animation
+
+//  from ../qt3d/src/animation/backend/gltfimporter.cpp, line 780, as _ZN13Qt3DAnimation9Animation12GLTFImporter15processJSONNodeERK11QJsonObject
+namespace Qt3DAnimation::Animation {
+inline bool GLTFImporter::processJSONNode(const QJsonObject &json)
+{
+    Node node(json);
+
+    // TODO: Perform sanity checks
+
+    m_nodes.push_back(node);
+    return true;
+}
+}  // namespace Qt3DAnimation::Animation
 //  -----------------------------------------------------------------------
 
 //  Qt3DAnimation::Animation::GLTFImporter::GLTFImporter()

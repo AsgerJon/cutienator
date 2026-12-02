@@ -33,6 +33,14 @@ inline ReturnedValue PromiseCtor::virtualCall(const FunctionObject *f, const Val
     THROW_TYPE_ERROR();
 }
 }  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4promiseobject.cpp, line 45, as local:qv4promiseobject.cpp:dropException
+namespace {
+inline void dropException(QV4::ExecutionEngine* e)
+{
+    e->hasException = false;
+}
+}  // namespace
 //  -----------------------------------------------------------------------
 
 //  void QV4::PromiseCtor::__dataTest()

@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObjectPrivate
+from ..QtCore import QList, QObjectPrivate, QSet
 from . import QScxmlCompilerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -79,11 +79,11 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
   '_qt_property_m_invokedServicesComputedProperty_offset', 'isRunnable',
   'isPaused', 'isFinished'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QScxmlStateMachinePrivate that Python
-  can read are attributes, 12 in all: 'm_sessionId', 'm_isInvoked',
+  can read are attributes, 13 in all: 'm_sessionId', 'm_isInvoked',
   'm_isProcessingEvents', 'm_defaultLoader', 'm_executionEngine',
   'm_stateTable', 'm_parentStateMachine', 'm_metaObject', 'm_configuration',
-  'm_internalQueue', 'm_externalQueue', 'm_infoSignalProxy'; see the section
-  'NAMESPACE'.
+  'm_internalQueue', 'm_externalQueue', 'm_statesToInvoke',
+  'm_infoSignalProxy'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -1557,8 +1557,8 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
   #  QScxmlStateMachinePrivate is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QMetaObject',)
 
-  #  A C++ QScxmlStateMachinePrivate Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QScxmlStateMachinePrivate Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QScxmlStateMachinePrivate'
 
@@ -1583,6 +1583,7 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
   m_configuration = Field()
   m_internalQueue = Field()
   m_externalQueue = Field()
+  m_statesToInvoke = Field()
   m_infoSignalProxy = Field()
 
   #  Virtual Variables
@@ -1735,6 +1736,21 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
         'ritual_get_25QScxmlStateMachinePrivate15m_externalQueue',
     )
     return QScxmlStateMachinePrivate.Queue._cuteInside(address, self)
+
+  @m_statesToInvoke.GET
+  def _getM_statesToInvoke(self) -> QSet[int]:
+    """
+    Reads Qt's data member 'QSet<int>
+    QScxmlStateMachinePrivate::m_statesToInvoke' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QScxmlStateMachinePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<int>
+    #      QScxmlStateMachinePrivate::m_statesToInvoke
+    address = self.uglySide.call(
+        'ritual_get_25QScxmlStateMachinePrivate16m_statesToInvoke',
+    )
+    return QSet[int]._cuteInside(address, self)
 
   @m_infoSignalProxy.GET
   def _getM_infoSignalProxy(
@@ -2123,6 +2139,24 @@ class QScxmlStateMachinePrivate(QObjectPrivate):
     #      QScxmlStateMachinePrivate::m_externalQueue
     self.uglySide.call(
         'ritual_set_25QScxmlStateMachinePrivate15m_externalQueue',
+        self._valueOf(value),
+    )
+
+  @m_statesToInvoke.SET
+  def _setM_statesToInvoke(self, value: QSet[int]) -> None:
+    """
+    Writes Qt's data member 'QSet<int>
+    QScxmlStateMachinePrivate::m_statesToInvoke'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[int](value)
+    if not isinstance(value, QSet[int]):
+      raise TypeException('m_statesToInvoke', value, QSet[int])
+    #  writes the data member QSet<int>
+    #      QScxmlStateMachinePrivate::m_statesToInvoke
+    self.uglySide.call(
+        'ritual_set_25QScxmlStateMachinePrivate16m_statesToInvoke',
         self._valueOf(value),
     )
 

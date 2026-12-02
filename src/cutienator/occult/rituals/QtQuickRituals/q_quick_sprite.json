@@ -104,6 +104,7 @@
     ],
     "ritual_ZN12QQuickSprite17startImageLoadingEv": ["nothing", "address"],
     "ritual_take_QQuickSprite": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickSprite": ["address"],
     "ritual_own_ZNK12QQuickSprite14variedDurationEv": ["int", "address"],
     "ritual_list_make_QQuickSprite_ptr": ["address"],
     "ritual_list_add_QQuickSprite_ptr": ["nothing", "address", "address"],

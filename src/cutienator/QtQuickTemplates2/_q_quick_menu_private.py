@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt, QList, QSet
 from . import QQuickPopup, QQuickPopupPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -83,11 +83,11 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
   'contentData_count', 'contentData_at', 'contentData_clear',
   'defaultPalette', 'resolvedPopupType', 'resetContentItem'. It can be made
   from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickMenuPrivate that Python can read are attributes, 14 in all:
+  QQuickMenuPrivate that Python can read are attributes, 15 in all:
   'cascade', 'collapsibleSeparators', 'updatingCollapsedSeparators',
   'triedToCreateNativeMenu', 'hoverTimer', 'currentIndex', 'overlap',
   'textPadding', 'contentData', 'delegate', 'title', 'icon', 'nativeItems',
-  'lastDevicePixelRatio'; see the section 'NAMESPACE'.
+  'collapsedSeparators', 'lastDevicePixelRatio'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -331,7 +331,7 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickMenuPrivate'
 
-  #  A C++ QQuickMenuPrivate Python makes is of a C++ class of ours, in which
+  #  A C++ QQuickMenuPrivate Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickMenuPrivate'
@@ -399,6 +399,7 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
   title = Field()
   icon = Field()
   nativeItems = Field()
+  collapsedSeparators = Field()
   lastDevicePixelRatio = Field()
 
   #  Virtual Variables
@@ -540,6 +541,22 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
     )
     from . import QQuickNativeMenuItem
     return QList[QQuickNativeMenuItem]._cuteInside(address, self)
+
+  @collapsedSeparators.GET
+  def _getCollapsedSeparators(self) -> QSet[QQuickItem]:
+    """
+    Reads Qt's data member 'QSet<QQuickItem *>
+    QQuickMenuPrivate::collapsedSeparators' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickMenuPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQuickItem *>
+    #      QQuickMenuPrivate::collapsedSeparators
+    address = self.uglySide.call(
+        'ritual_get_17QQuickMenuPrivate19collapsedSeparators',
+    )
+    from ..QtQuick import QQuickItem
+    return QSet[QQuickItem]._cuteInside(address, self)
 
   @lastDevicePixelRatio.GET
   def _getLastDevicePixelRatio(self) -> float:
@@ -920,6 +937,25 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
     #      QQuickMenuPrivate::nativeItems
     self.uglySide.call(
         'ritual_set_17QQuickMenuPrivate11nativeItems', self._valueOf(value),
+    )
+
+  @collapsedSeparators.SET
+  def _setCollapsedSeparators(self, value: QSet[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuickItem *>
+    QQuickMenuPrivate::collapsedSeparators'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuickItem](value)
+    if not isinstance(value, QSet[QQuickItem]):
+      raise TypeException('collapsedSeparators', value, QSet[QQuickItem])
+    #  writes the data member QSet<QQuickItem *>
+    #      QQuickMenuPrivate::collapsedSeparators
+    self.uglySide.call(
+        'ritual_set_17QQuickMenuPrivate19collapsedSeparators',
+        self._valueOf(value),
     )
 
   @lastDevicePixelRatio.SET

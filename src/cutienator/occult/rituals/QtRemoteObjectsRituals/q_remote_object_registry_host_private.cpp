@@ -31,6 +31,7 @@
 #include <algorithm>
 #include <QtRemoteObjects/private/qremoteobjectregistrysource_p.h>
 #include <QtCore/qdatastream.h>
+#include <QtCore/qloggingcategory.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -107,32 +108,63 @@ inline void QRegistrySource::removeSource(const QRemoteObjectSourceLocation &ent
         emit remoteObjectRemoved(entry);
     }
 }
+
+//  from ../qtremoteobjects/src/remoteobjects/qremoteobjectregistrysource.cpp, line 19, as _ZNK15QRegistrySource15sourceLocationsEv
+inline QRemoteObjectSourceLocations QRegistrySource::sourceLocations() const
+{
+    qCDebug(QT_REMOTEOBJECT) << "sourceLocations property requested on RegistrySource" << m_sourceLocations;
+    return m_sourceLocations;
+}
+
+//  from ../qtremoteobjects/src/remoteobjects/qtremoteobjectglobal.cpp, line 13, as _Z15QT_REMOTEOBJECTv
+inline const QLoggingCategory &QT_REMOTEOBJECT()
+{
+    static const QLoggingCategory category("qt.remoteobjects", QtWarningMsg);
+    return category;
+}
 //  -----------------------------------------------------------------------
 
 //  A QRemoteObjectRegistryHostPrivate that Python can take functions over in. Every QRemoteObjectRegistryHostPrivate
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef void * (*CuteQRemoteObjectRegistryHostPrivateCall0)(const void *, const QMetaObject *, QRemoteObjectReplica *, const QString *, int *);
+typedef const QHash<QString, QRemoteObjectSourceLocationInfo> * (*CuteQRemoteObjectRegistryHostPrivateCall0)(const void *, int *);
+typedef void * (*CuteQRemoteObjectRegistryHostPrivateCall1)(const void *, const QMetaObject *, QRemoteObjectReplica *, const QString *, int *);
 #if !defined(QT_NO_DEBUG_STREAM)
-typedef void (*CuteQRemoteObjectRegistryHostPrivateCall1)(const void *, QDebug *, int *);
+typedef void (*CuteQRemoteObjectRegistryHostPrivateCall2)(const void *, QDebug *, int *);
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQRemoteObjectRegistryHostPrivate : public QRemoteObjectRegistryHostPrivate {
 public:
   using QRemoteObjectRegistryHostPrivate::QRemoteObjectRegistryHostPrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN24QRemoteObjectNodePrivate16handleNewAcquireEPK11QMetaObjectP20QRemoteObjectReplicaRK7QString")) {
+    if (!std::strcmp(key, "_ZNK24QRemoteObjectNodePrivate21remoteObjectAddressesEv")) {
       taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN24QRemoteObjectNodePrivate16handleNewAcquireEPK11QMetaObjectP20QRemoteObjectReplicaRK7QString")) {
+      taken[1] = call;
       return true;
     }
 #if !defined(QT_NO_DEBUG_STREAM)
     if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
-      taken[1] = call;
+      taken[2] = call;
       return true;
     }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
     return false;
+  }
+
+  //  QRemoteObjectSourceLocations
+  //      QRemoteObjectRegistryHostPrivate::remoteObjectAddresses() const
+  QRemoteObjectSourceLocations remoteObjectAddresses() const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectRegistryHostPrivateCall0 cuteCall = reinterpret_cast<CuteQRemoteObjectRegistryHostPrivateCall0>(taken[0]);
+      const QHash<QString, QRemoteObjectSourceLocationInfo> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QRemoteObjectRegistryHostPrivate::remoteObjectAddresses();
   }
 
   //  QReplicaImplementationInterface
@@ -142,11 +174,11 @@ public:
       const QMetaObject *meta,
       QRemoteObjectReplica *instance,
       const QString &name) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQRemoteObjectRegistryHostPrivateCall0 call = reinterpret_cast<CuteQRemoteObjectRegistryHostPrivateCall0>(taken[0]);
-      void * given = call(this, meta, instance, &name, &handled);
-      if (handled) return static_cast<QReplicaImplementationInterface *>(given);
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectRegistryHostPrivateCall1 cuteCall = reinterpret_cast<CuteQRemoteObjectRegistryHostPrivateCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, meta, instance, &name, &cuteHandled);
+      if (cuteHandled) return static_cast<QReplicaImplementationInterface *>(cuteGiven);
     }
     return QRemoteObjectHostBasePrivate::handleNewAcquire(meta, instance, name);
   }
@@ -154,11 +186,11 @@ public:
 #if !defined(QT_NO_DEBUG_STREAM)
   //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
   void writeToDebugStream(QDebug &a0) const override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQRemoteObjectRegistryHostPrivateCall1 call = reinterpret_cast<CuteQRemoteObjectRegistryHostPrivateCall1>(taken[1]);
-      call(this, &a0, &handled);
-      if (handled) return;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectRegistryHostPrivateCall2 cuteCall = reinterpret_cast<CuteQRemoteObjectRegistryHostPrivateCall2>(taken[2]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObjectPrivate::writeToDebugStream(a0);
   }
@@ -225,4 +257,17 @@ void ritual_set_32QRemoteObjectRegistryHostPrivate14registrySource(
     QRemoteObjectRegistryHostPrivate *self,
     QRegistrySource *value) {
   self->registrySource = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QRemoteObjectSourceLocations
+//      QRemoteObjectRegistryHostPrivate::remoteObjectAddresses() const
+extern "C" Q_DECL_EXPORT
+QHash<QString, QRemoteObjectSourceLocationInfo> *ritual_own_ZNK32QRemoteObjectRegistryHostPrivate21remoteObjectAddressesEv(
+    const QRemoteObjectRegistryHostPrivate *self) {
+  return new QHash<QString, QRemoteObjectSourceLocationInfo>(
+      self->QRemoteObjectRegistryHostPrivate::remoteObjectAddresses());
 }

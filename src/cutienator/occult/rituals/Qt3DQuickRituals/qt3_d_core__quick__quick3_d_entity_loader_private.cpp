@@ -72,6 +72,180 @@ inline void Quick3DEntityLoaderPrivate::setStatus(Quick3DEntityLoader::Status st
     }
 }
 }  // namespace Qt3DCore::Quick
+
+//  from ../qt3d/src/quick3d/quick3d/items/quick3dentityloader.cpp, line 34, as local:quick3dentityloader.cpp:_q_findQmlOwner
+namespace Qt3DCore::Quick {
+namespace {
+inline Quick3DQmlOwner _q_findQmlOwner(QObject *object)
+{
+    auto o = object;
+    while (!qmlEngine(o) && o->parent())
+        o = o->parent();
+    return Quick3DQmlOwner(qmlEngine(o), o);
+}
+}  // namespace
+}  // namespace Qt3DCore::Quick
+
+//  from ../qt3d/src/quick3d/quick3d/items/quick3dentityloader.cpp, line 43, as local:quick3dentityloader.cpp:Quick3DEntityLoaderIncubator
+namespace Qt3DCore::Quick {
+class Quick3DEntityLoaderIncubator : public QQmlIncubator
+{
+public:
+    Quick3DEntityLoaderIncubator(Quick3DEntityLoader *loader)
+        : QQmlIncubator(AsynchronousIfNested),
+          m_loader(loader)
+    {
+    }
+
+protected:
+    void statusChanged(Status status) final
+    {
+        Quick3DEntityLoaderPrivate *priv = Quick3DEntityLoaderPrivate::get(m_loader);
+
+        switch (status) {
+        case Ready: {
+            Q_ASSERT(priv->m_entity == nullptr);
+            priv->m_entity = qobject_cast<QEntity *>(object());
+            Q_ASSERT(priv->m_entity != nullptr);
+            priv->m_entity->setParent(m_loader);
+            emit m_loader->entityChanged();
+            priv->setStatus(Quick3DEntityLoader::Ready);
+            break;
+        }
+
+        case Loading: {
+            priv->setStatus(Quick3DEntityLoader::Loading);
+            break;
+        }
+
+        case Error: {
+            QQmlEnginePrivate::warning(_q_findQmlOwner(m_loader).engine, errors());
+            priv->clear();
+            emit m_loader->entityChanged();
+            priv->setStatus(Quick3DEntityLoader::Error);
+            break;
+        }
+
+        default:
+            break;
+        }
+    }
+
+private:
+    Quick3DEntityLoader *m_loader;
+};
+}  // namespace Qt3DCore::Quick
+
+//  from ../qt3d/src/quick3d/quick3d/items/quick3dentityloader.cpp, line 205, as _ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate5clearEv
+namespace Qt3DCore::Quick {
+inline void Quick3DEntityLoaderPrivate::clear()
+{
+    if (m_incubator) {
+        m_incubator->clear();
+        delete m_incubator;
+        m_incubator = nullptr;
+    }
+
+    if (m_entity) {
+        m_entity->setParent(Q_NODE_NULLPTR);
+        delete m_entity;
+        m_entity = nullptr;
+    }
+
+    // Only delete m_component if we were loading from a URL otherwise it means
+    // m_component = m_sourceComponent which we don't own.
+    if (m_component && m_component != m_sourceComponent)
+        delete m_component;
+    m_component = nullptr;
+
+    if (m_context) {
+        delete m_context;
+        m_context = nullptr;
+    }
+}
+}  // namespace Qt3DCore::Quick
+
+//  from ../qt3d/src/quick3d/quick3d/items/quick3dentityloader.cpp, line 231, as _ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate14loadFromSourceEv
+namespace Qt3DCore::Quick {
+inline void Quick3DEntityLoaderPrivate::loadFromSource()
+{
+    Q_Q(Quick3DEntityLoader);
+
+    if (m_source.isEmpty()) {
+        emit q->entityChanged();
+        return;
+    }
+
+    loadComponent(m_source);
+}
+}  // namespace Qt3DCore::Quick
+
+//  from ../qt3d/src/quick3d/quick3d/items/quick3dentityloader.cpp, line 243, as _ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate13loadComponentERK4QUrl
+namespace Qt3DCore::Quick {
+inline void Quick3DEntityLoaderPrivate::loadComponent(const QUrl &source)
+{
+    Q_Q(Quick3DEntityLoader);
+
+    Q_ASSERT(m_entity == nullptr);
+    Q_ASSERT(m_component == nullptr);
+    Q_ASSERT(m_context == nullptr);
+
+    auto owner = _q_findQmlOwner(q);
+    m_component = new QQmlComponent(owner.engine, owner.object);
+    QObject::connect(m_component, SIGNAL(statusChanged(QQmlComponent::Status)),
+                     q, SLOT(_q_componentStatusChanged(QQmlComponent::Status)));
+    m_component->loadUrl(source, QQmlComponent::Asynchronous);
+}
+}  // namespace Qt3DCore::Quick
+
+//  from ../qt3d/src/quick3d/quick3d/items/quick3dentityloader.cpp, line 258, as _ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate13loadComponentEP13QQmlComponent
+namespace Qt3DCore::Quick {
+inline void Quick3DEntityLoaderPrivate::loadComponent(QQmlComponent *component)
+{
+    Q_ASSERT(m_entity == nullptr);
+    Q_ASSERT(m_component == nullptr);
+    Q_ASSERT(m_context == nullptr);
+
+    m_component = component;
+    _q_componentStatusChanged(m_component ? m_component->status() : QQmlComponent::Null);
+}
+}  // namespace Qt3DCore::Quick
+
+//  from ../qt3d/src/quick3d/quick3d/items/quick3dentityloader.cpp, line 268, as _ZN8Qt3DCore5Quick26Quick3DEntityLoaderPrivate25_q_componentStatusChangedEN13QQmlComponent6StatusE
+namespace Qt3DCore::Quick {
+inline void Quick3DEntityLoaderPrivate::_q_componentStatusChanged(QQmlComponent::Status status)
+{
+    Q_Q(Quick3DEntityLoader);
+
+    Q_ASSERT(m_entity == nullptr);
+    Q_ASSERT(m_context == nullptr);
+    Q_ASSERT(m_incubator == nullptr);
+
+    if (!m_component) {
+        clear();
+        emit q->entityChanged();
+        return;
+    }
+
+    auto owner = _q_findQmlOwner(q);
+    if (!m_component->errors().isEmpty()) {
+        QQmlEnginePrivate::warning(owner.engine, m_component->errors());
+        clear();
+        emit q->entityChanged();
+        return;
+    }
+
+    // Still loading
+    if (status != QQmlComponent::Ready)
+        return;
+
+    m_context = new QQmlContext(owner.context());
+    m_context->setContextObject(owner.object);
+
+    m_incubator = new Quick3DEntityLoaderIncubator(q);
+    m_component->create(*m_incubator, m_context);
+}
+}  // namespace Qt3DCore::Quick
 //  -----------------------------------------------------------------------
 
 //  A Qt3DCore::Quick::Quick3DEntityLoaderPrivate that Python can take functions over in. Every Qt3DCore::Quick::Quick3DEntityLoaderPrivate

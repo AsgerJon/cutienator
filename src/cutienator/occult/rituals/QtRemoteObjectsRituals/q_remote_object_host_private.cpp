@@ -487,22 +487,27 @@ inline QString QtRemoteObjects::getTypeNameAndMetaobjectFromClassInfo(const QMet
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQRemoteObjectHostPrivateCall0)(const void *, const QMetaObject *, QRemoteObjectReplica *, const QString *, int *);
+typedef const QHash<QString, QRemoteObjectSourceLocationInfo> * (*CuteQRemoteObjectHostPrivateCall1)(const void *, int *);
 #if !defined(QT_NO_DEBUG_STREAM)
-typedef void (*CuteQRemoteObjectHostPrivateCall1)(const void *, QDebug *, int *);
+typedef void (*CuteQRemoteObjectHostPrivateCall2)(const void *, QDebug *, int *);
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQRemoteObjectHostPrivate : public QRemoteObjectHostPrivate {
 public:
   using QRemoteObjectHostPrivate::QRemoteObjectHostPrivate;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN24QRemoteObjectNodePrivate16handleNewAcquireEPK11QMetaObjectP20QRemoteObjectReplicaRK7QString")) {
       taken[0] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZNK24QRemoteObjectNodePrivate21remoteObjectAddressesEv")) {
+      taken[1] = call;
+      return true;
+    }
 #if !defined(QT_NO_DEBUG_STREAM)
     if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
-      taken[1] = call;
+      taken[2] = call;
       return true;
     }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
@@ -517,22 +522,34 @@ public:
       QRemoteObjectReplica *instance,
       const QString &name) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQRemoteObjectHostPrivateCall0 call = reinterpret_cast<CuteQRemoteObjectHostPrivateCall0>(taken[0]);
-      void * given = call(this, meta, instance, &name, &handled);
-      if (handled) return static_cast<QReplicaImplementationInterface *>(given);
+      int cuteHandled = 0;
+      CuteQRemoteObjectHostPrivateCall0 cuteCall = reinterpret_cast<CuteQRemoteObjectHostPrivateCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, meta, instance, &name, &cuteHandled);
+      if (cuteHandled) return static_cast<QReplicaImplementationInterface *>(cuteGiven);
     }
     return QRemoteObjectHostBasePrivate::handleNewAcquire(meta, instance, name);
+  }
+
+  //  QRemoteObjectSourceLocations
+  //      QRemoteObjectNodePrivate::remoteObjectAddresses() const
+  QRemoteObjectSourceLocations remoteObjectAddresses() const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectHostPrivateCall1 cuteCall = reinterpret_cast<CuteQRemoteObjectHostPrivateCall1>(taken[1]);
+      const QHash<QString, QRemoteObjectSourceLocationInfo> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QRemoteObjectNodePrivate::remoteObjectAddresses();
   }
 
 #if !defined(QT_NO_DEBUG_STREAM)
   //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
   void writeToDebugStream(QDebug &a0) const override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQRemoteObjectHostPrivateCall1 call = reinterpret_cast<CuteQRemoteObjectHostPrivateCall1>(taken[1]);
-      call(this, &a0, &handled);
-      if (handled) return;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectHostPrivateCall2 cuteCall = reinterpret_cast<CuteQRemoteObjectHostPrivateCall2>(taken[2]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObjectPrivate::writeToDebugStream(a0);
   }

@@ -196,6 +196,9 @@
     ],
     "ritual_own_ZNK16QListViewPrivate8positionERK6QPointRK5QRectRK11QModelIndex": [
       "int", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK16QListViewPrivate19draggablePaintPairsERK5QListI11QModelIndexEP5QRect": [
+      "address", "address", "address", "address"
     ]
   }
 }

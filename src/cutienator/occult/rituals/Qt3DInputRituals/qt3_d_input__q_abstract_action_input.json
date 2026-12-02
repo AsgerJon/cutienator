@@ -24,6 +24,7 @@
     "ritual_take_Qt3DInput_QAbstractActionInput": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DInput_QAbstractActionInput": ["address"],
     "ritual_list_make_Qt3DInput__QAbstractActionInput_ptr": ["address"],
     "ritual_list_add_Qt3DInput__QAbstractActionInput_ptr": [
       "nothing", "address", "address"

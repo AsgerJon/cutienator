@@ -144,6 +144,7 @@
     "ritual_take_QQuickShaderEffectSource": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickShaderEffectSource": ["address"],
     "ritual_own_ZNK24QQuickShaderEffectSource17isTextureProviderEv": [
       "bool", "address"
     ],

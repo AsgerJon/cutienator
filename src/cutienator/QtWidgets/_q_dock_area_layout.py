@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -57,13 +57,14 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDockAreaLayout that has a ritual and that Python
-  can call so far, 13 names in all: 'isValid', 'constrainedRect',
+  can call so far, 14 names in all: 'isValid', 'constrainedRect',
   'indexOfPlaceHolder', 'indexOf', 'item', 'info', 'separatorRect', 'unplug',
-  'remove', 'clear', 'itemAt', 'deleteAllLayoutItems', 'keepSize'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QDockAreaLayout that Python can read are attributes, 7 in all: 'rect',
-  'centralWidgetItem', 'mainWindow', 'centralWidgetRect', 'sep',
-  'fallbackToSizeHints', 'separatorWidgets'; see the section 'NAMESPACE'.
+  'remove', 'clear', 'itemAt', 'deleteAllLayoutItems', 'keepSize',
+  'usedSeparatorWidgets'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QDockAreaLayout that Python can read
+  are attributes, 7 in all: 'rect', 'centralWidgetItem', 'mainWindow',
+  'centralWidgetRect', 'sep', 'fallbackToSizeHints', 'separatorWidgets'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +72,6 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QDockAreaLayoutInfo *QDockAreaLayout::info(const QList<int>
     &path) const': takes in Python what 'QDockAreaLayoutInfo
     *QDockAreaLayout::info(const QList<int> &path)' takes.
-  - Qt's 'QSet<QWidget *> QDockAreaLayout::usedSeparatorWidgets() const':
-    gives a type Python has no way to take yet.
   - Qt's 'QDockAreaLayout::~QDockAreaLayout()': the destructor: Python
     removes its C++ QDockAreaLayout by it, and has no other use for it.
 
@@ -106,8 +105,8 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
     'resizeDocks', 'restoreDockWidget', 'restoreState', 'saveState',
     'separatorMove', 'separatorRegion', 'setGrid', 'sizeHint', 'size_helper',
     'splitDockWidget', 'styleChangedEvent', 'tabifyDockWidget', 'takeAt',
-    'updateSeparatorWidgets', 'usedSeparatorWidgets', 'usedTabBars', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'updateSeparatorWidgets', 'usedTabBars', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -398,6 +397,27 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
     from . import QLayoutItem
     given = QLayoutItem._cuteAt(address)
     return given, x.value
+
+  def usedSeparatorWidgets(self) -> QSet[QWidget]:
+    """
+    Calls Qt's 'QSet<QWidget *> QDockAreaLayout::usedSeparatorWidgets()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdockarealayout.html#usedSeparatorWidgets
+
+    Returns
+    -------
+
+    QSet[QWidget]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QWidget *> QDockAreaLayout::usedSeparatorWidgets() const
+    address = self.uglySide.call(
+        'ritual_ZNK15QDockAreaLayout20usedSeparatorWidgetsEv',
+    )
+    from . import QWidget
+    return QSet[QWidget]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1210,17 +1230,6 @@ class QDockAreaLayout(CuteMixin, metaclass=MetaCute):
         "library has no name for it, and its code in Qt's source does not "
         "compile apart from its file: use of undeclared identifier "
         "'qt_mainwindow_layout'.")
-
-  @staticmethod
-  def usedSeparatorWidgets(*__, **_) -> Never:
-    """
-    Qt's 'QSet<QWidget *> QDockAreaLayout::usedSeparatorWidgets() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QDockAreaLayout.usedSeparatorWidgets' has no cute function yet. "
-        "Qt's 'QSet<QWidget *> QDockAreaLayout::usedSeparatorWidgets() "
-        "const': gives a type Python has no way to take yet.")
 
   @staticmethod
   def usedTabBars(*__, **_) -> Never:

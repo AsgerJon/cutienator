@@ -27,11 +27,13 @@ from . import AbstractObjectHelper
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtGui import QVector2D
   from . import ScatterSeriesRenderCache
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QVector2D = WAIT['QVector2D']
   ScatterSeriesRenderCache = WAIT['ScatterSeriesRenderCache']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -56,11 +58,12 @@ class ScatterPointBufferHelper(AbstractObjectHelper):
   -----------
 
   Every function of Qt's ScatterPointBufferHelper that has a ritual and that
-  Python can call so far, 4 names in all: 'pointBuf', 'popPoint',
-  'setScaleY', 'updateUVs'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's ScatterPointBufferHelper that Python
-  can read are attributes, 4 in all: 'm_pointbuffer', 'm_bufferedPoints',
-  'm_oldRemoveIndex', 'm_scaleY'; see the section 'NAMESPACE'.
+  Python can call so far, 5 names in all: 'pointBuf', 'popPoint',
+  'setScaleY', 'updateUVs', 'createRangeGradientUVs'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  ScatterPointBufferHelper that Python can read are attributes, 4 in all:
+  'm_pointbuffer', 'm_bufferedPoints', 'm_oldRemoveIndex', 'm_scaleY'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,10 +71,6 @@ class ScatterPointBufferHelper(AbstractObjectHelper):
   - Qt's 'ScatterPointBufferHelper::~ScatterPointBufferHelper()': the
     destructor: Python removes its C++ ScatterPointBufferHelper by it, and
     has no other use for it.
-  - Qt's 'void
-    ScatterPointBufferHelper::createRangeGradientUVs(ScatterSeriesRenderCache
-    *cache, QList<QVector2D> &buffered_uvs)': names 'QList<QVector2D>', which
-    has no cute class yet.
 
   What has no ritual
   ------------------
@@ -92,8 +91,8 @@ class ScatterPointBufferHelper(AbstractObjectHelper):
   - A function giving a ScatterPointBufferHelper back gives a copy the ritual
     made for Python, in a new cute ScatterPointBufferHelper.
   - Each name of Qt's ScatterPointBufferHelper that has no cute function yet,
-    'createRangeGradientUVs', 'load', 'pushPoint', 'update', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'load', 'pushPoint', 'update', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,8 +107,8 @@ class ScatterPointBufferHelper(AbstractObjectHelper):
   #  The class of Qt this class stands for.
   __qt_class__ = 'ScatterPointBufferHelper'
 
-  #  A C++ ScatterPointBufferHelper Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ ScatterPointBufferHelper Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_ScatterPointBufferHelper'
 
@@ -395,20 +394,46 @@ class ScatterPointBufferHelper(AbstractObjectHelper):
         self._addressOf(cache),
     )
 
-  @staticmethod
-  def createRangeGradientUVs(*__, **_) -> Never:
+  @overload(ScatterSeriesRenderCache, QList[QVector2D])
+  @overload(NoneType, QList[QVector2D])
+  def createRangeGradientUVs(
+      self,
+      cache: Optional[ScatterSeriesRenderCache],
+      buffered_uvs: QList[QVector2D],
+  ) -> QList[QVector2D]:
     """
-    Qt's 'void
+    Calls Qt's 'void
     ScatterPointBufferHelper::createRangeGradientUVs(ScatterSeriesRenderCache
-    *cache, QList<QVector2D> &buffered_uvs)': names 'QList<QVector2D>', which
-    has no cute class yet.
+    *cache, QList<QVector2D> &buffered_uvs)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatterpointbufferhelper.html
+
+    Parameters
+    ----------
+
+    cache : Optional[ScatterSeriesRenderCache]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    buffered_uvs : QList[QVector2D]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[QVector2D]
+      What Qt left in 'buffered_uvs', in that order.
     """
-    raise NotImplementedError(
-        "'ScatterPointBufferHelper.createRangeGradientUVs' has no cute "
-        "function yet. Qt's 'void "
-        "ScatterPointBufferHelper::createRangeGradientUVs(ScatterSeriesRende"
-        "rCache *cache, QList<QVector2D> &buffered_uvs)': names "
-        "'QList<QVector2D>', which has no cute class yet.")
+    #  void ScatterPointBufferHelper::createRangeGradientUVs(
+    #      ScatterSeriesRenderCache *cache, QList<QVector2D> &buffered_uvs)
+    self.uglySide.call(
+        'ritual_ZN24ScatterPointBufferHelper22createRangeGradientUVsEP24Sca'
+        'tterSeriesRenderCacheR5QListI9QVector2DE',
+        self._addressOf(cache), self._valueOf(buffered_uvs),
+    )
+    return buffered_uvs
 
   @staticmethod
   def load(*__, **_) -> Never:

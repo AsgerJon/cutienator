@@ -13,11 +13,30 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, CuteFlags, MetaCute
+from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtQuick3DUtils import QSSGCameraId
+from . import QSSGPrepContextId, QSSGPrepResultId, QSSGRenderablesFilters
+from . import QSSGRenderablesId
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from ..QtGui import QRhiRenderPassDescriptor
+  from . import QSSGFrameData, QSSGRenderExtension
+  from . import QSSGRhiGraphicsPipelineState
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QRhiRenderPassDescriptor = WAIT['QRhiRenderPassDescriptor']
+  QSSGFrameData = WAIT['QSSGFrameData']
+  QSSGRenderExtension = WAIT['QSSGRenderExtension']
+  QSSGRhiGraphicsPipelineState = WAIT['QSSGRhiGraphicsPipelineState']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
@@ -32,7 +51,9 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGRenderHelpers yet. It can be made from Python, in 2
+  Every function of Qt's QSSGRenderHelpers that has a ritual and that Python
+  can call so far, 4 names in all: 'prepareForRender', 'commit',
+  'prepareRenderables', 'renderRenderables'. It can be made from Python, in 2
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -40,24 +61,8 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QSSGRenderablesId QSSGRenderHelpers::createRenderables(const
     QSSGFrameData &frameData, QSSGPrepContextId prepId, const QSSGNodeIdList
-    &nodes, CreateFlags flags)': names the enum 'QSSGPrepContextId', whose
-    class cannot be named here.
-  - Qt's 'QSSGPrepContextId QSSGRenderHelpers::prepareForRender(const
-    QSSGFrameData &frameData, const QSSGRenderExtension &ext, QSSGCameraId
-    cameraId, quint32 slot)': names the enum 'QSSGCameraId', whose class
-    cannot be named here.
-  - Qt's 'QSSGPrepResultId QSSGRenderHelpers::commit(const QSSGFrameData
-    &frameData, QSSGPrepContextId prepId, QSSGRenderablesId renderablesId,
-    float lodThreshold)': names the enum 'QSSGPrepContextId', whose class
-    cannot be named here.
-  - Qt's 'void QSSGRenderHelpers::prepareRenderables(const QSSGFrameData
-    &frameData, QSSGPrepResultId prepId, QRhiRenderPassDescriptor
-    *renderPassDescriptor, QSSGRhiGraphicsPipelineState &ps,
-    QSSGRenderablesFilters filter)': names the enum 'QSSGPrepResultId', whose
-    class cannot be named here.
-  - Qt's 'void QSSGRenderHelpers::renderRenderables(const QSSGFrameData
-    &frameData, QSSGPrepResultId prepId)': names the enum 'QSSGPrepResultId',
-    whose class cannot be named here.
+    &nodes, CreateFlags flags)': names a list of the enum 'QSSGNodeId', which
+    no class declares, so no class has the rituals of its list.
   - Qt's 'QSSGRenderHelpers::~QSSGRenderHelpers()': the destructor: Python
     removes its C++ QSSGRenderHelpers by it, and has no other use for it.
 
@@ -74,8 +79,7 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGRenderHelpers back gives a copy the ritual made
     for Python, in a new cute QSSGRenderHelpers.
   - Each name of Qt's QSSGRenderHelpers that has no cute function yet,
-    'commit', 'createRenderables', 'prepareForRender', 'prepareRenderables',
-    'renderRenderables', holds a function that raises 'NotImplementedError',
+    'createRenderables', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
 
@@ -99,6 +103,207 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QSSGFrameData, QSSGRenderExtension, QSSGCameraId)
+  @overload(QSSGFrameData, QSSGRenderExtension, QSSGCameraId, int)
+  def prepareForRender(
+      frameData: QSSGFrameData,
+      ext: QSSGRenderExtension,
+      cameraId: QSSGCameraId,
+      slot: int = 0,
+  ) -> QSSGPrepContextId:
+    """
+    Calls Qt's 'QSSGPrepContextId QSSGRenderHelpers::prepareForRender(const
+    QSSGFrameData &frameData, const QSSGRenderExtension &ext, QSSGCameraId
+    cameraId, quint32 slot)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderhelpers.html#prepareForRender
+
+    Parameters
+    ----------
+
+    frameData : QSSGFrameData
+      Passed on as a value: Qt reads the C++ QSSGFrameData, which stays
+      Python's own.
+
+    ext : QSSGRenderExtension
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    cameraId : QSSGCameraId
+      Passed on as its number.
+
+    slot : int
+      Passed on as it is. May be left out, as in Qt: it is then 0.
+
+    Returns
+    -------
+
+    QSSGPrepContextId
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QSSGPrepContextId(number)' gives.
+    """
+    #  QSSGPrepContextId QSSGRenderHelpers::prepareForRender(const
+    #      QSSGFrameData &frameData, const QSSGRenderExtension &ext,
+    #      QSSGCameraId cameraId, quint32 slot)
+    return QSSGPrepContextId(Rituals.call(
+        'ritual_ZN17QSSGRenderHelpers16prepareForRenderERK13QSSGFrameDataRK'
+        '19QSSGRenderExtension12QSSGCameraIdj',
+        CuteMixin._valueOf(frameData), CuteMixin._addressOf(ext),
+        cameraId.value, slot,
+    ))
+
+  @staticmethod
+  @overload(QSSGFrameData, QSSGPrepContextId, QSSGRenderablesId)
+  @overload(QSSGFrameData, QSSGPrepContextId, QSSGRenderablesId, float)
+  def commit(
+      frameData: QSSGFrameData,
+      prepId: QSSGPrepContextId,
+      renderablesId: QSSGRenderablesId,
+      lodThreshold: float = 1.0,
+  ) -> QSSGPrepResultId:
+    """
+    Calls Qt's 'QSSGPrepResultId QSSGRenderHelpers::commit(const
+    QSSGFrameData &frameData, QSSGPrepContextId prepId, QSSGRenderablesId
+    renderablesId, float lodThreshold)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderhelpers.html#commit
+
+    Parameters
+    ----------
+
+    frameData : QSSGFrameData
+      Passed on as a value: Qt reads the C++ QSSGFrameData, which stays
+      Python's own.
+
+    prepId : QSSGPrepContextId
+      Passed on as its number.
+
+    renderablesId : QSSGRenderablesId
+      Passed on as its number.
+
+    lodThreshold : float
+      Passed on as it is. May be left out, as in Qt: it is then 1.0.
+
+    Returns
+    -------
+
+    QSSGPrepResultId
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QSSGPrepResultId(number)'
+      gives.
+    """
+    #  QSSGPrepResultId QSSGRenderHelpers::commit(const QSSGFrameData
+    #      &frameData, QSSGPrepContextId prepId, QSSGRenderablesId
+    #      renderablesId, float lodThreshold)
+    return QSSGPrepResultId(Rituals.call(
+        'ritual_ZN17QSSGRenderHelpers6commitERK13QSSGFrameData17QSSGPrepCon'
+        'textId17QSSGRenderablesIdf',
+        CuteMixin._valueOf(frameData), prepId.value, renderablesId.value,
+        lodThreshold,
+    ))
+
+  @staticmethod
+  @overload(
+      QSSGFrameData, QSSGPrepResultId, QRhiRenderPassDescriptor,
+      QSSGRhiGraphicsPipelineState,
+  )
+  @overload(
+      QSSGFrameData, QSSGPrepResultId, NoneType,
+      QSSGRhiGraphicsPipelineState,
+  )
+  @overload(
+      QSSGFrameData, QSSGPrepResultId, QRhiRenderPassDescriptor,
+      QSSGRhiGraphicsPipelineState, QSSGRenderablesFilters,
+  )
+  @overload(
+      QSSGFrameData, QSSGPrepResultId, NoneType,
+      QSSGRhiGraphicsPipelineState, QSSGRenderablesFilters,
+  )
+  def prepareRenderables(
+      frameData: QSSGFrameData,
+      prepId: QSSGPrepResultId,
+      renderPassDescriptor: Optional[QRhiRenderPassDescriptor],
+      ps: QSSGRhiGraphicsPipelineState,
+      filter: QSSGRenderablesFilters = QSSGRenderablesFilters.All,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGRenderHelpers::prepareRenderables(const
+    QSSGFrameData &frameData, QSSGPrepResultId prepId,
+    QRhiRenderPassDescriptor *renderPassDescriptor,
+    QSSGRhiGraphicsPipelineState &ps, QSSGRenderablesFilters filter)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderhelpers.html#prepareRenderables
+
+    Parameters
+    ----------
+
+    frameData : QSSGFrameData
+      Passed on as a value: Qt reads the C++ QSSGFrameData, which stays
+      Python's own.
+
+    prepId : QSSGPrepResultId
+      Passed on as its number.
+
+    renderPassDescriptor : Optional[QRhiRenderPassDescriptor]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    ps : QSSGRhiGraphicsPipelineState
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    filter : QSSGRenderablesFilters
+      Passed on as its number. May be left out, as in Qt: it is then
+      QSSGRenderablesFilters.All.
+    """
+    #  void QSSGRenderHelpers::prepareRenderables(const QSSGFrameData
+    #      &frameData, QSSGPrepResultId prepId, QRhiRenderPassDescriptor
+    #      *renderPassDescriptor, QSSGRhiGraphicsPipelineState &ps,
+    #      QSSGRenderablesFilters filter)
+    Rituals.call(
+        'ritual_ZN17QSSGRenderHelpers18prepareRenderablesERK13QSSGFrameData'
+        '16QSSGPrepResultIdP24QRhiRenderPassDescriptorR28QSSGRhiGraphicsPip'
+        'elineState6QFlagsI21QSSGRenderablesFilterE',
+        CuteMixin._valueOf(frameData), prepId.value,
+        CuteMixin._addressOf(renderPassDescriptor), CuteMixin._addressOf(ps),
+        filter.value,
+    )
+
+  @staticmethod
+  @overload(QSSGFrameData, QSSGPrepResultId)
+  def renderRenderables(
+      frameData: QSSGFrameData,
+      prepId: QSSGPrepResultId,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGRenderHelpers::renderRenderables(const QSSGFrameData
+    &frameData, QSSGPrepResultId prepId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderhelpers.html#renderRenderables
+
+    Parameters
+    ----------
+
+    frameData : QSSGFrameData
+      Passed on as a value: Qt reads the C++ QSSGFrameData, which stays
+      Python's own.
+
+    prepId : QSSGPrepResultId
+      Passed on as its number.
+    """
+    #  void QSSGRenderHelpers::renderRenderables(const QSSGFrameData
+    #      &frameData, QSSGPrepResultId prepId)
+    Rituals.call(
+        'ritual_ZN17QSSGRenderHelpers17renderRenderablesERK13QSSGFrameData1'
+        '6QSSGPrepResultId',
+        CuteMixin._valueOf(frameData), prepId.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,77 +415,17 @@ class QSSGRenderHelpers(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def commit(*__, **_) -> Never:
-    """
-    Qt's 'QSSGPrepResultId QSSGRenderHelpers::commit(const QSSGFrameData
-    &frameData, QSSGPrepContextId prepId, QSSGRenderablesId renderablesId,
-    float lodThreshold)': names the enum 'QSSGPrepContextId', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderHelpers.commit' has no cute function yet. Qt's "
-        "'QSSGPrepResultId QSSGRenderHelpers::commit(const QSSGFrameData "
-        "&frameData, QSSGPrepContextId prepId, QSSGRenderablesId "
-        "renderablesId, float lodThreshold)': names the enum "
-        "'QSSGPrepContextId', whose class cannot be named here.")
-
-  @staticmethod
   def createRenderables(*__, **_) -> Never:
     """
     Qt's 'QSSGRenderablesId QSSGRenderHelpers::createRenderables(const
     QSSGFrameData &frameData, QSSGPrepContextId prepId, const QSSGNodeIdList
-    &nodes, CreateFlags flags)': names the enum 'QSSGPrepContextId', whose
-    class cannot be named here.
+    &nodes, CreateFlags flags)': names a list of the enum 'QSSGNodeId', which
+    no class declares, so no class has the rituals of its list.
     """
     raise NotImplementedError(
         "'QSSGRenderHelpers.createRenderables' has no cute function yet. "
         "Qt's 'QSSGRenderablesId QSSGRenderHelpers::createRenderables(const "
         "QSSGFrameData &frameData, QSSGPrepContextId prepId, const "
-        "QSSGNodeIdList &nodes, CreateFlags flags)': names the enum "
-        "'QSSGPrepContextId', whose class cannot be named here.")
-
-  @staticmethod
-  def prepareForRender(*__, **_) -> Never:
-    """
-    Qt's 'QSSGPrepContextId QSSGRenderHelpers::prepareForRender(const
-    QSSGFrameData &frameData, const QSSGRenderExtension &ext, QSSGCameraId
-    cameraId, quint32 slot)': names the enum 'QSSGCameraId', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderHelpers.prepareForRender' has no cute function yet. "
-        "Qt's 'QSSGPrepContextId QSSGRenderHelpers::prepareForRender(const "
-        "QSSGFrameData &frameData, const QSSGRenderExtension &ext, "
-        "QSSGCameraId cameraId, quint32 slot)': names the enum "
-        "'QSSGCameraId', whose class cannot be named here.")
-
-  @staticmethod
-  def prepareRenderables(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderHelpers::prepareRenderables(const QSSGFrameData
-    &frameData, QSSGPrepResultId prepId, QRhiRenderPassDescriptor
-    *renderPassDescriptor, QSSGRhiGraphicsPipelineState &ps,
-    QSSGRenderablesFilters filter)': names the enum 'QSSGPrepResultId', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderHelpers.prepareRenderables' has no cute function yet. "
-        "Qt's 'void QSSGRenderHelpers::prepareRenderables(const "
-        "QSSGFrameData &frameData, QSSGPrepResultId prepId, "
-        "QRhiRenderPassDescriptor *renderPassDescriptor, "
-        "QSSGRhiGraphicsPipelineState &ps, QSSGRenderablesFilters filter)': "
-        "names the enum 'QSSGPrepResultId', whose class cannot be named "
-        "here.")
-
-  @staticmethod
-  def renderRenderables(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRenderHelpers::renderRenderables(const QSSGFrameData
-    &frameData, QSSGPrepResultId prepId)': names the enum 'QSSGPrepResultId',
-    whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGRenderHelpers.renderRenderables' has no cute function yet. "
-        "Qt's 'void QSSGRenderHelpers::renderRenderables(const "
-        "QSSGFrameData &frameData, QSSGPrepResultId prepId)': names the "
-        "enum 'QSSGPrepResultId', whose class cannot be named here.")
+        "QSSGNodeIdList &nodes, CreateFlags flags)': names a list of the "
+        "enum 'QSSGNodeId', which no class declares, so no class has the "
+        "rituals of its list.")

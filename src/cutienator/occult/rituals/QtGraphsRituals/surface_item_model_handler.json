@@ -27,6 +27,7 @@
     "ritual_take_SurfaceItemModelHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_SurfaceItemModelHandler": ["address"],
     "ritual_get_23SurfaceItemModelHandler7m_proxy": ["address", "address"],
     "ritual_set_23SurfaceItemModelHandler7m_proxy": [
       "nothing", "address", "address"

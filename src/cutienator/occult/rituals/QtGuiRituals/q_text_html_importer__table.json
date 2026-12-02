@@ -25,6 +25,15 @@
     "ritual_get_17QTextHtmlImporter5Table10lastIndent": ["int", "address"],
     "ritual_set_17QTextHtmlImporter5Table10lastIndent": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_list_make_QTextHtmlImporter__Table": ["address"],
+    "ritual_list_add_QTextHtmlImporter__Table": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QTextHtmlImporter__Table": ["long long", "address"],
+    "ritual_list_at_QTextHtmlImporter__Table": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QTextHtmlImporter__Table": ["nothing", "address"]
   }
 }

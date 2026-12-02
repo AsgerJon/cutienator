@@ -22,6 +22,7 @@
     "ritual_take_QQuickWebEngineTouchHandleProvider": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWebEngineTouchHandleProvider": ["address"],
     "ritual_own_ZN34QQuickWebEngineTouchHandleProvider12requestImageERK7QStringP5QSizeRKS3_": [
       "address", "address", "text", "address", "address"
     ],

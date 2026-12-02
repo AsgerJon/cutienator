@@ -59,6 +59,7 @@
     "ritual_ZN14QWaylandKeymap12rulesChangedEv": ["nothing", "address"],
     "ritual_ZN14QWaylandKeymap12modelChangedEv": ["nothing", "address"],
     "ritual_take_QWaylandKeymap": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWaylandKeymap": ["address"],
     "ritual_drop_QWaylandKeymap__QQmlListProperty_QObject": [
       "nothing", "address"
     ],

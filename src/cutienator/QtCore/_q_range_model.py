@@ -204,8 +204,8 @@ class QRangeModel(QAbstractItemModel):
       'supportedDropActionsChanged',
   )
 
-  #  A C++ QRangeModel Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QRangeModel Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRangeModel'
 
@@ -530,10 +530,10 @@ class QRangeModel(QAbstractItemModel):
     """
     #  QMap<int, QVariant> QRangeModel::itemData(const QModelIndex &index)
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK11QRangeModel8itemDataERK11QModelIndex',
-        self._valueOf(index),
-    )
+    ritual = 'ritual_ZNK11QRangeModel8itemDataERK11QModelIndex'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QRangeModel8itemDataERK11QModelIndex'
+    address = self.uglySide.call(ritual, self._valueOf(index))
     from . import QVariant
     return QMap[int, QVariant]._cuteOwning(address)
 
@@ -550,7 +550,10 @@ class QRangeModel(QAbstractItemModel):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> QRangeModel::roleNames() const
-    address = self.uglySide.call('ritual_ZNK11QRangeModel9roleNamesEv')
+    ritual = 'ritual_ZNK11QRangeModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QRangeModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from . import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 
@@ -707,10 +710,10 @@ class QRangeModel(QAbstractItemModel):
       no object.
     """
     #  QMimeData *QRangeModel::mimeData(const QModelIndexList &indexes) const
-    address = self.uglySide.call(
-        'ritual_ZNK11QRangeModel8mimeDataERK5QListI11QModelIndexE',
-        self._valueOf(indexes),
-    )
+    ritual = 'ritual_ZNK11QRangeModel8mimeDataERK5QListI11QModelIndexE'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QRangeModel8mimeDataERK5QListI11QModelIndexE'
+    address = self.uglySide.call(ritual, self._valueOf(indexes))
     from . import QMimeData
     return QMimeData._cuteAt(address)
 
@@ -727,7 +730,10 @@ class QRangeModel(QAbstractItemModel):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QRangeModel::mimeTypes() const
-    address = self.uglySide.call('ritual_ZNK11QRangeModel9mimeTypesEv')
+    ritual = 'ritual_ZNK11QRangeModel9mimeTypesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QRangeModel9mimeTypesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(QModelIndex, int, QVariant, int, Qt.MatchFlags)
@@ -773,9 +779,15 @@ class QRangeModel(QAbstractItemModel):
     """
     #  QModelIndexList QRangeModel::match(const QModelIndex &start, int role,
     #      const QVariant &value, int hits, Qt::MatchFlags flags) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK11QRangeModel5matchERK11QModelIndexiRK8QVarianti6QFlagsI'
-        'N2Qt9MatchFlagEE',
+        'N2Qt9MatchFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK11QRangeModel5matchERK11QModelIndexiRK8QVarianti6Q'
+          'FlagsIN2Qt9MatchFlagEE')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(start), role, self._valueOf(value), hits, flags.value,
     )
     from . import QModelIndex
@@ -1004,10 +1016,15 @@ class QRangeModel(QAbstractItemModel):
     """
     #  bool QRangeModel::setItemData(const QModelIndex &index, const
     #      QMap<int, QVariant> &data)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN11QRangeModel11setItemDataERK11QModelIndexRK4QMapIi8QVari'
-        'antE',
-        self._valueOf(index), self._valueOf(data),
+        'antE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN11QRangeModel11setItemDataERK11QModelIndexRK4QMapIi'
+          '8QVariantE')
+    return self.uglySide.call(
+        ritual, self._valueOf(index), self._valueOf(data),
     )
 
   @overload(QHash[int, QByteArray])

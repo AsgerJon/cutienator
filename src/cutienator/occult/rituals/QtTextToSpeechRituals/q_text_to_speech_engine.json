@@ -80,6 +80,8 @@
     "ritual_take_QTextToSpeechEngine": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK19QTextToSpeechEngine12capabilitiesEv": ["int", "address"]
+    "ritual_method_list_QTextToSpeechEngine": ["address"],
+    "ritual_own_ZNK19QTextToSpeechEngine12capabilitiesEv": ["int", "address"],
+    "ritual_ZN19QTextToSpeechEngineC1EP7QObject": ["address", "address"]
   }
 }

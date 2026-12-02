@@ -154,6 +154,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QGraphicsTextItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGraphicsTextItem": ["address"],
     "ritual_own_ZNK17QGraphicsTextItem12boundingRectEv": [
       "address", "address"
     ],

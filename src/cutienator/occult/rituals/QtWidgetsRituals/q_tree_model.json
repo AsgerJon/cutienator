@@ -125,6 +125,7 @@
     "ritual_ZN10QTreeModel6d_funcEv": ["address", "address"],
     "ritual_ZNK10QTreeModel6d_funcEv": ["address", "address"],
     "ritual_take_QTreeModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTreeModel": ["address"],
     "ritual_own_ZNK10QTreeModel5indexEiiRK11QModelIndex": [
       "address", "address", "int", "int", "address"
     ],
@@ -194,6 +195,13 @@
     "ritual_get_10QTreeModel15skipPendingSort": ["bool", "address"],
     "ritual_set_10QTreeModel15skipPendingSort": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZNK10QTreeModel8itemDataERK11QModelIndex": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZNK10QTreeModel9mimeTypesEv": ["address", "address"],
+    "ritual_own_ZNK10QTreeModel8mimeDataERK5QListI11QModelIndexE": [
+      "address", "address", "address"
     ]
   }
 }

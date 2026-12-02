@@ -42,6 +42,7 @@
     "ritual_ZN7QSlider6d_funcEv": ["address", "address"],
     "ritual_ZNK7QSlider6d_funcEv": ["address", "address"],
     "ritual_take_QSlider": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSlider": ["address"],
     "ritual_own_ZNK7QSlider8sizeHintEv": ["address", "address"],
     "ritual_own_ZNK7QSlider15minimumSizeHintEv": ["address", "address"],
     "ritual_own_ZN7QSlider5eventEP6QEvent": ["bool", "address", "address"],

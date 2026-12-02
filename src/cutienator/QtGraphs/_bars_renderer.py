@@ -84,11 +84,11 @@ class BarsRenderer(QQuickItem):
   - Qt's 'PaintSnapshot BarsRenderer::paintSnapshot() const': gives a type
     Python has no way to take yet.
   - Qt's 'void BarsRenderer::afterUpdate(QList<QAbstractSeries *>
-    &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
-    class yet.
+    &cleanupSeries)': names a list of 'QAbstractSeries', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
   - Qt's 'void BarsRenderer::afterPolish(QList<QAbstractSeries *>
-    &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
-    class yet.
+    &cleanupSeries)': names a list of 'QAbstractSeries', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
 
   What has no ritual
   ------------------
@@ -788,8 +788,8 @@ class BarsRenderer(QQuickItem):
   #  The class of Qt this class stands for.
   __qt_class__ = 'BarsRenderer'
 
-  #  A C++ BarsRenderer Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ BarsRenderer Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_BarsRenderer'
 
@@ -1395,27 +1395,29 @@ class BarsRenderer(QQuickItem):
   def afterPolish(*__, **_) -> Never:
     """
     Qt's 'void BarsRenderer::afterPolish(QList<QAbstractSeries *>
-    &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
-    class yet.
+    &cleanupSeries)': names a list of 'QAbstractSeries', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
     """
     raise NotImplementedError(
         "'BarsRenderer.afterPolish' has no cute function yet. Qt's 'void "
         "BarsRenderer::afterPolish(QList<QAbstractSeries *> "
-        "&cleanupSeries)': names 'QList<QAbstractSeries *>', which has no "
-        "cute class yet.")
+        "&cleanupSeries)': names a list of 'QAbstractSeries', whose class "
+        "has no rituals of that list, so its cute class makes no kind of "
+        "list of it.")
 
   @staticmethod
   def afterUpdate(*__, **_) -> Never:
     """
     Qt's 'void BarsRenderer::afterUpdate(QList<QAbstractSeries *>
-    &cleanupSeries)': names 'QList<QAbstractSeries *>', which has no cute
-    class yet.
+    &cleanupSeries)': names a list of 'QAbstractSeries', whose class has no
+    rituals of that list, so its cute class makes no kind of list of it.
     """
     raise NotImplementedError(
         "'BarsRenderer.afterUpdate' has no cute function yet. Qt's 'void "
         "BarsRenderer::afterUpdate(QList<QAbstractSeries *> "
-        "&cleanupSeries)': names 'QList<QAbstractSeries *>', which has no "
-        "cute class yet.")
+        "&cleanupSeries)': names a list of 'QAbstractSeries', whose class "
+        "has no rituals of that list, so its cute class makes no kind of "
+        "list of it.")
 
   @staticmethod
   def handlePolish(*__, **_) -> Never:

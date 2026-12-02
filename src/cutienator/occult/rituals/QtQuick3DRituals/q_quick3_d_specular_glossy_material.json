@@ -627,6 +627,7 @@
     "ritual_take_QQuick3DSpecularGlossyMaterial": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DSpecularGlossyMaterial": ["address"],
     "ritual_own_ZN30QQuick3DSpecularGlossyMaterial17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],

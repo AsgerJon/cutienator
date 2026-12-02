@@ -90,6 +90,12 @@
       "nothing", "address"
     ],
     "ritual_get_17QAccessibleWidget1d": ["address", "address"],
-    "ritual_set_17QAccessibleWidget1d": ["nothing", "address", "address"]
+    "ritual_set_17QAccessibleWidget1d": ["nothing", "address", "address"],
+    "ritual_own_ZNK17QAccessibleWidget11actionNamesEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK17QAccessibleWidget20keyBindingsForActionERK7QString": [
+      "address", "address", "text"
+    ]
   }
 }

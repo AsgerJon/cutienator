@@ -21,16 +21,20 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import AbstractObjectHelper
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
+  from ..QtGui import QVector2D, QVector3D
   from . import ScatterSeriesRenderCache
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QVector2D = WAIT['QVector2D']
+  QVector3D = WAIT['QVector3D']
   ScatterSeriesRenderCache = WAIT['ScatterSeriesRenderCache']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -55,8 +59,9 @@ class ScatterObjectBufferHelper(AbstractObjectHelper):
   -----------
 
   Every function of Qt's ScatterObjectBufferHelper that has a ritual and that
-  Python can call so far, 2 names in all: 'updateUVs', 'setScaleY'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Python can call so far, 4 names in all: 'updateUVs', 'setScaleY',
+  'createRangeGradientUVs', 'createObjectGradientUVs'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
   ScatterObjectBufferHelper that Python can read are attributes, 1 in all:
   'm_scaleY'; see the section 'NAMESPACE'.
 
@@ -66,13 +71,6 @@ class ScatterObjectBufferHelper(AbstractObjectHelper):
   - Qt's 'ScatterObjectBufferHelper::~ScatterObjectBufferHelper()': the
     destructor: Python removes its C++ ScatterObjectBufferHelper by it, and
     has no other use for it.
-  - Qt's 'uint ScatterObjectBufferHelper::createRangeGradientUVs(
-    ScatterSeriesRenderCache *cache, QList<QVector2D> &buffered_uvs)': names
-    'QList<QVector2D>', which has no cute class yet.
-  - Qt's 'uint ScatterObjectBufferHelper::createObjectGradientUVs(
-    ScatterSeriesRenderCache *cache, QList<QVector2D> &buffered_uvs, const
-    QList<QVector3D> &indexed_vertices)': names 'QList<QVector2D>', which has
-    no cute class yet.
 
   What has no ritual
   ------------------
@@ -92,9 +90,8 @@ class ScatterObjectBufferHelper(AbstractObjectHelper):
   - A function giving a ScatterObjectBufferHelper back gives a copy the
     ritual made for Python, in a new cute ScatterObjectBufferHelper.
   - Each name of Qt's ScatterObjectBufferHelper that has no cute function
-    yet, 'createObjectGradientUVs', 'createRangeGradientUVs', 'fullLoad',
-    'update', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    yet, 'fullLoad', 'update', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,8 +106,8 @@ class ScatterObjectBufferHelper(AbstractObjectHelper):
   #  The class of Qt this class stands for.
   __qt_class__ = 'ScatterObjectBufferHelper'
 
-  #  A C++ ScatterObjectBufferHelper Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ ScatterObjectBufferHelper Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_ScatterObjectBufferHelper'
 
@@ -290,35 +287,94 @@ class ScatterObjectBufferHelper(AbstractObjectHelper):
         self._addressOf(cache),
     )
 
-  @staticmethod
-  def createObjectGradientUVs(*__, **_) -> Never:
+  @overload(ScatterSeriesRenderCache, QList[QVector2D])
+  @overload(NoneType, QList[QVector2D])
+  def createRangeGradientUVs(
+      self,
+      cache: Optional[ScatterSeriesRenderCache],
+      buffered_uvs: QList[QVector2D],
+  ) -> Tuple[int, QList[QVector2D]]:
     """
-    Qt's 'uint ScatterObjectBufferHelper::createObjectGradientUVs(
-    ScatterSeriesRenderCache *cache, QList<QVector2D> &buffered_uvs, const
-    QList<QVector3D> &indexed_vertices)': names 'QList<QVector2D>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'ScatterObjectBufferHelper.createObjectGradientUVs' has no cute "
-        "function yet. Qt's 'uint "
-        "ScatterObjectBufferHelper::createObjectGradientUVs(ScatterSeriesRen"
-        "derCache *cache, QList<QVector2D> &buffered_uvs, const "
-        "QList<QVector3D> &indexed_vertices)': names 'QList<QVector2D>', "
-        "which has no cute class yet.")
+    Calls Qt's 'uint ScatterObjectBufferHelper::createRangeGradientUVs(
+    ScatterSeriesRenderCache *cache, QList<QVector2D> &buffered_uvs)'.
 
-  @staticmethod
-  def createRangeGradientUVs(*__, **_) -> Never:
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatterobjectbufferhelper.html
+
+    Parameters
+    ----------
+
+    cache : Optional[ScatterSeriesRenderCache]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    buffered_uvs : QList[QVector2D]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[int, QList[QVector2D]]
+      What Qt gave back. Then what Qt left in 'buffered_uvs'.
     """
-    Qt's 'uint ScatterObjectBufferHelper::createRangeGradientUVs(
-    ScatterSeriesRenderCache *cache, QList<QVector2D> &buffered_uvs)': names
-    'QList<QVector2D>', which has no cute class yet.
+    #  uint ScatterObjectBufferHelper::createRangeGradientUVs(
+    #      ScatterSeriesRenderCache *cache, QList<QVector2D> &buffered_uvs)
+    given = self.uglySide.call(
+        'ritual_ZN25ScatterObjectBufferHelper22createRangeGradientUVsEP24Sc'
+        'atterSeriesRenderCacheR5QListI9QVector2DE',
+        self._addressOf(cache), self._valueOf(buffered_uvs),
+    )
+    return given, buffered_uvs
+
+  @overload(ScatterSeriesRenderCache, QList[QVector2D], QList[QVector3D])
+  @overload(NoneType, QList[QVector2D], QList[QVector3D])
+  def createObjectGradientUVs(
+      self,
+      cache: Optional[ScatterSeriesRenderCache],
+      buffered_uvs: QList[QVector2D],
+      indexed_vertices: QList[QVector3D],
+  ) -> Tuple[int, QList[QVector2D]]:
     """
-    raise NotImplementedError(
-        "'ScatterObjectBufferHelper.createRangeGradientUVs' has no cute "
-        "function yet. Qt's 'uint "
-        "ScatterObjectBufferHelper::createRangeGradientUVs(ScatterSeriesRend"
-        "erCache *cache, QList<QVector2D> &buffered_uvs)': names "
-        "'QList<QVector2D>', which has no cute class yet.")
+    Calls Qt's 'uint ScatterObjectBufferHelper::createObjectGradientUVs(
+    ScatterSeriesRenderCache *cache, QList<QVector2D> &buffered_uvs, const
+    QList<QVector3D> &indexed_vertices)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatterobjectbufferhelper.html
+
+    Parameters
+    ----------
+
+    cache : Optional[ScatterSeriesRenderCache]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    buffered_uvs : QList[QVector2D]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    indexed_vertices : QList[QVector3D]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Tuple[int, QList[QVector2D]]
+      What Qt gave back. Then what Qt left in 'buffered_uvs'.
+    """
+    #  uint ScatterObjectBufferHelper::createObjectGradientUVs(
+    #      ScatterSeriesRenderCache *cache, QList<QVector2D> &buffered_uvs,
+    #      const QList<QVector3D> &indexed_vertices)
+    given = self.uglySide.call(
+        'ritual_ZN25ScatterObjectBufferHelper23createObjectGradientUVsEP24S'
+        'catterSeriesRenderCacheR5QListI9QVector2DERKS2_I9QVector3DE',
+        self._addressOf(cache), self._valueOf(buffered_uvs),
+        self._valueOf(indexed_vertices),
+    )
+    return given, buffered_uvs
 
   @staticmethod
   def fullLoad(*__, **_) -> Never:

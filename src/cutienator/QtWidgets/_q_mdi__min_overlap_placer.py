@@ -23,7 +23,7 @@ from ..QtCore import QList
 from . import QMdi
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Tuple
 
   from ..QtCore import QPoint, QRect, QSize
 else:
@@ -50,19 +50,14 @@ class MinOverlapPlacer(QMdi.Placer):
   -----------
 
   Every function of Qt's QMdi::MinOverlapPlacer that has a ritual and that
-  Python can call so far, 5 names in all: 'place', 'accumulatedOverlap',
-  'findMinOverlapRect', 'getCandidatePlacements', 'findMaxOverlappers'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 7 names in all: 'place', 'accumulatedOverlap',
+  'findMinOverlapRect', 'getCandidatePlacements', 'findBestPlacement',
+  'findNonInsiders', 'findMaxOverlappers'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QPoint QMdi::MinOverlapPlacer::findBestPlacement(const QRect
-    &domain, const QList<QRect> &rects, QList<QRect> &source)': names
-    'QList<QRect>', which has no cute class yet.
-  - Qt's 'QList<QRect> QMdi::MinOverlapPlacer::findNonInsiders(const QRect
-    &domain, QList<QRect> &source)': names 'QList<QRect>', which has no cute
-    class yet.
   - Qt's 'QMdi::MinOverlapPlacer::~MinOverlapPlacer()': the destructor:
     Python removes its C++ QMdi::MinOverlapPlacer by it, and has no other use
     for it.
@@ -79,9 +74,6 @@ class MinOverlapPlacer(QMdi.Placer):
     is as in C++.
   - A function giving a QMdi::MinOverlapPlacer back gives a copy the ritual
     made for Python, in a new cute QMdi::MinOverlapPlacer.
-  - Each name of Qt's QMdi::MinOverlapPlacer that has no cute function yet,
-    'findBestPlacement', 'findNonInsiders', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,6 +195,95 @@ class MinOverlapPlacer(QMdi.Placer):
     return QList[QRect]._cuteOwning(address)
 
   @staticmethod
+  @overload(QRect, QList[QRect], QList[QRect])
+  def findBestPlacement(
+      domain: QRect,
+      rects: QList[QRect],
+      source: QList[QRect],
+  ) -> Tuple[QPoint, QList[QRect]]:
+    """
+    Calls Qt's 'QPoint QMdi::MinOverlapPlacer::findBestPlacement(const QRect
+    &domain, const QList<QRect> &rects, QList<QRect> &source)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmdi-minoverlapplacer.html#findBestPlacement
+
+    Parameters
+    ----------
+
+    domain : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    rects : QList[QRect]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    source : QList[QRect]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[QPoint, QList[QRect]]
+      A new cute QPoint around the copy Qt gave back. Python owns it. Then
+      what Qt left in 'source'.
+    """
+    #  QPoint QMdi::MinOverlapPlacer::findBestPlacement(const QRect &domain,
+    #      const QList<QRect> &rects, QList<QRect> &source)
+    address = Rituals.call(
+        'ritual_ZN4QMdi16MinOverlapPlacer17findBestPlacementERK5QRectRK5QLi'
+        'stIS1_ERS5_',
+        CuteMixin._valueOf(domain), CuteMixin._valueOf(rects),
+        CuteMixin._valueOf(source),
+    )
+    from ..QtCore import QPoint
+    given = QPoint._cuteOwning(address)
+    return given, source
+
+  @staticmethod
+  @overload(QRect, QList[QRect])
+  def findNonInsiders(
+      domain: QRect,
+      source: QList[QRect],
+  ) -> Tuple[QList[QRect], QList[QRect]]:
+    """
+    Calls Qt's 'QList<QRect> QMdi::MinOverlapPlacer::findNonInsiders(const
+    QRect &domain, QList<QRect> &source)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmdi-minoverlapplacer.html#findNonInsiders
+
+    Parameters
+    ----------
+
+    domain : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    source : QList[QRect]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[QList[QRect], QList[QRect]]
+      A new cute list around the copy Qt gave back. Python owns it. Then what
+      Qt left in 'source'.
+    """
+    #  QList<QRect> QMdi::MinOverlapPlacer::findNonInsiders(const QRect
+    #      &domain, QList<QRect> &source)
+    address = Rituals.call(
+        'ritual_ZN4QMdi16MinOverlapPlacer15findNonInsidersERK5QRectR5QListI'
+        'S1_E',
+        CuteMixin._valueOf(domain), CuteMixin._valueOf(source),
+    )
+    from ..QtCore import QRect
+    given = QList[QRect]._cuteOwning(address)
+    return given, source
+
+  @staticmethod
   @overload(QRect, QList[QRect])
   def findMaxOverlappers(
       domain: QRect,
@@ -297,9 +378,15 @@ class MinOverlapPlacer(QMdi.Placer):
     """
     #  QPoint QMdi::MinOverlapPlacer::place(const QSize &size, const
     #      QList<QRect> &rects, const QRect &domain) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK4QMdi16MinOverlapPlacer5placeERK5QSizeRK5QListI5QRectERK'
-        'S5_',
+        'S5_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK4QMdi16MinOverlapPlacer5placeERK5QSizeRK5QListI5QR'
+          'ectERKS5_')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(size), self._valueOf(rects), self._valueOf(domain),
     )
     from ..QtCore import QPoint
@@ -390,29 +477,3 @@ class MinOverlapPlacer(QMdi.Placer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def findBestPlacement(*__, **_) -> Never:
-    """
-    Qt's 'QPoint QMdi::MinOverlapPlacer::findBestPlacement(const QRect
-    &domain, const QList<QRect> &rects, QList<QRect> &source)': names
-    'QList<QRect>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMdi.MinOverlapPlacer.findBestPlacement' has no cute function "
-        "yet. Qt's 'QPoint QMdi::MinOverlapPlacer::findBestPlacement(const "
-        "QRect &domain, const QList<QRect> &rects, QList<QRect> &source)': "
-        "names 'QList<QRect>', which has no cute class yet.")
-
-  @staticmethod
-  def findNonInsiders(*__, **_) -> Never:
-    """
-    Qt's 'QList<QRect> QMdi::MinOverlapPlacer::findNonInsiders(const QRect
-    &domain, QList<QRect> &source)': names 'QList<QRect>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QMdi.MinOverlapPlacer.findNonInsiders' has no cute function yet. "
-        "Qt's 'QList<QRect> QMdi::MinOverlapPlacer::findNonInsiders(const "
-        "QRect &domain, QList<QRect> &source)': names 'QList<QRect>', which "
-        "has no cute class yet.")

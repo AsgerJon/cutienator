@@ -48,6 +48,7 @@
       "bool", "address", "address", "address"
     ],
     "ritual_take_QModbusClient": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QModbusClient": ["address"],
     "ritual_own_ZN13QModbusClient15processResponseERK15QModbusResponseP15QModbusDataUnit": [
       "bool", "address", "address", "address"
     ],

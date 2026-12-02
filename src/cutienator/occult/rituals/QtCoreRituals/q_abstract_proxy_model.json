@@ -114,6 +114,7 @@
     "ritual_take_QAbstractProxyModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstractProxyModel": ["address"],
     "ritual_own_ZN19QAbstractProxyModel14setSourceModelEP18QAbstractItemModel": [
       "nothing", "address", "address"
     ],
@@ -178,6 +179,17 @@
     ],
     "ritual_drop_QAbstractProxyModel__QBindable_QAbstractItemModel": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_own_ZNK19QAbstractProxyModel8itemDataERK11QModelIndex": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZN19QAbstractProxyModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_own_ZNK19QAbstractProxyModel8mimeDataERK5QListI11QModelIndexE": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZNK19QAbstractProxyModel9mimeTypesEv": ["address", "address"],
+    "ritual_own_ZNK19QAbstractProxyModel9roleNamesEv": ["address", "address"]
   }
 }

@@ -50,6 +50,7 @@
       "nothing", "address", "int"
     ],
     "ritual_take_LineChartItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_LineChartItem": ["address"],
     "ritual_own_ZNK13LineChartItem12boundingRectEv": ["address", "address"],
     "ritual_own_ZN13LineChartItem5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget": [
       "nothing", "address", "address", "address", "address"

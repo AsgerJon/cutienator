@@ -48,6 +48,7 @@
     "ritual_take_QScxmlCppDataModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QScxmlCppDataModel": ["address"],
     "ritual_own_ZNK18QScxmlCppDataModel13scxmlPropertyERK7QString": [
       "address", "address", "text"
     ],
@@ -56,6 +57,9 @@
     ],
     "ritual_own_ZN18QScxmlCppDataModel16setScxmlPropertyERK7QStringRK8QVariantS2_": [
       "bool", "address", "text", "address", "text"
+    ],
+    "ritual_own_ZN18QScxmlCppDataModel5setupERK4QMapI7QString8QVariantE": [
+      "bool", "address", "address"
     ]
   }
 }

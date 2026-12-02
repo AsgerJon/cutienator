@@ -41,6 +41,7 @@
     ],
     "ritual_take_Qt3DAnimation_QAnimationClip": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DAnimation_QAnimationClip": ["address"]
   }
 }

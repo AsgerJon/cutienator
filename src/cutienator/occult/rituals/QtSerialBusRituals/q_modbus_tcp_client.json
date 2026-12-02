@@ -25,6 +25,7 @@
     "ritual_ZN16QModbusTcpClient4openEv": ["bool", "address"],
     "ritual_ZN16QModbusTcpClient5closeEv": ["nothing", "address"],
     "ritual_take_QModbusTcpClient": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QModbusTcpClient": ["address"],
     "ritual_own_ZN16QModbusTcpClient4openEv": ["bool", "address"],
     "ritual_own_ZN16QModbusTcpClient5closeEv": ["nothing", "address"]
   }

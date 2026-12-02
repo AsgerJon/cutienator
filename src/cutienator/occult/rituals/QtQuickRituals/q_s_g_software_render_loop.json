@@ -57,6 +57,7 @@
     "ritual_take_QSGSoftwareRenderLoop": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGSoftwareRenderLoop": ["address"],
     "ritual_own_ZN21QSGSoftwareRenderLoop4showEP12QQuickWindow": [
       "nothing", "address", "address"
     ],

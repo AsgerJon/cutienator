@@ -23,6 +23,7 @@
       "address", "address", "address"
     ],
     "ritual_ZN7QCtfLib8shutdownEPb": ["nothing", "address", "address"],
-    "ritual_take_QCtfLib": ["bool", "address", "chars", "address"]
+    "ritual_take_QCtfLib": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCtfLib": ["address"]
   }
 }

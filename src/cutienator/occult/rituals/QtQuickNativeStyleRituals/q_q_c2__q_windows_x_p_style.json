@@ -52,6 +52,7 @@
     "ritual_take_QQC2_QWindowsXPStyle": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQC2_QWindowsXPStyle": ["address"],
     "ritual_own_ZNK4QQC215QWindowsXPStyle13drawPrimitiveENS_6QStyle16PrimitiveElementEPKNS_12QStyleOptionEP8QPainter": [
       "nothing", "address", "int", "address", "address"
     ],

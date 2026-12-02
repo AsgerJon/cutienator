@@ -81,8 +81,8 @@ class QDesignerPropertyEditor(QDesignerPropertyEditorInterface):
   ------------------
 
   3 of the 18 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -284,16 +284,16 @@ class QDesignerPropertyEditor(QDesignerPropertyEditorInterface):
     Qt's
     'qdesigner_internal::QDesignerPropertyEditor::QDesignerPropertyEditor(
     QWidget *parent, Qt::WindowFlags flags)': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    cannot make one, and the Cute++ class does not fill in every function it
+    leaves open.
     """
     raise NotImplementedError(
         "'qdesigner_internal.QDesignerPropertyEditor.__init__' has no cute "
         "function yet. Qt's "
         "'qdesigner_internal::QDesignerPropertyEditor::QDesignerPropertyEdit"
         "or(QWidget *parent, Qt::WindowFlags flags)': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+        "abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

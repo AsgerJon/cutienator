@@ -71,8 +71,8 @@ class QPlatformMenuItem(QObject):
   ------------------
 
   3 of the 25 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -660,13 +660,13 @@ class QPlatformMenuItem(QObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QPlatformMenuItem::QPlatformMenuItem()': the class is abstract, so
-    C++ cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    C++ cannot make one, and the Cute++ class does not fill in every function
+    it leaves open.
     """
     raise NotImplementedError(
         "'QPlatformMenuItem.__init__' has no cute function yet. Qt's "
         "'QPlatformMenuItem::QPlatformMenuItem()': the class is abstract, "
-        "so C++ cannot make one, and the C++ class of ours does not fill in "
+        "so C++ cannot make one, and the Cute++ class does not fill in "
         "every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

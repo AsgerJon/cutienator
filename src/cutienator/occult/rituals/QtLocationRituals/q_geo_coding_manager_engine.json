@@ -55,6 +55,7 @@
     "ritual_take_QGeoCodingManagerEngine": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGeoCodingManagerEngine": ["address"],
     "ritual_own_ZN23QGeoCodingManagerEngine7geocodeERK11QGeoAddressRK9QGeoShape": [
       "address", "address", "address", "address"
     ],

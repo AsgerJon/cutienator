@@ -72,6 +72,7 @@
     "ritual_take_DeclarativeOpenGLRenderNode": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_DeclarativeOpenGLRenderNode": ["address"],
     "ritual_own_ZNK27DeclarativeOpenGLRenderNode11textureSizeEv": [
       "address", "address"
     ],
@@ -240,6 +241,9 @@
       "nothing", "address", "bool", "address"
     ],
     "ritual_own_ZN27DeclarativeOpenGLRenderNode23takeMouseEventResponsesER5QListI18MouseEventResponseE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN27DeclarativeOpenGLRenderNode14addMouseEventsERK5QListIP11QMouseEventE": [
       "nothing", "address", "address"
     ]
   }

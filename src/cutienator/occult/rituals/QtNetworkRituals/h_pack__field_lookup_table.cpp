@@ -490,6 +490,124 @@ inline quint32 FieldLookupTable::keyToIndex(const SearchEntry &key) const
     return quint32(offset + chunkIndex * ChunkSize - begin + 1 + staticPart().size());
 }
 }  // namespace HPack
+
+//  from src/network/access/http2/hpacktable.cpp, line 20, as _ZN5HPack10entry_sizeE14QByteArrayViewS0_
+namespace HPack {
+inline HeaderSize entry_size(QByteArrayView name, QByteArrayView value)
+{
+    // 32 comes from HPACK:
+    // "4.1 Calculating Table Size
+    // Note: The additional 32 octets account for an estimated overhead associated
+    // with an entry. For example, an entry structure using two 64-bit pointers
+    // to reference the name and the value of the entry and two 64-bit integers
+    // for counting the number of references to the name and value would have
+    // 32 octets of overhead."
+
+    size_t sum;
+    if (qAddOverflow(size_t(name.size()), size_t(value.size()), &sum))
+        return HeaderSize();
+    if (sum > (std::numeric_limits<unsigned>::max() - 32))
+        return HeaderSize();
+    return HeaderSize(true, quint32(sum + 32));
+}
+}  // namespace HPack
+
+//  from src/network/access/http2/hpacktable.cpp, line 121, as _ZN5HPack16FieldLookupTable12prependFieldERK10QByteArrayS3_
+namespace HPack {
+inline bool FieldLookupTable::prependField(const QByteArray &name, const QByteArray &value)
+{
+    const auto entrySize = entry_size(name, value);
+    if (!entrySize.first)
+        return false;
+
+    if (entrySize.second > tableCapacity) {
+        clearDynamicTable();
+        return true;
+    }
+
+    while (nDynamic && tableCapacity - dataSize < entrySize.second)
+        evictEntry();
+
+    if (!begin) {
+        // Either no more space or empty table ...
+        chunks.push_front(ChunkPtr(new Chunk(ChunkSize)));
+        end += ChunkSize;
+        begin = ChunkSize;
+    }
+
+    --begin;
+
+    dataSize += entrySize.second;
+    ++nDynamic;
+
+    auto &newField = front();
+    newField.name = name;
+    newField.value = value;
+
+    if (useIndex) {
+        const auto result = searchIndex.insert(frontKey());
+        Q_UNUSED(result);
+        Q_ASSERT(result.second);
+    }
+
+    return true;
+}
+}  // namespace HPack
+
+//  from src/network/access/http2/hpacktable.cpp, line 160, as _ZN5HPack16FieldLookupTable10evictEntryEv
+namespace HPack {
+inline void FieldLookupTable::evictEntry()
+{
+    if (!nDynamic)
+        return;
+
+    Q_ASSERT(end != begin);
+
+    if (useIndex) {
+        const auto res = searchIndex.erase(backKey());
+        Q_UNUSED(res);
+        Q_ASSERT(res == 1);
+    }
+
+    const HeaderField &field = back();
+    const auto entrySize = entry_size(field);
+    Q_ASSERT(entrySize.first);
+    Q_ASSERT(dataSize >= entrySize.second);
+    dataSize -= entrySize.second;
+
+    --nDynamic;
+    --end;
+
+    if (end == begin) {
+        Q_ASSERT(chunks.size() == 1);
+        end = ChunkSize;
+        begin = end;
+    } else if (!(end % ChunkSize)) {
+        chunks.pop_back();
+    }
+}
+}  // namespace HPack
+
+//  from src/network/access/http2/hpacktable.cpp, line 395, as _ZN5HPack16FieldLookupTable22updateDynamicTableSizeEj
+namespace HPack {
+inline bool FieldLookupTable::updateDynamicTableSize(quint32 size)
+{
+    if (!size) {
+        clearDynamicTable();
+        tableCapacity = 0;
+        return true;
+    }
+
+    if (size > maxTableSize)
+        return false;
+
+    tableCapacity = size;
+    while (nDynamic && dataSize > tableCapacity)
+        evictEntry();
+
+    return true;
+}
+}  // namespace HPack
 //  -----------------------------------------------------------------------
 
 //  HPack::FieldLookupTable::FieldLookupTable(quint32 maxTableSize, bool

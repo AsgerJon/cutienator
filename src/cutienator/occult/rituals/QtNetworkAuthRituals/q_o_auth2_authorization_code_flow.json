@@ -75,6 +75,7 @@
     "ritual_take_QOAuth2AuthorizationCodeFlow": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QOAuth2AuthorizationCodeFlow": ["address"],
     "ritual_own_ZN28QOAuth2AuthorizationCodeFlow5grantEv": [
       "nothing", "address"
     ],

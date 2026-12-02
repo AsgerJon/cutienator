@@ -45,6 +45,7 @@
     "ritual_ZN15QPointingDeviceC1ER22QPointingDevicePrivateP7QObject": [
       "address", "address", "address"
     ],
-    "ritual_take_QPointingDevice": ["bool", "address", "chars", "address"]
+    "ritual_take_QPointingDevice": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPointingDevice": ["address"]
   }
 }

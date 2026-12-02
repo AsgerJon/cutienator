@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash
+from ..QtCore import QHash, QSet
 from . import QSGShaderEffectNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,8 +55,8 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
   can call so far, 4 names in all: 'reset', 'feedConstants', 'feedSamplers',
   'linkTextureSubRects'. It can be made from Python, in 2 ways; see
   '__init__'. The data members of Qt's QSGRhiShaderLinker that Python can
-  read are attributes, 4 in all: 'm_error', 'm_vs', 'm_fs', 'm_samplers'; see
-  the section 'NAMESPACE'.
+  read are attributes, 5 in all: 'm_error', 'm_vs', 'm_fs', 'm_samplers',
+  'm_subRectBindings'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -407,6 +407,7 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
   m_vs = Field()
   m_fs = Field()
   m_samplers = Field()
+  m_subRectBindings = Field()
 
   #  Virtual Variables
 
@@ -463,6 +464,20 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QVariant
     return QHash[int, QVariant]._cuteInside(address, self)
+
+  @m_subRectBindings.GET
+  def _getM_subRectBindings(self) -> QSet[int]:
+    """
+    Reads Qt's data member 'QSet<int> QSGRhiShaderLinker::m_subRectBindings'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGRhiShaderLinker. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSet<int> QSGRhiShaderLinker::m_subRectBindings
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiShaderLinker17m_subRectBindings',
+    )
+    return QSet[int]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -523,6 +538,23 @@ class QSGRhiShaderLinker(CuteMixin, metaclass=MetaCute):
     #      QSGRhiShaderLinker::m_samplers
     self.uglySide.call(
         'ritual_set_18QSGRhiShaderLinker10m_samplers', self._valueOf(value),
+    )
+
+  @m_subRectBindings.SET
+  def _setM_subRectBindings(self, value: QSet[int]) -> None:
+    """
+    Writes Qt's data member 'QSet<int>
+    QSGRhiShaderLinker::m_subRectBindings'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[int](value)
+    if not isinstance(value, QSet[int]):
+      raise TypeException('m_subRectBindings', value, QSet[int])
+    #  writes the data member QSet<int> QSGRhiShaderLinker::m_subRectBindings
+    self.uglySide.call(
+        'ritual_set_18QSGRhiShaderLinker17m_subRectBindings',
+        self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

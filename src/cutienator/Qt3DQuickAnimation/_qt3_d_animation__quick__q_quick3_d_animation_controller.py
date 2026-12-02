@@ -150,8 +150,8 @@ class QQuick3DAnimationController(QObject):
   __qt_class__ = 'Qt3DAnimation::Quick::QQuick3DAnimationController'
 
   #  A C++ Qt3DAnimation::Quick::QQuick3DAnimationController Python makes is
-  #  of a C++ class of ours, in which Python can take functions over. This
-  #  ritual hands one over; see 'CuteMixin._takeOver'.
+  #  of a Cute++ class, in which Python can take functions over. This ritual
+  #  hands one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DAnimation_Quick_QQuick3DAnimationController'
 
   #  Fallback Variables

@@ -42,6 +42,7 @@
     "ritual_ZN18QFileSystemWatcher16directoryChangedERK7QStringNS_14QPrivateSignalE": [
       "nothing", "address", "text"
     ],
-    "ritual_take_QFileSystemWatcher": ["bool", "address", "chars", "address"]
+    "ritual_take_QFileSystemWatcher": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QFileSystemWatcher": ["address"]
   }
 }

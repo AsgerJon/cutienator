@@ -168,9 +168,9 @@ class QQuick3DParticleAbstractShape(QObject, QQmlParserStatus):
           'ritual_cast_QQuick3DParticleAbstractShape_QQmlParserStatus',
   }
 
-  #  A C++ QQuick3DParticleAbstractShape Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QQuick3DParticleAbstractShape Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuick3DParticleAbstractShape'
 
   #  The functions Qt calls itself that QQuick3DParticleAbstractShape is the

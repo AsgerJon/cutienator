@@ -14,25 +14,28 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import Qt, QList
 from ..QtWidgets import QGraphicsLayout, QGraphicsLayoutItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMargins, QRectF, QSizeF
-  from . import ChartAxisElement, ChartBackground, ChartTitle, QLegend
+  from . import ChartAxisElement, ChartBackground, ChartPresenter, ChartTitle
+  from . import QLegend
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   ChartAxisElement = WAIT['ChartAxisElement']
   ChartBackground = WAIT['ChartBackground']
+  ChartPresenter = WAIT['ChartPresenter']
   ChartTitle = WAIT['ChartTitle']
   QLegend = WAIT['QLegend']
   QMargins = WAIT['QMargins']
@@ -62,23 +65,16 @@ class AbstractChartLayout(QGraphicsLayout):
   'calculateTitleGeometry', 'calculateTitleMinimum',
   'calculateLegendGeometry', 'calculateLegendMinimum',
   'calculateAxisGeometry', 'calculateAxisMinimum', 'sizeHint', 'count',
-  'itemAt', 'removeAt'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  AbstractChartLayout that Python can read are attributes, 3 in all:
-  'm_presenter', 'm_margins', 'm_minAxisRect'; see the section 'NAMESPACE'.
+  'itemAt', 'removeAt'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's AbstractChartLayout that Python can read are
+  attributes, 3 in all: 'm_presenter', 'm_margins', 'm_minAxisRect'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'AbstractChartLayout::~AbstractChartLayout()': the destructor:
     Python never removes a C++ AbstractChartLayout.
-
-  What has no ritual
-  ------------------
-
-  1 of the 19 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -91,9 +87,6 @@ class AbstractChartLayout(QGraphicsLayout):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ AbstractChartLayout.
-  - Each name of Qt's AbstractChartLayout that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,25 +101,16 @@ class AbstractChartLayout(QGraphicsLayout):
   #  The class of Qt this class stands for.
   __qt_class__ = 'AbstractChartLayout'
 
-  #  A C++ AbstractChartLayout Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  What C++ makes a AbstractChartLayout of, unasked, where a
+  #  AbstractChartLayout is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  AbstractChartLayout is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('ChartPresenter',)
+
+  #  A C++ AbstractChartLayout Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_AbstractChartLayout'
-
-  #  The functions Qt calls itself that AbstractChartLayout is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'calculateAxisGeometry': (
-          'QRectF AbstractChartLayout::calculateAxisGeometry(const QRectF '
-          '&, const QList<ChartAxisElement *> &, bool) const',
-      ),
-      'calculateAxisMinimum': (
-          'QRectF AbstractChartLayout::calculateAxisMinimum(const QRectF '
-          '&, const QList<ChartAxisElement *> &) const',
-      ),
-  }
 
   #  The functions Qt calls itself that AbstractChartLayout is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -212,6 +196,25 @@ class AbstractChartLayout(QGraphicsLayout):
            (
                ('address', 'value', 'QtCore:QRectF'),
                ('address', 'address', 'QtCharts:QLegend'),
+           )),
+      ),
+      'calculateAxisGeometry': (
+          ('_ZNK19AbstractChartLayout21calculateAxisGeometryERK6QRectFRK5QL'
+           'istIP16ChartAxisElementEb',
+           ('address', 'value', 'QtCore:QRectF'),
+           (
+               ('address', 'value', 'QtCore:QRectF'),
+               ('address', 'list', 'QList|QtCharts:ChartAxisElement'),
+               ('bool', 'number', ''),
+           )),
+      ),
+      'calculateAxisMinimum': (
+          ('_ZNK19AbstractChartLayout20calculateAxisMinimumERK6QRectFRK5QLi'
+           'stIP16ChartAxisElementE',
+           ('address', 'value', 'QtCore:QRectF'),
+           (
+               ('address', 'value', 'QtCore:QRectF'),
+               ('address', 'list', 'QList|QtCharts:ChartAxisElement'),
            )),
       ),
   }
@@ -652,18 +655,20 @@ class AbstractChartLayout(QGraphicsLayout):
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
 
-  @overload(QRectF, QList[ChartAxisElement])
   @overload(QRectF, QList[ChartAxisElement], bool)
+  @abstract
   def calculateAxisGeometry(
       self,
       geometry: QRectF,
       axes: QList[ChartAxisElement],
-      update: bool = True,
+      update: bool,
   ) -> QRectF:
     """
-    Calls Qt's 'QRectF AbstractChartLayout::calculateAxisGeometry(const
-    QRectF &geometry, const QList<ChartAxisElement *> &axes, bool update)
-    const'.
+    Qt's 'QRectF AbstractChartLayout::calculateAxisGeometry(const QRectF
+    &geometry, const QList<ChartAxisElement *> &axes, bool update) const', an
+    abstract method: a class built on AbstractChartLayout writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstractchartlayout.html#calculateAxisGeometry
@@ -681,7 +686,7 @@ class AbstractChartLayout(QGraphicsLayout):
       an element does not fit.
 
     update : bool
-      Passed on as it is. May be left out, as in Qt: it is then True.
+      Passed on as it is.
 
     Returns
     -------
@@ -689,26 +694,20 @@ class AbstractChartLayout(QGraphicsLayout):
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
-    #  QRectF AbstractChartLayout::calculateAxisGeometry(const QRectF
-    #      &geometry, const QList<ChartAxisElement *> &axes, bool update)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK19AbstractChartLayout21calculateAxisGeometryERK6QRectFRK'
-        '5QListIP16ChartAxisElementEb',
-        self._valueOf(geometry), self._valueOf(axes), update,
-    )
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
 
   @overload(QRectF, QList[ChartAxisElement])
+  @abstract
   def calculateAxisMinimum(
       self,
       minimum: QRectF,
       axes: QList[ChartAxisElement],
   ) -> QRectF:
     """
-    Calls Qt's 'QRectF AbstractChartLayout::calculateAxisMinimum(const QRectF
-    &minimum, const QList<ChartAxisElement *> &axes) const'.
+    Qt's 'QRectF AbstractChartLayout::calculateAxisMinimum(const QRectF
+    &minimum, const QList<ChartAxisElement *> &axes) const', an abstract
+    method: a class built on AbstractChartLayout writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstractchartlayout.html#calculateAxisMinimum
@@ -731,15 +730,6 @@ class AbstractChartLayout(QGraphicsLayout):
     QRectF
       A new cute QRectF around the copy Qt gave back. Python owns it.
     """
-    #  QRectF AbstractChartLayout::calculateAxisMinimum(const QRectF
-    #      &minimum, const QList<ChartAxisElement *> &axes) const
-    address = self.uglySide.call(
-        'ritual_ZNK19AbstractChartLayout20calculateAxisMinimumERK6QRectFRK5'
-        'QListIP16ChartAxisElementE',
-        self._valueOf(minimum), self._valueOf(axes),
-    )
-    from ..QtCore import QRectF
-    return QRectF._cuteOwning(address)
 
   @overload(Qt.SizeHint)
   @overload(Qt.SizeHint, QSizeF)
@@ -933,19 +923,29 @@ class AbstractChartLayout(QGraphicsLayout):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(ChartPresenter)
+  @overload(NoneType)
+  def __init__(self, presenter: Optional[ChartPresenter]) -> None:
     """
-    Qt's 'AbstractChartLayout::AbstractChartLayout(ChartPresenter
-    *presenter)': the class is abstract, so C++ cannot make one, and the C++
-    class of ours does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'AbstractChartLayout::AbstractChartLayout(ChartPresenter *presenter)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/abstractchartlayout.html#AbstractChartLayout
+
+    Parameters
+    ----------
+
+    presenter : Optional[ChartPresenter]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'AbstractChartLayout.__init__' has no cute function yet. Qt's "
-        "'AbstractChartLayout::AbstractChartLayout(ChartPresenter "
-        "*presenter)': the class is abstract, so C++ cannot make one, and "
-        "the C++ class of ours does not fill in every function it leaves "
-        "open.")
+    #  AbstractChartLayout::AbstractChartLayout(ChartPresenter *presenter)
+    self._noteCreation(AbstractChartLayout, lambda: Rituals.call(
+        'ritual_ZN19AbstractChartLayoutC1EP14ChartPresenter',
+        self._addressOf(presenter),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

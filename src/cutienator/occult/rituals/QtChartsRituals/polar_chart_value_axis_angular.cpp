@@ -23,521 +23,559 @@
 //  A PolarChartValueAxisAngular that Python can take functions over in. Every PolarChartValueAxisAngular
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
+typedef const QList<qreal> * (*CutePolarChartValueAxisAngularCall0)(const void *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall1)(const void *, const QList<qreal> *, int *);
 #if QT_CONFIG(graphicsview)
-typedef const QSizeF * (*CutePolarChartValueAxisAngularCall0)(const void *, int, const QSizeF *, int *);
+typedef const QSizeF * (*CutePolarChartValueAxisAngularCall2)(const void *, int, const QSizeF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall1)(const void *, int *);
-#endif  // QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall2)(const void *, int, int *);
 typedef void (*CutePolarChartValueAxisAngularCall3)(const void *, int *);
-typedef qreal (*CutePolarChartValueAxisAngularCall4)(const void *, const QSizeF *, int *);
-typedef void (*CutePolarChartValueAxisAngularCall5)(const void *, const QPen *, int *);
-typedef void (*CutePolarChartValueAxisAngularCall6)(const void *, const QPen *, int *);
+#endif  // QT_CONFIG(graphicsview)
+typedef void (*CutePolarChartValueAxisAngularCall4)(const void *, int, int *);
+typedef void (*CutePolarChartValueAxisAngularCall5)(const void *, int *);
+typedef qreal (*CutePolarChartValueAxisAngularCall6)(const void *, const QSizeF *, int *);
 typedef void (*CutePolarChartValueAxisAngularCall7)(const void *, const QPen *, int *);
 typedef void (*CutePolarChartValueAxisAngularCall8)(const void *, const QPen *, int *);
-typedef void (*CutePolarChartValueAxisAngularCall9)(const void *, const QColor *, int *);
-typedef void (*CutePolarChartValueAxisAngularCall10)(const void *, const QColor *, int *);
-typedef void (*CutePolarChartValueAxisAngularCall11)(const void *, const QRectF *, const QRectF *, int *);
-typedef const QRectF * (*CutePolarChartValueAxisAngularCall12)(const void *, int *);
-typedef bool (*CutePolarChartValueAxisAngularCall13)(const void *, int *);
-typedef void (*CutePolarChartValueAxisAngularCall14)(const void *, const QBrush *, int *);
-typedef void (*CutePolarChartValueAxisAngularCall15)(const void *, const QPen *, int *);
-typedef void * (*CutePolarChartValueAxisAngularCall16)(const void *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall9)(const void *, const QPen *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall10)(const void *, const QPen *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall11)(const void *, const QColor *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall12)(const void *, const QColor *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall13)(const void *, const QRectF *, const QRectF *, int *);
+typedef const QRectF * (*CutePolarChartValueAxisAngularCall14)(const void *, int *);
+typedef bool (*CutePolarChartValueAxisAngularCall15)(const void *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall16)(const void *, const QList<qreal> *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall17)(const void *, const QBrush *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall18)(const void *, const QPen *, int *);
+typedef void * (*CutePolarChartValueAxisAngularCall19)(const void *, int *);
 #if QT_CONFIG(graphicsview)
-typedef const QRectF * (*CutePolarChartValueAxisAngularCall17)(const void *, int *);
+typedef const QRectF * (*CutePolarChartValueAxisAngularCall20)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall18)(const void *, QPainter *, const QStyleOptionGraphicsItem *, QWidget *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall21)(const void *, QPainter *, const QStyleOptionGraphicsItem *, QWidget *, int *);
 #endif  // QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall19)(const void *, ChartPresenter *, int *);
-typedef void (*CutePolarChartValueAxisAngularCall20)(const void *, ChartThemeManager *, int *);
-typedef void (*CutePolarChartValueAxisAngularCall21)(const void *, ChartDataSet *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall22)(const void *, ChartPresenter *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall23)(const void *, ChartThemeManager *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall24)(const void *, ChartDataSet *, int *);
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartValueAxisAngularCall22)(const void *, QEvent *, int *);
+typedef bool (*CutePolarChartValueAxisAngularCall25)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CutePolarChartValueAxisAngularCall23)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CutePolarChartValueAxisAngularCall26)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CutePolarChartValueAxisAngularCall24)(const void *, QTimerEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall27)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CutePolarChartValueAxisAngularCall25)(const void *, QChildEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall28)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CutePolarChartValueAxisAngularCall26)(const void *, QEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall29)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CutePolarChartValueAxisAngularCall27)(const void *, const QMetaMethod *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall30)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CutePolarChartValueAxisAngularCall28)(const void *, const QMetaMethod *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall31)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall29)(const void *, const QRectF *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall32)(const void *, const QRectF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartValueAxisAngularCall30)(const void *, int *);
+typedef bool (*CutePolarChartValueAxisAngularCall33)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall31)(const void *, int, int *);
+typedef void (*CutePolarChartValueAxisAngularCall34)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QPainterPath * (*CutePolarChartValueAxisAngularCall32)(const void *, int *);
+typedef const QPainterPath * (*CutePolarChartValueAxisAngularCall35)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartValueAxisAngularCall33)(const void *, const QPointF *, int *);
+typedef bool (*CutePolarChartValueAxisAngularCall36)(const void *, const QPointF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartValueAxisAngularCall34)(const void *, const QGraphicsItem *, int, int *);
+typedef bool (*CutePolarChartValueAxisAngularCall37)(const void *, const QGraphicsItem *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartValueAxisAngularCall35)(const void *, const QPainterPath *, int, int *);
+typedef bool (*CutePolarChartValueAxisAngularCall38)(const void *, const QPainterPath *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartValueAxisAngularCall36)(const void *, const QGraphicsItem *, int *);
+typedef bool (*CutePolarChartValueAxisAngularCall39)(const void *, const QGraphicsItem *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QPainterPath * (*CutePolarChartValueAxisAngularCall37)(const void *, int *);
+typedef const QPainterPath * (*CutePolarChartValueAxisAngularCall40)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef int (*CutePolarChartValueAxisAngularCall38)(const void *, int *);
+typedef int (*CutePolarChartValueAxisAngularCall41)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartValueAxisAngularCall39)(const void *, QGraphicsItem *, QEvent *, int *);
+typedef bool (*CutePolarChartValueAxisAngularCall42)(const void *, QGraphicsItem *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartValueAxisAngularCall40)(const void *, QEvent *, int *);
+typedef bool (*CutePolarChartValueAxisAngularCall43)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall41)(const void *, QGraphicsSceneContextMenuEvent *, int *);
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall42)(const void *, QGraphicsSceneDragDropEvent *, int *);
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall43)(const void *, QGraphicsSceneDragDropEvent *, int *);
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall44)(const void *, QGraphicsSceneDragDropEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall44)(const void *, QGraphicsSceneContextMenuEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CutePolarChartValueAxisAngularCall45)(const void *, QGraphicsSceneDragDropEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall46)(const void *, QFocusEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall46)(const void *, QGraphicsSceneDragDropEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall47)(const void *, QFocusEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall47)(const void *, QGraphicsSceneDragDropEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall48)(const void *, QGraphicsSceneHoverEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall48)(const void *, QGraphicsSceneDragDropEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall49)(const void *, QGraphicsSceneHoverEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall49)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall50)(const void *, QGraphicsSceneHoverEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall50)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall51)(const void *, QKeyEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall51)(const void *, QGraphicsSceneHoverEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall52)(const void *, QKeyEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall52)(const void *, QGraphicsSceneHoverEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall53)(const void *, QGraphicsSceneMouseEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall53)(const void *, QGraphicsSceneHoverEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall54)(const void *, QGraphicsSceneMouseEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall54)(const void *, QKeyEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall55)(const void *, QGraphicsSceneMouseEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall55)(const void *, QKeyEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CutePolarChartValueAxisAngularCall56)(const void *, QGraphicsSceneMouseEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall57)(const void *, QGraphicsSceneWheelEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall57)(const void *, QGraphicsSceneMouseEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall58)(const void *, QInputMethodEvent *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall58)(const void *, QGraphicsSceneMouseEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CutePolarChartValueAxisAngularCall59)(const void *, int, int *);
+typedef void (*CutePolarChartValueAxisAngularCall59)(const void *, QGraphicsSceneMouseEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CutePolarChartValueAxisAngularCall60)(const void *, int, const QVariant *, int *);
+typedef void (*CutePolarChartValueAxisAngularCall60)(const void *, QGraphicsSceneWheelEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartValueAxisAngularCall61)(const void *, int, int *);
+typedef void (*CutePolarChartValueAxisAngularCall61)(const void *, QInputMethodEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartValueAxisAngularCall62)(const void *, int, const QVariant *, int *);
+typedef const QVariant * (*CutePolarChartValueAxisAngularCall62)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CutePolarChartValueAxisAngularCall63)(const void *, const QVariant *, int *);
+typedef const QVariant * (*CutePolarChartValueAxisAngularCall63)(const void *, int, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef bool (*CutePolarChartValueAxisAngularCall64)(const void *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CutePolarChartValueAxisAngularCall65)(const void *, int, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*CutePolarChartValueAxisAngularCall66)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CutePolarChartValueAxisAngular : public PolarChartValueAxisAngular {
 public:
   using PolarChartValueAxisAngular::PolarChartValueAxisAngular;
-  void *taken[64] = {};
+  void *taken[67] = {};
 
   bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZNK16ChartAxisElement15calculateLayoutEv")) {
+      taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN14PolarChartAxis16createAxisLabelsERK5QListIdE")) {
+      taken[1] = call;
+      return true;
+    }
 #if QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem8sizeHintEN2Qt8SizeHintERK6QSizeF")) {
-      taken[0] = call;
+      taken[2] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem14updateGeometryEv")) {
-      taken[1] = call;
+      taken[3] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZN14PolarChartAxis11createItemsEi")) {
-      taken[2] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN14PolarChartAxis20updateMinorTickItemsEv")) {
-      taken[3] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN14PolarChartAxis19preferredAxisRadiusERK6QSizeF")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16ChartAxisElement21handleArrowPenChangedERK4QPen")) {
+    if (!std::strcmp(key, "_ZN14PolarChartAxis20updateMinorTickItemsEv")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16ChartAxisElement20handleGridPenChangedERK4QPen")) {
+    if (!std::strcmp(key, "_ZN14PolarChartAxis19preferredAxisRadiusERK6QSizeF")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16ChartAxisElement26handleMinorArrowPenChangedERK4QPen")) {
+    if (!std::strcmp(key, "_ZN16ChartAxisElement21handleArrowPenChangedERK4QPen")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16ChartAxisElement25handleMinorGridPenChangedERK4QPen")) {
+    if (!std::strcmp(key, "_ZN16ChartAxisElement20handleGridPenChangedERK4QPen")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16ChartAxisElement26handleGridLineColorChangedERK6QColor")) {
+    if (!std::strcmp(key, "_ZN16ChartAxisElement26handleMinorArrowPenChangedERK4QPen")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16ChartAxisElement31handleMinorGridLineColorChangedERK6QColor")) {
+    if (!std::strcmp(key, "_ZN16ChartAxisElement25handleMinorGridPenChangedERK4QPen")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16ChartAxisElement11setGeometryERK6QRectFS2_")) {
+    if (!std::strcmp(key, "_ZN16ChartAxisElement26handleGridLineColorChangedERK6QColor")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16ChartAxisElement12gridGeometryEv")) {
+    if (!std::strcmp(key, "_ZN16ChartAxisElement31handleMinorGridLineColorChangedERK6QColor")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16ChartAxisElement9emptyAxisEv")) {
+    if (!std::strcmp(key, "_ZN16ChartAxisElement11setGeometryERK6QRectFS2_")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16ChartAxisElement24handleShadesBrushChangedERK6QBrush")) {
+    if (!std::strcmp(key, "_ZNK16ChartAxisElement12gridGeometryEv")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16ChartAxisElement22handleShadesPenChangedERK4QPen")) {
+    if (!std::strcmp(key, "_ZNK16ChartAxisElement9emptyAxisEv")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12ChartElement9animationEv")) {
+    if (!std::strcmp(key, "_ZN16ChartAxisElement12updateLayoutERK5QListIdE")) {
       taken[16] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16ChartAxisElement24handleShadesBrushChangedERK6QBrush")) {
+      taken[17] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16ChartAxisElement22handleShadesPenChangedERK4QPen")) {
+      taken[18] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12ChartElement9animationEv")) {
+      taken[19] = call;
       return true;
     }
 #if QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZNK13QGraphicsItem12boundingRectEv")) {
-      taken[17] = call;
+      taken[20] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZN13QGraphicsItem5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget")) {
-      taken[18] = call;
+      taken[21] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZN12ChartElement12setPresenterEP14ChartPresenter")) {
-      taken[19] = call;
+      taken[22] = call;
       return true;
     }
     if (!std::strcmp(key, "_ZN12ChartElement15setThemeManagerEP17ChartThemeManager")) {
-      taken[20] = call;
+      taken[23] = call;
       return true;
     }
     if (!std::strcmp(key, "_ZN12ChartElement10setDataSetEP12ChartDataSet")) {
-      taken[21] = call;
+      taken[24] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[22] = call;
+      taken[25] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[23] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[24] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[25] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[26] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[27] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[28] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+      taken[29] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[30] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[31] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem11setGeometryERK6QRectF")) {
-      taken[29] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
-      taken[30] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem7advanceEi")) {
-      taken[31] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem5shapeEv")) {
       taken[32] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem8containsERK7QPointF")) {
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
       taken[33] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithItemEPKS_N2Qt17ItemSelectionModeE")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem7advanceEi")) {
       taken[34] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithPathERK12QPainterPathN2Qt17ItemSelectionModeE")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem5shapeEv")) {
       taken[35] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem12isObscuredByEPKS_")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem8containsERK7QPointF")) {
       taken[36] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem10opaqueAreaEv")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithItemEPKS_N2Qt17ItemSelectionModeE")) {
       taken[37] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem4typeEv")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithPathERK12QPainterPathN2Qt17ItemSelectionModeE")) {
       taken[38] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16sceneEventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem12isObscuredByEPKS_")) {
       taken[39] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10sceneEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem10opaqueAreaEv")) {
       taken[40] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16contextMenuEventEP30QGraphicsSceneContextMenuEvent")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem4typeEv")) {
       taken[41] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragEnterEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16sceneEventFilterEPS_P6QEvent")) {
       taken[42] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragLeaveEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10sceneEventEP6QEvent")) {
       taken[43] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem13dragMoveEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16contextMenuEventEP30QGraphicsSceneContextMenuEvent")) {
       taken[44] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem9dropEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragEnterEventEP27QGraphicsSceneDragDropEvent")) {
       taken[45] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem12focusInEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragLeaveEventEP27QGraphicsSceneDragDropEvent")) {
       taken[46] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem13focusOutEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem13dragMoveEventEP27QGraphicsSceneDragDropEvent")) {
       taken[47] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverEnterEventEP24QGraphicsSceneHoverEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem9dropEventEP27QGraphicsSceneDragDropEvent")) {
       taken[48] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14hoverMoveEventEP24QGraphicsSceneHoverEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12focusInEventEP11QFocusEvent")) {
       taken[49] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverLeaveEventEP24QGraphicsSceneHoverEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem13focusOutEventEP11QFocusEvent")) {
       taken[50] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem13keyPressEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverEnterEventEP24QGraphicsSceneHoverEvent")) {
       taken[51] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15keyReleaseEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14hoverMoveEventEP24QGraphicsSceneHoverEvent")) {
       taken[52] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15mousePressEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverLeaveEventEP24QGraphicsSceneHoverEvent")) {
       taken[53] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14mouseMoveEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem13keyPressEventEP9QKeyEvent")) {
       taken[54] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem17mouseReleaseEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15keyReleaseEventEP9QKeyEvent")) {
       taken[55] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15mousePressEventEP24QGraphicsSceneMouseEvent")) {
       taken[56] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10wheelEventEP24QGraphicsSceneWheelEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14mouseMoveEventEP24QGraphicsSceneMouseEvent")) {
       taken[57] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem17mouseReleaseEventEP24QGraphicsSceneMouseEvent")) {
       taken[58] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEvent")) {
       taken[59] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10itemChangeENS_18GraphicsItemChangeERK8QVariant")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10wheelEventEP24QGraphicsSceneWheelEvent")) {
       taken[60] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16inputMethodEventEP17QInputMethodEvent")) {
       taken[61] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16inputMethodQueryEN2Qt16InputMethodQueryE")) {
       taken[62] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10itemChangeENS_18GraphicsItemChangeERK8QVariant")) {
       taken[63] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
+      taken[64] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+      taken[65] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+      taken[66] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
     return false;
+  }
+
+  //  QList<qreal> PolarChartValueAxisAngular::calculateLayout() const
+  QList<qreal> calculateLayout() const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall0 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall0>(taken[0]);
+      const QList<qreal> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return PolarChartValueAxisAngular::calculateLayout();
+  }
+
+  //  void PolarChartValueAxisAngular::createAxisLabels(const QList<qreal>
+  //      &layout)
+  void createAxisLabels(const QList<qreal> &layout) override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall1 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall1>(taken[1]);
+      cuteCall(this, &layout, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    PolarChartValueAxisAngular::createAxisLabels(layout);
   }
 
 #if QT_CONFIG(graphicsview)
@@ -546,11 +584,11 @@ public:
   QSizeF sizeHint(
       Qt::SizeHint which,
       const QSizeF &constraint) const override {
-    if (taken[0]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall0 call = reinterpret_cast<CutePolarChartValueAxisAngularCall0>(taken[0]);
-      const QSizeF * given = call(this, static_cast<int>(which), &constraint, &handled);
-      if (handled && given) return *given;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall2 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall2>(taken[2]);
+      const QSizeF * cuteGiven = cuteCall(this, static_cast<int>(which), &constraint, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return PolarChartAxisAngular::sizeHint(which, constraint);
   }
@@ -559,11 +597,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void PolarChartAxisAngular::updateGeometry()
   void updateGeometry() override {
-    if (taken[1]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall1 call = reinterpret_cast<CutePolarChartValueAxisAngularCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall3 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     PolarChartAxisAngular::updateGeometry();
   }
@@ -571,22 +609,22 @@ public:
 
   //  void PolarChartAxisAngular::createItems(int count)
   void createItems(int count) override {
-    if (taken[2]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall2 call = reinterpret_cast<CutePolarChartValueAxisAngularCall2>(taken[2]);
-      call(this, count, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall4 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall4>(taken[4]);
+      cuteCall(this, count, &cuteHandled);
+      if (cuteHandled) return;
     }
     PolarChartAxisAngular::createItems(count);
   }
 
   //  void PolarChartAxisAngular::updateMinorTickItems()
   void updateMinorTickItems() override {
-    if (taken[3]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall3 call = reinterpret_cast<CutePolarChartValueAxisAngularCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall5 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     PolarChartAxisAngular::updateMinorTickItems();
   }
@@ -594,33 +632,33 @@ public:
   //  qreal PolarChartAxisAngular::preferredAxisRadius(const QSizeF
   //      &maxSize)
   qreal preferredAxisRadius(const QSizeF &maxSize) override {
-    if (taken[4]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall4 call = reinterpret_cast<CutePolarChartValueAxisAngularCall4>(taken[4]);
-      qreal given = call(this, &maxSize, &handled);
-      if (handled) return given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall6 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall6>(taken[6]);
+      qreal cuteGiven = cuteCall(this, &maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return PolarChartAxisAngular::preferredAxisRadius(maxSize);
   }
 
   //  void PolarChartAxisAngular::handleArrowPenChanged(const QPen &pen)
   void handleArrowPenChanged(const QPen &pen) override {
-    if (taken[5]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall5 call = reinterpret_cast<CutePolarChartValueAxisAngularCall5>(taken[5]);
-      call(this, &pen, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall7 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall7>(taken[7]);
+      cuteCall(this, &pen, &cuteHandled);
+      if (cuteHandled) return;
     }
     PolarChartAxisAngular::handleArrowPenChanged(pen);
   }
 
   //  void PolarChartAxisAngular::handleGridPenChanged(const QPen &pen)
   void handleGridPenChanged(const QPen &pen) override {
-    if (taken[6]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall6 call = reinterpret_cast<CutePolarChartValueAxisAngularCall6>(taken[6]);
-      call(this, &pen, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall8 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall8>(taken[8]);
+      cuteCall(this, &pen, &cuteHandled);
+      if (cuteHandled) return;
     }
     PolarChartAxisAngular::handleGridPenChanged(pen);
   }
@@ -628,11 +666,11 @@ public:
   //  void PolarChartAxisAngular::handleMinorArrowPenChanged(const QPen
   //      &pen)
   void handleMinorArrowPenChanged(const QPen &pen) override {
-    if (taken[7]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall7 call = reinterpret_cast<CutePolarChartValueAxisAngularCall7>(taken[7]);
-      call(this, &pen, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall9 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall9>(taken[9]);
+      cuteCall(this, &pen, &cuteHandled);
+      if (cuteHandled) return;
     }
     PolarChartAxisAngular::handleMinorArrowPenChanged(pen);
   }
@@ -640,11 +678,11 @@ public:
   //  void PolarChartAxisAngular::handleMinorGridPenChanged(const QPen
   //      &pen)
   void handleMinorGridPenChanged(const QPen &pen) override {
-    if (taken[8]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall8 call = reinterpret_cast<CutePolarChartValueAxisAngularCall8>(taken[8]);
-      call(this, &pen, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall10 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall10>(taken[10]);
+      cuteCall(this, &pen, &cuteHandled);
+      if (cuteHandled) return;
     }
     PolarChartAxisAngular::handleMinorGridPenChanged(pen);
   }
@@ -652,11 +690,11 @@ public:
   //  void PolarChartAxisAngular::handleGridLineColorChanged(const QColor
   //      &color)
   void handleGridLineColorChanged(const QColor &color) override {
-    if (taken[9]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall9 call = reinterpret_cast<CutePolarChartValueAxisAngularCall9>(taken[9]);
-      call(this, &color, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall11 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall11>(taken[11]);
+      cuteCall(this, &color, &cuteHandled);
+      if (cuteHandled) return;
     }
     PolarChartAxisAngular::handleGridLineColorChanged(color);
   }
@@ -664,11 +702,11 @@ public:
   //  void PolarChartAxisAngular::handleMinorGridLineColorChanged(const
   //      QColor &color)
   void handleMinorGridLineColorChanged(const QColor &color) override {
-    if (taken[10]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall10 call = reinterpret_cast<CutePolarChartValueAxisAngularCall10>(taken[10]);
-      call(this, &color, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall12 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall12>(taken[12]);
+      cuteCall(this, &color, &cuteHandled);
+      if (cuteHandled) return;
     }
     PolarChartAxisAngular::handleMinorGridLineColorChanged(color);
   }
@@ -676,66 +714,77 @@ public:
   //  void PolarChartAxis::setGeometry(const QRectF &axis, const QRectF
   //      &grid)
   void setGeometry(const QRectF &axis, const QRectF &grid) override {
-    if (taken[11]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall11 call = reinterpret_cast<CutePolarChartValueAxisAngularCall11>(taken[11]);
-      call(this, &axis, &grid, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall13 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall13>(taken[13]);
+      cuteCall(this, &axis, &grid, &cuteHandled);
+      if (cuteHandled) return;
     }
     PolarChartAxis::setGeometry(axis, grid);
   }
 
   //  QRectF PolarChartAxis::gridGeometry() const
   QRectF gridGeometry() const override {
-    if (taken[12]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall12 call = reinterpret_cast<CutePolarChartValueAxisAngularCall12>(taken[12]);
-      const QRectF * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall14 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall14>(taken[14]);
+      const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return PolarChartAxis::gridGeometry();
   }
 
   //  bool PolarChartAxis::emptyAxis() const
   bool emptyAxis() const override {
-    if (taken[13]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall13 call = reinterpret_cast<CutePolarChartValueAxisAngularCall13>(taken[13]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall15 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return PolarChartAxis::emptyAxis();
   }
 
+  //  void PolarChartAxis::updateLayout(const QList<qreal> &layout)
+  void updateLayout(const QList<qreal> &layout) override {
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall16 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall16>(taken[16]);
+      cuteCall(this, &layout, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    PolarChartAxis::updateLayout(layout);
+  }
+
   //  void PolarChartAxis::handleShadesBrushChanged(const QBrush &brush)
   void handleShadesBrushChanged(const QBrush &brush) override {
-    if (taken[14]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall14 call = reinterpret_cast<CutePolarChartValueAxisAngularCall14>(taken[14]);
-      call(this, &brush, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall17 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall17>(taken[17]);
+      cuteCall(this, &brush, &cuteHandled);
+      if (cuteHandled) return;
     }
     PolarChartAxis::handleShadesBrushChanged(brush);
   }
 
   //  void PolarChartAxis::handleShadesPenChanged(const QPen &pen)
   void handleShadesPenChanged(const QPen &pen) override {
-    if (taken[15]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall15 call = reinterpret_cast<CutePolarChartValueAxisAngularCall15>(taken[15]);
-      call(this, &pen, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall18 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall18>(taken[18]);
+      cuteCall(this, &pen, &cuteHandled);
+      if (cuteHandled) return;
     }
     PolarChartAxis::handleShadesPenChanged(pen);
   }
 
   //  AxisAnimation *ChartAxisElement::animation() const
   AxisAnimation *animation() const override {
-    if (taken[16]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall16 call = reinterpret_cast<CutePolarChartValueAxisAngularCall16>(taken[16]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<AxisAnimation *>(given);
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall19 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall19>(taken[19]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<AxisAnimation *>(cuteGiven);
     }
     return ChartAxisElement::animation();
   }
@@ -743,11 +792,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QRectF ChartAxisElement::boundingRect() const
   QRectF boundingRect() const override {
-    if (taken[17]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall17 call = reinterpret_cast<CutePolarChartValueAxisAngularCall17>(taken[17]);
-      const QRectF * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall20 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall20>(taken[20]);
+      const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return ChartAxisElement::boundingRect();
   }
@@ -760,11 +809,11 @@ public:
       QPainter *a0,
       const QStyleOptionGraphicsItem *a1,
       QWidget *a2) override {
-    if (taken[18]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall18 call = reinterpret_cast<CutePolarChartValueAxisAngularCall18>(taken[18]);
-      call(this, a0, a1, a2, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall21 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall21>(taken[21]);
+      cuteCall(this, a0, a1, a2, &cuteHandled);
+      if (cuteHandled) return;
     }
     ChartAxisElement::paint(a0, a1, a2);
   }
@@ -772,33 +821,33 @@ public:
 
   //  void ChartElement::setPresenter(ChartPresenter *presenter)
   void setPresenter(ChartPresenter *presenter) override {
-    if (taken[19]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall19 call = reinterpret_cast<CutePolarChartValueAxisAngularCall19>(taken[19]);
-      call(this, presenter, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall22 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall22>(taken[22]);
+      cuteCall(this, presenter, &cuteHandled);
+      if (cuteHandled) return;
     }
     ChartElement::setPresenter(presenter);
   }
 
   //  void ChartElement::setThemeManager(ChartThemeManager *manager)
   void setThemeManager(ChartThemeManager *manager) override {
-    if (taken[20]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall20 call = reinterpret_cast<CutePolarChartValueAxisAngularCall20>(taken[20]);
-      call(this, manager, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall23 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall23>(taken[23]);
+      cuteCall(this, manager, &cuteHandled);
+      if (cuteHandled) return;
     }
     ChartElement::setThemeManager(manager);
   }
 
   //  void ChartElement::setDataSet(ChartDataSet *dataSet)
   void setDataSet(ChartDataSet *dataSet) override {
-    if (taken[21]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall21 call = reinterpret_cast<CutePolarChartValueAxisAngularCall21>(taken[21]);
-      call(this, dataSet, &handled);
-      if (handled) return;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall24 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall24>(taken[24]);
+      cuteCall(this, dataSet, &cuteHandled);
+      if (cuteHandled) return;
     }
     ChartElement::setDataSet(dataSet);
   }
@@ -807,11 +856,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsObject::event(QEvent *ev)
   bool event(QEvent *ev) override {
-    if (taken[22]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall22 call = reinterpret_cast<CutePolarChartValueAxisAngularCall22>(taken[22]);
-      bool given = call(this, ev, &handled);
-      if (handled) return given;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall25 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall25>(taken[25]);
+      bool cuteGiven = cuteCall(this, ev, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsObject::event(ev);
   }
@@ -821,11 +870,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[23]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall23 call = reinterpret_cast<CutePolarChartValueAxisAngularCall23>(taken[23]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall26 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall26>(taken[26]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -834,11 +883,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[24]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall24 call = reinterpret_cast<CutePolarChartValueAxisAngularCall24>(taken[24]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall27 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall27>(taken[27]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -847,11 +896,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[25]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall25 call = reinterpret_cast<CutePolarChartValueAxisAngularCall25>(taken[25]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall28 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall28>(taken[28]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -860,11 +909,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[26]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall26 call = reinterpret_cast<CutePolarChartValueAxisAngularCall26>(taken[26]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall29 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall29>(taken[29]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -873,11 +922,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[27]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall27 call = reinterpret_cast<CutePolarChartValueAxisAngularCall27>(taken[27]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall30 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall30>(taken[30]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -886,11 +935,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[28]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall28 call = reinterpret_cast<CutePolarChartValueAxisAngularCall28>(taken[28]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall31 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall31>(taken[31]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -899,11 +948,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsLayoutItem::setGeometry(const QRectF &rect)
   void setGeometry(const QRectF &rect) override {
-    if (taken[29]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall29 call = reinterpret_cast<CutePolarChartValueAxisAngularCall29>(taken[29]);
-      call(this, &rect, &handled);
-      if (handled) return;
+    if (taken[32]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall32 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall32>(taken[32]);
+      cuteCall(this, &rect, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsLayoutItem::setGeometry(rect);
   }
@@ -912,11 +961,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsLayoutItem::isEmpty() const
   bool isEmpty() const override {
-    if (taken[30]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall30 call = reinterpret_cast<CutePolarChartValueAxisAngularCall30>(taken[30]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[33]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall33 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall33>(taken[33]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsLayoutItem::isEmpty();
   }
@@ -925,11 +974,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::advance(int phase)
   void advance(int phase) override {
-    if (taken[31]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall31 call = reinterpret_cast<CutePolarChartValueAxisAngularCall31>(taken[31]);
-      call(this, phase, &handled);
-      if (handled) return;
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall34 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall34>(taken[34]);
+      cuteCall(this, phase, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::advance(phase);
   }
@@ -938,11 +987,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QPainterPath QGraphicsItem::shape() const
   QPainterPath shape() const override {
-    if (taken[32]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall32 call = reinterpret_cast<CutePolarChartValueAxisAngularCall32>(taken[32]);
-      const QPainterPath * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[35]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall35 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall35>(taken[35]);
+      const QPainterPath * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsItem::shape();
   }
@@ -951,11 +1000,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::contains(const QPointF &point) const
   bool contains(const QPointF &point) const override {
-    if (taken[33]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall33 call = reinterpret_cast<CutePolarChartValueAxisAngularCall33>(taken[33]);
-      bool given = call(this, &point, &handled);
-      if (handled) return given;
+    if (taken[36]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall36 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall36>(taken[36]);
+      bool cuteGiven = cuteCall(this, &point, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::contains(point);
   }
@@ -967,11 +1016,11 @@ public:
   bool collidesWithItem(
       const QGraphicsItem *other,
       Qt::ItemSelectionMode mode) const override {
-    if (taken[34]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall34 call = reinterpret_cast<CutePolarChartValueAxisAngularCall34>(taken[34]);
-      bool given = call(this, other, static_cast<int>(mode), &handled);
-      if (handled) return given;
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall37 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall37>(taken[37]);
+      bool cuteGiven = cuteCall(this, other, static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::collidesWithItem(other, mode);
   }
@@ -983,11 +1032,11 @@ public:
   bool collidesWithPath(
       const QPainterPath &path,
       Qt::ItemSelectionMode mode) const override {
-    if (taken[35]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall35 call = reinterpret_cast<CutePolarChartValueAxisAngularCall35>(taken[35]);
-      bool given = call(this, &path, static_cast<int>(mode), &handled);
-      if (handled) return given;
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall38 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall38>(taken[38]);
+      bool cuteGiven = cuteCall(this, &path, static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::collidesWithPath(path, mode);
   }
@@ -996,11 +1045,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::isObscuredBy(const QGraphicsItem *item) const
   bool isObscuredBy(const QGraphicsItem *item) const override {
-    if (taken[36]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall36 call = reinterpret_cast<CutePolarChartValueAxisAngularCall36>(taken[36]);
-      bool given = call(this, item, &handled);
-      if (handled) return given;
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall39 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall39>(taken[39]);
+      bool cuteGiven = cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::isObscuredBy(item);
   }
@@ -1009,11 +1058,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QPainterPath QGraphicsItem::opaqueArea() const
   QPainterPath opaqueArea() const override {
-    if (taken[37]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall37 call = reinterpret_cast<CutePolarChartValueAxisAngularCall37>(taken[37]);
-      const QPainterPath * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall40 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall40>(taken[40]);
+      const QPainterPath * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsItem::opaqueArea();
   }
@@ -1022,11 +1071,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  int QGraphicsItem::type() const
   int type() const override {
-    if (taken[38]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall38 call = reinterpret_cast<CutePolarChartValueAxisAngularCall38>(taken[38]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall41 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall41>(taken[41]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::type();
   }
@@ -1036,11 +1085,11 @@ public:
   //  bool QGraphicsItem::sceneEventFilter(QGraphicsItem *watched, QEvent
   //      *event)
   bool sceneEventFilter(QGraphicsItem *watched, QEvent *event) override {
-    if (taken[39]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall39 call = reinterpret_cast<CutePolarChartValueAxisAngularCall39>(taken[39]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall42 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall42>(taken[42]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::sceneEventFilter(watched, event);
   }
@@ -1049,11 +1098,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::sceneEvent(QEvent *event)
   bool sceneEvent(QEvent *event) override {
-    if (taken[40]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall40 call = reinterpret_cast<CutePolarChartValueAxisAngularCall40>(taken[40]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall43 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall43>(taken[43]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::sceneEvent(event);
   }
@@ -1063,11 +1112,11 @@ public:
   //  void QGraphicsItem::contextMenuEvent(QGraphicsSceneContextMenuEvent
   //      *event)
   void contextMenuEvent(QGraphicsSceneContextMenuEvent *event) override {
-    if (taken[41]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall41 call = reinterpret_cast<CutePolarChartValueAxisAngularCall41>(taken[41]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[44]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall44 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall44>(taken[44]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::contextMenuEvent(event);
   }
@@ -1077,11 +1126,11 @@ public:
   //  void QGraphicsItem::dragEnterEvent(QGraphicsSceneDragDropEvent
   //      *event)
   void dragEnterEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[42]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall42 call = reinterpret_cast<CutePolarChartValueAxisAngularCall42>(taken[42]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[45]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall45 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall45>(taken[45]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::dragEnterEvent(event);
   }
@@ -1091,11 +1140,11 @@ public:
   //  void QGraphicsItem::dragLeaveEvent(QGraphicsSceneDragDropEvent
   //      *event)
   void dragLeaveEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[43]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall43 call = reinterpret_cast<CutePolarChartValueAxisAngularCall43>(taken[43]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[46]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall46 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall46>(taken[46]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::dragLeaveEvent(event);
   }
@@ -1104,11 +1153,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::dragMoveEvent(QGraphicsSceneDragDropEvent *event)
   void dragMoveEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[44]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall44 call = reinterpret_cast<CutePolarChartValueAxisAngularCall44>(taken[44]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[47]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall47 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall47>(taken[47]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::dragMoveEvent(event);
   }
@@ -1117,11 +1166,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::dropEvent(QGraphicsSceneDragDropEvent *event)
   void dropEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[45]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall45 call = reinterpret_cast<CutePolarChartValueAxisAngularCall45>(taken[45]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[48]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall48 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall48>(taken[48]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::dropEvent(event);
   }
@@ -1130,11 +1179,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
-    if (taken[46]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall46 call = reinterpret_cast<CutePolarChartValueAxisAngularCall46>(taken[46]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[49]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall49 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall49>(taken[49]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::focusInEvent(event);
   }
@@ -1143,11 +1192,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
-    if (taken[47]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall47 call = reinterpret_cast<CutePolarChartValueAxisAngularCall47>(taken[47]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[50]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall50 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall50>(taken[50]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::focusOutEvent(event);
   }
@@ -1156,11 +1205,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::hoverEnterEvent(QGraphicsSceneHoverEvent *event)
   void hoverEnterEvent(QGraphicsSceneHoverEvent *event) override {
-    if (taken[48]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall48 call = reinterpret_cast<CutePolarChartValueAxisAngularCall48>(taken[48]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[51]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall51 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall51>(taken[51]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::hoverEnterEvent(event);
   }
@@ -1169,11 +1218,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::hoverMoveEvent(QGraphicsSceneHoverEvent *event)
   void hoverMoveEvent(QGraphicsSceneHoverEvent *event) override {
-    if (taken[49]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall49 call = reinterpret_cast<CutePolarChartValueAxisAngularCall49>(taken[49]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[52]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall52 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall52>(taken[52]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::hoverMoveEvent(event);
   }
@@ -1182,11 +1231,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::hoverLeaveEvent(QGraphicsSceneHoverEvent *event)
   void hoverLeaveEvent(QGraphicsSceneHoverEvent *event) override {
-    if (taken[50]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall50 call = reinterpret_cast<CutePolarChartValueAxisAngularCall50>(taken[50]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[53]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall53 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall53>(taken[53]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::hoverLeaveEvent(event);
   }
@@ -1195,11 +1244,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::keyPressEvent(QKeyEvent *event)
   void keyPressEvent(QKeyEvent *event) override {
-    if (taken[51]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall51 call = reinterpret_cast<CutePolarChartValueAxisAngularCall51>(taken[51]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[54]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall54 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall54>(taken[54]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::keyPressEvent(event);
   }
@@ -1208,11 +1257,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
-    if (taken[52]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall52 call = reinterpret_cast<CutePolarChartValueAxisAngularCall52>(taken[52]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[55]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall55 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall55>(taken[55]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::keyReleaseEvent(event);
   }
@@ -1221,11 +1270,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::mousePressEvent(QGraphicsSceneMouseEvent *event)
   void mousePressEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[53]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall53 call = reinterpret_cast<CutePolarChartValueAxisAngularCall53>(taken[53]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[56]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall56 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall56>(taken[56]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::mousePressEvent(event);
   }
@@ -1234,11 +1283,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
   void mouseMoveEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[54]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall54 call = reinterpret_cast<CutePolarChartValueAxisAngularCall54>(taken[54]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[57]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall57 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall57>(taken[57]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::mouseMoveEvent(event);
   }
@@ -1248,11 +1297,11 @@ public:
   //  void QGraphicsItem::mouseReleaseEvent(QGraphicsSceneMouseEvent
   //      *event)
   void mouseReleaseEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[55]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall55 call = reinterpret_cast<CutePolarChartValueAxisAngularCall55>(taken[55]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[58]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall58 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall58>(taken[58]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::mouseReleaseEvent(event);
   }
@@ -1262,11 +1311,11 @@ public:
   //  void QGraphicsItem::mouseDoubleClickEvent(QGraphicsSceneMouseEvent
   //      *event)
   void mouseDoubleClickEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[56]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall56 call = reinterpret_cast<CutePolarChartValueAxisAngularCall56>(taken[56]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[59]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall59 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall59>(taken[59]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::mouseDoubleClickEvent(event);
   }
@@ -1275,11 +1324,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::wheelEvent(QGraphicsSceneWheelEvent *event)
   void wheelEvent(QGraphicsSceneWheelEvent *event) override {
-    if (taken[57]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall57 call = reinterpret_cast<CutePolarChartValueAxisAngularCall57>(taken[57]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[60]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall60 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall60>(taken[60]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::wheelEvent(event);
   }
@@ -1288,11 +1337,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::inputMethodEvent(QInputMethodEvent *event)
   void inputMethodEvent(QInputMethodEvent *event) override {
-    if (taken[58]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall58 call = reinterpret_cast<CutePolarChartValueAxisAngularCall58>(taken[58]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[61]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall61 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall61>(taken[61]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::inputMethodEvent(event);
   }
@@ -1302,11 +1351,11 @@ public:
   //  QVariant QGraphicsItem::inputMethodQuery(Qt::InputMethodQuery query)
   //      const
   QVariant inputMethodQuery(Qt::InputMethodQuery query) const override {
-    if (taken[59]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall59 call = reinterpret_cast<CutePolarChartValueAxisAngularCall59>(taken[59]);
-      const QVariant * given = call(this, static_cast<int>(query), &handled);
-      if (handled && given) return *given;
+    if (taken[62]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall62 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall62>(taken[62]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(query), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsItem::inputMethodQuery(query);
   }
@@ -1318,11 +1367,11 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
-    if (taken[60]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall60 call = reinterpret_cast<CutePolarChartValueAxisAngularCall60>(taken[60]);
-      const QVariant * given = call(this, static_cast<int>(change), &value, &handled);
-      if (handled && given) return *given;
+    if (taken[63]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall63 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall63>(taken[63]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(change), &value, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsItem::itemChange(change, value);
   }
@@ -1331,11 +1380,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::supportsExtension(Extension extension) const
   bool supportsExtension(QGraphicsItem::Extension extension) const override {
-    if (taken[61]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall61 call = reinterpret_cast<CutePolarChartValueAxisAngularCall61>(taken[61]);
-      bool given = call(this, static_cast<int>(extension), &handled);
-      if (handled) return given;
+    if (taken[64]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall64 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall64>(taken[64]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(extension), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::supportsExtension(extension);
   }
@@ -1347,11 +1396,11 @@ public:
   void setExtension(
       QGraphicsItem::Extension extension,
       const QVariant &variant) override {
-    if (taken[62]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall62 call = reinterpret_cast<CutePolarChartValueAxisAngularCall62>(taken[62]);
-      call(this, static_cast<int>(extension), &variant, &handled);
-      if (handled) return;
+    if (taken[65]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall65 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall65>(taken[65]);
+      cuteCall(this, static_cast<int>(extension), &variant, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::setExtension(extension, variant);
   }
@@ -1360,15 +1409,58 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QVariant QGraphicsItem::extension(const QVariant &variant) const
   QVariant extension(const QVariant &variant) const override {
-    if (taken[63]) {
-      int handled = 0;
-      CutePolarChartValueAxisAngularCall63 call = reinterpret_cast<CutePolarChartValueAxisAngularCall63>(taken[63]);
-      const QVariant * given = call(this, &variant, &handled);
-      if (handled && given) return *given;
+    if (taken[66]) {
+      int cuteHandled = 0;
+      CutePolarChartValueAxisAngularCall66 cuteCall = reinterpret_cast<CutePolarChartValueAxisAngularCall66>(taken[66]);
+      const QVariant * cuteGiven = cuteCall(this, &variant, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsItem::extension(variant);
   }
 #endif  // QT_CONFIG(graphicsview)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : PolarChartValueAxisAngular::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return PolarChartValueAxisAngular::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *PolarChartValueAxisAngular::metaObject() const
@@ -1474,9 +1566,37 @@ bool ritual_take_PolarChartValueAxisAngular(
   return static_cast<CutePolarChartValueAxisAngular *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for PolarChartValueAxisAngular, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_PolarChartValueAxisAngular() {
+  return &PolarChartValueAxisAngular::staticMetaObject;
+}
+
 //  a QList<qreal> a ritual of PolarChartValueAxisAngular gave
 extern "C" Q_DECL_EXPORT
 void ritual_drop_PolarChartValueAxisAngular__QList_qreal(
     QList<qreal> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<qreal> PolarChartValueAxisAngular::calculateLayout() const
+extern "C" Q_DECL_EXPORT
+QList<qreal> *ritual_own_ZNK26PolarChartValueAxisAngular15calculateLayoutEv(
+    const PolarChartValueAxisAngular *self) {
+  return new QList<qreal>(
+      self->PolarChartValueAxisAngular::calculateLayout());
+}
+
+//  void PolarChartValueAxisAngular::createAxisLabels(const QList<qreal>
+//      &layout)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN26PolarChartValueAxisAngular16createAxisLabelsERK5QListIdE(
+    PolarChartValueAxisAngular *self,
+    const QList<qreal> *layout) {
+  self->PolarChartValueAxisAngular::createAxisLabels(*layout);
 }

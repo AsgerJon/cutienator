@@ -122,8 +122,8 @@ class QOpenGL2PaintEngineEx(QPaintEngineEx):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGL2PaintEngineEx'
 
-  #  A C++ QOpenGL2PaintEngineEx Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QOpenGL2PaintEngineEx Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QOpenGL2PaintEngineEx'
 

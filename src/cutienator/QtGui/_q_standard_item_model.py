@@ -171,8 +171,8 @@ class QStandardItemModel(QAbstractItemModel):
   #  QStandardItemModel is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QStandardItemModelPrivate',)
 
-  #  A C++ QStandardItemModel Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QStandardItemModel Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QStandardItemModel'
 
@@ -222,9 +222,10 @@ class QStandardItemModel(QAbstractItemModel):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> QStandardItemModel::roleNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK18QStandardItemModel9roleNamesEv',
-    )
+    ritual = 'ritual_ZNK18QStandardItemModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK18QStandardItemModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 
@@ -534,10 +535,10 @@ class QStandardItemModel(QAbstractItemModel):
     """
     #  QMap<int, QVariant> QStandardItemModel::itemData(const QModelIndex
     #      &index) const
-    address = self.uglySide.call(
-        'ritual_ZNK18QStandardItemModel8itemDataERK11QModelIndex',
-        self._valueOf(index),
-    )
+    ritual = 'ritual_ZNK18QStandardItemModel8itemDataERK11QModelIndex'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK18QStandardItemModel8itemDataERK11QModelIndex'
+    address = self.uglySide.call(ritual, self._valueOf(index))
     from ..QtCore import QVariant
     return QMap[int, QVariant]._cuteOwning(address)
 
@@ -806,9 +807,10 @@ class QStandardItemModel(QAbstractItemModel):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QStandardItemModel::mimeTypes() const
-    address = self.uglySide.call(
-        'ritual_ZNK18QStandardItemModel9mimeTypesEv',
-    )
+    ritual = 'ritual_ZNK18QStandardItemModel9mimeTypesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK18QStandardItemModel9mimeTypesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(QList[QModelIndex])
@@ -836,10 +838,13 @@ class QStandardItemModel(QAbstractItemModel):
     """
     #  QMimeData *QStandardItemModel::mimeData(const QModelIndexList
     #      &indexes) const
-    address = self.uglySide.call(
-        'ritual_ZNK18QStandardItemModel8mimeDataERK5QListI11QModelIndexE',
-        self._valueOf(indexes),
-    )
+    ritual = (
+        'ritual_ZNK18QStandardItemModel8mimeDataERK5QListI11QModelIndexE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18QStandardItemModel8mimeDataERK5QListI11QModelInd'
+          'exE')
+    address = self.uglySide.call(ritual, self._valueOf(indexes))
     from ..QtCore import QMimeData
     return QMimeData._cuteAt(address)
 
@@ -984,10 +989,15 @@ class QStandardItemModel(QAbstractItemModel):
     """
     #  bool QStandardItemModel::setItemData(const QModelIndex &index, const
     #      QMap<int, QVariant> &roles)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN18QStandardItemModel11setItemDataERK11QModelIndexRK4QMapI'
-        'i8QVariantE',
-        self._valueOf(index), self._valueOf(roles),
+        'i8QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QStandardItemModel11setItemDataERK11QModelIndexRK'
+          '4QMapIi8QVariantE')
+    return self.uglySide.call(
+        ritual, self._valueOf(index), self._valueOf(roles),
     )
 
   @overload(int, int, QStandardItem)

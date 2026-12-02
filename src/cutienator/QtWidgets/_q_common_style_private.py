@@ -21,13 +21,13 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
-from . import QStylePrivate
+from . import QStyle, QStylePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QObject, QPointF, QRect, QSize
-  from ..QtGui import QFont, QPainter, QTextOption
+  from ..QtGui import QFont, QIcon, QPainter, QTextOption
   from . import QCommonStyle, QStyleAnimation, QStyleOption, QStyleOptionTab
   from . import QStyleOptionToolButton, QStyleOptionViewItem, QWidget
 else:
@@ -64,14 +64,15 @@ class QCommonStylePrivate(QStylePrivate):
   -----------
 
   Every function of Qt's QCommonStylePrivate that has a ritual and that
-  Python can call so far, 13 names in all: 'q_func', 'calculateElidedText',
+  Python can call so far, 17 names in all: 'q_func', 'calculateElidedText',
   'viewItemDrawText', 'viewItemLayout', 'viewItemSize', 'isViewItemCached',
   'toolButtonElideText', 'tabLayout', 'animation', 'startAnimation',
-  'stopAnimation', 'removeAnimation', 'rtl'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QCommonStylePrivate that
-  Python can read are attributes, 6 in all: 'decorationRect', 'displayRect',
-  'checkRect', 'cachedOption', 'tabBarcloseButtonIcon', 'animationFps'; see
-  the section 'NAMESPACE'.
+  'stopAnimation', 'removeAnimation', 'iconFromWindowsTheme',
+  'iconFromMacTheme', 'iconFromApplicationTheme', 'iconFromResourceTheme',
+  'rtl'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QCommonStylePrivate that Python can read are attributes, 6
+  in all: 'decorationRect', 'displayRect', 'checkRect', 'cachedOption',
+  'tabBarcloseButtonIcon', 'animationFps'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,21 +81,6 @@ class QCommonStylePrivate(QStylePrivate):
     Python what 'QCommonStyle *QCommonStylePrivate::q_func()' takes.
   - Qt's 'QCommonStylePrivate::~QCommonStylePrivate()': the destructor:
     Python never removes a C++ QCommonStylePrivate.
-  - Qt's 'QIcon
-    QCommonStylePrivate::iconFromWindowsTheme(QCommonStyle::StandardPixmap
-    standardIcon, const QStyleOption *option, const QWidget *widget) const':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QIcon
-    QCommonStylePrivate::iconFromMacTheme(QCommonStyle::StandardPixmap
-    standardIcon, const QStyleOption *option, const QWidget *widget) const':
-    takes a type Python has no way to hand over yet.
-  - Qt's 'QIcon QCommonStylePrivate::iconFromApplicationTheme(QCommonStyle::
-    StandardPixmap standardIcon, const QStyleOption *option, const QWidget
-    *widget) const': takes a type Python has no way to hand over yet.
-  - Qt's 'QIcon
-    QCommonStylePrivate::iconFromResourceTheme(QCommonStyle::StandardPixmap
-    standardIcon, const QStyleOption *option, const QWidget *widget) const':
-    takes a type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -107,10 +93,6 @@ class QCommonStylePrivate(QStylePrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QCommonStylePrivate.
-  - Each name of Qt's QCommonStylePrivate that has no cute function yet,
-    'iconFromApplicationTheme', 'iconFromMacTheme', 'iconFromResourceTheme',
-    'iconFromWindowsTheme', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,8 +129,8 @@ class QCommonStylePrivate(QStylePrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCommonStylePrivate'
 
-  #  A C++ QCommonStylePrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QCommonStylePrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QCommonStylePrivate'
 
@@ -502,6 +484,204 @@ class QCommonStylePrivate(QStylePrivate):
     )
     from . import QStyleAnimation
     return QStyleAnimation._cuteAt(address)
+
+  @overload(QStyle.StandardPixmap, QStyleOption, QWidget)
+  @overload(QStyle.StandardPixmap, QStyleOption, NoneType)
+  @overload(QStyle.StandardPixmap, NoneType, QWidget)
+  @overload(QStyle.StandardPixmap, NoneType, NoneType)
+  def iconFromWindowsTheme(
+      self,
+      standardIcon: QStyle.StandardPixmap,
+      option: Optional[QStyleOption],
+      widget: Optional[QWidget],
+  ) -> QIcon:
+    """
+    Calls Qt's 'QIcon
+    QCommonStylePrivate::iconFromWindowsTheme(QCommonStyle::StandardPixmap
+    standardIcon, const QStyleOption *option, const QWidget *widget) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcommonstyleprivate.html#iconFromWindowsTheme
+
+    Parameters
+    ----------
+
+    standardIcon : QStyle.StandardPixmap
+      Passed on as its number.
+
+    option : Optional[QStyleOption]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QIcon
+      A new cute QIcon around the copy Qt gave back. Python owns it.
+    """
+    #  QIcon QCommonStylePrivate::iconFromWindowsTheme(QCommonStyle::
+    #      StandardPixmap standardIcon, const QStyleOption *option, const
+    #      QWidget *widget) const
+    address = self.uglySide.call(
+        'ritual_ZNK19QCommonStylePrivate20iconFromWindowsThemeEN6QStyle14St'
+        'andardPixmapEPK12QStyleOptionPK7QWidget',
+        standardIcon.value, self._addressOf(option), self._addressOf(widget),
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteOwning(address)
+
+  @overload(QStyle.StandardPixmap, QStyleOption, QWidget)
+  @overload(QStyle.StandardPixmap, QStyleOption, NoneType)
+  @overload(QStyle.StandardPixmap, NoneType, QWidget)
+  @overload(QStyle.StandardPixmap, NoneType, NoneType)
+  def iconFromMacTheme(
+      self,
+      standardIcon: QStyle.StandardPixmap,
+      option: Optional[QStyleOption],
+      widget: Optional[QWidget],
+  ) -> QIcon:
+    """
+    Calls Qt's 'QIcon
+    QCommonStylePrivate::iconFromMacTheme(QCommonStyle::StandardPixmap
+    standardIcon, const QStyleOption *option, const QWidget *widget) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcommonstyleprivate.html#iconFromMacTheme
+
+    Parameters
+    ----------
+
+    standardIcon : QStyle.StandardPixmap
+      Passed on as its number.
+
+    option : Optional[QStyleOption]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QIcon
+      A new cute QIcon around the copy Qt gave back. Python owns it.
+    """
+    #  QIcon
+    #      QCommonStylePrivate::iconFromMacTheme(QCommonStyle::StandardPixmap
+    #      standardIcon, const QStyleOption *option, const QWidget *widget)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK19QCommonStylePrivate16iconFromMacThemeEN6QStyle14Standa'
+        'rdPixmapEPK12QStyleOptionPK7QWidget',
+        standardIcon.value, self._addressOf(option), self._addressOf(widget),
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteOwning(address)
+
+  @overload(QStyle.StandardPixmap, QStyleOption, QWidget)
+  @overload(QStyle.StandardPixmap, QStyleOption, NoneType)
+  @overload(QStyle.StandardPixmap, NoneType, QWidget)
+  @overload(QStyle.StandardPixmap, NoneType, NoneType)
+  def iconFromApplicationTheme(
+      self,
+      standardIcon: QStyle.StandardPixmap,
+      option: Optional[QStyleOption],
+      widget: Optional[QWidget],
+  ) -> QIcon:
+    """
+    Calls Qt's 'QIcon
+    QCommonStylePrivate::iconFromApplicationTheme(QCommonStyle::
+    StandardPixmap standardIcon, const QStyleOption *option, const QWidget
+    *widget) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcommonstyleprivate.html#iconFromApplicationTheme
+
+    Parameters
+    ----------
+
+    standardIcon : QStyle.StandardPixmap
+      Passed on as its number.
+
+    option : Optional[QStyleOption]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QIcon
+      A new cute QIcon around the copy Qt gave back. Python owns it.
+    """
+    #  QIcon QCommonStylePrivate::iconFromApplicationTheme(QCommonStyle::
+    #      StandardPixmap standardIcon, const QStyleOption *option, const
+    #      QWidget *widget) const
+    address = self.uglySide.call(
+        'ritual_ZNK19QCommonStylePrivate24iconFromApplicationThemeEN6QStyle'
+        '14StandardPixmapEPK12QStyleOptionPK7QWidget',
+        standardIcon.value, self._addressOf(option), self._addressOf(widget),
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteOwning(address)
+
+  @overload(QStyle.StandardPixmap, QStyleOption, QWidget)
+  @overload(QStyle.StandardPixmap, QStyleOption, NoneType)
+  @overload(QStyle.StandardPixmap, NoneType, QWidget)
+  @overload(QStyle.StandardPixmap, NoneType, NoneType)
+  def iconFromResourceTheme(
+      self,
+      standardIcon: QStyle.StandardPixmap,
+      option: Optional[QStyleOption],
+      widget: Optional[QWidget],
+  ) -> QIcon:
+    """
+    Calls Qt's 'QIcon
+    QCommonStylePrivate::iconFromResourceTheme(QCommonStyle::StandardPixmap
+    standardIcon, const QStyleOption *option, const QWidget *widget) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcommonstyleprivate.html#iconFromResourceTheme
+
+    Parameters
+    ----------
+
+    standardIcon : QStyle.StandardPixmap
+      Passed on as its number.
+
+    option : Optional[QStyleOption]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QIcon
+      A new cute QIcon around the copy Qt gave back. Python owns it.
+    """
+    #  QIcon QCommonStylePrivate::iconFromResourceTheme(QCommonStyle::
+    #      StandardPixmap standardIcon, const QStyleOption *option, const
+    #      QWidget *widget) const
+    address = self.uglySide.call(
+        'ritual_ZNK19QCommonStylePrivate21iconFromResourceThemeEN6QStyle14S'
+        'tandardPixmapEPK12QStyleOptionPK7QWidget',
+        standardIcon.value, self._addressOf(option), self._addressOf(widget),
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -899,62 +1079,3 @@ class QCommonStylePrivate(QStylePrivate):
         'ritual_ZNK19QCommonStylePrivate15removeAnimationEPK7QObject',
         self._addressOf(target, 'QObject'),
     )
-
-  @staticmethod
-  def iconFromApplicationTheme(*__, **_) -> Never:
-    """
-    Qt's 'QIcon QCommonStylePrivate::iconFromApplicationTheme(QCommonStyle::
-    StandardPixmap standardIcon, const QStyleOption *option, const QWidget
-    *widget) const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCommonStylePrivate.iconFromApplicationTheme' has no cute "
-        "function yet. Qt's 'QIcon "
-        "QCommonStylePrivate::iconFromApplicationTheme(QCommonStyle::Standar"
-        "dPixmap standardIcon, const QStyleOption *option, const QWidget "
-        "*widget) const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def iconFromMacTheme(*__, **_) -> Never:
-    """
-    Qt's 'QIcon
-    QCommonStylePrivate::iconFromMacTheme(QCommonStyle::StandardPixmap
-    standardIcon, const QStyleOption *option, const QWidget *widget) const':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCommonStylePrivate.iconFromMacTheme' has no cute function yet. "
-        "Qt's 'QIcon "
-        "QCommonStylePrivate::iconFromMacTheme(QCommonStyle::StandardPixmap "
-        "standardIcon, const QStyleOption *option, const QWidget *widget) "
-        "const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def iconFromResourceTheme(*__, **_) -> Never:
-    """
-    Qt's 'QIcon
-    QCommonStylePrivate::iconFromResourceTheme(QCommonStyle::StandardPixmap
-    standardIcon, const QStyleOption *option, const QWidget *widget) const':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCommonStylePrivate.iconFromResourceTheme' has no cute function "
-        "yet. Qt's 'QIcon "
-        "QCommonStylePrivate::iconFromResourceTheme(QCommonStyle::StandardPi"
-        "xmap standardIcon, const QStyleOption *option, const QWidget "
-        "*widget) const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def iconFromWindowsTheme(*__, **_) -> Never:
-    """
-    Qt's 'QIcon
-    QCommonStylePrivate::iconFromWindowsTheme(QCommonStyle::StandardPixmap
-    standardIcon, const QStyleOption *option, const QWidget *widget) const':
-    takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QCommonStylePrivate.iconFromWindowsTheme' has no cute function "
-        "yet. Qt's 'QIcon "
-        "QCommonStylePrivate::iconFromWindowsTheme(QCommonStyle::StandardPix"
-        "map standardIcon, const QStyleOption *option, const QWidget "
-        "*widget) const': takes a type Python has no way to hand over yet.")

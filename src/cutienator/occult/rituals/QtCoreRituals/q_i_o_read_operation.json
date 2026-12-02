@@ -10,6 +10,7 @@
     "ritual_ZN16QIOReadOperationC1ER19QIOOperationPrivateP7QObject": [
       "address", "address", "address"
     ],
-    "ritual_take_QIOReadOperation": ["bool", "address", "chars", "address"]
+    "ritual_take_QIOReadOperation": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QIOReadOperation": ["address"]
   }
 }

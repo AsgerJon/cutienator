@@ -11,35 +11,53 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 #if QT_CONFIG(accessibility)
-typedef QString * (*CuteQAccessibleActionInterfaceCall0)(const void *, const QString *, int *);
+typedef const QList<QString> * (*CuteQAccessibleActionInterfaceCall0)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 typedef QString * (*CuteQAccessibleActionInterfaceCall1)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void (*CuteQAccessibleActionInterfaceCall2)(const void *, const QString *, int *);
+typedef QString * (*CuteQAccessibleActionInterfaceCall2)(const void *, const QString *, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef void (*CuteQAccessibleActionInterfaceCall3)(const void *, const QString *, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef const QList<QString> * (*CuteQAccessibleActionInterfaceCall4)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(accessibility)
 class CuteQAccessibleActionInterface : public QAccessibleActionInterface {
 public:
   using QAccessibleActionInterface::QAccessibleActionInterface;
-  void *taken[3] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface19localizedActionNameERK7QString")) {
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface11actionNamesEv")) {
       taken[0] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface26localizedActionDescriptionERK7QString")) {
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface19localizedActionNameERK7QString")) {
       taken[1] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN26QAccessibleActionInterface8doActionERK7QString")) {
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface26localizedActionDescriptionERK7QString")) {
       taken[2] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZN26QAccessibleActionInterface8doActionERK7QString")) {
+      taken[3] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface20keyBindingsForActionERK7QString")) {
+      taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
@@ -47,17 +65,30 @@ public:
   }
 
 #if QT_CONFIG(accessibility)
+  //  QStringList QAccessibleActionInterface::actionNames() const
+  QStringList actionNames() const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQAccessibleActionInterfaceCall0 cuteCall = reinterpret_cast<CuteQAccessibleActionInterfaceCall0>(taken[0]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QStringList();
+  }
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
   //  QString QAccessibleActionInterface::localizedActionName(const QString
   //      &name) const
   QString localizedActionName(const QString &name) const override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQAccessibleActionInterfaceCall0 call = reinterpret_cast<CuteQAccessibleActionInterfaceCall0>(taken[0]);
-      QString * given = call(this, &name, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQAccessibleActionInterfaceCall1 cuteCall = reinterpret_cast<CuteQAccessibleActionInterfaceCall1>(taken[1]);
+      QString * cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QAccessibleActionInterface::localizedActionName(name);
@@ -68,14 +99,14 @@ public:
   //  QString QAccessibleActionInterface::localizedActionDescription(const
   //      QString &name) const
   QString localizedActionDescription(const QString &name) const override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQAccessibleActionInterfaceCall1 call = reinterpret_cast<CuteQAccessibleActionInterfaceCall1>(taken[1]);
-      QString * given = call(this, &name, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQAccessibleActionInterfaceCall2 cuteCall = reinterpret_cast<CuteQAccessibleActionInterfaceCall2>(taken[2]);
+      QString * cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QAccessibleActionInterface::localizedActionDescription(name);
@@ -85,12 +116,27 @@ public:
 #if QT_CONFIG(accessibility)
   //  void QAccessibleActionInterface::doAction(const QString &actionName)
   void doAction(const QString &actionName) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQAccessibleActionInterfaceCall2 call = reinterpret_cast<CuteQAccessibleActionInterfaceCall2>(taken[2]);
-      call(this, &actionName, &handled);
-      if (handled) return;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQAccessibleActionInterfaceCall3 cuteCall = reinterpret_cast<CuteQAccessibleActionInterfaceCall3>(taken[3]);
+      cuteCall(this, &actionName, &cuteHandled);
+      if (cuteHandled) return;
     }
+  }
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+  //  QStringList QAccessibleActionInterface::keyBindingsForAction(const
+  //      QString &actionName) const
+  QStringList keyBindingsForAction(
+      const QString &actionName) const override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQAccessibleActionInterfaceCall4 cuteCall = reinterpret_cast<CuteQAccessibleActionInterfaceCall4>(taken[4]);
+      const QList<QString> * cuteGiven = cuteCall(this, &actionName, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QStringList();
   }
 #endif  // QT_CONFIG(accessibility)
 };
@@ -266,6 +312,20 @@ QString *ritual_own_ZNK26QAccessibleActionInterface26localizedActionDescriptionE
   return new QString(
       self->QAccessibleActionInterface::localizedActionDescription(
           *name));
+}
+
+#endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(accessibility)
+
+//  QAccessibleActionInterface::QAccessibleActionInterface()
+extern "C" Q_DECL_EXPORT
+QAccessibleActionInterface *ritual_ZN26QAccessibleActionInterfaceC1Ev() {
+  return new CuteQAccessibleActionInterface();
 }
 
 #endif  // QT_CONFIG(accessibility)

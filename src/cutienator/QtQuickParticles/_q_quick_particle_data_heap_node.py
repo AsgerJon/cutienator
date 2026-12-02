@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 
 
 class QQuickParticleDataHeapNode(CuteMixin, metaclass=MetaCute):
@@ -40,8 +40,8 @@ class QQuickParticleDataHeapNode(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QQuickParticleDataHeapNode yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQuickParticleDataHeapNode that Python can read are attributes, 1 in all:
-  'time'; see the section 'NAMESPACE'.
+  QQuickParticleDataHeapNode that Python can read are attributes, 2 in all:
+  'time', 'data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +92,7 @@ class QQuickParticleDataHeapNode(CuteMixin, metaclass=MetaCute):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   time = Field()
+  data = Field()
 
   #  Virtual Variables
 
@@ -107,6 +108,22 @@ class QQuickParticleDataHeapNode(CuteMixin, metaclass=MetaCute):
     #  reads the data member int QQuickParticleDataHeapNode::time
     return self.uglySide.call('ritual_get_26QQuickParticleDataHeapNode4time')
 
+  @data.GET
+  def _getData(self) -> QSet[QQuickParticleData]:
+    """
+    Reads Qt's data member 'QSet<QQuickParticleData *>
+    QQuickParticleDataHeapNode::data' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickParticleDataHeapNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQuickParticleData *>
+    #      QQuickParticleDataHeapNode::data
+    address = self.uglySide.call(
+        'ritual_get_26QQuickParticleDataHeapNode4data',
+    )
+    from . import QQuickParticleData
+    return QSet[QQuickParticleData]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -121,6 +138,24 @@ class QQuickParticleDataHeapNode(CuteMixin, metaclass=MetaCute):
       raise TypeException('time', value, int)
     #  writes the data member int QQuickParticleDataHeapNode::time
     self.uglySide.call('ritual_set_26QQuickParticleDataHeapNode4time', value)
+
+  @data.SET
+  def _setData(self, value: QSet[QQuickParticleData]) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuickParticleData *>
+    QQuickParticleDataHeapNode::data'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleData
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuickParticleData](value)
+    if not isinstance(value, QSet[QQuickParticleData]):
+      raise TypeException('data', value, QSet[QQuickParticleData])
+    #  writes the data member QSet<QQuickParticleData *>
+    #      QQuickParticleDataHeapNode::data
+    self.uglySide.call(
+        'ritual_set_26QQuickParticleDataHeapNode4data', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,6 +15,9 @@
       "unsigned int", "unsigned int"
     ],
     "ritual_take_QSvgFeUnsupported": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK17QSvgFeUnsupported4typeEv": ["int", "address"]
+    "ritual_own_ZNK17QSvgFeUnsupported4typeEv": ["int", "address"],
+    "ritual_own_ZNK17QSvgFeUnsupported5applyERK4QMapI7QString6QImageEP8QPainterRK6QRectFSA_N5QtSvg9UnitTypesESC_": [
+      "address", "address", "address", "address", "address", "address", "unsigned int", "unsigned int"
+    ]
   }
 }

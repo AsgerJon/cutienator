@@ -203,10 +203,11 @@ class QGraphicsSceneLinearIndex(QGraphicsSceneIndex):
     """
     #  QList<QGraphicsItem *> QGraphicsSceneLinearIndex::items(Qt::SortOrder
     #      order) const
-    address = self.uglySide.call(
-        'ritual_ZNK25QGraphicsSceneLinearIndex5itemsEN2Qt9SortOrderE',
-        order.value,
-    )
+    ritual = 'ritual_ZNK25QGraphicsSceneLinearIndex5itemsEN2Qt9SortOrderE'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK25QGraphicsSceneLinearIndex5itemsEN2Qt9SortOrderE')
+    address = self.uglySide.call(ritual, order.value)
     from . import QGraphicsItem
     return QList[QGraphicsItem]._cuteOwning(address)
 
@@ -242,11 +243,14 @@ class QGraphicsSceneLinearIndex(QGraphicsSceneIndex):
     """
     #  QList<QGraphicsItem *> QGraphicsSceneLinearIndex::estimateItems(const
     #      QRectF &rect, Qt::SortOrder order) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK25QGraphicsSceneLinearIndex13estimateItemsERK6QRectFN2Qt'
-        '9SortOrderE',
-        self._valueOf(rect), order.value,
-    )
+        '9SortOrderE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK25QGraphicsSceneLinearIndex13estimateItemsERK6QRec'
+          'tFN2Qt9SortOrderE')
+    address = self.uglySide.call(ritual, self._valueOf(rect), order.value)
     from . import QGraphicsItem
     return QList[QGraphicsItem]._cuteOwning(address)
 

@@ -13,11 +13,21 @@ from typing import TYPE_CHECKING
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtQuick3DUtils import QSSGCameraId, QSSGExtensionId, QSSGNodeId
+from ..QtQuick3DUtils import QSSGResourceId
+from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
+
+  from . import QQuick3DObject
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QQuick3DObject = WAIT['QQuick3DObject']
 
 
 class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
@@ -32,26 +42,14 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQuick3DExtensionHelpers yet. It can be made from
+  Every function of Qt's QQuick3DExtensionHelpers that has a ritual and that
+  Python can call so far, 5 names in all: 'getNodeId', 'getResourceId',
+  'getCameraId', 'getExtensionId', 'getNodeIdType'. It can be made from
   Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGNodeId QQuick3DExtensionHelpers::getNodeId(const QQuick3DObject
-    &node)': gives the enum 'QSSGNodeId', whose class cannot be named here.
-  - Qt's 'QSSGResourceId QQuick3DExtensionHelpers::getResourceId(const
-    QQuick3DObject &resource)': gives the enum 'QSSGResourceId', whose class
-    cannot be named here.
-  - Qt's 'QSSGCameraId QQuick3DExtensionHelpers::getCameraId(const
-    QQuick3DObject &camera)': gives the enum 'QSSGCameraId', whose class
-    cannot be named here.
-  - Qt's 'QSSGExtensionId QQuick3DExtensionHelpers::getExtensionId(const
-    QQuick3DObject &extension)': gives the enum 'QSSGExtensionId', whose
-    class cannot be named here.
-  - Qt's 'QSSGRenderGraphObject::Type
-    QQuick3DExtensionHelpers::getNodeIdType(QSSGNodeId nodeId)': names the
-    enum 'QSSGNodeId', whose class cannot be named here.
   - Qt's 'QQuick3DExtensionHelpers::~QQuick3DExtensionHelpers()': the
     destructor: Python removes its C++ QQuick3DExtensionHelpers by it, and
     has no other use for it.
@@ -74,14 +72,176 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
   - A function giving a QQuick3DExtensionHelpers back gives a copy the ritual
     made for Python, in a new cute QQuick3DExtensionHelpers.
   - Each name of Qt's QQuick3DExtensionHelpers that has no cute function yet,
-    'getCameraId', 'getExtensionId', 'getNodeId', 'getNodeIdType',
-    'getResourceId', 'isNull', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'isNull', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QQuick3DObject)
+  def getNodeId(node: QQuick3DObject) -> QSSGNodeId:
+    """
+    Calls Qt's 'QSSGNodeId QQuick3DExtensionHelpers::getNodeId(const
+    QQuick3DObject &node)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dextensionhelpers.html#getNodeId
+
+    Parameters
+    ----------
+
+    node : QQuick3DObject
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QSSGNodeId
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QSSGNodeId(number)'
+      gives.
+    """
+    #  QSSGNodeId QQuick3DExtensionHelpers::getNodeId(const QQuick3DObject
+    #      &node)
+    return QSSGNodeId(Rituals.call(
+        'ritual_ZN24QQuick3DExtensionHelpers9getNodeIdERK14QQuick3DObject',
+        CuteMixin._addressOf(node),
+    ))
+
+  @staticmethod
+  @overload(QQuick3DObject)
+  def getResourceId(resource: QQuick3DObject) -> QSSGResourceId:
+    """
+    Calls Qt's 'QSSGResourceId QQuick3DExtensionHelpers::getResourceId(const
+    QQuick3DObject &resource)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dextensionhelpers.html#getResourceId
+
+    Parameters
+    ----------
+
+    resource : QQuick3DObject
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QSSGResourceId
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QSSGResourceId(number)'
+      gives.
+    """
+    #  QSSGResourceId QQuick3DExtensionHelpers::getResourceId(const
+    #      QQuick3DObject &resource)
+    return QSSGResourceId(Rituals.call(
+        'ritual_ZN24QQuick3DExtensionHelpers13getResourceIdERK14QQuick3DObj'
+        'ect',
+        CuteMixin._addressOf(resource),
+    ))
+
+  @staticmethod
+  @overload(QQuick3DObject)
+  def getCameraId(camera: QQuick3DObject) -> QSSGCameraId:
+    """
+    Calls Qt's 'QSSGCameraId QQuick3DExtensionHelpers::getCameraId(const
+    QQuick3DObject &camera)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dextensionhelpers.html#getCameraId
+
+    Parameters
+    ----------
+
+    camera : QQuick3DObject
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QSSGCameraId
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QSSGCameraId(number)'
+      gives.
+    """
+    #  QSSGCameraId QQuick3DExtensionHelpers::getCameraId(const
+    #      QQuick3DObject &camera)
+    return QSSGCameraId(Rituals.call(
+        'ritual_ZN24QQuick3DExtensionHelpers11getCameraIdERK14QQuick3DObjec'
+        't',
+        CuteMixin._addressOf(camera),
+    ))
+
+  @staticmethod
+  @overload(QQuick3DObject)
+  def getExtensionId(extension: QQuick3DObject) -> QSSGExtensionId:
+    """
+    Calls Qt's 'QSSGExtensionId
+    QQuick3DExtensionHelpers::getExtensionId(const QQuick3DObject
+    &extension)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dextensionhelpers.html#getExtensionId
+
+    Parameters
+    ----------
+
+    extension : QQuick3DObject
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QSSGExtensionId
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QSSGExtensionId(number)'
+      gives.
+    """
+    #  QSSGExtensionId QQuick3DExtensionHelpers::getExtensionId(const
+    #      QQuick3DObject &extension)
+    return QSSGExtensionId(Rituals.call(
+        'ritual_ZN24QQuick3DExtensionHelpers14getExtensionIdERK14QQuick3DOb'
+        'ject',
+        CuteMixin._addressOf(extension),
+    ))
+
+  @staticmethod
+  @overload(QSSGNodeId)
+  def getNodeIdType(nodeId: QSSGNodeId) -> QSSGRenderGraphObject.Type:
+    """
+    Calls Qt's 'QSSGRenderGraphObject::Type
+    QQuick3DExtensionHelpers::getNodeIdType(QSSGNodeId nodeId)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dextensionhelpers.html#getNodeIdType
+
+    Parameters
+    ----------
+
+    nodeId : QSSGNodeId
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QSSGRenderGraphObject.Type
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QSSGRenderGraphObject.Type(number)' gives.
+    """
+    #  QSSGRenderGraphObject::Type
+    #      QQuick3DExtensionHelpers::getNodeIdType(QSSGNodeId nodeId)
+    return QSSGRenderGraphObject.Type(Rituals.call(
+        'ritual_ZN24QQuick3DExtensionHelpers13getNodeIdTypeE10QSSGNodeId',
+        nodeId.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,71 +353,6 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def getCameraId(*__, **_) -> Never:
-    """
-    Qt's 'QSSGCameraId QQuick3DExtensionHelpers::getCameraId(const
-    QQuick3DObject &camera)': gives the enum 'QSSGCameraId', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQuick3DExtensionHelpers.getCameraId' has no cute function yet. "
-        "Qt's 'QSSGCameraId QQuick3DExtensionHelpers::getCameraId(const "
-        "QQuick3DObject &camera)': gives the enum 'QSSGCameraId', whose "
-        "class cannot be named here.")
-
-  @staticmethod
-  def getExtensionId(*__, **_) -> Never:
-    """
-    Qt's 'QSSGExtensionId QQuick3DExtensionHelpers::getExtensionId(const
-    QQuick3DObject &extension)': gives the enum 'QSSGExtensionId', whose
-    class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQuick3DExtensionHelpers.getExtensionId' has no cute function "
-        "yet. Qt's 'QSSGExtensionId "
-        "QQuick3DExtensionHelpers::getExtensionId(const QQuick3DObject "
-        "&extension)': gives the enum 'QSSGExtensionId', whose class cannot "
-        "be named here.")
-
-  @staticmethod
-  def getNodeId(*__, **_) -> Never:
-    """
-    Qt's 'QSSGNodeId QQuick3DExtensionHelpers::getNodeId(const QQuick3DObject
-    &node)': gives the enum 'QSSGNodeId', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQuick3DExtensionHelpers.getNodeId' has no cute function yet. "
-        "Qt's 'QSSGNodeId QQuick3DExtensionHelpers::getNodeId(const "
-        "QQuick3DObject &node)': gives the enum 'QSSGNodeId', whose class "
-        "cannot be named here.")
-
-  @staticmethod
-  def getNodeIdType(*__, **_) -> Never:
-    """
-    Qt's 'QSSGRenderGraphObject::Type
-    QQuick3DExtensionHelpers::getNodeIdType(QSSGNodeId nodeId)': names the
-    enum 'QSSGNodeId', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQuick3DExtensionHelpers.getNodeIdType' has no cute function yet. "
-        "Qt's 'QSSGRenderGraphObject::Type "
-        "QQuick3DExtensionHelpers::getNodeIdType(QSSGNodeId nodeId)': names "
-        "the enum 'QSSGNodeId', whose class cannot be named here.")
-
-  @staticmethod
-  def getResourceId(*__, **_) -> Never:
-    """
-    Qt's 'QSSGResourceId QQuick3DExtensionHelpers::getResourceId(const
-    QQuick3DObject &resource)': gives the enum 'QSSGResourceId', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQuick3DExtensionHelpers.getResourceId' has no cute function yet. "
-        "Qt's 'QSSGResourceId QQuick3DExtensionHelpers::getResourceId(const "
-        "QQuick3DObject &resource)': gives the enum 'QSSGResourceId', whose "
-        "class cannot be named here.")
 
   @staticmethod
   def isNull(*__, **_) -> Never:

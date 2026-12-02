@@ -105,6 +105,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QBarSet": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QBarSet": ["address"],
     "ritual_list_make_QBarSet_ptr": ["address"],
     "ritual_list_add_QBarSet_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QBarSet_ptr": ["long long", "address"],

@@ -108,6 +108,7 @@
     "ritual_take_QQuickGraphsSurfaceNode": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickGraphsSurfaceNode": ["address"],
     "ritual_own_ZN23QQuickGraphsSurfaceNode16setSelectionModeE6QFlagsIN10QtGraphs3D13SelectionFlagEE": [
       "nothing", "address", "int"
     ],

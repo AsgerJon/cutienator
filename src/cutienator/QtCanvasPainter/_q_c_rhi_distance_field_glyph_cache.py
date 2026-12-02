@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -53,17 +53,19 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCRhiDistanceFieldGlyphCache that has a ritual and
-  that Python can call so far, 19 names in all: 'setRawFont',
+  that Python can call so far, 20 names in all: 'setRawFont',
   'createTexture', 'resizeTexture', 'optimizeAfterRendering',
   'commitResourceUpdate', 'getTextures', 'solidTileTexCoord',
   'ensureSolidTileTexture', 'ensureSolidTile', 'uploadSolidTileIfNeeded',
-  'maxTextureSize', 'markGlyphsToRender', 'useTextureResizeWorkaround',
-  'updateRhiTexture', 'glyphMetrics', 'fontScale', 'distanceFieldRadius',
-  'textureInfo', 'ensureUpdateBatch'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QCRhiDistanceFieldGlyphCache that
-  Python can read are attributes, 13 in all: 'm_rhi', 'm_areaAllocator',
-  'm_batch', 'm_position', 'm_glyphs', 'm_referenceFont', 'm_maxTextureSize',
-  'm_maxTextureCount', 'm_textures', 'm_currentReferenceFont',
+  'maxTextureSize', 'markGlyphsToRender', 'releaseGlyphs',
+  'useTextureResizeWorkaround', 'updateRhiTexture', 'glyphMetrics',
+  'fontScale', 'distanceFieldRadius', 'textureInfo', 'ensureUpdateBatch'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QCRhiDistanceFieldGlyphCache that Python can read are attributes, 17 in
+  all: 'm_rhi', 'm_areaAllocator', 'm_batch', 'm_position', 'm_glyphs',
+  'm_referenceFont', 'm_maxTextureSize', 'm_maxTextureCount',
+  'm_populatingGlyphs', 'm_unusedGlyphs', 'm_referencedThisFrame',
+  'm_referencedPrevFrame', 'm_textures', 'm_currentReferenceFont',
   'm_solidTileTexCoord', 'm_solidTileTexture', 'm_solidTileUploadPending';
   see the section 'NAMESPACE'.
 
@@ -78,9 +80,6 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   - Qt's 'QList<TextureInfo> &QCRhiDistanceFieldGlyphCache::getTextures()':
     gives 'QList<QCRhiDistanceFieldGlyphCache::TextureInfo>', which has no
     cute class yet.
-  - Qt's 'void QCRhiDistanceFieldGlyphCache::releaseGlyphs(const
-    QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -101,10 +100,9 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QCRhiDistanceFieldGlyphCache.
   - Each name of Qt's QCRhiDistanceFieldGlyphCache that has no cute function
     yet, 'addGlyphs', 'emptyData', 'generateVertices', 'glyphData',
-    'populate', 'referenceGlyphs', 'releaseGlyphs', 'requestGlyphs',
-    'setGlyphTexture', 'setGlyphs', 'setGlyphsPosition', 'storeGlyphs',
-    'update', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'populate', 'referenceGlyphs', 'requestGlyphs', 'setGlyphTexture',
+    'setGlyphs', 'setGlyphsPosition', 'storeGlyphs', 'update', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QCRhiDistanceFieldGlyphCache, each a class
@@ -2399,6 +2397,10 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   m_referenceFont = Field()
   m_maxTextureSize = Field()
   m_maxTextureCount = Field()
+  m_populatingGlyphs = Field()
+  m_unusedGlyphs = Field()
+  m_referencedThisFrame = Field()
+  m_referencedPrevFrame = Field()
   m_textures = Field()
   m_currentReferenceFont = Field()
   m_solidTileTexCoord = Field()
@@ -2521,6 +2523,70 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_28QCRhiDistanceFieldGlyphCache17m_maxTextureCount',
     )
+
+  @m_populatingGlyphs.GET
+  def _getM_populatingGlyphs(self) -> QSet['quint32']:
+    """
+    Reads Qt's data member 'QSet<glyph_t>
+    QCRhiDistanceFieldGlyphCache::m_populatingGlyphs' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCRhiDistanceFieldGlyphCache. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<glyph_t>
+    #      QCRhiDistanceFieldGlyphCache::m_populatingGlyphs
+    address = self.uglySide.call(
+        'ritual_get_28QCRhiDistanceFieldGlyphCache18m_populatingGlyphs',
+    )
+    return QSet['quint32']._cuteInside(address, self)
+
+  @m_unusedGlyphs.GET
+  def _getM_unusedGlyphs(self) -> QSet['quint32']:
+    """
+    Reads Qt's data member 'QSet<glyph_t>
+    QCRhiDistanceFieldGlyphCache::m_unusedGlyphs' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCRhiDistanceFieldGlyphCache. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<glyph_t>
+    #      QCRhiDistanceFieldGlyphCache::m_unusedGlyphs
+    address = self.uglySide.call(
+        'ritual_get_28QCRhiDistanceFieldGlyphCache14m_unusedGlyphs',
+    )
+    return QSet['quint32']._cuteInside(address, self)
+
+  @m_referencedThisFrame.GET
+  def _getM_referencedThisFrame(self) -> QSet['quint32']:
+    """
+    Reads Qt's data member 'QSet<glyph_t>
+    QCRhiDistanceFieldGlyphCache::m_referencedThisFrame' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QCRhiDistanceFieldGlyphCache. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<glyph_t>
+    #      QCRhiDistanceFieldGlyphCache::m_referencedThisFrame
+    address = self.uglySide.call(
+        'ritual_get_28QCRhiDistanceFieldGlyphCache21m_referencedThisFrame',
+    )
+    return QSet['quint32']._cuteInside(address, self)
+
+  @m_referencedPrevFrame.GET
+  def _getM_referencedPrevFrame(self) -> QSet['quint32']:
+    """
+    Reads Qt's data member 'QSet<glyph_t>
+    QCRhiDistanceFieldGlyphCache::m_referencedPrevFrame' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QCRhiDistanceFieldGlyphCache. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<glyph_t>
+    #      QCRhiDistanceFieldGlyphCache::m_referencedPrevFrame
+    address = self.uglySide.call(
+        'ritual_get_28QCRhiDistanceFieldGlyphCache21m_referencedPrevFrame',
+    )
+    return QSet['quint32']._cuteInside(address, self)
 
   @m_textures.GET
   def _getM_textures(self) -> QList[TextureInfo]:
@@ -2867,6 +2933,78 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_28QCRhiDistanceFieldGlyphCache17m_maxTextureCount',
         value,
+    )
+
+  @m_populatingGlyphs.SET
+  def _setM_populatingGlyphs(self, value: QSet['quint32']) -> None:
+    """
+    Writes Qt's data member 'QSet<glyph_t>
+    QCRhiDistanceFieldGlyphCache::m_populatingGlyphs'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet['quint32'](value)
+    if not isinstance(value, QSet['quint32']):
+      raise TypeException('m_populatingGlyphs', value, QSet['quint32'])
+    #  writes the data member QSet<glyph_t>
+    #      QCRhiDistanceFieldGlyphCache::m_populatingGlyphs
+    self.uglySide.call(
+        'ritual_set_28QCRhiDistanceFieldGlyphCache18m_populatingGlyphs',
+        self._valueOf(value),
+    )
+
+  @m_unusedGlyphs.SET
+  def _setM_unusedGlyphs(self, value: QSet['quint32']) -> None:
+    """
+    Writes Qt's data member 'QSet<glyph_t>
+    QCRhiDistanceFieldGlyphCache::m_unusedGlyphs'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet['quint32'](value)
+    if not isinstance(value, QSet['quint32']):
+      raise TypeException('m_unusedGlyphs', value, QSet['quint32'])
+    #  writes the data member QSet<glyph_t>
+    #      QCRhiDistanceFieldGlyphCache::m_unusedGlyphs
+    self.uglySide.call(
+        'ritual_set_28QCRhiDistanceFieldGlyphCache14m_unusedGlyphs',
+        self._valueOf(value),
+    )
+
+  @m_referencedThisFrame.SET
+  def _setM_referencedThisFrame(self, value: QSet['quint32']) -> None:
+    """
+    Writes Qt's data member 'QSet<glyph_t>
+    QCRhiDistanceFieldGlyphCache::m_referencedThisFrame'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet['quint32'](value)
+    if not isinstance(value, QSet['quint32']):
+      raise TypeException('m_referencedThisFrame', value, QSet['quint32'])
+    #  writes the data member QSet<glyph_t>
+    #      QCRhiDistanceFieldGlyphCache::m_referencedThisFrame
+    self.uglySide.call(
+        'ritual_set_28QCRhiDistanceFieldGlyphCache21m_referencedThisFrame',
+        self._valueOf(value),
+    )
+
+  @m_referencedPrevFrame.SET
+  def _setM_referencedPrevFrame(self, value: QSet['quint32']) -> None:
+    """
+    Writes Qt's data member 'QSet<glyph_t>
+    QCRhiDistanceFieldGlyphCache::m_referencedPrevFrame'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet['quint32'](value)
+    if not isinstance(value, QSet['quint32']):
+      raise TypeException('m_referencedPrevFrame', value, QSet['quint32'])
+    #  writes the data member QSet<glyph_t>
+    #      QCRhiDistanceFieldGlyphCache::m_referencedPrevFrame
+    self.uglySide.call(
+        'ritual_set_28QCRhiDistanceFieldGlyphCache21m_referencedPrevFrame',
+        self._valueOf(value),
     )
 
   @m_textures.SET
@@ -3252,6 +3390,30 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         self._valueOf(glyphs),
     )
 
+  @overload(QSet['quint32'])
+  def releaseGlyphs(self, glyphs: QSet['quint32']) -> None:
+    """
+    Calls Qt's 'void QCRhiDistanceFieldGlyphCache::releaseGlyphs(const
+    QSet<glyph_t> &glyphs)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcrhidistancefieldglyphcache.html#releaseGlyphs
+
+    Parameters
+    ----------
+
+    glyphs : QSet['quint32']
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QCRhiDistanceFieldGlyphCache::releaseGlyphs(const QSet<glyph_t>
+    #      &glyphs)
+    self.uglySide.call(
+        'ritual_ZN28QCRhiDistanceFieldGlyphCache13releaseGlyphsERK4QSetIjE',
+        self._valueOf(glyphs),
+    )
+
   @overload(QRhiTexture, QRhiTexture, QSize)
   @overload(QRhiTexture, NoneType, QSize)
   @overload(NoneType, QRhiTexture, QSize)
@@ -3427,19 +3589,6 @@ class QCRhiDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         "QCRhiDistanceFieldGlyphCache::referenceGlyphs(const "
         "QVarLengthArray<glyph_t, 16> &glyphs)': names "
         "'QVarLengthArray<glyph_t, 16>', which has no cute class yet.")
-
-  @staticmethod
-  def releaseGlyphs(*__, **_) -> Never:
-    """
-    Qt's 'void QCRhiDistanceFieldGlyphCache::releaseGlyphs(const
-    QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QCRhiDistanceFieldGlyphCache.releaseGlyphs' has no cute function "
-        "yet. Qt's 'void QCRhiDistanceFieldGlyphCache::releaseGlyphs(const "
-        "QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def requestGlyphs(*__, **_) -> Never:

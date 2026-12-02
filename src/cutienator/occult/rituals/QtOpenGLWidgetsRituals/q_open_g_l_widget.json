@@ -79,6 +79,7 @@
     ],
     "ritual_ZNK13QOpenGLWidget11paintEngineEv": ["address", "address"],
     "ritual_take_QOpenGLWidget": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QOpenGLWidget": ["address"],
     "ritual_own_ZN13QOpenGLWidget12initializeGLEv": ["nothing", "address"],
     "ritual_own_ZN13QOpenGLWidget8resizeGLEii": [
       "nothing", "address", "int", "int"

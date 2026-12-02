@@ -71,6 +71,7 @@
     "ritual_ZN9QTimeLine6d_funcEv": ["address", "address"],
     "ritual_ZNK9QTimeLine6d_funcEv": ["address", "address"],
     "ritual_take_QTimeLine": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTimeLine": ["address"],
     "ritual_own_ZNK9QTimeLine12valueForTimeEi": ["double", "address", "int"],
     "ritual_own_ZN9QTimeLine10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"

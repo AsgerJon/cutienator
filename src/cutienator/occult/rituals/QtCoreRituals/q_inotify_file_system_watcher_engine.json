@@ -39,11 +39,18 @@
     "ritual_take_QInotifyFileSystemWatcherEngine": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QInotifyFileSystemWatcherEngine": ["address"],
     "ritual_get_31QInotifyFileSystemWatcherEngine9inotifyFd": [
       "int", "address"
     ],
     "ritual_set_31QInotifyFileSystemWatcherEngine9inotifyFd": [
       "nothing", "address", "int"
+    ],
+    "ritual_own_ZN31QInotifyFileSystemWatcherEngine8addPathsERK5QListI7QStringEPS2_S5_": [
+      "address", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN31QInotifyFileSystemWatcherEngine11removePathsERK5QListI7QStringEPS2_S5_": [
+      "address", "address", "address", "address", "address"
     ]
   }
 }

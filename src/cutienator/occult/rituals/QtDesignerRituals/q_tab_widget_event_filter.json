@@ -53,6 +53,7 @@
     "ritual_take_QTabWidgetEventFilter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QTabWidgetEventFilter": ["address"],
     "ritual_own_ZN21QTabWidgetEventFilter11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
     ],

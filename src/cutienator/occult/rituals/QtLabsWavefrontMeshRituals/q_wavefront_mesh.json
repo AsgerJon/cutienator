@@ -52,6 +52,7 @@
     "ritual_ZN14QWavefrontMesh6d_funcEv": ["address", "address"],
     "ritual_ZNK14QWavefrontMesh6d_funcEv": ["address", "address"],
     "ritual_take_QWavefrontMesh": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWavefrontMesh": ["address"],
     "ritual_own_ZN14QWavefrontMesh14updateGeometryEP11QSGGeometryiiRK6QRectFS4_": [
       "address", "address", "address", "int", "int", "address", "address"
     ],

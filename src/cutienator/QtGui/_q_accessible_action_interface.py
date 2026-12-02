@@ -16,7 +16,7 @@ from ..occult import Rituals
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -37,9 +37,8 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
   'keyBindingsForAction', 'pressAction', 'increaseAction', 'decreaseAction',
   'showMenuAction', 'setFocusAction', 'showOnScreenAction', 'toggleAction',
   'scrollLeftAction', 'scrollRightAction', 'scrollUpAction',
-  'scrollDownAction', 'nextPageAction', 'previousPageAction'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'scrollDownAction', 'nextPageAction', 'previousPageAction'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,9 +49,7 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 25 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  4 of the 25 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -65,9 +62,6 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAccessibleActionInterface.
-  - Each name of Qt's QAccessibleActionInterface that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -379,32 +373,21 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAccessibleActionInterface'
 
-  #  A C++ QAccessibleActionInterface Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAccessibleActionInterface Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAccessibleActionInterface'
-
-  #  The functions Qt calls itself that QAccessibleActionInterface is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'actionNames': (
-          'QStringList QAccessibleActionInterface::actionNames() const',
-      ),
-      'keyBindingsForAction': (
-          'QStringList '
-          'QAccessibleActionInterface::keyBindingsForAction(const QString '
-          '&) const',
-      ),
-  }
 
   #  The functions Qt calls itself that QAccessibleActionInterface is the
   #  first to declare. A class of a program built on it can write one anew,
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
   __virtual_functions__ = {
+      'actionNames': (
+          ('_ZNK26QAccessibleActionInterface11actionNamesEv',
+           ('address', 'list', 'QList|text'),
+           ()),
+      ),
       'localizedActionName': (
           ('_ZNK26QAccessibleActionInterface19localizedActionNameERK7QStrin'
            'g',
@@ -428,6 +411,14 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
                ('address', 'text', ''),
            )),
       ),
+      'keyBindingsForAction': (
+          ('_ZNK26QAccessibleActionInterface20keyBindingsForActionERK7QStri'
+           'ng',
+           ('address', 'list', 'QList|text'),
+           (
+               ('address', 'text', ''),
+           )),
+      ),
   }
 
   #  Fallback Variables
@@ -442,9 +433,13 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def actionNames(self) -> QStringList:
     """
-    Calls Qt's 'QStringList QAccessibleActionInterface::actionNames() const'.
+    Qt's 'QStringList QAccessibleActionInterface::actionNames() const', an
+    abstract method: a class built on QAccessibleActionInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleactioninterface.html#actionNames
@@ -455,12 +450,6 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QAccessibleActionInterface::actionNames() const
-    address = self._callAs(
-        'QAccessibleActionInterface',
-        'ritual_ZNK26QAccessibleActionInterface11actionNamesEv',
-    )
-    return QStringList._cuteOwning(address)
 
   @overload(str)
   def localizedActionName(self, name: str) -> str:
@@ -528,11 +517,14 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     return self._callAs('QAccessibleActionInterface', ritual, name)
 
   @overload(str)
+  @abstract
   def keyBindingsForAction(self, actionName: str) -> QStringList:
     """
-    Calls Qt's 'QStringList
-    QAccessibleActionInterface::keyBindingsForAction(const QString
-    &actionName) const'.
+    Qt's 'QStringList QAccessibleActionInterface::keyBindingsForAction(const
+    QString &actionName) const', an abstract method: a class built on
+    QAccessibleActionInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleactioninterface.html
@@ -549,15 +541,6 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QAccessibleActionInterface::keyBindingsForAction(const
-    #      QString &actionName) const
-    address = self._callAs(
-        'QAccessibleActionInterface',
-        'ritual_ZNK26QAccessibleActionInterface20keyBindingsForActionERK7QS'
-        'tring',
-        actionName,
-    )
-    return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -575,18 +558,20 @@ class QAccessibleActionInterface(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QAccessibleActionInterface::QAccessibleActionInterface()': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QAccessibleActionInterface::QAccessibleActionInterface()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleactioninterface.html
     """
-    raise NotImplementedError(
-        "'QAccessibleActionInterface.__init__' has no cute function yet. "
-        "Qt's 'QAccessibleActionInterface::QAccessibleActionInterface()': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+    #  QAccessibleActionInterface::QAccessibleActionInterface()
+    self._noteCreation(QAccessibleActionInterface, lambda: Rituals.call(
+        'ritual_ZN26QAccessibleActionInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

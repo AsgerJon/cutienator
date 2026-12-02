@@ -32,6 +32,7 @@
     "ritual_ZN15QTextBlockGroup6d_funcEv": ["address", "address"],
     "ritual_ZNK15QTextBlockGroup6d_funcEv": ["address", "address"],
     "ritual_take_QTextBlockGroup": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTextBlockGroup": ["address"],
     "ritual_own_ZN15QTextBlockGroup13blockInsertedERK10QTextBlock": [
       "nothing", "address", "address"
     ],

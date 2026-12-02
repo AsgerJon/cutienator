@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from ..QtGui import QShader
 from . import QSGRenderContext, QSGRendererInterface
 
@@ -77,11 +78,11 @@ class QSGDefaultRenderContext(QSGRenderContext):
   'glyphCacheResourceUpdates', 'deferredReleaseGlyphCacheTexture',
   'resetGlyphCacheResources'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QSGDefaultRenderContext that Python
-  can read are attributes, 9 in all: 'm_initParams', 'm_rhi',
+  can read are attributes, 10 in all: 'm_initParams', 'm_rhi',
   'm_maxTextureSize', 'm_rhiAtlasManager', 'm_currentFrameCommandBuffer',
   'm_currentFrameRenderPass', 'm_currentDevicePixelRatio',
-  'm_useDepthBufferFor2D', 'm_glyphCacheResourceUpdates'; see the section
-  'NAMESPACE'.
+  'm_useDepthBufferFor2D', 'm_glyphCacheResourceUpdates',
+  'm_pendingGlyphCacheTextures'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -509,7 +510,7 @@ class QSGDefaultRenderContext(QSGRenderContext):
   #  QSGDefaultRenderContext is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QSGContext',)
 
-  #  A C++ QSGDefaultRenderContext Python makes is of a C++ class of ours, in
+  #  A C++ QSGDefaultRenderContext Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSGDefaultRenderContext'
@@ -549,6 +550,7 @@ class QSGDefaultRenderContext(QSGRenderContext):
   m_currentDevicePixelRatio = Field()
   m_useDepthBufferFor2D = Field()
   m_glyphCacheResourceUpdates = Field()
+  m_pendingGlyphCacheTextures = Field()
 
   #  Virtual Variables
 
@@ -674,6 +676,23 @@ class QSGDefaultRenderContext(QSGRenderContext):
     )
     from ..QtGui import QRhiResourceUpdateBatch
     return QRhiResourceUpdateBatch._cuteAt(address)
+
+  @m_pendingGlyphCacheTextures.GET
+  def _getM_pendingGlyphCacheTextures(self) -> QSet[QRhiTexture]:
+    """
+    Reads Qt's data member 'QSet<QRhiTexture *>
+    QSGDefaultRenderContext::m_pendingGlyphCacheTextures' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSGDefaultRenderContext. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<QRhiTexture *>
+    #      QSGDefaultRenderContext::m_pendingGlyphCacheTextures
+    address = self.uglySide.call(
+        'ritual_get_23QSGDefaultRenderContext27m_pendingGlyphCacheTextures',
+    )
+    from ..QtGui import QRhiTexture
+    return QSet[QRhiTexture]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -1062,6 +1081,29 @@ class QSGDefaultRenderContext(QSGRenderContext):
     self.uglySide.call(
         'ritual_set_23QSGDefaultRenderContext27m_glyphCacheResourceUpdates',
         self._addressOf(value),
+    )
+
+  @m_pendingGlyphCacheTextures.SET
+  def _setM_pendingGlyphCacheTextures(
+      self,
+      value: QSet[QRhiTexture],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<QRhiTexture *>
+    QSGDefaultRenderContext::m_pendingGlyphCacheTextures'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if isinstance(value, (list, tuple)):
+      value = QSet[QRhiTexture](value)
+    if not isinstance(value, QSet[QRhiTexture]):
+      raise TypeException(
+          'm_pendingGlyphCacheTextures', value, QSet[QRhiTexture])
+    #  writes the data member QSet<QRhiTexture *>
+    #      QSGDefaultRenderContext::m_pendingGlyphCacheTextures
+    self.uglySide.call(
+        'ritual_set_23QSGDefaultRenderContext27m_pendingGlyphCacheTextures',
+        self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

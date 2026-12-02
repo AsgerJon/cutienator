@@ -33,6 +33,7 @@
       "address", "address", "double", "double"
     ],
     "ritual_take_PolarDomain": ["bool", "address", "chars", "address"],
+    "ritual_method_list_PolarDomain": ["address"],
     "ritual_own_ZN11PolarDomain7setSizeERK6QSizeF": [
       "nothing", "address", "address"
     ],
@@ -43,6 +44,9 @@
     "ritual_ZN11PolarDomainC1EP7QObject": ["address", "address"],
     "ritual_own_ZNK11PolarDomain22calculateGeometryPointERK7QPointFRb": [
       "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK11PolarDomain23calculateGeometryPointsERK5QListI7QPointFE": [
+      "address", "address", "address"
     ]
   }
 }

@@ -23,6 +23,7 @@
     "ritual_take_QOpenGLContextGroup": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QOpenGLContextGroup": ["address"],
     "ritual_list_make_QOpenGLContextGroup_ptr": ["address"],
     "ritual_list_add_QOpenGLContextGroup_ptr": [
       "nothing", "address", "address"

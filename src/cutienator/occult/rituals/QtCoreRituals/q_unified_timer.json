@@ -78,6 +78,7 @@
       "int", "address"
     ],
     "ritual_take_QUnifiedTimer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QUnifiedTimer": ["address"],
     "ritual_own_ZN13QUnifiedTimer10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],

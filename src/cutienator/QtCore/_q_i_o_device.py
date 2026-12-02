@@ -82,8 +82,8 @@ class QIODevice(QObject, QIODeviceBase):
   ------------------
 
   7 of the 74 functions Qt declares: 3 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open; 2 not a gap; 2 forbidden.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open; 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -171,8 +171,8 @@ class QIODevice(QObject, QIODeviceBase):
       'QIODeviceBase': 'ritual_cast_QIODevice_QIODeviceBase',
   }
 
-  #  A C++ QIODevice Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QIODevice Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QIODevice'
 
@@ -620,25 +620,25 @@ class QIODevice(QObject, QIODeviceBase):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QIODevice::QIODevice()': the class is abstract, so C++ cannot
-      make one, and the C++ class of ours does not fill in every function it
+      make one, and the Cute++ class does not fill in every function it
       leaves open.
     - Qt's 'QIODevice::QIODevice(QObject *parent)': the class is abstract, so
-      C++ cannot make one, and the C++ class of ours does not fill in every
+      C++ cannot make one, and the Cute++ class does not fill in every
       function it leaves open.
     - Qt's 'QIODevice::QIODevice(QIODevicePrivate &dd, QObject *parent)': the
-      class is abstract, so C++ cannot make one, and the C++ class of ours
-      does not fill in every function it leaves open.
+      class is abstract, so C++ cannot make one, and the Cute++ class does
+      not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QIODevice.__init__' has no cute function yet. Qt's "
         "'QIODevice::QIODevice()': the class is abstract, so C++ cannot "
-        "make one, and the C++ class of ours does not fill in every "
-        "function it leaves open. Qt's 'QIODevice::QIODevice(QObject "
-        "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open. "
-        "Qt's 'QIODevice::QIODevice(QIODevicePrivate &dd, QObject "
-        "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+        "make one, and the Cute++ class does not fill in every function it "
+        "leaves open. Qt's 'QIODevice::QIODevice(QObject *parent)': the "
+        "class is abstract, so C++ cannot make one, and the Cute++ class "
+        "does not fill in every function it leaves open. Qt's "
+        "'QIODevice::QIODevice(QIODevicePrivate &dd, QObject *parent)': the "
+        "class is abstract, so C++ cannot make one, and the Cute++ class "
+        "does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -25,6 +25,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_AxisAnimation": ["bool", "address", "chars", "address"],
+    "ritual_method_list_AxisAnimation": ["address"],
     "ritual_own_ZNK13AxisAnimation12interpolatedERK8QVariantS2_d": [
       "address", "address", "address", "address", "double"
     ],

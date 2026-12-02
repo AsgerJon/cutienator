@@ -24,12 +24,12 @@ from ..QtCore import Qt, QList, QObject
 from . import QAbstractAxis, QChart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEasingCurve, QMetaObject
   from ..QtWidgets import QGraphicsItem
   from . import AbstractDomain, ChartItem, ChartPresenter, ChartTheme
-  from . import QLegend, QLegendMarker
+  from . import QAbstractSeries, QLegend, QLegendMarker
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -37,6 +37,7 @@ else:
   AbstractDomain = WAIT['AbstractDomain']
   ChartPresenter = WAIT['ChartPresenter']
   ChartTheme = WAIT['ChartTheme']
+  QAbstractSeries = WAIT['QtCharts:QAbstractSeries']
   QEasingCurve = WAIT['QEasingCurve']
   QGraphicsItem = WAIT['QGraphicsItem']
   QLegend = WAIT['QLegend']
@@ -62,12 +63,11 @@ class QAbstractSeriesPrivate(QObject):
   'initializeDomain', 'initializeAxes', 'initializeTheme',
   'initializeGraphics', 'initializeAnimations', 'createLegendMarkers',
   'defaultAxisType', 'createDefaultAxis', 'chartItem', 'setDomain', 'domain',
-  'setPresenter', 'presenter', 'chart', 'setBlockOpenGL', 'countChanged'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back. The data members of Qt's QAbstractSeriesPrivate that
-  Python can read are attributes, 9 in all: 'q_ptr', 'm_chart', 'm_axes',
-  'm_name', 'm_visible', 'm_opacity', 'm_presenter', 'm_useOpenGL',
-  'm_blockOpenGL'; see the section 'NAMESPACE'.
+  'setPresenter', 'presenter', 'chart', 'setBlockOpenGL', 'countChanged'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QAbstractSeriesPrivate that Python can read are attributes, 9 in all:
+  'q_ptr', 'm_chart', 'm_axes', 'm_name', 'm_visible', 'm_opacity',
+  'm_presenter', 'm_useOpenGL', 'm_blockOpenGL'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,9 +82,7 @@ class QAbstractSeriesPrivate(QObject):
   What has no ritual
   ------------------
 
-  3 of the 24 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 24 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -100,9 +98,6 @@ class QAbstractSeriesPrivate(QObject):
   - Qt tells when it has removed the C++ QAbstractSeriesPrivate. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractSeriesPrivate that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,21 +159,16 @@ class QAbstractSeriesPrivate(QObject):
   #  makes each a 'Signal'.
   __qt_signals__ = ('countChanged',)
 
-  #  A C++ QAbstractSeriesPrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  What C++ makes a QAbstractSeriesPrivate of, unasked, where a
+  #  QAbstractSeriesPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QAbstractSeriesPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractSeries',)
+
+  #  A C++ QAbstractSeriesPrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractSeriesPrivate'
-
-  #  The functions Qt calls itself that QAbstractSeriesPrivate is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'createLegendMarkers': (
-          'QList<QLegendMarker *> '
-          'QAbstractSeriesPrivate::createLegendMarkers(QLegend *)',
-      ),
-  }
 
   #  The functions Qt calls itself that QAbstractSeriesPrivate is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
@@ -220,6 +210,13 @@ class QAbstractSeriesPrivate(QObject):
                ('int', 'flags', 'QtCharts:QChart.AnimationOption'),
                ('int', 'number', ''),
                ('address', 'address', 'QtCore:QEasingCurve'),
+           )),
+      ),
+      'createLegendMarkers': (
+          ('_ZN22QAbstractSeriesPrivate19createLegendMarkersEP7QLegend',
+           ('address', 'list', 'QList|QtCharts:QLegendMarker'),
+           (
+               ('address', 'address', 'QtCharts:QLegend'),
            )),
       ),
       'defaultAxisType': (
@@ -694,18 +691,29 @@ class QAbstractSeriesPrivate(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QAbstractSeries)
+  @overload(NoneType)
+  def __init__(self, q: Optional[QAbstractSeries]) -> None:
     """
-    Qt's 'QAbstractSeriesPrivate::QAbstractSeriesPrivate(QAbstractSeries
-    *q)': the class is abstract, so C++ cannot make one, and the C++ class of
-    ours does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QAbstractSeriesPrivate::QAbstractSeriesPrivate(QAbstractSeries *q)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractseriesprivate.html#QAbstractSeriesPrivate
+
+    Parameters
+    ----------
+
+    q : Optional[QAbstractSeries]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QAbstractSeriesPrivate.__init__' has no cute function yet. Qt's "
-        "'QAbstractSeriesPrivate::QAbstractSeriesPrivate(QAbstractSeries "
-        "*q)': the class is abstract, so C++ cannot make one, and the C++ "
-        "class of ours does not fill in every function it leaves open.")
+    #  QAbstractSeriesPrivate::QAbstractSeriesPrivate(QAbstractSeries *q)
+    self._noteCreation(QAbstractSeriesPrivate, lambda: Rituals.call(
+        'ritual_ZN22QAbstractSeriesPrivateC1EP15QAbstractSeries',
+        self._addressOf(q),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -839,13 +847,17 @@ class QAbstractSeriesPrivate(QObject):
 
   @overload(QLegend)
   @overload(NoneType)
+  @abstract
   def createLegendMarkers(
       self,
       legend: Optional[QLegend],
   ) -> QList[QLegendMarker]:
     """
-    Calls Qt's 'QList<QLegendMarker *>
-    QAbstractSeriesPrivate::createLegendMarkers(QLegend *legend)'.
+    Qt's 'QList<QLegendMarker *>
+    QAbstractSeriesPrivate::createLegendMarkers(QLegend *legend)', an
+    abstract method: a class built on QAbstractSeriesPrivate writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractseriesprivate.html#createLegendMarkers
@@ -863,14 +875,6 @@ class QAbstractSeriesPrivate(QObject):
     QList[QLegendMarker]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QLegendMarker *>
-    #      QAbstractSeriesPrivate::createLegendMarkers(QLegend *legend)
-    address = self.uglySide.call(
-        'ritual_ZN22QAbstractSeriesPrivate19createLegendMarkersEP7QLegend',
-        self._addressOf(legend),
-    )
-    from . import QLegendMarker
-    return QList[QLegendMarker]._cuteOwning(address)
 
   def chartItem(self) -> Optional[ChartItem]:
     """

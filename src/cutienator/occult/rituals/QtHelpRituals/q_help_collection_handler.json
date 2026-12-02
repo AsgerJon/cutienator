@@ -147,6 +147,7 @@
     "ritual_take_QHelpCollectionHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QHelpCollectionHandler": ["address"],
     "ritual_drop_QHelpCollectionHandler__QList_QHelpCollectionHandler_ContentsData": [
       "nothing", "address"
     ],

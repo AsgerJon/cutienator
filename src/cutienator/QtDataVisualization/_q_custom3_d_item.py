@@ -160,8 +160,8 @@ class QCustom3DItem(QObject):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QCustom3DItemPrivate',)
 
-  #  A C++ QCustom3DItem Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QCustom3DItem Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QCustom3DItem'
 

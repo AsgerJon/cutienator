@@ -237,6 +237,7 @@
     "ritual_take_Abstract3DRenderer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Abstract3DRenderer": ["address"],
     "ritual_own_ZN18Abstract3DRenderer17updateCustomItemsEv": [
       "nothing", "address"
     ],
@@ -732,6 +733,15 @@
     ],
     "ritual_own_ZN18Abstract3DRenderer15fixMeshFileNameER7QStringN17QAbstract3DSeries4MeshE": [
       "nothing", "address", "address", "int"
+    ],
+    "ritual_own_ZN18Abstract3DRenderer12updateSeriesERK5QListIP17QAbstract3DSeriesE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN18Abstract3DRenderer16updateCustomDataERK5QListIP13QCustom3DItemE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN18Abstract3DRenderer18modifiedSeriesListERK5QListIP17QAbstract3DSeriesE": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -29,6 +29,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QVariant = WAIT['QVariant']
+  QVirtualKeyboardAbstractInputMethodPrivate = WAIT['QVirtualKeyboardAbstractInputMethodPrivate']
   QVirtualKeyboardTrace = WAIT['QVirtualKeyboardTrace']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -56,8 +57,8 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   'selectionListRemoveItem', 'patternRecognitionModes', 'traceBegin',
   'traceEnd', 'clickPreeditText', 'selectionListChanged',
   'selectionListActiveItemChanged', 'selectionListsChanged', 'reset',
-  'update', 'clearInputMode', 'setInputEngine'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'update', 'clearInputMode', 'setInputEngine'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,9 +86,7 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   What has no ritual
   ------------------
 
-  4 of the 35 functions Qt declares: 2 not a gap; 2 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 35 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -104,7 +103,7 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QVirtualKeyboardAbstractInputMethod that has no cute
-    function yet, '__init__', 'reselect', holds a function that raises
+    function yet, 'reselect', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -184,8 +183,15 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
       'selectionListsChanged',
   )
 
-  #  A C++ QVirtualKeyboardAbstractInputMethod Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  What C++ makes a QVirtualKeyboardAbstractInputMethod of, unasked, where
+  #  a QVirtualKeyboardAbstractInputMethod is taken: the one argument of each
+  #  constructor Qt does not declare 'explicit'. A call given one of these
+  #  where a QVirtualKeyboardAbstractInputMethod is taken makes one of it;
+  #  see 'CuteSpace'.
+  __implicit_from__ = ('QVirtualKeyboardAbstractInputMethodPrivate',)
+
+  #  A C++ QVirtualKeyboardAbstractInputMethod Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QVirtualKeyboardAbstractInputMethod'
 
@@ -195,25 +201,6 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   #  refused, since Qt would never call what it wrote; see
   #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'inputModes': (
-          'QList<QVirtualKeyboardInputEngine::InputMode> '
-          'QVirtualKeyboardAbstractInputMethod::inputModes(const QString &)',
-      ),
-      'selectionLists': (
-          'QList<QVirtualKeyboardSelectionListModel::Type> '
-          'QVirtualKeyboardAbstractInputMethod::selectionLists()',
-      ),
-      'patternRecognitionModes': (
-          'QList<QVirtualKeyboardInputEngine::PatternRecognitionMode> '
-          'QVirtualKeyboardAbstractInputMethod::patternRecognitionModes() '
-          'const',
-      ),
-      'traceBegin': (
-          'QVirtualKeyboardTrace '
-          '*QVirtualKeyboardAbstractInputMethod::traceBegin(int, '
-          'QVirtualKeyboardInputEngine::PatternRecognitionMode, const '
-          'QVariantMap &, const QVariantMap &)',
-      ),
       'reselect': (
           'bool QVirtualKeyboardAbstractInputMethod::reselect(int, const '
           'QVirtualKeyboardInputEngine::ReselectFlags &)',
@@ -225,6 +212,14 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   #  anew, and Qt then calls that. For each name: the key C++ knows the
   #  function by, what it gives, and what it takes.
   __virtual_functions__ = {
+      'inputModes': (
+          ('_ZN35QVirtualKeyboardAbstractInputMethod10inputModesERK7QString',
+           ('address', 'list',
+            'QList|QtVirtualKeyboard:QVirtualKeyboardInputEngine.InputMode'),
+           (
+               ('address', 'text', ''),
+           )),
+      ),
       'setInputMode': (
           ('_ZN35QVirtualKeyboardAbstractInputMethod12setInputModeERK7QStri'
            'ngN27QVirtualKeyboardInputEngine9InputModeE',
@@ -253,6 +248,12 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
                ('address', 'text', ''),
                ('int', 'flags', 'QtCore:Qt.KeyboardModifier'),
            )),
+      ),
+      'selectionLists': (
+          ('_ZN35QVirtualKeyboardAbstractInputMethod14selectionListsEv',
+           ('address', 'list',
+            'QList|QtVirtualKeyboard:QVirtualKeyboardSelectionListModel.Type'),
+           ()),
       ),
       'selectionListItemCount': (
           ('_ZN35QVirtualKeyboardAbstractInputMethod22selectionListItemCoun'
@@ -293,6 +294,26 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
                ('int', 'enum',
                 'QtVirtualKeyboard:QVirtualKeyboardSelectionListModel.Type'),
                ('int', 'number', ''),
+           )),
+      ),
+      'patternRecognitionModes': (
+          ('_ZNK35QVirtualKeyboardAbstractInputMethod23patternRecognitionMo'
+           'desEv',
+           ('address', 'list',
+            'QList|QtVirtualKeyboard:QVirtualKeyboardInputEngine.PatternRecognitionMode'),
+           ()),
+      ),
+      'traceBegin': (
+          ('_ZN35QVirtualKeyboardAbstractInputMethod10traceBeginEiN27QVirtu'
+           'alKeyboardInputEngine22PatternRecognitionModeERK4QMapI7QString8'
+           'QVariantES7_',
+           ('address', 'address', 'QtVirtualKeyboard:QVirtualKeyboardTrace'),
+           (
+               ('int', 'number', ''),
+               ('int', 'enum',
+                'QtVirtualKeyboard:QVirtualKeyboardInputEngine.PatternRecognitionMode'),
+               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+               ('address', 'map', 'QMap|str|QtCore:QVariant'),
            )),
       ),
       'traceEnd': (
@@ -427,10 +448,14 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     #  QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>
     #      QVirtualKeyboardAbstractInputMethod::patternRecognitionModes()
     #      const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK35QVirtualKeyboardAbstractInputMethod23patternRecognitio'
-        'nModesEv',
-    )
+        'nModesEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK35QVirtualKeyboardAbstractInputMethod23patternReco'
+          'gnitionModesEv')
+    address = self.uglySide.call(ritual)
     return QList[QVirtualKeyboardInputEngine.PatternRecognitionMode]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -527,31 +552,70 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QVirtualKeyboardAbstractInputMethodPrivate)
+  @overload(QVirtualKeyboardAbstractInputMethodPrivate, QObject)
+  @overload(QVirtualKeyboardAbstractInputMethodPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QVirtualKeyboardAbstractInputMethodPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
     """
-    - Qt's 'QVirtualKeyboardAbstractInputMethod::
-      QVirtualKeyboardAbstractInputMethod(
-      QVirtualKeyboardAbstractInputMethodPrivate &dd, QObject *parent)': the
-      class is abstract, so C++ cannot make one, and the C++ class of ours
-      does not fill in every function it leaves open.
-    - Qt's 'QVirtualKeyboardAbstractInputMethod::
-      QVirtualKeyboardAbstractInputMethod(QObject *parent)': the class is
-      abstract, so C++ cannot make one, and the C++ class of ours does not
-      fill in every function it leaves open.
+    Notes what was given, for Qt's 'QVirtualKeyboardAbstractInputMethod::
+    QVirtualKeyboardAbstractInputMethod(
+    QVirtualKeyboardAbstractInputMethodPrivate &dd, QObject *parent)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvirtualkeyboardabstractinputmethod.html
+
+    Parameters
+    ----------
+
+    dd : QVirtualKeyboardAbstractInputMethodPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QVirtualKeyboardAbstractInputMethod.__init__' has no cute "
-        "function yet. Qt's "
-        "'QVirtualKeyboardAbstractInputMethod::QVirtualKeyboardAbstractInput"
-        "Method(QVirtualKeyboardAbstractInputMethodPrivate &dd, QObject "
-        "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open. "
-        "Qt's "
-        "'QVirtualKeyboardAbstractInputMethod::QVirtualKeyboardAbstractInput"
-        "Method(QObject *parent)': the class is abstract, so C++ cannot "
-        "make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  QVirtualKeyboardAbstractInputMethod::
+    #      QVirtualKeyboardAbstractInputMethod(
+    #      QVirtualKeyboardAbstractInputMethodPrivate &dd, QObject *parent)
+    self._noteCreation(
+        QVirtualKeyboardAbstractInputMethod, lambda: Rituals.call(
+            'ritual_ZN35QVirtualKeyboardAbstractInputMethodC1ER42QVirtualKe'
+            'yboardAbstractInputMethodPrivateP7QObject',
+            self._addressOf(dd), self._addressOf(parent, 'QObject'),
+        ))
+
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
+    """
+    Notes what was given, for Qt's 'QVirtualKeyboardAbstractInputMethod::
+    QVirtualKeyboardAbstractInputMethod(QObject *parent)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvirtualkeyboardabstractinputmethod.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QVirtualKeyboardAbstractInputMethod::
+    #      QVirtualKeyboardAbstractInputMethod(QObject *parent)
+    self._noteCreation(
+        QVirtualKeyboardAbstractInputMethod, lambda: Rituals.call(
+            'ritual_ZN35QVirtualKeyboardAbstractInputMethodC1EP7QObject',
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,13 +661,17 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     return QVirtualKeyboardAbstractInputMethodPrivate._cuteAt(address)
 
   @overload(str)
+  @abstract
   def inputModes(
       self,
       locale: str,
   ) -> QList[QVirtualKeyboardInputEngine.InputMode]:
     """
-    Calls Qt's 'QList<QVirtualKeyboardInputEngine::InputMode>
-    QVirtualKeyboardAbstractInputMethod::inputModes(const QString &locale)'.
+    Qt's 'QList<QVirtualKeyboardInputEngine::InputMode>
+    QVirtualKeyboardAbstractInputMethod::inputModes(const QString &locale)',
+    an abstract method: a class built on QVirtualKeyboardAbstractInputMethod
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qvirtualkeyboardabstractinputmethod.html
@@ -620,15 +688,6 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     QList[QVirtualKeyboardInputEngine.InputMode]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QVirtualKeyboardInputEngine::InputMode>
-    #      QVirtualKeyboardAbstractInputMethod::inputModes(const QString
-    #      &locale)
-    address = self.uglySide.call(
-        'ritual_ZN35QVirtualKeyboardAbstractInputMethod10inputModesERK7QStr'
-        'ing',
-        locale,
-    )
-    return QList[QVirtualKeyboardInputEngine.InputMode]._cuteOwning(address)
 
   @overload(Qt.Key, str, Qt.KeyboardModifiers)
   @abstract
@@ -677,9 +736,13 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     """
     #  QList<QVirtualKeyboardSelectionListModel::Type>
     #      QVirtualKeyboardAbstractInputMethod::selectionLists()
-    address = self.uglySide.call(
-        'ritual_ZN35QVirtualKeyboardAbstractInputMethod14selectionListsEv',
-    )
+    ritual = (
+        'ritual_ZN35QVirtualKeyboardAbstractInputMethod14selectionListsEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN35QVirtualKeyboardAbstractInputMethod14selectionLis'
+          'tsEv')
+    address = self.uglySide.call(ritual)
     return QList[QVirtualKeyboardSelectionListModel.Type]._cuteOwning(address)
 
   @overload(QVirtualKeyboardSelectionListModel.Type)
@@ -883,10 +946,17 @@ class QVirtualKeyboardAbstractInputMethod(QObject):
     #      QVirtualKeyboardInputEngine::PatternRecognitionMode
     #      patternRecognitionMode, const QVariantMap &traceCaptureDeviceInfo,
     #      const QVariantMap &traceScreenInfo)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN35QVirtualKeyboardAbstractInputMethod10traceBeginEiN27QVi'
         'rtualKeyboardInputEngine22PatternRecognitionModeERK4QMapI7QString8'
-        'QVariantES7_',
+        'QVariantES7_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN35QVirtualKeyboardAbstractInputMethod10traceBeginEi'
+          'N27QVirtualKeyboardInputEngine22PatternRecognitionModeERK4QMapI7'
+          'QString8QVariantES7_')
+    address = self.uglySide.call(
+        ritual,
         traceId, patternRecognitionMode.value,
         self._valueOf(traceCaptureDeviceInfo),
         self._valueOf(traceScreenInfo),

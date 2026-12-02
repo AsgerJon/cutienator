@@ -8,6 +8,8 @@
 //  write there; its rituals no longer stand under defined(Q_OS_LINUX), as
 //  the code taken from Qt they call no longer does. Kept as it is when the
 //  generator runs again.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtGui/qtguiglobal.h>
 #include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
 #if QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
@@ -1006,3 +1008,47 @@ bool ritual_own_ZN12QVkSwapChain17isFormatSupportedEN13QRhiSwapChain6FormatE(
 
 #endif  // QT_CONFIG(vulkan)
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(vulkan)
+
+//  QSet<QVkSwapChain *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QVkSwapChain *> *ritual_qset_make_QVkSwapChain_ptr() {
+  return new QSet<QVkSwapChain *>();
+}
+
+//  void QSet<QVkSwapChain *>::insert(const QVkSwapChain * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QVkSwapChain_ptr(
+    QSet<QVkSwapChain *> *self,
+    QVkSwapChain *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QVkSwapChain *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QVkSwapChain_ptr(
+    const QSet<QVkSwapChain *> *self) {
+  return self->size();
+}
+
+//  const QVkSwapChain * &QSet<QVkSwapChain *>::const_iterator::operator*()
+//      const
+extern "C" Q_DECL_EXPORT
+QVkSwapChain *ritual_qset_at_QVkSwapChain_ptr(
+    const QSet<QVkSwapChain *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QVkSwapChain *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QVkSwapChain_ptr(QSet<QVkSwapChain *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(vulkan)

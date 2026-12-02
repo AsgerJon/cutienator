@@ -27,6 +27,7 @@
     ],
     "ritual_ZNK16QmlAccelerometer13createReadingEv": ["address", "address"],
     "ritual_take_QmlAccelerometer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QmlAccelerometer": ["address"],
     "ritual_own_ZNK16QmlAccelerometer6sensorEv": ["address", "address"],
     "ritual_own_ZNK16QmlAccelerometer13createReadingEv": [
       "address", "address"

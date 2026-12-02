@@ -71,6 +71,7 @@
     ],
     "ritual_take_QTlsPrivate_DtlsCryptograph": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN11QTlsPrivate15DtlsCryptographC1Ev": ["address"]
   }
 }

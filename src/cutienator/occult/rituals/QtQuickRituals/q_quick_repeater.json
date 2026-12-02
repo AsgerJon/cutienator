@@ -63,6 +63,7 @@
     "ritual_ZN14QQuickRepeater6d_funcEv": ["address", "address"],
     "ritual_ZNK14QQuickRepeater6d_funcEv": ["address", "address"],
     "ritual_take_QQuickRepeater": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickRepeater": ["address"],
     "ritual_own_ZN14QQuickRepeater17componentCompleteEv": [
       "nothing", "address"
     ],

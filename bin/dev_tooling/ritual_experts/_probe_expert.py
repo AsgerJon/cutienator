@@ -372,7 +372,7 @@ class ProbeExpert(RitualExpert):
     stands, as one naming a type the header spells short and the tree
     does not know, never costs the class the others. What it refuses
     before every ritual, in a line pulling a file in, in code taken from
-    Qt's source or in a class of ours, is left for 'CopyExpert.settle'
+    Qt's source or in a Cute++ class, is left for 'CopyExpert.settle'
     and the tester to find.
     """
     from . import CopyExpert, HeldValueExpert, RitualFileExpert

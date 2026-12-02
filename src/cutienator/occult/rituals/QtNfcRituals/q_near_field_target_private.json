@@ -67,6 +67,7 @@
     "ritual_take_QNearFieldTargetPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QNearFieldTargetPrivate": ["address"],
     "ritual_own_ZNK23QNearFieldTargetPrivate3uidEv": ["address", "address"],
     "ritual_own_ZNK23QNearFieldTargetPrivate4typeEv": ["int", "address"],
     "ritual_own_ZNK23QNearFieldTargetPrivate13accessMethodsEv": [

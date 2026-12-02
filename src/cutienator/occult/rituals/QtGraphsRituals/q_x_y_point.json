@@ -16,6 +16,7 @@
     "ritual_ZN8QXYPoint2trEPKcS1_i": ["text", "chars", "chars", "int"],
     "ritual_ZN8QXYPointC1EP7QObject": ["address", "address"],
     "ritual_cast_QXYPoint_QPointF": ["address", "address"],
-    "ritual_take_QXYPoint": ["bool", "address", "chars", "address"]
+    "ritual_take_QXYPoint": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QXYPoint": ["address"]
   }
 }

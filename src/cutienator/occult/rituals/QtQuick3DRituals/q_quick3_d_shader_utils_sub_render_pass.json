@@ -45,6 +45,7 @@
     "ritual_take_QQuick3DShaderUtilsSubRenderPass": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DShaderUtilsSubRenderPass": ["address"],
     "ritual_own_ZN32QQuick3DShaderUtilsSubRenderPass12cloneCommandEv": [
       "address", "address"
     ],

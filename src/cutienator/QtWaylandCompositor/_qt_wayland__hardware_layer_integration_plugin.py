@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -23,7 +23,7 @@ from ..QtCore import QObject, QStringList
 from . import QtWayland
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -47,8 +47,7 @@ class HardwareLayerIntegrationPlugin(QObject):
 
   Every function of Qt's QtWayland::HardwareLayerIntegrationPlugin that has a
   ritual and that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'create'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'create'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,9 +64,7 @@ class HardwareLayerIntegrationPlugin(QObject):
   What has no ritual
   ------------------
 
-  3 of the 9 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 9 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -84,9 +81,6 @@ class HardwareLayerIntegrationPlugin(QObject):
     QtWayland::HardwareLayerIntegrationPlugin. Every call on the cute object,
     and every use of it as an argument, then raises 'RuntimeError', and
     nothing reaches C++.
-  - Each name of Qt's QtWayland::HardwareLayerIntegrationPlugin that has no
-    cute function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,21 +140,26 @@ class HardwareLayerIntegrationPlugin(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtWayland::HardwareLayerIntegrationPlugin'
 
-  #  A C++ QtWayland::HardwareLayerIntegrationPlugin Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ QtWayland::HardwareLayerIntegrationPlugin Python makes is of a
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtWayland_HardwareLayerIntegrationPlugin'
 
   #  The functions Qt calls itself that
-  #  QtWayland::HardwareLayerIntegrationPlugin is the first to declare and
-  #  that cannot be handed to Python yet, each as Qt declares it. A class of
-  #  a program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  QtWayland::HardwareLayerIntegrationPlugin is the first to declare. A
+  #  class of a program built on it can write one anew, and Qt then calls
+  #  that. For each name: the key C++ knows the function by, what it gives,
+  #  and what it takes.
+  __virtual_functions__ = {
       'create': (
-          'HardwareLayerIntegration '
-          '*QtWayland::HardwareLayerIntegrationPlugin::create(const '
-          'QString &, const QStringList &)',
+          ('_ZN9QtWayland30HardwareLayerIntegrationPlugin6createERK7QString'
+           'RK5QListIS1_E',
+           ('address', 'address',
+            'QtWaylandCompositor:QtWayland.HardwareLayerIntegration'),
+           (
+               ('address', 'text', ''),
+               ('address', 'list', 'QList|text'),
+           )),
       ),
   }
 
@@ -215,21 +214,32 @@ class HardwareLayerIntegrationPlugin(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QtWayland::HardwareLayerIntegrationPlugin::
-    HardwareLayerIntegrationPlugin(QObject *parent)': the class is abstract,
-    so C++ cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's
+    'QtWayland::HardwareLayerIntegrationPlugin::
+    HardwareLayerIntegrationPlugin(QObject *parent)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtwayland-hardwarelayerintegrationplugin.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QtWayland.HardwareLayerIntegrationPlugin.__init__' has no cute "
-        "function yet. Qt's "
-        "'QtWayland::HardwareLayerIntegrationPlugin::HardwareLayerIntegratio"
-        "nPlugin(QObject *parent)': the class is abstract, so C++ cannot "
-        "make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  QtWayland::HardwareLayerIntegrationPlugin::
+    #      HardwareLayerIntegrationPlugin(QObject *parent)
+    self._noteCreation(HardwareLayerIntegrationPlugin, lambda: Rituals.call(
+        'ritual_ZN9QtWayland30HardwareLayerIntegrationPluginC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -252,15 +262,19 @@ class HardwareLayerIntegrationPlugin(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str, QStringList)
+  @abstract
   def create(
       self,
       key: str,
       paramList: QStringList,
   ) -> Optional[QtWayland.HardwareLayerIntegration]:
     """
-    Calls Qt's 'HardwareLayerIntegration
+    Qt's 'HardwareLayerIntegration
     *QtWayland::HardwareLayerIntegrationPlugin::create(const QString &key,
-    const QStringList &paramList)'.
+    const QStringList &paramList)', an abstract method: a class built on
+    HardwareLayerIntegrationPlugin writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtwayland-hardwarelayerintegrationplugin.html
@@ -283,12 +297,3 @@ class HardwareLayerIntegrationPlugin(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  HardwareLayerIntegration
-    #      *QtWayland::HardwareLayerIntegrationPlugin::create(const QString
-    #      &key, const QStringList &paramList)
-    address = self.uglySide.call(
-        'ritual_ZN9QtWayland30HardwareLayerIntegrationPlugin6createERK7QStr'
-        'ingRK5QListIS1_E',
-        key, self._valueOf(paramList),
-    )
-    return QtWayland.HardwareLayerIntegration._cuteAt(address)

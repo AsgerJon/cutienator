@@ -87,8 +87,8 @@ class QQuick3DInstancing(QQuick3DObject):
   ------------------
 
   3 of the 40 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -753,8 +753,8 @@ class QQuick3DInstancing(QQuick3DObject):
       'shadowBoundsMaximumChanged',
   )
 
-  #  A C++ QQuick3DInstancing Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuick3DInstancing Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuick3DInstancing'
 
@@ -1011,14 +1011,14 @@ class QQuick3DInstancing(QQuick3DObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QQuick3DInstancing::QQuick3DInstancing(QQuick3DObject *parent)':
-    the class is abstract, so C++ cannot make one, and the C++ class of ours
-    does not fill in every function it leaves open.
+    the class is abstract, so C++ cannot make one, and the Cute++ class does
+    not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QQuick3DInstancing.__init__' has no cute function yet. Qt's "
         "'QQuick3DInstancing::QQuick3DInstancing(QQuick3DObject *parent)': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+        "the class is abstract, so C++ cannot make one, and the Cute++ "
+        "class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

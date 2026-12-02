@@ -128,6 +128,7 @@
     "ritual_take_QQmlTableModelColumn": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlTableModelColumn": ["address"],
     "ritual_drop_QQmlTableModelColumn__QHash_int_QString": [
       "nothing", "address"
     ],

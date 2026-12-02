@@ -18,20 +18,23 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QQuickAbstractAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QEasingCurve, QMetaObject, QVariant
-  from . import QQuickPropertyAnimationPrivate
+  from ..QtQml import QAbstractAnimationJob, QQmlProperty
+  from . import QQuickPropertyAnimationPrivate, QQuickStateAction
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QEasingCurve = WAIT['QEasingCurve']
+  QQmlProperty = WAIT['QQmlProperty']
   QQuickPropertyAnimationPrivate = WAIT['QQuickPropertyAnimationPrivate']
+  QQuickStateAction = WAIT['QQuickStateAction']
   QVariant = WAIT['QVariant']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,12 +55,13 @@ class QQuickPropertyAnimation(QQuickAbstractAnimation):
   -----------
 
   Every function of Qt's QQuickPropertyAnimation that has a ritual and that
-  Python can call so far, 24 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 26 names in all: 'metaObject', 'tr', 'd_func',
   'duration', 'setDuration', 'from_', 'setFrom', 'to', 'setTo', 'easing',
   'setEasing', 'target', 'setTargetObject', 'property', 'setProperty',
-  'properties', 'setProperties', 'durationChanged', 'fromChanged',
-  'toChanged', 'easingChanged', 'propertiesChanged', 'targetChanged',
-  'propertyChanged'. It can be made from Python, in 2 ways; see '__init__'.
+  'properties', 'setProperties', 'createTransitionActions', 'transition',
+  'durationChanged', 'fromChanged', 'toChanged', 'easingChanged',
+  'propertiesChanged', 'targetChanged', 'propertyChanged'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,15 +80,6 @@ class QQuickPropertyAnimation(QQuickAbstractAnimation):
     gives a type Python has no way to take yet.
   - Qt's 'QQmlListProperty<QObject> QQuickPropertyAnimation::exclude()':
     gives a type Python has no way to take yet.
-  - Qt's 'QQuickStateActions
-    QQuickPropertyAnimation::createTransitionActions(QQuickStateActions
-    &actions, QQmlProperties &modified, QObject *defaultTarget)': names
-    'QQuickStateActions', which has no cute class yet.
-  - Qt's 'QAbstractAnimationJob
-    *QQuickPropertyAnimation::transition(QQuickStateActions &actions,
-    QQmlProperties &modified, TransitionDirection direction, QObject
-    *defaultTarget)': names 'QQuickStateActions', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -106,8 +101,8 @@ class QQuickPropertyAnimation(QQuickAbstractAnimation):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickPropertyAnimation that has no cute function yet,
-    'createTransitionActions', 'exclude', 'targets', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'exclude', 'targets', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,7 +173,7 @@ class QQuickPropertyAnimation(QQuickAbstractAnimation):
   #  QQuickPropertyAnimation is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QObject',)
 
-  #  A C++ QQuickPropertyAnimation Python makes is of a C++ class of ours, in
+  #  A C++ QQuickPropertyAnimation Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickPropertyAnimation'
@@ -619,6 +614,133 @@ class QQuickPropertyAnimation(QQuickAbstractAnimation):
     from . import QQuickPropertyAnimationPrivate
     return QQuickPropertyAnimationPrivate._cuteAt(address)
 
+  @overload(QList[QQuickStateAction], QList[QQmlProperty])
+  @overload(QList[QQuickStateAction], QList[QQmlProperty], QObject)
+  @overload(QList[QQuickStateAction], QList[QQmlProperty], NoneType)
+  def createTransitionActions(
+      self,
+      actions: QList[QQuickStateAction],
+      modified: QList[QQmlProperty],
+      defaultTarget: Optional[QObject] = None,
+  ) -> Tuple[QList[QQuickStateAction], QList[QQuickStateAction], QList[QQmlProperty]]:
+    """
+    Calls Qt's 'QQuickStateActions
+    QQuickPropertyAnimation::createTransitionActions(QQuickStateActions
+    &actions, QQmlProperties &modified, QObject *defaultTarget)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpropertyanimation.html
+
+    Parameters
+    ----------
+
+    actions : QList[QQuickStateAction]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    modified : QList[QQmlProperty]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    defaultTarget : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[QList[QQuickStateAction], QList[QQuickStateAction], QList[QQmlProperty]]
+      A new cute list around the copy Qt gave back. Python owns it. Then what
+      Qt left in 'actions' and 'modified'.
+    """
+    #  QQuickStateActions QQuickPropertyAnimation::createTransitionActions(
+    #      QQuickStateActions &actions, QQmlProperties &modified, QObject
+    #      *defaultTarget)
+    address = self.uglySide.call(
+        'ritual_ZN23QQuickPropertyAnimation23createTransitionActionsER5QLis'
+        'tI17QQuickStateActionERS0_I12QQmlPropertyEP7QObject',
+        self._valueOf(actions), self._valueOf(modified),
+        self._addressOf(defaultTarget, 'QObject'),
+    )
+    from . import QQuickStateAction
+    given = QList[QQuickStateAction]._cuteOwning(address)
+    return given, actions, modified
+
+  @overload(
+      QList[QQuickStateAction], QList[QQmlProperty],
+      QQuickAbstractAnimation.TransitionDirection,
+  )
+  @overload(
+      QList[QQuickStateAction], QList[QQmlProperty],
+      QQuickAbstractAnimation.TransitionDirection, QObject,
+  )
+  @overload(
+      QList[QQuickStateAction], QList[QQmlProperty],
+      QQuickAbstractAnimation.TransitionDirection, NoneType,
+  )
+  def transition(
+      self,
+      actions: QList[QQuickStateAction],
+      modified: QList[QQmlProperty],
+      direction: QQuickAbstractAnimation.TransitionDirection,
+      defaultTarget: Optional[QObject] = None,
+  ) -> Tuple[Optional[QAbstractAnimationJob], QList[QQuickStateAction], QList[QQmlProperty]]:
+    """
+    Calls Qt's 'QAbstractAnimationJob
+    *QQuickPropertyAnimation::transition(QQuickStateActions &actions,
+    QQmlProperties &modified, TransitionDirection direction, QObject
+    *defaultTarget)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpropertyanimation.html#transition
+
+    Parameters
+    ----------
+
+    actions : QList[QQuickStateAction]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    modified : QList[QQmlProperty]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    direction : QQuickAbstractAnimation.TransitionDirection
+      Passed on as its number.
+
+    defaultTarget : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    Tuple[Optional[QAbstractAnimationJob], QList[QQuickStateAction], QList[QQmlProperty]]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object. Then what Qt left in 'actions' and 'modified'.
+    """
+    #  QAbstractAnimationJob
+    #      *QQuickPropertyAnimation::transition(QQuickStateActions &actions,
+    #      QQmlProperties &modified, TransitionDirection direction, QObject
+    #      *defaultTarget)
+    ritual = (
+        'ritual_ZN23QQuickPropertyAnimation10transitionER5QListI17QQuickSta'
+        'teActionERS0_I12QQmlPropertyEN23QQuickAbstractAnimation19Transitio'
+        'nDirectionEP7QObject')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN23QQuickPropertyAnimation10transitionER5QListI17QQu'
+          'ickStateActionERS0_I12QQmlPropertyEN23QQuickAbstractAnimation19T'
+          'ransitionDirectionEP7QObject')
+    address = self.uglySide.call(
+        ritual,
+        self._valueOf(actions), self._valueOf(modified), direction.value,
+        self._addressOf(defaultTarget, 'QObject'),
+    )
+    from ..QtQml import QAbstractAnimationJob
+    given = QAbstractAnimationJob._cuteAt(address)
+    return given, actions, modified
+
   @overload(int)
   def durationChanged(self, a0: int) -> None:
     """
@@ -722,21 +844,6 @@ class QQuickPropertyAnimation(QQuickAbstractAnimation):
     self.uglySide.call(
         'ritual_ZN23QQuickPropertyAnimation15propertyChangedEv',
     )
-
-  @staticmethod
-  def createTransitionActions(*__, **_) -> Never:
-    """
-    Qt's 'QQuickStateActions
-    QQuickPropertyAnimation::createTransitionActions(QQuickStateActions
-    &actions, QQmlProperties &modified, QObject *defaultTarget)': names
-    'QQuickStateActions', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickPropertyAnimation.createTransitionActions' has no cute "
-        "function yet. Qt's 'QQuickStateActions "
-        "QQuickPropertyAnimation::createTransitionActions(QQuickStateActions"
-        " &actions, QQmlProperties &modified, QObject *defaultTarget)': "
-        "names 'QQuickStateActions', which has no cute class yet.")
 
   @staticmethod
   def exclude(*__, **_) -> Never:

@@ -92,7 +92,7 @@ class PolarChartLayout(AbstractChartLayout):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('ChartPresenter',)
 
-  #  A C++ PolarChartLayout Python makes is of a C++ class of ours, in which
+  #  A C++ PolarChartLayout Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_PolarChartLayout'
@@ -142,10 +142,15 @@ class PolarChartLayout(AbstractChartLayout):
     """
     #  QRectF PolarChartLayout::calculateAxisMinimum(const QRectF &minimum,
     #      const QList<ChartAxisElement *> &axes) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK16PolarChartLayout20calculateAxisMinimumERK6QRectFRK5QLi'
-        'stIP16ChartAxisElementE',
-        self._valueOf(minimum), self._valueOf(axes),
+        'stIP16ChartAxisElementE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK16PolarChartLayout20calculateAxisMinimumERK6QRectF'
+          'RK5QListIP16ChartAxisElementE')
+    address = self.uglySide.call(
+        ritual, self._valueOf(minimum), self._valueOf(axes),
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)
@@ -188,10 +193,15 @@ class PolarChartLayout(AbstractChartLayout):
     """
     #  QRectF PolarChartLayout::calculateAxisGeometry(const QRectF &geometry,
     #      const QList<ChartAxisElement *> &axes, bool update) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK16PolarChartLayout21calculateAxisGeometryERK6QRectFRK5QL'
-        'istIP16ChartAxisElementEb',
-        self._valueOf(geometry), self._valueOf(axes), update,
+        'istIP16ChartAxisElementEb')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK16PolarChartLayout21calculateAxisGeometryERK6QRect'
+          'FRK5QListIP16ChartAxisElementEb')
+    address = self.uglySide.call(
+        ritual, self._valueOf(geometry), self._valueOf(axes), update,
     )
     from ..QtCore import QRectF
     return QRectF._cuteOwning(address)

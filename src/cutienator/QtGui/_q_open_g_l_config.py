@@ -21,11 +21,16 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
-  from ..QtCore import QByteArray, QVersionNumber
+  from ..QtCore import QByteArray, QJsonDocument, QVersionNumber
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QJsonDocument = WAIT['QJsonDocument']
+  QVersionNumber = WAIT['QVersionNumber']
 
 
 class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
@@ -40,24 +45,13 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QOpenGLConfig yet. It can be made from Python, in 2
+  Every function of Qt's QOpenGLConfig that has a ritual and that Python can
+  call so far, 1 name in all: 'gpuFeatures'. It can be made from Python, in 2
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const
-    QString &osName, const QVersionNumber &kernelVersion, const QString
-    &osVersion, const QJsonDocument &doc)': gives a type Python has no way to
-    take yet.
-  - Qt's 'QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const
-    QString &osName, const QVersionNumber &kernelVersion, const QString
-    &osVersion, const QString &fileName)': gives a type Python has no way to
-    take yet.
-  - Qt's 'QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const
-    QJsonDocument &doc)': gives a type Python has no way to take yet.
-  - Qt's 'QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const
-    QString &fileName)': gives a type Python has no way to take yet.
   - Qt's 'QOpenGLConfig::~QOpenGLConfig()': the destructor: Python removes
     its C++ QOpenGLConfig by it, and has no other use for it.
 
@@ -73,9 +67,6 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpenGLConfig back gives a copy the ritual made for
     Python, in a new cute QOpenGLConfig.
-  - Each name of Qt's QOpenGLConfig that has no cute function yet,
-    'gpuFeatures', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The classes Qt writes inside QOpenGLConfig, each a class in here as in
@@ -512,6 +503,180 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  @overload(Gpu, str, QVersionNumber, str, QJsonDocument)
+  def gpuFeatures(
+      gpu: Gpu,
+      osName: str,
+      kernelVersion: QVersionNumber,
+      osVersion: str,
+      doc: QJsonDocument,
+  ) -> QSet[str]:
+    """
+    Calls Qt's 'QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu,
+    const QString &osName, const QVersionNumber &kernelVersion, const QString
+    &osVersion, const QJsonDocument &doc)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglconfig.html#gpuFeatures
+
+    Parameters
+    ----------
+
+    gpu : Gpu
+      Passed on as a value: Qt reads the C++ QOpenGLConfig::Gpu, which stays
+      Python's own.
+
+    osName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    kernelVersion : QVersionNumber
+      Passed on as a value: Qt reads the C++ QVersionNumber, which stays
+      Python's own.
+
+    osVersion : str
+      Passed on as it is: a QString is made of it for the call.
+
+    doc : QJsonDocument
+      Passed on as a value: Qt reads the C++ QJsonDocument, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QSet[str]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const QString
+    #      &osName, const QVersionNumber &kernelVersion, const QString
+    #      &osVersion, const QJsonDocument &doc)
+    address = Rituals.call(
+        'ritual_ZN13QOpenGLConfig11gpuFeaturesERKNS_3GpuERK7QStringRK14QVer'
+        'sionNumberS5_RK13QJsonDocument',
+        CuteMixin._valueOf(gpu), osName, CuteMixin._valueOf(kernelVersion),
+        osVersion, CuteMixin._valueOf(doc),
+    )
+    return QSet[str]._cuteOwning(address)
+
+  @staticmethod
+  @overload(Gpu, str, QVersionNumber, str, str)
+  def gpuFeatures(
+      gpu: Gpu,
+      osName: str,
+      kernelVersion: QVersionNumber,
+      osVersion: str,
+      fileName: str,
+  ) -> QSet[str]:
+    """
+    Calls Qt's 'QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu,
+    const QString &osName, const QVersionNumber &kernelVersion, const QString
+    &osVersion, const QString &fileName)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglconfig.html#gpuFeatures
+
+    Parameters
+    ----------
+
+    gpu : Gpu
+      Passed on as a value: Qt reads the C++ QOpenGLConfig::Gpu, which stays
+      Python's own.
+
+    osName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    kernelVersion : QVersionNumber
+      Passed on as a value: Qt reads the C++ QVersionNumber, which stays
+      Python's own.
+
+    osVersion : str
+      Passed on as it is: a QString is made of it for the call.
+
+    fileName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QSet[str]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const QString
+    #      &osName, const QVersionNumber &kernelVersion, const QString
+    #      &osVersion, const QString &fileName)
+    address = Rituals.call(
+        'ritual_ZN13QOpenGLConfig11gpuFeaturesERKNS_3GpuERK7QStringRK14QVer'
+        'sionNumberS5_S5_',
+        CuteMixin._valueOf(gpu), osName, CuteMixin._valueOf(kernelVersion),
+        osVersion, fileName,
+    )
+    return QSet[str]._cuteOwning(address)
+
+  @staticmethod
+  @overload(Gpu, QJsonDocument)
+  def gpuFeatures(gpu: Gpu, doc: QJsonDocument) -> QSet[str]:
+    """
+    Calls Qt's 'QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu,
+    const QJsonDocument &doc)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglconfig.html#gpuFeatures
+
+    Parameters
+    ----------
+
+    gpu : Gpu
+      Passed on as a value: Qt reads the C++ QOpenGLConfig::Gpu, which stays
+      Python's own.
+
+    doc : QJsonDocument
+      Passed on as a value: Qt reads the C++ QJsonDocument, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QSet[str]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const
+    #      QJsonDocument &doc)
+    address = Rituals.call(
+        'ritual_ZN13QOpenGLConfig11gpuFeaturesERKNS_3GpuERK13QJsonDocument',
+        CuteMixin._valueOf(gpu), CuteMixin._valueOf(doc),
+    )
+    return QSet[str]._cuteOwning(address)
+
+  @staticmethod
+  @overload(Gpu, str)
+  def gpuFeatures(gpu: Gpu, fileName: str) -> QSet[str]:
+    """
+    Calls Qt's 'QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu,
+    const QString &fileName)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglconfig.html#gpuFeatures
+
+    Parameters
+    ----------
+
+    gpu : Gpu
+      Passed on as a value: Qt reads the C++ QOpenGLConfig::Gpu, which stays
+      Python's own.
+
+    fileName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QSet[str]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const QString
+    #      &fileName)
+    address = Rituals.call(
+        'ritual_ZN13QOpenGLConfig11gpuFeaturesERKNS_3GpuERK7QString',
+        CuteMixin._valueOf(gpu), fileName,
+    )
+    return QSet[str]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -616,34 +781,3 @@ class QOpenGLConfig(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def gpuFeatures(*__, **_) -> Never:
-    """
-    - Qt's 'QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const
-      QString &osName, const QVersionNumber &kernelVersion, const QString
-      &osVersion, const QJsonDocument &doc)': gives a type Python has no way
-      to take yet.
-    - Qt's 'QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const
-      QString &osName, const QVersionNumber &kernelVersion, const QString
-      &osVersion, const QString &fileName)': gives a type Python has no way
-      to take yet.
-    - Qt's 'QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const
-      QJsonDocument &doc)': gives a type Python has no way to take yet.
-    - Qt's 'QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const
-      QString &fileName)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLConfig.gpuFeatures' has no cute function yet. Qt's "
-        "'QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu &gpu, const "
-        "QString &osName, const QVersionNumber &kernelVersion, const "
-        "QString &osVersion, const QJsonDocument &doc)': gives a type "
-        "Python has no way to take yet. Qt's 'QSet<QString> "
-        "QOpenGLConfig::gpuFeatures(const Gpu &gpu, const QString &osName, "
-        "const QVersionNumber &kernelVersion, const QString &osVersion, "
-        "const QString &fileName)': gives a type Python has no way to take "
-        "yet. Qt's 'QSet<QString> QOpenGLConfig::gpuFeatures(const Gpu "
-        "&gpu, const QJsonDocument &doc)': gives a type Python has no way "
-        "to take yet. Qt's 'QSet<QString> QOpenGLConfig::gpuFeatures(const "
-        "Gpu &gpu, const QString &fileName)': gives a type Python has no "
-        "way to take yet.")

@@ -63,6 +63,7 @@
     "ritual_ZNK17QQuickButtonGroup6d_funcEv": ["address", "address"],
     "ritual_cast_QQuickButtonGroup_QQmlParserStatus": ["address", "address"],
     "ritual_take_QQuickButtonGroup": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickButtonGroup": ["address"],
     "ritual_own_ZN17QQuickButtonGroup10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN17QQuickButtonGroup17componentCompleteEv": [
       "nothing", "address"

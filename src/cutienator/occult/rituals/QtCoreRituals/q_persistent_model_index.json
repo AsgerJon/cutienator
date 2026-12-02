@@ -106,6 +106,15 @@
     ],
     "ritual_list_drop_QPersistentModelIndex": ["nothing", "address"],
     "ritual_get_21QPersistentModelIndex1d": ["address", "address"],
-    "ritual_set_21QPersistentModelIndex1d": ["nothing", "address", "address"]
+    "ritual_set_21QPersistentModelIndex1d": ["nothing", "address", "address"],
+    "ritual_qset_make_QPersistentModelIndex": ["address"],
+    "ritual_qset_add_QPersistentModelIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QPersistentModelIndex": ["long long", "address"],
+    "ritual_qset_at_QPersistentModelIndex": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QPersistentModelIndex": ["nothing", "address"]
   }
 }

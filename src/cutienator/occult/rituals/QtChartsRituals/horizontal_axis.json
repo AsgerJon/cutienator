@@ -14,9 +14,13 @@
       "nothing", "address"
     ],
     "ritual_take_HorizontalAxis": ["bool", "address", "chars", "address"],
+    "ritual_method_list_HorizontalAxis": ["address"],
     "ritual_own_ZNK14HorizontalAxis8sizeHintEN2Qt8SizeHintERK6QSizeF": [
       "address", "address", "int", "address"
     ],
-    "ritual_own_ZN14HorizontalAxis14updateGeometryEv": ["nothing", "address"]
+    "ritual_own_ZN14HorizontalAxis14updateGeometryEv": ["nothing", "address"],
+    "ritual_ZN14HorizontalAxisC1EP13QAbstractAxisP13QGraphicsItemb": [
+      "address", "address", "address", "bool"
+    ]
   }
 }

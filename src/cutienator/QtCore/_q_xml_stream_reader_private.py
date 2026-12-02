@@ -23,17 +23,18 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QList, QXmlStreamGrammar, QXmlStreamPrivateTagStack
-from . import QXmlStreamReader, QtPrivate
+from . import QList, QStringConverter, QXmlStreamGrammar
+from . import QXmlStreamPrivateTagStack, QXmlStreamReader, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QChar, QLatin1String
+  from . import QByteArray, QChar, QLatin1String
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QChar = WAIT['QChar']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -57,12 +58,13 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
   -----------
 
   Every function of Qt's QXmlStreamReaderPrivate that has a ritual and that
-  Python can call so far, 39 names in all: 'q_func', 'init',
-  'referenceEntity', 'isValidToken', 'resolvePublicNamespaces', 'resolveDtd',
-  'resolveCharRef', 'startDocument', 'resume', 'entitiesMustBeDeclared',
-  'reallocateStack', 'sym', 'clearTextBuffer', 'symString', 'symView',
-  'symName', 'symPrefix', 'clearSym', 'filterCarriageReturn', 'getChar',
-  'peekChar', 'putChar', 'putString', 'putStringLiteral', 'putReplacement',
+  Python can call so far, 40 names in all: 'q_func', 'init',
+  'appendDataWithEncoding', 'referenceEntity', 'isValidToken',
+  'resolvePublicNamespaces', 'resolveDtd', 'resolveCharRef', 'startDocument',
+  'resume', 'entitiesMustBeDeclared', 'reallocateStack', 'sym',
+  'clearTextBuffer', 'symString', 'symView', 'symName', 'symPrefix',
+  'clearSym', 'filterCarriageReturn', 'getChar', 'peekChar', 'putChar',
+  'putString', 'putStringLiteral', 'putReplacement',
   'putReplacementInAttributeValue', 'getChar_helper', 'scanUntil',
   'scanString', 'injectToken', 'resolveUndeclaredEntity',
   'fastScanLiteralContent', 'fastScanSpace', 'fastScanContentCharList',
@@ -95,9 +97,6 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     *QXmlStreamReaderPrivate::q_func()' takes.
   - Qt's 'QXmlStreamReaderPrivate::~QXmlStreamReaderPrivate()': the
     destructor: Python never removes a C++ QXmlStreamReaderPrivate.
-  - Qt's 'void QXmlStreamReaderPrivate::appendDataWithEncoding(const
-    QByteArray &data, QStringDecoder::Encoding enc)': takes a type Python has
-    no way to hand over yet.
   - Qt's 'void QXmlStreamReaderPrivate::setType(const
     QXmlStreamReader::TokenType t)': takes a type Python has no way to hand
     over yet.
@@ -123,12 +122,11 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     is as in C++.
   - Python never removes the C++ QXmlStreamReaderPrivate.
   - Each name of Qt's QXmlStreamReaderPrivate that has no cute function yet,
-    'appendDataWithEncoding', 'checkPublicLiteral', 'checkStartDocument',
-    'checkToken', 'consumeRule', 'namespaceForPrefix', 'parse',
-    'parseEntity', 'parseError', 'resolveTag', 'scanAfterDefaultDecl',
-    'scanAfterLangleBang', 'scanAttType', 'scanNData', 'scanPublicOrSystem',
-    'setType', 'symQName', 'write', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'checkPublicLiteral', 'checkStartDocument', 'checkToken', 'consumeRule',
+    'namespaceForPrefix', 'parse', 'parseEntity', 'parseError', 'resolveTag',
+    'scanAfterDefaultDecl', 'scanAfterLangleBang', 'scanAttType',
+    'scanNData', 'scanPublicOrSystem', 'setType', 'symQName', 'write', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QXmlStreamReaderPrivate, each a class in here
@@ -327,22 +325,21 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     -----------
 
     No function of Qt's QXmlStreamReaderPrivate::BufferAndEncoding yet. It
-    can be made from Python, in 2 ways; see '__init__'. The data members of
+    can be made from Python, in 3 ways; see '__init__'. The data members of
     Qt's QXmlStreamReaderPrivate::BufferAndEncoding that Python can read are
-    attributes, 1 in all: 'buffer'; see the section 'NAMESPACE'.
+    attributes, 2 in all: 'buffer', 'encoding'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
 
     - Qt's
-      'QXmlStreamReaderPrivate::BufferAndEncoding::BufferAndEncoding(const
-      QByteArray &b, QStringDecoder::Encoding e)': takes a type Python has no
-      way to hand over yet.
-    - Qt's
       'QXmlStreamReaderPrivate::BufferAndEncoding::~BufferAndEncoding()': the
       destructor: Python removes its C++
       QXmlStreamReaderPrivate::BufferAndEncoding by it, and has no other use
       for it.
+    - Qt's 'writes the data member QStringDecoder::Encoding
+      QXmlStreamReaderPrivate::BufferAndEncoding::encoding': names the enum
+      'QStringDecoder::Encoding', whose class cannot be named here.
 
     What to expect
     --------------
@@ -358,6 +355,12 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
       gives a copy the ritual made for Python, in a new cute
       QXmlStreamReaderPrivate::BufferAndEncoding.
     """
+
+    #  The cute classes this class names and is not built on. Each waits
+    #  until it is made; see 'WAIT'. A type checker reads the imports at the
+    #  top of the file instead.
+    if not TYPE_CHECKING:
+      QByteArray = WAIT['QByteArray']
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,6 +393,7 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  C++. One that cannot be changed has no function writing it, and
     #  writing it is refused.
     buffer = Field()
+    encoding = Field()
 
     #  Virtual Variables
 
@@ -413,6 +417,18 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
       )
       from . import QByteArray
       return QByteArray._cuteInside(address, self)
+
+    @encoding.GET
+    def _getEncoding(self) -> QStringConverter.Encoding:
+      """
+      Reads Qt's data member 'QStringDecoder::Encoding
+      QXmlStreamReaderPrivate::BufferAndEncoding::encoding'.
+      """
+      #  reads the data member QStringDecoder::Encoding
+      #      QXmlStreamReaderPrivate::BufferAndEncoding::encoding
+      return QStringConverter.Encoding(self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate17BufferAndEncoding8encoding',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -473,6 +489,36 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
       self._noteCreation(
           QXmlStreamReaderPrivate.BufferAndEncoding, lambda: Rituals.call(
               'ritual_ZN23QXmlStreamReaderPrivate17BufferAndEncodingC1Ev',
+          ))
+
+    @overload(QByteArray, QStringConverter.Encoding)
+    def __init__(self, b: QByteArray, e: QStringConverter.Encoding) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamReaderPrivate::BufferAndEncoding::BufferAndEncoding(const
+      QByteArray &b, QStringDecoder::Encoding e)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamreaderprivate-bufferandencoding.html
+
+      Parameters
+      ----------
+
+      b : QByteArray
+        Passed on as a value: Qt reads the C++ QByteArray, which stays
+        Python's own.
+
+      e : QStringConverter.Encoding
+        Passed on as its number.
+      """
+      #  QXmlStreamReaderPrivate::BufferAndEncoding::BufferAndEncoding(const
+      #      QByteArray &b, QStringDecoder::Encoding e)
+      self._noteCreation(
+          QXmlStreamReaderPrivate.BufferAndEncoding, lambda: Rituals.call(
+              'ritual_ZN23QXmlStreamReaderPrivate17BufferAndEncodingC1ERK10'
+              'QByteArrayN16QStringConverter8EncodingE',
+              self._valueOf(b), e.value,
           ))
 
     @overload(THIS)
@@ -4463,6 +4509,37 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  void QXmlStreamReaderPrivate::init()
     self.uglySide.call('ritual_ZN23QXmlStreamReaderPrivate4initEv')
 
+  @overload(QByteArray, QStringConverter.Encoding)
+  def appendDataWithEncoding(
+      self,
+      data: QByteArray,
+      enc: QStringConverter.Encoding,
+  ) -> None:
+    """
+    Calls Qt's 'void QXmlStreamReaderPrivate::appendDataWithEncoding(const
+    QByteArray &data, QStringDecoder::Encoding enc)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxmlstreamreaderprivate.html
+
+    Parameters
+    ----------
+
+    data : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    enc : QStringConverter.Encoding
+      Passed on as its number.
+    """
+    #  void QXmlStreamReaderPrivate::appendDataWithEncoding(const QByteArray
+    #      &data, QStringDecoder::Encoding enc)
+    self.uglySide.call(
+        'ritual_ZN23QXmlStreamReaderPrivate22appendDataWithEncodingERK10QBy'
+        'teArrayN16QStringConverter8EncodingE',
+        self._valueOf(data), enc.value,
+    )
+
   @overload(int, Entity)
   @overload(NoneType, Entity)
   def referenceEntity(self, hash: Optional[int], entity: Entity) -> bool:
@@ -5227,20 +5304,6 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     self.uglySide.call(
         'ritual_ZN23QXmlStreamReaderPrivate27raiseNamePrefixTooLongErrorEv',
     )
-
-  @staticmethod
-  def appendDataWithEncoding(*__, **_) -> Never:
-    """
-    Qt's 'void QXmlStreamReaderPrivate::appendDataWithEncoding(const
-    QByteArray &data, QStringDecoder::Encoding enc)': takes a type Python has
-    no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QXmlStreamReaderPrivate.appendDataWithEncoding' has no cute "
-        "function yet. Qt's 'void "
-        "QXmlStreamReaderPrivate::appendDataWithEncoding(const QByteArray "
-        "&data, QStringDecoder::Encoding enc)': takes a type Python has no "
-        "way to hand over yet.")
 
   @staticmethod
   def checkPublicLiteral(*__, **_) -> Never:

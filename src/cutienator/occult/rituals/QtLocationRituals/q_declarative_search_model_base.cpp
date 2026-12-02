@@ -71,87 +71,105 @@ typedef const QVariant * (*CuteQDeclarativeSearchModelBaseCall17)(const void *, 
 typedef bool (*CuteQDeclarativeSearchModelBaseCall18)(const void *, int, int, const QVariant *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQDeclarativeSearchModelBaseCall19)(const void *, const QModelIndex *, int *);
+typedef const QMap<int, QVariant> * (*CuteQDeclarativeSearchModelBaseCall19)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQDeclarativeSearchModelBaseCall20)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQDeclarativeSearchModelBaseCall20)(const void *, const QModelIndex *, const QMap<int, QVariant> *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef int (*CuteQDeclarativeSearchModelBaseCall21)(const void *, int *);
+typedef bool (*CuteQDeclarativeSearchModelBaseCall21)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef int (*CuteQDeclarativeSearchModelBaseCall22)(const void *, int *);
+typedef const QList<QString> * (*CuteQDeclarativeSearchModelBaseCall22)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQDeclarativeSearchModelBaseCall23)(const void *, int, int, const QModelIndex *, int *);
+typedef void * (*CuteQDeclarativeSearchModelBaseCall23)(const void *, const QList<QModelIndex> *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQDeclarativeSearchModelBaseCall24)(const void *, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQDeclarativeSearchModelBaseCall24)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQDeclarativeSearchModelBaseCall25)(const void *, int, int, const QModelIndex *, int *);
+typedef int (*CuteQDeclarativeSearchModelBaseCall25)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQDeclarativeSearchModelBaseCall26)(const void *, int, int, const QModelIndex *, int *);
+typedef int (*CuteQDeclarativeSearchModelBaseCall26)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQDeclarativeSearchModelBaseCall27)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef bool (*CuteQDeclarativeSearchModelBaseCall27)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQDeclarativeSearchModelBaseCall28)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef bool (*CuteQDeclarativeSearchModelBaseCall28)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQDeclarativeSearchModelBaseCall29)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQDeclarativeSearchModelBaseCall29)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQDeclarativeSearchModelBaseCall30)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQDeclarativeSearchModelBaseCall30)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQDeclarativeSearchModelBaseCall31)(const void *, int, int, int *);
+typedef bool (*CuteQDeclarativeSearchModelBaseCall31)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QModelIndex * (*CuteQDeclarativeSearchModelBaseCall32)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQDeclarativeSearchModelBaseCall32)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QSize * (*CuteQDeclarativeSearchModelBaseCall33)(const void *, const QModelIndex *, int *);
+typedef void (*CuteQDeclarativeSearchModelBaseCall33)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQDeclarativeSearchModelBaseCall34)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
+typedef bool (*CuteQDeclarativeSearchModelBaseCall34)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQDeclarativeSearchModelBaseCall35)(const void *, int *);
+typedef void (*CuteQDeclarativeSearchModelBaseCall35)(const void *, int, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQDeclarativeSearchModelBaseCall36)(const void *, int *);
+typedef const QModelIndex * (*CuteQDeclarativeSearchModelBaseCall36)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQDeclarativeSearchModelBaseCall37)(const void *, int *);
+typedef const QList<QModelIndex> * (*CuteQDeclarativeSearchModelBaseCall37)(const void *, const QModelIndex *, int, const QVariant *, int, int, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef const QSize * (*CuteQDeclarativeSearchModelBaseCall38)(const void *, const QModelIndex *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef const QHash<int, QByteArray> * (*CuteQDeclarativeSearchModelBaseCall39)(const void *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef void (*CuteQDeclarativeSearchModelBaseCall40)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef bool (*CuteQDeclarativeSearchModelBaseCall41)(const void *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef void (*CuteQDeclarativeSearchModelBaseCall42)(const void *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef void (*CuteQDeclarativeSearchModelBaseCall43)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQDeclarativeSearchModelBaseCall38)(const void *, QEvent *, int *);
+typedef bool (*CuteQDeclarativeSearchModelBaseCall44)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQDeclarativeSearchModelBaseCall39)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQDeclarativeSearchModelBaseCall45)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDeclarativeSearchModelBaseCall40)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQDeclarativeSearchModelBaseCall46)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDeclarativeSearchModelBaseCall41)(const void *, QChildEvent *, int *);
+typedef void (*CuteQDeclarativeSearchModelBaseCall47)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDeclarativeSearchModelBaseCall42)(const void *, QEvent *, int *);
+typedef void (*CuteQDeclarativeSearchModelBaseCall48)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDeclarativeSearchModelBaseCall43)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQDeclarativeSearchModelBaseCall49)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDeclarativeSearchModelBaseCall44)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQDeclarativeSearchModelBaseCall50)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQDeclarativeSearchModelBase : public QDeclarativeSearchModelBase {
 public:
   using QDeclarativeSearchModelBase::QDeclarativeSearchModelBase;
-  void *taken[45] = {};
+  void *taken[51] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN27QDeclarativeSearchModelBase9clearDataEb")) {
@@ -255,158 +273,194 @@ public:
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8itemDataERK11QModelIndex")) {
       taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE")) {
       taken[20] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex")) {
       taken[21] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9mimeTypesEv")) {
       taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel10insertRowsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE")) {
       taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13insertColumnsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
       taken[24] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel10removeRowsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
       taken[25] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13removeColumnsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
       taken[26] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel10insertRowsEiiRK11QModelIndex")) {
       taken[27] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13insertColumnsEiiRK11QModelIndex")) {
       taken[28] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel9fetchMoreERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel10removeRowsEiiRK11QModelIndex")) {
       taken[29] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel12canFetchMoreERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13removeColumnsEiiRK11QModelIndex")) {
       taken[30] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel4sortEiN2Qt9SortOrderE")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i")) {
       taken[31] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i")) {
       taken[32] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel9fetchMoreERK11QModelIndex")) {
       taken[33] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel12canFetchMoreERK11QModelIndex")) {
       taken[34] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel6submitEv")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel4sortEiN2Qt9SortOrderE")) {
       taken[35] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel6revertEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
       taken[36] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel17resetInternalDataEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE")) {
       taken[37] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
+      taken[38] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9roleNamesEv")) {
+      taken[39] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
+      taken[40] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel6submitEv")) {
+      taken[41] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel6revertEv")) {
+      taken[42] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel17resetInternalDataEv")) {
+      taken[43] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[38] = call;
+      taken[44] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[39] = call;
+      taken[45] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[40] = call;
+      taken[46] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[41] = call;
+      taken[47] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
-      taken[42] = call;
+      taken[48] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
-      taken[43] = call;
+      taken[49] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
-      taken[44] = call;
+      taken[50] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -416,10 +470,10 @@ public:
   //  void QDeclarativeSearchModelBase::clearData(bool suppressSignal)
   void clearData(bool suppressSignal) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall0 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall0>(taken[0]);
-      call(this, suppressSignal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall0 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall0>(taken[0]);
+      cuteCall(this, suppressSignal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDeclarativeSearchModelBase::clearData(suppressSignal);
   }
@@ -427,10 +481,10 @@ public:
   //  void QDeclarativeSearchModelBase::classBegin()
   void classBegin() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall1 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall1 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDeclarativeSearchModelBase::classBegin();
   }
@@ -438,10 +492,10 @@ public:
   //  void QDeclarativeSearchModelBase::componentComplete()
   void componentComplete() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall2 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall2 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDeclarativeSearchModelBase::componentComplete();
   }
@@ -450,10 +504,10 @@ public:
   //      viceProvider *plugin)
   void initializePlugin(QDeclarativeGeoServiceProvider *plugin) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall3 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall3>(taken[3]);
-      call(this, plugin, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall3 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall3>(taken[3]);
+      cuteCall(this, plugin, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDeclarativeSearchModelBase::initializePlugin(plugin);
   }
@@ -461,20 +515,20 @@ public:
   //  void QDeclarativeSearchModelBase::queryFinished()
   void queryFinished() override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall4 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall4>(taken[4]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall4 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QDeclarativeSearchModelBase::onContentUpdated()
   void onContentUpdated() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall5 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall5 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDeclarativeSearchModelBase::onContentUpdated();
   }
@@ -485,12 +539,12 @@ public:
       QPlaceManager *manager,
       const QPlaceSearchRequest &request) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall6 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall6>(taken[6]);
-      void * given = call(this, manager, &request, &handled);
-      if (handled) return static_cast<QPlaceReply *>(given);
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall6 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall6>(taken[6]);
+      void * cuteGiven = cuteCall(this, manager, &request, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlaceReply *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
 #if QT_CONFIG(itemmodel)
@@ -501,10 +555,10 @@ public:
       int column,
       const QModelIndex &parent) const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall7 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall7>(taken[7]);
-      const QModelIndex * given = call(this, row, column, &parent, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall7 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall7>(taken[7]);
+      const QModelIndex * cuteGiven = cuteCall(this, row, column, &parent, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractListModel::index(row, column, parent);
   }
@@ -518,10 +572,10 @@ public:
       int column,
       const QModelIndex &idx) const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall8 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall8>(taken[8]);
-      const QModelIndex * given = call(this, row, column, &idx, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall8 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall8>(taken[8]);
+      const QModelIndex * cuteGiven = cuteCall(this, row, column, &idx, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractListModel::sibling(row, column, idx);
   }
@@ -538,10 +592,10 @@ public:
       int column,
       const QModelIndex &parent) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall9 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall9>(taken[9]);
-      bool given = call(this, data, static_cast<int>(action), row, column, &parent, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall9 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractListModel::dropMimeData(data, action, row, column, parent);
   }
@@ -552,10 +606,10 @@ public:
   //      const
   Qt::ItemFlags flags(const QModelIndex &index) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall10 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall10>(taken[10]);
-      int given = call(this, &index, &handled);
-      if (handled) return QFlags<Qt::ItemFlag>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall10 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall10>(taken[10]);
+      int cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::ItemFlag>::fromInt(cuteGiven);
     }
     return QAbstractListModel::flags(index);
   }
@@ -566,10 +620,10 @@ public:
   //      const
   QModelIndex parent(const QModelIndex &child) const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall11 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall11>(taken[11]);
-      const QModelIndex * given = call(this, &child, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall11 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall11>(taken[11]);
+      const QModelIndex * cuteGiven = cuteCall(this, &child, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractListModel::parent(child);
   }
@@ -579,10 +633,10 @@ public:
   //  int QAbstractListModel::columnCount(const QModelIndex &parent) const
   int columnCount(const QModelIndex &parent) const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall12 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall12>(taken[12]);
-      int given = call(this, &parent, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall12 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall12>(taken[12]);
+      int cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractListModel::columnCount(parent);
   }
@@ -592,10 +646,10 @@ public:
   //  bool QAbstractListModel::hasChildren(const QModelIndex &parent) const
   bool hasChildren(const QModelIndex &parent) const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall13 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall13>(taken[13]);
-      bool given = call(this, &parent, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall13 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractListModel::hasChildren(parent);
   }
@@ -605,12 +659,12 @@ public:
   //  int QAbstractItemModel::rowCount(const QModelIndex &parent) const
   int rowCount(const QModelIndex &parent) const override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall14 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall14>(taken[14]);
-      int given = call(this, &parent, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall14 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall14>(taken[14]);
+      int cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 #endif  // QT_CONFIG(itemmodel)
 
@@ -619,12 +673,12 @@ public:
   //      const
   QVariant data(const QModelIndex &index, int role) const override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall15 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall15>(taken[15]);
-      const QVariant * given = call(this, &index, role, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall15 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall15>(taken[15]);
+      const QVariant * cuteGiven = cuteCall(this, &index, role, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QVariant();
   }
 #endif  // QT_CONFIG(itemmodel)
 
@@ -636,10 +690,10 @@ public:
       const QVariant &value,
       int role) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall16 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall16>(taken[16]);
-      bool given = call(this, &index, &value, role, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall16 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall16>(taken[16]);
+      bool cuteGiven = cuteCall(this, &index, &value, role, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::setData(index, value, role);
   }
@@ -653,10 +707,10 @@ public:
       Qt::Orientation orientation,
       int role) const override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall17 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall17>(taken[17]);
-      const QVariant * given = call(this, section, static_cast<int>(orientation), role, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall17 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall17>(taken[17]);
+      const QVariant * cuteGiven = cuteCall(this, section, static_cast<int>(orientation), role, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractItemModel::headerData(section, orientation, role);
   }
@@ -671,25 +725,82 @@ public:
       const QVariant &value,
       int role) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall18 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall18>(taken[18]);
-      bool given = call(this, section, static_cast<int>(orientation), &value, role, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall18 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, section, static_cast<int>(orientation), &value, role, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::setHeaderData(section, orientation, value, role);
   }
 #endif  // QT_CONFIG(itemmodel)
 
 #if QT_CONFIG(itemmodel)
+  //  QMap<int, QVariant> QAbstractItemModel::itemData(const QModelIndex
+  //      &index) const
+  QMap<int, QVariant> itemData(const QModelIndex &index) const override {
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall19 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall19>(taken[19]);
+      const QMap<int, QVariant> * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAbstractItemModel::itemData(index);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  bool QAbstractItemModel::setItemData(const QModelIndex &index, const
+  //      QMap<int, QVariant> &roles)
+  bool setItemData(
+      const QModelIndex &index,
+      const QMap<int, QVariant> &roles) override {
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall20 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall20>(taken[20]);
+      bool cuteGiven = cuteCall(this, &index, &roles, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QAbstractItemModel::setItemData(index, roles);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
   //  bool QAbstractItemModel::clearItemData(const QModelIndex &index)
   bool clearItemData(const QModelIndex &index) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall19 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall19>(taken[19]);
-      bool given = call(this, &index, &handled);
-      if (handled) return given;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall21 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall21>(taken[21]);
+      bool cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::clearItemData(index);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  QStringList QAbstractItemModel::mimeTypes() const
+  QStringList mimeTypes() const override {
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall22 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall22>(taken[22]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAbstractItemModel::mimeTypes();
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  QMimeData *QAbstractItemModel::mimeData(const QModelIndexList
+  //      &indexes) const
+  QMimeData *mimeData(const QModelIndexList &indexes) const override {
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall23 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall23>(taken[23]);
+      void * cuteGiven = cuteCall(this, &indexes, &cuteHandled);
+      if (cuteHandled) return static_cast<QMimeData *>(cuteGiven);
+    }
+    return QAbstractItemModel::mimeData(indexes);
   }
 #endif  // QT_CONFIG(itemmodel)
 
@@ -703,11 +814,11 @@ public:
       int row,
       int column,
       const QModelIndex &parent) const override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall20 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall20>(taken[20]);
-      bool given = call(this, data, static_cast<int>(action), row, column, &parent, &handled);
-      if (handled) return given;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall24 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall24>(taken[24]);
+      bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::canDropMimeData(data, action, row, column, parent);
   }
@@ -716,11 +827,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  Qt::DropActions QAbstractItemModel::supportedDropActions() const
   Qt::DropActions supportedDropActions() const override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall21 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall21>(taken[21]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<Qt::DropAction>::fromInt(given);
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall25 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall25>(taken[25]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::DropAction>::fromInt(cuteGiven);
     }
     return QAbstractItemModel::supportedDropActions();
   }
@@ -729,11 +840,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  Qt::DropActions QAbstractItemModel::supportedDragActions() const
   Qt::DropActions supportedDragActions() const override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall22 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall22>(taken[22]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<Qt::DropAction>::fromInt(given);
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall26 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall26>(taken[26]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::DropAction>::fromInt(cuteGiven);
     }
     return QAbstractItemModel::supportedDragActions();
   }
@@ -743,11 +854,11 @@ public:
   //  bool QAbstractItemModel::insertRows(int row, int count, const
   //      QModelIndex &parent)
   bool insertRows(int row, int count, const QModelIndex &parent) override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall23 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall23>(taken[23]);
-      bool given = call(this, row, count, &parent, &handled);
-      if (handled) return given;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall27 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall27>(taken[27]);
+      bool cuteGiven = cuteCall(this, row, count, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::insertRows(row, count, parent);
   }
@@ -760,11 +871,11 @@ public:
       int column,
       int count,
       const QModelIndex &parent) override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall24 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall24>(taken[24]);
-      bool given = call(this, column, count, &parent, &handled);
-      if (handled) return given;
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall28 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall28>(taken[28]);
+      bool cuteGiven = cuteCall(this, column, count, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::insertColumns(column, count, parent);
   }
@@ -774,11 +885,11 @@ public:
   //  bool QAbstractItemModel::removeRows(int row, int count, const
   //      QModelIndex &parent)
   bool removeRows(int row, int count, const QModelIndex &parent) override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall25 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall25>(taken[25]);
-      bool given = call(this, row, count, &parent, &handled);
-      if (handled) return given;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall29 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall29>(taken[29]);
+      bool cuteGiven = cuteCall(this, row, count, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::removeRows(row, count, parent);
   }
@@ -791,11 +902,11 @@ public:
       int column,
       int count,
       const QModelIndex &parent) override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall26 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall26>(taken[26]);
-      bool given = call(this, column, count, &parent, &handled);
-      if (handled) return given;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall30 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall30>(taken[30]);
+      bool cuteGiven = cuteCall(this, column, count, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::removeColumns(column, count, parent);
   }
@@ -811,11 +922,11 @@ public:
       int count,
       const QModelIndex &destinationParent,
       int destinationChild) override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall27 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall27>(taken[27]);
-      bool given = call(this, &sourceParent, sourceRow, count, &destinationParent, destinationChild, &handled);
-      if (handled) return given;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall31 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall31>(taken[31]);
+      bool cuteGiven = cuteCall(this, &sourceParent, sourceRow, count, &destinationParent, destinationChild, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::moveRows(sourceParent, sourceRow, count, destinationParent, destinationChild);
   }
@@ -831,11 +942,11 @@ public:
       int count,
       const QModelIndex &destinationParent,
       int destinationChild) override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall28 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall28>(taken[28]);
-      bool given = call(this, &sourceParent, sourceColumn, count, &destinationParent, destinationChild, &handled);
-      if (handled) return given;
+    if (taken[32]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall32 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall32>(taken[32]);
+      bool cuteGiven = cuteCall(this, &sourceParent, sourceColumn, count, &destinationParent, destinationChild, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::moveColumns(sourceParent, sourceColumn, count, destinationParent, destinationChild);
   }
@@ -844,11 +955,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::fetchMore(const QModelIndex &parent)
   void fetchMore(const QModelIndex &parent) override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall29 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall29>(taken[29]);
-      call(this, &parent, &handled);
-      if (handled) return;
+    if (taken[33]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall33 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall33>(taken[33]);
+      cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::fetchMore(parent);
   }
@@ -858,11 +969,11 @@ public:
   //  bool QAbstractItemModel::canFetchMore(const QModelIndex &parent)
   //      const
   bool canFetchMore(const QModelIndex &parent) const override {
-    if (taken[30]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall30 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall30>(taken[30]);
-      bool given = call(this, &parent, &handled);
-      if (handled) return given;
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall34 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall34>(taken[34]);
+      bool cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::canFetchMore(parent);
   }
@@ -871,11 +982,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::sort(int column, Qt::SortOrder order)
   void sort(int column, Qt::SortOrder order) override {
-    if (taken[31]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall31 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall31>(taken[31]);
-      call(this, column, static_cast<int>(order), &handled);
-      if (handled) return;
+    if (taken[35]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall35 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall35>(taken[35]);
+      cuteCall(this, column, static_cast<int>(order), &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::sort(column, order);
   }
@@ -884,26 +995,59 @@ public:
 #if QT_CONFIG(itemmodel)
   //  QModelIndex QAbstractItemModel::buddy(const QModelIndex &index) const
   QModelIndex buddy(const QModelIndex &index) const override {
-    if (taken[32]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall32 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall32>(taken[32]);
-      const QModelIndex * given = call(this, &index, &handled);
-      if (handled && given) return *given;
+    if (taken[36]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall36 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall36>(taken[36]);
+      const QModelIndex * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractItemModel::buddy(index);
   }
 #endif  // QT_CONFIG(itemmodel)
 
 #if QT_CONFIG(itemmodel)
+  //  QModelIndexList QAbstractItemModel::match(const QModelIndex &start,
+  //      int role, const QVariant &value, int hits, Qt::MatchFlags flags)
+  //      const
+  QModelIndexList match(
+      const QModelIndex &start,
+      int role,
+      const QVariant &value,
+      int hits,
+      Qt::MatchFlags flags) const override {
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall37 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall37>(taken[37]);
+      const QList<QModelIndex> * cuteGiven = cuteCall(this, &start, role, &value, hits, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAbstractItemModel::match(start, role, value, hits, flags);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
   //  QSize QAbstractItemModel::span(const QModelIndex &index) const
   QSize span(const QModelIndex &index) const override {
-    if (taken[33]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall33 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall33>(taken[33]);
-      const QSize * given = call(this, &index, &handled);
-      if (handled && given) return *given;
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall38 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall38>(taken[38]);
+      const QSize * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractItemModel::span(index);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  QHash<int, QByteArray> QAbstractItemModel::roleNames() const
+  QHash<int, QByteArray> roleNames() const override {
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall39 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall39>(taken[39]);
+      const QHash<int, QByteArray> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAbstractItemModel::roleNames();
   }
 #endif  // QT_CONFIG(itemmodel)
 
@@ -913,11 +1057,11 @@ public:
   void multiData(
       const QModelIndex &index,
       QModelRoleDataSpan roleDataSpan) const override {
-    if (taken[34]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall34 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall34>(taken[34]);
-      call(this, &index, &roleDataSpan, &handled);
-      if (handled) return;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall40 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall40>(taken[40]);
+      cuteCall(this, &index, &roleDataSpan, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::multiData(index, roleDataSpan);
   }
@@ -926,11 +1070,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  bool QAbstractItemModel::submit()
   bool submit() override {
-    if (taken[35]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall35 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall35>(taken[35]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall41 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall41>(taken[41]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::submit();
   }
@@ -939,11 +1083,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::revert()
   void revert() override {
-    if (taken[36]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall36 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall36>(taken[36]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall42 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall42>(taken[42]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::revert();
   }
@@ -952,11 +1096,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::resetInternalData()
   void resetInternalData() override {
-    if (taken[37]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall37 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall37>(taken[37]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall43 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall43>(taken[43]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::resetInternalData();
   }
@@ -965,11 +1109,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[38]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall38 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall38>(taken[38]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[44]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall44 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall44>(taken[44]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -978,11 +1122,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[39]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall39 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall39>(taken[39]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[45]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall45 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall45>(taken[45]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -991,11 +1135,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[40]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall40 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall40>(taken[40]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[46]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall46 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall46>(taken[46]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -1004,11 +1148,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[41]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall41 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall41>(taken[41]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[47]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall47 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall47>(taken[47]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -1017,11 +1161,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[42]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall42 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall42>(taken[42]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[48]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall48 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall48>(taken[48]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1030,11 +1174,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[43]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall43 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall43>(taken[43]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[49]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall49 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall49>(taken[49]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1043,15 +1187,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[44]) {
-      int handled = 0;
-      CuteQDeclarativeSearchModelBaseCall44 call = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall44>(taken[44]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[50]) {
+      int cuteHandled = 0;
+      CuteQDeclarativeSearchModelBaseCall50 cuteCall = reinterpret_cast<CuteQDeclarativeSearchModelBaseCall50>(taken[50]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QDeclarativeSearchModelBase::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QDeclarativeSearchModelBase::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QDeclarativeSearchModelBase::metaObject() const
@@ -1363,6 +1550,13 @@ bool ritual_take_QDeclarativeSearchModelBase(
     const char *key,
     void *call) {
   return static_cast<CuteQDeclarativeSearchModelBase *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QDeclarativeSearchModelBase, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QDeclarativeSearchModelBase() {
+  return &QDeclarativeSearchModelBase::staticMetaObject;
 }
 
 //  void QDeclarativeSearchModelBase::clearData(bool suppressSignal)

@@ -21,7 +21,8 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QAbstractItemModelPrivate, QDir, QList, QStringList
+from ..QtCore import Qt, QAbstractItemModelPrivate, QDir, QFileDevice, QList
+from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -345,11 +346,11 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     -----------
 
     Every function of Qt's QFileSystemModelPrivate::QFileSystemNode that has
-    a ritual and that Python can call so far, 23 names in all: 'size',
-    'type', 'lastModified', 'isReadable', 'isWritable', 'isExecutable',
-    'isDir', 'fileInfo', 'isFile', 'isSystem', 'isHidden', 'isSymLink',
-    'caseSensitive', 'icon', '__lt__', '__gt__', '__ne__', '__eq__',
-    'hasInformation', 'populate', 'visibleLocation', 'updateIcon',
+    a ritual and that Python can call so far, 24 names in all: 'size',
+    'type', 'lastModified', 'permissions', 'isReadable', 'isWritable',
+    'isExecutable', 'isDir', 'fileInfo', 'isFile', 'isSystem', 'isHidden',
+    'isSymLink', 'caseSensitive', 'icon', '__lt__', '__gt__', '__ne__',
+    '__eq__', 'hasInformation', 'populate', 'visibleLocation', 'updateIcon',
     'retranslateStrings'. It can be made from Python, in 1 way; see
     '__init__'. The data members of Qt's
     QFileSystemModelPrivate::QFileSystemNode that Python can read are
@@ -363,9 +364,6 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     - Qt's 'QFileSystemModelPrivate::QFileSystemNode::~QFileSystemNode()':
       the destructor: Python never removes a C++
       QFileSystemModelPrivate::QFileSystemNode.
-    - Qt's 'QFile::Permissions
-      QFileSystemModelPrivate::QFileSystemNode::permissions() const': gives a
-      type Python has no way to take yet.
 
     What has no ritual
     ------------------
@@ -383,9 +381,6 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
       has it, and is passed on as nothing. Whether Qt can do with nothing
       there is as in C++.
     - Python never removes the C++ QFileSystemModelPrivate::QFileSystemNode.
-    - Each name of Qt's QFileSystemModelPrivate::QFileSystemNode that has no
-      cute function yet, 'permissions', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     #  The cute classes this class names and is not built on. Each waits
@@ -594,6 +589,27 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
       )
       from ..QtCore import QDateTime
       return QDateTime._cuteOwning(address)
+
+    def permissions(self) -> QFileDevice.Permissions:
+      """
+      Calls Qt's 'QFile::Permissions
+      QFileSystemModelPrivate::QFileSystemNode::permissions() const'.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfilesystemmodelprivate-qfilesystemnode.html
+
+      Returns
+      -------
+
+      QFileDevice.Permissions
+        The value standing for the combination Qt gave back.
+      """
+      #  QFile::Permissions
+      #      QFileSystemModelPrivate::QFileSystemNode::permissions() const
+      return QFileDevice.Permissions(self.uglySide.call(
+          'ritual_ZNK23QFileSystemModelPrivate15QFileSystemNode11permission'
+          'sEv',
+      ))
 
     def isReadable(self) -> bool:
       """
@@ -1276,19 +1292,6 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
           self._addressOf(iconProvider), path,
       )
 
-    @staticmethod
-    def permissions(*__, **_) -> Never:
-      """
-      Qt's 'QFile::Permissions
-      QFileSystemModelPrivate::QFileSystemNode::permissions() const': gives a
-      type Python has no way to take yet.
-      """
-      raise NotImplementedError(
-          "'QFileSystemModelPrivate.QFileSystemNode.permissions' has no "
-          "cute function yet. Qt's 'QFile::Permissions "
-          "QFileSystemModelPrivate::QFileSystemNode::permissions() const': "
-          "gives a type Python has no way to take yet.")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1318,7 +1321,7 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFileSystemModelPrivate'
 
-  #  A C++ QFileSystemModelPrivate Python makes is of a C++ class of ours, in
+  #  A C++ QFileSystemModelPrivate Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QFileSystemModelPrivate'

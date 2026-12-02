@@ -68,6 +68,7 @@
     "ritual_take_qdesigner_internal_StyleSheetEditorDialog": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_StyleSheetEditorDialog": ["address"],
     "ritual_own_ZN18qdesigner_internal22StyleSheetEditorDialog13keyPressEventEP9QKeyEvent": [
       "nothing", "address", "address"
     ],

@@ -141,6 +141,27 @@ inline void QRestAccessManagerPrivate::verifyThreadAffinity(const QObject *conte
         Q_ASSERT(false);
     }
 }
+
+//  from src/network/access/qrestaccessmanager.cpp, line 867, as _ZN25QRestAccessManagerPrivate14executeRequestEN3qxp12function_refIJKFP13QNetworkReplyP21QNetworkAccessManagerRK15QNetworkRequestRK10QByteArrayEEEERK13QJsonDocumentS8_PK7QObjectPN9QtPrivate15QSlotObjectBaseE
+inline QNetworkReply *
+QRestAccessManagerPrivate::executeRequest(ReqOpRefJson requestOperation, const QJsonDocument &jsonDoc,
+                                          const QNetworkRequest &request, const QObject *context,
+                                          QtPrivate::QSlotObjectBase *rawSlot)
+{
+    QtPrivate::SlotObjUniquePtr slot(rawSlot);
+    if (!qnam)
+        return warnNoAccessManager();
+    verifyThreadAffinity(context);
+    QNetworkRequest req(request);
+    auto h = req.headers();
+    if (!h.contains(QHttpHeaders::WellKnownHeader::ContentType)) {
+        h.append(QHttpHeaders::WellKnownHeader::ContentType,
+                 QLatin1StringView{"application/json"});
+    }
+    req.setHeaders(std::move(h));
+    QNetworkReply *reply = requestOperation(qnam, req, jsonDoc.toJson(QJsonDocument::Compact));
+    return createActiveRequest(reply, context, std::move(slot));
+}
 //  -----------------------------------------------------------------------
 
 //  QRestAccessManagerPrivate::QRestAccessManagerPrivate()

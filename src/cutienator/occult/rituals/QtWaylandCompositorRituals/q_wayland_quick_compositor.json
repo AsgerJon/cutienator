@@ -34,6 +34,7 @@
     "ritual_take_QWaylandQuickCompositor": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWaylandQuickCompositor": ["address"],
     "ritual_own_ZN23QWaylandQuickCompositor6createEv": [
       "nothing", "address"
     ],

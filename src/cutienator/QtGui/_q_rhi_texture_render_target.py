@@ -15,6 +15,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from . import QRhiRenderTarget, QRhiResource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -93,7 +94,7 @@ class QRhiTextureRenderTarget(QRhiRenderTarget):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRhiTextureRenderTarget'
 
-  #  A C++ QRhiTextureRenderTarget Python makes is of a C++ class of ours, in
+  #  A C++ QRhiTextureRenderTarget Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRhiTextureRenderTarget'
@@ -408,3 +409,17 @@ class QRhiTextureRenderTarget(QRhiRenderTarget):
     Qt's own words:
     https://doc.qt.io/qt-6/qrhitexturerendertarget.html#create
     """
+
+
+#  Qt's 'QSet<QRhiTextureRenderTarget *>': the set of
+#  QRhiTextureRenderTarget, which 'QSet[QRhiTextureRenderTarget]' gives. It
+#  is made here, so that there is one as soon as there can be a
+#  QRhiTextureRenderTarget.
+QSet.createKind(
+    QRhiTextureRenderTarget, 'address',
+    make='ritual_qset_make_QRhiTextureRenderTarget_ptr',
+    add='ritual_qset_add_QRhiTextureRenderTarget_ptr',
+    size='ritual_qset_size_QRhiTextureRenderTarget_ptr',
+    at='ritual_qset_at_QRhiTextureRenderTarget_ptr',
+    drop='ritual_qset_drop_QRhiTextureRenderTarget_ptr',
+)

@@ -81,6 +81,7 @@
     "ritual_take_QDeclarativePlaceContentModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativePlaceContentModel": ["address"],
     "ritual_own_ZNK29QDeclarativePlaceContentModel8rowCountERK11QModelIndex": [
       "int", "address", "address"
     ],
@@ -156,6 +157,9 @@
     ],
     "ritual_set_29QDeclarativePlaceContentModel10m_complete": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZNK29QDeclarativePlaceContentModel9roleNamesEv": [
+      "address", "address"
     ]
   }
 }

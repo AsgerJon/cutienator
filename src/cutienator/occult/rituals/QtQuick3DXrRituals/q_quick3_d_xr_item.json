@@ -36,6 +36,7 @@
       "nothing", "address"
     ],
     "ritual_take_QQuick3DXrItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DXrItem": ["address"],
     "ritual_list_make_QQuick3DXrItem_ptr": ["address"],
     "ritual_list_add_QQuick3DXrItem_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QQuick3DXrItem_ptr": ["long long", "address"],

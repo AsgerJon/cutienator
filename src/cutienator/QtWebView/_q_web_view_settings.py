@@ -41,8 +41,8 @@ class QWebViewSettings(CuteMixin, metaclass=MetaCute):
   ------------------
 
   8 of the 13 functions Qt declares: 4 forbidden; 3 not a gap; 1 the class is
-  abstract, so C++ cannot make one, and the C++ class of ours does not fill
-  in every function it leaves open.
+  abstract, so C++ cannot make one, and the Cute++ class does not fill in
+  every function it leaves open.
 
   What to expect
   --------------
@@ -205,14 +205,14 @@ class QWebViewSettings(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QWebViewSettings::QWebViewSettings()': the class is abstract, so
-    C++ cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    C++ cannot make one, and the Cute++ class does not fill in every function
+    it leaves open.
     """
     raise NotImplementedError(
         "'QWebViewSettings.__init__' has no cute function yet. Qt's "
         "'QWebViewSettings::QWebViewSettings()': the class is abstract, so "
-        "C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+        "C++ cannot make one, and the Cute++ class does not fill in every "
+        "function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

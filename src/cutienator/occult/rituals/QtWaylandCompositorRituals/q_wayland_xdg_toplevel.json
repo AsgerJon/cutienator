@@ -121,6 +121,7 @@
     "ritual_take_QWaylandXdgToplevel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWaylandXdgToplevel": ["address"],
     "ritual_drop_QWaylandXdgToplevel__QList_QWaylandXdgToplevel_State": [
       "nothing", "address"
     ],

@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QMetaObject
+from ..QtCore import Qt, QList, QMetaObject, QSet
 from ..QtGui import QWindowPrivate
 from . import QQuickItem, QQuickWindow
 
@@ -85,16 +85,17 @@ class QQuickWindowPrivate(QWindowPrivate):
   'emitBeforeRenderPassRecording', 'emitAfterRenderPassRecording',
   'runAndClearJobs', 'openglContext'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QQuickWindowPrivate that Python
-  can read are attributes, 41 in all: 'contentItem', 'deliveryAgent',
-  'cursorItem', 'cursorHandler', 'updatePaintNodeData', 'dirtyItemList',
-  'cleanupNodeList', 'itemsToPolish', 'lastReportedItemDevicePixelRatio',
-  'physicalDpiChangedConnection', 'needsChildWindowStackingOrderUpdate',
-  'context', 'renderer', 'visualizationMode', 'windowManager',
-  'renderControl', 'clearColor', 'persistentGraphics',
-  'persistentSceneGraph', 'inDestructor', 'customRenderTarget',
-  'customDeviceObjects', 'graphicsConfig', 'incubationController',
-  'beforeSynchronizingJobs', 'afterSynchronizingJobs', 'beforeRenderingJobs',
-  'afterRenderingJobs', 'afterSwapJobs', 'rhiStateInfo', 'rhi', 'swapchain',
+  can read are attributes, 42 in all: 'contentItem', 'parentlessItems',
+  'deliveryAgent', 'cursorItem', 'cursorHandler', 'updatePaintNodeData',
+  'dirtyItemList', 'cleanupNodeList', 'itemsToPolish',
+  'lastReportedItemDevicePixelRatio', 'physicalDpiChangedConnection',
+  'needsChildWindowStackingOrderUpdate', 'context', 'renderer',
+  'visualizationMode', 'windowManager', 'renderControl', 'clearColor',
+  'persistentGraphics', 'persistentSceneGraph', 'inDestructor',
+  'customRenderTarget', 'customDeviceObjects', 'graphicsConfig',
+  'incubationController', 'beforeSynchronizingJobs',
+  'afterSynchronizingJobs', 'beforeRenderingJobs', 'afterRenderingJobs',
+  'afterSwapJobs', 'rhiStateInfo', 'rhi', 'swapchain',
   'depthStencilForSwapchain', 'rpDescForSwapchain', 'hasActiveSwapchain',
   'hasRenderableSwapchain', 'swapchainJustBecameRenderable',
   'updatesEnabled', 'pendingFontUpdate', 'windowEventDispatch',
@@ -721,8 +722,8 @@ class QQuickWindowPrivate(QWindowPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWindowPrivate'
 
-  #  A C++ QQuickWindowPrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickWindowPrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickWindowPrivate'
 
@@ -758,6 +759,7 @@ class QQuickWindowPrivate(QWindowPrivate):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   contentItem = Field()
+  parentlessItems = Field()
   deliveryAgent = Field()
   cursorItem = Field()
   cursorHandler = Field()
@@ -818,6 +820,21 @@ class QQuickWindowPrivate(QWindowPrivate):
     )
     from . import QQuickRootItem
     return QQuickRootItem._cuteAt(address)
+
+  @parentlessItems.GET
+  def _getParentlessItems(self) -> QSet[QQuickItem]:
+    """
+    Reads Qt's data member 'QSet<QQuickItem *>
+    QQuickWindowPrivate::parentlessItems' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQuickItem *>
+    #      QQuickWindowPrivate::parentlessItems
+    address = self.uglySide.call(
+        'ritual_get_19QQuickWindowPrivate15parentlessItems',
+    )
+    return QSet[QQuickItem]._cuteInside(address, self)
 
   @deliveryAgent.GET
   def _getDeliveryAgent(self) -> Optional[QQuickDeliveryAgent]:
@@ -1530,6 +1547,24 @@ class QQuickWindowPrivate(QWindowPrivate):
     self.uglySide.call(
         'ritual_set_19QQuickWindowPrivate11contentItem',
         self._addressOf(value),
+    )
+
+  @parentlessItems.SET
+  def _setParentlessItems(self, value: QSet[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuickItem *>
+    QQuickWindowPrivate::parentlessItems'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuickItem](value)
+    if not isinstance(value, QSet[QQuickItem]):
+      raise TypeException('parentlessItems', value, QSet[QQuickItem])
+    #  writes the data member QSet<QQuickItem *>
+    #      QQuickWindowPrivate::parentlessItems
+    self.uglySide.call(
+        'ritual_set_19QQuickWindowPrivate15parentlessItems',
+        self._valueOf(value),
     )
 
   @deliveryAgent.SET

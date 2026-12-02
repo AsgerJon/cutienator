@@ -147,8 +147,8 @@ class QAbstractItemModelReplica(QAbstractItemModel):
   #  'MetaCute' makes each a 'Signal'.
   __qt_signals__ = ('initialized',)
 
-  #  A C++ QAbstractItemModelReplica Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractItemModelReplica Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractItemModelReplica'
 
@@ -526,9 +526,10 @@ class QAbstractItemModelReplica(QAbstractItemModel):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> QAbstractItemModelReplica::roleNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QAbstractItemModelReplica9roleNamesEv',
-    )
+    ritual = 'ritual_ZNK25QAbstractItemModelReplica9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK25QAbstractItemModelReplica9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 

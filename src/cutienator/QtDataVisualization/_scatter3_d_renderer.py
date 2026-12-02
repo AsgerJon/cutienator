@@ -177,7 +177,7 @@ class Scatter3DRenderer(Abstract3DRenderer):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Scatter3DRenderer'
 
-  #  A C++ Scatter3DRenderer Python makes is of a C++ class of ours, in which
+  #  A C++ Scatter3DRenderer Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Scatter3DRenderer'
@@ -1202,11 +1202,14 @@ class Scatter3DRenderer(Abstract3DRenderer):
     """
     #  void Scatter3DRenderer::updateSeries(const QList<QAbstract3DSeries *>
     #      &seriesList)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN17Scatter3DRenderer12updateSeriesERK5QListIP17QAbstract3D'
-        'SeriesE',
-        self._valueOf(seriesList),
-    )
+        'SeriesE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17Scatter3DRenderer12updateSeriesERK5QListIP17QAbst'
+          'ract3DSeriesE')
+    self.uglySide.call(ritual, self._valueOf(seriesList))
 
   @overload(QAbstract3DSeries)
   @overload(NoneType)
@@ -1322,11 +1325,14 @@ class Scatter3DRenderer(Abstract3DRenderer):
     """
     #  void Scatter3DRenderer::updateAxisLabels(QAbstract3DAxis::
     #      AxisOrientation orientation, const QStringList &labels)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN17Scatter3DRenderer16updateAxisLabelsEN15QAbstract3DAxis1'
-        '5AxisOrientationERK5QListI7QStringE',
-        orientation.value, self._valueOf(labels),
-    )
+        '5AxisOrientationERK5QListI7QStringE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17Scatter3DRenderer16updateAxisLabelsEN15QAbstract3'
+          'DAxis15AxisOrientationERK5QListI7QStringE')
+    self.uglySide.call(ritual, orientation.value, self._valueOf(labels))
 
   @overload(QAbstract3DAxis.AxisOrientation, bool)
   def updateAxisTitleVisibility(

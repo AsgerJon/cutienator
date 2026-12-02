@@ -33,6 +33,7 @@
     "ritual_take_QQuick3DShaderUtilsRenderablesFilter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DShaderUtilsRenderablesFilter": ["address"],
     "ritual_own_ZN36QQuick3DShaderUtilsRenderablesFilter12cloneCommandEv": [
       "address", "address"
     ],

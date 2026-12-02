@@ -15,6 +15,9 @@
     "ritual_get_13QGles2Sampler10generation": ["unsigned int", "address"],
     "ritual_set_13QGles2Sampler10generation": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_ZN13QGles2SamplerC1EP18QRhiImplementationN11QRhiSampler6FilterES3_S3_NS2_11AddressModeES4_S4_": [
+      "address", "address", "int", "int", "int", "int", "int", "int"
     ]
   }
 }

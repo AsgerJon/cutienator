@@ -22,16 +22,18 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QSSGMesh
+from . import QSSGRenderComponentType, QSSGMesh
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from ..QtCore import QIODevice
+  from ..QtCore import QByteArray, QIODevice
+  from . import QSSGBounds3
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QIODevice = WAIT['QIODevice']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -52,26 +54,17 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGMesh::MeshInternal that has a ritual and that
-  Python can call so far, 15 names in all: 'readFileHeader',
+  Python can call so far, 17 names in all: 'readFileHeader',
   'writeFileHeader', 'readMeshData', 'writeMeshHeader', 'writeMeshData',
-  'getPositionAttrName', 'getNormalAttrName', 'getUV0AttrName',
-  'getUV1AttrName', 'getLightmapUVAttrName', 'getTexTanAttrName',
-  'getTexBinormalAttrName', 'getColorAttrName', 'getJointAttrName',
-  'getWeightAttrName'. It can be made from Python, in 2 ways; see '__init__'.
+  'byteSizeForComponentType', 'getPositionAttrName', 'getNormalAttrName',
+  'getUV0AttrName', 'getUV1AttrName', 'getLightmapUVAttrName',
+  'getTexTanAttrName', 'getTexBinormalAttrName', 'getColorAttrName',
+  'getJointAttrName', 'getWeightAttrName', 'calculateSubsetBounds'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'quint32
-    QSSGMesh::MeshInternal::byteSizeForComponentType(Mesh::ComponentType
-    componentType)': names the enum 'QSSGRenderComponentType', whose class
-    cannot be named here.
-  - Qt's 'QSSGBounds3 QSSGMesh::MeshInternal::calculateSubsetBounds(const
-    Mesh::VertexBufferEntry &entry, const QByteArray &vertexBufferData,
-    quint32 vertexBufferStride, const QByteArray &indexBufferData,
-    Mesh::ComponentType indexComponentType, quint32 subsetCount, quint32
-    subsetOffset)': names the enum 'QSSGRenderComponentType', whose class
-    cannot be named here.
   - Qt's 'QSSGMesh::MeshInternal::~MeshInternal()': the destructor: Python
     removes its C++ QSSGMesh::MeshInternal by it, and has no other use for
     it.
@@ -88,9 +81,6 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGMesh::MeshInternal back gives a copy the ritual
     made for Python, in a new cute QSSGMesh::MeshInternal.
-  - Each name of Qt's QSSGMesh::MeshInternal that has no cute function yet,
-    'byteSizeForComponentType', 'calculateSubsetBounds', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QSSGMesh::MeshInternal, each a class in
@@ -1612,6 +1602,33 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(QSSGRenderComponentType)
+  def byteSizeForComponentType(
+      componentType: QSSGRenderComponentType,
+  ) -> int:
+    """
+    Calls Qt's 'quint32
+    QSSGMesh::MeshInternal::byteSizeForComponentType(Mesh::ComponentType
+    componentType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmesh-meshinternal.html
+
+    Parameters
+    ----------
+
+    componentType : QSSGRenderComponentType
+      Passed on as its number.
+    """
+    #  quint32 QSSGMesh::MeshInternal::byteSizeForComponentType(Mesh::
+    #      ComponentType componentType)
+    return Rituals.call(
+        'ritual_ZN8QSSGMesh12MeshInternal24byteSizeForComponentTypeE23QSSGR'
+        'enderComponentType',
+        componentType.value,
+    )
+
+  @staticmethod
   def getPositionAttrName() -> Optional[str]:
     """
     Calls Qt's 'const char *QSSGMesh::MeshInternal::getPositionAttrName()'.
@@ -1812,6 +1829,79 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
     )
     return None if not chars else ctypes.string_at(chars).decode()
 
+  @staticmethod
+  @overload(
+      QSSGMesh.Mesh.VertexBufferEntry, QByteArray, int, QByteArray,
+      QSSGRenderComponentType, int, int,
+  )
+  def calculateSubsetBounds(
+      entry: QSSGMesh.Mesh.VertexBufferEntry,
+      vertexBufferData: QByteArray,
+      vertexBufferStride: int,
+      indexBufferData: QByteArray,
+      indexComponentType: QSSGRenderComponentType,
+      subsetCount: int,
+      subsetOffset: int,
+  ) -> QSSGBounds3:
+    """
+    Calls Qt's 'QSSGBounds3
+    QSSGMesh::MeshInternal::calculateSubsetBounds(const
+    Mesh::VertexBufferEntry &entry, const QByteArray &vertexBufferData,
+    quint32 vertexBufferStride, const QByteArray &indexBufferData,
+    Mesh::ComponentType indexComponentType, quint32 subsetCount, quint32
+    subsetOffset)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmesh-meshinternal.html#calculateSubsetBounds
+
+    Parameters
+    ----------
+
+    entry : QSSGMesh.Mesh.VertexBufferEntry
+      Passed on as a value: Qt reads the C++
+      QSSGMesh::Mesh::VertexBufferEntry, which stays Python's own.
+
+    vertexBufferData : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    vertexBufferStride : int
+      Passed on as it is.
+
+    indexBufferData : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    indexComponentType : QSSGRenderComponentType
+      Passed on as its number.
+
+    subsetCount : int
+      Passed on as it is.
+
+    subsetOffset : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QSSGBounds3
+      A new cute QSSGBounds3 around the copy Qt gave back. Python owns it.
+    """
+    #  QSSGBounds3 QSSGMesh::MeshInternal::calculateSubsetBounds(const
+    #      Mesh::VertexBufferEntry &entry, const QByteArray
+    #      &vertexBufferData, quint32 vertexBufferStride, const QByteArray
+    #      &indexBufferData, Mesh::ComponentType indexComponentType, quint32
+    #      subsetCount, quint32 subsetOffset)
+    address = Rituals.call(
+        'ritual_ZN8QSSGMesh12MeshInternal21calculateSubsetBoundsERKNS_4Mesh'
+        '17VertexBufferEntryERK10QByteArrayjS7_23QSSGRenderComponentTypejj',
+        CuteMixin._valueOf(entry), CuteMixin._valueOf(vertexBufferData),
+        vertexBufferStride, CuteMixin._valueOf(indexBufferData),
+        indexComponentType.value, subsetCount, subsetOffset,
+    )
+    from . import QSSGBounds3
+    return QSSGBounds3._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1921,38 +2011,3 @@ class MeshInternal(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def byteSizeForComponentType(*__, **_) -> Never:
-    """
-    Qt's 'quint32
-    QSSGMesh::MeshInternal::byteSizeForComponentType(Mesh::ComponentType
-    componentType)': names the enum 'QSSGRenderComponentType', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGMesh.MeshInternal.byteSizeForComponentType' has no cute "
-        "function yet. Qt's 'quint32 "
-        "QSSGMesh::MeshInternal::byteSizeForComponentType(Mesh::ComponentTyp"
-        "e componentType)': names the enum 'QSSGRenderComponentType', whose "
-        "class cannot be named here.")
-
-  @staticmethod
-  def calculateSubsetBounds(*__, **_) -> Never:
-    """
-    Qt's 'QSSGBounds3 QSSGMesh::MeshInternal::calculateSubsetBounds(const
-    Mesh::VertexBufferEntry &entry, const QByteArray &vertexBufferData,
-    quint32 vertexBufferStride, const QByteArray &indexBufferData,
-    Mesh::ComponentType indexComponentType, quint32 subsetCount, quint32
-    subsetOffset)': names the enum 'QSSGRenderComponentType', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGMesh.MeshInternal.calculateSubsetBounds' has no cute function "
-        "yet. Qt's 'QSSGBounds3 "
-        "QSSGMesh::MeshInternal::calculateSubsetBounds(const "
-        "Mesh::VertexBufferEntry &entry, const QByteArray "
-        "&vertexBufferData, quint32 vertexBufferStride, const QByteArray "
-        "&indexBufferData, Mesh::ComponentType indexComponentType, quint32 "
-        "subsetCount, quint32 subsetOffset)': names the enum "
-        "'QSSGRenderComponentType', whose class cannot be named here.")

@@ -50,3 +50,51 @@ void ritual_set_9QUrlModel9WatchItem4path(
 
 #endif  // QT_CONFIG(filedialog)
 #endif  // QT_CONFIG(filedialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(filedialog)
+#if QT_CONFIG(filedialog)
+
+//  QList<QUrlModel::WatchItem>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QUrlModel::WatchItem> *ritual_list_make_QUrlModel__WatchItem() {
+  return new QList<QUrlModel::WatchItem>();
+}
+
+//  void QList<QUrlModel::WatchItem>::append(const QUrlModel::WatchItem
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QUrlModel__WatchItem(
+    QList<QUrlModel::WatchItem> *self,
+    const QUrlModel::WatchItem *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QUrlModel::WatchItem>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QUrlModel__WatchItem(
+    const QList<QUrlModel::WatchItem> *self) {
+  return self->size();
+}
+
+//  const QUrlModel::WatchItem &QList<QUrlModel::WatchItem>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QUrlModel::WatchItem *ritual_list_at_QUrlModel__WatchItem(
+    const QList<QUrlModel::WatchItem> *self,
+    long long index) {
+  return new QUrlModel::WatchItem(self->at(index));
+}
+
+//  QList<QUrlModel::WatchItem>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QUrlModel__WatchItem(
+    QList<QUrlModel::WatchItem> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(filedialog)
+#endif  // QT_CONFIG(filedialog)

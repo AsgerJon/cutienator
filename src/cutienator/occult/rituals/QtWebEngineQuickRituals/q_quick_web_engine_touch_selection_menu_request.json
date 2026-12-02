@@ -43,6 +43,7 @@
     ],
     "ritual_take_QQuickWebEngineTouchSelectionMenuRequest": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickWebEngineTouchSelectionMenuRequest": ["address"]
   }
 }

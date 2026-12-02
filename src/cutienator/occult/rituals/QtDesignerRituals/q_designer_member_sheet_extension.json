@@ -47,6 +47,7 @@
     ],
     "ritual_take_QDesignerMemberSheetExtension": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN29QDesignerMemberSheetExtensionC1Ev": ["address"]
   }
 }

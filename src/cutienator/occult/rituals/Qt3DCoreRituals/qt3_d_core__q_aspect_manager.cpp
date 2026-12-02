@@ -16,76 +16,81 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQt3DCore_QAspectManagerCall0)(const void *, const Qt3DCore::QNodeId *, int *);
+typedef const QList<Qt3DCore::QNode *> * (*CuteQt3DCore_QAspectManagerCall1)(const void *, const QList<Qt3DCore::QNodeId> *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQt3DCore_QAspectManagerCall1)(const void *, QEvent *, int *);
+typedef bool (*CuteQt3DCore_QAspectManagerCall2)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQt3DCore_QAspectManagerCall2)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQt3DCore_QAspectManagerCall3)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DCore_QAspectManagerCall3)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQt3DCore_QAspectManagerCall4)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DCore_QAspectManagerCall4)(const void *, QChildEvent *, int *);
+typedef void (*CuteQt3DCore_QAspectManagerCall5)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DCore_QAspectManagerCall5)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DCore_QAspectManagerCall6)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQt3DCore_QAspectManagerCall6)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQt3DCore_QAspectManagerCall7)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQt3DCore_QAspectManagerCall8)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQt3DCore_QAspectManager : public Qt3DCore::QAspectManager {
 public:
   using Qt3DCore::QAspectManager::QAspectManager;
-  void *taken[8] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK8Qt3DCore28QAbstractFrontEndNodeManager10lookupNodeENS_7QNodeIdE")) {
       taken[0] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZNK8Qt3DCore28QAbstractFrontEndNodeManager11lookupNodesERK5QListINS_7QNodeIdEE")) {
       taken[1] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[2] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[3] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[7] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -95,22 +100,35 @@ public:
   //  QNode *Qt3DCore::QAspectManager::lookupNode(QNodeId id) const
   Qt3DCore::QNode *lookupNode(Qt3DCore::QNodeId id) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DCore_QAspectManagerCall0 call = reinterpret_cast<CuteQt3DCore_QAspectManagerCall0>(taken[0]);
-      void * given = call(this, &id, &handled);
-      if (handled) return static_cast<Qt3DCore::QNode *>(given);
+      int cuteHandled = 0;
+      CuteQt3DCore_QAspectManagerCall0 cuteCall = reinterpret_cast<CuteQt3DCore_QAspectManagerCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &id, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt3DCore::QNode *>(cuteGiven);
     }
     return Qt3DCore::QAspectManager::lookupNode(id);
+  }
+
+  //  QList<QNode *> Qt3DCore::QAspectManager::lookupNodes(const
+  //      QList<QNodeId> &ids) const
+  QList<Qt3DCore::QNode *> lookupNodes(
+      const QList<Qt3DCore::QNodeId> &ids) const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAspectManagerCall1 cuteCall = reinterpret_cast<CuteQt3DCore_QAspectManagerCall1>(taken[1]);
+      const QList<Qt3DCore::QNode *> * cuteGiven = cuteCall(this, &ids, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return Qt3DCore::QAspectManager::lookupNodes(ids);
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQt3DCore_QAspectManagerCall1 call = reinterpret_cast<CuteQt3DCore_QAspectManagerCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAspectManagerCall2 cuteCall = reinterpret_cast<CuteQt3DCore_QAspectManagerCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -119,11 +137,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQt3DCore_QAspectManagerCall2 call = reinterpret_cast<CuteQt3DCore_QAspectManagerCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAspectManagerCall3 cuteCall = reinterpret_cast<CuteQt3DCore_QAspectManagerCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -132,11 +150,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQt3DCore_QAspectManagerCall3 call = reinterpret_cast<CuteQt3DCore_QAspectManagerCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAspectManagerCall4 cuteCall = reinterpret_cast<CuteQt3DCore_QAspectManagerCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -145,11 +163,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQt3DCore_QAspectManagerCall4 call = reinterpret_cast<CuteQt3DCore_QAspectManagerCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAspectManagerCall5 cuteCall = reinterpret_cast<CuteQt3DCore_QAspectManagerCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -158,11 +176,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQt3DCore_QAspectManagerCall5 call = reinterpret_cast<CuteQt3DCore_QAspectManagerCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAspectManagerCall6 cuteCall = reinterpret_cast<CuteQt3DCore_QAspectManagerCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -171,11 +189,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQt3DCore_QAspectManagerCall6 call = reinterpret_cast<CuteQt3DCore_QAspectManagerCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAspectManagerCall7 cuteCall = reinterpret_cast<CuteQt3DCore_QAspectManagerCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -184,15 +202,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQt3DCore_QAspectManagerCall7 call = reinterpret_cast<CuteQt3DCore_QAspectManagerCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAspectManagerCall8 cuteCall = reinterpret_cast<CuteQt3DCore_QAspectManagerCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : Qt3DCore::QAspectManager::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return Qt3DCore::QAspectManager::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *Qt3DCore::QAspectManager::metaObject() const
@@ -470,6 +531,13 @@ bool ritual_take_Qt3DCore_QAspectManager(
   return static_cast<CuteQt3DCore_QAspectManager *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for Qt3DCore::QAspectManager, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_Qt3DCore_QAspectManager() {
+  return &Qt3DCore::QAspectManager::staticMetaObject;
+}
+
 //  QNode *Qt3DCore::QAspectManager::lookupNode(QNodeId id) const
 extern "C" Q_DECL_EXPORT
 Qt3DCore::QNode *ritual_own_ZNK8Qt3DCore14QAspectManager10lookupNodeENS_7QNodeIdE(
@@ -703,4 +771,19 @@ void ritual_set_8Qt3DCore14QAspectManager10m_dumpJobs(
     Qt3DCore::QAspectManager *self,
     bool value) {
   self->m_dumpJobs = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QNode *> Qt3DCore::QAspectManager::lookupNodes(const QList<QNodeId>
+//      &ids) const
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNode *> *ritual_own_ZNK8Qt3DCore14QAspectManager11lookupNodesERK5QListINS_7QNodeIdEE(
+    const Qt3DCore::QAspectManager *self,
+    const QList<Qt3DCore::QNodeId> *ids) {
+  return new QList<Qt3DCore::QNode *>(
+      self->Qt3DCore::QAspectManager::lookupNodes(
+          *ids));
 }

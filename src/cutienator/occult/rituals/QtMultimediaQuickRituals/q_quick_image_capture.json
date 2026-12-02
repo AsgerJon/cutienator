@@ -25,6 +25,7 @@
       "nothing", "address", "int", "address"
     ],
     "ritual_take_QQuickImageCapture": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickImageCapture": ["address"],
     "ritual_get_18QQuickImageCapture12m_instanceId": ["address", "address"],
     "ritual_set_18QQuickImageCapture12m_instanceId": [
       "nothing", "address", "address"

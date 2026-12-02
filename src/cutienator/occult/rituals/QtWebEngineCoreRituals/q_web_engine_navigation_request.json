@@ -58,6 +58,7 @@
     ],
     "ritual_take_QWebEngineNavigationRequest": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QWebEngineNavigationRequest": ["address"]
   }
 }

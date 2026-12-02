@@ -45,6 +45,7 @@
     ],
     "ritual_take_QConnectionAbstractServer": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QConnectionAbstractServer": ["address"]
   }
 }

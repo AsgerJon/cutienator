@@ -22,6 +22,7 @@
     "ritual_ZN10Qt3DRender10QTexture2DD1Ev": ["nothing", "address"],
     "ritual_take_Qt3DRender_QTexture2D": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DRender_QTexture2D": ["address"]
   }
 }

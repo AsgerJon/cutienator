@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QStringList
+from ..QtCore import QList, QSet, QStringList
 from . import QQmlJS, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,12 +48,12 @@ class Context(CuteMixin, metaclass=MetaCute):
   'addUsedVariable', 'addLocalVar', 'resolveName', 'canHaveTailCalls',
   'isCaseBlock'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QV4::Compiler::Context that Python can read are
-  attributes, 42 in all: 'parent', 'name', 'line', 'column',
-  'registerCountInFunction', 'functionIndex', 'blockIndex', 'formals',
-  'arguments', 'returnType', 'locals', 'moduleRequests', 'importEntries',
-  'exportEntries', 'localNameForDefaultExport', 'nestedContexts',
-  'controlFlow', 'code', 'lineAndStatementNumberMapping', 'nRegisters',
-  'registerOffset', 'sizeOfLocalTemporalDeadZone',
+  attributes, 43 in all: 'parent', 'name', 'line', 'column',
+  'registerCountInFunction', 'functionIndex', 'blockIndex', 'usedVariables',
+  'formals', 'arguments', 'returnType', 'locals', 'moduleRequests',
+  'importEntries', 'exportEntries', 'localNameForDefaultExport',
+  'nestedContexts', 'controlFlow', 'code', 'lineAndStatementNumberMapping',
+  'nRegisters', 'registerOffset', 'sizeOfLocalTemporalDeadZone',
   'firstTemporalDeadZoneRegister', 'sizeOfRegisterTemporalDeadZone',
   'hasDirectEval', 'allVarsEscape', 'hasNestedFunctions', 'isStrict',
   'isArrowFunction', 'isGenerator', 'usesThis', 'innerFunctionAccessesThis',
@@ -1897,6 +1897,7 @@ class Context(CuteMixin, metaclass=MetaCute):
   registerCountInFunction = Field()
   functionIndex = Field()
   blockIndex = Field()
+  usedVariables = Field()
   formals = Field()
   arguments = Field()
   returnType = Field()
@@ -2002,6 +2003,21 @@ class Context(CuteMixin, metaclass=MetaCute):
     """
     #  reads the data member int QV4::Compiler::Context::blockIndex
     return self.uglySide.call('ritual_get_3QV48Compiler7Context10blockIndex')
+
+  @usedVariables.GET
+  def _getUsedVariables(self) -> QSet[str]:
+    """
+    Reads Qt's data member 'QSet<QString>
+    QV4::Compiler::Context::usedVariables' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::Compiler::Context. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QString>
+    #      QV4::Compiler::Context::usedVariables
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler7Context13usedVariables',
+    )
+    return QSet[str]._cuteInside(address, self)
 
   @formals.GET
   def _getFormals(self) -> Optional[QQmlJS.AST.FormalParameterList]:
@@ -2650,6 +2666,24 @@ class Context(CuteMixin, metaclass=MetaCute):
       raise TypeException('blockIndex', value, int)
     #  writes the data member int QV4::Compiler::Context::blockIndex
     self.uglySide.call('ritual_set_3QV48Compiler7Context10blockIndex', value)
+
+  @usedVariables.SET
+  def _setUsedVariables(self, value: QSet[str]) -> None:
+    """
+    Writes Qt's data member 'QSet<QString>
+    QV4::Compiler::Context::usedVariables'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[str](value)
+    if not isinstance(value, QSet[str]):
+      raise TypeException('usedVariables', value, QSet[str])
+    #  writes the data member QSet<QString>
+    #      QV4::Compiler::Context::usedVariables
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler7Context13usedVariables',
+        self._valueOf(value),
+    )
 
   @formals.SET
   def _setFormals(self, value: QQmlJS.AST.FormalParameterList) -> None:

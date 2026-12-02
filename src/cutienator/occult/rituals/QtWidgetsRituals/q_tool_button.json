@@ -78,6 +78,7 @@
     "ritual_ZN11QToolButton6d_funcEv": ["address", "address"],
     "ritual_ZNK11QToolButton6d_funcEv": ["address", "address"],
     "ritual_take_QToolButton": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QToolButton": ["address"],
     "ritual_own_ZNK11QToolButton8sizeHintEv": ["address", "address"],
     "ritual_own_ZNK11QToolButton15minimumSizeHintEv": ["address", "address"],
     "ritual_own_ZN11QToolButton5eventEP6QEvent": [

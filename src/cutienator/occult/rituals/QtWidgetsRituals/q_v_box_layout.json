@@ -15,6 +15,7 @@
     "ritual_ZN11QVBoxLayoutC1Ev": ["address"],
     "ritual_ZN11QVBoxLayoutC1EP7QWidget": ["address", "address"],
     "ritual_ZN11QVBoxLayoutD1Ev": ["nothing", "address"],
-    "ritual_take_QVBoxLayout": ["bool", "address", "chars", "address"]
+    "ritual_take_QVBoxLayout": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QVBoxLayout": ["address"]
   }
 }

@@ -9,6 +9,7 @@
     "ritual_ZN17AlsaOutputPrivate9writeDataEPKcx": [
       "long long", "address", "chars", "long long"
     ],
-    "ritual_take_AlsaOutputPrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_AlsaOutputPrivate": ["bool", "address", "chars", "address"],
+    "ritual_method_list_AlsaOutputPrivate": ["address"]
   }
 }

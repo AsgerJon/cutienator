@@ -9,14 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
   from . import QOpcUaClient
@@ -43,9 +43,8 @@ class QOpcUaPlugin(QObject):
   -----------
 
   Every function of Qt's QOpcUaPlugin that has a ritual and that Python can
-  call so far, 3 names in all: 'metaObject', 'tr', 'createClient'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  call so far, 3 names in all: 'metaObject', 'tr', 'createClient'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +59,7 @@ class QOpcUaPlugin(QObject):
   What has no ritual
   ------------------
 
-  3 of the 9 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 9 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -78,9 +75,6 @@ class QOpcUaPlugin(QObject):
   - Qt tells when it has removed the C++ QOpcUaPlugin. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QOpcUaPlugin that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,18 +132,22 @@ class QOpcUaPlugin(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpcUaPlugin'
 
-  #  A C++ QOpcUaPlugin Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QOpcUaPlugin Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QOpcUaPlugin'
 
-  #  The functions Qt calls itself that QOpcUaPlugin is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  The functions Qt calls itself that QOpcUaPlugin is the first to declare.
+  #  A class of a program built on it can write one anew, and Qt then calls
+  #  that. For each name: the key C++ knows the function by, what it gives,
+  #  and what it takes.
+  __virtual_functions__ = {
       'createClient': (
-          'QOpcUaClient *QOpcUaPlugin::createClient(const QVariantMap &)',
+          ('_ZN12QOpcUaPlugin12createClientERK4QMapI7QString8QVariantE',
+           ('address', 'address', 'QtOpcUa:QOpcUaClient'),
+           (
+               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+           )),
       ),
   }
 
@@ -199,18 +197,28 @@ class QOpcUaPlugin(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QOpcUaPlugin::QOpcUaPlugin(QObject *parent)': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's 'QOpcUaPlugin::QOpcUaPlugin(QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuaplugin.html#QOpcUaPlugin
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QOpcUaPlugin.__init__' has no cute function yet. Qt's "
-        "'QOpcUaPlugin::QOpcUaPlugin(QObject *parent)': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+    #  QOpcUaPlugin::QOpcUaPlugin(QObject *parent)
+    self._noteCreation(QOpcUaPlugin, lambda: Rituals.call(
+        'ritual_ZN12QOpcUaPluginC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,13 +241,16 @@ class QOpcUaPlugin(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QMap[str, QVariant])
+  @abstract
   def createClient(
       self,
       backendProperties: QMap[str, QVariant],
   ) -> Optional[QOpcUaClient]:
     """
-    Calls Qt's 'QOpcUaClient *QOpcUaPlugin::createClient(const QVariantMap
-    &backendProperties)'.
+    Qt's 'QOpcUaClient *QOpcUaPlugin::createClient(const QVariantMap
+    &backendProperties)', an abstract method: a class built on QOpcUaPlugin
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qopcuaplugin.html#createClient
 
@@ -258,11 +269,3 @@ class QOpcUaPlugin(QObject):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QOpcUaClient *QOpcUaPlugin::createClient(const QVariantMap
-    #      &backendProperties)
-    address = self.uglySide.call(
-        'ritual_ZN12QOpcUaPlugin12createClientERK4QMapI7QString8QVariantE',
-        self._valueOf(backendProperties),
-    )
-    from . import QOpcUaClient
-    return QOpcUaClient._cuteAt(address)

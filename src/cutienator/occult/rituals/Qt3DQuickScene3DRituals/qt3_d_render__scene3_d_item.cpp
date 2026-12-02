@@ -51,6 +51,7 @@
 #include <Qt3DCore/private/qaspectengine_p.h>
 #include <Qt3DCore/private/qaspectmanager_p.h>
 #include <QtCore/QThread>
+#include <QtCore/qloggingcategory.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -391,6 +392,162 @@ inline void Scene3DItem::applyAspects()
 #endif
         }
         m_aspectEngine->registerAspect(aspect);
+    }
+}
+}  // namespace Qt3DRender
+
+//  from ../qt3d/src/quick3d/quick3dscene3d/scene3ditem.cpp, line 486, as _ZN10Qt3DRender11Scene3DItem13requestUpdateEv
+namespace Qt3DRender {
+inline void Scene3DItem::requestUpdate()
+{
+    // When using the FBO mode, only the QQuickItem needs to be updated
+    // When using the Underlay mode, the whole windows needs updating
+    const bool usesFBO = m_compositingMode == FBO;
+    if (usesFBO) {
+        QQuickItem::update();
+    } else {
+        window()->update();
+    }
+}
+}  // namespace Qt3DRender
+
+//  from ../qt3d/src/quick3d/quick3dscene3d/scene3ditem.cpp, line 350, as _ZN10Qt3DRender11Scene3DItem21applyRootEntityChangeEv
+namespace Qt3DRender {
+inline void Scene3DItem::applyRootEntityChange()
+{
+    if (m_aspectEngine->rootEntity().data() != m_entity) {
+
+        Qt3DCore::QEntityPtr entityPtr;
+        // We must reuse the QEntityPtr of the old AspectEngine
+        // otherwise it will delete the Entity once it gets destroyed
+        if (m_aspectToDelete)
+            entityPtr = m_aspectToDelete->rootEntity();
+        else
+            entityPtr = Qt3DCore::QEntityPtr(m_entity);
+
+        m_aspectEngine->setRootEntity(entityPtr);
+
+        /* If we changed window, the old aspect engine must be deleted only after we have set
+           the root entity for the new one so that it doesn't delete the root node. */
+        if (m_aspectToDelete) {
+            delete m_aspectToDelete;
+            m_aspectToDelete = nullptr;
+        }
+
+        // Set the render surface
+        if (!m_entity)
+            return;
+
+        setWindowSurface(entity());
+
+        if (m_cameraAspectRatioMode == AutomaticAspectRatio) {
+            // Set aspect ratio of first camera to match the window
+            QList<Qt3DRender::QCamera *> cameras
+                = m_entity->findChildren<Qt3DRender::QCamera *>();
+            if (cameras.isEmpty()) {
+                qCDebug(Scene3D) << "No camera found and automatic aspect ratio requested";
+            } else {
+                m_camera = cameras.first();
+                setCameraAspectModeHelper();
+            }
+        }
+
+#if QT_CONFIG(qt3d_input)
+        // Set ourselves up as a source of input events for the input aspect
+        Qt3DInput::QInputSettings *inputSettings = m_entity->findChild<Qt3DInput::QInputSettings *>();
+        if (inputSettings) {
+            inputSettings->setEventSource(this);
+        } else {
+            qCDebug(Scene3D) << "No Input Settings found, keyboard and mouse events won't be handled";
+        }
+#endif
+    }
+}
+}  // namespace Qt3DRender
+
+//  from ../qt3d/src/quick3d/quick3dscene3d/scene3ditem.cpp, line 533, as _ZN10Qt3DRender11Scene3DItem30setItemAreaAndDevicePixelRatioE5QSized
+namespace Qt3DRender {
+inline void Scene3DItem::setItemAreaAndDevicePixelRatio(QSize area, qreal devicePixelRatio)
+{
+    Qt3DCore::QEntity *rootEntity = entity();
+    if (!rootEntity) {
+        return;
+    }
+    Qt3DRender::QRenderSurfaceSelector *surfaceSelector = Qt3DRender::QRenderSurfaceSelectorPrivate::find(rootEntity);
+    if (surfaceSelector) {
+        surfaceSelector->setExternalRenderTargetSize(area);
+        surfaceSelector->setSurfacePixelRatio(devicePixelRatio);
+    }
+}
+}  // namespace Qt3DRender
+
+//  from ../qt3d/src/quick3d/quick3dscene3d/scene3dlogging.cpp, line 10, as _ZN10Qt3DRender7Scene3DEv
+namespace Qt3DRender {
+inline const QLoggingCategory &Scene3D()
+{
+    static const QLoggingCategory category("Qt3D.Scene3D", QtWarningMsg);
+    return category;
+}
+}  // namespace Qt3DRender
+
+//  from ../qt3d/src/quick3d/quick3dscene3d/scene3ditem.cpp, line 686, as _ZN10Qt3DRender11Scene3DItem11synchronizeEv
+namespace Qt3DRender {
+inline void Scene3DItem::synchronize()
+{
+    // Request updates for the next frame
+    requestUpdate();
+
+    if (!window() || !m_wasSGUpdated ||
+        (!m_aspectEngineDestroyer || !m_aspectEngineDestroyer->sgNodeAlive())) {
+        m_wasFrameProcessed = false;
+        return;
+    }
+
+    // Set root Entity on the aspectEngine
+    applyRootEntityChange();
+
+    // Update size of the QSurfaceSelector if needed
+    setItemAreaAndDevicePixelRatio(boundingRect().size().toSize(),
+                                   window()->effectiveDevicePixelRatio());
+
+    // Let Qt3D process the frame and launch jobs
+    m_wasFrameProcessed = prepareQt3DFrame();
+
+    m_wasSGUpdated = false;
+}
+}  // namespace Qt3DRender
+
+//  from ../qt3d/src/quick3d/quick3dscene3d/scene3ditem.cpp, line 556, as _ZN10Qt3DRender11Scene3DItem25setCameraAspectModeHelperEv
+namespace Qt3DRender {
+inline void Scene3DItem::setCameraAspectModeHelper()
+{
+    if (m_compositingMode == FBO) {
+        switch (m_cameraAspectRatioMode) {
+        case AutomaticAspectRatio:
+            connect(this, &Scene3DItem::widthChanged, this, &Scene3DItem::updateCameraAspectRatio);
+            connect(this, &Scene3DItem::heightChanged, this, &Scene3DItem::updateCameraAspectRatio);
+            // Update the aspect ratio the first time the surface is set
+            updateCameraAspectRatio();
+            break;
+        case UserAspectRatio:
+            disconnect(this, &Scene3DItem::widthChanged, this, &Scene3DItem::updateCameraAspectRatio);
+            disconnect(this, &Scene3DItem::heightChanged, this, &Scene3DItem::updateCameraAspectRatio);
+            break;
+        }
+    } else {
+        // In Underlay mode, we rely on the window for aspect ratio and not the size of the Scene3DItem
+        switch (m_cameraAspectRatioMode) {
+        case AutomaticAspectRatio:
+            connect(window(), &QWindow::widthChanged, this, &Scene3DItem::updateCameraAspectRatio);
+            connect(window(), &QWindow::heightChanged, this, &Scene3DItem::updateCameraAspectRatio);
+            // Update the aspect ratio the first time the surface is set
+            updateCameraAspectRatio();
+            break;
+        case UserAspectRatio:
+            disconnect(window(), &QWindow::widthChanged, this, &Scene3DItem::updateCameraAspectRatio);
+            disconnect(window(), &QWindow::heightChanged, this, &Scene3DItem::updateCameraAspectRatio);
+            break;
+        }
     }
 }
 }  // namespace Qt3DRender
@@ -1156,6 +1313,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : Qt3DRender::Scene3DItem::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return Qt3DRender::Scene3DItem::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *Qt3DRender::Scene3DItem::metaObject() const
@@ -1673,6 +1873,13 @@ bool ritual_take_Qt3DRender_Scene3DItem(
     const char *key,
     void *call) {
   return static_cast<CuteQt3DRender_Scene3DItem *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for Qt3DRender::Scene3DItem, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_Qt3DRender_Scene3DItem() {
+  return &Qt3DRender::Scene3DItem::staticMetaObject;
 }
 
 //  void Qt3DRender::Scene3DItem::mousePressEvent(QMouseEvent *event)

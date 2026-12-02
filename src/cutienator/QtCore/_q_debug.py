@@ -18,7 +18,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QtOrderingPrivate, QIODeviceBase, Qt
+from . import QtMsgType, QtOrderingPrivate, QIODeviceBase, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -65,15 +65,13 @@ class QDebug(QIODeviceBase):
   'setVerbosity', 'autoInsertSpaces', 'setAutoInsertSpaces', 'quoteStrings',
   'setQuoteStrings', 'quote', 'noquote', 'maybeQuote', '__lshift__',
   'toStringImpl', 'toBytesImpl', 'putTupleLikeImplImpl'. It can be made from
-  Python, in 4 ways; see '__init__'. The data members of Qt's QDebug that
+  Python, in 5 ways; see '__init__'. The data members of Qt's QDebug that
   Python can read are attributes, 1 in all: 'stream'; see the section
   'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QDebug::QDebug(QtMsgType t)': names the enum 'QtMsgType', whose
-    class cannot be named here.
   - Qt's 'QDebug::QDebug(QDebug &&other)': takes a type Python has no way to
     hand over yet.
   - Qt's 'QDebug &QDebug::operator=(const QDebug &other)': assignment: Python
@@ -170,18 +168,10 @@ class QDebug(QIODeviceBase):
     What exists
     -----------
 
-    No function of Qt's QDebug::Stream yet. It can be made from Python, in 3
+    No function of Qt's QDebug::Stream yet. It can be made from Python, in 4
     ways; see '__init__'. The data members of Qt's QDebug::Stream that Python
-    can read are attributes, 6 in all: 'buffer', 'ref', 'space', 'noQuotes',
-    'message_output', 'verbosity'; see the section 'NAMESPACE'.
-
-    What has a ritual and is left out, and why
-    ------------------------------------------
-
-    - Qt's 'QDebug::Stream::Stream(QtMsgType t)': names the enum 'QtMsgType',
-      whose class cannot be named here.
-    - Qt's 'reads the data member QtMsgType QDebug::Stream::type': gives the
-      enum 'QtMsgType', whose class cannot be named here.
+    can read are attributes, 7 in all: 'buffer', 'ref', 'type', 'space',
+    'noQuotes', 'message_output', 'verbosity'; see the section 'NAMESPACE'.
 
     What to expect
     --------------
@@ -228,6 +218,7 @@ class QDebug(QIODeviceBase):
     #  changed has no function writing it, and writing it is refused.
     buffer = Field()
     ref = Field()
+    type = Field()
     space = Field()
     noQuotes = Field()
     message_output = Field()
@@ -254,6 +245,14 @@ class QDebug(QIODeviceBase):
       """
       #  reads the data member int QDebug::Stream::ref
       return self.uglySide.call('ritual_get_6QDebug6Stream3ref')
+
+    @type.GET
+    def _getType(self) -> QtMsgType:
+      """
+      Reads Qt's data member 'QtMsgType QDebug::Stream::type'.
+      """
+      #  reads the data member QtMsgType QDebug::Stream::type
+      return QtMsgType(self.uglySide.call('ritual_get_6QDebug6Stream4type'))
 
     @space.GET
     def _getSpace(self) -> bool:
@@ -312,6 +311,17 @@ class QDebug(QIODeviceBase):
         raise TypeException('ref', value, int)
       #  writes the data member int QDebug::Stream::ref
       self.uglySide.call('ritual_set_6QDebug6Stream3ref', value)
+
+    @type.SET
+    def _setType(self, value: QtMsgType) -> None:
+      """
+      Writes Qt's data member 'QtMsgType QDebug::Stream::type'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtMsgType):
+        raise TypeException('type', value, QtMsgType)
+      #  writes the data member QtMsgType QDebug::Stream::type
+      self.uglySide.call('ritual_set_6QDebug6Stream4type', value.value)
 
     @space.SET
     def _setSpace(self, value: bool) -> None:
@@ -428,6 +438,25 @@ class QDebug(QIODeviceBase):
       #  QDebug::Stream::Stream(QByteArray *ba)
       self._noteCreation(QDebug.Stream, lambda: Rituals.call(
           'ritual_ZN6QDebug6StreamC1EP10QByteArray', self._addressOf(ba),
+      ))
+
+    @overload(QtMsgType)
+    def __init__(self, t: QtMsgType) -> None:
+      """
+      Notes what was given, for Qt's 'QDebug::Stream::Stream(QtMsgType t)',
+      which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qdebug-stream.html#Stream
+
+      Parameters
+      ----------
+
+      t : QtMsgType
+        Passed on as its number.
+      """
+      #  QDebug::Stream::Stream(QtMsgType t)
+      self._noteCreation(QDebug.Stream, lambda: Rituals.call(
+          'ritual_ZN6QDebug6StreamC1E9QtMsgType', t.value,
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1038,6 +1067,25 @@ class QDebug(QIODeviceBase):
     #  QDebug::QDebug(QByteArray *bytes)
     self._noteCreation(QDebug, lambda: Rituals.call(
         'ritual_ZN6QDebugC1EP10QByteArray', self._addressOf(bytes),
+    ))
+
+  @overload(QtMsgType)
+  def __init__(self, t: QtMsgType) -> None:
+    """
+    Notes what was given, for Qt's 'QDebug::QDebug(QtMsgType t)', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#QDebug
+
+    Parameters
+    ----------
+
+    t : QtMsgType
+      Passed on as its number.
+    """
+    #  QDebug::QDebug(QtMsgType t)
+    self._noteCreation(QDebug, lambda: Rituals.call(
+        'ritual_ZN6QDebugC1E9QtMsgType', t.value,
     ))
 
   @overload(THIS)

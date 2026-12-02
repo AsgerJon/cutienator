@@ -27,6 +27,7 @@
     "ritual_take_QOrientationReading": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QOrientationReading": ["address"],
     "ritual_own_ZN19QOrientationReading14copyValuesFromEP14QSensorReading": [
       "nothing", "address", "address"
     ]

@@ -67,6 +67,7 @@
     "ritual_ZN16QCompletionModel12rowsInsertedEv": ["nothing", "address"],
     "ritual_ZN16QCompletionModel14modelDestroyedEv": ["nothing", "address"],
     "ritual_take_QCompletionModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCompletionModel": ["address"],
     "ritual_own_ZNK16QCompletionModel5indexEiiRK11QModelIndex": [
       "address", "address", "int", "int", "address"
     ],

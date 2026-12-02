@@ -193,6 +193,29 @@ inline QPrinter::PrinterState QPreviewPaintEngine::printerState() const
     Q_D(const QPreviewPaintEngine);
     return d->state;
 }
+
+//  from src/printsupport/kernel/qpaintengine_preview.cpp, line 41, as _ZN19QPreviewPaintEngineD1Ev
+inline QPreviewPaintEngine::~QPreviewPaintEngine()
+{
+    Q_D(QPreviewPaintEngine);
+
+    qDeleteAll(d->pages);
+}
+
+//  from src/printsupport/kernel/qpaintengine_preview.cpp, line 147, as _ZN19QPreviewPaintEngine5pagesEv
+inline QList<const QPicture *> QPreviewPaintEngine::pages()
+{
+    Q_D(QPreviewPaintEngine);
+    return d->pages;
+}
+
+//  from src/printsupport/kernel/qpaintengine_preview.cpp, line 153, as _ZN19QPreviewPaintEngine15setProxyEnginesEP12QPrintEngineP12QPaintEngine
+inline void QPreviewPaintEngine::setProxyEngines(QPrintEngine *printEngine, QPaintEngine *paintEngine)
+{
+    Q_D(QPreviewPaintEngine);
+    d->proxy_print_engine = printEngine;
+    d->proxy_paint_engine = paintEngine;
+}
 //  -----------------------------------------------------------------------
 
 //  A QPreviewPaintEngine that Python can take functions over in. Every QPreviewPaintEngine

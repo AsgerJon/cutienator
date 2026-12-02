@@ -25,6 +25,7 @@
     ],
     "ritual_take_QQuickGridViewAttached": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickGridViewAttached": ["address"]
   }
 }

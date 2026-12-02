@@ -26,7 +26,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
   from . import QByteArray, QMimeGlobMatchResult, QMimeGlobPattern
-  from . import QMimeMagicResult, QMimeMagicRuleMatcher, QMimeTypeXMLData
+  from . import QMimeMagicResult, QMimeMagicRuleMatcher, QMimeType
+  from . import QMimeTypeXMLData
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -36,6 +37,7 @@ else:
   QMimeGlobPattern = WAIT['QMimeGlobPattern']
   QMimeMagicResult = WAIT['QMimeMagicResult']
   QMimeMagicRuleMatcher = WAIT['QMimeMagicRuleMatcher']
+  QMimeType = WAIT['QMimeType']
   QMimeTypeXMLData = WAIT['QMimeTypeXMLData']
 
 
@@ -51,26 +53,21 @@ class QMimeXMLProvider(QMimeProviderBase):
   -----------
 
   Every function of Qt's QMimeXMLProvider that has a ritual and that Python
-  can call so far, 15 names in all: 'isValid', 'isInternalDatabase',
-  'knowsMimeType', 'addFileNameMatches', 'resolveAlias', 'findByMagic',
-  'hasGlobDeleteAll', 'globPatterns', 'icon', 'genericIcon', 'addMimeType',
-  'addGlobPattern', 'addParent', 'addAlias', 'addMagicMatcher'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QMimeXMLProvider that Python can read
-  are attributes, 3 in all: 'm_mimeTypeGlobs', 'm_magicMatchers',
-  'm_allFiles'; see the section 'NAMESPACE'.
+  can call so far, 18 names in all: 'isValid', 'isInternalDatabase',
+  'knowsMimeType', 'addFileNameMatches', 'addParents', 'resolveAlias',
+  'addAliases', 'findByMagic', 'addAllMimeTypes', 'hasGlobDeleteAll',
+  'globPatterns', 'icon', 'genericIcon', 'addMimeType', 'addGlobPattern',
+  'addParent', 'addAlias', 'addMagicMatcher'. None can be made from Python:
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QMimeXMLProvider that Python can read are attributes, 3 in
+  all: 'm_mimeTypeGlobs', 'm_magicMatchers', 'm_allFiles'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QMimeXMLProvider::~QMimeXMLProvider()': the destructor: Python
     never removes a C++ QMimeXMLProvider.
-  - Qt's 'void QMimeXMLProvider::addParents(const QString &mime, QStringList
-    &result)': names 'QStringList', which has no cute class yet.
-  - Qt's 'void QMimeXMLProvider::addAliases(const QString &name, QStringList
-    &result)': names 'QStringList', which has no cute class yet.
-  - Qt's 'void QMimeXMLProvider::addAllMimeTypes(QList<QMimeType> &result)':
-    names 'QList<QMimeType>', which has no cute class yet.
   - Qt's 'QMimeTypePrivate::LocaleHash QMimeXMLProvider::localeComments(const
     QString &name)': gives a type Python has no way to take yet.
   - Qt's 'reads the data member NameMimeTypeMap
@@ -380,6 +377,38 @@ class QMimeXMLProvider(QMimeProviderBase):
         fileName, self._addressOf(result),
     )
 
+  @overload(str, QStringList)
+  def addParents(self, mime: str, result: QStringList) -> QStringList:
+    """
+    Calls Qt's 'void QMimeXMLProvider::addParents(const QString &mime,
+    QStringList &result)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmimexmlprovider.html#addParents
+
+    Parameters
+    ----------
+
+    mime : str
+      Passed on as it is: a QString is made of it for the call.
+
+    result : QStringList
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QStringList
+      What Qt left in 'result', in that order.
+    """
+    #  void QMimeXMLProvider::addParents(const QString &mime, QStringList
+    #      &result)
+    self.uglySide.call(
+        'ritual_ZN16QMimeXMLProvider10addParentsERK7QStringR5QListIS0_E',
+        mime, self._valueOf(result),
+    )
+    return result
+
   @overload(str)
   def resolveAlias(self, name: str) -> str:
     """
@@ -403,6 +432,38 @@ class QMimeXMLProvider(QMimeProviderBase):
     return self.uglySide.call(
         'ritual_ZN16QMimeXMLProvider12resolveAliasERK7QString', name,
     )
+
+  @overload(str, QStringList)
+  def addAliases(self, name: str, result: QStringList) -> QStringList:
+    """
+    Calls Qt's 'void QMimeXMLProvider::addAliases(const QString &name,
+    QStringList &result)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmimexmlprovider.html#addAliases
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    result : QStringList
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QStringList
+      What Qt left in 'result', in that order.
+    """
+    #  void QMimeXMLProvider::addAliases(const QString &name, QStringList
+    #      &result)
+    self.uglySide.call(
+        'ritual_ZN16QMimeXMLProvider10addAliasesERK7QStringR5QListIS0_E',
+        name, self._valueOf(result),
+    )
+    return result
 
   @overload(QByteArray, QMimeMagicResult)
   def findByMagic(self, data: QByteArray, result: QMimeMagicResult) -> None:
@@ -430,6 +491,35 @@ class QMimeXMLProvider(QMimeProviderBase):
         'icResult',
         self._valueOf(data), self._addressOf(result),
     )
+
+  @overload(QList[QMimeType])
+  def addAllMimeTypes(self, result: QList[QMimeType]) -> QList[QMimeType]:
+    """
+    Calls Qt's 'void QMimeXMLProvider::addAllMimeTypes(QList<QMimeType>
+    &result)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimexmlprovider.html#addAllMimeTypes
+
+    Parameters
+    ----------
+
+    result : QList[QMimeType]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[QMimeType]
+      What Qt left in 'result', in that order.
+    """
+    #  void QMimeXMLProvider::addAllMimeTypes(QList<QMimeType> &result)
+    self.uglySide.call(
+        'ritual_ZN16QMimeXMLProvider15addAllMimeTypesER5QListI9QMimeTypeE',
+        self._valueOf(result),
+    )
+    return result
 
   @overload(str)
   def hasGlobDeleteAll(self, name: str) -> bool:

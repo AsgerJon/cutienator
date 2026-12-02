@@ -38,11 +38,13 @@
     "ritual_ZN13QPdfLinkModel6d_funcEv": ["address", "address"],
     "ritual_ZNK13QPdfLinkModel6d_funcEv": ["address", "address"],
     "ritual_take_QPdfLinkModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPdfLinkModel": ["address"],
     "ritual_own_ZNK13QPdfLinkModel8rowCountERK11QModelIndex": [
       "int", "address", "address"
     ],
     "ritual_own_ZNK13QPdfLinkModel4dataERK11QModelIndexi": [
       "address", "address", "address", "int"
-    ]
+    ],
+    "ritual_own_ZNK13QPdfLinkModel9roleNamesEv": ["address", "address"]
   }
 }

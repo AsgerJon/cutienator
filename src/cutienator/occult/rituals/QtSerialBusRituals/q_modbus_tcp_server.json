@@ -34,6 +34,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QModbusTcpServer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QModbusTcpServer": ["address"],
     "ritual_own_ZN16QModbusTcpServer4openEv": ["bool", "address"],
     "ritual_own_ZN16QModbusTcpServer5closeEv": ["nothing", "address"],
     "ritual_own_ZN16QModbusTcpServer14processRequestERK10QModbusPdu": [

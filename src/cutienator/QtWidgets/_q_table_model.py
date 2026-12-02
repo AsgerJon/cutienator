@@ -52,7 +52,7 @@ class QTableModel(QAbstractTableModel):
   -----------
 
   Every function of Qt's QTableModel that has a ritual and that Python can
-  call so far, 47 names in all: 'metaObject', 'view', 'insertRows',
+  call so far, 48 names in all: 'metaObject', 'view', 'insertRows',
   'insertColumns', 'removeRows', 'removeColumns', 'moveRows', 'setItem',
   'takeItem', 'item', 'removeItem', 'setHorizontalHeaderItem',
   'setVerticalHeaderItem', 'takeHorizontalHeaderItem',
@@ -60,14 +60,14 @@ class QTableModel(QAbstractTableModel):
   'index', 'setRowCount', 'setColumnCount', 'rowCount', 'columnCount',
   'data', 'setData', 'setItemData', 'clearItemData', 'itemData',
   'headerData', 'setHeaderData', 'flags', 'sort', 'ensureSorted',
-  'columnItems', 'isValid', 'tableIndex', 'clear', 'clearContents',
-  'itemChanged', 'createItem', 'itemPrototype', 'setItemPrototype',
-  'mimeTypes', 'mimeData', 'dropMimeData', 'supportedDropActions',
-  'supportedDragActions', 'internalMimeData'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's QTableModel that Python can read are attributes, 5 in all:
-  'prototype', 'tableItems', 'verticalHeaderItems', 'horizontalHeaderItems',
-  'cachedIndexes'; see the section 'NAMESPACE'.
+  'columnItems', 'updateRowIndexes', 'isValid', 'tableIndex', 'clear',
+  'clearContents', 'itemChanged', 'createItem', 'itemPrototype',
+  'setItemPrototype', 'mimeTypes', 'mimeData', 'dropMimeData',
+  'supportedDropActions', 'supportedDragActions', 'internalMimeData'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QTableModel that Python can read
+  are attributes, 5 in all: 'prototype', 'tableItems', 'verticalHeaderItems',
+  'horizontalHeaderItems', 'cachedIndexes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,9 +84,6 @@ class QTableModel(QAbstractTableModel):
   - Qt's 'bool QTableModel::itemGreaterThan(const std::pair<QTableWidgetItem
     *, int> &left, const std::pair<QTableWidgetItem *, int> &right)': names
     'std::pair<QTableWidgetItem *, int>', which has no cute class yet.
-  - Qt's 'void QTableModel::updateRowIndexes(QModelIndexList &indexes, int
-    movedFromRow, int movedToRow)': names 'QModelIndexList', which has no
-    cute class yet.
   - Qt's 'QList<QTableWidgetItem *>::iterator
     QTableModel::sortedInsertionIterator(const QList<QTableWidgetItem
     *>::iterator &begin, const QList<QTableWidgetItem *>::iterator &end,
@@ -113,9 +110,8 @@ class QTableModel(QAbstractTableModel):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QTableModel that has no cute function yet, '__init__',
-    'itemGreaterThan', 'itemLessThan', 'sortedInsertionIterator',
-    'updateRowIndexes', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'itemGreaterThan', 'itemLessThan', 'sortedInsertionIterator', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,8 +126,8 @@ class QTableModel(QAbstractTableModel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTableModel'
 
-  #  A C++ QTableModel Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QTableModel Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTableModel'
 
@@ -505,10 +501,10 @@ class QTableModel(QAbstractTableModel):
     """
     #  QMap<int, QVariant> QTableModel::itemData(const QModelIndex &index)
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTableModel8itemDataERK11QModelIndex',
-        self._valueOf(index),
-    )
+    ritual = 'ritual_ZNK11QTableModel8itemDataERK11QModelIndex'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QTableModel8itemDataERK11QModelIndex'
+    address = self.uglySide.call(ritual, self._valueOf(index))
     from ..QtCore import QVariant
     return QMap[int, QVariant]._cuteOwning(address)
 
@@ -696,7 +692,10 @@ class QTableModel(QAbstractTableModel):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QTableModel::mimeTypes() const
-    address = self.uglySide.call('ritual_ZNK11QTableModel9mimeTypesEv')
+    ritual = 'ritual_ZNK11QTableModel9mimeTypesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QTableModel9mimeTypesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(QList[QModelIndex])
@@ -723,10 +722,10 @@ class QTableModel(QAbstractTableModel):
       no object.
     """
     #  QMimeData *QTableModel::mimeData(const QModelIndexList &indexes) const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTableModel8mimeDataERK5QListI11QModelIndexE',
-        self._valueOf(indexes),
-    )
+    ritual = 'ritual_ZNK11QTableModel8mimeDataERK5QListI11QModelIndexE'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QTableModel8mimeDataERK5QListI11QModelIndexE'
+    address = self.uglySide.call(ritual, self._valueOf(indexes))
     from ..QtCore import QMimeData
     return QMimeData._cuteAt(address)
 
@@ -1070,10 +1069,15 @@ class QTableModel(QAbstractTableModel):
     """
     #  bool QTableModel::setItemData(const QModelIndex &index, const
     #      QMap<int, QVariant> &roles)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN11QTableModel11setItemDataERK11QModelIndexRK4QMapIi8QVari'
-        'antE',
-        self._valueOf(index), self._valueOf(roles),
+        'antE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN11QTableModel11setItemDataERK11QModelIndexRK4QMapIi'
+          '8QVariantE')
+    return self.uglySide.call(
+        ritual, self._valueOf(index), self._valueOf(roles),
     )
 
   @overload(int, Qt.Orientation, QVariant, int)
@@ -1644,6 +1648,46 @@ class QTableModel(QAbstractTableModel):
         column, order.value, start, end,
     )
 
+  @overload(QList[QModelIndex], int, int)
+  def updateRowIndexes(
+      self,
+      indexes: QList[QModelIndex],
+      movedFromRow: int,
+      movedToRow: int,
+  ) -> QList[QModelIndex]:
+    """
+    Calls Qt's 'void QTableModel::updateRowIndexes(QModelIndexList &indexes,
+    int movedFromRow, int movedToRow)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtablemodel.html#updateRowIndexes
+
+    Parameters
+    ----------
+
+    indexes : QList[QModelIndex]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    movedFromRow : int
+      Passed on as it is.
+
+    movedToRow : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QList[QModelIndex]
+      What Qt left in 'indexes', in that order.
+    """
+    #  void QTableModel::updateRowIndexes(QModelIndexList &indexes, int
+    #      movedFromRow, int movedToRow)
+    self.uglySide.call(
+        'ritual_ZN11QTableModel16updateRowIndexesER5QListI11QModelIndexEii',
+        self._valueOf(indexes), movedFromRow, movedToRow,
+    )
+    return indexes
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QTableModel::clear()'.
@@ -1794,16 +1838,3 @@ class QTableModel(QAbstractTableModel):
         "&end, Qt::SortOrder order, QTableWidgetItem *item)': names "
         "'QList<QTableWidgetItem *>::iterator', which has no cute class yet."
     )
-
-  @staticmethod
-  def updateRowIndexes(*__, **_) -> Never:
-    """
-    Qt's 'void QTableModel::updateRowIndexes(QModelIndexList &indexes, int
-    movedFromRow, int movedToRow)': names 'QModelIndexList', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTableModel.updateRowIndexes' has no cute function yet. Qt's "
-        "'void QTableModel::updateRowIndexes(QModelIndexList &indexes, int "
-        "movedFromRow, int movedToRow)': names 'QModelIndexList', which has "
-        "no cute class yet.")

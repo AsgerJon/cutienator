@@ -113,22 +113,10 @@ class QNearFieldTargetPrivate(QObject):
       'disconnected', 'ndefMessageRead', 'requestCompleted', 'error',
   )
 
-  #  A C++ QNearFieldTargetPrivate Python makes is of a C++ class of ours, in
+  #  A C++ QNearFieldTargetPrivate Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QNearFieldTargetPrivate'
-
-  #  The functions Qt calls itself that QNearFieldTargetPrivate is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'writeNdefMessages': (
-          'QNearFieldTarget::RequestId '
-          'QNearFieldTargetPrivate::writeNdefMessages(const '
-          'QList<QNdefMessage> &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QNearFieldTargetPrivate is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
@@ -164,6 +152,14 @@ class QNearFieldTargetPrivate(QObject):
           ('_ZN23QNearFieldTargetPrivate16readNdefMessagesEv',
            ('address', 'value', 'QtNfc:QNearFieldTarget.RequestId'),
            ()),
+      ),
+      'writeNdefMessages': (
+          ('_ZN23QNearFieldTargetPrivate17writeNdefMessagesERK5QListI12QNde'
+           'fMessageE',
+           ('address', 'value', 'QtNfc:QNearFieldTarget.RequestId'),
+           (
+               ('address', 'list', 'QList|QtNfc:QNdefMessage'),
+           )),
       ),
       'maxCommandLength': (
           ('_ZNK23QNearFieldTargetPrivate16maxCommandLengthEv',

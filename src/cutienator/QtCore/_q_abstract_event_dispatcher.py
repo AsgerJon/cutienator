@@ -20,7 +20,7 @@ from ..occult import Rituals
 from . import Qt, QEventLoop, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from . import QAbstractEventDispatcherPrivate, QAbstractNativeEventFilter
   from . import QByteArray, QMetaObject, QSocketNotifier, QThread
@@ -28,6 +28,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractEventDispatcherPrivate = WAIT['QAbstractEventDispatcherPrivate']
   QAbstractNativeEventFilter = WAIT['QAbstractNativeEventFilter']
   QByteArray = WAIT['QByteArray']
   QSocketNotifier = WAIT['QSocketNotifier']
@@ -56,8 +57,8 @@ class QAbstractEventDispatcher(QObject):
   'unregisterTimers', 'registeredTimers', 'remainingTime', 'timersForObject',
   'wakeUp', 'interrupt', 'startingUp', 'closingDown',
   'installNativeEventFilter', 'removeNativeEventFilter', 'filterNativeEvent',
-  'aboutToBlock', 'awake'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'aboutToBlock', 'awake'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,9 +81,7 @@ class QAbstractEventDispatcher(QObject):
   What has no ritual
   ------------------
 
-  4 of the 35 functions Qt declares: 2 not a gap; 2 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 35 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -98,9 +97,6 @@ class QAbstractEventDispatcher(QObject):
   - Qt tells when it has removed the C++ QAbstractEventDispatcher. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractEventDispatcher that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The classes Qt writes inside QAbstractEventDispatcher, each a class in
@@ -753,21 +749,10 @@ class QAbstractEventDispatcher(QObject):
   #  makes each a 'Signal'.
   __qt_signals__ = ('aboutToBlock', 'awake')
 
-  #  A C++ QAbstractEventDispatcher Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractEventDispatcher Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractEventDispatcher'
-
-  #  The functions Qt calls itself that QAbstractEventDispatcher is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'registeredTimers': (
-          'QList<TimerInfo> '
-          'QAbstractEventDispatcher::registeredTimers(QObject *) const',
-      ),
-  }
 
   #  The functions Qt calls itself that QAbstractEventDispatcher is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
@@ -819,6 +804,14 @@ class QAbstractEventDispatcher(QObject):
       'unregisterTimers': (
           ('_ZN24QAbstractEventDispatcher16unregisterTimersEP7QObject',
            ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtCore:QObject'),
+           )),
+      ),
+      'registeredTimers': (
+          ('_ZNK24QAbstractEventDispatcher16registeredTimersEP7QObject',
+           ('address', 'list',
+            'QList|QtCore:QAbstractEventDispatcher.TimerInfo'),
            (
                ('address', 'address', 'QtCore:QObject'),
            )),
@@ -888,10 +881,13 @@ class QAbstractEventDispatcher(QObject):
 
   @overload(QObject)
   @overload(NoneType)
+  @abstract
   def registeredTimers(self, object: Optional[QObject]) -> QList[TimerInfo]:
     """
-    Calls Qt's 'QList<TimerInfo>
-    QAbstractEventDispatcher::registeredTimers(QObject *object) const'.
+    Qt's 'QList<TimerInfo> QAbstractEventDispatcher::registeredTimers(QObject
+    *object) const', an abstract method: a class built on
+    QAbstractEventDispatcher writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstracteventdispatcher.html#registeredTimers
@@ -909,13 +905,6 @@ class QAbstractEventDispatcher(QObject):
     QList[TimerInfo]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<TimerInfo> QAbstractEventDispatcher::registeredTimers(QObject
-    #      *object) const
-    address = self.uglySide.call(
-        'ritual_ZNK24QAbstractEventDispatcher16registeredTimersEP7QObject',
-        self._addressOf(object, 'QObject'),
-    )
-    return QList[QAbstractEventDispatcher.TimerInfo]._cuteOwning(address)
 
   @overload(QObject)
   @overload(NoneType)
@@ -964,27 +953,65 @@ class QAbstractEventDispatcher(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    - Qt's 'QAbstractEventDispatcher::QAbstractEventDispatcher(QObject
-      *parent)': the class is abstract, so C++ cannot make one, and the C++
-      class of ours does not fill in every function it leaves open.
-    - Qt's 'QAbstractEventDispatcher::QAbstractEventDispatcher(
-      QAbstractEventDispatcherPrivate &a0, QObject *parent)': the class is
-      abstract, so C++ cannot make one, and the C++ class of ours does not
-      fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QAbstractEventDispatcher::QAbstractEventDispatcher(QObject *parent)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracteventdispatcher.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QAbstractEventDispatcher.__init__' has no cute function yet. Qt's "
-        "'QAbstractEventDispatcher::QAbstractEventDispatcher(QObject "
-        "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open. "
-        "Qt's "
-        "'QAbstractEventDispatcher::QAbstractEventDispatcher(QAbstractEventD"
-        "ispatcherPrivate &a0, QObject *parent)': the class is abstract, so "
-        "C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+    #  QAbstractEventDispatcher::QAbstractEventDispatcher(QObject *parent)
+    self._noteCreation(QAbstractEventDispatcher, lambda: Rituals.call(
+        'ritual_ZN24QAbstractEventDispatcherC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QAbstractEventDispatcherPrivate, QObject)
+  @overload(QAbstractEventDispatcherPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QAbstractEventDispatcherPrivate,
+      parent: Optional[QObject],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractEventDispatcher::QAbstractEventDispatcher(
+    QAbstractEventDispatcherPrivate &a0, QObject *parent)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracteventdispatcher.html
+
+    Parameters
+    ----------
+
+    dd : QAbstractEventDispatcherPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QAbstractEventDispatcher::QAbstractEventDispatcher(
+    #      QAbstractEventDispatcherPrivate &a0, QObject *parent)
+    self._noteCreation(QAbstractEventDispatcher, lambda: Rituals.call(
+        'ritual_ZN24QAbstractEventDispatcherC1ER31QAbstractEventDispatcherP'
+        'rivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -25,59 +25,64 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef int (*CuteQSvgFeFloodCall0)(const void *, int *);
-typedef void (*CuteQSvgFeFloodCall1)(const void *, QPainter *, QSvgExtraStates *, int *);
-typedef bool (*CuteQSvgFeFloodCall2)(const void *, QPainter *, QSvgExtraStates *, int *);
-typedef const QRectF * (*CuteQSvgFeFloodCall3)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef const QImage * (*CuteQSvgFeFloodCall1)(const void *, const QMap<QString, QImage> *, QPainter *, const QRectF *, const QRectF *, int, int, int *);
+typedef void (*CuteQSvgFeFloodCall2)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgFeFloodCall3)(const void *, QPainter *, QSvgExtraStates *, int *);
 typedef const QRectF * (*CuteQSvgFeFloodCall4)(const void *, QPainter *, QSvgExtraStates *, int *);
-typedef bool (*CuteQSvgFeFloodCall5)(const void *, int *);
-typedef const QRectF * (*CuteQSvgFeFloodCall6)(const void *, QPainter *, QSvgExtraStates *, int *);
-typedef bool (*CuteQSvgFeFloodCall7)(const void *, const QPainter *, const QSvgExtraStates *, int *);
-typedef const QRectF * (*CuteQSvgFeFloodCall8)(const void *, QPainter *, QSvgExtraStates *, int *);
-typedef bool (*CuteQSvgFeFloodCall9)(const void *, int *);
+typedef const QRectF * (*CuteQSvgFeFloodCall5)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgFeFloodCall6)(const void *, int *);
+typedef const QRectF * (*CuteQSvgFeFloodCall7)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgFeFloodCall8)(const void *, const QPainter *, const QSvgExtraStates *, int *);
+typedef const QRectF * (*CuteQSvgFeFloodCall9)(const void *, QPainter *, QSvgExtraStates *, int *);
+typedef bool (*CuteQSvgFeFloodCall10)(const void *, int *);
 class CuteQSvgFeFlood : public QSvgFeFlood {
 public:
   using QSvgFeFlood::QSvgFeFlood;
-  void *taken[10] = {};
+  void *taken[11] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK8QSvgNode4typeEv")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN8QSvgNode11drawCommandEP8QPainterR15QSvgExtraStates")) {
+    if (!std::strcmp(key, "_ZNK21QSvgFeFilterPrimitive5applyERK4QMapI7QString6QImageEP8QPainterRK6QRectFSA_N5QtSvg9UnitTypesESC_")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode14shouldDrawNodeEP8QPainterR15QSvgExtraStates")) {
+    if (!std::strcmp(key, "_ZN8QSvgNode11drawCommandEP8QPainterR15QSvgExtraStates")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode18internalFastBoundsEP8QPainterR15QSvgExtraStates")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode14shouldDrawNodeEP8QPainterR15QSvgExtraStates")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode14internalBoundsEP8QPainterR15QSvgExtraStates")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode18internalFastBoundsEP8QPainterR15QSvgExtraStates")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK21QSvgFeFilterPrimitive19requiresSourceAlphaEv")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode14internalBoundsEP8QPainterR15QSvgExtraStates")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates")) {
+    if (!std::strcmp(key, "_ZNK21QSvgFeFilterPrimitive19requiresSourceAlphaEv")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode18separateFillStrokeEPK8QPainterRK15QSvgExtraStates")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode15decoratedBoundsEP8QPainterR15QSvgExtraStates")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode18separateFillStrokeEPK8QPainterRK15QSvgExtraStates")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
+    if (!std::strcmp(key, "_ZNK8QSvgNode15decoratedBoundsEP8QPainterR15QSvgExtraStates")) {
       taken[9] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSvgNode22requiresGroupRenderingEv")) {
+      taken[10] = call;
       return true;
     }
     return false;
@@ -86,22 +91,42 @@ public:
   //  Type QSvgFeFlood::type() const
   QSvgNode::Type type() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSvgFeFloodCall0 call = reinterpret_cast<CuteQSvgFeFloodCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QSvgNode::Type>(given);
+      int cuteHandled = 0;
+      CuteQSvgFeFloodCall0 cuteCall = reinterpret_cast<CuteQSvgFeFloodCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSvgNode::Type>(cuteGiven);
     }
     return QSvgFeFlood::type();
+  }
+
+  //  QImage QSvgFeFlood::apply(const QMap<QString, QImage> &sources,
+  //      QPainter *p, const QRectF &itemBounds, const QRectF
+  //      &filterBounds, QtSvg::UnitTypes primitiveUnits, QtSvg::UnitTypes
+  //      filterUnits) const
+  QImage apply(
+      const QMap<QString, QImage> &sources,
+      QPainter *p,
+      const QRectF &itemBounds,
+      const QRectF &filterBounds,
+      QtSvg::UnitTypes primitiveUnits,
+      QtSvg::UnitTypes filterUnits) const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQSvgFeFloodCall1 cuteCall = reinterpret_cast<CuteQSvgFeFloodCall1>(taken[1]);
+      const QImage * cuteGiven = cuteCall(this, &sources, p, &itemBounds, &filterBounds, static_cast<int>(primitiveUnits), static_cast<int>(filterUnits), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QSvgFeFlood::apply(sources, p, itemBounds, filterBounds, primitiveUnits, filterUnits);
   }
 
   //  void QSvgFeFilterPrimitive::drawCommand(QPainter *a0, QSvgExtraStates
   //      &a1)
   void drawCommand(QPainter *a0, QSvgExtraStates &a1) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQSvgFeFloodCall1 call = reinterpret_cast<CuteQSvgFeFloodCall1>(taken[1]);
-      call(this, a0, &a1, &handled);
-      if (handled) return;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQSvgFeFloodCall2 cuteCall = reinterpret_cast<CuteQSvgFeFloodCall2>(taken[2]);
+      cuteCall(this, a0, &a1, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSvgFeFilterPrimitive::drawCommand(a0, a1);
   }
@@ -109,11 +134,11 @@ public:
   //  bool QSvgFeFilterPrimitive::shouldDrawNode(QPainter *a0,
   //      QSvgExtraStates &a1) const
   bool shouldDrawNode(QPainter *a0, QSvgExtraStates &a1) const override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQSvgFeFloodCall2 call = reinterpret_cast<CuteQSvgFeFloodCall2>(taken[2]);
-      bool given = call(this, a0, &a1, &handled);
-      if (handled) return given;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQSvgFeFloodCall3 cuteCall = reinterpret_cast<CuteQSvgFeFloodCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, a0, &a1, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSvgFeFilterPrimitive::shouldDrawNode(a0, a1);
   }
@@ -123,11 +148,11 @@ public:
   QRectF internalFastBounds(
       QPainter *a0,
       QSvgExtraStates &a1) const override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQSvgFeFloodCall3 call = reinterpret_cast<CuteQSvgFeFloodCall3>(taken[3]);
-      const QRectF * given = call(this, a0, &a1, &handled);
-      if (handled && given) return *given;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQSvgFeFloodCall4 cuteCall = reinterpret_cast<CuteQSvgFeFloodCall4>(taken[4]);
+      const QRectF * cuteGiven = cuteCall(this, a0, &a1, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSvgFeFilterPrimitive::internalFastBounds(a0, a1);
   }
@@ -135,22 +160,22 @@ public:
   //  QRectF QSvgFeFilterPrimitive::internalBounds(QPainter *a0,
   //      QSvgExtraStates &a1) const
   QRectF internalBounds(QPainter *a0, QSvgExtraStates &a1) const override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQSvgFeFloodCall4 call = reinterpret_cast<CuteQSvgFeFloodCall4>(taken[4]);
-      const QRectF * given = call(this, a0, &a1, &handled);
-      if (handled && given) return *given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQSvgFeFloodCall5 cuteCall = reinterpret_cast<CuteQSvgFeFloodCall5>(taken[5]);
+      const QRectF * cuteGiven = cuteCall(this, a0, &a1, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSvgFeFilterPrimitive::internalBounds(a0, a1);
   }
 
   //  bool QSvgFeFilterPrimitive::requiresSourceAlpha() const
   bool requiresSourceAlpha() const override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQSvgFeFloodCall5 call = reinterpret_cast<CuteQSvgFeFloodCall5>(taken[5]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQSvgFeFloodCall6 cuteCall = reinterpret_cast<CuteQSvgFeFloodCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSvgFeFilterPrimitive::requiresSourceAlpha();
   }
@@ -160,11 +185,11 @@ public:
   QRectF decoratedInternalBounds(
       QPainter *p,
       QSvgExtraStates &states) const override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQSvgFeFloodCall6 call = reinterpret_cast<CuteQSvgFeFloodCall6>(taken[6]);
-      const QRectF * given = call(this, p, &states, &handled);
-      if (handled && given) return *given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQSvgFeFloodCall7 cuteCall = reinterpret_cast<CuteQSvgFeFloodCall7>(taken[7]);
+      const QRectF * cuteGiven = cuteCall(this, p, &states, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSvgStructureNode::decoratedInternalBounds(p, states);
   }
@@ -174,11 +199,11 @@ public:
   bool separateFillStroke(
       const QPainter *a0,
       const QSvgExtraStates &a1) const override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQSvgFeFloodCall7 call = reinterpret_cast<CuteQSvgFeFloodCall7>(taken[7]);
-      bool given = call(this, a0, &a1, &handled);
-      if (handled) return given;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQSvgFeFloodCall8 cuteCall = reinterpret_cast<CuteQSvgFeFloodCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, a0, &a1, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSvgNode::separateFillStroke(a0, a1);
   }
@@ -188,22 +213,22 @@ public:
   QRectF decoratedBounds(
       QPainter *p,
       QSvgExtraStates &states) const override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQSvgFeFloodCall8 call = reinterpret_cast<CuteQSvgFeFloodCall8>(taken[8]);
-      const QRectF * given = call(this, p, &states, &handled);
-      if (handled && given) return *given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQSvgFeFloodCall9 cuteCall = reinterpret_cast<CuteQSvgFeFloodCall9>(taken[9]);
+      const QRectF * cuteGiven = cuteCall(this, p, &states, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSvgNode::decoratedBounds(p, states);
   }
 
   //  bool QSvgNode::requiresGroupRendering() const
   bool requiresGroupRendering() const override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQSvgFeFloodCall9 call = reinterpret_cast<CuteQSvgFeFloodCall9>(taken[9]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQSvgFeFloodCall10 cuteCall = reinterpret_cast<CuteQSvgFeFloodCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSvgNode::requiresGroupRendering();
   }
@@ -293,4 +318,30 @@ void ritual_set_11QSvgFeFlood7m_color(
     QSvgFeFlood *self,
     const QColor *value) {
   self->m_color = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QImage QSvgFeFlood::apply(const QMap<QString, QImage> &sources, QPainter
+//      *p, const QRectF &itemBounds, const QRectF &filterBounds,
+//      QtSvg::UnitTypes primitiveUnits, QtSvg::UnitTypes filterUnits) const
+extern "C" Q_DECL_EXPORT
+QImage *ritual_own_ZNK11QSvgFeFlood5applyERK4QMapI7QString6QImageEP8QPainterRK6QRectFSA_N5QtSvg9UnitTypesESC_(
+    const QSvgFeFlood *self,
+    const QMap<QString, QImage> *sources,
+    QPainter *p,
+    const QRectF *itemBounds,
+    const QRectF *filterBounds,
+    QtSvg::UnitTypes primitiveUnits,
+    QtSvg::UnitTypes filterUnits) {
+  return new QImage(
+      self->QSvgFeFlood::apply(
+          *sources,
+          p,
+          *itemBounds,
+          *filterBounds,
+          primitiveUnits,
+          filterUnits));
 }

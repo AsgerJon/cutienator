@@ -73,8 +73,8 @@ class QWaylandWindow(QObject):
   ------------------
 
   8 of the 25 functions Qt declares: 4 forbidden; 2 not a gap; 1 the class is
-  abstract, so C++ cannot make one, and the C++ class of ours does not fill
-  in every function it leaves open; 1 a template.
+  abstract, so C++ cannot make one, and the Cute++ class does not fill in
+  every function it leaves open; 1 a template.
 
   What to expect
   --------------
@@ -343,9 +343,9 @@ class QWaylandWindow(QObject):
       'surfaceRoleDestroyed', 'xdgActivationTokenCreated',
   )
 
-  #  A C++ QNativeInterface::Private::QWaylandWindow Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ QNativeInterface::Private::QWaylandWindow Python makes is of a
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QNativeInterface_Private_QWaylandWindow'
 
   #  The functions Qt calls itself that
@@ -568,15 +568,15 @@ class QWaylandWindow(QObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QNativeInterface::Private::QWaylandWindow::QWaylandWindow()': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    class is abstract, so C++ cannot make one, and the Cute++ class does not
+    fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QNativeInterface.Private.QWaylandWindow.__init__' has no cute "
         "function yet. Qt's "
         "'QNativeInterface::Private::QWaylandWindow::QWaylandWindow()': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+        "class is abstract, so C++ cannot make one, and the Cute++ class "
+        "does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

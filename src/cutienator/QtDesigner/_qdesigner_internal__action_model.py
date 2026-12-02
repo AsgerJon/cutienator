@@ -27,10 +27,10 @@ from ..QtGui import QStandardItemModel
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QMimeData, QModelIndex
-  from ..QtGui import QAction
+  from ..QtGui import QAction, QIcon, QStandardItem
   from ..QtWidgets import QWidget
   from . import QDesignerFormEditorInterface, QDesignerPropertySheetExtension
 else:
@@ -40,8 +40,10 @@ else:
   QAction = WAIT['QAction']
   QDesignerFormEditorInterface = WAIT['QDesignerFormEditorInterface']
   QDesignerPropertySheetExtension = WAIT['QDesignerPropertySheetExtension']
+  QIcon = WAIT['QIcon']
   QMimeData = WAIT['QMimeData']
   QModelIndex = WAIT['QModelIndex']
+  QStandardItem = WAIT['QStandardItem']
   QWidget = WAIT['QWidget']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -62,14 +64,14 @@ class ActionModel(QStandardItemModel):
   -----------
 
   Every function of Qt's qdesigner_internal::ActionModel that has a ritual
-  and that Python can call so far, 17 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 18 names in all: 'metaObject', 'tr',
   'initialize', 'clearActions', 'addAction', 'remove', 'update',
   'findAction', 'actionName', 'actionAt', 'indexOf', 'mimeData', 'mimeTypes',
   'dropMimeData', 'associatedWidgets', 'actionShortCut',
-  'resourceImageDropped'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's qdesigner_internal::ActionModel that
-  Python can read are attributes, 2 in all: 'm_emptyIcon', 'm_core'; see the
-  section 'NAMESPACE'.
+  'resourceImageDropped', 'setItems'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's qdesigner_internal::ActionModel
+  that Python can read are attributes, 2 in all: 'm_emptyIcon', 'm_core'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,11 +80,6 @@ class ActionModel(QStandardItemModel):
     *a0)': one of Qt's own inner workings.
   - Qt's 'int qdesigner_internal::ActionModel::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void
-    qdesigner_internal::ActionModel::setItems(QDesignerFormEditorInterface
-    *core, QAction *a, const QIcon &defaultIcon, QStandardItemList &sl)':
-    names 'qdesigner_internal::ActionModel::QStandardItemList', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -103,9 +100,6 @@ class ActionModel(QStandardItemModel):
   - Qt tells when it has removed the C++ qdesigner_internal::ActionModel.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's qdesigner_internal::ActionModel that has no cute
-    function yet, 'setItems', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside qdesigner_internal::ActionModel, each a class
@@ -293,6 +287,64 @@ class ActionModel(QStandardItemModel):
         CuteMixin._addressOf(ps, 'QDesignerPropertySheetExtension'),
     )
     return qdesigner_internal.PropertySheetKeySequenceValue._cuteOwning(address)
+
+  @staticmethod
+  @overload(
+      QDesignerFormEditorInterface, QAction, QIcon, QList[QStandardItem],
+  )
+  @overload(
+      QDesignerFormEditorInterface, NoneType, QIcon, QList[QStandardItem],
+  )
+  @overload(NoneType, QAction, QIcon, QList[QStandardItem])
+  @overload(NoneType, NoneType, QIcon, QList[QStandardItem])
+  def setItems(
+      core: Optional[QDesignerFormEditorInterface],
+      a: Optional[QAction],
+      defaultIcon: QIcon,
+      sl: QList[QStandardItem],
+  ) -> QList[QStandardItem]:
+    """
+    Calls Qt's 'void
+    qdesigner_internal::ActionModel::setItems(QDesignerFormEditorInterface
+    *core, QAction *a, const QIcon &defaultIcon, QStandardItemList &sl)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-actionmodel.html#setItems
+
+    Parameters
+    ----------
+
+    core : Optional[QDesignerFormEditorInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    a : Optional[QAction]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    defaultIcon : QIcon
+      Passed on as a value: Qt reads the C++ QIcon, which stays Python's own.
+
+    sl : QList[QStandardItem]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[QStandardItem]
+      What Qt left in 'sl', in that order.
+    """
+    #  void qdesigner_internal::ActionModel::setItems(
+    #      QDesignerFormEditorInterface *core, QAction *a, const QIcon
+    #      &defaultIcon, QStandardItemList &sl)
+    Rituals.call(
+        'ritual_ZN18qdesigner_internal11ActionModel8setItemsEP28QDesignerFo'
+        'rmEditorInterfaceP7QActionRK5QIconR5QListIP13QStandardItemE',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(a),
+        CuteMixin._valueOf(defaultIcon), CuteMixin._valueOf(sl),
+    )
+    return sl
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -513,11 +565,14 @@ class ActionModel(QStandardItemModel):
     """
     #  QMimeData *qdesigner_internal::ActionModel::mimeData(const
     #      QModelIndexList &indexes) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK18qdesigner_internal11ActionModel8mimeDataERK5QListI11QM'
-        'odelIndexE',
-        self._valueOf(indexes),
-    )
+        'odelIndexE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18qdesigner_internal11ActionModel8mimeDataERK5QLis'
+          'tI11QModelIndexE')
+    address = self.uglySide.call(ritual, self._valueOf(indexes))
     from ..QtCore import QMimeData
     return QMimeData._cuteAt(address)
 
@@ -536,9 +591,10 @@ class ActionModel(QStandardItemModel):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList qdesigner_internal::ActionModel::mimeTypes() const
-    address = self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal11ActionModel9mimeTypesEv',
-    )
+    ritual = 'ritual_ZNK18qdesigner_internal11ActionModel9mimeTypesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK18qdesigner_internal11ActionModel9mimeTypesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -813,20 +869,3 @@ class ActionModel(QStandardItemModel):
         'K7QStringP7QAction',
         path, self._addressOf(action),
     )
-
-  @staticmethod
-  def setItems(*__, **_) -> Never:
-    """
-    Qt's 'void
-    qdesigner_internal::ActionModel::setItems(QDesignerFormEditorInterface
-    *core, QAction *a, const QIcon &defaultIcon, QStandardItemList &sl)':
-    names 'qdesigner_internal::ActionModel::QStandardItemList', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.ActionModel.setItems' has no cute function "
-        "yet. Qt's 'void "
-        "qdesigner_internal::ActionModel::setItems(QDesignerFormEditorInterf"
-        "ace *core, QAction *a, const QIcon &defaultIcon, QStandardItemList "
-        "&sl)': names 'qdesigner_internal::ActionModel::QStandardItemList', "
-        "which has no cute class yet.")

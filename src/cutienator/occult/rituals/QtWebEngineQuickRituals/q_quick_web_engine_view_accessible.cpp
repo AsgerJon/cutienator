@@ -86,6 +86,16 @@ inline QQuickWebEngineView *QQuickWebEngineViewAccessible::engineView() const
 {
     return static_cast<QQuickWebEngineView*>(object());
 }
+
+//  from ../qtwebengine/src/webenginequick/qquickwebengine_accessible.cpp, line 30, as _ZNK29QQuickWebEngineViewAccessible6parentEv
+inline QAccessibleInterface *QQuickWebEngineViewAccessible::parent() const
+{
+    QQuickItem *parent = engineView()->parentItem();
+    QAccessibleInterface *iface = QAccessible::queryAccessibleInterface(parent);
+    if (!iface)
+        return QAccessible::queryAccessibleInterface(engineView()->window());
+    return iface;
+}
 //  -----------------------------------------------------------------------
 
 //  bool QQuickWebEngineViewAccessible::isValid() const

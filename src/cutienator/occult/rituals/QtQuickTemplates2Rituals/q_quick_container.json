@@ -103,6 +103,7 @@
     "ritual_ZN15QQuickContainer6d_funcEv": ["address", "address"],
     "ritual_ZNK15QQuickContainer6d_funcEv": ["address", "address"],
     "ritual_take_QQuickContainer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickContainer": ["address"],
     "ritual_own_ZN15QQuickContainer17componentCompleteEv": [
       "nothing", "address"
     ],

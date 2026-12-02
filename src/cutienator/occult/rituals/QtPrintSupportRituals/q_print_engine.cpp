@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtPrintSupport/qprintengine.h, Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtPrintSupport/qtprintsupportglobal.h>
 #if !defined(QT_NO_PRINTER)
 #include <QtPrintSupport/qprintengine.h>
@@ -227,6 +229,53 @@ bool ritual_take_QPrintEngine(
 extern "C" Q_DECL_EXPORT
 QPrintEngine *ritual_ZN12QPrintEngineC1Ev() {
   return new CuteQPrintEngine();
+}
+
+#endif  // !defined(QT_NO_PRINTER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_PRINTER)
+
+//  QSet<QPrintEngine::PrintEnginePropertyKey>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QPrintEngine::PrintEnginePropertyKey> *ritual_qset_make_QPrintEngine__PrintEnginePropertyKey() {
+  return new QSet<QPrintEngine::PrintEnginePropertyKey>();
+}
+
+//  void QSet<QPrintEngine::PrintEnginePropertyKey>::insert(const
+//      QPrintEngine::PrintEnginePropertyKey &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QPrintEngine__PrintEnginePropertyKey(
+    QSet<QPrintEngine::PrintEnginePropertyKey> *self,
+    QPrintEngine::PrintEnginePropertyKey element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QPrintEngine::PrintEnginePropertyKey>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QPrintEngine__PrintEnginePropertyKey(
+    const QSet<QPrintEngine::PrintEnginePropertyKey> *self) {
+  return self->size();
+}
+
+//  const QPrintEngine::PrintEnginePropertyKey
+//      &QSet<QPrintEngine::PrintEnginePropertyKey>::const_iterator::operator
+//      *() const
+extern "C" Q_DECL_EXPORT
+QPrintEngine::PrintEnginePropertyKey ritual_qset_at_QPrintEngine__PrintEnginePropertyKey(
+    const QSet<QPrintEngine::PrintEnginePropertyKey> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QPrintEngine::PrintEnginePropertyKey>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QPrintEngine__PrintEnginePropertyKey(
+    QSet<QPrintEngine::PrintEnginePropertyKey> *self) {
+  delete self;
 }
 
 #endif  // !defined(QT_NO_PRINTER)

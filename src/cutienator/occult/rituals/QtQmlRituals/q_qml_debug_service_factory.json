@@ -24,6 +24,7 @@
     "ritual_take_QQmlDebugServiceFactory": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlDebugServiceFactory": ["address"],
     "ritual_ZN23QQmlDebugServiceFactoryC1Ev": ["address"]
   }
 }

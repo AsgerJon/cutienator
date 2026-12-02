@@ -111,6 +111,7 @@
     "ritual_ZN15QAbstractButton6d_funcEv": ["address", "address"],
     "ritual_ZNK15QAbstractButton6d_funcEv": ["address", "address"],
     "ritual_take_QAbstractButton": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAbstractButton": ["address"],
     "ritual_own_ZNK15QAbstractButton9hitButtonERK6QPoint": [
       "bool", "address", "address"
     ],

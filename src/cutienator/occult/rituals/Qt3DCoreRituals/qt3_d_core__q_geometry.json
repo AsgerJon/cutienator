@@ -48,6 +48,7 @@
     "ritual_take_Qt3DCore_QGeometry": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DCore_QGeometry": ["address"],
     "ritual_drop_Qt3DCore_QGeometry__QList_Qt3DCore_QAttribute": [
       "nothing", "address"
     ]

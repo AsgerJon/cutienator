@@ -125,8 +125,8 @@ class QQmlPartsModel(QQmlInstanceModel, QQmlDelegateModelGroupEmitter):
           'ritual_cast_QQmlPartsModel_QQmlDelegateModelGroupEmitter',
   }
 
-  #  A C++ QQmlPartsModel Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QQmlPartsModel Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlPartsModel'
 
@@ -460,10 +460,13 @@ class QQmlPartsModel(QQmlInstanceModel, QQmlDelegateModelGroupEmitter):
       an element does not fit.
     """
     #  void QQmlPartsModel::setWatchedRoles(const QList<QByteArray> &roles)
-    self.uglySide.call(
-        'ritual_ZN14QQmlPartsModel15setWatchedRolesERK5QListI10QByteArrayE',
-        self._valueOf(roles),
-    )
+    ritual = (
+        'ritual_ZN14QQmlPartsModel15setWatchedRolesERK5QListI10QByteArrayE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN14QQmlPartsModel15setWatchedRolesERK5QListI10QByteA'
+          'rrayE')
+    self.uglySide.call(ritual, self._valueOf(roles))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

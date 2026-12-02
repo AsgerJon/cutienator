@@ -55,6 +55,7 @@
     "ritual_take_QQuickPlatformFileDialog": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickPlatformFileDialog": ["address"],
     "ritual_own_ZNK24QQuickPlatformFileDialog25defaultNameFilterDisablesEv": [
       "bool", "address"
     ],
@@ -90,6 +91,9 @@
     ],
     "ritual_set_24QQuickPlatformFileDialog19m_pendingNameFilter": [
       "nothing", "address", "text"
+    ],
+    "ritual_own_ZNK24QQuickPlatformFileDialog13selectedFilesEv": [
+      "address", "address"
     ]
   }
 }

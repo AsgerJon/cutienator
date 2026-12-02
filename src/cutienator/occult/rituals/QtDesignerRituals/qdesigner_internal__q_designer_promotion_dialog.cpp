@@ -11,6 +11,13 @@
 #include <QtCore/qpoint.h>
 #include <QtCore/qlist.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtDesigner/private/promotionmodel_p.h>
+#include <QtDesigner/private/widgetdatabase_p.h>
+#include <QtDesigner/abstractwidgetdatabase.h>
+#include <QtDesigner/abstractpromotioninterface.h>
+#include <QtDesigner/abstractformeditor.h>
+#include <QtGui/qstandarditemmodel.h>
+#include <QtCore/qcoreapplication.h>
 #include <QtDesigner/private/qdesigner_promotiondialog_p.h>
 #include <QtDesigner/private/promotionmodel_p.h>
 #include <QtDesigner/private/iconloader_p.h>
@@ -63,6 +70,119 @@ inline const QStringList &QDesignerPromotionDialog::baseClassNames(const QDesign
                 rc.append(item->name());
         }
         return rc;
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/promotionmodel.cpp, line 18, as local:promotionmodel.cpp:StandardItemList
+namespace {
+using StandardItemList = QList<QStandardItem *>;
+}  // namespace
+
+//  from ../qttools/src/designer/src/lib/shared/promotionmodel.cpp, line 21, as local:promotionmodel.cpp:NumColumns
+namespace {
+enum { ClassNameColumn, IncludeFileColumn, IncludeTypeColumn, ReferencedColumn, NumColumns };
+}  // namespace
+
+//  from ../qttools/src/designer/src/lib/shared/promotionmodel.cpp, line 24, as local:promotionmodel.cpp:modelRow
+namespace {
+inline StandardItemList modelRow() {
+        StandardItemList rc;
+        for (int i = 0; i < NumColumns; i++) {
+            rc.push_back(new QStandardItem());
+        }
+        return rc;
+    }
+}  // namespace
+
+//  from ../qttools/src/designer/src/lib/shared/promotionmodel.cpp, line 33, as local:promotionmodel.cpp:baseModelRow
+namespace {
+inline StandardItemList baseModelRow(const QDesignerWidgetDataBaseItemInterface *dbItem) {
+        StandardItemList rc =  modelRow();
+
+        rc[ClassNameColumn]->setText(dbItem->name());
+        for (int i = 0; i < NumColumns; i++) {
+            rc[i]->setFlags(Qt::ItemIsEnabled);
+        }
+        return rc;
+    }
+}  // namespace
+
+//  from ../qttools/src/designer/src/lib/shared/promotionmodel.cpp, line 44, as local:promotionmodel.cpp:promotedModelRow
+namespace {
+inline StandardItemList promotedModelRow(QDesignerWidgetDataBaseItemInterface *baseItem,
+                                      QDesignerWidgetDataBaseItemInterface *dbItem,
+                                      bool referenced)
+    {
+        qdesigner_internal::PromotionModel::ModelData data;
+        data.baseItem = baseItem;
+        data.promotedItem = dbItem;
+        data.referenced = referenced;
+
+        const QVariant userData = QVariant::fromValue(data);
+
+        StandardItemList rc =  modelRow();
+        // name
+        rc[ClassNameColumn]->setText(dbItem->name());
+        rc[ClassNameColumn]->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled|Qt::ItemIsEditable);
+        rc[ClassNameColumn]->setData(userData);
+        // header
+        const qdesigner_internal::IncludeSpecification spec = qdesigner_internal::includeSpecification(dbItem->includeFile());
+        rc[IncludeFileColumn]->setText(spec.first);
+        rc[IncludeFileColumn]->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled|Qt::ItemIsEditable);
+        rc[IncludeFileColumn]->setData(userData);
+        // global include
+        rc[IncludeTypeColumn]->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled|Qt::ItemIsEditable|Qt::ItemIsUserCheckable);
+        rc[IncludeTypeColumn]->setData(userData);
+        rc[IncludeTypeColumn]->setCheckState(spec.second == qdesigner_internal::IncludeGlobal ? Qt::Checked : Qt::Unchecked);
+        // referenced
+        rc[ReferencedColumn]->setFlags(Qt::ItemIsSelectable|Qt::ItemIsEnabled);
+        rc[ClassNameColumn]->setData(userData);
+        if (!referenced) {
+            //: Usage of promoted widgets
+            static const QString notUsed = QCoreApplication::translate("PromotionModel", "Not used");
+            rc[ReferencedColumn]->setText(notUsed);
+        }
+        return rc;
+    }
+}  // namespace
+
+//  from ../qttools/src/designer/src/lib/shared/promotionmodel.cpp, line 159, as _ZNK18qdesigner_internal14PromotionModel9modelDataERK11QModelIndex
+namespace qdesigner_internal {
+inline PromotionModel::ModelData PromotionModel::modelData(const QModelIndex &index) const
+    {
+        return index.isValid() ? modelData(itemFromIndex(index)) : ModelData();
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/promotionmodel.cpp, line 153, as _ZNK18qdesigner_internal14PromotionModel9modelDataEPK13QStandardItem
+namespace qdesigner_internal {
+inline PromotionModel::ModelData PromotionModel::modelData(const QStandardItem *item) const
+    {
+        const QVariant userData = item->data();
+        return userData.canConvert<ModelData>() ? userData.value<ModelData>() : ModelData();
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qdesigner_promotiondialog.cpp, line 338, as _ZNK18qdesigner_internal24QDesignerPromotionDialog14databaseItemAtERK14QItemSelectionRj
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline QDesignerWidgetDataBaseItemInterface *QDesignerPromotionDialog::databaseItemAt(const QItemSelection &selected, unsigned &flags) const {
+        flags = 0;
+        const QModelIndexList indexes = selected.indexes();
+        if (indexes.isEmpty())
+            return nullptr;
+        const PromotionModel::ModelData data = m_model->modelData(indexes.constFirst());
+        QDesignerWidgetDataBaseItemInterface *dbItem = data.promotedItem;
+
+        if (dbItem) {
+            if (data.referenced)
+                flags |= Referenced;
+            // In choose mode, can we promote to the class?
+            if (m_mode == ModeEditChooseClass &&  dbItem && dbItem->isPromoted() && dbItem->extends() ==  m_promotableWidgetClassName)
+                flags |= CanPromote;
+
+        }
+        return dbItem;
     }
 }  // namespace qdesigner_internal
 //  -----------------------------------------------------------------------

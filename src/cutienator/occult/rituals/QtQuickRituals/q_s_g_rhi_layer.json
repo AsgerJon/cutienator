@@ -62,6 +62,7 @@
     "ritual_ZN11QSGRhiLayer16releaseResourcesEv": ["nothing", "address"],
     "ritual_ZN11QSGRhiLayer16clearMainTextureEv": ["nothing", "address"],
     "ritual_take_QSGRhiLayer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSGRhiLayer": ["address"],
     "ritual_own_ZN11QSGRhiLayer13updateTextureEv": ["bool", "address"],
     "ritual_own_ZNK11QSGRhiLayer15hasAlphaChannelEv": ["bool", "address"],
     "ritual_own_ZNK11QSGRhiLayer10hasMipmapsEv": ["bool", "address"],

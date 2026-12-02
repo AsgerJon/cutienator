@@ -34,6 +34,7 @@
     "ritual_ZN15QObjectRegistry10keyChangedEv": ["nothing", "address"],
     "ritual_ZN15QObjectRegistry13targetChangedEv": ["nothing", "address"],
     "ritual_take_QObjectRegistry": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QObjectRegistry": ["address"],
     "ritual_get_15QObjectRegistry5m_key": ["text", "address"],
     "ritual_set_15QObjectRegistry5m_key": ["nothing", "address", "text"]
   }

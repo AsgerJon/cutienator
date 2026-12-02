@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QMetaObject, QObject
+from ..QtCore import QMetaObject, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -145,13 +145,13 @@ class QQuick3DRenderStats(QObject):
 
     No function of Qt's QQuick3DRenderStats::Results yet. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
-    QQuick3DRenderStats::Results that Python can read are attributes, 17 in
+    QQuick3DRenderStats::Results that Python can read are attributes, 19 in
     all: 'frameTime', 'renderTime', 'renderPrepareTime', 'syncTime',
     'lastCompletedGpuTime', 'drawCallCount', 'drawVertexCount',
     'imageDataSize', 'meshDataSize', 'renderPassCount', 'renderPassDetails',
-    'textureDetails', 'meshDetails', 'pipelineCount',
-    'materialGenerationTime', 'effectGenerationTime', 'rhiStats'; see the
-    section 'NAMESPACE'.
+    'textureDetails', 'meshDetails', 'activeTextures', 'activeMeshes',
+    'pipelineCount', 'materialGenerationTime', 'effectGenerationTime',
+    'rhiStats'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -215,6 +215,8 @@ class QQuick3DRenderStats(QObject):
     renderPassDetails = Field()
     textureDetails = Field()
     meshDetails = Field()
+    activeTextures = Field()
+    activeMeshes = Field()
     pipelineCount = Field()
     materialGenerationTime = Field()
     effectGenerationTime = Field()
@@ -376,6 +378,40 @@ class QQuick3DRenderStats(QObject):
       return self.uglySide.call(
           'ritual_get_19QQuick3DRenderStats7Results11meshDetails',
       )
+
+    @activeTextures.GET
+    def _getActiveTextures(self) -> QSet[QRhiTexture]:
+      """
+      Reads Qt's data member 'QSet<QRhiTexture *>
+      QQuick3DRenderStats::Results::activeTextures' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuick3DRenderStats::Results. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QSet<QRhiTexture *>
+      #      QQuick3DRenderStats::Results::activeTextures
+      address = self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results14activeTextures',
+      )
+      from ..QtGui import QRhiTexture
+      return QSet[QRhiTexture]._cuteInside(address, self)
+
+    @activeMeshes.GET
+    def _getActiveMeshes(self) -> QSet[QSSGRenderMesh]:
+      """
+      Reads Qt's data member 'QSet<QSSGRenderMesh *>
+      QQuick3DRenderStats::Results::activeMeshes' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuick3DRenderStats::Results. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QSet<QSSGRenderMesh *>
+      #      QQuick3DRenderStats::Results::activeMeshes
+      address = self.uglySide.call(
+          'ritual_get_19QQuick3DRenderStats7Results12activeMeshes',
+      )
+      from ..QtQuick3DRuntimeRender import QSSGRenderMesh
+      return QSet[QSSGRenderMesh]._cuteInside(address, self)
 
     @pipelineCount.GET
     def _getPipelineCount(self) -> int:
@@ -627,6 +663,44 @@ class QQuick3DRenderStats(QObject):
       #      QQuick3DRenderStats::Results::meshDetails
       self.uglySide.call(
           'ritual_set_19QQuick3DRenderStats7Results11meshDetails', value,
+      )
+
+    @activeTextures.SET
+    def _setActiveTextures(self, value: QSet[QRhiTexture]) -> None:
+      """
+      Writes Qt's data member 'QSet<QRhiTexture *>
+      QQuick3DRenderStats::Results::activeTextures'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QRhiTexture
+      if isinstance(value, (list, tuple)):
+        value = QSet[QRhiTexture](value)
+      if not isinstance(value, QSet[QRhiTexture]):
+        raise TypeException('activeTextures', value, QSet[QRhiTexture])
+      #  writes the data member QSet<QRhiTexture *>
+      #      QQuick3DRenderStats::Results::activeTextures
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results14activeTextures',
+          self._valueOf(value),
+      )
+
+    @activeMeshes.SET
+    def _setActiveMeshes(self, value: QSet[QSSGRenderMesh]) -> None:
+      """
+      Writes Qt's data member 'QSet<QSSGRenderMesh *>
+      QQuick3DRenderStats::Results::activeMeshes'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtQuick3DRuntimeRender import QSSGRenderMesh
+      if isinstance(value, (list, tuple)):
+        value = QSet[QSSGRenderMesh](value)
+      if not isinstance(value, QSet[QSSGRenderMesh]):
+        raise TypeException('activeMeshes', value, QSet[QSSGRenderMesh])
+      #  writes the data member QSet<QSSGRenderMesh *>
+      #      QQuick3DRenderStats::Results::activeMeshes
+      self.uglySide.call(
+          'ritual_set_19QQuick3DRenderStats7Results12activeMeshes',
+          self._valueOf(value),
       )
 
     @pipelineCount.SET

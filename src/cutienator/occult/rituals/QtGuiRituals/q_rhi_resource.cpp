@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/6.12.0/QtGui/rhi/qrhi.h, Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtGui/6.12.0/QtGui/private/qtguiglobal_p.h>
 #include <QtGui/QtGui>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -163,4 +165,44 @@ void ritual_set_12QRhiResource12m_objectName(
     QRhiResource *self,
     const QByteArray *value) {
   self->m_objectName = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QRhiResource *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QRhiResource *> *ritual_qset_make_QRhiResource_ptr() {
+  return new QSet<QRhiResource *>();
+}
+
+//  void QSet<QRhiResource *>::insert(const QRhiResource * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QRhiResource_ptr(
+    QSet<QRhiResource *> *self,
+    QRhiResource *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QRhiResource *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QRhiResource_ptr(
+    const QSet<QRhiResource *> *self) {
+  return self->size();
+}
+
+//  const QRhiResource * &QSet<QRhiResource *>::const_iterator::operator*()
+//      const
+extern "C" Q_DECL_EXPORT
+QRhiResource *ritual_qset_at_QRhiResource_ptr(
+    const QSet<QRhiResource *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QRhiResource *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QRhiResource_ptr(QSet<QRhiResource *> *self) {
+  delete self;
 }

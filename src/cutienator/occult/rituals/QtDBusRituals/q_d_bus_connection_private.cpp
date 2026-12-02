@@ -48,6 +48,18 @@
 #include <QtDBus/private/qdbuspendingcall_p.h>
 #include <QtDBus/private/qdbusthreaddebug_p.h>
 #include <algorithm>
+#include <string.h>
+#ifndef QT_BOOTSTRAPPED
+#include <QtCore/qcoreapplication.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmetaobject.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/private/qurl_p.h>
+#include <QtDBus/private/qdbusutil_p.h>
+#include <QtDBus/private/qdbusconnection_p.h>
+#include <QtDBus/private/qdbusabstractadaptor_p.h> // for QCLASSINFO_DBUS_*
+#endif
+#include <QtDBus/private/qdbusmetatype_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -409,6 +421,104 @@ inline bool QDBusConnectionPrivate::isServiceRegisteredByThread(const QString &s
     return serviceNames.contains(serviceName);
 }
 #endif  // !defined(QT_NO_DBUS)
+
+//  from src/dbus/qdbusmisc.cpp, line 125, as _Z24qDBusParametersForMethodRK11QMetaMethodR5QListI9QMetaTypeER7QString
+#if !defined(QT_NO_DBUS)
+#if !defined(QT_BOOTSTRAPPED)
+inline int qDBusParametersForMethod(const QMetaMethod &mm, QList<QMetaType> &metaTypes, QString &errorMsg)
+{
+    QList<QByteArray> parameterTypes;
+    parameterTypes.reserve(mm.parameterCount());
+
+    // Not using QMetaMethod::parameterTypes() since we call QMetaType::fromName below
+    // where we need any typedefs resolved already.
+    for (int i = 0; i < mm.parameterCount(); ++i) {
+        QByteArray typeName = mm.parameterMetaType(i).name();
+        if (typeName.isEmpty())
+            typeName = mm.parameterTypeName(i);
+        parameterTypes.append(typeName);
+    }
+
+    return qDBusParametersForMethod(parameterTypes, metaTypes, errorMsg);
+}
+#endif  // !defined(QT_BOOTSTRAPPED)
+#endif  // !defined(QT_NO_DBUS)
+
+//  from src/dbus/qdbusintegrator.cpp, line 1162, as _ZN22QDBusConnectionPrivate11checkThreadEv
+#if !defined(QT_NO_DBUS)
+inline void QDBusConnectionPrivate::checkThread()
+{
+    Q_ASSERT(thread() == QDBusConnectionManager::instance());
+    Q_ASSERT(QThread::currentThread() == thread());
+}
+#endif  // !defined(QT_NO_DBUS)
+
+//  from src/dbus/qdbusintegrator.cpp, line 1310, as _ZN22QDBusConnectionPrivate8findSlotEP7QObjectRK10QByteArrayR5QListI9QMetaTypeER7QString
+#if !defined(QT_NO_DBUS)
+inline int QDBusConnectionPrivate::findSlot(QObject *obj, const QByteArray &normalizedName,
+                                     QList<QMetaType> &params, QString &errorMsg)
+{
+    errorMsg.clear();
+    int midx = obj->metaObject()->indexOfMethod(normalizedName);
+    if (midx == -1)
+        return -1;
+
+    int inputCount = qDBusParametersForMethod(obj->metaObject()->method(midx), params, errorMsg);
+    if (inputCount == -1 || inputCount + 1 != params.size())
+        return -1;
+
+    return midx;
+}
+#endif  // !defined(QT_NO_DBUS)
+
+//  from src/dbus/qdbusintegrator.cpp, line 1325, as _ZN22QDBusConnectionPrivate11prepareHookERNS_10SignalHookER7QStringRKS2_S5_S5_S5_RKNS_13ArgMatchRulesEP7QObjectPKcibS3_
+#if !defined(QT_NO_DBUS)
+inline bool QDBusConnectionPrivate::prepareHook(QDBusConnectionPrivate::SignalHook &hook, QString &key,
+                                         const QString &service, const QString &path,
+                                         const QString &interface, const QString &name,
+                                         const ArgMatchRules &argMatch, QObject *receiver,
+                                         const char *signal, int minMIdx, bool buildSignature,
+                                         QString &errorMsg)
+{
+    QByteArray normalizedName = signal + 1;
+    hook.midx = findSlot(receiver, signal + 1, hook.params, errorMsg);
+    if (hook.midx == -1) {
+        normalizedName = QMetaObject::normalizedSignature(signal + 1);
+        hook.midx = findSlot(receiver, normalizedName, hook.params, errorMsg);
+    }
+    if (hook.midx < minMIdx) {
+        return false;
+    }
+
+    hook.service = service;
+    hook.path = path;
+    hook.obj = receiver;
+    hook.argumentMatch = argMatch;
+
+    // build the D-Bus signal name and signature
+    // This should not happen for QDBusConnection::connect, use buildSignature here, since
+    // QDBusConnection::connect passes false and everything else uses true
+    QString mname = name;
+    if (buildSignature && mname.isNull()) {
+        normalizedName.truncate(normalizedName.indexOf('('));
+        mname = QString::fromUtf8(normalizedName);
+    }
+    key = mname;
+    key.reserve(interface.size() + 1 + mname.size());
+    key += u':';
+    key += interface;
+
+    if (buildSignature) {
+        hook.signature.clear();
+        for (int i = 1; i < hook.params.size(); ++i)
+            if (hook.params.at(i) != QDBusMetaTypeId::message())
+                hook.signature += QLatin1StringView(QDBusMetaType::typeToSignature(hook.params.at(i)));
+    }
+
+    hook.matchRule = buildMatchRule(service, path, interface, mname, argMatch, hook.signature);
+    return true;                // connect to this signal
+}
+#endif  // !defined(QT_NO_DBUS)
 //  -----------------------------------------------------------------------
 
 //  A QDBusConnectionPrivate that Python can take functions over in. Every QDBusConnectionPrivate
@@ -588,6 +698,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QDBusConnectionPrivate::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QDBusConnectionPrivate::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QDBusConnectionPrivate::metaObject() const
@@ -1161,6 +1314,13 @@ bool ritual_take_QDBusConnectionPrivate(
     const char *key,
     void *call) {
   return static_cast<CuteQDBusConnectionPrivate *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QDBusConnectionPrivate, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QDBusConnectionPrivate() {
+  return &QDBusConnectionPrivate::staticMetaObject;
 }
 
 #endif  // !defined(QT_BOOTSTRAPPED)

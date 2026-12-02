@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QSGDistanceFieldGlyphCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -58,31 +58,24 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
   -----------
 
   Every function of Qt's QSGRhiDistanceFieldGlyphCache that has a ritual and
-  that Python can call so far, 14 names in all: 'storeGlyphs',
+  that Python can call so far, 17 names in all: 'requestGlyphs',
+  'storeGlyphs', 'referenceGlyphs', 'releaseGlyphs',
   'useTextureResizeWorkaround', 'createFullSizeTextures', 'isActive',
   'maxTextureSize', 'setMaxTextureCount', 'maxTextureCount',
   'commitResourceUpdates', 'eightBitFormatIsAlphaSwizzled',
   'screenSpaceDerivativesSupported', 'loadPregeneratedCache',
   'createTexture', 'resizeTexture', 'textureInfo'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QSGRhiDistanceFieldGlyphCache that Python can read are attributes, 6 in
+  QSGRhiDistanceFieldGlyphCache that Python can read are attributes, 9 in
   all: 'm_rc', 'm_rhi', 'm_maxTextureSize', 'm_maxTextureCount',
-  'm_areaAllocator', 'm_textures'; see the section 'NAMESPACE'.
+  'm_areaAllocator', 'm_textures', 'm_unusedGlyphs', 'm_referencedGlyphs',
+  'm_pendingDispose'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGRhiDistanceFieldGlyphCache::~QSGRhiDistanceFieldGlyphCache()':
     the destructor: Python never removes a C++ QSGRhiDistanceFieldGlyphCache.
-  - Qt's 'void QSGRhiDistanceFieldGlyphCache::requestGlyphs(const
-    QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute class
-    yet.
-  - Qt's 'void QSGRhiDistanceFieldGlyphCache::referenceGlyphs(const
-    QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute class
-    yet.
-  - Qt's 'void QSGRhiDistanceFieldGlyphCache::releaseGlyphs(const
-    QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute class
-    yet.
 
   What to expect
   --------------
@@ -495,9 +488,9 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGRhiDistanceFieldGlyphCache'
 
-  #  A C++ QSGRhiDistanceFieldGlyphCache Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QSGRhiDistanceFieldGlyphCache Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSGRhiDistanceFieldGlyphCache'
 
   #  Fallback Variables
@@ -516,6 +509,9 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
   m_maxTextureCount = Field()
   m_areaAllocator = Field()
   m_textures = Field()
+  m_unusedGlyphs = Field()
+  m_referencedGlyphs = Field()
+  m_pendingDispose = Field()
 
   #  Virtual Variables
 
@@ -602,6 +598,55 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
         'ritual_get_29QSGRhiDistanceFieldGlyphCache10m_textures',
     )
     return QList[QSGRhiDistanceFieldGlyphCache.TextureInfo]._cuteInside(address, self)
+
+  @m_unusedGlyphs.GET
+  def _getM_unusedGlyphs(self) -> QSet['quint32']:
+    """
+    Reads Qt's data member 'QSet<glyph_t>
+    QSGRhiDistanceFieldGlyphCache::m_unusedGlyphs' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGRhiDistanceFieldGlyphCache. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<glyph_t>
+    #      QSGRhiDistanceFieldGlyphCache::m_unusedGlyphs
+    address = self.uglySide.call(
+        'ritual_get_29QSGRhiDistanceFieldGlyphCache14m_unusedGlyphs',
+    )
+    return QSet['quint32']._cuteInside(address, self)
+
+  @m_referencedGlyphs.GET
+  def _getM_referencedGlyphs(self) -> QSet['quint32']:
+    """
+    Reads Qt's data member 'QSet<glyph_t>
+    QSGRhiDistanceFieldGlyphCache::m_referencedGlyphs' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSGRhiDistanceFieldGlyphCache. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSet<glyph_t>
+    #      QSGRhiDistanceFieldGlyphCache::m_referencedGlyphs
+    address = self.uglySide.call(
+        'ritual_get_29QSGRhiDistanceFieldGlyphCache18m_referencedGlyphs',
+    )
+    return QSet['quint32']._cuteInside(address, self)
+
+  @m_pendingDispose.GET
+  def _getM_pendingDispose(self) -> QSet[QRhiTexture]:
+    """
+    Reads Qt's data member 'QSet<QRhiTexture *>
+    QSGRhiDistanceFieldGlyphCache::m_pendingDispose' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGRhiDistanceFieldGlyphCache. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<QRhiTexture *>
+    #      QSGRhiDistanceFieldGlyphCache::m_pendingDispose
+    address = self.uglySide.call(
+        'ritual_get_29QSGRhiDistanceFieldGlyphCache16m_pendingDispose',
+    )
+    from ..QtGui import QRhiTexture
+    return QSet[QRhiTexture]._cuteInside(address, self)
 
   def useTextureResizeWorkaround(self) -> bool:
     """
@@ -812,6 +857,61 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
         self._valueOf(value),
     )
 
+  @m_unusedGlyphs.SET
+  def _setM_unusedGlyphs(self, value: QSet['quint32']) -> None:
+    """
+    Writes Qt's data member 'QSet<glyph_t>
+    QSGRhiDistanceFieldGlyphCache::m_unusedGlyphs'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet['quint32'](value)
+    if not isinstance(value, QSet['quint32']):
+      raise TypeException('m_unusedGlyphs', value, QSet['quint32'])
+    #  writes the data member QSet<glyph_t>
+    #      QSGRhiDistanceFieldGlyphCache::m_unusedGlyphs
+    self.uglySide.call(
+        'ritual_set_29QSGRhiDistanceFieldGlyphCache14m_unusedGlyphs',
+        self._valueOf(value),
+    )
+
+  @m_referencedGlyphs.SET
+  def _setM_referencedGlyphs(self, value: QSet['quint32']) -> None:
+    """
+    Writes Qt's data member 'QSet<glyph_t>
+    QSGRhiDistanceFieldGlyphCache::m_referencedGlyphs'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet['quint32'](value)
+    if not isinstance(value, QSet['quint32']):
+      raise TypeException('m_referencedGlyphs', value, QSet['quint32'])
+    #  writes the data member QSet<glyph_t>
+    #      QSGRhiDistanceFieldGlyphCache::m_referencedGlyphs
+    self.uglySide.call(
+        'ritual_set_29QSGRhiDistanceFieldGlyphCache18m_referencedGlyphs',
+        self._valueOf(value),
+    )
+
+  @m_pendingDispose.SET
+  def _setM_pendingDispose(self, value: QSet[QRhiTexture]) -> None:
+    """
+    Writes Qt's data member 'QSet<QRhiTexture *>
+    QSGRhiDistanceFieldGlyphCache::m_pendingDispose'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if isinstance(value, (list, tuple)):
+      value = QSet[QRhiTexture](value)
+    if not isinstance(value, QSet[QRhiTexture]):
+      raise TypeException('m_pendingDispose', value, QSet[QRhiTexture])
+    #  writes the data member QSet<QRhiTexture *>
+    #      QSGRhiDistanceFieldGlyphCache::m_pendingDispose
+    self.uglySide.call(
+        'ritual_set_29QSGRhiDistanceFieldGlyphCache16m_pendingDispose',
+        self._valueOf(value),
+    )
+
   @overload(int)
   def setMaxTextureCount(self, max: int) -> None:
     """
@@ -905,6 +1005,33 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QSet['quint32'])
+  def requestGlyphs(self, glyphs: QSet['quint32']) -> None:
+    """
+    Calls Qt's 'void QSGRhiDistanceFieldGlyphCache::requestGlyphs(const
+    QSet<glyph_t> &glyphs)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhidistancefieldglyphcache.html#requestGlyphs
+
+    Parameters
+    ----------
+
+    glyphs : QSet['quint32']
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QSGRhiDistanceFieldGlyphCache::requestGlyphs(const QSet<glyph_t>
+    #      &glyphs)
+    ritual = (
+        'ritual_ZN29QSGRhiDistanceFieldGlyphCache13requestGlyphsERK4QSetIjE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN29QSGRhiDistanceFieldGlyphCache13requestGlyphsERK4Q'
+          'SetIjE')
+    self.uglySide.call(ritual, self._valueOf(glyphs))
+
   @overload(QList[QDistanceField])
   def storeGlyphs(self, glyphs: QList[QDistanceField]) -> None:
     """
@@ -924,11 +1051,69 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
     """
     #  void QSGRhiDistanceFieldGlyphCache::storeGlyphs(const
     #      QList<QDistanceField> &glyphs)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN29QSGRhiDistanceFieldGlyphCache11storeGlyphsERK5QListI14Q'
-        'DistanceFieldE',
-        self._valueOf(glyphs),
-    )
+        'DistanceFieldE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN29QSGRhiDistanceFieldGlyphCache11storeGlyphsERK5QLi'
+          'stI14QDistanceFieldE')
+    self.uglySide.call(ritual, self._valueOf(glyphs))
+
+  @overload(QSet['quint32'])
+  def referenceGlyphs(self, glyphs: QSet['quint32']) -> None:
+    """
+    Calls Qt's 'void QSGRhiDistanceFieldGlyphCache::referenceGlyphs(const
+    QSet<glyph_t> &glyphs)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhidistancefieldglyphcache.html#referenceGlyphs
+
+    Parameters
+    ----------
+
+    glyphs : QSet['quint32']
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QSGRhiDistanceFieldGlyphCache::referenceGlyphs(const
+    #      QSet<glyph_t> &glyphs)
+    ritual = (
+        'ritual_ZN29QSGRhiDistanceFieldGlyphCache15referenceGlyphsERK4QSetI'
+        'jE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN29QSGRhiDistanceFieldGlyphCache15referenceGlyphsERK'
+          '4QSetIjE')
+    self.uglySide.call(ritual, self._valueOf(glyphs))
+
+  @overload(QSet['quint32'])
+  def releaseGlyphs(self, glyphs: QSet['quint32']) -> None:
+    """
+    Calls Qt's 'void QSGRhiDistanceFieldGlyphCache::releaseGlyphs(const
+    QSet<glyph_t> &glyphs)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrhidistancefieldglyphcache.html#releaseGlyphs
+
+    Parameters
+    ----------
+
+    glyphs : QSet['quint32']
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QSGRhiDistanceFieldGlyphCache::releaseGlyphs(const QSet<glyph_t>
+    #      &glyphs)
+    ritual = (
+        'ritual_ZN29QSGRhiDistanceFieldGlyphCache13releaseGlyphsERK4QSetIjE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN29QSGRhiDistanceFieldGlyphCache13releaseGlyphsERK4Q'
+          'SetIjE')
+    self.uglySide.call(ritual, self._valueOf(glyphs))
 
   @overload(QRhiResourceUpdateBatch)
   @overload(NoneType)

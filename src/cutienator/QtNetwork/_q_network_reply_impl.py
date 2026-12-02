@@ -107,7 +107,7 @@ class QNetworkReplyImpl(QNetworkReply):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNetworkReplyImpl'
 
-  #  A C++ QNetworkReplyImpl Python makes is of a C++ class of ours, in which
+  #  A C++ QNetworkReplyImpl Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QNetworkReplyImpl'
@@ -406,8 +406,11 @@ class QNetworkReplyImpl(QNetworkReply):
     """
     #  void QNetworkReplyImpl::ignoreSslErrorsImplementation(const
     #      QList<QSslError> &errors)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN17QNetworkReplyImpl29ignoreSslErrorsImplementationERK5QLi'
-        'stI9QSslErrorE',
-        self._valueOf(errors),
-    )
+        'stI9QSslErrorE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QNetworkReplyImpl29ignoreSslErrorsImplementationE'
+          'RK5QListI9QSslErrorE')
+    self.uglySide.call(ritual, self._valueOf(errors))

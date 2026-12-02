@@ -208,6 +208,151 @@ inline QString QDesktopUnixServices::portalFocusWindowIdentifier()
     return QString();
 }
 #endif  // QT_CONFIG(multiprocess)
+
+//  from src/gui/platform/unix/qdesktopunixservices.cpp, line 98, as local:qdesktopunixservices.cpp:detectWebBrowser
+#if QT_CONFIG(multiprocess)
+[[maybe_unused]]
+static inline bool detectWebBrowser(QDesktopUnixServices::LaunchType type,
+                                    const QByteArray &desktop, QString *browser)
+{
+    const char *browsers[] = {"google-chrome", "firefox", "mozilla", "opera"};
+
+    Q_PRE(browser->isEmpty());
+    if (checkExecutable(QStringLiteral("xdg-open"), browser))
+        return true;
+
+    if (type == QDesktopUnixServices::LaunchType::Browser) {
+        QString browserVariable = qEnvironmentVariable("DEFAULT_BROWSER");
+        if (browserVariable.isEmpty())
+            browserVariable = qEnvironmentVariable("BROWSER");
+        if (!browserVariable.isEmpty() && checkExecutable(browserVariable, browser))
+            return true;
+    }
+
+    if (desktop == QByteArrayView("KDE")) {
+        if (checkExecutable(QStringLiteral("kde-open"), browser))
+            return true;
+        if (checkExecutable(QStringLiteral("kde-open5"), browser))
+            return true;
+    } else if (desktop == QByteArrayView("GNOME")) {
+        if (checkExecutable(QStringLiteral("gnome-open"), browser))
+            return true;
+    }
+
+    for (size_t i = 0; i < sizeof(browsers)/sizeof(char *); ++i)
+        if (checkExecutable(QLatin1StringView(browsers[i]), browser))
+            return true;
+    return false;
+}
+#endif  // QT_CONFIG(multiprocess)
+
+//  from src/gui/platform/unix/qdesktopunixservices.cpp, line 132, as _ZN20QDesktopUnixServices13launchProcessENS_10LaunchTypeERK4QUrlRK7QString
+#if QT_CONFIG(multiprocess)
+inline bool QDesktopUnixServices::launchProcess(LaunchType type, const QUrl &url,
+                                         const QString &xdgActivationToken)
+{
+#if QT_CONFIG(process)
+    QString &program = type == LaunchType::Browser ? m_webBrowser : m_documentLauncher;
+    if (program.isEmpty())
+        detectWebBrowser(type, desktopEnvironment(), &program);
+
+    QString errorString;
+    QString urlString = url.toString(QUrl::FullyEncoded);
+    if (!program.isEmpty()) {
+        QProcess process;
+        Q_ASSERT(QFileInfo(program).isAbsolute());
+        // AXIVION Next Line Qt-Security-QProcessStart: executable is absolute from PATH
+        process.setProgram(program);
+        process.setArguments({ urlString });
+        qCDebug(lcQpaServices, "Launching %ls %ls", qUtf16Printable(program),
+                qUtf16Printable(urlString));
+
+        if (!xdgActivationToken.isEmpty()) {
+            auto env = QProcessEnvironment::systemEnvironment();
+            env.insert(u"XDG_ACTIVATION_TOKEN"_s, xdgActivationToken);
+            process.setProcessEnvironment(env);
+        }
+        // AXIVION Next Line Qt-Security-QProcessStart: executable is absolute from PATH
+        if (process.startDetached(nullptr))
+            return true;
+        errorString = process.errorString();
+    } else {
+        errorString = u"Unable to detect a launcher"_s;
+    }
+
+    qCWarning(lcQpaServices, "Launch of '%ls %ls' failed: %ls",
+              qUtf16Printable(program), qUtf16Printable(urlString),
+              qUtf16Printable(errorString));
+#else
+    Q_UNUSED(type);
+    Q_UNUSED(xdgActivationToken);
+    qCWarning(lcQpaServices, "Launch for '%ls' failed: QProcess not available",
+              qUtf16Printable(url.toEncoded()));
+#endif // QT_CONFIG(process)
+    return false;
+}
+#endif  // QT_CONFIG(multiprocess)
+
+//  from src/gui/platform/unix/qdesktopunixservices.cpp, line 577, as _ZN20QDesktopUnixServices25openDocumentWithoutPortalERK4QUrlRK7QString
+#if QT_CONFIG(multiprocess)
+inline bool QDesktopUnixServices::openDocumentWithoutPortal(const QUrl &url, const QString &xdgActivationToken)
+{
+    return launchProcess(LaunchType::Document, url, xdgActivationToken);
+}
+#endif  // QT_CONFIG(multiprocess)
+
+//  from src/gui/platform/unix/qdesktopunixservices.cpp, line 582, as _ZN20QDesktopUnixServices22openDocumentWithPortalERK4QUrlRK7QString
+#if QT_CONFIG(multiprocess)
+inline bool QDesktopUnixServices::openDocumentWithPortal(const QUrl &url, const QString &xdgActivationToken)
+{
+#  if QT_CONFIG(dbus)
+    const QString parentWindow = portalFocusWindowIdentifier();
+    QDBusError error = xdgDesktopPortalOpenFile(url, parentWindow, xdgActivationToken);
+    if (!error.isValid())
+        return true;
+    if (error.type() == QDBusError::ServiceUnknown)
+        m_hasNoPortal = true;
+    // portal activation failed, fall back to executing
+    return openDocumentWithoutPortal(url, xdgActivationToken);
+#  else
+    Q_UNUSED(url);
+    Q_UNUSED(xdgActivationToken);
+    Q_UNREACHABLE_RETURN(false);
+#  endif
+}
+#endif  // QT_CONFIG(multiprocess)
+
+//  from src/gui/platform/unix/qdesktopunixservices.cpp, line 543, as _ZN20QDesktopUnixServices20openUrlWithoutPortalERK4QUrlRK7QString
+#if QT_CONFIG(multiprocess)
+inline bool QDesktopUnixServices::openUrlWithoutPortal(const QUrl &url, const QString &xdgActivationToken)
+{
+    LaunchType launchType = url.scheme() == "mailto"_L1 ? LaunchType::Document : LaunchType::Browser;
+    return launchProcess(launchType, url, xdgActivationToken);
+}
+#endif  // QT_CONFIG(multiprocess)
+
+//  from src/gui/platform/unix/qdesktopunixservices.cpp, line 549, as _ZN20QDesktopUnixServices17openUrlWithPortalERK4QUrlRK7QString
+#if QT_CONFIG(multiprocess)
+inline bool QDesktopUnixServices::openUrlWithPortal(const QUrl &url, const QString &xdgActivationToken)
+{
+#  if QT_CONFIG(dbus)
+    const QString parentWindow = portalFocusWindowIdentifier();
+    QDBusError error = url.scheme() == "mailto"_L1
+            ? xdgDesktopPortalSendEmail(url, parentWindow, xdgActivationToken)
+            : xdgDesktopPortalOpenUrl(url, parentWindow, xdgActivationToken);
+    if (!error.isValid())
+        return true;
+    if (error.type() == QDBusError::ServiceUnknown)
+        m_hasNoPortal = true;
+    // portal activation failed, fall back to executing
+    return openUrlWithoutPortal(url, xdgActivationToken);
+#  else
+    Q_UNUSED(url);
+    Q_UNUSED(xdgActivationToken);
+    Q_UNREACHABLE_RETURN(false);
+#  endif
+}
+#endif  // QT_CONFIG(multiprocess)
 //  -----------------------------------------------------------------------
 
 //  A QDesktopUnixServices that Python can take functions over in. Every QDesktopUnixServices

@@ -82,6 +82,7 @@
     "ritual_take_QQuickPropertyAnimation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickPropertyAnimation": ["address"],
     "ritual_own_ZNK23QQuickPropertyAnimation8durationEv": ["int", "address"],
     "ritual_own_ZN23QQuickPropertyAnimation11setDurationEi": [
       "nothing", "address", "int"

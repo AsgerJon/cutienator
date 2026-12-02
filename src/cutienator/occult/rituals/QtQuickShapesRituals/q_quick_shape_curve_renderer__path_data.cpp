@@ -339,3 +339,45 @@ void ritual_set_24QQuickShapeCurveRenderer8PathData23fillTextureProviderItem(
     QQuickItem *value) {
   self->fillTextureProviderItem = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQuickShapeCurveRenderer::PathData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickShapeCurveRenderer::PathData> *ritual_list_make_QQuickShapeCurveRenderer__PathData() {
+  return new QList<QQuickShapeCurveRenderer::PathData>();
+}
+
+//  void QList<QQuickShapeCurveRenderer::PathData>::append(const
+//      QQuickShapeCurveRenderer::PathData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickShapeCurveRenderer__PathData(
+    QList<QQuickShapeCurveRenderer::PathData> *self,
+    const QQuickShapeCurveRenderer::PathData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickShapeCurveRenderer::PathData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickShapeCurveRenderer__PathData(
+    const QList<QQuickShapeCurveRenderer::PathData> *self) {
+  return self->size();
+}
+
+//  const QQuickShapeCurveRenderer::PathData
+//      &QList<QQuickShapeCurveRenderer::PathData>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickShapeCurveRenderer::PathData *ritual_list_at_QQuickShapeCurveRenderer__PathData(
+    const QList<QQuickShapeCurveRenderer::PathData> *self,
+    long long index) {
+  return new QQuickShapeCurveRenderer::PathData(self->at(index));
+}
+
+//  QList<QQuickShapeCurveRenderer::PathData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickShapeCurveRenderer__PathData(
+    QList<QQuickShapeCurveRenderer::PathData> *self) {
+  delete self;
+}

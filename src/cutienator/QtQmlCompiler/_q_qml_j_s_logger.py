@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from ..QtQml import QQmlJS
 from . import QQmlSA, QQmlJS
 
@@ -50,15 +50,15 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSLogger that has a ritual and that Python can
-  call so far, 42 names in all: 'categories', 'builtinCategories',
+  call so far, 43 names in all: 'categories', 'builtinCategories',
   'registerCategory', 'hasWarnings', 'hasErrors', 'numWarnings', 'numErrors',
   'categorySeverity', 'setCategorySeverity', 'wasCategoryChanged',
   'compileErrorSeverity', 'setCompileErrorSeverity', 'compileErrorPrefix',
   'setCompileErrorPrefix', 'compileSkipPrefix', 'setCompileSkipPrefix',
-  'log', 'logCompileError', 'logCompileSkip', 'setSilent', 'isSilent',
-  'setManualFlush', 'hasManualFlush', 'manualFlush', 'setIsDisabled',
-  'isDisabled', 'setCode', 'code', 'setFilePath', 'filePath',
-  'currentFunctionHasCompileError', 'currentFunctionWasSkipped',
+  'log', 'logCompileError', 'logCompileSkip', 'ignoreWarnings', 'setSilent',
+  'isSilent', 'setManualFlush', 'hasManualFlush', 'manualFlush',
+  'setIsDisabled', 'isDisabled', 'setCode', 'code', 'setFilePath',
+  'filePath', 'currentFunctionHasCompileError', 'currentFunctionWasSkipped',
   'currentFunctionHasErrorOrSkip', 'currentFunctionCompileErrorMessage',
   'currentFunctionCompileSkipMessage', 'startTransaction', 'commit',
   'rollback', 'finalizeFunction', 'printContext', 'printFix', 'countMessage'.
@@ -80,9 +80,6 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
     QQmlJS::DiagnosticMessage> messages, const QQmlJS::LoggerWarningId id,
     const QQmlJS::SourceLocation &sourceLocation)': takes a type Python has
     no way to hand over yet.
-  - Qt's 'void QQmlJSLogger::ignoreWarnings(uint32_t line, const
-    QSet<QString> &categories)': names 'QSet<QString>', which has no cute
-    class yet.
   - Qt's 'void QQmlJSLogger::log(Message &&diagMsg, bool showContext, bool
     showFileName)': takes a type Python has no way to hand over yet.
 
@@ -103,7 +100,7 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlJSLogger.
   - Each name of Qt's QQmlJSLogger that has no cute function yet,
-    'ignoreWarnings', 'iterateAllMessages', 'iterateCurrentFunctionMessages',
+    'iterateAllMessages', 'iterateCurrentFunctionMessages',
     'processMessages', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
@@ -1263,6 +1260,32 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
         message, self._valueOf(srcLocation),
     )
 
+  @overload(int, QSet[str])
+  def ignoreWarnings(self, line: int, categories: QSet[str]) -> None:
+    """
+    Calls Qt's 'void QQmlJSLogger::ignoreWarnings(uint32_t line, const
+    QSet<QString> &categories)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljslogger.html#ignoreWarnings
+
+    Parameters
+    ----------
+
+    line : int
+      Passed on as it is.
+
+    categories : QSet[str]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QQmlJSLogger::ignoreWarnings(uint32_t line, const QSet<QString>
+    #      &categories)
+    self.uglySide.call(
+        'ritual_ZN12QQmlJSLogger14ignoreWarningsEjRK4QSetI7QStringE',
+        line, self._valueOf(categories),
+    )
+
   def manualFlush(self) -> None:
     """
     Calls Qt's 'void QQmlJSLogger::manualFlush()'.
@@ -1369,18 +1392,6 @@ class QQmlJSLogger(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QQmlJSLogger12countMessageERK7Message',
         self._valueOf(message),
     )
-
-  @staticmethod
-  def ignoreWarnings(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJSLogger::ignoreWarnings(uint32_t line, const
-    QSet<QString> &categories)': names 'QSet<QString>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSLogger.ignoreWarnings' has no cute function yet. Qt's 'void "
-        "QQmlJSLogger::ignoreWarnings(uint32_t line, const QSet<QString> "
-        "&categories)': names 'QSet<QString>', which has no cute class yet.")
 
   @staticmethod
   def iterateAllMessages(*__, **_) -> Never:

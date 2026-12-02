@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -66,23 +66,21 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextOdfWriter that has a ritual and that Python can
-  call so far, 13 names in all: 'setCreateArchive', 'createArchive',
-  'writeBlock', 'writeBlockFormat', 'writeCharacterFormat',
+  call so far, 14 names in all: 'setCreateArchive', 'createArchive',
+  'writeBlock', 'writeFormats', 'writeBlockFormat', 'writeCharacterFormat',
   'writeListFormat', 'writeFrameFormat', 'writeTableFormat',
   'writeTableCellFormat', 'writeFrame', 'writeInlineCharacter',
   'mergeFormats', 'tableCellStyleElement'. It can be made from Python, in 2
   ways; see '__init__'. The data members of Qt's QTextOdfWriter that Python
-  can read are attributes, 13 in all: 'officeNS', 'textNS', 'styleNS',
+  can read are attributes, 15 in all: 'officeNS', 'textNS', 'styleNS',
   'foNS', 'tableNS', 'drawNS', 'xlinkNS', 'svgNS', 'defaultImageResolution',
-  'm_document', 'm_device', 'm_strategy', 'm_createArchive'; see the section
-  'NAMESPACE'.
+  'm_document', 'm_device', 'm_strategy', 'm_createArchive',
+  'm_tableFormatsWithBorders', 'm_tableFormatsWithColWidthConstraints'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QTextOdfWriter::writeFormats(QXmlStreamWriter &writer, const
-    QSet<int> &formatIds) const': names 'QSet<int>', which has no cute class
-    yet.
   - Qt's 'QTextOdfWriter::~QTextOdfWriter()': the destructor: Python removes
     its C++ QTextOdfWriter by it, and has no other use for it.
   - Qt's 'writes the data member QOutputStrategy *
@@ -108,8 +106,8 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
   - A function giving a QTextOdfWriter back gives a copy the ritual made for
     Python, in a new cute QTextOdfWriter.
   - Each name of Qt's QTextOdfWriter that has no cute function yet,
-    'writeAll', 'writeFormats', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'writeAll', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,6 +190,8 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
   m_device = Field()
   m_strategy = Field()
   m_createArchive = Field()
+  m_tableFormatsWithBorders = Field()
+  m_tableFormatsWithColWidthConstraints = Field()
 
   #  Virtual Variables
 
@@ -310,6 +310,36 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
     #  reads the data member bool QTextOdfWriter::m_createArchive
     return self.uglySide.call('ritual_get_14QTextOdfWriter15m_createArchive')
 
+  @m_tableFormatsWithBorders.GET
+  def _getM_tableFormatsWithBorders(self) -> QSet[int]:
+    """
+    Reads Qt's data member 'QSet<int>
+    QTextOdfWriter::m_tableFormatsWithBorders' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QTextOdfWriter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<int>
+    #      QTextOdfWriter::m_tableFormatsWithBorders
+    address = self.uglySide.call(
+        'ritual_get_14QTextOdfWriter25m_tableFormatsWithBorders',
+    )
+    return QSet[int]._cuteInside(address, self)
+
+  @m_tableFormatsWithColWidthConstraints.GET
+  def _getM_tableFormatsWithColWidthConstraints(self) -> QSet[int]:
+    """
+    Reads Qt's data member 'QSet<int>
+    QTextOdfWriter::m_tableFormatsWithColWidthConstraints' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QTextOdfWriter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<int>
+    #      QTextOdfWriter::m_tableFormatsWithColWidthConstraints
+    address = self.uglySide.call(
+        'ritual_get_14QTextOdfWriter37m_tableFormatsWithColWidthConstraints',
+    )
+    return QSet[int]._cuteInside(address, self)
+
   def createArchive(self) -> bool:
     """
     Calls Qt's 'bool QTextOdfWriter::createArchive() const'.
@@ -363,6 +393,46 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
       raise TypeException('m_createArchive', value, bool)
     #  writes the data member bool QTextOdfWriter::m_createArchive
     self.uglySide.call('ritual_set_14QTextOdfWriter15m_createArchive', value)
+
+  @m_tableFormatsWithBorders.SET
+  def _setM_tableFormatsWithBorders(self, value: QSet[int]) -> None:
+    """
+    Writes Qt's data member 'QSet<int>
+    QTextOdfWriter::m_tableFormatsWithBorders'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[int](value)
+    if not isinstance(value, QSet[int]):
+      raise TypeException('m_tableFormatsWithBorders', value, QSet[int])
+    #  writes the data member QSet<int>
+    #      QTextOdfWriter::m_tableFormatsWithBorders
+    self.uglySide.call(
+        'ritual_set_14QTextOdfWriter25m_tableFormatsWithBorders',
+        self._valueOf(value),
+    )
+
+  @m_tableFormatsWithColWidthConstraints.SET
+  def _setM_tableFormatsWithColWidthConstraints(
+      self,
+      value: QSet[int],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<int>
+    QTextOdfWriter::m_tableFormatsWithColWidthConstraints'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[int](value)
+    if not isinstance(value, QSet[int]):
+      raise TypeException(
+          'm_tableFormatsWithColWidthConstraints', value, QSet[int])
+    #  writes the data member QSet<int>
+    #      QTextOdfWriter::m_tableFormatsWithColWidthConstraints
+    self.uglySide.call(
+        'ritual_set_14QTextOdfWriter37m_tableFormatsWithColWidthConstraints',
+        self._valueOf(value),
+    )
 
   @overload(bool)
   def setCreateArchive(self, on: bool) -> None:
@@ -502,6 +572,38 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QTextOdfWriter10writeBlockER16QXmlStreamWriterRK10QText'
         'Block',
         self._addressOf(writer), self._valueOf(block),
+    )
+
+  @overload(QXmlStreamWriter, QSet[int])
+  def writeFormats(
+      self,
+      writer: QXmlStreamWriter,
+      formatIds: QSet[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QTextOdfWriter::writeFormats(QXmlStreamWriter &writer,
+    const QSet<int> &formatIds) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextodfwriter.html#writeFormats
+
+    Parameters
+    ----------
+
+    writer : QXmlStreamWriter
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    formatIds : QSet[int]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QTextOdfWriter::writeFormats(QXmlStreamWriter &writer, const
+    #      QSet<int> &formatIds) const
+    self.uglySide.call(
+        'ritual_ZNK14QTextOdfWriter12writeFormatsER16QXmlStreamWriterRK4QSe'
+        'tIiE',
+        self._addressOf(writer), self._valueOf(formatIds),
     )
 
   @overload(QXmlStreamWriter, QTextBlockFormat, int)
@@ -850,16 +952,3 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
         "its code in Qt's source does not compile apart from its file: "
         "incompatible pointer types assigning to 'QOutputStrategy *' from "
         "'QZipStreamStrategy *'.")
-
-  @staticmethod
-  def writeFormats(*__, **_) -> Never:
-    """
-    Qt's 'void QTextOdfWriter::writeFormats(QXmlStreamWriter &writer, const
-    QSet<int> &formatIds) const': names 'QSet<int>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QTextOdfWriter.writeFormats' has no cute function yet. Qt's 'void "
-        "QTextOdfWriter::writeFormats(QXmlStreamWriter &writer, const "
-        "QSet<int> &formatIds) const': names 'QSet<int>', which has no cute "
-        "class yet.")

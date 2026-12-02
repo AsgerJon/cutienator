@@ -96,8 +96,8 @@ class QFontconfigDatabase(QFreeTypeFontDatabase):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFontconfigDatabase'
 
-  #  A C++ QFontconfigDatabase Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QFontconfigDatabase Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QFontconfigDatabase'
 
@@ -178,10 +178,16 @@ class QFontconfigDatabase(QFreeTypeFontDatabase):
     #  QStringList QFontconfigDatabase::fallbacksForFamily(const QString
     #      &family, QFont::Style style, QFont::StyleHint styleHint,
     #      QFontDatabasePrivate::ExtendedScript script) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK19QFontconfigDatabase18fallbacksForFamilyERK7QStringN5QF'
-        'ont5StyleENS3_9StyleHintEN20QFontDatabasePrivate14ExtendedScriptE',
-        family, style.value, styleHint.value, script.value,
+        'ont5StyleENS3_9StyleHintEN20QFontDatabasePrivate14ExtendedScriptE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QFontconfigDatabase18fallbacksForFamilyERK7QStri'
+          'ngN5QFont5StyleENS3_9StyleHintEN20QFontDatabasePrivate14Extended'
+          'ScriptE')
+    address = self.uglySide.call(
+        ritual, family, style.value, styleHint.value, script.value,
     )
     return QStringList._cuteOwning(address)
 
@@ -529,9 +535,15 @@ class QFontconfigDatabase(QFreeTypeFontDatabase):
     #  QStringList QFontconfigDatabase::addApplicationFont(const QByteArray
     #      &fontData, const QString &fileName,
     #      QFontDatabasePrivate::ApplicationFont *applicationFont)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN19QFontconfigDatabase18addApplicationFontERK10QByteArrayR'
-        'K7QStringPN20QFontDatabasePrivate15ApplicationFontE',
+        'K7QStringPN20QFontDatabasePrivate15ApplicationFontE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QFontconfigDatabase18addApplicationFontERK10QByte'
+          'ArrayRK7QStringPN20QFontDatabasePrivate15ApplicationFontE')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(fontData), fileName, self._addressOf(applicationFont),
     )
     return QStringList._cuteOwning(address)

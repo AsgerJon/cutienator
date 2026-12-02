@@ -78,6 +78,7 @@
     "ritual_take_QPlatformAudioDecoder": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlatformAudioDecoder": ["address"],
     "ritual_own_ZNK21QPlatformAudioDecoder15bufferAvailableEv": [
       "bool", "address"
     ],

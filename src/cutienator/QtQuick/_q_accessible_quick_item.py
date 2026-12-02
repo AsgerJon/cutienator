@@ -515,9 +515,10 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QAccessibleQuickItem::actionNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QAccessibleQuickItem11actionNamesEv',
-    )
+    ritual = 'ritual_ZNK20QAccessibleQuickItem11actionNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK20QAccessibleQuickItem11actionNamesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(str)
@@ -543,10 +544,13 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
     """
     #  QStringList QAccessibleQuickItem::keyBindingsForAction(const QString
     #      &actionName) const
-    address = self.uglySide.call(
-        'ritual_ZNK20QAccessibleQuickItem20keyBindingsForActionERK7QString',
-        actionName,
-    )
+    ritual = (
+        'ritual_ZNK20QAccessibleQuickItem20keyBindingsForActionERK7QString')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK20QAccessibleQuickItem20keyBindingsForActionERK7QS'
+          'tring')
+    address = self.uglySide.call(ritual, actionName)
     return QStringList._cuteOwning(address)
 
   def currentValue(self) -> QVariant:
@@ -921,9 +925,10 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
     """
     #  QList<QAccessible::Attribute> QAccessibleQuickItem::attributeKeys()
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK20QAccessibleQuickItem13attributeKeysEv',
-    )
+    ritual = 'ritual_ZNK20QAccessibleQuickItem13attributeKeysEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK20QAccessibleQuickItem13attributeKeysEv'
+    address = self.uglySide.call(ritual)
     return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)

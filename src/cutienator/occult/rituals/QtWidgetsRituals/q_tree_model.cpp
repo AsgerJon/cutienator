@@ -951,27 +951,27 @@ typedef bool (*CuteQTreeModelCall7)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-typedef const QVariant * (*CuteQTreeModelCall8)(const void *, int, int, int, int *);
+typedef const QMap<int, QVariant> * (*CuteQTreeModelCall8)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-typedef bool (*CuteQTreeModelCall9)(const void *, int, int, const QVariant *, int, int *);
+typedef const QVariant * (*CuteQTreeModelCall9)(const void *, int, int, int, int *);
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-typedef int (*CuteQTreeModelCall10)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQTreeModelCall10)(const void *, int, int, const QVariant *, int, int *);
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-typedef void (*CuteQTreeModelCall11)(const void *, int, int, int *);
+typedef int (*CuteQTreeModelCall11)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-typedef bool (*CuteQTreeModelCall12)(const void *, int, int, const QModelIndex *, int *);
+typedef void (*CuteQTreeModelCall12)(const void *, int, int, int *);
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
@@ -986,85 +986,109 @@ typedef bool (*CuteQTreeModelCall14)(const void *, int, int, const QModelIndex *
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-typedef bool (*CuteQTreeModelCall15)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQTreeModelCall15)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-typedef int (*CuteQTreeModelCall16)(const void *, int *);
+typedef const QList<QString> * (*CuteQTreeModelCall16)(const void *, int *);
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-typedef int (*CuteQTreeModelCall17)(const void *, int *);
+typedef void * (*CuteQTreeModelCall17)(const void *, const QList<QModelIndex> *, int *);
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(treewidget)
+typedef bool (*CuteQTreeModelCall18)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(treewidget)
+typedef int (*CuteQTreeModelCall19)(const void *, int *);
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(treewidget)
+typedef int (*CuteQTreeModelCall20)(const void *, int *);
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(treewidget)
-typedef void (*CuteQTreeModelCall18)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQTreeModelCall21)(const void *, QTimerEvent *, int *);
 #endif  // QT_CONFIG(treewidget)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(itemmodel)
-typedef const QModelIndex * (*CuteQTreeModelCall19)(const void *, int, int, const QModelIndex *, int *);
+typedef const QModelIndex * (*CuteQTreeModelCall22)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQTreeModelCall20)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQTreeModelCall23)(const void *, const QModelIndex *, const QMap<int, QVariant> *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQTreeModelCall21)(const void *, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQTreeModelCall24)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQTreeModelCall22)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef bool (*CuteQTreeModelCall25)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQTreeModelCall23)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef bool (*CuteQTreeModelCall26)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQTreeModelCall24)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQTreeModelCall27)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQTreeModelCall25)(const void *, const QModelIndex *, int *);
+typedef void (*CuteQTreeModelCall28)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QModelIndex * (*CuteQTreeModelCall26)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQTreeModelCall29)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QSize * (*CuteQTreeModelCall27)(const void *, const QModelIndex *, int *);
+typedef const QModelIndex * (*CuteQTreeModelCall30)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQTreeModelCall28)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
+typedef const QList<QModelIndex> * (*CuteQTreeModelCall31)(const void *, const QModelIndex *, int, const QVariant *, int, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQTreeModelCall29)(const void *, int *);
+typedef const QSize * (*CuteQTreeModelCall32)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQTreeModelCall30)(const void *, int *);
+typedef const QHash<int, QByteArray> * (*CuteQTreeModelCall33)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQTreeModelCall31)(const void *, int *);
+typedef void (*CuteQTreeModelCall34)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef bool (*CuteQTreeModelCall35)(const void *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef void (*CuteQTreeModelCall36)(const void *, int *);
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+typedef void (*CuteQTreeModelCall37)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQTreeModelCall32)(const void *, QEvent *, int *);
+typedef bool (*CuteQTreeModelCall38)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQTreeModelCall33)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQTreeModelCall39)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTreeModelCall34)(const void *, QChildEvent *, int *);
+typedef void (*CuteQTreeModelCall40)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTreeModelCall35)(const void *, QEvent *, int *);
+typedef void (*CuteQTreeModelCall41)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTreeModelCall36)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQTreeModelCall42)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTreeModelCall37)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQTreeModelCall43)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQTreeModel : public QTreeModel {
 public:
   using QTreeModel::QTreeModel;
-  void *taken[38] = {};
+  void *taken[44] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemmodel)
@@ -1133,7 +1157,7 @@ public:
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel10headerDataEiN2Qt11OrientationEi")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8itemDataERK11QModelIndex")) {
       taken[8] = call;
       return true;
     }
@@ -1141,7 +1165,7 @@ public:
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13setHeaderDataEiN2Qt11OrientationERK8QVarianti")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel10headerDataEiN2Qt11OrientationEi")) {
       taken[9] = call;
       return true;
     }
@@ -1149,7 +1173,7 @@ public:
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5flagsERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13setHeaderDataEiN2Qt11OrientationERK8QVarianti")) {
       taken[10] = call;
       return true;
     }
@@ -1157,7 +1181,7 @@ public:
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel4sortEiN2Qt9SortOrderE")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5flagsERK11QModelIndex")) {
       taken[11] = call;
       return true;
     }
@@ -1165,7 +1189,7 @@ public:
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel10insertRowsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel4sortEiN2Qt9SortOrderE")) {
       taken[12] = call;
       return true;
     }
@@ -1173,7 +1197,7 @@ public:
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13insertColumnsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel10insertRowsEiiRK11QModelIndex")) {
       taken[13] = call;
       return true;
     }
@@ -1181,7 +1205,7 @@ public:
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel10removeRowsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13insertColumnsEiiRK11QModelIndex")) {
       taken[14] = call;
       return true;
     }
@@ -1189,7 +1213,7 @@ public:
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel10removeRowsEiiRK11QModelIndex")) {
       taken[15] = call;
       return true;
     }
@@ -1197,7 +1221,7 @@ public:
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9mimeTypesEv")) {
       taken[16] = call;
       return true;
     }
@@ -1205,8 +1229,32 @@ public:
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 #if QT_CONFIG(treewidget)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE")) {
       taken[17] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(treewidget)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel12dropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
+      taken[18] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(treewidget)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
+      taken[19] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(treewidget)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
+      taken[20] = call;
       return true;
     }
 #endif  // QT_CONFIG(treewidget)
@@ -1214,122 +1262,140 @@ public:
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(treewidget)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[18] = call;
+      taken[21] = call;
       return true;
     }
 #endif  // QT_CONFIG(treewidget)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(itemmodel)
     if (!std::strcmp(key, "_ZNK18QAbstractItemModel7siblingEiiRK11QModelIndex")) {
-      taken[19] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
-      taken[20] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13removeColumnsEiiRK11QModelIndex")) {
-      taken[21] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i")) {
       taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE")) {
       taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel9fetchMoreERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
       taken[24] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel12canFetchMoreERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13removeColumnsEiiRK11QModelIndex")) {
       taken[25] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i")) {
       taken[26] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i")) {
       taken[27] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel9fetchMoreERK11QModelIndex")) {
       taken[28] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel6submitEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel12canFetchMoreERK11QModelIndex")) {
       taken[29] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel6revertEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
       taken[30] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel17resetInternalDataEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE")) {
       taken[31] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
+      taken[32] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9roleNamesEv")) {
+      taken[33] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
+      taken[34] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel6submitEv")) {
+      taken[35] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel6revertEv")) {
+      taken[36] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel17resetInternalDataEv")) {
+      taken[37] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[32] = call;
+      taken[38] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[33] = call;
+      taken[39] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[34] = call;
+      taken[40] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
-      taken[35] = call;
+      taken[41] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
-      taken[36] = call;
+      taken[42] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
-      taken[37] = call;
+      taken[43] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -1345,10 +1411,10 @@ public:
       int column,
       const QModelIndex &parent) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTreeModelCall0 call = reinterpret_cast<CuteQTreeModelCall0>(taken[0]);
-      const QModelIndex * given = call(this, row, column, &parent, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTreeModelCall0 cuteCall = reinterpret_cast<CuteQTreeModelCall0>(taken[0]);
+      const QModelIndex * cuteGiven = cuteCall(this, row, column, &parent, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QTreeModel::index(row, column, parent);
   }
@@ -1360,10 +1426,10 @@ public:
   //  QModelIndex QTreeModel::parent(const QModelIndex &child) const
   QModelIndex parent(const QModelIndex &child) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQTreeModelCall1 call = reinterpret_cast<CuteQTreeModelCall1>(taken[1]);
-      const QModelIndex * given = call(this, &child, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTreeModelCall1 cuteCall = reinterpret_cast<CuteQTreeModelCall1>(taken[1]);
+      const QModelIndex * cuteGiven = cuteCall(this, &child, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QTreeModel::parent(child);
   }
@@ -1375,10 +1441,10 @@ public:
   //  int QTreeModel::rowCount(const QModelIndex &parent) const
   int rowCount(const QModelIndex &parent) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQTreeModelCall2 call = reinterpret_cast<CuteQTreeModelCall2>(taken[2]);
-      int given = call(this, &parent, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTreeModelCall2 cuteCall = reinterpret_cast<CuteQTreeModelCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTreeModel::rowCount(parent);
   }
@@ -1390,10 +1456,10 @@ public:
   //  int QTreeModel::columnCount(const QModelIndex &parent) const
   int columnCount(const QModelIndex &parent) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQTreeModelCall3 call = reinterpret_cast<CuteQTreeModelCall3>(taken[3]);
-      int given = call(this, &parent, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTreeModelCall3 cuteCall = reinterpret_cast<CuteQTreeModelCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTreeModel::columnCount(parent);
   }
@@ -1405,10 +1471,10 @@ public:
   //  bool QTreeModel::hasChildren(const QModelIndex &parent) const
   bool hasChildren(const QModelIndex &parent) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQTreeModelCall4 call = reinterpret_cast<CuteQTreeModelCall4>(taken[4]);
-      bool given = call(this, &parent, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTreeModelCall4 cuteCall = reinterpret_cast<CuteQTreeModelCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTreeModel::hasChildren(parent);
   }
@@ -1420,10 +1486,10 @@ public:
   //  QVariant QTreeModel::data(const QModelIndex &index, int role) const
   QVariant data(const QModelIndex &index, int role) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQTreeModelCall5 call = reinterpret_cast<CuteQTreeModelCall5>(taken[5]);
-      const QVariant * given = call(this, &index, role, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTreeModelCall5 cuteCall = reinterpret_cast<CuteQTreeModelCall5>(taken[5]);
+      const QVariant * cuteGiven = cuteCall(this, &index, role, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QTreeModel::data(index, role);
   }
@@ -1439,10 +1505,10 @@ public:
       const QVariant &value,
       int role) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQTreeModelCall6 call = reinterpret_cast<CuteQTreeModelCall6>(taken[6]);
-      bool given = call(this, &index, &value, role, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTreeModelCall6 cuteCall = reinterpret_cast<CuteQTreeModelCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &index, &value, role, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTreeModel::setData(index, value, role);
   }
@@ -1454,12 +1520,28 @@ public:
   //  bool QTreeModel::clearItemData(const QModelIndex &index)
   bool clearItemData(const QModelIndex &index) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQTreeModelCall7 call = reinterpret_cast<CuteQTreeModelCall7>(taken[7]);
-      bool given = call(this, &index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTreeModelCall7 cuteCall = reinterpret_cast<CuteQTreeModelCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTreeModel::clearItemData(index);
+  }
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(treewidget)
+  //  QMap<int, QVariant> QTreeModel::itemData(const QModelIndex &index)
+  //      const
+  QMap<int, QVariant> itemData(const QModelIndex &index) const override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall8 cuteCall = reinterpret_cast<CuteQTreeModelCall8>(taken[8]);
+      const QMap<int, QVariant> * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QTreeModel::itemData(index);
   }
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(itemmodel)
@@ -1472,11 +1554,11 @@ public:
       int section,
       Qt::Orientation orientation,
       int role) const override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQTreeModelCall8 call = reinterpret_cast<CuteQTreeModelCall8>(taken[8]);
-      const QVariant * given = call(this, section, static_cast<int>(orientation), role, &handled);
-      if (handled && given) return *given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall9 cuteCall = reinterpret_cast<CuteQTreeModelCall9>(taken[9]);
+      const QVariant * cuteGiven = cuteCall(this, section, static_cast<int>(orientation), role, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QTreeModel::headerData(section, orientation, role);
   }
@@ -1492,11 +1574,11 @@ public:
       Qt::Orientation orientation,
       const QVariant &value,
       int role) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQTreeModelCall9 call = reinterpret_cast<CuteQTreeModelCall9>(taken[9]);
-      bool given = call(this, section, static_cast<int>(orientation), &value, role, &handled);
-      if (handled) return given;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall10 cuteCall = reinterpret_cast<CuteQTreeModelCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, section, static_cast<int>(orientation), &value, role, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTreeModel::setHeaderData(section, orientation, value, role);
   }
@@ -1507,11 +1589,11 @@ public:
 #if QT_CONFIG(treewidget)
   //  Qt::ItemFlags QTreeModel::flags(const QModelIndex &index) const
   Qt::ItemFlags flags(const QModelIndex &index) const override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQTreeModelCall10 call = reinterpret_cast<CuteQTreeModelCall10>(taken[10]);
-      int given = call(this, &index, &handled);
-      if (handled) return QFlags<Qt::ItemFlag>::fromInt(given);
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall11 cuteCall = reinterpret_cast<CuteQTreeModelCall11>(taken[11]);
+      int cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::ItemFlag>::fromInt(cuteGiven);
     }
     return QTreeModel::flags(index);
   }
@@ -1522,11 +1604,11 @@ public:
 #if QT_CONFIG(treewidget)
   //  void QTreeModel::sort(int column, Qt::SortOrder order)
   void sort(int column, Qt::SortOrder order) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQTreeModelCall11 call = reinterpret_cast<CuteQTreeModelCall11>(taken[11]);
-      call(this, column, static_cast<int>(order), &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall12 cuteCall = reinterpret_cast<CuteQTreeModelCall12>(taken[12]);
+      cuteCall(this, column, static_cast<int>(order), &cuteHandled);
+      if (cuteHandled) return;
     }
     QTreeModel::sort(column, order);
   }
@@ -1538,11 +1620,11 @@ public:
   //  bool QTreeModel::insertRows(int row, int count, const QModelIndex
   //      &a2)
   bool insertRows(int row, int count, const QModelIndex &a2) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQTreeModelCall12 call = reinterpret_cast<CuteQTreeModelCall12>(taken[12]);
-      bool given = call(this, row, count, &a2, &handled);
-      if (handled) return given;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall13 cuteCall = reinterpret_cast<CuteQTreeModelCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, row, count, &a2, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTreeModel::insertRows(row, count, a2);
   }
@@ -1554,11 +1636,11 @@ public:
   //  bool QTreeModel::insertColumns(int column, int count, const
   //      QModelIndex &a2)
   bool insertColumns(int column, int count, const QModelIndex &a2) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQTreeModelCall13 call = reinterpret_cast<CuteQTreeModelCall13>(taken[13]);
-      bool given = call(this, column, count, &a2, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall14 cuteCall = reinterpret_cast<CuteQTreeModelCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, column, count, &a2, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTreeModel::insertColumns(column, count, a2);
   }
@@ -1570,13 +1652,43 @@ public:
   //  bool QTreeModel::removeRows(int row, int count, const QModelIndex
   //      &parent)
   bool removeRows(int row, int count, const QModelIndex &parent) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQTreeModelCall14 call = reinterpret_cast<CuteQTreeModelCall14>(taken[14]);
-      bool given = call(this, row, count, &parent, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall15 cuteCall = reinterpret_cast<CuteQTreeModelCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, row, count, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTreeModel::removeRows(row, count, parent);
+  }
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(treewidget)
+  //  QStringList QTreeModel::mimeTypes() const
+  QStringList mimeTypes() const override {
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall16 cuteCall = reinterpret_cast<CuteQTreeModelCall16>(taken[16]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QTreeModel::mimeTypes();
+  }
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(treewidget)
+  //  QMimeData *QTreeModel::mimeData(const QModelIndexList &indexes) const
+  QMimeData *mimeData(const QModelIndexList &indexes) const override {
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall17 cuteCall = reinterpret_cast<CuteQTreeModelCall17>(taken[17]);
+      void * cuteGiven = cuteCall(this, &indexes, &cuteHandled);
+      if (cuteHandled) return static_cast<QMimeData *>(cuteGiven);
+    }
+    return QTreeModel::mimeData(indexes);
   }
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(itemmodel)
@@ -1591,11 +1703,11 @@ public:
       int row,
       int column,
       const QModelIndex &parent) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQTreeModelCall15 call = reinterpret_cast<CuteQTreeModelCall15>(taken[15]);
-      bool given = call(this, data, static_cast<int>(action), row, column, &parent, &handled);
-      if (handled) return given;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall18 cuteCall = reinterpret_cast<CuteQTreeModelCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTreeModel::dropMimeData(data, action, row, column, parent);
   }
@@ -1606,11 +1718,11 @@ public:
 #if QT_CONFIG(treewidget)
   //  Qt::DropActions QTreeModel::supportedDropActions() const
   Qt::DropActions supportedDropActions() const override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQTreeModelCall16 call = reinterpret_cast<CuteQTreeModelCall16>(taken[16]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<Qt::DropAction>::fromInt(given);
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall19 cuteCall = reinterpret_cast<CuteQTreeModelCall19>(taken[19]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::DropAction>::fromInt(cuteGiven);
     }
     return QTreeModel::supportedDropActions();
   }
@@ -1621,11 +1733,11 @@ public:
 #if QT_CONFIG(treewidget)
   //  Qt::DropActions QTreeModel::supportedDragActions() const
   Qt::DropActions supportedDragActions() const override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQTreeModelCall17 call = reinterpret_cast<CuteQTreeModelCall17>(taken[17]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<Qt::DropAction>::fromInt(given);
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall20 cuteCall = reinterpret_cast<CuteQTreeModelCall20>(taken[20]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::DropAction>::fromInt(cuteGiven);
     }
     return QTreeModel::supportedDragActions();
   }
@@ -1636,11 +1748,11 @@ public:
 #if QT_CONFIG(treewidget)
   //  void QTreeModel::timerEvent(QTimerEvent *a0)
   void timerEvent(QTimerEvent *a0) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQTreeModelCall18 call = reinterpret_cast<CuteQTreeModelCall18>(taken[18]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall21 cuteCall = reinterpret_cast<CuteQTreeModelCall21>(taken[21]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTreeModel::timerEvent(a0);
   }
@@ -1654,13 +1766,29 @@ public:
       int row,
       int column,
       const QModelIndex &idx) const override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQTreeModelCall19 call = reinterpret_cast<CuteQTreeModelCall19>(taken[19]);
-      const QModelIndex * given = call(this, row, column, &idx, &handled);
-      if (handled && given) return *given;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall22 cuteCall = reinterpret_cast<CuteQTreeModelCall22>(taken[22]);
+      const QModelIndex * cuteGiven = cuteCall(this, row, column, &idx, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractItemModel::sibling(row, column, idx);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  bool QAbstractItemModel::setItemData(const QModelIndex &index, const
+  //      QMap<int, QVariant> &roles)
+  bool setItemData(
+      const QModelIndex &index,
+      const QMap<int, QVariant> &roles) override {
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall23 cuteCall = reinterpret_cast<CuteQTreeModelCall23>(taken[23]);
+      bool cuteGiven = cuteCall(this, &index, &roles, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QAbstractItemModel::setItemData(index, roles);
   }
 #endif  // QT_CONFIG(itemmodel)
 
@@ -1674,11 +1802,11 @@ public:
       int row,
       int column,
       const QModelIndex &parent) const override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQTreeModelCall20 call = reinterpret_cast<CuteQTreeModelCall20>(taken[20]);
-      bool given = call(this, data, static_cast<int>(action), row, column, &parent, &handled);
-      if (handled) return given;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall24 cuteCall = reinterpret_cast<CuteQTreeModelCall24>(taken[24]);
+      bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::canDropMimeData(data, action, row, column, parent);
   }
@@ -1691,11 +1819,11 @@ public:
       int column,
       int count,
       const QModelIndex &parent) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQTreeModelCall21 call = reinterpret_cast<CuteQTreeModelCall21>(taken[21]);
-      bool given = call(this, column, count, &parent, &handled);
-      if (handled) return given;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall25 cuteCall = reinterpret_cast<CuteQTreeModelCall25>(taken[25]);
+      bool cuteGiven = cuteCall(this, column, count, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::removeColumns(column, count, parent);
   }
@@ -1711,11 +1839,11 @@ public:
       int count,
       const QModelIndex &destinationParent,
       int destinationChild) override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQTreeModelCall22 call = reinterpret_cast<CuteQTreeModelCall22>(taken[22]);
-      bool given = call(this, &sourceParent, sourceRow, count, &destinationParent, destinationChild, &handled);
-      if (handled) return given;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall26 cuteCall = reinterpret_cast<CuteQTreeModelCall26>(taken[26]);
+      bool cuteGiven = cuteCall(this, &sourceParent, sourceRow, count, &destinationParent, destinationChild, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::moveRows(sourceParent, sourceRow, count, destinationParent, destinationChild);
   }
@@ -1731,11 +1859,11 @@ public:
       int count,
       const QModelIndex &destinationParent,
       int destinationChild) override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQTreeModelCall23 call = reinterpret_cast<CuteQTreeModelCall23>(taken[23]);
-      bool given = call(this, &sourceParent, sourceColumn, count, &destinationParent, destinationChild, &handled);
-      if (handled) return given;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall27 cuteCall = reinterpret_cast<CuteQTreeModelCall27>(taken[27]);
+      bool cuteGiven = cuteCall(this, &sourceParent, sourceColumn, count, &destinationParent, destinationChild, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::moveColumns(sourceParent, sourceColumn, count, destinationParent, destinationChild);
   }
@@ -1744,11 +1872,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::fetchMore(const QModelIndex &parent)
   void fetchMore(const QModelIndex &parent) override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQTreeModelCall24 call = reinterpret_cast<CuteQTreeModelCall24>(taken[24]);
-      call(this, &parent, &handled);
-      if (handled) return;
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall28 cuteCall = reinterpret_cast<CuteQTreeModelCall28>(taken[28]);
+      cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::fetchMore(parent);
   }
@@ -1758,11 +1886,11 @@ public:
   //  bool QAbstractItemModel::canFetchMore(const QModelIndex &parent)
   //      const
   bool canFetchMore(const QModelIndex &parent) const override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQTreeModelCall25 call = reinterpret_cast<CuteQTreeModelCall25>(taken[25]);
-      bool given = call(this, &parent, &handled);
-      if (handled) return given;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall29 cuteCall = reinterpret_cast<CuteQTreeModelCall29>(taken[29]);
+      bool cuteGiven = cuteCall(this, &parent, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::canFetchMore(parent);
   }
@@ -1771,26 +1899,59 @@ public:
 #if QT_CONFIG(itemmodel)
   //  QModelIndex QAbstractItemModel::buddy(const QModelIndex &index) const
   QModelIndex buddy(const QModelIndex &index) const override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQTreeModelCall26 call = reinterpret_cast<CuteQTreeModelCall26>(taken[26]);
-      const QModelIndex * given = call(this, &index, &handled);
-      if (handled && given) return *given;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall30 cuteCall = reinterpret_cast<CuteQTreeModelCall30>(taken[30]);
+      const QModelIndex * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractItemModel::buddy(index);
   }
 #endif  // QT_CONFIG(itemmodel)
 
 #if QT_CONFIG(itemmodel)
+  //  QModelIndexList QAbstractItemModel::match(const QModelIndex &start,
+  //      int role, const QVariant &value, int hits, Qt::MatchFlags flags)
+  //      const
+  QModelIndexList match(
+      const QModelIndex &start,
+      int role,
+      const QVariant &value,
+      int hits,
+      Qt::MatchFlags flags) const override {
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall31 cuteCall = reinterpret_cast<CuteQTreeModelCall31>(taken[31]);
+      const QList<QModelIndex> * cuteGiven = cuteCall(this, &start, role, &value, hits, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAbstractItemModel::match(start, role, value, hits, flags);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
   //  QSize QAbstractItemModel::span(const QModelIndex &index) const
   QSize span(const QModelIndex &index) const override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQTreeModelCall27 call = reinterpret_cast<CuteQTreeModelCall27>(taken[27]);
-      const QSize * given = call(this, &index, &handled);
-      if (handled && given) return *given;
+    if (taken[32]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall32 cuteCall = reinterpret_cast<CuteQTreeModelCall32>(taken[32]);
+      const QSize * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractItemModel::span(index);
+  }
+#endif  // QT_CONFIG(itemmodel)
+
+#if QT_CONFIG(itemmodel)
+  //  QHash<int, QByteArray> QAbstractItemModel::roleNames() const
+  QHash<int, QByteArray> roleNames() const override {
+    if (taken[33]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall33 cuteCall = reinterpret_cast<CuteQTreeModelCall33>(taken[33]);
+      const QHash<int, QByteArray> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QAbstractItemModel::roleNames();
   }
 #endif  // QT_CONFIG(itemmodel)
 
@@ -1800,11 +1961,11 @@ public:
   void multiData(
       const QModelIndex &index,
       QModelRoleDataSpan roleDataSpan) const override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQTreeModelCall28 call = reinterpret_cast<CuteQTreeModelCall28>(taken[28]);
-      call(this, &index, &roleDataSpan, &handled);
-      if (handled) return;
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall34 cuteCall = reinterpret_cast<CuteQTreeModelCall34>(taken[34]);
+      cuteCall(this, &index, &roleDataSpan, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::multiData(index, roleDataSpan);
   }
@@ -1813,11 +1974,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  bool QAbstractItemModel::submit()
   bool submit() override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQTreeModelCall29 call = reinterpret_cast<CuteQTreeModelCall29>(taken[29]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[35]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall35 cuteCall = reinterpret_cast<CuteQTreeModelCall35>(taken[35]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemModel::submit();
   }
@@ -1826,11 +1987,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::revert()
   void revert() override {
-    if (taken[30]) {
-      int handled = 0;
-      CuteQTreeModelCall30 call = reinterpret_cast<CuteQTreeModelCall30>(taken[30]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[36]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall36 cuteCall = reinterpret_cast<CuteQTreeModelCall36>(taken[36]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::revert();
   }
@@ -1839,11 +2000,11 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::resetInternalData()
   void resetInternalData() override {
-    if (taken[31]) {
-      int handled = 0;
-      CuteQTreeModelCall31 call = reinterpret_cast<CuteQTreeModelCall31>(taken[31]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall37 cuteCall = reinterpret_cast<CuteQTreeModelCall37>(taken[37]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemModel::resetInternalData();
   }
@@ -1852,11 +2013,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[32]) {
-      int handled = 0;
-      CuteQTreeModelCall32 call = reinterpret_cast<CuteQTreeModelCall32>(taken[32]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall38 cuteCall = reinterpret_cast<CuteQTreeModelCall38>(taken[38]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -1865,11 +2026,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[33]) {
-      int handled = 0;
-      CuteQTreeModelCall33 call = reinterpret_cast<CuteQTreeModelCall33>(taken[33]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall39 cuteCall = reinterpret_cast<CuteQTreeModelCall39>(taken[39]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -1878,11 +2039,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[34]) {
-      int handled = 0;
-      CuteQTreeModelCall34 call = reinterpret_cast<CuteQTreeModelCall34>(taken[34]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall40 cuteCall = reinterpret_cast<CuteQTreeModelCall40>(taken[40]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -1891,11 +2052,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[35]) {
-      int handled = 0;
-      CuteQTreeModelCall35 call = reinterpret_cast<CuteQTreeModelCall35>(taken[35]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall41 cuteCall = reinterpret_cast<CuteQTreeModelCall41>(taken[41]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1904,11 +2065,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[36]) {
-      int handled = 0;
-      CuteQTreeModelCall36 call = reinterpret_cast<CuteQTreeModelCall36>(taken[36]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall42 cuteCall = reinterpret_cast<CuteQTreeModelCall42>(taken[42]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1917,15 +2078,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[37]) {
-      int handled = 0;
-      CuteQTreeModelCall37 call = reinterpret_cast<CuteQTreeModelCall37>(taken[37]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteQTreeModelCall43 cuteCall = reinterpret_cast<CuteQTreeModelCall43>(taken[43]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QTreeModel::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QTreeModel::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QTreeModel::metaObject() const
@@ -2381,6 +2585,13 @@ bool ritual_take_QTreeModel(QTreeModel *self, const char *key, void *call) {
   return static_cast<CuteQTreeModel *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QTreeModel, for the extra method lists of
+//      the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QTreeModel() {
+  return &QTreeModel::staticMetaObject;
+}
+
 //  QModelIndex QTreeModel::index(int row, int column, const QModelIndex
 //      &parent) const
 extern "C" Q_DECL_EXPORT
@@ -2651,6 +2862,39 @@ bool ritual_get_10QTreeModel15skipPendingSort(QTreeModel *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_set_10QTreeModel15skipPendingSort(QTreeModel *self, bool value) {
   self->skipPendingSort = value;
+}
+
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(treewidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(treewidget)
+#if QT_CONFIG(treewidget)
+
+//  QMap<int, QVariant> QTreeModel::itemData(const QModelIndex &index) const
+extern "C" Q_DECL_EXPORT
+QMap<int, QVariant> *ritual_own_ZNK10QTreeModel8itemDataERK11QModelIndex(
+    const QTreeModel *self,
+    const QModelIndex *index) {
+  return new QMap<int, QVariant>(self->QTreeModel::itemData(*index));
+}
+
+//  QStringList QTreeModel::mimeTypes() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK10QTreeModel9mimeTypesEv(
+    const QTreeModel *self) {
+  return new QList<QString>(self->QTreeModel::mimeTypes());
+}
+
+//  QMimeData *QTreeModel::mimeData(const QModelIndexList &indexes) const
+extern "C" Q_DECL_EXPORT
+QMimeData *ritual_own_ZNK10QTreeModel8mimeDataERK5QListI11QModelIndexE(
+    const QTreeModel *self,
+    const QList<QModelIndex> *indexes) {
+  return self->QTreeModel::mimeData(*indexes);
 }
 
 #endif  // QT_CONFIG(treewidget)

@@ -280,6 +280,21 @@ inline void QQStyleKitControl::writeStyleProperty(PropertyStorageId key, const Q
 {
     m_storage.insert(key, value);
 }
+
+//  from ../qtdeclarative/src/labs/stylekit/qqstylekitcontrol.cpp, line 115, as _ZNK17QQStyleKitControl8controlsEv
+inline QQStyleKitControls *QQStyleKitControl::controls() const
+{
+    Q_ASSERT(qobject_cast<QQStyleKitControls *>(parent()));
+    return static_cast<QQStyleKitControls *>(parent());
+}
+
+//  from ../qtdeclarative/src/labs/stylekit/qqstylekitcontrol.cpp, line 121, as _ZNK17QQStyleKitControl11controlTypeEv
+inline QQStyleKitExtendableControlType QQStyleKitControl::controlType() const
+{
+    const auto &controlsMap = controls()->m_controls;
+    Q_ASSERT(std::find(controlsMap.begin(), controlsMap.end(), this) != controlsMap.end());
+    return controlsMap.key(const_cast<QQStyleKitControl *>(this));
+}
 //  -----------------------------------------------------------------------
 
 //  const QMetaObject *QQStyleKitControl::metaObject() const

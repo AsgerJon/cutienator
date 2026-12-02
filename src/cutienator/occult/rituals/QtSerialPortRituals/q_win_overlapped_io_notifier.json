@@ -19,6 +19,7 @@
     "ritual_ZN24QWinOverlappedIoNotifier9_q_notifyEv": ["nothing", "address"],
     "ritual_take_QWinOverlappedIoNotifier": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QWinOverlappedIoNotifier": ["address"]
   }
 }

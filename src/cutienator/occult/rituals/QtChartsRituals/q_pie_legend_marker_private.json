@@ -31,6 +31,7 @@
     "ritual_take_QPieLegendMarkerPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPieLegendMarkerPrivate": ["address"],
     "ritual_own_ZN23QPieLegendMarkerPrivate6seriesEv": [
       "address", "address"
     ],

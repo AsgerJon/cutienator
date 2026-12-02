@@ -183,6 +183,7 @@
     "ritual_take_QQuickParticleEmitter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickParticleEmitter": ["address"],
     "ritual_own_ZN21QQuickParticleEmitter10emitWindowEi": [
       "nothing", "address", "int"
     ],

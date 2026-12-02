@@ -170,6 +170,7 @@
     "ritual_ZN10QWebSocketC1EP10QTcpSocketN18QWebSocketProtocol7VersionEP7QObject": [
       "address", "address", "int", "address"
     ],
-    "ritual_take_QWebSocket": ["bool", "address", "chars", "address"]
+    "ritual_take_QWebSocket": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWebSocket": ["address"]
   }
 }

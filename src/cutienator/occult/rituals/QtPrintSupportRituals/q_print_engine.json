@@ -19,6 +19,19 @@
     ],
     "ritual_ZNK12QPrintEngine12printerStateEv": ["int", "address"],
     "ritual_take_QPrintEngine": ["bool", "address", "chars", "address"],
-    "ritual_ZN12QPrintEngineC1Ev": ["address"]
+    "ritual_ZN12QPrintEngineC1Ev": ["address"],
+    "ritual_qset_make_QPrintEngine__PrintEnginePropertyKey": ["address"],
+    "ritual_qset_add_QPrintEngine__PrintEnginePropertyKey": [
+      "nothing", "address", "int"
+    ],
+    "ritual_qset_size_QPrintEngine__PrintEnginePropertyKey": [
+      "long long", "address"
+    ],
+    "ritual_qset_at_QPrintEngine__PrintEnginePropertyKey": [
+      "int", "address", "long long"
+    ],
+    "ritual_qset_drop_QPrintEngine__PrintEnginePropertyKey": [
+      "nothing", "address"
+    ]
   }
 }

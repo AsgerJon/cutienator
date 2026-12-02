@@ -179,6 +179,7 @@
     "ritual_take_QQmlSortFilterProxyModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlSortFilterProxyModel": ["address"],
     "ritual_own_ZNK24QQmlSortFilterProxyModel11mapToSourceERK11QModelIndex": [
       "address", "address", "address"
     ],
@@ -250,6 +251,9 @@
     ],
     "ritual_drop_QQmlSortFilterProxyModel__QQmlListProperty_QQmlSorterBase": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK24QQmlSortFilterProxyModel9roleNamesEv": [
+      "address", "address"
     ]
   }
 }

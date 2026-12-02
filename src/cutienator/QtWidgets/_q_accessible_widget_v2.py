@@ -96,8 +96,8 @@ class QAccessibleWidgetV2(QAccessibleWidget, QAccessibleAttributesInterface):
           'ritual_cast_QAccessibleWidgetV2_QAccessibleAttributesInterface',
   }
 
-  #  A C++ QAccessibleWidgetV2 Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAccessibleWidgetV2 Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAccessibleWidgetV2'
 
@@ -129,10 +129,10 @@ class QAccessibleWidgetV2(QAccessibleWidget, QAccessibleAttributesInterface):
     """
     #  QList<QAccessible::Attribute> QAccessibleWidgetV2::attributeKeys()
     #      const
-    address = self._callAs(
-        'QAccessibleWidgetV2',
-        'ritual_ZNK19QAccessibleWidgetV213attributeKeysEv',
-    )
+    ritual = 'ritual_ZNK19QAccessibleWidgetV213attributeKeysEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK19QAccessibleWidgetV213attributeKeysEv'
+    address = self._callAs('QAccessibleWidgetV2', ritual)
     return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)

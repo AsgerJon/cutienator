@@ -62,6 +62,33 @@ inline void AbstractCollisionGathererFunctor::sortHits(HitList &results)
     std::sort(results.begin(), results.end(), compareHitsDistance);
 }
 }  // namespace Qt3DRender::Render::PickingUtils
+
+//  from ../qt3d/src/render/jobs/pickboundingvolumeutils.cpp, line 454, as _ZNK10Qt3DRender6Render12PickingUtils32AbstractCollisionGathererFunctorclEPKNS0_6EntityE
+namespace Qt3DRender::Render::PickingUtils {
+using namespace Qt3DRender::RayCasting;
+inline HitList AbstractCollisionGathererFunctor::operator ()(const Entity *entity) const
+{
+    if (m_objectPickersRequired) {
+        HObjectPicker objectPickerHandle = entity->componentHandle<ObjectPicker>();
+
+        // If the Entity which actually received the hit doesn't have
+        // an object picker component, we need to check the parent if it has one ...
+        auto parentEntity = entity;
+        while (objectPickerHandle.isNull() && parentEntity != nullptr) {
+            parentEntity = parentEntity->parent();
+            if (parentEntity != nullptr)
+                objectPickerHandle = parentEntity->componentHandle<ObjectPicker>();
+        }
+
+        ObjectPicker *objectPicker = m_manager->objectPickerManager()->data(objectPickerHandle);
+        if (objectPicker == nullptr || !objectPicker->isEnabled())
+            return {};   // don't bother picking entities that don't
+                         // have an object picker, or if it's disabled
+    }
+
+    return pick(entity);
+}
+}  // namespace Qt3DRender::Render::PickingUtils
 //  -----------------------------------------------------------------------
 
 //  Qt3DRender::Render::PickingUtils::AbstractCollisionGathererFunctor::~Abst

@@ -153,6 +153,7 @@
       "nothing", "address", "address", "address", "address"
     ],
     "ritual_take_QCoreApplication": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCoreApplication": ["address"],
     "ritual_own_ZN16QCoreApplication6notifyEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
     ],

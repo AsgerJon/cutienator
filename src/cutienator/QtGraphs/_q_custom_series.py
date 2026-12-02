@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QMap, QObject
+from ..QtCore import QList, QMap, QObject, QSet
 from . import QAbstractSeries
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -149,8 +149,8 @@ class QCustomSeries(QAbstractSeries):
   #  a 'Signal'.
   __qt_signals__ = ('delegateChanged',)
 
-  #  A C++ QCustomSeries Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QCustomSeries Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QCustomSeries'
 
@@ -575,3 +575,16 @@ class QCustomSeries(QAbstractSeries):
     """
     #  QCustomSeriesPrivate *QCustomSeries::d_func()
     return self.uglySide.call('ritual_ZN13QCustomSeries6d_funcEv')
+
+
+#  Qt's 'QSet<QCustomSeries *>': the set of QCustomSeries, which
+#  'QSet[QCustomSeries]' gives. It is made here, so that there is one as soon
+#  as there can be a QCustomSeries.
+QSet.createKind(
+    QCustomSeries, 'address',
+    make='ritual_qset_make_QCustomSeries_ptr',
+    add='ritual_qset_add_QCustomSeries_ptr',
+    size='ritual_qset_size_QCustomSeries_ptr',
+    at='ritual_qset_at_QCustomSeries_ptr',
+    drop='ritual_qset_drop_QCustomSeries_ptr',
+)

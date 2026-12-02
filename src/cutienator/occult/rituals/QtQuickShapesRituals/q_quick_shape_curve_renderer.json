@@ -163,6 +163,9 @@
     ],
     "ritual_set_24QQuickShapeCurveRenderer19m_asyncCallbackData": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN24QQuickShapeCurveRenderer14setStrokeStyleEiN15QQuickShapePath11StrokeStyleEdRK5QListIdE": [
+      "nothing", "address", "int", "int", "double", "address"
     ]
   }
 }

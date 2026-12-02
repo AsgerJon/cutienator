@@ -109,6 +109,31 @@ inline bool QQStyleKitLayout::isEnabled() const
 {
     return m_enabled;
 }
+
+//  from ../qtdeclarative/src/labs/stylekit/impl/qqstylekitlayout.cpp, line 30, as local:qqstylekitlayout.cpp:totalWidth
+static qreal totalWidth(const QList<QQStyleKitLayoutItem *> &items, qreal spacing)
+{
+    qreal total = .0;
+    for (QQStyleKitLayoutItem *li : items) {
+        if (li->item() && li->item()->isVisible())
+            total += layoutWidth(li) + li->margins().left() + li->margins().right() + spacing;
+    }
+    return total;
+}
+
+//  from ../qtdeclarative/src/labs/stylekit/impl/qqstylekitlayout.cpp, line 40, as local:qqstylekitlayout.cpp:totalHeight
+static qreal totalHeight(const QList<QQStyleKitLayoutItem *> &items)
+{
+    qreal maxHeight = .0;
+    for (QQStyleKitLayoutItem *li : items) {
+        if (li->item() && li->item()->isVisible()) {
+            const qreal h = layoutHeight(li) + li->margins().top() + li->margins().bottom();
+            if (h > maxHeight)
+                maxHeight = h;
+        }
+    }
+    return maxHeight;
+}
 //  -----------------------------------------------------------------------
 
 //  const QMetaObject *QQStyleKitLayout::metaObject() const

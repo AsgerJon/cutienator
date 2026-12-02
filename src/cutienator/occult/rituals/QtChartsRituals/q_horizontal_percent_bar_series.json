@@ -31,6 +31,7 @@
     "ritual_take_QHorizontalPercentBarSeries": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QHorizontalPercentBarSeries": ["address"],
     "ritual_own_ZNK27QHorizontalPercentBarSeries4typeEv": ["int", "address"]
   }
 }

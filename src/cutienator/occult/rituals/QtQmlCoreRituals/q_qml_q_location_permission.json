@@ -40,6 +40,7 @@
     "ritual_take_QQmlQLocationPermission": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlQLocationPermission": ["address"],
     "ritual_get_23QQmlQLocationPermission12m_permission": [
       "address", "address"
     ],

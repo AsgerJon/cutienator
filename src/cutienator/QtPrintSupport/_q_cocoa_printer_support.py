@@ -94,8 +94,8 @@ class QCocoaPrinterSupport(QPlatformPrinterSupport):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCocoaPrinterSupport'
 
-  #  A C++ QCocoaPrinterSupport Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QCocoaPrinterSupport Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QCocoaPrinterSupport'
 
@@ -131,9 +131,11 @@ class QCocoaPrinterSupport(QPlatformPrinterSupport):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QCocoaPrinterSupport::availablePrintDeviceIds() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QCocoaPrinterSupport23availablePrintDeviceIdsEv',
-    )
+    ritual = 'ritual_ZNK20QCocoaPrinterSupport23availablePrintDeviceIdsEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK20QCocoaPrinterSupport23availablePrintDeviceIdsEv')
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   def defaultPrintDeviceId(self) -> str:

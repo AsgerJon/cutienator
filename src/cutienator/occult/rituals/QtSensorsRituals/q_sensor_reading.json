@@ -31,6 +31,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QSensorReading": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSensorReading": ["address"],
     "ritual_own_ZN14QSensorReading14copyValuesFromEPS_": [
       "nothing", "address", "address"
     ]

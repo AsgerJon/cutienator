@@ -95,11 +95,11 @@ class QImage(QPaintDevice):
 
   - Qt's 'QImage::QImage(uchar *data, int width, int height, Format format,
     QImageCleanupFunction cleanupFunction, void *cleanupInfo)': takes a
-    number or text to change, which a constructor cannot give back.
+    number, text or list to change, which a constructor cannot give back.
   - Qt's 'QImage::QImage(uchar *data, int width, int height, qsizetype
     bytesPerLine, Format format, QImageCleanupFunction cleanupFunction, void
-    *cleanupInfo)': takes a number or text to change, which a constructor
-    cannot give back.
+    *cleanupInfo)': takes a number, text or list to change, which a
+    constructor cannot give back.
   - Qt's 'QImage::QImage(QImage &&other)': takes a type Python has no way to
     hand over yet.
   - Qt's 'QImage::~QImage()': the destructor: Python removes its C++ QImage
@@ -407,9 +407,8 @@ class QImage(QPaintDevice):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QImage'
 
-  #  A C++ QImage Python makes is of a C++ class of ours, in which Python can
-  #  take functions over. This ritual hands one over; see
-  #  'CuteMixin._takeOver'.
+  #  A C++ QImage Python makes is of a Cute++ class, in which Python can take
+  #  functions over. This ritual hands one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QImage'
 
   #  Qt's '~QImage()'. Naming it makes this a value class: Python owns every

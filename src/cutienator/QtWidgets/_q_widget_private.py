@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QObjectPrivate
+from ..QtCore import Qt, QtPrivate_6_12_0, QList, QObjectPrivate
 from ..QtGui import QPalette, QPlatformTextureList
 from . import QStyle, QWidget
 
@@ -134,13 +134,12 @@ class QWidgetPrivate(QObjectPrivate):
   'takeFromFocusChain', 'reparentFocusChildren', 'determineLastFocusChild',
   'initFocusChain', 'isInFocusChain', 'isFocusChainConsistent',
   'setNetWmWindowTypes', 'stealKeyboardGrab', 'stealMouseGrab',
-  'hasChildWithFocusPolicy'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  QWidgetPrivate that Python can read are attributes, 57 in all:
-  'focus_next', 'focus_prev', 'focus_child', 'layout', 'needsFlush',
-  'redirectDev', 'widgetItem', 'extraPaintEngine', 'polished',
-  'graphicsEffect', 'imHints', 'opaqueChildren', 'dirty', 'toolTip',
-  'toolTipDuration', 'statusTip', 'whatsThis', 'accessibleName',
+  'hasChildWithFocusPolicy'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QWidgetPrivate that Python can read
+  are attributes, 57 in all: 'focus_next', 'focus_prev', 'focus_child',
+  'layout', 'needsFlush', 'redirectDev', 'widgetItem', 'extraPaintEngine',
+  'polished', 'graphicsEffect', 'imHints', 'opaqueChildren', 'dirty',
+  'toolTip', 'toolTipDuration', 'statusTip', 'whatsThis', 'accessibleName',
   'accessibleDescription', 'accessibleIdentifier', 'directFontResolveMask',
   'inheritedFontResolveMask', 'directPaletteResolveMask',
   'inheritedPaletteResolveMask', 'leftmargin', 'topmargin', 'rightmargin',
@@ -160,9 +159,6 @@ class QWidgetPrivate(QObjectPrivate):
 
   - Qt's 'const QWidget *QWidgetPrivate::q_func() const': takes in Python
     what 'QWidget *QWidgetPrivate::q_func()' takes.
-  - Qt's 'QWidgetPrivate::QWidgetPrivate(decltype(QObjectPrivateVersion)
-    a0)': names the enum 'QtPrivate_6_12_0', whose class cannot be named
-    here.
   - Qt's 'QWidgetPrivate::~QWidgetPrivate()': the destructor: Python never
     removes a C++ QWidgetPrivate.
   - Qt's 'const QWidgetPrivate *QWidgetPrivate::get(const QWidget *w)': takes
@@ -191,9 +187,8 @@ class QWidgetPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QWidgetPrivate.
   - Each name of Qt's QWidgetPrivate that has no cute function yet,
-    '__init__', 'adjustFlags', 'invalidateBackingStore', 'repaint', 'update',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'adjustFlags', 'invalidateBackingStore', 'repaint', 'update', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QWidgetPrivate, each a class in here as in
@@ -963,8 +958,8 @@ class QWidgetPrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWidgetPrivate'
 
-  #  A C++ QWidgetPrivate Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QWidgetPrivate Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWidgetPrivate'
 
@@ -4336,18 +4331,30 @@ class QWidgetPrivate(QObjectPrivate):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QtPrivate_6_12_0)
+  def __init__(
+      self,
+      version: QtPrivate_6_12_0 = QtPrivate_6_12_0.QObjectPrivateVersion,
+  ) -> None:
     """
-    Qt's 'QWidgetPrivate::QWidgetPrivate(decltype(QObjectPrivateVersion)
-    a0)': names the enum 'QtPrivate_6_12_0', whose class cannot be named
-    here.
+    Notes what was given, for Qt's
+    'QWidgetPrivate::QWidgetPrivate(decltype(QObjectPrivateVersion) a0)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwidgetprivate.html#QWidgetPrivate
+
+    Parameters
+    ----------
+
+    version : QtPrivate_6_12_0
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtPrivate_6_12_0.QObjectPrivateVersion.
     """
-    raise NotImplementedError(
-        "'QWidgetPrivate.__init__' has no cute function yet. Qt's "
-        "'QWidgetPrivate::QWidgetPrivate(decltype(QObjectPrivateVersion) "
-        "a0)': names the enum 'QtPrivate_6_12_0', whose class cannot be "
-        "named here.")
+    #  QWidgetPrivate::QWidgetPrivate(decltype(QObjectPrivateVersion) a0)
+    self._noteCreation(QWidgetPrivate, lambda: Rituals.call(
+        'ritual_ZN14QWidgetPrivateC1E16QtPrivate_6_12_0', version.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -50,3 +50,49 @@ void ritual_set_15QHighDpiScaling12ScreenFactor6factor(
 }
 
 #endif  // !defined(QT_NO_HIGHDPISCALING)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_HIGHDPISCALING)
+
+//  QList<QHighDpiScaling::ScreenFactor>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QHighDpiScaling::ScreenFactor> *ritual_list_make_QHighDpiScaling__ScreenFactor() {
+  return new QList<QHighDpiScaling::ScreenFactor>();
+}
+
+//  void QList<QHighDpiScaling::ScreenFactor>::append(const
+//      QHighDpiScaling::ScreenFactor &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QHighDpiScaling__ScreenFactor(
+    QList<QHighDpiScaling::ScreenFactor> *self,
+    const QHighDpiScaling::ScreenFactor *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QHighDpiScaling::ScreenFactor>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QHighDpiScaling__ScreenFactor(
+    const QList<QHighDpiScaling::ScreenFactor> *self) {
+  return self->size();
+}
+
+//  const QHighDpiScaling::ScreenFactor
+//      &QList<QHighDpiScaling::ScreenFactor>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QHighDpiScaling::ScreenFactor *ritual_list_at_QHighDpiScaling__ScreenFactor(
+    const QList<QHighDpiScaling::ScreenFactor> *self,
+    long long index) {
+  return new QHighDpiScaling::ScreenFactor(self->at(index));
+}
+
+//  QList<QHighDpiScaling::ScreenFactor>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QHighDpiScaling__ScreenFactor(
+    QList<QHighDpiScaling::ScreenFactor> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_HIGHDPISCALING)

@@ -75,6 +75,7 @@
     "ritual_take_ExtrudedTextGeometry": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_ExtrudedTextGeometry": ["address"],
     "ritual_drop_ExtrudedTextGeometry__ExtrudedTextGeometry_GeometryData": [
       "nothing", "address"
     ],

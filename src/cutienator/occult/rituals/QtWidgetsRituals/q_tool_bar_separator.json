@@ -28,6 +28,7 @@
       "nothing", "address", "int"
     ],
     "ritual_take_QToolBarSeparator": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QToolBarSeparator": ["address"],
     "ritual_own_ZNK17QToolBarSeparator8sizeHintEv": ["address", "address"],
     "ritual_own_ZN17QToolBarSeparator10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"

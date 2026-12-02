@@ -58,14 +58,17 @@ class JsonObject(QV4.Object):
   ------------------------------------------
 
   - Qt's 'QJsonValue QV4::JsonObject::toJsonValue(const QV4::Value &value,
-    V4ObjectSet &visitedObjects)': names 'QV4::JsonObject::V4ObjectSet',
-    which has no cute class yet.
+    V4ObjectSet &visitedObjects)': names a list of 'QV4::ObjectItem', whose
+    class has no rituals of that list, so its cute class makes no kind of
+    list of it.
   - Qt's 'QJsonObject QV4::JsonObject::toJsonObject(const Object *o,
-    V4ObjectSet &visitedObjects)': names 'QV4::JsonObject::V4ObjectSet',
-    which has no cute class yet.
+    V4ObjectSet &visitedObjects)': names a list of 'QV4::ObjectItem', whose
+    class has no rituals of that list, so its cute class makes no kind of
+    list of it.
   - Qt's 'QJsonArray QV4::JsonObject::toJsonArray(const Object *o,
-    V4ObjectSet &visitedObjects)': names 'QV4::JsonObject::V4ObjectSet',
-    which has no cute class yet.
+    V4ObjectSet &visitedObjects)': names a list of 'QV4::ObjectItem', whose
+    class has no rituals of that list, so its cute class makes no kind of
+    list of it.
 
   What has no ritual
   ------------------

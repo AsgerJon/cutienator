@@ -18,6 +18,7 @@
     "ritual_take_QQuickWorkerScriptEngine": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWorkerScriptEngine": ["address"],
     "ritual_get_24QQuickWorkerScriptEngine1d": ["address", "address"],
     "ritual_set_24QQuickWorkerScriptEngine1d": [
       "nothing", "address", "address"

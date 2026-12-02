@@ -243,8 +243,8 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractFormBuilder'
 
-  #  A C++ QAbstractFormBuilder Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractFormBuilder Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractFormBuilder'
 
@@ -253,14 +253,6 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
   #  A class of a program that writes one of them anew is refused, since Qt
   #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'applyProperties': (
-          'void QAbstractFormBuilder::applyProperties(QObject *, const '
-          'QList<DomProperty *> &)',
-      ),
-      'computeProperties': (
-          'QList<DomProperty *> '
-          'QAbstractFormBuilder::computeProperties(QObject *)',
-      ),
       'layoutInfo': (
           'void QAbstractFormBuilder::layoutInfo(DomLayout *, QObject *, '
           'int *, int *)',
@@ -344,6 +336,15 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
            ('nothing', 'nothing', ''),
            (
                ('address', 'address', 'QtGui:QAction'),
+           )),
+      ),
+      'applyProperties': (
+          ('_ZN20QAbstractFormBuilder15applyPropertiesEP7QObjectRK5QListIP1'
+           '1DomPropertyE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtCore:QObject'),
+               ('address', 'list', 'QList|QtDesigner:DomProperty'),
            )),
       ),
       'applyTabStops': (
@@ -518,6 +519,13 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
           ('_ZN20QAbstractFormBuilder13saveResourcesEv',
            ('address', 'address', 'QtDesigner:DomResources'),
            ()),
+      ),
+      'computeProperties': (
+          ('_ZN20QAbstractFormBuilder17computePropertiesEP7QObject',
+           ('address', 'list', 'QList|QtDesigner:DomProperty'),
+           (
+               ('address', 'address', 'QtCore:QObject'),
+           )),
       ),
       'checkProperty': (
           ('_ZNK20QAbstractFormBuilder13checkPropertyEP7QObjectRK7QString',
@@ -1326,10 +1334,15 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  void QAbstractFormBuilder::applyProperties(QObject *o, const
     #      QList<DomProperty *> &properties)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN20QAbstractFormBuilder15applyPropertiesEP7QObjectRK5QList'
-        'IP11DomPropertyE',
-        self._addressOf(o, 'QObject'), self._valueOf(properties),
+        'IP11DomPropertyE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QAbstractFormBuilder15applyPropertiesEP7QObjectRK'
+          '5QListIP11DomPropertyE')
+    self.uglySide.call(
+        ritual, self._addressOf(o, 'QObject'), self._valueOf(properties),
     )
 
   @overload(QObject, str, QVariant)
@@ -2388,10 +2401,11 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     """
     #  QList<DomProperty *> QAbstractFormBuilder::computeProperties(QObject
     #      *obj)
-    address = self.uglySide.call(
-        'ritual_ZN20QAbstractFormBuilder17computePropertiesEP7QObject',
-        self._addressOf(obj, 'QObject'),
-    )
+    ritual = 'ritual_ZN20QAbstractFormBuilder17computePropertiesEP7QObject'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QAbstractFormBuilder17computePropertiesEP7QObject')
+    address = self.uglySide.call(ritual, self._addressOf(obj, 'QObject'))
     from . import DomProperty
     return QList[DomProperty]._cuteOwning(address)
 

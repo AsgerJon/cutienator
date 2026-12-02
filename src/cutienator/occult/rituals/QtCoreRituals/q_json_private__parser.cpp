@@ -193,6 +193,128 @@ inline QCborValue Parser::parseNumber()
     return QCborValue(d);
 }
 }  // namespace QJsonPrivate
+
+//  from src/corelib/serialization/qjsonparser.cpp, line 334, as local:qjsonparser.cpp:customAssigningUniqueLast
+template<typename Iterator, typename Compare, typename Assign>
+static Iterator customAssigningUniqueLast(Iterator first, Iterator last,
+                                          Compare compare, Assign assign)
+{
+    first = std::adjacent_find(first, last, compare);
+    if (first == last)
+        return last;
+
+    // After adjacent_find, we know that *first and *(first+1) compare equal,
+    // and that first+1 != last.
+    Iterator result = first++;
+    Q_ASSERT(compare(*result, *first));
+    assign(*result, *first);
+    Q_ASSERT(first != last);
+
+    while (++first != last) {
+        if (!compare(*result, *first))
+            ++result;
+
+        // Due to adjacent_find above, we know that we've at least eliminated one element.
+        // Therefore we have to move each further element across the gap.
+        Q_ASSERT(result != first);
+
+        // We have to overwrite each element we want to eliminate, to deref() the container.
+        // Therefore we don't try to optimize the number of assignments here.
+        assign(*result, *first);
+    }
+
+    return ++result;
+}
+
+//  from src/corelib/serialization/qjsonparser.cpp, line 365, as local:qjsonparser.cpp:sortContainer
+static void sortContainer(QCborContainerPrivate *container)
+{
+    using Forward = QJsonPrivate::KeyIterator;
+    using Value = Forward::value_type;
+
+    auto compare = [container](const Value &a, const Value &b)
+    {
+        const auto &aKey = a.key();
+        const auto &bKey = b.key();
+
+        Q_ASSERT(aKey.flags & QtCbor::Element::HasByteData);
+        Q_ASSERT(bKey.flags & QtCbor::Element::HasByteData);
+
+        const QtCbor::ByteData *aData = container->byteData(aKey);
+        const QtCbor::ByteData *bData = container->byteData(bKey);
+
+        if (!aData)
+            return bData ? -1 : 0;
+        if (!bData)
+            return 1;
+
+        // US-ASCII (StringIsAscii flag) is just a special case of UTF-8
+        // string, so we can safely ignore the flag.
+
+        if (aKey.flags & QtCbor::Element::StringIsUtf16) {
+            if (bKey.flags & QtCbor::Element::StringIsUtf16)
+                return QtPrivate::compareStrings(aData->asStringView(), bData->asStringView());
+
+            return -QCborContainerPrivate::compareUtf8(bData, aData->asStringView());
+        } else {
+            if (bKey.flags & QtCbor::Element::StringIsUtf16)
+                return QCborContainerPrivate::compareUtf8(aData, bData->asStringView());
+
+            return QtPrivate::compareStrings(aData->asUtf8StringView(), bData->asUtf8StringView());
+        }
+    };
+
+    // The elements' containers are owned by the outer container, not by the elements themselves.
+    auto move = [](Forward::reference target, Forward::reference source)
+    {
+        QtCbor::Element &targetValue = target.value();
+
+        // If the target has a container, deref it before overwriting, so that we don't leak.
+        if (targetValue.flags & QtCbor::Element::IsContainer)
+            targetValue.container->deref();
+
+        // Do not move, so that we can clear the value afterwards.
+        target = source;
+
+        // Clear the source value, so that we don't store the same container twice.
+        source.value() = QtCbor::Element();
+    };
+
+    std::stable_sort(
+                Forward(container->elements.begin()), Forward(container->elements.end()),
+                [&compare](const Value &a, const Value &b) { return compare(a, b) < 0; });
+
+    Forward result = customAssigningUniqueLast(
+                Forward(container->elements.begin()),  Forward(container->elements.end()),
+                [&compare](const Value &a, const Value &b) { return compare(a, b) == 0; }, move);
+
+    container->elements.erase(result.elementsIterator(), container->elements.end());
+}
+
+//  from src/corelib/serialization/qjsonparser.cpp, line 256, as _ZN12QJsonPrivate6Parser9nextTokenEv
+namespace QJsonPrivate {
+using namespace QtMiscUtils;
+inline char Parser::nextToken()
+{
+    if (!eatSpace())
+        return 0;
+    char token = *json++;
+    switch (token) {
+    case BeginArray:
+    case BeginObject:
+    case NameSeparator:
+    case ValueSeparator:
+    case EndArray:
+    case EndObject:
+    case Quote:
+        break;
+    default:
+        token = 0;
+        break;
+    }
+    return token;
+}
+}  // namespace QJsonPrivate
 //  -----------------------------------------------------------------------
 
 //  QJsonPrivate::Parser::Parser(QUtf8StringView json)

@@ -156,6 +156,7 @@
     "ritual_take_QDeclarativeGeoRouteQuery": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeGeoRouteQuery": ["address"],
     "ritual_own_ZN25QDeclarativeGeoRouteQuery10classBeginEv": [
       "nothing", "address"
     ],

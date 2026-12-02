@@ -101,6 +101,7 @@
     "ritual_take_qdesigner_internal_WidgetFactory": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_WidgetFactory": ["address"],
     "ritual_own_ZNK18qdesigner_internal13WidgetFactory17containerOfWidgetEP7QWidget": [
       "address", "address", "address"
     ],

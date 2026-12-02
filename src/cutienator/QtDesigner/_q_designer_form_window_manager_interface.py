@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QAction, QActionGroup, QPixmap
@@ -62,8 +62,8 @@ class QDesignerFormWindowManagerInterface(QObject):
   'createPreviewPixmap', 'formWindowAdded', 'formWindowRemoved',
   'activeFormWindowChanged', 'formWindowSettingsChanged', 'addFormWindow',
   'removeFormWindow', 'setActiveFormWindow', 'showPreview',
-  'closeAllPreviews', 'showPluginDialog'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'closeAllPreviews', 'showPluginDialog'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,9 +80,7 @@ class QDesignerFormWindowManagerInterface(QObject):
   What has no ritual
   ------------------
 
-  3 of the 45 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 45 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -98,9 +96,6 @@ class QDesignerFormWindowManagerInterface(QObject):
   - Qt tells when it has removed the C++ QDesignerFormWindowManagerInterface.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QDesignerFormWindowManagerInterface that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDesignerFormWindowManagerInterface, each a
@@ -205,22 +200,10 @@ class QDesignerFormWindowManagerInterface(QObject):
       'formWindowSettingsChanged',
   )
 
-  #  A C++ QDesignerFormWindowManagerInterface Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ QDesignerFormWindowManagerInterface Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDesignerFormWindowManagerInterface'
-
-  #  The functions Qt calls itself that QDesignerFormWindowManagerInterface
-  #  is the first to declare and that cannot be handed to Python yet, each as
-  #  Qt declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'dragItems': (
-          'void QDesignerFormWindowManagerInterface::dragItems(const '
-          'QList<QDesignerDnDItemInterface *> &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QDesignerFormWindowManagerInterface
   #  is the first to declare. A class of a program built on it can write one
@@ -274,6 +257,15 @@ class QDesignerFormWindowManagerInterface(QObject):
           ('_ZNK35QDesignerFormWindowManagerInterface4coreEv',
            ('address', 'address', 'QtDesigner:QDesignerFormEditorInterface'),
            ()),
+      ),
+      'dragItems': (
+          ('_ZN35QDesignerFormWindowManagerInterface9dragItemsERK5QListIP25'
+           'QDesignerDnDItemInterfaceE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list',
+                'QList|QtDesigner:QDesignerDnDItemInterface'),
+           )),
       ),
       'createPreviewPixmap': (
           ('_ZNK35QDesignerFormWindowManagerInterface19createPreviewPixmapE'
@@ -965,21 +957,32 @@ class QDesignerFormWindowManagerInterface(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QDesignerFormWindowManagerInterface::
-    QDesignerFormWindowManagerInterface(QObject *parent)': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's 'QDesignerFormWindowManagerInterface::
+    QDesignerFormWindowManagerInterface(QObject *parent)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QDesignerFormWindowManagerInterface.__init__' has no cute "
-        "function yet. Qt's "
-        "'QDesignerFormWindowManagerInterface::QDesignerFormWindowManagerInt"
-        "erface(QObject *parent)': the class is abstract, so C++ cannot "
-        "make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  QDesignerFormWindowManagerInterface::
+    #      QDesignerFormWindowManagerInterface(QObject *parent)
+    self._noteCreation(
+        QDesignerFormWindowManagerInterface, lambda: Rituals.call(
+            'ritual_ZN35QDesignerFormWindowManagerInterfaceC1EP7QObject',
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1039,10 +1042,14 @@ class QDesignerFormWindowManagerInterface(QObject):
     """
 
   @overload(QList[QDesignerDnDItemInterface])
+  @abstract
   def dragItems(self, item_list: QList[QDesignerDnDItemInterface]) -> None:
     """
-    Calls Qt's 'void QDesignerFormWindowManagerInterface::dragItems(const
-    QList<QDesignerDnDItemInterface *> &item_list)'.
+    Qt's 'void QDesignerFormWindowManagerInterface::dragItems(const
+    QList<QDesignerDnDItemInterface *> &item_list)', an abstract method: a
+    class built on QDesignerFormWindowManagerInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowmanagerinterface.html#dragItems
@@ -1055,13 +1062,6 @@ class QDesignerFormWindowManagerInterface(QObject):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QDesignerFormWindowManagerInterface::dragItems(const
-    #      QList<QDesignerDnDItemInterface *> &item_list)
-    self.uglySide.call(
-        'ritual_ZN35QDesignerFormWindowManagerInterface9dragItemsERK5QListI'
-        'P25QDesignerDnDItemInterfaceE',
-        self._valueOf(item_list),
-    )
 
   @overload(QDesignerFormWindowInterface)
   @overload(NoneType)

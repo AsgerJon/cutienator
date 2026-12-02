@@ -95,6 +95,7 @@
     "ritual_take_QQuickLabsPlatformSystemTrayIcon": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickLabsPlatformSystemTrayIcon": ["address"],
     "ritual_own_ZN32QQuickLabsPlatformSystemTrayIcon10classBeginEv": [
       "nothing", "address"
     ],

@@ -144,9 +144,9 @@ class QPipeWireCapture(QPlatformSurfaceCapture):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtPipeWire::QPipeWireCapture'
 
-  #  A C++ QtPipeWire::QPipeWireCapture Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QtPipeWire::QPipeWireCapture Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtPipeWire_QPipeWireCapture'
 
   #  Fallback Variables

@@ -10738,6 +10738,71 @@ inline uint QJpUnicodeConv::unicodeToCp932(uint h, uint l) const
     }
     return 0;
 }
+
+//  from ../qt5compat/src/core5/codecs/qjpunicode.cpp, line 720, as _ZN14QJpUnicodeConv12newConverterEi
+inline QJpUnicodeConv *QJpUnicodeConv::newConverter(int rule)
+{
+    QByteArray env = qgetenv("UNICODEMAP_JP");
+    if (rule == Default && !env.isNull()) {
+        for (int i = 0; i < (int)env.length();) {
+            int j = env.indexOf(',', i);
+            QByteArray part;
+            if (j < 0) {
+                part = env.mid(i).trimmed();
+                i = env.length();
+            } else {
+                part = env.mid(i, j - i).trimmed();
+                i = j + 1;
+            }
+            const auto s = part.constData();
+            if (qstricmp(s, "unicode-0.9") == 0) {
+                rule = (rule & 0xff00) | Unicode;
+            } else if (qstricmp(s, "unicode-0201") == 0) {
+                rule = (rule & 0xff00) | Unicode_JISX0201;
+            } else if (qstricmp(s, "unicode-ascii") == 0) {
+                rule = (rule & 0xff00) | Unicode_ASCII;
+            } else if (qstricmp(s, "jisx0221-1995") == 0) {
+                rule = (rule & 0xff00) | JISX0221_JISX0201;
+            } else if ((qstricmp(s, "open-0201") == 0) ||
+                       (qstricmp(s, "open-19970715-0201") == 0)) {
+                rule = (rule & 0xff00) | JISX0221_JISX0201;
+            } else if ((qstricmp(s, "open-ascii") == 0) ||
+                       (qstricmp(s, "open-19970715-ascii") == 0)) {
+                rule = (rule & 0xff00) | JISX0221_ASCII;
+            } else if ((qstricmp(s, "open-ms") == 0) ||
+                       (qstricmp(s, "open-19970715-ms") == 0)) {
+                rule = (rule & 0xff00) | Microsoft_CP932;
+            } else if (qstricmp(s, "cp932") == 0) {
+                rule = (rule & 0xff00) | Microsoft_CP932;
+            } else if (qstricmp(s, "jdk1.1.7") == 0) {
+                rule = (rule & 0xff00) | Sun_JDK117;
+            } else if (qstricmp(s, "nec-vdc") == 0) {
+                rule = rule | NEC_VDC;
+            } else if (qstricmp(s, "ibm-vdc") == 0) {
+                rule = rule | IBM_VDC;
+            } else if (qstricmp(s, "udc") == 0) {
+                rule = rule | UDC;
+            }
+        }
+    }
+
+    switch (rule & 0x00ff) {
+    case Unicode_JISX0201:
+        return new QJpUnicodeConv_Unicode_JISX0201(rule);
+    case Unicode_ASCII:
+        return new QJpUnicodeConv_Unicode_ASCII(rule);
+    case JISX0221_JISX0201:
+        return new QJpUnicodeConv_JISX0221_JISX0201(rule);
+    case JISX0221_ASCII:
+        return new QJpUnicodeConv_JISX0221_ASCII(rule);
+    case Sun_JDK117:
+        return new QJpUnicodeConv_Sun(rule);
+    case Microsoft_CP932:
+        return new QJpUnicodeConv_Microsoft(rule);
+    default:
+        return new QJpUnicodeConv_Unicode_ASCII(rule);
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  A QJpUnicodeConv that Python can take functions over in. Every QJpUnicodeConv

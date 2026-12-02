@@ -121,6 +121,13 @@ inline void QQuickBasePositionerPrivate::setBottomPadding(qreal value, bool rese
         emit q->bottomPaddingChanged();
     }
 }
+
+//  from ../qtdeclarative/src/quick/items/qquickpositioners.cpp, line 30, as _ZN27QQuickBasePositionerPrivate14unwatchChangesEP10QQuickItem
+inline void QQuickBasePositionerPrivate::unwatchChanges(QQuickItem* other)
+{
+    QQuickItemPrivate *otherPrivate = QQuickItemPrivate::get(other);
+    otherPrivate->removeItemChangeListener(this, positionerWatchedChanges);
+}
 //  -----------------------------------------------------------------------
 
 //  A QQuickBasePositionerPrivate that Python can take functions over in. Every QQuickBasePositionerPrivate

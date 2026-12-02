@@ -27,6 +27,7 @@
     ],
     "ritual_own_ZNK15QQmlGuiProvider10pluginNameEv": ["text", "address"],
     "ritual_ZN15QQmlGuiProviderC1Ev": ["address"],
-    "ritual_ZN15QQmlGuiProviderC1ERKS_": ["address", "address"]
+    "ritual_ZN15QQmlGuiProviderC1ERKS_": ["address", "address"],
+    "ritual_own_ZN15QQmlGuiProvider12fontFamiliesEv": ["address", "address"]
   }
 }

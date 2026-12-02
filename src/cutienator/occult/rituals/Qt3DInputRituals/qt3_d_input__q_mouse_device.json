@@ -54,6 +54,7 @@
     "ritual_ZNK9Qt3DInput12QMouseDevice6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DInput_QMouseDevice": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DInput_QMouseDevice": ["address"]
   }
 }

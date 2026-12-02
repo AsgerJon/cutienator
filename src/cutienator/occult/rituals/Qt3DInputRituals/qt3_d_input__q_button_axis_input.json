@@ -62,6 +62,7 @@
     "ritual_take_Qt3DInput_QButtonAxisInput": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DInput_QButtonAxisInput": ["address"],
     "ritual_drop_Qt3DInput_QButtonAxisInput__QList_int": [
       "nothing", "address"
     ]

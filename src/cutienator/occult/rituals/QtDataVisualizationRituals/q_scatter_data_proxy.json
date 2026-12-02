@@ -69,6 +69,7 @@
     ],
     "ritual_ZN17QScatterDataProxy4dptrEv": ["address", "address"],
     "ritual_ZNK17QScatterDataProxy5dptrcEv": ["address", "address"],
-    "ritual_take_QScatterDataProxy": ["bool", "address", "chars", "address"]
+    "ritual_take_QScatterDataProxy": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QScatterDataProxy": ["address"]
   }
 }

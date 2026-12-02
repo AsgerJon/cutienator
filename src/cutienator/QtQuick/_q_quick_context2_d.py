@@ -1026,8 +1026,8 @@ class QQuickContext2D(QQuickCanvasContext):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickContext2D'
 
-  #  A C++ QQuickContext2D Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickContext2D Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickContext2D'
 
@@ -1272,9 +1272,10 @@ class QQuickContext2D(QQuickCanvasContext):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QQuickContext2D::contextNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK15QQuickContext2D12contextNamesEv',
-    )
+    ritual = 'ritual_ZNK15QQuickContext2D12contextNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QQuickContext2D12contextNamesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   def thread(self) -> Optional[QThread]:

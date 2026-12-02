@@ -238,6 +238,50 @@ inline void QSGDefaultSpriteNode::update()
         m_geometryDirty = false;
     }
 }
+
+//  from ../qtdeclarative/src/quick/scenegraph/qsgdefaultspritenode.cpp, line 18, as local:qsgdefaultspritenode.cpp:SpriteVertices
+struct SpriteVertices {
+    SpriteVertex v1;
+    SpriteVertex v2;
+    SpriteVertex v3;
+    SpriteVertex v4;
+};
+
+//  from ../qtdeclarative/src/quick/scenegraph/qsgdefaultspritenode.cpp, line 247, as _ZN20QSGDefaultSpriteNode14updateGeometryEv
+inline void QSGDefaultSpriteNode::updateGeometry()
+{
+    if (!m_material->texture)
+        return;
+
+    SpriteVertices *p = (SpriteVertices *) m_geometry->vertexData();
+
+    QRectF texRect = m_material->texture->normalizedTextureSubRect();
+
+    p->v1.tx = texRect.topLeft().x();
+    p->v1.ty = texRect.topLeft().y();
+
+    p->v2.tx = texRect.topRight().x();
+    p->v2.ty = texRect.topRight().y();
+
+    p->v3.tx = texRect.bottomLeft().x();
+    p->v3.ty = texRect.bottomLeft().y();
+
+    p->v4.tx = texRect.bottomRight().x();
+    p->v4.ty = texRect.bottomRight().y();
+
+    p->v1.x = 0;
+    p->v1.y = 0;
+
+    p->v2.x = m_size.width();
+    p->v2.y = 0;
+
+    p->v3.x = 0;
+    p->v3.y = m_size.height();
+
+    p->v4.x = m_size.width();
+    p->v4.y = m_size.height();
+    markDirty(DirtyGeometry);
+}
 //  -----------------------------------------------------------------------
 
 //  void QSGDefaultSpriteNode::setTexture(QSGTexture *texture)

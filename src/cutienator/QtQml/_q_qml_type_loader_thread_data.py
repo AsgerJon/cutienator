@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,7 +40,10 @@ class QQmlTypeLoaderThreadData(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQmlTypeLoaderThreadData yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlTypeLoaderThreadData that Python can read are attributes, 2 in all:
+  'modulesForWhichPluginsHaveBeenProcessed', 'initializedPlugins'; see the
+  section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -373,6 +377,13 @@ class QQmlTypeLoaderThreadData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTypeLoaderThreadData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  modulesForWhichPluginsHaveBeenProcessed = Field()
+  initializedPlugins = Field()
 
   #  Virtual Variables
 
@@ -380,9 +391,82 @@ class QQmlTypeLoaderThreadData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @modulesForWhichPluginsHaveBeenProcessed.GET
+  def _getModulesForWhichPluginsHaveBeenProcessed(self) -> QSet[str]:
+    """
+    Reads Qt's data member 'QSet<QString>
+    QQmlTypeLoaderThreadData::modulesForWhichPluginsHaveBeenProcessed' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlTypeLoaderThreadData. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSet<QString>
+    #      QQmlTypeLoaderThreadData::modulesForWhichPluginsHaveBeenProcessed
+    address = self.uglySide.call(
+        'ritual_get_24QQmlTypeLoaderThreadData39modulesForWhichPluginsHaveB'
+        'eenProcessed',
+    )
+    return QSet[str]._cuteInside(address, self)
+
+  @initializedPlugins.GET
+  def _getInitializedPlugins(self) -> QSet[str]:
+    """
+    Reads Qt's data member 'QSet<QString>
+    QQmlTypeLoaderThreadData::initializedPlugins' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlTypeLoaderThreadData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QString>
+    #      QQmlTypeLoaderThreadData::initializedPlugins
+    address = self.uglySide.call(
+        'ritual_get_24QQmlTypeLoaderThreadData18initializedPlugins',
+    )
+    return QSet[str]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @modulesForWhichPluginsHaveBeenProcessed.SET
+  def _setModulesForWhichPluginsHaveBeenProcessed(
+      self,
+      value: QSet[str],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<QString>
+    QQmlTypeLoaderThreadData::modulesForWhichPluginsHaveBeenProcessed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[str](value)
+    if not isinstance(value, QSet[str]):
+      raise TypeException(
+          'modulesForWhichPluginsHaveBeenProcessed', value, QSet[str])
+    #  writes the data member QSet<QString>
+    #      QQmlTypeLoaderThreadData::modulesForWhichPluginsHaveBeenProcessed
+    self.uglySide.call(
+        'ritual_set_24QQmlTypeLoaderThreadData39modulesForWhichPluginsHaveB'
+        'eenProcessed',
+        self._valueOf(value),
+    )
+
+  @initializedPlugins.SET
+  def _setInitializedPlugins(self, value: QSet[str]) -> None:
+    """
+    Writes Qt's data member 'QSet<QString>
+    QQmlTypeLoaderThreadData::initializedPlugins'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[str](value)
+    if not isinstance(value, QSet[str]):
+      raise TypeException('initializedPlugins', value, QSet[str])
+    #  writes the data member QSet<QString>
+    #      QQmlTypeLoaderThreadData::initializedPlugins
+    self.uglySide.call(
+        'ritual_set_24QQmlTypeLoaderThreadData18initializedPlugins',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

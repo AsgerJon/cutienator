@@ -99,3 +99,45 @@ void ritual_set_13QPhysicsWorld11BodyContact7normals(
     const QList<QVector3D> *value) {
   self->normals = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QPhysicsWorld::BodyContact>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QPhysicsWorld::BodyContact> *ritual_list_make_QPhysicsWorld__BodyContact() {
+  return new QList<QPhysicsWorld::BodyContact>();
+}
+
+//  void QList<QPhysicsWorld::BodyContact>::append(const
+//      QPhysicsWorld::BodyContact &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QPhysicsWorld__BodyContact(
+    QList<QPhysicsWorld::BodyContact> *self,
+    const QPhysicsWorld::BodyContact *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QPhysicsWorld::BodyContact>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QPhysicsWorld__BodyContact(
+    const QList<QPhysicsWorld::BodyContact> *self) {
+  return self->size();
+}
+
+//  const QPhysicsWorld::BodyContact
+//      &QList<QPhysicsWorld::BodyContact>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QPhysicsWorld::BodyContact *ritual_list_at_QPhysicsWorld__BodyContact(
+    const QList<QPhysicsWorld::BodyContact> *self,
+    long long index) {
+  return new QPhysicsWorld::BodyContact(self->at(index));
+}
+
+//  QList<QPhysicsWorld::BodyContact>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QPhysicsWorld__BodyContact(
+    QList<QPhysicsWorld::BodyContact> *self) {
+  delete self;
+}

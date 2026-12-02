@@ -85,6 +85,7 @@
     "ritual_ZN11QQuickShape6d_funcEv": ["address", "address"],
     "ritual_ZNK11QQuickShape6d_funcEv": ["address", "address"],
     "ritual_take_QQuickShape": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickShape": ["address"],
     "ritual_own_ZNK11QQuickShape12boundingRectEv": ["address", "address"],
     "ritual_own_ZNK11QQuickShape8containsERK7QPointF": [
       "bool", "address", "address"

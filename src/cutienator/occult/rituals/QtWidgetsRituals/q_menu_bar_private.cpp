@@ -1350,6 +1350,27 @@ inline void QMenuBarPrivate::copyActionToPlatformMenu(const QAction *action, QPl
     menu->setVisible(action->isVisible());
     menu->setEnabled(action->isEnabled());
 }
+
+//  from src/widgets/widgets/qmenubar.cpp, line 675, as _ZN15QMenuBarPrivate4initEv
+inline void QMenuBarPrivate::init()
+{
+    Q_Q(QMenuBar);
+    q->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::Minimum);
+    q->setAttribute(Qt::WA_CustomWhatsThis);
+
+    if (!QCoreApplication::testAttribute(Qt::AA_DontUseNativeMenuBar))
+        platformMenuBar = QGuiApplicationPrivate::platformTheme()->createPlatformMenuBar();
+
+    if (platformMenuBar)
+        q->hide();
+    q->setBackgroundRole(QPalette::Button);
+    handleReparent();
+    q->setMouseTracking(q->style()->styleHint(QStyle::SH_MenuBar_MouseTracking, nullptr, q));
+
+    extension = new QMenuBarExtension(q);
+    extension->setFocusPolicy(Qt::NoFocus);
+    extension->hide();
+}
 //  -----------------------------------------------------------------------
 
 //  A QMenuBarPrivate that Python can take functions over in. Every QMenuBarPrivate

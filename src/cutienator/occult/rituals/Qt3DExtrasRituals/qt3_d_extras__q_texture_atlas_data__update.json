@@ -17,6 +17,19 @@
     ],
     "ritual_set_10Qt3DExtras17QTextureAtlasData6Update5image": [
       "nothing", "address", "address"
+    ],
+    "ritual_list_make_Qt3DExtras__QTextureAtlasData__Update": ["address"],
+    "ritual_list_add_Qt3DExtras__QTextureAtlasData__Update": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DExtras__QTextureAtlasData__Update": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DExtras__QTextureAtlasData__Update": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DExtras__QTextureAtlasData__Update": [
+      "nothing", "address"
     ]
   }
 }

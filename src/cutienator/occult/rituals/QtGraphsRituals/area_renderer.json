@@ -44,6 +44,7 @@
       "address"
     ],
     "ritual_take_AreaRenderer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_AreaRenderer": ["address"],
     "ritual_drop_AreaRenderer__AreaRenderer_PaintSnapshot": [
       "nothing", "address"
     ],

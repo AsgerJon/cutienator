@@ -56,6 +56,7 @@
     "ritual_take_PolarChartAxisRadial": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_PolarChartAxisRadial": ["address"],
     "ritual_own_ZNK20PolarChartAxisRadial8sizeHintEN2Qt8SizeHintERK6QSizeF": [
       "address", "address", "int", "address"
     ],
@@ -88,6 +89,9 @@
     ],
     "ritual_own_ZN20PolarChartAxisRadial31handleMinorGridLineColorChangedERK6QColor": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN20PolarChartAxisRadialC1EP13QAbstractAxisP13QGraphicsItemb": [
+      "address", "address", "address", "bool"
     ]
   }
 }

@@ -167,6 +167,7 @@
     "ritual_take_ProceduralSkyTextureData": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_ProceduralSkyTextureData": ["address"],
     "ritual_get_24ProceduralSkyTextureData13m_skyTopColor": [
       "address", "address"
     ],

@@ -52,11 +52,11 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBspTree that has a ritual and that Python can call
-  so far, 8 names in all: 'create', 'destroy', 'climbTree', 'leafCount',
-  'insertLeaf', 'removeLeaf', 'parentIndex', 'firstChildIndex'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QBspTree that Python can read are attributes, 3 in all: 'depth', 'visited',
-  'nodes'; see the section 'NAMESPACE'.
+  so far, 10 names in all: 'create', 'destroy', 'climbTree', 'leafCount',
+  'insertLeaf', 'removeLeaf', 'parentIndex', 'firstChildIndex', 'insert',
+  'remove'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QBspTree that Python can read are attributes, 3 in all:
+  'depth', 'visited', 'nodes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,12 +68,6 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QBspTree::init(const QRect &area, int depth, NodeType type,
     int index)': names the enum 'QBspTree::Node::Type', whose class cannot be
     named here.
-  - Qt's 'void QBspTree::insert(QList<int> &leaf, const QRect &area, uint
-    visited, QBspTreeData data)': names 'QList<int>', which has no cute class
-    yet.
-  - Qt's 'void QBspTree::remove(QList<int> &leaf, const QRect &area, uint
-    visited, QBspTreeData data)': names 'QList<int>', which has no cute class
-    yet.
   - Qt's 'QBspTree::~QBspTree()': the destructor: Python removes its C++
     QBspTree by it, and has no other use for it.
 
@@ -88,9 +82,9 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QBspTree back gives a copy the ritual made for
     Python, in a new cute QBspTree.
-  - Each name of Qt's QBspTree that has no cute function yet, 'init',
-    'insert', 'leaf', 'remove', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QBspTree that has no cute function yet, 'init', 'leaf',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The classes Qt writes inside QBspTree, each a class in here as in C++.
@@ -499,6 +493,98 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  @overload(QList[int], QRect, int, Data)
+  def insert(
+      leaf: QList[int],
+      area: QRect,
+      visited: int,
+      data: Data,
+  ) -> QList[int]:
+    """
+    Calls Qt's 'void QBspTree::insert(QList<int> &leaf, const QRect &area,
+    uint visited, QBspTreeData data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbsptree.html#insert
+
+    Parameters
+    ----------
+
+    leaf : QList[int]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    area : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    visited : int
+      Passed on as it is.
+
+    data : Data
+      Passed on as a value: Qt reads the C++ QBspTree::Data, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QList[int]
+      What Qt left in 'leaf', in that order.
+    """
+    #  void QBspTree::insert(QList<int> &leaf, const QRect &area, uint
+    #      visited, QBspTreeData data)
+    Rituals.call(
+        'ritual_ZN8QBspTree6insertER5QListIiERK5QRectjNS_4DataE',
+        CuteMixin._valueOf(leaf), CuteMixin._valueOf(area), visited,
+        CuteMixin._valueOf(data),
+    )
+    return leaf
+
+  @staticmethod
+  @overload(QList[int], QRect, int, Data)
+  def remove(
+      leaf: QList[int],
+      area: QRect,
+      visited: int,
+      data: Data,
+  ) -> QList[int]:
+    """
+    Calls Qt's 'void QBspTree::remove(QList<int> &leaf, const QRect &area,
+    uint visited, QBspTreeData data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbsptree.html#remove
+
+    Parameters
+    ----------
+
+    leaf : QList[int]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    area : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    visited : int
+      Passed on as it is.
+
+    data : Data
+      Passed on as a value: Qt reads the C++ QBspTree::Data, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QList[int]
+      What Qt left in 'leaf', in that order.
+    """
+    #  void QBspTree::remove(QList<int> &leaf, const QRect &area, uint
+    #      visited, QBspTreeData data)
+    Rituals.call(
+        'ritual_ZN8QBspTree6removeER5QListIiERK5QRectjNS_4DataE',
+        CuteMixin._valueOf(leaf), CuteMixin._valueOf(area), visited,
+        CuteMixin._valueOf(data),
+    )
+    return leaf
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -881,19 +967,6 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
         "cannot be named here.")
 
   @staticmethod
-  def insert(*__, **_) -> Never:
-    """
-    Qt's 'void QBspTree::insert(QList<int> &leaf, const QRect &area, uint
-    visited, QBspTreeData data)': names 'QList<int>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QBspTree.insert' has no cute function yet. Qt's 'void "
-        "QBspTree::insert(QList<int> &leaf, const QRect &area, uint "
-        "visited, QBspTreeData data)': names 'QList<int>', which has no "
-        "cute class yet.")
-
-  @staticmethod
   def leaf(*__, **_) -> Never:
     """
     Qt's 'QList<int> &QBspTree::leaf(int i)': gives 'QList<int>', which has
@@ -903,16 +976,3 @@ class QBspTree(CuteMixin, metaclass=MetaCute):
         "'QBspTree.leaf' has no cute function yet. Qt's 'QList<int> "
         "&QBspTree::leaf(int i)': gives 'QList<int>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def remove(*__, **_) -> Never:
-    """
-    Qt's 'void QBspTree::remove(QList<int> &leaf, const QRect &area, uint
-    visited, QBspTreeData data)': names 'QList<int>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QBspTree.remove' has no cute function yet. Qt's 'void "
-        "QBspTree::remove(QList<int> &leaf, const QRect &area, uint "
-        "visited, QBspTreeData data)': names 'QList<int>', which has no "
-        "cute class yet.")

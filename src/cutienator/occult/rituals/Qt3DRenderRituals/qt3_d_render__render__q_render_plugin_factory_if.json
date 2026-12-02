@@ -28,6 +28,10 @@
     ],
     "ritual_take_Qt3DRender_Render_QRenderPluginFactoryIf": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_Qt3DRender_Render_QRenderPluginFactoryIf": ["address"],
+    "ritual_own_ZN10Qt3DRender6Render22QRenderPluginFactoryIf6createERK7QStringRK5QListIS2_E": [
+      "address", "address", "text", "address"
     ]
   }
 }

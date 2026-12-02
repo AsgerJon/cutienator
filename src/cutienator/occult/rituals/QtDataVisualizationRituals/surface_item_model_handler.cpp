@@ -676,145 +676,171 @@ struct OwnSurfaceItemModelHandler : SurfaceItemModelHandler {
 //  A SurfaceItemModelHandler that Python can take functions over in. Every SurfaceItemModelHandler
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef void (*CuteSurfaceItemModelHandlerCall0)(const void *, int *);
-typedef void (*CuteSurfaceItemModelHandlerCall1)(const void *, QAbstractItemModel *, int *);
-typedef void * (*CuteSurfaceItemModelHandlerCall2)(const void *, int *);
-typedef void (*CuteSurfaceItemModelHandlerCall3)(const void *, const QModelIndex *, int, int, int *);
-typedef void (*CuteSurfaceItemModelHandlerCall4)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
-typedef void (*CuteSurfaceItemModelHandlerCall5)(const void *, const QModelIndex *, int, int, int *);
-typedef void (*CuteSurfaceItemModelHandlerCall6)(const void *, int *);
-typedef void (*CuteSurfaceItemModelHandlerCall7)(const void *, const QModelIndex *, int, int, int *);
-typedef void (*CuteSurfaceItemModelHandlerCall8)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall0)(const void *, const QModelIndex *, const QModelIndex *, const QList<int> *, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall1)(const void *, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall2)(const void *, QAbstractItemModel *, int *);
+typedef void * (*CuteSurfaceItemModelHandlerCall3)(const void *, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall4)(const void *, const QModelIndex *, int, int, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall5)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall6)(const void *, const QModelIndex *, int, int, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall7)(const void *, const QList<QPersistentModelIndex> *, int, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall8)(const void *, int *);
 typedef void (*CuteSurfaceItemModelHandlerCall9)(const void *, const QModelIndex *, int, int, int *);
-typedef void (*CuteSurfaceItemModelHandlerCall10)(const void *, int *);
-typedef void (*CuteSurfaceItemModelHandlerCall11)(const void *, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall10)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall11)(const void *, const QModelIndex *, int, int, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall12)(const void *, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall13)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteSurfaceItemModelHandlerCall12)(const void *, QEvent *, int *);
+typedef bool (*CuteSurfaceItemModelHandlerCall14)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteSurfaceItemModelHandlerCall13)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteSurfaceItemModelHandlerCall15)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteSurfaceItemModelHandlerCall14)(const void *, QTimerEvent *, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall16)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteSurfaceItemModelHandlerCall15)(const void *, QChildEvent *, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall17)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteSurfaceItemModelHandlerCall16)(const void *, QEvent *, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall18)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteSurfaceItemModelHandlerCall17)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall19)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteSurfaceItemModelHandlerCall18)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteSurfaceItemModelHandlerCall20)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteSurfaceItemModelHandler : public SurfaceItemModelHandler {
 public:
   using SurfaceItemModelHandler::SurfaceItemModelHandler;
-  void *taken[19] = {};
+  void *taken[21] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler12resolveModelEv")) {
+    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler17handleDataChangedERK11QModelIndexS2_RK5QListIiE")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler12setItemModelEP18QAbstractItemModel")) {
+    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler12resolveModelEv")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK24AbstractItemModelHandler9itemModelEv")) {
+    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler12setItemModelEP18QAbstractItemModel")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler21handleColumnsInsertedERK11QModelIndexii")) {
+    if (!std::strcmp(key, "_ZNK24AbstractItemModelHandler9itemModelEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler18handleColumnsMovedERK11QModelIndexiiS2_i")) {
+    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler21handleColumnsInsertedERK11QModelIndexii")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler20handleColumnsRemovedERK11QModelIndexii")) {
+    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler18handleColumnsMovedERK11QModelIndexiiS2_i")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler16handleModelResetEv")) {
+    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler20handleColumnsRemovedERK11QModelIndexii")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler18handleRowsInsertedERK11QModelIndexii")) {
+    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler19handleLayoutChangedERK5QListI21QPersistentModelIndexEN18QAbstractItemModel16LayoutChangeHintE")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler15handleRowsMovedERK11QModelIndexiiS2_i")) {
+    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler16handleModelResetEv")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler17handleRowsRemovedERK11QModelIndexii")) {
+    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler18handleRowsInsertedERK11QModelIndexii")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler20handleMappingChangedEv")) {
+    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler15handleRowsMovedERK11QModelIndexiiS2_i")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler20handlePendingResolveEv")) {
+    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler17handleRowsRemovedERK11QModelIndexii")) {
       taken[11] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler20handleMappingChangedEv")) {
+      taken[12] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN24AbstractItemModelHandler20handlePendingResolveEv")) {
+      taken[13] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[12] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[13] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[18] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[19] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[20] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
     return false;
   }
 
+  //  void SurfaceItemModelHandler::handleDataChanged(const QModelIndex
+  //      &topLeft, const QModelIndex &bottomRight, const QList<int>
+  //      &roles)
+  void handleDataChanged(
+      const QModelIndex &topLeft,
+      const QModelIndex &bottomRight,
+      const QList<int> &roles) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall0 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall0>(taken[0]);
+      cuteCall(this, &topLeft, &bottomRight, &roles, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    SurfaceItemModelHandler::handleDataChanged(topLeft, bottomRight, roles);
+  }
+
   //  void SurfaceItemModelHandler::resolveModel()
   void resolveModel() override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall0 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall1 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     SurfaceItemModelHandler::resolveModel();
   }
@@ -822,22 +848,22 @@ public:
   //  void AbstractItemModelHandler::setItemModel(QAbstractItemModel
   //      *itemModel)
   void setItemModel(QAbstractItemModel *itemModel) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall1 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall1>(taken[1]);
-      call(this, itemModel, &handled);
-      if (handled) return;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall2 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall2>(taken[2]);
+      cuteCall(this, itemModel, &cuteHandled);
+      if (cuteHandled) return;
     }
     AbstractItemModelHandler::setItemModel(itemModel);
   }
 
   //  QAbstractItemModel *AbstractItemModelHandler::itemModel() const
   QAbstractItemModel *itemModel() const override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall2 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall2>(taken[2]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QAbstractItemModel *>(given);
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall3 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstractItemModel *>(cuteGiven);
     }
     return AbstractItemModelHandler::itemModel();
   }
@@ -848,11 +874,11 @@ public:
       const QModelIndex &parent,
       int start,
       int end) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall3 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall3>(taken[3]);
-      call(this, &parent, start, end, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall4 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall4>(taken[4]);
+      cuteCall(this, &parent, start, end, &cuteHandled);
+      if (cuteHandled) return;
     }
     AbstractItemModelHandler::handleColumnsInserted(parent, start, end);
   }
@@ -866,11 +892,11 @@ public:
       int sourceEnd,
       const QModelIndex &destinationParent,
       int destinationColumn) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall4 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall4>(taken[4]);
-      call(this, &sourceParent, sourceStart, sourceEnd, &destinationParent, destinationColumn, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall5 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall5>(taken[5]);
+      cuteCall(this, &sourceParent, sourceStart, sourceEnd, &destinationParent, destinationColumn, &cuteHandled);
+      if (cuteHandled) return;
     }
     AbstractItemModelHandler::handleColumnsMoved(sourceParent, sourceStart, sourceEnd, destinationParent, destinationColumn);
   }
@@ -881,22 +907,37 @@ public:
       const QModelIndex &parent,
       int start,
       int end) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall5 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall5>(taken[5]);
-      call(this, &parent, start, end, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall6 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall6>(taken[6]);
+      cuteCall(this, &parent, start, end, &cuteHandled);
+      if (cuteHandled) return;
     }
     AbstractItemModelHandler::handleColumnsRemoved(parent, start, end);
   }
 
+  //  void AbstractItemModelHandler::handleLayoutChanged(const
+  //      QList<QPersistentModelIndex> &parents,
+  //      QAbstractItemModel::LayoutChangeHint hint)
+  void handleLayoutChanged(
+      const QList<QPersistentModelIndex> &parents,
+      QAbstractItemModel::LayoutChangeHint hint) override {
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall7 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall7>(taken[7]);
+      cuteCall(this, &parents, static_cast<int>(hint), &cuteHandled);
+      if (cuteHandled) return;
+    }
+    AbstractItemModelHandler::handleLayoutChanged(parents, hint);
+  }
+
   //  void AbstractItemModelHandler::handleModelReset()
   void handleModelReset() override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall6 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall6>(taken[6]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall8 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall8>(taken[8]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     AbstractItemModelHandler::handleModelReset();
   }
@@ -907,11 +948,11 @@ public:
       const QModelIndex &parent,
       int start,
       int end) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall7 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall7>(taken[7]);
-      call(this, &parent, start, end, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall9 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall9>(taken[9]);
+      cuteCall(this, &parent, start, end, &cuteHandled);
+      if (cuteHandled) return;
     }
     AbstractItemModelHandler::handleRowsInserted(parent, start, end);
   }
@@ -925,11 +966,11 @@ public:
       int sourceEnd,
       const QModelIndex &destinationParent,
       int destinationRow) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall8 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall8>(taken[8]);
-      call(this, &sourceParent, sourceStart, sourceEnd, &destinationParent, destinationRow, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall10 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall10>(taken[10]);
+      cuteCall(this, &sourceParent, sourceStart, sourceEnd, &destinationParent, destinationRow, &cuteHandled);
+      if (cuteHandled) return;
     }
     AbstractItemModelHandler::handleRowsMoved(sourceParent, sourceStart, sourceEnd, destinationParent, destinationRow);
   }
@@ -940,33 +981,33 @@ public:
       const QModelIndex &parent,
       int start,
       int end) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall9 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall9>(taken[9]);
-      call(this, &parent, start, end, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall11 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall11>(taken[11]);
+      cuteCall(this, &parent, start, end, &cuteHandled);
+      if (cuteHandled) return;
     }
     AbstractItemModelHandler::handleRowsRemoved(parent, start, end);
   }
 
   //  void AbstractItemModelHandler::handleMappingChanged()
   void handleMappingChanged() override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall10 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall10>(taken[10]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall12 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall12>(taken[12]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     AbstractItemModelHandler::handleMappingChanged();
   }
 
   //  void AbstractItemModelHandler::handlePendingResolve()
   void handlePendingResolve() override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall11 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall11>(taken[11]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall13 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall13>(taken[13]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     AbstractItemModelHandler::handlePendingResolve();
   }
@@ -974,11 +1015,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall12 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall12>(taken[12]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall14 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -987,11 +1028,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall13 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall13>(taken[13]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall15 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -1000,11 +1041,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall14 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall14>(taken[14]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall16 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall16>(taken[16]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -1013,11 +1054,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall15 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall15>(taken[15]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall17 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall17>(taken[17]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -1026,11 +1067,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall16 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall16>(taken[16]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall18 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall18>(taken[18]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1039,11 +1080,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall17 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall17>(taken[17]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall19 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall19>(taken[19]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1052,15 +1093,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteSurfaceItemModelHandlerCall18 call = reinterpret_cast<CuteSurfaceItemModelHandlerCall18>(taken[18]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteSurfaceItemModelHandlerCall20 cuteCall = reinterpret_cast<CuteSurfaceItemModelHandlerCall20>(taken[20]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : SurfaceItemModelHandler::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return SurfaceItemModelHandler::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *SurfaceItemModelHandler::metaObject() const
@@ -1139,6 +1223,13 @@ bool ritual_take_SurfaceItemModelHandler(
     const char *key,
     void *call) {
   return static_cast<CuteSurfaceItemModelHandler *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for SurfaceItemModelHandler, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_SurfaceItemModelHandler() {
+  return &SurfaceItemModelHandler::staticMetaObject;
 }
 
 //  void SurfaceItemModelHandler::resolveModel()
@@ -1372,4 +1463,22 @@ void ritual_set_23SurfaceItemModelHandler17m_haveZPosPattern(
     SurfaceItemModelHandler *self,
     bool value) {
   self->m_haveZPosPattern = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void SurfaceItemModelHandler::handleDataChanged(const QModelIndex
+//      &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN23SurfaceItemModelHandler17handleDataChangedERK11QModelIndexS2_RK5QListIiE(
+    SurfaceItemModelHandler *self,
+    const QModelIndex *topLeft,
+    const QModelIndex *bottomRight,
+    const QList<int> *roles) {
+  self->SurfaceItemModelHandler::handleDataChanged(
+      *topLeft,
+      *bottomRight,
+      *roles);
 }

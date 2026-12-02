@@ -18,6 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from . import QQsbCollection
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -41,15 +42,9 @@ class QQsbInMemoryCollection(QQsbCollection):
   -----------
 
   Every function of Qt's QQsbInMemoryCollection that has a ritual and that
-  Python can call so far, 5 names in all: 'addEntry', 'extractEntry',
-  'clear', 'load', 'save'. It can be made from Python, in 1 way; see
-  '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'EntryMap QQsbInMemoryCollection::availableEntries() const': gives a
-    type Python has no way to take yet.
+  Python can call so far, 6 names in all: 'availableEntries', 'addEntry',
+  'extractEntry', 'clear', 'load', 'save'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has no ritual
   ------------------
@@ -92,6 +87,26 @@ class QQsbInMemoryCollection(QQsbCollection):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def availableEntries(self) -> QSet[QQsbCollection.Entry]:
+    """
+    Calls Qt's 'EntryMap QQsbInMemoryCollection::availableEntries() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqsbinmemorycollection.html#availableEntries
+
+    Returns
+    -------
+
+    QSet[QQsbCollection.Entry]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  EntryMap QQsbInMemoryCollection::availableEntries() const
+    ritual = 'ritual_ZNK22QQsbInMemoryCollection16availableEntriesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK22QQsbInMemoryCollection16availableEntriesEv'
+    address = self.uglySide.call(ritual)
+    return QSet[QQsbCollection.Entry]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

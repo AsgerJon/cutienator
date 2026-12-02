@@ -38,6 +38,7 @@
       "nothing", "address"
     ],
     "ritual_take_QQuick3DXrManager": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DXrManager": ["address"],
     "ritual_get_17QQuick3DXrManager13m_quickWindow": ["address", "address"],
     "ritual_set_17QQuick3DXrManager13m_quickWindow": [
       "nothing", "address", "address"

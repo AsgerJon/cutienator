@@ -194,8 +194,8 @@ class QQmlObjectModel(QQmlInstanceModel):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QObject',)
 
-  #  A C++ QQmlObjectModel Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QQmlObjectModel Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlObjectModel'
 
@@ -336,10 +336,13 @@ class QQmlObjectModel(QQmlInstanceModel):
       an element does not fit.
     """
     #  void QQmlObjectModel::setWatchedRoles(const QList<QByteArray> &a0)
-    self.uglySide.call(
-        'ritual_ZN15QQmlObjectModel15setWatchedRolesERK5QListI10QByteArrayE',
-        self._valueOf(roles),
-    )
+    ritual = (
+        'ritual_ZN15QQmlObjectModel15setWatchedRolesERK5QListI10QByteArrayE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QQmlObjectModel15setWatchedRolesERK5QListI10QByte'
+          'ArrayE')
+    self.uglySide.call(ritual, self._valueOf(roles))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

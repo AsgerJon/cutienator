@@ -76,8 +76,8 @@ class QInputDeviceIntegration(QObject):
   ------------------
 
   5 of the 20 functions Qt declares: 2 not a gap; 2 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open; 1 a template.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open; 1 a template.
 
   What to expect
   --------------
@@ -165,14 +165,6 @@ class QInputDeviceIntegration(QObject):
           'std::vector<Qt3DCore::QAspectJobPtr> '
           'Qt3DInput::QInputDeviceIntegration::jobsToExecute(qint64)',
       ),
-      'physicalDevices': (
-          'QList<Qt3DCore::QNodeId> '
-          'Qt3DInput::QInputDeviceIntegration::physicalDevices() const',
-      ),
-      'deviceNames': (
-          'QStringList Qt3DInput::QInputDeviceIntegration::deviceNames() '
-          'const',
-      ),
   }
 
   #  The functions Qt calls itself that Qt3DInput::QInputDeviceIntegration is
@@ -189,6 +181,11 @@ class QInputDeviceIntegration(QObject):
                ('address', 'text', ''),
            )),
       ),
+      'physicalDevices': (
+          ('_ZNK9Qt3DInput23QInputDeviceIntegration15physicalDevicesEv',
+           ('address', 'list', 'QList|Qt3DCore:Qt3DCore.QNodeId'),
+           ()),
+      ),
       'physicalDevice': (
           ('_ZNK9Qt3DInput23QInputDeviceIntegration14physicalDeviceEN8Qt3DC'
            'ore7QNodeIdE',
@@ -197,6 +194,11 @@ class QInputDeviceIntegration(QObject):
            (
                ('address', 'value', 'Qt3DCore:Qt3DCore.QNodeId'),
            )),
+      ),
+      'deviceNames': (
+          ('_ZNK9Qt3DInput23QInputDeviceIntegration11deviceNamesEv',
+           ('address', 'list', 'QList|text'),
+           ()),
       ),
       'onInitialize': (
           ('_ZN9Qt3DInput23QInputDeviceIntegration12onInitializeEv',
@@ -240,10 +242,14 @@ class QInputDeviceIntegration(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def physicalDevices(self) -> QList[Qt3DCore.QNodeId]:
     """
-    Calls Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DInput::QInputDeviceIntegration::physicalDevices() const'.
+    Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::QInputDeviceIntegration::physicalDevices() const', an abstract
+    method: a class built on QInputDeviceIntegration writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dinput-qinputdeviceintegration.html
@@ -254,12 +260,6 @@ class QInputDeviceIntegration(QObject):
     QList[Qt3DCore.QNodeId]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<Qt3DCore::QNodeId>
-    #      Qt3DInput::QInputDeviceIntegration::physicalDevices() const
-    address = self.uglySide.call(
-        'ritual_ZNK9Qt3DInput23QInputDeviceIntegration15physicalDevicesEv',
-    )
-    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   @abstract
@@ -292,10 +292,13 @@ class QInputDeviceIntegration(QObject):
       no object.
     """
 
+  @abstract
   def deviceNames(self) -> QStringList:
     """
-    Calls Qt's 'QStringList Qt3DInput::QInputDeviceIntegration::deviceNames()
-    const'.
+    Qt's 'QStringList Qt3DInput::QInputDeviceIntegration::deviceNames()
+    const', an abstract method: a class built on QInputDeviceIntegration
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dinput-qinputdeviceintegration.html#deviceNames
@@ -306,11 +309,6 @@ class QInputDeviceIntegration(QObject):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList Qt3DInput::QInputDeviceIntegration::deviceNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK9Qt3DInput23QInputDeviceIntegration11deviceNamesEv',
-    )
-    return QStringList._cuteOwning(address)
 
   def inputAspect(self) -> Optional[Qt3DInput.QInputAspect]:
     """
@@ -354,24 +352,24 @@ class QInputDeviceIntegration(QObject):
     """
     - Qt's
       'Qt3DInput::QInputDeviceIntegration::QInputDeviceIntegration(QObject
-      *parent)': the class is abstract, so C++ cannot make one, and the C++
-      class of ours does not fill in every function it leaves open.
+      *parent)': the class is abstract, so C++ cannot make one, and the
+      Cute++ class does not fill in every function it leaves open.
     - Qt's 'Qt3DInput::QInputDeviceIntegration::QInputDeviceIntegration(
       QInputDeviceIntegrationPrivate &dd, QObject *parent)': the class is
-      abstract, so C++ cannot make one, and the C++ class of ours does not
-      fill in every function it leaves open.
+      abstract, so C++ cannot make one, and the Cute++ class does not fill in
+      every function it leaves open.
     """
     raise NotImplementedError(
         "'Qt3DInput.QInputDeviceIntegration.__init__' has no cute function "
         "yet. Qt's "
         "'Qt3DInput::QInputDeviceIntegration::QInputDeviceIntegration(QObjec"
         "t *parent)': the class is abstract, so C++ cannot make one, and "
-        "the C++ class of ours does not fill in every function it leaves "
-        "open. Qt's "
+        "the Cute++ class does not fill in every function it leaves open. "
+        "Qt's "
         "'Qt3DInput::QInputDeviceIntegration::QInputDeviceIntegration(QInput"
         "DeviceIntegrationPrivate &dd, QObject *parent)': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+        "abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

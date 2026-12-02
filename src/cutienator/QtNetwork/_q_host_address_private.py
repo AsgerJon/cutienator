@@ -20,18 +20,18 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QSharedData
+from . import AddressClassification
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
-  from . import QIPv6Address
+  from . import QHostAddress, QIPv6Address
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QHostAddress = WAIT['QHostAddress']
   QIPv6Address = WAIT['QIPv6Address']
 
 
@@ -51,19 +51,14 @@ class QHostAddressPrivate(QSharedData):
   -----------
 
   Every function of Qt's QHostAddressPrivate that has a ritual and that
-  Python can call so far, 3 names in all: 'setAddress', 'parse', 'clear'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QHostAddressPrivate that Python can read are attributes, 3 in all:
-  'scopeId', 'a', 'protocol'; see the section 'NAMESPACE'.
+  Python can call so far, 4 names in all: 'setAddress', 'parse', 'clear',
+  'classify'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QHostAddressPrivate that Python can read are attributes, 3
+  in all: 'scopeId', 'a', 'protocol'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'AddressClassification QHostAddressPrivate::classify() const': gives
-    the enum 'AddressClassification', whose class cannot be named here.
-  - Qt's 'AddressClassification QHostAddressPrivate::classify(const
-    QHostAddress &address)': gives the enum 'AddressClassification', whose
-    class cannot be named here.
   - Qt's 'QHostAddressPrivate::~QHostAddressPrivate()': the destructor:
     Python removes its C++ QHostAddressPrivate by it, and has no other use
     for it.
@@ -80,9 +75,6 @@ class QHostAddressPrivate(QSharedData):
     is as in C++.
   - A function giving a QHostAddressPrivate back gives a copy the ritual made
     for Python, in a new cute QHostAddressPrivate.
-  - Each name of Qt's QHostAddressPrivate that has no cute function yet,
-    'classify', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,6 +137,57 @@ class QHostAddressPrivate(QSharedData):
     """
     #  reads the data member qint8 QHostAddressPrivate::protocol
     return self.uglySide.call('ritual_get_19QHostAddressPrivate8protocol')
+
+  @overload()
+  def classify(self) -> AddressClassification:
+    """
+    Calls Qt's 'AddressClassification QHostAddressPrivate::classify() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostaddressprivate.html#classify
+
+    Returns
+    -------
+
+    AddressClassification
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'AddressClassification(number)' gives.
+    """
+    #  AddressClassification QHostAddressPrivate::classify() const
+    return AddressClassification(self.uglySide.call(
+        'ritual_ZNK19QHostAddressPrivate8classifyEv',
+    ))
+
+  @staticmethod
+  @overload(QHostAddress)
+  def classify(address: QHostAddress) -> AddressClassification:
+    """
+    Calls Qt's 'AddressClassification QHostAddressPrivate::classify(const
+    QHostAddress &address)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhostaddressprivate.html#classify
+
+    Parameters
+    ----------
+
+    address : QHostAddress
+      Passed on as a value: Qt reads the C++ QHostAddress, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    AddressClassification
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'AddressClassification(number)' gives.
+    """
+    #  AddressClassification QHostAddressPrivate::classify(const QHostAddress
+    #      &address)
+    return AddressClassification(Rituals.call(
+        'ritual_ZN19QHostAddressPrivate8classifyERK12QHostAddress',
+        CuteMixin._valueOf(address),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,22 +397,3 @@ class QHostAddressPrivate(QSharedData):
     """
     #  void QHostAddressPrivate::clear()
     self.uglySide.call('ritual_ZN19QHostAddressPrivate5clearEv')
-
-  @staticmethod
-  def classify(*__, **_) -> Never:
-    """
-    - Qt's 'AddressClassification QHostAddressPrivate::classify() const':
-      gives the enum 'AddressClassification', whose class cannot be named
-      here.
-    - Qt's 'AddressClassification QHostAddressPrivate::classify(const
-      QHostAddress &address)': gives the enum 'AddressClassification', whose
-      class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QHostAddressPrivate.classify' has no cute function yet. Qt's "
-        "'AddressClassification QHostAddressPrivate::classify() const': "
-        "gives the enum 'AddressClassification', whose class cannot be "
-        "named here. Qt's 'AddressClassification "
-        "QHostAddressPrivate::classify(const QHostAddress &address)': gives "
-        "the enum 'AddressClassification', whose class cannot be named here."
-    )

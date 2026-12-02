@@ -206,6 +206,129 @@ inline void ByteStream::prepareBuffer()
     }
 }  // namespace QPdf
 #endif  // !defined(QT_NO_PDF)
+
+//  from src/gui/painting/qpdf.cpp, line 106, as _Z17qt_real_to_stringdPc
+#if !defined(QT_NO_PDF)
+inline const char *qt_real_to_string(qreal val, char *buf) {
+    const char *ret = buf;
+
+    if (!qIsFinite(val) || std::abs(val) > std::numeric_limits<quint32>::max()) {
+        *(buf++) = '0';
+        *(buf++) = ' ';
+        *buf = 0;
+        return ret;
+    }
+
+    if (val < 0) {
+        *(buf++) = '-';
+        val = -val;
+    }
+    qreal frac = std::modf(val, &val);
+    quint32 ival(val);
+
+    int ifrac = (int)(frac * 1000000000);
+    if (ifrac == 1000000000) {
+        ++ival;
+        ifrac = 0;
+    }
+    char output[256];
+    int i = 0;
+    while (ival) {
+        output[i] = '0' + (ival % 10);
+        ++i;
+        ival /= 10;
+    }
+    int fact = 100000000;
+    if (i == 0) {
+        *(buf++) = '0';
+    } else {
+        while (i) {
+            *(buf++) = output[--i];
+            fact /= 10;
+            ifrac /= 10;
+        }
+    }
+
+    if (ifrac) {
+        *(buf++) =  '.';
+        while (fact) {
+            *(buf++) = '0' + ((ifrac/fact) % 10);
+            fact /= 10;
+        }
+    }
+    *(buf++) = ' ';
+    *buf = 0;
+    return ret;
+}
+#endif  // !defined(QT_NO_PDF)
+
+//  from src/gui/painting/qpdf.cpp, line 158, as _Z16qt_int_to_stringiPc
+#if !defined(QT_NO_PDF)
+inline const char *qt_int_to_string(int val, char *buf) {
+    const char *ret = buf;
+    if (val < 0) {
+        *(buf++) = '-';
+        val = -val;
+    }
+    char output[256];
+    int i = 0;
+    while (val) {
+        output[i] = '0' + (val % 10);
+        ++i;
+        val /= 10;
+    }
+    if (i == 0) {
+        *(buf++) = '0';
+    } else {
+        while (i)
+            *(buf++) = output[--i];
+    }
+    *(buf++) = ' ';
+    *buf = 0;
+    return ret;
+}
+#endif  // !defined(QT_NO_PDF)
+
+//  from src/gui/painting/qpdf.cpp, line 245, as _ZN4QPdf10ByteStreamlsEd
+#if !defined(QT_NO_PDF)
+namespace QPdf {
+using namespace Qt::StringLiterals;
+inline ByteStream &ByteStream::operator <<(qreal val) {
+        char buf[256];
+        qt_real_to_string(val, buf);
+        *this << buf;
+        return *this;
+    }
+}  // namespace QPdf
+#endif  // !defined(QT_NO_PDF)
+
+//  from src/gui/painting/qpdf.cpp, line 252, as _ZN4QPdf10ByteStreamlsEi
+#if !defined(QT_NO_PDF)
+namespace QPdf {
+using namespace Qt::StringLiterals;
+inline ByteStream &ByteStream::operator <<(int val) {
+        char buf[256];
+        qt_int_to_string(val, buf);
+        *this << buf;
+        return *this;
+    }
+}  // namespace QPdf
+#endif  // !defined(QT_NO_PDF)
+
+//  from src/gui/painting/qpdf.cpp, line 259, as _ZN4QPdf10ByteStreamlsERK7QPointF
+#if !defined(QT_NO_PDF)
+namespace QPdf {
+using namespace Qt::StringLiterals;
+inline ByteStream &ByteStream::operator <<(const QPointF &p) {
+        char buf[256];
+        qt_real_to_string(p.x(), buf);
+        *this << buf;
+        qt_real_to_string(p.y(), buf);
+        *this << buf;
+        return *this;
+    }
+}  // namespace QPdf
+#endif  // !defined(QT_NO_PDF)
 //  -----------------------------------------------------------------------
 
 //  QPdf::ByteStream::ByteStream(bool fileBacking)

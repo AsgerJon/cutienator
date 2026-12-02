@@ -94,6 +94,7 @@
       "int", "address", "address"
     ],
     "ritual_take_AxisRenderCache": ["bool", "address", "chars", "address"],
+    "ritual_method_list_AxisRenderCache": ["address"],
     "ritual_get_15AxisRenderCache6m_type": ["int", "address"],
     "ritual_set_15AxisRenderCache6m_type": ["nothing", "address", "int"],
     "ritual_get_15AxisRenderCache7m_title": ["text", "address"],

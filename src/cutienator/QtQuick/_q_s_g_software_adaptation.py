@@ -102,7 +102,10 @@ class QSGSoftwareAdaptation(QSGContextPlugin):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QSGSoftwareAdaptation::keys() const
-    address = self.uglySide.call('ritual_ZNK21QSGSoftwareAdaptation4keysEv')
+    ritual = 'ritual_ZNK21QSGSoftwareAdaptation4keysEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK21QSGSoftwareAdaptation4keysEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(str)

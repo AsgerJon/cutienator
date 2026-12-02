@@ -29,6 +29,7 @@
     "ritual_ZN15QQmlValueFilter6d_funcEv": ["address", "address"],
     "ritual_ZNK15QQmlValueFilter6d_funcEv": ["address", "address"],
     "ritual_take_QQmlValueFilter": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlValueFilter": ["address"],
     "ritual_own_ZNK15QQmlValueFilter24filterAcceptsRowInternalEiRK11QModelIndexPK24QQmlSortFilterProxyModel": [
       "bool", "address", "int", "address", "address"
     ]

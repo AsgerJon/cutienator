@@ -80,10 +80,13 @@ typedef const QByteArray * (*CuteQWindowsLocalCodecCall1)(const void *, int *);
 #if QT_CONFIG(textcodec)
 typedef int (*CuteQWindowsLocalCodecCall2)(const void *, int *);
 #endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+typedef const QList<QByteArray> * (*CuteQWindowsLocalCodecCall3)(const void *, int *);
+#endif  // QT_CONFIG(textcodec)
 class CuteQWindowsLocalCodec : public QWindowsLocalCodec {
 public:
   using QWindowsLocalCodec::QWindowsLocalCodec;
-  void *taken[3] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(textcodec)
@@ -104,6 +107,12 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+    if (!std::strcmp(key, "_ZNK10QTextCodec7aliasesEv")) {
+      taken[3] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(textcodec)
     return false;
   }
 
@@ -115,10 +124,10 @@ public:
       int a1,
       QTextCodec::ConverterState *a2) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWindowsLocalCodecCall0 call = reinterpret_cast<CuteQWindowsLocalCodecCall0>(taken[0]);
-      const QByteArray * given = call(this, a0, a1, a2, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQWindowsLocalCodecCall0 cuteCall = reinterpret_cast<CuteQWindowsLocalCodecCall0>(taken[0]);
+      const QByteArray * cuteGiven = cuteCall(this, a0, a1, a2, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWindowsLocalCodec::convertFromUnicode(a0, a1, a2);
   }
@@ -128,10 +137,10 @@ public:
   //  QByteArray QWindowsLocalCodec::name() const
   QByteArray name() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWindowsLocalCodecCall1 call = reinterpret_cast<CuteQWindowsLocalCodecCall1>(taken[1]);
-      const QByteArray * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQWindowsLocalCodecCall1 cuteCall = reinterpret_cast<CuteQWindowsLocalCodecCall1>(taken[1]);
+      const QByteArray * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWindowsLocalCodec::name();
   }
@@ -141,12 +150,25 @@ public:
   //  int QWindowsLocalCodec::mibEnum() const
   int mibEnum() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWindowsLocalCodecCall2 call = reinterpret_cast<CuteQWindowsLocalCodecCall2>(taken[2]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWindowsLocalCodecCall2 cuteCall = reinterpret_cast<CuteQWindowsLocalCodecCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWindowsLocalCodec::mibEnum();
+  }
+#endif  // QT_CONFIG(textcodec)
+
+#if QT_CONFIG(textcodec)
+  //  QList<QByteArray> QTextCodec::aliases() const
+  QList<QByteArray> aliases() const override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQWindowsLocalCodecCall3 cuteCall = reinterpret_cast<CuteQWindowsLocalCodecCall3>(taken[3]);
+      const QList<QByteArray> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QTextCodec::aliases();
   }
 #endif  // QT_CONFIG(textcodec)
 };

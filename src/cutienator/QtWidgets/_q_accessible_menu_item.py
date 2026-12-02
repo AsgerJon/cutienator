@@ -106,8 +106,8 @@ class QAccessibleMenuItem(QAccessibleInterface, QAccessibleActionInterface):
           'ritual_cast_QAccessibleMenuItem_QAccessibleActionInterface',
   }
 
-  #  A C++ QAccessibleMenuItem Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAccessibleMenuItem Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAccessibleMenuItem'
 
@@ -414,9 +414,10 @@ class QAccessibleMenuItem(QAccessibleInterface, QAccessibleActionInterface):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QAccessibleMenuItem::actionNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QAccessibleMenuItem11actionNamesEv',
-    )
+    ritual = 'ritual_ZNK19QAccessibleMenuItem11actionNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK19QAccessibleMenuItem11actionNamesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(str)
@@ -442,10 +443,13 @@ class QAccessibleMenuItem(QAccessibleInterface, QAccessibleActionInterface):
     """
     #  QStringList QAccessibleMenuItem::keyBindingsForAction(const QString
     #      &actionName) const
-    address = self.uglySide.call(
-        'ritual_ZNK19QAccessibleMenuItem20keyBindingsForActionERK7QString',
-        actionName,
-    )
+    ritual = (
+        'ritual_ZNK19QAccessibleMenuItem20keyBindingsForActionERK7QString')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QAccessibleMenuItem20keyBindingsForActionERK7QSt'
+          'ring')
+    address = self.uglySide.call(ritual, actionName)
     return QStringList._cuteOwning(address)
 
   def owner(self) -> Optional[QWidget]:

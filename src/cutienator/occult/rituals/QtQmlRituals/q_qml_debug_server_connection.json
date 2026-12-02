@@ -42,6 +42,7 @@
     "ritual_ZN25QQmlDebugServerConnection5flushEv": ["nothing", "address"],
     "ritual_take_QQmlDebugServerConnection": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQmlDebugServerConnection": ["address"]
   }
 }

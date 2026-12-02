@@ -18,7 +18,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QList
+from . import QCborKnownTags, QCborSimpleType, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -62,19 +62,20 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborValue that has a ritual and that Python can
-  call so far, 53 names in all: 'swap', 'type', 'isInteger', 'isByteArray',
+  call so far, 55 names in all: 'swap', 'type', 'isInteger', 'isByteArray',
   'isString', 'isArray', 'isMap', 'isTag', 'isFalse', 'isTrue', 'isBool',
   'isNull', 'isUndefined', 'isDouble', 'isDateTime', 'isUrl',
   'isRegularExpression', 'isUuid', 'isInvalid', 'isContainer',
-  'isSimpleType', 'toInteger', 'toBool', 'toDouble', 'taggedValue',
-  'toByteArray', 'toString', 'toStringView', 'toDateTime', 'toUrl',
-  'toRegularExpression', 'toUuid', 'toArray', 'toMap', '__getitem__',
-  'compare', 'fromVariant', 'toVariant', 'fromJsonValue', 'toJsonValue',
-  'fromCbor', 'toCbor', 'toDiagnosticNotation', '__eq__', '__ne__', '__lt__',
-  '__gt__', '__le__', '__ge__', 'dispose', 'value_helper', 'fp_helper',
-  'isTag_helper'. It can be made from Python, in 16 ways; see '__init__'. The
-  data members of Qt's QCborValue that Python can read are attributes, 3 in
-  all: 'n', 'container', 't'; see the section 'NAMESPACE'.
+  'isSimpleType', 'toSimpleType', 'toInteger', 'toBool', 'toDouble',
+  'taggedValue', 'toByteArray', 'toString', 'toStringView', 'toDateTime',
+  'toUrl', 'toRegularExpression', 'toUuid', 'toArray', 'toMap',
+  '__getitem__', 'compare', 'fromVariant', 'toVariant', 'fromJsonValue',
+  'toJsonValue', 'fromCbor', 'toCbor', 'toDiagnosticNotation', '__eq__',
+  '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'dispose',
+  'value_helper', 'fp_helper', 'type_helper', 'isTag_helper'. It can be made
+  from Python, in 18 ways; see '__init__'. The data members of Qt's
+  QCborValue that Python can read are attributes, 3 in all: 'n', 'container',
+  't'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,8 +86,6 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     'QCborValue::QCborValue(int i)' takes.
   - Qt's 'QCborValue::QCborValue(qint64 i)': takes in Python what
     'QCborValue::QCborValue(int i)' takes.
-  - Qt's 'QCborValue::QCborValue(QCborSimpleType st)': names the enum
-    'QCborSimpleType', whose class cannot be named here.
   - Qt's 'QCborValue::QCborValue(QStringView s)': takes in Python what
     'QCborValue::QCborValue(const QString &s)' takes.
   - Qt's 'QCborValue::QCborValue(QCborArray &&a)': takes a type Python has no
@@ -96,8 +95,6 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCborValue::QCborValue(QCborTag tag, const QCborValue
     &taggedValue)': names the enum 'QCborTag', whose class cannot be named
     here.
-  - Qt's 'QCborValue::QCborValue(QCborKnownTags t_, const QCborValue &tv)':
-    names the enum 'QCborKnownTags', whose class cannot be named here.
   - Qt's 'QCborValue::~QCborValue()': the destructor: Python removes its C++
     QCborValue by it, and has no other use for it.
   - Qt's 'QCborValue::QCborValue(QCborValue &&other)': takes a type Python
@@ -106,11 +103,6 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QCborValue &QCborValue::operator=(QCborValue &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'bool QCborValue::isSimpleType(QCborSimpleType st) const': names the
-    enum 'QCborSimpleType', whose class cannot be named here.
-  - Qt's 'QCborSimpleType QCborValue::toSimpleType(QCborSimpleType
-    defaultValue) const': names the enum 'QCborSimpleType', whose class
-    cannot be named here.
   - Qt's 'QCborTag QCborValue::tag(QCborTag defaultValue) const': names the
     enum 'QCborTag', whose class cannot be named here.
   - Qt's 'QCborValueRef QCborValue::operator[](qint64 key)': takes in Python
@@ -121,8 +113,6 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCborValueRef QCborValue::operator[](const QString &key)': takes in
     Python what 'const QCborValue QCborValue::operator[](const QString &key)
     const' takes.
-  - Qt's 'Type QCborValue::type_helper(QCborSimpleType st)': names the enum
-    'QCborSimpleType', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -140,9 +130,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCborValue back gives a copy the ritual made for
     Python, in a new cute QCborValue.
-  - Each name of Qt's QCborValue that has no cute function yet, 'tag',
-    'toSimpleType', 'type_helper', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QCborValue that has no cute function yet, 'tag', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QCborValue, each a class in here as in C++,
@@ -413,6 +402,32 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     return QCborValue._cuteOwning(address)
 
   @staticmethod
+  @overload(QCborSimpleType)
+  def type_helper(st: QCborSimpleType) -> Type:
+    """
+    Calls Qt's 'Type QCborValue::type_helper(QCborSimpleType st)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#type_helper
+
+    Parameters
+    ----------
+
+    st : QCborSimpleType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Type
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'Type(number)' gives.
+    """
+    #  Type QCborValue::type_helper(QCborSimpleType st)
+    return QCborValue.Type(Rituals.call(
+        'ritual_ZN10QCborValue11type_helperE15QCborSimpleType', st.value,
+    ))
+
+  @staticmethod
   @overload(Type)
   def isTag_helper(tt: Type) -> bool:
     """
@@ -444,8 +459,9 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   #  call given one of these where a QCborValue is taken makes one of it; see
   #  'CuteSpace'.
   __implicit_from__ = (
-      'QCborValue.Type', 'bool', 'int', 'float', 'QByteArray', 'str',
-      'QLatin1String', 'QCborArray', 'QCborMap',
+      'QCborValue.Type', 'bool', 'int', 'float', 'QCborSimpleType',
+      'QByteArray', 'str', 'QLatin1String', 'QCborArray', 'QCborMap',
+      'QCborKnownTags',
   )
 
   #  Qt's '~QCborValue()'. Naming it makes this a value class: Python owns
@@ -681,6 +697,7 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     #  bool QCborValue::isContainer() const
     return self.uglySide.call('ritual_ZNK10QCborValue11isContainerEv')
 
+  @overload()
   def isSimpleType(self) -> bool:
     """
     Calls Qt's 'bool QCborValue::isSimpleType() const'.
@@ -689,6 +706,58 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     """
     #  bool QCborValue::isSimpleType() const
     return self.uglySide.call('ritual_ZNK10QCborValue12isSimpleTypeEv')
+
+  @overload(QCborSimpleType)
+  def isSimpleType(self, st: QCborSimpleType) -> bool:
+    """
+    Calls Qt's 'bool QCborValue::isSimpleType(QCborSimpleType st) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#isSimpleType
+
+    Parameters
+    ----------
+
+    st : QCborSimpleType
+      Passed on as its number.
+    """
+    #  bool QCborValue::isSimpleType(QCborSimpleType st) const
+    return self.uglySide.call(
+        'ritual_ZNK10QCborValue12isSimpleTypeE15QCborSimpleType', st.value,
+    )
+
+  @overload()
+  @overload(QCborSimpleType)
+  def toSimpleType(
+      self,
+      defaultValue: QCborSimpleType = QCborSimpleType.Undefined,
+  ) -> QCborSimpleType:
+    """
+    Calls Qt's 'QCborSimpleType QCborValue::toSimpleType(QCborSimpleType
+    defaultValue) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#toSimpleType
+
+    Parameters
+    ----------
+
+    defaultValue : QCborSimpleType
+      Passed on as its number. May be left out, as in Qt: it is then
+      QCborSimpleType.Undefined.
+
+    Returns
+    -------
+
+    QCborSimpleType
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QCborSimpleType(number)'
+      gives.
+    """
+    #  QCborSimpleType QCborValue::toSimpleType(QCborSimpleType defaultValue)
+    #      const
+    return QCborSimpleType(self.uglySide.call(
+        'ritual_ZNK10QCborValue12toSimpleTypeE15QCborSimpleType',
+        defaultValue.value,
+    ))
 
   @overload()
   @overload(int)
@@ -1684,6 +1753,25 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QCborValueC1Ed', v,
     ))
 
+  @overload(QCborSimpleType)
+  def __init__(self, st: QCborSimpleType) -> None:
+    """
+    Notes what was given, for Qt's 'QCborValue::QCborValue(QCborSimpleType
+    st)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#QCborValue
+
+    Parameters
+    ----------
+
+    st : QCborSimpleType
+      Passed on as its number.
+    """
+    #  QCborValue::QCborValue(QCborSimpleType st)
+    self._noteCreation(QCborValue, lambda: Rituals.call(
+        'ritual_ZN10QCborValueC1E15QCborSimpleType', st.value,
+    ))
+
   @overload(QByteArray)
   def __init__(self, ba: QByteArray) -> None:
     """
@@ -1800,6 +1888,37 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
     #  QCborValue::QCborValue(const QCborMap &m)
     self._noteCreation(QCborValue, lambda: Rituals.call(
         'ritual_ZN10QCborValueC1ERK8QCborMap', self._valueOf(m),
+    ))
+
+  @overload(QCborKnownTags)
+  @overload(QCborKnownTags, THIS)
+  def __init__(
+      self,
+      t_: QCborKnownTags,
+      tv: Optional[QCborValue] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QCborValue::QCborValue(QCborKnownTags t_,
+    const QCborValue &tv)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborvalue.html#QCborValue
+
+    Parameters
+    ----------
+
+    t_ : QCborKnownTags
+      Passed on as its number.
+
+    tv : Optional[QCborValue]
+      Passed on as a value: Qt reads the C++ QCborValue, which stays Python's
+      own. May be left out, as in Qt: a new 'QCborValue()' is then passed on.
+    """
+    #  QCborValue::QCborValue(QCborKnownTags t_, const QCborValue &tv)
+    if tv is None:
+      tv = QCborValue()
+    self._noteCreation(QCborValue, lambda: Rituals.call(
+        'ritual_ZN10QCborValueC1E14QCborKnownTagsRKS_',
+        t_.value, self._valueOf(tv),
     ))
 
   @overload(QDateTime)
@@ -1958,30 +2077,6 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
         "'QCborValue.tag' has no cute function yet. Qt's 'QCborTag "
         "QCborValue::tag(QCborTag defaultValue) const': names the enum "
         "'QCborTag', whose class cannot be named here.")
-
-  @staticmethod
-  def toSimpleType(*__, **_) -> Never:
-    """
-    Qt's 'QCborSimpleType QCborValue::toSimpleType(QCborSimpleType
-    defaultValue) const': names the enum 'QCborSimpleType', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QCborValue.toSimpleType' has no cute function yet. Qt's "
-        "'QCborSimpleType QCborValue::toSimpleType(QCborSimpleType "
-        "defaultValue) const': names the enum 'QCborSimpleType', whose "
-        "class cannot be named here.")
-
-  @staticmethod
-  def type_helper(*__, **_) -> Never:
-    """
-    Qt's 'Type QCborValue::type_helper(QCborSimpleType st)': names the enum
-    'QCborSimpleType', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QCborValue.type_helper' has no cute function yet. Qt's 'Type "
-        "QCborValue::type_helper(QCborSimpleType st)': names the enum "
-        "'QCborSimpleType', whose class cannot be named here.")
 
 
 #  Qt's 'QList<QCborValue>': the list of QCborValue, which

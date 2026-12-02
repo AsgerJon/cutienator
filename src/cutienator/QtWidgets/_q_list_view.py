@@ -222,8 +222,8 @@ class QListView(QAbstractItemView):
   #  'CuteSpace'.
   __implicit_from__ = ('QListViewPrivate',)
 
-  #  A C++ QListView Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QListView Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QListView'
 
@@ -636,7 +636,10 @@ class QListView(QAbstractItemView):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QModelIndexList QListView::selectedIndexes() const
-    address = self.uglySide.call('ritual_ZNK9QListView15selectedIndexesEv')
+    ritual = 'ritual_ZNK9QListView15selectedIndexesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK9QListView15selectedIndexesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QModelIndex
     return QList[QModelIndex]._cuteOwning(address)
 
@@ -1321,8 +1324,13 @@ class QListView(QAbstractItemView):
     #      QModelIndex &bottomRight, const QList<int> &roles)
     if roles is None:
       roles = QList[int]()
+    ritual = 'ritual_ZN9QListView11dataChangedERK11QModelIndexS2_RK5QListIiE'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN9QListView11dataChangedERK11QModelIndexS2_RK5QListI'
+          'iE')
     self.uglySide.call(
-        'ritual_ZN9QListView11dataChangedERK11QModelIndexS2_RK5QListIiE',
+        ritual,
         self._valueOf(topLeft), self._valueOf(bottomRight),
         self._valueOf(roles),
     )

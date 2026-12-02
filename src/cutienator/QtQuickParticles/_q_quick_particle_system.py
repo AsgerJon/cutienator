@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QObject, QSet
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -74,10 +74,11 @@ class QQuickParticleSystem(QQuickItem):
   'searchNextFreeGroupId', 'emitterAdded', 'postProcessEmitters',
   'initGroups'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QQuickParticleSystem that Python can read are
-  attributes, 15 in all: 'bySysIdx', 'stateEngine', 'nextFreeGroupId',
-  'm_animation', 'm_running', 'm_debugMode', 'timeInt', 'initialized',
-  'particleCount', 'm_groups', 'm_nextIndex', 'm_componentComplete',
-  'm_paused', 'm_allDead', 'm_empty'; see the section 'NAMESPACE'.
+  attributes, 17 in all: 'needsReset', 'bySysIdx', 'stateEngine',
+  'nextFreeGroupId', 'm_animation', 'm_running', 'm_debugMode', 'timeInt',
+  'initialized', 'particleCount', 'm_groups', 'm_nextIndex',
+  'm_reusableIndexes', 'm_componentComplete', 'm_paused', 'm_allDead',
+  'm_empty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -252,8 +253,8 @@ class QQuickParticleSystem(QQuickItem):
       'systemInitialized', 'runningChanged', 'pausedChanged', 'emptyChanged',
   )
 
-  #  A C++ QQuickParticleSystem Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickParticleSystem Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickParticleSystem'
 
@@ -279,6 +280,7 @@ class QQuickParticleSystem(QQuickItem):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  needsReset = Field()
   bySysIdx = Field()
   stateEngine = Field()
   nextFreeGroupId = Field()
@@ -290,6 +292,7 @@ class QQuickParticleSystem(QQuickItem):
   particleCount = Field()
   m_groups = Field()
   m_nextIndex = Field()
+  m_reusableIndexes = Field()
   m_componentComplete = Field()
   m_paused = Field()
   m_allDead = Field()
@@ -300,6 +303,22 @@ class QQuickParticleSystem(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @needsReset.GET
+  def _getNeedsReset(self) -> QSet[QQuickParticleData]:
+    """
+    Reads Qt's data member 'QSet<QQuickParticleData *>
+    QQuickParticleSystem::needsReset' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickParticleSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQuickParticleData *>
+    #      QQuickParticleSystem::needsReset
+    address = self.uglySide.call(
+        'ritual_get_20QQuickParticleSystem10needsReset',
+    )
+    from . import QQuickParticleData
+    return QSet[QQuickParticleData]._cuteInside(address, self)
 
   @bySysIdx.GET
   def _getBySysIdx(self) -> QList[QQuickParticleData]:
@@ -427,6 +446,21 @@ class QQuickParticleSystem(QQuickItem):
         'ritual_get_20QQuickParticleSystem11m_nextIndex',
     )
 
+  @m_reusableIndexes.GET
+  def _getM_reusableIndexes(self) -> QSet[int]:
+    """
+    Reads Qt's data member 'QSet<int>
+    QQuickParticleSystem::m_reusableIndexes' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickParticleSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<int>
+    #      QQuickParticleSystem::m_reusableIndexes
+    address = self.uglySide.call(
+        'ritual_get_20QQuickParticleSystem17m_reusableIndexes',
+    )
+    return QSet[int]._cuteInside(address, self)
+
   @m_componentComplete.GET
   def _getM_componentComplete(self) -> bool:
     """
@@ -534,6 +568,25 @@ class QQuickParticleSystem(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @needsReset.SET
+  def _setNeedsReset(self, value: QSet[QQuickParticleData]) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuickParticleData *>
+    QQuickParticleSystem::needsReset'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleData
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuickParticleData](value)
+    if not isinstance(value, QSet[QQuickParticleData]):
+      raise TypeException('needsReset', value, QSet[QQuickParticleData])
+    #  writes the data member QSet<QQuickParticleData *>
+    #      QQuickParticleSystem::needsReset
+    self.uglySide.call(
+        'ritual_set_20QQuickParticleSystem10needsReset',
+        self._valueOf(value),
+    )
 
   @bySysIdx.SET
   def _setBySysIdx(self, value: QList[QQuickParticleData]) -> None:
@@ -692,6 +745,24 @@ class QQuickParticleSystem(QQuickItem):
     #  writes the data member int QQuickParticleSystem::m_nextIndex
     self.uglySide.call(
         'ritual_set_20QQuickParticleSystem11m_nextIndex', value,
+    )
+
+  @m_reusableIndexes.SET
+  def _setM_reusableIndexes(self, value: QSet[int]) -> None:
+    """
+    Writes Qt's data member 'QSet<int>
+    QQuickParticleSystem::m_reusableIndexes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[int](value)
+    if not isinstance(value, QSet[int]):
+      raise TypeException('m_reusableIndexes', value, QSet[int])
+    #  writes the data member QSet<int>
+    #      QQuickParticleSystem::m_reusableIndexes
+    self.uglySide.call(
+        'ritual_set_20QQuickParticleSystem17m_reusableIndexes',
+        self._valueOf(value),
     )
 
   @m_componentComplete.SET

@@ -21,7 +21,7 @@ from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteNum, WAIT
-from ..QtCore import QAbstractListModel, QHash, QStringList
+from ..QtCore import QAbstractListModel, QHash, QSet, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -62,8 +62,9 @@ class QQuick3DXrSpatialAnchorListModel(QAbstractListModel):
   'handleAnchorAdded', 'handleAnchorRemoved', 'handleAnchorUpdated',
   'matchesAnchorFilter'. None can be made from Python: one comes out of a
   function of another class that gives one back. The data members of Qt's
-  QQuick3DXrSpatialAnchorListModel that Python can read are attributes, 2 in
-  all: 'm_filterMode', 'm_classFilter'; see the section 'NAMESPACE'.
+  QQuick3DXrSpatialAnchorListModel that Python can read are attributes, 4 in
+  all: 'm_filterMode', 'm_uuids', 'm_classFilter', 'm_classStringFilter'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -171,7 +172,9 @@ class QQuick3DXrSpatialAnchorListModel(QAbstractListModel):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   m_filterMode = Field()
+  m_uuids = Field()
   m_classFilter = Field()
+  m_classStringFilter = Field()
 
   #  Virtual Variables
 
@@ -191,6 +194,22 @@ class QQuick3DXrSpatialAnchorListModel(QAbstractListModel):
         'ritual_get_32QQuick3DXrSpatialAnchorListModel12m_filterMode',
     ))
 
+  @m_uuids.GET
+  def _getM_uuids(self) -> QSet[str]:
+    """
+    Reads Qt's data member 'QSet<QString>
+    QQuick3DXrSpatialAnchorListModel::m_uuids' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DXrSpatialAnchorListModel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<QString>
+    #      QQuick3DXrSpatialAnchorListModel::m_uuids
+    address = self.uglySide.call(
+        'ritual_get_32QQuick3DXrSpatialAnchorListModel7m_uuids',
+    )
+    return QSet[str]._cuteInside(address, self)
+
   @m_classFilter.GET
   def _getM_classFilter(self) -> ClassificationFlags:
     """
@@ -204,6 +223,22 @@ class QQuick3DXrSpatialAnchorListModel(QAbstractListModel):
         self.uglySide.call(
             'ritual_get_32QQuick3DXrSpatialAnchorListModel13m_classFilter',
         ))
+
+  @m_classStringFilter.GET
+  def _getM_classStringFilter(self) -> QSet[str]:
+    """
+    Reads Qt's data member 'QSet<QString>
+    QQuick3DXrSpatialAnchorListModel::m_classStringFilter' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DXrSpatialAnchorListModel. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSet<QString>
+    #      QQuick3DXrSpatialAnchorListModel::m_classStringFilter
+    address = self.uglySide.call(
+        'ritual_get_32QQuick3DXrSpatialAnchorListModel19m_classStringFilter',
+    )
+    return QSet[str]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -302,9 +337,10 @@ class QQuick3DXrSpatialAnchorListModel(QAbstractListModel):
     """
     #  QHash<int, QByteArray> QQuick3DXrSpatialAnchorListModel::roleNames()
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK32QQuick3DXrSpatialAnchorListModel9roleNamesEv',
-    )
+    ritual = 'ritual_ZNK32QQuick3DXrSpatialAnchorListModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK32QQuick3DXrSpatialAnchorListModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 
@@ -443,6 +479,24 @@ class QQuick3DXrSpatialAnchorListModel(QAbstractListModel):
         value.value,
     )
 
+  @m_uuids.SET
+  def _setM_uuids(self, value: QSet[str]) -> None:
+    """
+    Writes Qt's data member 'QSet<QString>
+    QQuick3DXrSpatialAnchorListModel::m_uuids'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[str](value)
+    if not isinstance(value, QSet[str]):
+      raise TypeException('m_uuids', value, QSet[str])
+    #  writes the data member QSet<QString>
+    #      QQuick3DXrSpatialAnchorListModel::m_uuids
+    self.uglySide.call(
+        'ritual_set_32QQuick3DXrSpatialAnchorListModel7m_uuids',
+        self._valueOf(value),
+    )
+
   @m_classFilter.SET
   def _setM_classFilter(self, value: ClassificationFlags) -> None:
     """
@@ -459,6 +513,24 @@ class QQuick3DXrSpatialAnchorListModel(QAbstractListModel):
     self.uglySide.call(
         'ritual_set_32QQuick3DXrSpatialAnchorListModel13m_classFilter',
         value.value,
+    )
+
+  @m_classStringFilter.SET
+  def _setM_classStringFilter(self, value: QSet[str]) -> None:
+    """
+    Writes Qt's data member 'QSet<QString>
+    QQuick3DXrSpatialAnchorListModel::m_classStringFilter'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[str](value)
+    if not isinstance(value, QSet[str]):
+      raise TypeException('m_classStringFilter', value, QSet[str])
+    #  writes the data member QSet<QString>
+    #      QQuick3DXrSpatialAnchorListModel::m_classStringFilter
+    self.uglySide.call(
+        'ritual_set_32QQuick3DXrSpatialAnchorListModel19m_classStringFilter',
+        self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

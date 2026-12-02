@@ -62,6 +62,7 @@
     "ritual_ZN15QQmlObjectModel5clearEv": ["nothing", "address"],
     "ritual_ZN15QQmlObjectModel15childrenChangedEv": ["nothing", "address"],
     "ritual_take_QQmlObjectModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlObjectModel": ["address"],
     "ritual_own_ZNK15QQmlObjectModel5countEv": ["int", "address"],
     "ritual_own_ZNK15QQmlObjectModel7isValidEv": ["bool", "address"],
     "ritual_own_ZN15QQmlObjectModel6objectEiN13QQmlIncubator14IncubationModeE": [
@@ -81,6 +82,9 @@
     ],
     "ritual_drop_QQmlObjectModel__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_own_ZN15QQmlObjectModel15setWatchedRolesERK5QListI10QByteArrayE": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -202,6 +202,20 @@ inline qsizetype QFontSubset::addGlyph(uint index)
     return idx;
 }
 #endif  // !defined(QT_NO_PDF)
+
+//  from src/gui/text/qfontsubset.cpp, line 359, as local:qfontsubset.cpp:QTtfGlyph
+struct QTtfGlyph {
+    quint16 index;
+    qint16 xMin;
+    qint16 xMax;
+    qint16 yMin;
+    qint16 yMax;
+    quint16 advanceWidth;
+    qint16 lsb;
+    quint16 numContours;
+    quint16 numPoints;
+    QByteArray data;
+};
 //  -----------------------------------------------------------------------
 
 #if !defined(QT_NO_PDF)

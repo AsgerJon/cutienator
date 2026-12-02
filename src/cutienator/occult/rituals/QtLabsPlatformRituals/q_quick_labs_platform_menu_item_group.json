@@ -69,6 +69,7 @@
     "ritual_take_QQuickLabsPlatformMenuItemGroup": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickLabsPlatformMenuItemGroup": ["address"],
     "ritual_drop_QQuickLabsPlatformMenuItemGroup__QQmlListProperty_QQuickLabsPlatformMenuItem": [
       "nothing", "address"
     ],

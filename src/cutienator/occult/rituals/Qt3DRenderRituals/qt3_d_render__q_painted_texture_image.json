@@ -68,6 +68,7 @@
     "ritual_take_Qt3DRender_QPaintedTextureImage": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_QPaintedTextureImage": ["address"],
     "ritual_drop_Qt3DRender_QPaintedTextureImage__Qt3DRender_QTextureImageDataGeneratorPtr": [
       "nothing", "address"
     ]

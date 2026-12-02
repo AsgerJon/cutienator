@@ -33,6 +33,13 @@
     ],
     "ritual_take_QRemoteObjectSettingsStore": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QRemoteObjectSettingsStore": ["address"],
+    "ritual_own_ZN26QRemoteObjectSettingsStore14savePropertiesERK7QStringRK10QByteArrayRK5QListI8QVariantE": [
+      "nothing", "address", "text", "address", "address"
+    ],
+    "ritual_own_ZN26QRemoteObjectSettingsStore17restorePropertiesERK7QStringRK10QByteArray": [
+      "address", "address", "text", "address"
     ]
   }
 }

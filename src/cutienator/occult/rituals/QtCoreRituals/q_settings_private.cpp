@@ -375,18 +375,19 @@ inline QStringList QSettingsPrivate::splitArgs(const QString &s, qsizetype idx)
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteQSettingsPrivateCall0)(const void *, const QString *, int *);
 typedef void (*CuteQSettingsPrivateCall1)(const void *, const QString *, const QVariant *, int *);
-typedef void (*CuteQSettingsPrivateCall2)(const void *, int *);
+typedef const QList<QString> * (*CuteQSettingsPrivateCall2)(const void *, const QString *, int, int *);
 typedef void (*CuteQSettingsPrivateCall3)(const void *, int *);
 typedef void (*CuteQSettingsPrivateCall4)(const void *, int *);
-typedef bool (*CuteQSettingsPrivateCall5)(const void *, int *);
-typedef QString * (*CuteQSettingsPrivateCall6)(const void *, int *);
+typedef void (*CuteQSettingsPrivateCall5)(const void *, int *);
+typedef bool (*CuteQSettingsPrivateCall6)(const void *, int *);
+typedef QString * (*CuteQSettingsPrivateCall7)(const void *, int *);
 #if !defined(QT_NO_DEBUG_STREAM)
-typedef void (*CuteQSettingsPrivateCall7)(const void *, QDebug *, int *);
+typedef void (*CuteQSettingsPrivateCall8)(const void *, QDebug *, int *);
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQSettingsPrivate : public QSettingsPrivate {
 public:
   using QSettingsPrivate::QSettingsPrivate;
-  void *taken[8] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN16QSettingsPrivate6removeERK7QString")) {
@@ -397,29 +398,33 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QSettingsPrivate5clearEv")) {
+    if (!std::strcmp(key, "_ZNK16QSettingsPrivate8childrenERK7QStringNS_9ChildSpecE")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QSettingsPrivate4syncEv")) {
+    if (!std::strcmp(key, "_ZN16QSettingsPrivate5clearEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QSettingsPrivate5flushEv")) {
+    if (!std::strcmp(key, "_ZN16QSettingsPrivate4syncEv")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QSettingsPrivate10isWritableEv")) {
+    if (!std::strcmp(key, "_ZN16QSettingsPrivate5flushEv")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QSettingsPrivate8fileNameEv")) {
+    if (!std::strcmp(key, "_ZNK16QSettingsPrivate10isWritableEv")) {
       taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK16QSettingsPrivate8fileNameEv")) {
+      taken[7] = call;
       return true;
     }
 #if !defined(QT_NO_DEBUG_STREAM)
     if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
-      taken[7] = call;
+      taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
@@ -429,74 +434,88 @@ public:
   //  void QSettingsPrivate::remove(const QString &key)
   void remove(const QString &key) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSettingsPrivateCall0 call = reinterpret_cast<CuteQSettingsPrivateCall0>(taken[0]);
-      call(this, &key, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSettingsPrivateCall0 cuteCall = reinterpret_cast<CuteQSettingsPrivateCall0>(taken[0]);
+      cuteCall(this, &key, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QSettingsPrivate::set(const QString &key, const QVariant &value)
   void set(const QString &key, const QVariant &value) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSettingsPrivateCall1 call = reinterpret_cast<CuteQSettingsPrivateCall1>(taken[1]);
-      call(this, &key, &value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSettingsPrivateCall1 cuteCall = reinterpret_cast<CuteQSettingsPrivateCall1>(taken[1]);
+      cuteCall(this, &key, &value, &cuteHandled);
+      if (cuteHandled) return;
     }
+  }
+
+  //  QStringList QSettingsPrivate::children(const QString &prefix,
+  //      ChildSpec spec) const
+  QStringList children(
+      const QString &prefix,
+      QSettingsPrivate::ChildSpec spec) const override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQSettingsPrivateCall2 cuteCall = reinterpret_cast<CuteQSettingsPrivateCall2>(taken[2]);
+      const QList<QString> * cuteGiven = cuteCall(this, &prefix, static_cast<int>(spec), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QStringList();
   }
 
   //  void QSettingsPrivate::clear()
   void clear() override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQSettingsPrivateCall2 call = reinterpret_cast<CuteQSettingsPrivateCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQSettingsPrivateCall3 cuteCall = reinterpret_cast<CuteQSettingsPrivateCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QSettingsPrivate::sync()
   void sync() override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQSettingsPrivateCall3 call = reinterpret_cast<CuteQSettingsPrivateCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQSettingsPrivateCall4 cuteCall = reinterpret_cast<CuteQSettingsPrivateCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QSettingsPrivate::flush()
   void flush() override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQSettingsPrivateCall4 call = reinterpret_cast<CuteQSettingsPrivateCall4>(taken[4]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQSettingsPrivateCall5 cuteCall = reinterpret_cast<CuteQSettingsPrivateCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QSettingsPrivate::isWritable() const
   bool isWritable() const override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQSettingsPrivateCall5 call = reinterpret_cast<CuteQSettingsPrivateCall5>(taken[5]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQSettingsPrivateCall6 cuteCall = reinterpret_cast<CuteQSettingsPrivateCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return bool();
   }
 
   //  QString QSettingsPrivate::fileName() const
   QString fileName() const override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQSettingsPrivateCall6 call = reinterpret_cast<CuteQSettingsPrivateCall6>(taken[6]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQSettingsPrivateCall7 cuteCall = reinterpret_cast<CuteQSettingsPrivateCall7>(taken[7]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QString();
@@ -505,11 +524,11 @@ public:
 #if !defined(QT_NO_DEBUG_STREAM)
   //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
   void writeToDebugStream(QDebug &a0) const override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQSettingsPrivateCall7 call = reinterpret_cast<CuteQSettingsPrivateCall7>(taken[7]);
-      call(this, &a0, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQSettingsPrivateCall8 cuteCall = reinterpret_cast<CuteQSettingsPrivateCall8>(taken[8]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObjectPrivate::writeToDebugStream(a0);
   }

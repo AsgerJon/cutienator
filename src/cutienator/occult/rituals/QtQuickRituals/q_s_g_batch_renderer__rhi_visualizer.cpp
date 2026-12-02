@@ -408,6 +408,26 @@ inline void RhiVisualizer::recordDrawCalls(const QList<DrawCall> &drawCalls,
     }
 }
 }  // namespace QSGBatchRenderer
+
+//  from ../qtdeclarative/src/quick/scenegraph/coreapi/qsgrhivisualizer.cpp, line 16, as local:qsgrhivisualizer.cpp:QSGNODE_TRAVERSE
+#define QSGNODE_TRAVERSE(NODE) for (QSGNode *child = NODE->firstChild(); child; child = child->nextSibling())
+
+//  from ../qtdeclarative/src/quick/scenegraph/coreapi/qsgrhivisualizer.cpp, line 256, as local:qsgrhivisualizer.cpp:ensureBuffer
+namespace QSGBatchRenderer {
+static bool ensureBuffer(QRhi *rhi, QRhiBuffer **buf, QRhiBuffer::UsageFlags usage, quint32 newSize)
+{
+    if (!*buf) {
+        *buf = rhi->newBuffer(QRhiBuffer::Dynamic, usage, newSize);
+        if (!(*buf)->create())
+            return false;
+    } else if ((*buf)->size() < newSize) {
+        (*buf)->setSize(newSize);
+        if (!(*buf)->create())
+            return false;
+    }
+    return true;
+}
+}  // namespace QSGBatchRenderer
 //  -----------------------------------------------------------------------
 
 //  A QSGBatchRenderer::RhiVisualizer that Python can take functions over in. Every QSGBatchRenderer::RhiVisualizer

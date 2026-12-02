@@ -41,6 +41,7 @@
     ],
     "ritual_ZN14QQuickKeyframe12valueChangedEv": ["nothing", "address"],
     "ritual_take_QQuickKeyframe": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickKeyframe": ["address"],
     "ritual_own_ZNK14QQuickKeyframe8evaluateEPS_di": [
       "address", "address", "address", "double", "int"
     ]

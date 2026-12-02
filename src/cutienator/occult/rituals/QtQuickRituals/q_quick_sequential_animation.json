@@ -32,6 +32,7 @@
     "ritual_take_QQuickSequentialAnimation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickSequentialAnimation": ["address"],
     "ritual_own_ZNK25QQuickSequentialAnimation14threadingModelEv": [
       "int", "address"
     ],

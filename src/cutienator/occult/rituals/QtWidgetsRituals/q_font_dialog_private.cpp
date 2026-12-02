@@ -403,6 +403,72 @@ inline void QFontDialogPrivate::retranslateStrings()
     sample->setTitle(QFontDialog::tr("Sample"));
     writingSystemAccel->setText(QFontDialog::tr("Wr&iting System"));
 }
+
+//  from src/widgets/dialogs/qfontdialog.cpp, line 750, as _ZN18QFontDialogPrivate11sizeChangedERK7QString
+inline void QFontDialogPrivate::sizeChanged(const QString &s)
+{
+    // no need to check if the conversion is valid, since we have an QIntValidator in the size edit
+    int size = s.toInt();
+    if (this->size == size)
+        return;
+
+    this->size = size;
+    if (sizeList->count() != 0) {
+        int i;
+        for (i = 0; i < sizeList->count() - 1; i++) {
+            if (sizeList->text(i).toInt() >= this->size)
+                break;
+        }
+        const QSignalBlocker blocker(sizeList);
+        if (sizeList->text(i).toInt() == this->size)
+            sizeList->setCurrentItem(i);
+        else
+            sizeList->clearSelection();
+    }
+    updateSample();
+}
+
+//  from src/widgets/dialogs/qfontdialog.cpp, line 695, as _ZN18QFontDialogPrivate17familyHighlightedEi
+inline void QFontDialogPrivate::familyHighlighted(int i)
+{
+    Q_Q(QFontDialog);
+    family = familyList->text(i);
+    familyEdit->setText(family);
+    if (q->style()->styleHint(QStyle::SH_FontDialog_SelectAssociatedText, nullptr, q)
+            && familyList->hasFocus())
+        familyEdit->selectAll();
+
+    updateStyles();
+}
+
+//  from src/widgets/dialogs/qfontdialog.cpp, line 712, as _ZN18QFontDialogPrivate16styleHighlightedEi
+inline void QFontDialogPrivate::styleHighlighted(int index)
+{
+    Q_Q(QFontDialog);
+    QString s = styleList->text(index);
+    styleEdit->setText(s);
+    if (q->style()->styleHint(QStyle::SH_FontDialog_SelectAssociatedText, nullptr, q)
+            && styleList->hasFocus())
+        styleEdit->selectAll();
+
+    style = s;
+
+    updateSizes();
+}
+
+//  from src/widgets/dialogs/qfontdialog.cpp, line 731, as _ZN18QFontDialogPrivate15sizeHighlightedEi
+inline void QFontDialogPrivate::sizeHighlighted(int index)
+{
+    Q_Q(QFontDialog);
+    QString s = sizeList->text(index);
+    sizeEdit->setText(s);
+    if (q->style()->styleHint(QStyle::SH_FontDialog_SelectAssociatedText, nullptr, q)
+            && sizeEdit->hasFocus())
+        sizeEdit->selectAll();
+
+    size = s.toInt();
+    updateSample();
+}
 //  -----------------------------------------------------------------------
 
 //  A QFontDialogPrivate that Python can take functions over in. Every QFontDialogPrivate

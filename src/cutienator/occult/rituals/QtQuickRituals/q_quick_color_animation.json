@@ -29,6 +29,7 @@
     ],
     "ritual_take_QQuickColorAnimation": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickColorAnimation": ["address"]
   }
 }

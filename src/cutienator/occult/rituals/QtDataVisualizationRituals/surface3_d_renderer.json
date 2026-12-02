@@ -172,6 +172,7 @@
       "nothing", "address"
     ],
     "ritual_take_Surface3DRenderer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Surface3DRenderer": ["address"],
     "ritual_own_ZN17Surface3DRenderer10updateDataEv": ["nothing", "address"],
     "ritual_own_ZN17Surface3DRenderer14createNewCacheEP17QAbstract3DSeries": [
       "address", "address", "address"
@@ -392,6 +393,12 @@
     ],
     "ritual_own_ZN17Surface3DRenderer20getVisibleItemBoundsER9QVector3DS1_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZN17Surface3DRenderer12updateSeriesERK5QListIP17QAbstract3DSeriesE": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZN17Surface3DRenderer16updateAxisLabelsEN15QAbstract3DAxis15AxisOrientationERK5QListI7QStringE": [
+      "nothing", "address", "int", "address"
     ]
   }
 }

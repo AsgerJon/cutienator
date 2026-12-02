@@ -13,11 +13,10 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QVariant
   from ..QtGui import QIcon
 else:
@@ -42,9 +41,8 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
   'includeFile', 'setIncludeFile', 'icon', 'setIcon', 'isCompat',
   'setCompat', 'isContainer', 'setContainer', 'isCustom', 'setCustom',
   'pluginPath', 'setPluginPath', 'isPromoted', 'setPromoted', 'extends',
-  'setExtends', 'setDefaultPropertyValues', 'defaultPropertyValues'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'setExtends', 'setDefaultPropertyValues', 'defaultPropertyValues'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +54,7 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 32 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  4 of the 32 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -71,9 +67,6 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDesignerWidgetDataBaseItemInterface.
-  - Each name of Qt's QDesignerWidgetDataBaseItemInterface that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -88,28 +81,10 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDesignerWidgetDataBaseItemInterface'
 
-  #  A C++ QDesignerWidgetDataBaseItemInterface Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ QDesignerWidgetDataBaseItemInterface Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDesignerWidgetDataBaseItemInterface'
-
-  #  The functions Qt calls itself that QDesignerWidgetDataBaseItemInterface
-  #  is the first to declare and that cannot be handed to Python yet, each as
-  #  Qt declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'setDefaultPropertyValues': (
-          'void '
-          'QDesignerWidgetDataBaseItemInterface::setDefaultPropertyValues(c'
-          'onst QList<QVariant> &)',
-      ),
-      'defaultPropertyValues': (
-          'QList<QVariant> '
-          'QDesignerWidgetDataBaseItemInterface::defaultPropertyValues() '
-          'const',
-      ),
-  }
 
   #  The functions Qt calls itself that QDesignerWidgetDataBaseItemInterface
   #  is the first to declare. A class of a program built on it can write one
@@ -264,6 +239,20 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
            (
                ('address', 'text', ''),
            )),
+      ),
+      'setDefaultPropertyValues': (
+          ('_ZN36QDesignerWidgetDataBaseItemInterface24setDefaultPropertyVa'
+           'luesERK5QListI8QVariantE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtCore:QVariant'),
+           )),
+      ),
+      'defaultPropertyValues': (
+          ('_ZNK36QDesignerWidgetDataBaseItemInterface21defaultPropertyValu'
+           'esEv',
+           ('address', 'list', 'QList|QtCore:QVariant'),
+           ()),
       ),
   }
 
@@ -471,10 +460,14 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
       The text Qt gave back.
     """
 
+  @abstract
   def defaultPropertyValues(self) -> QList[QVariant]:
     """
-    Calls Qt's 'QList<QVariant>
-    QDesignerWidgetDataBaseItemInterface::defaultPropertyValues() const'.
+    Qt's 'QList<QVariant>
+    QDesignerWidgetDataBaseItemInterface::defaultPropertyValues() const', an
+    abstract method: a class built on QDesignerWidgetDataBaseItemInterface
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -485,15 +478,6 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     QList[QVariant]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QVariant>
-    #      QDesignerWidgetDataBaseItemInterface::defaultPropertyValues()
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK36QDesignerWidgetDataBaseItemInterface21defaultPropertyV'
-        'aluesEv',
-    )
-    from ..QtCore import QVariant
-    return QList[QVariant]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -737,11 +721,15 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(QList[QVariant])
+  @abstract
   def setDefaultPropertyValues(self, list: QList[QVariant]) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QDesignerWidgetDataBaseItemInterface::setDefaultPropertyValues(const
-    QList<QVariant> &list)'.
+    QList<QVariant> &list)', an abstract method: a class built on
+    QDesignerWidgetDataBaseItemInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
@@ -754,13 +742,6 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QDesignerWidgetDataBaseItemInterface::setDefaultPropertyValues(
-    #      const QList<QVariant> &list)
-    self.uglySide.call(
-        'ritual_ZN36QDesignerWidgetDataBaseItemInterface24setDefaultPropert'
-        'yValuesERK5QListI8QVariantE',
-        self._valueOf(list),
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -774,21 +755,22 @@ class QDesignerWidgetDataBaseItemInterface(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QDesignerWidgetDataBaseItemInterface::
-    QDesignerWidgetDataBaseItemInterface()': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QDesignerWidgetDataBaseItemInterface::
+    QDesignerWidgetDataBaseItemInterface()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignerwidgetdatabaseiteminterface.html
     """
-    raise NotImplementedError(
-        "'QDesignerWidgetDataBaseItemInterface.__init__' has no cute "
-        "function yet. Qt's "
-        "'QDesignerWidgetDataBaseItemInterface::QDesignerWidgetDataBaseItemI"
-        "nterface()': the class is abstract, so C++ cannot make one, and "
-        "the C++ class of ours does not fill in every function it leaves "
-        "open.")
+    #  QDesignerWidgetDataBaseItemInterface::
+    #      QDesignerWidgetDataBaseItemInterface()
+    self._noteCreation(
+        QDesignerWidgetDataBaseItemInterface, lambda: Rituals.call(
+            'ritual_ZN36QDesignerWidgetDataBaseItemInterfaceC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

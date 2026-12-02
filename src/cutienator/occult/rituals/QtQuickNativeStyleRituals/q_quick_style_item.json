@@ -116,6 +116,7 @@
       "nothing", "address", "int"
     ],
     "ritual_take_QQuickStyleItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickStyleItem": ["address"],
     "ritual_own_ZNK15QQuickStyleItem9styleFontEP10QQuickItem": [
       "address", "address", "address"
     ],

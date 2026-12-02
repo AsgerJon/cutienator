@@ -25,18 +25,20 @@ from ..QtCore import QList
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPointF
-  from ..QtPositioning import QGeoCoordinate
+  from ..QtPositioning import QDoubleVector2D, QGeoCoordinate
   from ..QtQuick import QSGNode
-  from . import QDeclarativeCircleMapItem
+  from . import QDeclarativeCircleMapItem, QGeoProjectionWebMercator
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDeclarativeCircleMapItem = WAIT['QDeclarativeCircleMapItem']
+  QDoubleVector2D = WAIT['QDoubleVector2D']
   QGeoCoordinate = WAIT['QGeoCoordinate']
+  QGeoProjectionWebMercator = WAIT['QGeoProjectionWebMercator']
   QPointF = WAIT['QPointF']
   QSGNode = WAIT['QSGNode']
 
@@ -54,14 +56,15 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDeclarativeCircleMapItemPrivate that has a ritual
-  and that Python can call so far, 11 names in all:
+  and that Python can call so far, 14 names in all:
   'onLinePropertiesChanged', 'markSourceDirtyAndUpdate', 'onMapSet',
   'onGeoGeometryChanged', 'onItemGeometryChanged', 'updatePolish',
   'afterViewportChanged', 'updateMapItemPaintNode', 'contains',
-  'updateCirclePath', 'crossEarthPole'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QDeclarativeCircleMapItemPrivate
-  that Python can read are attributes, 2 in all: 'm_circle', 'm_circlePath';
-  see the section 'NAMESPACE'.
+  'updateCirclePath', 'crossEarthPole', 'includeOnePoleInPath',
+  'calculatePeripheralPointsSimple', 'calculatePeripheralPointsGreatCircle'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QDeclarativeCircleMapItemPrivate that Python can read are attributes,
+  2 in all: 'm_circle', 'm_circlePath'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,20 +73,6 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
     'QDeclarativeCircleMapItemPrivate::~QDeclarativeCircleMapItemPrivate()':
     the destructor: Python never removes a C++
     QDeclarativeCircleMapItemPrivate.
-  - Qt's 'void QDeclarativeCircleMapItemPrivate::includeOnePoleInPath(
-    QList<QDoubleVector2D> &path, const QGeoCoordinate &center, qreal
-    distance, const QGeoProjectionWebMercator &p)': names
-    'QList<QDoubleVector2D>', which has no cute class yet.
-  - Qt's 'void
-    QDeclarativeCircleMapItemPrivate::calculatePeripheralPointsSimple(
-    QList<QDoubleVector2D> &path, const QGeoCoordinate &center, qreal
-    distance, const QGeoProjectionWebMercator &p, int steps)': names
-    'QList<QDoubleVector2D>', which has no cute class yet.
-  - Qt's 'void
-    QDeclarativeCircleMapItemPrivate::calculatePeripheralPointsGreatCircle(
-    QList<QDoubleVector2D> &path, const QGeoCoordinate &center, qreal
-    distance, const QGeoProjectionWebMercator &p, int steps)': names
-    'QList<QDoubleVector2D>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -101,10 +90,6 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDeclarativeCircleMapItemPrivate.
-  - Each name of Qt's QDeclarativeCircleMapItemPrivate that has no cute
-    function yet, 'calculatePeripheralPointsGreatCircle',
-    'calculatePeripheralPointsSimple', 'includeOnePoleInPath', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,6 +124,183 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(center), distance,
     )
 
+  @staticmethod
+  @overload(
+      QList[QDoubleVector2D], QGeoCoordinate, float,
+      QGeoProjectionWebMercator,
+  )
+  def includeOnePoleInPath(
+      path: QList[QDoubleVector2D],
+      center: QGeoCoordinate,
+      distance: float,
+      p: QGeoProjectionWebMercator,
+  ) -> QList[QDoubleVector2D]:
+    """
+    Calls Qt's 'void QDeclarativeCircleMapItemPrivate::includeOnePoleInPath(
+    QList<QDoubleVector2D> &path, const QGeoCoordinate &center, qreal
+    distance, const QGeoProjectionWebMercator &p)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativecirclemapitemprivate.html
+
+    Parameters
+    ----------
+
+    path : QList[QDoubleVector2D]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    center : QGeoCoordinate
+      Passed on as a value: Qt reads the C++ QGeoCoordinate, which stays
+      Python's own.
+
+    distance : float
+      Passed on as it is.
+
+    p : QGeoProjectionWebMercator
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    Returns
+    -------
+
+    QList[QDoubleVector2D]
+      What Qt left in 'path', in that order.
+    """
+    #  void QDeclarativeCircleMapItemPrivate::includeOnePoleInPath(
+    #      QList<QDoubleVector2D> &path, const QGeoCoordinate &center, qreal
+    #      distance, const QGeoProjectionWebMercator &p)
+    Rituals.call(
+        'ritual_ZN32QDeclarativeCircleMapItemPrivate20includeOnePoleInPathE'
+        'R5QListI15QDoubleVector2DERK14QGeoCoordinatedRK25QGeoProjectionWeb'
+        'Mercator',
+        CuteMixin._valueOf(path), CuteMixin._valueOf(center), distance,
+        CuteMixin._addressOf(p),
+    )
+    return path
+
+  @staticmethod
+  @overload(
+      QList[QDoubleVector2D], QGeoCoordinate, float,
+      QGeoProjectionWebMercator, int,
+  )
+  def calculatePeripheralPointsSimple(
+      path: QList[QDoubleVector2D],
+      center: QGeoCoordinate,
+      distance: float,
+      p: QGeoProjectionWebMercator,
+      steps: int,
+  ) -> QList[QDoubleVector2D]:
+    """
+    Calls Qt's 'void
+    QDeclarativeCircleMapItemPrivate::calculatePeripheralPointsSimple(
+    QList<QDoubleVector2D> &path, const QGeoCoordinate &center, qreal
+    distance, const QGeoProjectionWebMercator &p, int steps)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativecirclemapitemprivate.html
+
+    Parameters
+    ----------
+
+    path : QList[QDoubleVector2D]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    center : QGeoCoordinate
+      Passed on as a value: Qt reads the C++ QGeoCoordinate, which stays
+      Python's own.
+
+    distance : float
+      Passed on as it is.
+
+    p : QGeoProjectionWebMercator
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    steps : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QList[QDoubleVector2D]
+      What Qt left in 'path', in that order.
+    """
+    #  void
+    #      QDeclarativeCircleMapItemPrivate::calculatePeripheralPointsSimple(
+    #      QList<QDoubleVector2D> &path, const QGeoCoordinate &center, qreal
+    #      distance, const QGeoProjectionWebMercator &p, int steps)
+    Rituals.call(
+        'ritual_ZN32QDeclarativeCircleMapItemPrivate31calculatePeripheralPo'
+        'intsSimpleER5QListI15QDoubleVector2DERK14QGeoCoordinatedRK25QGeoPr'
+        'ojectionWebMercatori',
+        CuteMixin._valueOf(path), CuteMixin._valueOf(center), distance,
+        CuteMixin._addressOf(p), steps,
+    )
+    return path
+
+  @staticmethod
+  @overload(
+      QList[QDoubleVector2D], QGeoCoordinate, float,
+      QGeoProjectionWebMercator, int,
+  )
+  def calculatePeripheralPointsGreatCircle(
+      path: QList[QDoubleVector2D],
+      center: QGeoCoordinate,
+      distance: float,
+      p: QGeoProjectionWebMercator,
+      steps: int,
+  ) -> QList[QDoubleVector2D]:
+    """
+    Calls Qt's 'void
+    QDeclarativeCircleMapItemPrivate::calculatePeripheralPointsGreatCircle(
+    QList<QDoubleVector2D> &path, const QGeoCoordinate &center, qreal
+    distance, const QGeoProjectionWebMercator &p, int steps)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativecirclemapitemprivate.html
+
+    Parameters
+    ----------
+
+    path : QList[QDoubleVector2D]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    center : QGeoCoordinate
+      Passed on as a value: Qt reads the C++ QGeoCoordinate, which stays
+      Python's own.
+
+    distance : float
+      Passed on as it is.
+
+    p : QGeoProjectionWebMercator
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    steps : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QList[QDoubleVector2D]
+      What Qt left in 'path', in that order.
+    """
+    #  void QDeclarativeCircleMapItemPrivate::
+    #      calculatePeripheralPointsGreatCircle(QList<QDoubleVector2D> &path,
+    #      const QGeoCoordinate &center, qreal distance, const
+    #      QGeoProjectionWebMercator &p, int steps)
+    Rituals.call(
+        'ritual_ZN32QDeclarativeCircleMapItemPrivate36calculatePeripheralPo'
+        'intsGreatCircleER5QListI15QDoubleVector2DERK14QGeoCoordinatedRK25Q'
+        'GeoProjectionWebMercatori',
+        CuteMixin._valueOf(path), CuteMixin._valueOf(center), distance,
+        CuteMixin._addressOf(p), steps,
+    )
+    return path
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,8 +316,8 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
   #  'CuteSpace'.
   __implicit_from__ = ('QDeclarativeCircleMapItem',)
 
-  #  A C++ QDeclarativeCircleMapItemPrivate Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
+  #  A C++ QDeclarativeCircleMapItemPrivate Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDeclarativeCircleMapItemPrivate'
 
@@ -508,53 +670,3 @@ class QDeclarativeCircleMapItemPrivate(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN32QDeclarativeCircleMapItemPrivate16updateCirclePathEv',
     )
-
-  @staticmethod
-  def calculatePeripheralPointsGreatCircle(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QDeclarativeCircleMapItemPrivate::calculatePeripheralPointsGreatCircle(
-    QList<QDoubleVector2D> &path, const QGeoCoordinate &center, qreal
-    distance, const QGeoProjectionWebMercator &p, int steps)': names
-    'QList<QDoubleVector2D>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeCircleMapItemPrivate.calculatePeripheralPointsGreatCir"
-        "cle' has no cute function yet. Qt's 'void "
-        "QDeclarativeCircleMapItemPrivate::calculatePeripheralPointsGreatCir"
-        "cle(QList<QDoubleVector2D> &path, const QGeoCoordinate &center, "
-        "qreal distance, const QGeoProjectionWebMercator &p, int steps)': "
-        "names 'QList<QDoubleVector2D>', which has no cute class yet.")
-
-  @staticmethod
-  def calculatePeripheralPointsSimple(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QDeclarativeCircleMapItemPrivate::calculatePeripheralPointsSimple(
-    QList<QDoubleVector2D> &path, const QGeoCoordinate &center, qreal
-    distance, const QGeoProjectionWebMercator &p, int steps)': names
-    'QList<QDoubleVector2D>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeCircleMapItemPrivate.calculatePeripheralPointsSimple' "
-        "has no cute function yet. Qt's 'void "
-        "QDeclarativeCircleMapItemPrivate::calculatePeripheralPointsSimple(Q"
-        "List<QDoubleVector2D> &path, const QGeoCoordinate &center, qreal "
-        "distance, const QGeoProjectionWebMercator &p, int steps)': names "
-        "'QList<QDoubleVector2D>', which has no cute class yet.")
-
-  @staticmethod
-  def includeOnePoleInPath(*__, **_) -> Never:
-    """
-    Qt's 'void QDeclarativeCircleMapItemPrivate::includeOnePoleInPath(
-    QList<QDoubleVector2D> &path, const QGeoCoordinate &center, qreal
-    distance, const QGeoProjectionWebMercator &p)': names
-    'QList<QDoubleVector2D>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QDeclarativeCircleMapItemPrivate.includeOnePoleInPath' has no "
-        "cute function yet. Qt's 'void "
-        "QDeclarativeCircleMapItemPrivate::includeOnePoleInPath(QList<QDoubl"
-        "eVector2D> &path, const QGeoCoordinate &center, qreal distance, "
-        "const QGeoProjectionWebMercator &p)': names "
-        "'QList<QDoubleVector2D>', which has no cute class yet.")

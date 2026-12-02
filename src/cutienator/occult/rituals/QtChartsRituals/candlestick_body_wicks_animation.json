@@ -39,6 +39,7 @@
     "ritual_take_CandlestickBodyWicksAnimation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_CandlestickBodyWicksAnimation": ["address"],
     "ritual_own_ZN29CandlestickBodyWicksAnimation18updateCurrentValueERK8QVariant": [
       "nothing", "address", "address"
     ],

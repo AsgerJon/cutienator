@@ -46,6 +46,7 @@
     "ritual_take_QWaylandShellSurface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWaylandShellSurface": ["address"],
     "ritual_own_ZNK20QWaylandShellSurface10windowTypeEv": ["int", "address"]
   }
 }

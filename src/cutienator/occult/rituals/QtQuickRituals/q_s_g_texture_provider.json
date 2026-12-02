@@ -20,6 +20,7 @@
       "nothing", "address"
     ],
     "ritual_take_QSGTextureProvider": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSGTextureProvider": ["address"],
     "ritual_ZN18QSGTextureProviderC1Ev": ["address"],
     "ritual_list_make_QSGTextureProvider_ptr": ["address"],
     "ritual_list_add_QSGTextureProvider_ptr": [

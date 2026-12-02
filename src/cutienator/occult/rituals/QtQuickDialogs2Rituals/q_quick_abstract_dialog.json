@@ -124,6 +124,7 @@
     "ritual_take_QQuickAbstractDialog": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickAbstractDialog": ["address"],
     "ritual_own_ZN20QQuickAbstractDialog6acceptEv": ["nothing", "address"],
     "ritual_own_ZN20QQuickAbstractDialog6rejectEv": ["nothing", "address"],
     "ritual_own_ZN20QQuickAbstractDialog4doneEi": [

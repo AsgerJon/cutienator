@@ -661,19 +661,20 @@ class Surface3DController(Abstract3DController):
   #  makes each a 'Signal'.
   __qt_signals__ = ('selectedSeriesChanged', 'flipHorizontalGridChanged')
 
-  #  A C++ Surface3DController Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ Surface3DController Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Surface3DController'
 
   #  The functions Qt calls itself that Surface3DController is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
       'surfaceSeriesList': (
-          'QList<QSurface3DSeries *> '
-          'Surface3DController::surfaceSeriesList()',
+          ('_ZN19Surface3DController17surfaceSeriesListEv',
+           ('address', 'list', 'QList|QtDataVisualization:QSurface3DSeries'),
+           ()),
       ),
   }
 
@@ -1425,9 +1426,10 @@ class Surface3DController(Abstract3DController):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QSurface3DSeries *> Surface3DController::surfaceSeriesList()
-    address = self.uglySide.call(
-        'ritual_ZN19Surface3DController17surfaceSeriesListEv',
-    )
+    ritual = 'ritual_ZN19Surface3DController17surfaceSeriesListEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN19Surface3DController17surfaceSeriesListEv'
+    address = self.uglySide.call(ritual)
     from . import QSurface3DSeries
     return QList[QSurface3DSeries]._cuteOwning(address)
 

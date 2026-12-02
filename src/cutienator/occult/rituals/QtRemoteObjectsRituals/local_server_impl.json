@@ -33,6 +33,7 @@
       "nothing", "address", "int"
     ],
     "ritual_take_LocalServerImpl": ["bool", "address", "chars", "address"],
+    "ritual_method_list_LocalServerImpl": ["address"],
     "ritual_own_ZNK15LocalServerImpl21hasPendingConnectionsEv": [
       "bool", "address"
     ],

@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -85,8 +86,9 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
   'cleanupDrawCallData', 'instanceBufferData', 'releaseInstanceBuffer',
   'particleData'. It can be made from Python, in 2 ways; see '__init__'. The
   data members of Qt's QSSGRhiContextPrivate that Python can read are
-  attributes, 8 in all: 'q_ptr', 'm_rhi', 'm_mainRpDesc', 'm_cb', 'm_rt',
-  'm_mainSamples', 'm_mainViewCount', 'm_stats'; see the section 'NAMESPACE'.
+  attributes, 10 in all: 'q_ptr', 'm_rhi', 'm_mainRpDesc', 'm_cb', 'm_rt',
+  'm_textures', 'm_meshes', 'm_mainSamples', 'm_mainViewCount', 'm_stats';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -201,6 +203,8 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
   m_mainRpDesc = Field()
   m_cb = Field()
   m_rt = Field()
+  m_textures = Field()
+  m_meshes = Field()
   m_mainSamples = Field()
   m_mainViewCount = Field()
   m_stats = Field()
@@ -264,6 +268,36 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_get_21QSSGRhiContextPrivate4m_rt')
     from ..QtGui import QRhiRenderTarget
     return QRhiRenderTarget._cuteAt(address)
+
+  @m_textures.GET
+  def _getM_textures(self) -> QSet[QRhiTexture]:
+    """
+    Reads Qt's data member 'QSSGRhiContextPrivate::Textures
+    QSSGRhiContextPrivate::m_textures' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGRhiContextPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member Textures QSSGRhiContextPrivate::m_textures
+    address = self.uglySide.call(
+        'ritual_get_21QSSGRhiContextPrivate10m_textures',
+    )
+    from ..QtGui import QRhiTexture
+    return QSet[QRhiTexture]._cuteInside(address, self)
+
+  @m_meshes.GET
+  def _getM_meshes(self) -> QSet[QSSGRenderMesh]:
+    """
+    Reads Qt's data member 'QSSGRhiContextPrivate::Meshes
+    QSSGRhiContextPrivate::m_meshes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGRhiContextPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member Meshes QSSGRhiContextPrivate::m_meshes
+    address = self.uglySide.call(
+        'ritual_get_21QSSGRhiContextPrivate8m_meshes',
+    )
+    from . import QSSGRenderMesh
+    return QSet[QSSGRenderMesh]._cuteInside(address, self)
 
   @m_mainSamples.GET
   def _getM_mainSamples(self) -> int:
@@ -378,6 +412,41 @@ class QSSGRhiContextPrivate(CuteMixin, metaclass=MetaCute):
     #  writes the data member QRhiRenderTarget * QSSGRhiContextPrivate::m_rt
     self.uglySide.call(
         'ritual_set_21QSSGRhiContextPrivate4m_rt', self._addressOf(value),
+    )
+
+  @m_textures.SET
+  def _setM_textures(self, value: QSet[QRhiTexture]) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiContextPrivate::Textures
+    QSSGRhiContextPrivate::m_textures'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if isinstance(value, (list, tuple)):
+      value = QSet[QRhiTexture](value)
+    if not isinstance(value, QSet[QRhiTexture]):
+      raise TypeException('m_textures', value, QSet[QRhiTexture])
+    #  writes the data member Textures QSSGRhiContextPrivate::m_textures
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate10m_textures',
+        self._valueOf(value),
+    )
+
+  @m_meshes.SET
+  def _setM_meshes(self, value: QSet[QSSGRenderMesh]) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiContextPrivate::Meshes
+    QSSGRhiContextPrivate::m_meshes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRenderMesh
+    if isinstance(value, (list, tuple)):
+      value = QSet[QSSGRenderMesh](value)
+    if not isinstance(value, QSet[QSSGRenderMesh]):
+      raise TypeException('m_meshes', value, QSet[QSSGRenderMesh])
+    #  writes the data member Meshes QSSGRhiContextPrivate::m_meshes
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiContextPrivate8m_meshes', self._valueOf(value),
     )
 
   @m_mainSamples.SET

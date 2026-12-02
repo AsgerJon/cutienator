@@ -222,6 +222,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_take_QAbstractAxis": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAbstractAxis": ["address"],
     "ritual_list_make_QAbstractAxis_ptr": ["address"],
     "ritual_list_add_QAbstractAxis_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QAbstractAxis_ptr": ["long long", "address"],

@@ -30,6 +30,7 @@
     "ritual_take_QtPipeWire_QPipeWireCapture": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtPipeWire_QPipeWireCapture": ["address"],
     "ritual_own_ZNK10QtPipeWire16QPipeWireCapture11frameFormatEv": [
       "address", "address"
     ],

@@ -177,3 +177,45 @@ void ritual_set_16QSGCurveFillNode15CurveNodeVertex2ny(
     float value) {
   self->ny = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QSGCurveFillNode::CurveNodeVertex>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSGCurveFillNode::CurveNodeVertex> *ritual_list_make_QSGCurveFillNode__CurveNodeVertex() {
+  return new QList<QSGCurveFillNode::CurveNodeVertex>();
+}
+
+//  void QList<QSGCurveFillNode::CurveNodeVertex>::append(const
+//      QSGCurveFillNode::CurveNodeVertex &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSGCurveFillNode__CurveNodeVertex(
+    QList<QSGCurveFillNode::CurveNodeVertex> *self,
+    const QSGCurveFillNode::CurveNodeVertex *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSGCurveFillNode::CurveNodeVertex>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSGCurveFillNode__CurveNodeVertex(
+    const QList<QSGCurveFillNode::CurveNodeVertex> *self) {
+  return self->size();
+}
+
+//  const QSGCurveFillNode::CurveNodeVertex
+//      &QList<QSGCurveFillNode::CurveNodeVertex>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSGCurveFillNode::CurveNodeVertex *ritual_list_at_QSGCurveFillNode__CurveNodeVertex(
+    const QList<QSGCurveFillNode::CurveNodeVertex> *self,
+    long long index) {
+  return new QSGCurveFillNode::CurveNodeVertex(self->at(index));
+}
+
+//  QList<QSGCurveFillNode::CurveNodeVertex>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSGCurveFillNode__CurveNodeVertex(
+    QList<QSGCurveFillNode::CurveNodeVertex> *self) {
+  delete self;
+}

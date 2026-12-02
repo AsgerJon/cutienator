@@ -67,8 +67,8 @@ class QTextCodec(QStringConverterBase):
   ------------------
 
   3 of the 32 functions Qt declares: 2 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -410,8 +410,8 @@ class QTextCodec(QStringConverterBase):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTextCodec'
 
-  #  A C++ QTextCodec Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QTextCodec Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTextCodec'
 
@@ -420,9 +420,6 @@ class QTextCodec(QStringConverterBase):
   #  of a program that writes one of them anew is refused, since Qt would
   #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'aliases': (
-          'QList<QByteArray> QTextCodec::aliases() const',
-      ),
       'convertToUnicode': (
           'QString QTextCodec::convertToUnicode(const char *, int, '
           'ConverterState *) const',
@@ -441,6 +438,11 @@ class QTextCodec(QStringConverterBase):
       'name': (
           ('_ZNK10QTextCodec4nameEv',
            ('address', 'value', 'QtCore:QByteArray'),
+           ()),
+      ),
+      'aliases': (
+          ('_ZNK10QTextCodec7aliasesEv',
+           ('address', 'list', 'QList|QtCore:QByteArray'),
            ()),
       ),
       'mibEnum': (
@@ -754,7 +756,10 @@ class QTextCodec(QStringConverterBase):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QTextCodec::aliases() const
-    address = self.uglySide.call('ritual_ZNK10QTextCodec7aliasesEv')
+    ritual = 'ritual_ZNK10QTextCodec7aliasesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK10QTextCodec7aliasesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -864,14 +869,14 @@ class QTextCodec(QStringConverterBase):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QTextCodec::QTextCodec()': the class is abstract, so C++ cannot
-    make one, and the C++ class of ours does not fill in every function it
-    leaves open.
+    make one, and the Cute++ class does not fill in every function it leaves
+    open.
     """
     raise NotImplementedError(
         "'QTextCodec.__init__' has no cute function yet. Qt's "
         "'QTextCodec::QTextCodec()': the class is abstract, so C++ cannot "
-        "make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+        "make one, and the Cute++ class does not fill in every function it "
+        "leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -37,6 +37,9 @@
     ],
     "ritual_own_ZN21QAccessibleToolButton8doActionERK7QString": [
       "nothing", "address", "text"
+    ],
+    "ritual_own_ZNK21QAccessibleToolButton11actionNamesEv": [
+      "address", "address"
     ]
   }
 }

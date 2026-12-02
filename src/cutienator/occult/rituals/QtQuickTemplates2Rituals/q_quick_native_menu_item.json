@@ -41,6 +41,7 @@
     "ritual_take_QQuickNativeMenuItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickNativeMenuItem": ["address"],
     "ritual_get_20QQuickNativeMenuItem12m_parentMenu": ["address", "address"],
     "ritual_set_20QQuickNativeMenuItem12m_parentMenu": [
       "nothing", "address", "address"

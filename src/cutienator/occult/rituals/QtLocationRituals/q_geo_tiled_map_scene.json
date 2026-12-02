@@ -52,6 +52,7 @@
       "nothing", "address"
     ],
     "ritual_take_QGeoTiledMapScene": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGeoTiledMapScene": ["address"],
     "ritual_drop_QGeoTiledMapScene__QSet_QGeoTileSpec": [
       "nothing", "address"
     ]

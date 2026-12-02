@@ -108,8 +108,8 @@ class QGraphicsSceneBspTreeIndex(QGraphicsSceneIndex):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsSceneBspTreeIndex'
 
-  #  A C++ QGraphicsSceneBspTreeIndex Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QGraphicsSceneBspTreeIndex Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGraphicsSceneBspTreeIndex'
 
@@ -254,10 +254,11 @@ class QGraphicsSceneBspTreeIndex(QGraphicsSceneIndex):
     """
     #  QList<QGraphicsItem *> QGraphicsSceneBspTreeIndex::items(Qt::SortOrder
     #      order) const
-    address = self.uglySide.call(
-        'ritual_ZNK26QGraphicsSceneBspTreeIndex5itemsEN2Qt9SortOrderE',
-        order.value,
-    )
+    ritual = 'ritual_ZNK26QGraphicsSceneBspTreeIndex5itemsEN2Qt9SortOrderE'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QGraphicsSceneBspTreeIndex5itemsEN2Qt9SortOrderE')
+    address = self.uglySide.call(ritual, order.value)
     return QList[QGraphicsItem]._cuteOwning(address)
 
   def bspTreeDepth(self) -> int:

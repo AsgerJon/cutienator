@@ -19,17 +19,20 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
+from . import QGeoRouteReply
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
-  from ..QtCore import QMetaObject, QUrl
-  from . import QGeoRouteParserPrivate, QGeoRouteRequest
+  from ..QtCore import QByteArray, QMetaObject, QUrl
+  from . import QGeoRoute, QGeoRouteParserPrivate, QGeoRouteRequest
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+  QGeoRoute = WAIT['QGeoRoute']
   QGeoRouteParserPrivate = WAIT['QGeoRouteParserPrivate']
   QGeoRouteRequest = WAIT['QGeoRouteRequest']
 
@@ -50,9 +53,9 @@ class QGeoRouteParser(QObject):
   -----------
 
   Every function of Qt's QGeoRouteParser that has a ritual and that Python
-  can call so far, 7 names in all: 'metaObject', 'tr', 'd_func',
-  'requestUrl', 'trafficSide', 'setTrafficSide', 'trafficSideChanged'. It can
-  be made from Python, in 1 way; see '__init__'.
+  can call so far, 8 names in all: 'metaObject', 'tr', 'd_func',
+  'parseReply', 'requestUrl', 'trafficSide', 'setTrafficSide',
+  'trafficSideChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +69,6 @@ class QGeoRouteParser(QObject):
     takes.
   - Qt's 'QGeoRouteParser::~QGeoRouteParser()': the destructor: Python never
     removes a C++ QGeoRouteParser.
-  - Qt's 'QGeoRouteReply::Error QGeoRouteParser::parseReply(QList<QGeoRoute>
-    &routes, QString &errorString, const QByteArray &reply) const': names
-    'QList<QGeoRoute>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -89,9 +89,6 @@ class QGeoRouteParser(QObject):
   - Qt tells when it has removed the C++ QGeoRouteParser. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QGeoRouteParser that has no cute function yet,
-    'parseReply', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QGeoRouteParser, each a class in here as in
@@ -170,8 +167,8 @@ class QGeoRouteParser(QObject):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QGeoRouteParserPrivate',)
 
-  #  A C++ QGeoRouteParser Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QGeoRouteParser Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGeoRouteParser'
 
@@ -204,6 +201,54 @@ class QGeoRouteParser(QObject):
     address = self.uglySide.call('ritual_ZNK15QGeoRouteParser10metaObjectEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @overload(QList[QGeoRoute], str, QByteArray)
+  def parseReply(
+      self,
+      routes: QList[QGeoRoute],
+      errorString: str,
+      reply: QByteArray,
+  ) -> Tuple[QGeoRouteReply.Error, QList[QGeoRoute], str]:
+    """
+    Calls Qt's 'QGeoRouteReply::Error
+    QGeoRouteParser::parseReply(QList<QGeoRoute> &routes, QString
+    &errorString, const QByteArray &reply) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeorouteparser.html#parseReply
+
+    Parameters
+    ----------
+
+    routes : QList[QGeoRoute]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    errorString : str
+      Qt reads the text and may change it: the text as Qt left it is given
+      back after the result.
+
+    reply : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    Tuple[QGeoRouteReply.Error, QList[QGeoRoute], str]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QGeoRouteReply.Error(number)' gives. Then what Qt left in 'routes' and
+      'errorString'.
+    """
+    #  QGeoRouteReply::Error QGeoRouteParser::parseReply(QList<QGeoRoute>
+    #      &routes, QString &errorString, const QByteArray &reply) const
+    errorString = Rituals.holdText(errorString)
+    given = QGeoRouteReply.Error(self.uglySide.call(
+        'ritual_ZNK15QGeoRouteParser10parseReplyER5QListI9QGeoRouteER7QStri'
+        'ngRK10QByteArray',
+        self._valueOf(routes), errorString, self._valueOf(reply),
+    ))
+    return given, routes, Rituals.releaseText(errorString)
 
   @overload(QGeoRouteRequest, str)
   def requestUrl(self, request: QGeoRouteRequest, prefix: str) -> QUrl:
@@ -387,17 +432,3 @@ class QGeoRouteParser(QObject):
         'ritual_ZN15QGeoRouteParser18trafficSideChangedENS_11TrafficSideE',
         trafficSide.value,
     )
-
-  @staticmethod
-  def parseReply(*__, **_) -> Never:
-    """
-    Qt's 'QGeoRouteReply::Error QGeoRouteParser::parseReply(QList<QGeoRoute>
-    &routes, QString &errorString, const QByteArray &reply) const': names
-    'QList<QGeoRoute>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGeoRouteParser.parseReply' has no cute function yet. Qt's "
-        "'QGeoRouteReply::Error "
-        "QGeoRouteParser::parseReply(QList<QGeoRoute> &routes, QString "
-        "&errorString, const QByteArray &reply) const': names "
-        "'QList<QGeoRoute>', which has no cute class yet.")

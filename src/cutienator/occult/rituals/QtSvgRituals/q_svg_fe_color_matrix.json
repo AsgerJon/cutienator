@@ -20,6 +20,9 @@
     "ritual_own_ZNK17QSvgFeColorMatrix4typeEv": ["int", "address"],
     "ritual_drop_QSvgFeColorMatrix__QSvgFeColorMatrix_Matrix": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK17QSvgFeColorMatrix5applyERK4QMapI7QString6QImageEP8QPainterRK6QRectFSA_N5QtSvg9UnitTypesESC_": [
+      "address", "address", "address", "address", "address", "address", "unsigned int", "unsigned int"
     ]
   }
 }

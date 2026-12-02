@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QObject, QSet
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -82,10 +82,10 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
   'disableDebugDraw', 'matchOrphanNodes', 'matchOrphanJoints',
   'findPhysicsNodes', 'emitContactCallbacks', 'getPhysics', 'getCooking'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QPhysicsWorld that Python can read are attributes, 26 in all: 'm_joints',
-  'm_newPhysicsNodes', 'm_registeredContacts', 'm_gravity',
-  'm_typicalLength', 'm_typicalSpeed', 'm_defaultDensity', 'm_minTimestep',
-  'm_maxTimestep', 'm_running', 'm_forceDebugDraw',
+  QPhysicsWorld that Python can read are attributes, 27 in all: 'm_joints',
+  'm_newPhysicsNodes', 'm_removedPhysicsNodes', 'm_registeredContacts',
+  'm_gravity', 'm_typicalLength', 'm_typicalSpeed', 'm_defaultDensity',
+  'm_minTimestep', 'm_maxTimestep', 'm_running', 'm_forceDebugDraw',
   'm_hasIndividualDebugDraw', 'm_physicsInitialized', 'm_enableCCD',
   'm_physx', 'm_viewport', 'm_frameAnimator', 'm_scene', 'm_inDesignStudio',
   'm_numThreads', 'm_reportKinematicKinematicCollisions',
@@ -1421,8 +1421,8 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
       'QQmlParserStatus': 'ritual_cast_QPhysicsWorld_QQmlParserStatus',
   }
 
-  #  A C++ QPhysicsWorld Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QPhysicsWorld Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPhysicsWorld'
 
@@ -1438,6 +1438,7 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
   #  function writing it, and writing it is refused.
   m_joints = Field()
   m_newPhysicsNodes = Field()
+  m_removedPhysicsNodes = Field()
   m_registeredContacts = Field()
   m_gravity = Field()
   m_typicalLength = Field()
@@ -1497,6 +1498,22 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
     )
     from . import QAbstractPhysicsNode
     return QList[QAbstractPhysicsNode]._cuteInside(address, self)
+
+  @m_removedPhysicsNodes.GET
+  def _getM_removedPhysicsNodes(self) -> QSet[QAbstractPhysicsNode]:
+    """
+    Reads Qt's data member 'QSet<QAbstractPhysicsNode *>
+    QPhysicsWorld::m_removedPhysicsNodes' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QPhysicsWorld. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QAbstractPhysicsNode *>
+    #      QPhysicsWorld::m_removedPhysicsNodes
+    address = self.uglySide.call(
+        'ritual_get_13QPhysicsWorld21m_removedPhysicsNodes',
+    )
+    from . import QAbstractPhysicsNode
+    return QSet[QAbstractPhysicsNode]._cuteInside(address, self)
 
   @m_registeredContacts.GET
   def _getM_registeredContacts(self) -> QList[BodyContact]:
@@ -1946,6 +1963,29 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
     #      QPhysicsWorld::m_newPhysicsNodes
     self.uglySide.call(
         'ritual_set_13QPhysicsWorld17m_newPhysicsNodes',
+        self._valueOf(value),
+    )
+
+  @m_removedPhysicsNodes.SET
+  def _setM_removedPhysicsNodes(
+      self,
+      value: QSet[QAbstractPhysicsNode],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<QAbstractPhysicsNode *>
+    QPhysicsWorld::m_removedPhysicsNodes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QAbstractPhysicsNode
+    if isinstance(value, (list, tuple)):
+      value = QSet[QAbstractPhysicsNode](value)
+    if not isinstance(value, QSet[QAbstractPhysicsNode]):
+      raise TypeException(
+          'm_removedPhysicsNodes', value, QSet[QAbstractPhysicsNode])
+    #  writes the data member QSet<QAbstractPhysicsNode *>
+    #      QPhysicsWorld::m_removedPhysicsNodes
+    self.uglySide.call(
+        'ritual_set_13QPhysicsWorld21m_removedPhysicsNodes',
         self._valueOf(value),
     )
 

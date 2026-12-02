@@ -171,6 +171,12 @@
     ],
     "ritual_drop_QFSFileEngine__QAbstractFileEngine_IteratorUniquePtr": [
       "nothing", "address"
+    ],
+    "ritual_own_ZN13QFSFileEngine11setFileTimeERK9QDateTimeN11QFileDevice8FileTimeE": [
+      "bool", "address", "address", "int"
+    ],
+    "ritual_own_ZNK13QFSFileEngine8fileTimeEN11QFileDevice8FileTimeE": [
+      "address", "address", "int"
     ]
   }
 }

@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qsgbatchrenderer_p.h, Qt 6.12.0. Changes
 //  made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -267,4 +269,46 @@ void ritual_set_16QSGBatchRenderer4Node15becameBatchRoot(
     QSGBatchRenderer::Node *self,
     uint value) {
   self->becameBatchRoot = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QSGBatchRenderer::Node *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QSGBatchRenderer::Node *> *ritual_qset_make_QSGBatchRenderer__Node_ptr() {
+  return new QSet<QSGBatchRenderer::Node *>();
+}
+
+//  void QSet<QSGBatchRenderer::Node *>::insert(const QSGBatchRenderer::Node
+//      * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QSGBatchRenderer__Node_ptr(
+    QSet<QSGBatchRenderer::Node *> *self,
+    QSGBatchRenderer::Node *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QSGBatchRenderer::Node *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QSGBatchRenderer__Node_ptr(
+    const QSet<QSGBatchRenderer::Node *> *self) {
+  return self->size();
+}
+
+//  const QSGBatchRenderer::Node * &QSet<QSGBatchRenderer::Node
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::Node *ritual_qset_at_QSGBatchRenderer__Node_ptr(
+    const QSet<QSGBatchRenderer::Node *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QSGBatchRenderer::Node *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QSGBatchRenderer__Node_ptr(
+    QSet<QSGBatchRenderer::Node *> *self) {
+  delete self;
 }

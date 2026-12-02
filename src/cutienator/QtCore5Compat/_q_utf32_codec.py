@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import DataEndianness, QList
 from . import QTextCodec
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -50,15 +52,14 @@ class QUtf32Codec(QTextCodec):
   Every function of Qt's QUtf32Codec that has a ritual and that Python can
   call so far, 5 names in all: 'name', 'aliases', 'mibEnum',
   'convertToUnicode', 'convertFromUnicode'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QUtf32Codec that Python can
+  read are attributes, 1 in all: 'e'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QUtf32Codec::~QUtf32Codec()': the destructor: Python never removes
     a C++ QUtf32Codec.
-  - Qt's 'reads the data member DataEndianness QUtf32Codec::e': gives the
-    enum 'DataEndianness', whose class cannot be named here.
 
   What to expect
   --------------
@@ -85,8 +86,8 @@ class QUtf32Codec(QTextCodec):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QUtf32Codec'
 
-  #  A C++ QUtf32Codec Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QUtf32Codec Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QUtf32Codec'
 
@@ -95,12 +96,26 @@ class QUtf32Codec(QTextCodec):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QUtf32Codec, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  e = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @e.GET
+  def _getE(self) -> DataEndianness:
+    """
+    Reads Qt's data member 'DataEndianness QUtf32Codec::e'.
+    """
+    #  reads the data member DataEndianness QUtf32Codec::e
+    return DataEndianness(self.uglySide.call('ritual_get_11QUtf32Codec1e'))
 
   def name(self) -> QByteArray:
     """
@@ -135,7 +150,10 @@ class QUtf32Codec(QTextCodec):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QByteArray> QUtf32Codec::aliases() const
-    address = self.uglySide.call('ritual_ZNK11QUtf32Codec7aliasesEv')
+    ritual = 'ritual_ZNK11QUtf32Codec7aliasesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QUtf32Codec7aliasesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -240,6 +258,17 @@ class QUtf32Codec(QTextCodec):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @e.SET
+  def _setE(self, value: DataEndianness) -> None:
+    """
+    Writes Qt's data member 'DataEndianness QUtf32Codec::e'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, DataEndianness):
+      raise TypeException('e', value, DataEndianness)
+    #  writes the data member DataEndianness QUtf32Codec::e
+    self.uglySide.call('ritual_set_11QUtf32Codec1e', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

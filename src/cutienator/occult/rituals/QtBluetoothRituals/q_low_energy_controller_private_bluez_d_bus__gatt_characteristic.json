@@ -7,6 +7,21 @@
   "sigils": {
     "ritual_ZN36QLowEnergyControllerPrivateBluezDBus18GattCharacteristicC1Ev": [
       "address"
+    ],
+    "ritual_list_make_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic": [
+      "address"
+    ],
+    "ritual_list_add_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic": [
+      "nothing", "address"
     ]
   }
 }

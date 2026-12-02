@@ -47,3 +47,46 @@ void ritual_set_26QSGDistanceFieldGlyphCache13GlyphPosition8position(
     const QPointF *value) {
   self->position = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QSGDistanceFieldGlyphCache::GlyphPosition>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSGDistanceFieldGlyphCache::GlyphPosition> *ritual_list_make_QSGDistanceFieldGlyphCache__GlyphPosition() {
+  return new QList<QSGDistanceFieldGlyphCache::GlyphPosition>();
+}
+
+//  void QList<QSGDistanceFieldGlyphCache::GlyphPosition>::append(const
+//      QSGDistanceFieldGlyphCache::GlyphPosition &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSGDistanceFieldGlyphCache__GlyphPosition(
+    QList<QSGDistanceFieldGlyphCache::GlyphPosition> *self,
+    const QSGDistanceFieldGlyphCache::GlyphPosition *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSGDistanceFieldGlyphCache::GlyphPosition>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSGDistanceFieldGlyphCache__GlyphPosition(
+    const QList<QSGDistanceFieldGlyphCache::GlyphPosition> *self) {
+  return self->size();
+}
+
+//  const QSGDistanceFieldGlyphCache::GlyphPosition
+//      &QList<QSGDistanceFieldGlyphCache::GlyphPosition>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QSGDistanceFieldGlyphCache::GlyphPosition *ritual_list_at_QSGDistanceFieldGlyphCache__GlyphPosition(
+    const QList<QSGDistanceFieldGlyphCache::GlyphPosition> *self,
+    long long index) {
+  return new QSGDistanceFieldGlyphCache::GlyphPosition(self->at(index));
+}
+
+//  QList<QSGDistanceFieldGlyphCache::GlyphPosition>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSGDistanceFieldGlyphCache__GlyphPosition(
+    QList<QSGDistanceFieldGlyphCache::GlyphPosition> *self) {
+  delete self;
+}

@@ -66,6 +66,7 @@
     "ritual_take_QPlatformVideoSink": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlatformVideoSink": ["address"],
     "ritual_own_ZN18QPlatformVideoSink6setRhiEP4QRhi": [
       "nothing", "address", "address"
     ],

@@ -80,6 +80,7 @@
     "ritual_take_QVirtualKeyboardSelectionListModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QVirtualKeyboardSelectionListModel": ["address"],
     "ritual_own_ZNK34QVirtualKeyboardSelectionListModel8rowCountERK11QModelIndex": [
       "int", "address", "address"
     ],
@@ -98,6 +99,9 @@
     ],
     "ritual_list_drop_QVirtualKeyboardSelectionListModel__Type": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK34QVirtualKeyboardSelectionListModel9roleNamesEv": [
+      "address", "address"
     ]
   }
 }

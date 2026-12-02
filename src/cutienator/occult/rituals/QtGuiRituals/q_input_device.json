@@ -46,6 +46,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QInputDevice": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QInputDevice": ["address"],
     "ritual_drop_QInputDevice__QList_const_QInputDevice": [
       "nothing", "address"
     ]

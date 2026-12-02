@@ -44,6 +44,7 @@
     "ritual_ZN10QQuickPane6d_funcEv": ["address", "address"],
     "ritual_ZNK10QQuickPane6d_funcEv": ["address", "address"],
     "ritual_take_QQuickPane": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickPane": ["address"],
     "ritual_own_ZN10QQuickPane17componentCompleteEv": ["nothing", "address"],
     "ritual_own_ZN10QQuickPane17contentItemChangeEP10QQuickItemS1_": [
       "nothing", "address", "address", "address"

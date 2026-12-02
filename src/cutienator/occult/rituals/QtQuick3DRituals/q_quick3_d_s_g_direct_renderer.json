@@ -33,6 +33,7 @@
     "ritual_take_QQuick3DSGDirectRenderer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DSGDirectRenderer": ["address"],
     "ritual_get_24QQuick3DSGDirectRenderer10m_renderer": [
       "address", "address"
     ],

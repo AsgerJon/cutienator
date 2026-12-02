@@ -179,8 +179,8 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformIntegration'
 
-  #  A C++ QPlatformIntegration Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QPlatformIntegration Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlatformIntegration'
 
@@ -193,13 +193,6 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
           'QPlatformSharedGraphicsCache '
           '*QPlatformIntegration::createPlatformSharedGraphicsCache(const '
           'char *) const',
-      ),
-      'possibleKeys': (
-          'QList<int> QPlatformIntegration::possibleKeys(const QKeyEvent '
-          '*) const',
-      ),
-      'themeNames': (
-          'QStringList QPlatformIntegration::themeNames() const',
       ),
   }
 
@@ -332,9 +325,21 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
            ('int', 'flags', 'QtCore:Qt.KeyboardModifier'),
            ()),
       ),
+      'possibleKeys': (
+          ('_ZNK20QPlatformIntegration12possibleKeysEPK9QKeyEvent',
+           ('address', 'list', 'QList|number:int'),
+           (
+               ('address', 'address', 'QtGui:QKeyEvent'),
+           )),
+      ),
       'keyMapper': (
           ('_ZNK20QPlatformIntegration9keyMapperEv',
            ('address', 'address', 'QtGui:QPlatformKeyMapper'),
+           ()),
+      ),
+      'themeNames': (
+          ('_ZNK20QPlatformIntegration10themeNamesEv',
+           ('address', 'list', 'QList|text'),
            ()),
       ),
       'createPlatformTheme': (
@@ -998,10 +1003,11 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
     """
     #  QList<int> QPlatformIntegration::possibleKeys(const QKeyEvent *a0)
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK20QPlatformIntegration12possibleKeysEPK9QKeyEvent',
-        self._addressOf(a0),
-    )
+    ritual = 'ritual_ZNK20QPlatformIntegration12possibleKeysEPK9QKeyEvent'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK20QPlatformIntegration12possibleKeysEPK9QKeyEvent')
+    address = self.uglySide.call(ritual, self._addressOf(a0))
     return QList[int]._cuteOwning(address)
 
   def keyMapper(self) -> Optional[QPlatformKeyMapper]:
@@ -1040,9 +1046,10 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QPlatformIntegration::themeNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QPlatformIntegration10themeNamesEv',
-    )
+    ritual = 'ritual_ZNK20QPlatformIntegration10themeNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK20QPlatformIntegration10themeNamesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(str)

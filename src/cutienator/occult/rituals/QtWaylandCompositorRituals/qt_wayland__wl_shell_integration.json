@@ -81,6 +81,7 @@
     "ritual_take_QtWayland_WlShellIntegration": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtWayland_WlShellIntegration": ["address"],
     "ritual_own_ZN9QtWayland18WlShellIntegration11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
     ],

@@ -102,6 +102,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QCustom3DItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCustom3DItem": ["address"],
     "ritual_list_make_QCustom3DItem_ptr": ["address"],
     "ritual_list_add_QCustom3DItem_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QCustom3DItem_ptr": ["long long", "address"],

@@ -226,6 +226,267 @@ inline bool QCosmeticStroker::clipLine(qreal &x1, qreal &y1, qreal &x2, qreal &y
     lastPixel.x = INT_MIN;
     return true;
 }
+
+//  from src/gui/painting/qcosmeticstroker.cpp, line 39, as local:qcosmeticstroker.cpp:FDot16FixedDiv
+#if defined(Q_PROCESSOR_X86_64)
+inline static FDot16 FDot16FixedDiv(int x, int y)
+{
+#if Q_PROCESSOR_WORDSIZE == 8
+    return FDot16(x) * (1<<16) / y;
+#else
+    if (qAbs(x) > 0x7fff)
+        return static_cast<qlonglong>(x) * (1<<16) / y;
+    return x * (1<<16) / y;
+#endif
+}
+#endif  // defined(Q_PROCESSOR_X86_64)
+
+//  from src/gui/painting/qcosmeticstroker.cpp, line 343, as _ZN16QCosmeticStroker8drawLineERK7QPointFS2_
+inline void QCosmeticStroker::drawLine(const QPointF &p1, const QPointF &p2)
+{
+    QPointF start = p1 * state->matrix;
+    QPointF end = p2 * state->matrix;
+
+    if (start == end) {
+        drawPoints(&p1, 1);
+        return;
+    }
+
+    patternOffset = state->lastPen.dashOffset()*64;
+    lastPixel.x = INT_MIN;
+    lastPixel.y = INT_MIN;
+
+    stroke(this, start.x(), start.y(), end.x(), end.y(), drawCaps ? CapBegin|CapEnd : 0);
+
+    blend(current_span, spans, &state->penData);
+    current_span = 0;
+}
+
+//  from src/gui/painting/qcosmeticstroker.cpp, line 497, as _ZN16QCosmeticStroker8drawPathERK11QVectorPath
+inline void QCosmeticStroker::drawPath(const QVectorPath &path)
+{
+//    qDebug() << ">>>> drawpath" << path.convertToPainterPath()
+//             << "antialiasing:" << (bool)(state->renderHints & QPainter::Antialiasing) << " implicit close:" << path.hasImplicitClose();
+    if (path.isEmpty())
+        return;
+
+    const qreal *points = path.points();
+    const QPainterPath::ElementType *type = path.elements();
+
+    if (type) {
+        const QPainterPath::ElementType *end = type + path.elementCount();
+
+        while (type < end) {
+            Q_ASSERT(type == path.elements() || *type == QPainterPath::MoveToElement);
+
+            QPointF p = QPointF(points[0], points[1]) * state->matrix;
+            patternOffset = state->lastPen.dashOffset()*64;
+            lastPixel.x = INT_MIN;
+            lastPixel.y = INT_MIN;
+
+            bool closed;
+            const QPainterPath::ElementType *e = subPath(type, end, points, &closed);
+            if (closed) {
+                const qreal *p = points + 2*(e-type);
+                QPointF p1 = QPointF(p[-4], p[-3]) * state->matrix;
+                QPointF p2 = QPointF(p[-2], p[-1]) * state->matrix;
+                calculateLastPoint(p1.x(), p1.y(), p2.x(), p2.y());
+            }
+            int caps = (!closed && drawCaps) ? CapBegin : NoCaps;
+//            qDebug() << "closed =" << closed << capString(caps);
+
+            points += 2;
+            ++type;
+
+            while (type < e) {
+                QPointF p2 = QPointF(points[0], points[1]) * state->matrix;
+                switch (*type) {
+                case QPainterPath::MoveToElement:
+                    Q_ASSERT(!"Logic error");
+                    break;
+
+                case QPainterPath::LineToElement:
+                    if (!closed && drawCaps && type == e - 1)
+                        caps |= CapEnd;
+                    stroke(this, p.x(), p.y(), p2.x(), p2.y(), caps);
+                    p = p2;
+                    points += 2;
+                    ++type;
+                    break;
+
+                case QPainterPath::CurveToElement: {
+                    if (!closed && drawCaps && type == e - 3)
+                        caps |= CapEnd;
+                    QPointF p3 = QPointF(points[2], points[3]) * state->matrix;
+                    QPointF p4 = QPointF(points[4], points[5]) * state->matrix;
+                    renderCubic(p, p2, p3, p4, caps);
+                    p = p4;
+                    type += 3;
+                    points += 6;
+                    break;
+                }
+                case QPainterPath::CurveToDataElement:
+                    Q_ASSERT(!"QPainterPath::toSubpathPolygons(), bad element type");
+                    break;
+                }
+                caps = NoCaps;
+            }
+        }
+    } else { // !type, simple polygon
+        QPointF p = QPointF(points[0], points[1]) * state->matrix;
+        QPointF movedTo = p;
+        patternOffset = state->lastPen.dashOffset()*64;
+        lastPixel.x = INT_MIN;
+        lastPixel.y = INT_MIN;
+
+        const qreal *begin = points;
+        const qreal *end = points + 2*path.elementCount();
+        // handle closed path case
+        bool closed = path.hasImplicitClose() || (points[0] == end[-2] && points[1] == end[-1]);
+        int caps = (!closed && drawCaps) ? CapBegin : NoCaps;
+        if (closed) {
+            QPointF p2;
+            if (points[0] == end[-2] && points[1] == end[-1] && path.elementCount() > 2)
+                p2 = QPointF(end[-4], end[-3]) * state->matrix;
+            else
+                p2 = QPointF(end[-2], end[-1]) * state->matrix;
+            calculateLastPoint(p2.x(), p2.y(), p.x(), p.y());
+        }
+
+        bool fastPenAliased = (state->flags.fast_pen && !state->flags.antialiased);
+        points += 2;
+        while (points < end) {
+            QPointF p2 = QPointF(points[0], points[1]) * state->matrix;
+
+            if (!closed && drawCaps && points == end - 2)
+                caps |= CapEnd;
+
+            bool moveNextStart = stroke(this, p.x(), p.y(), p2.x(), p2.y(), caps);
+
+            /* fix for gaps in polylines with fastpen and aliased in a sequence
+               of points with small distances: if current point p2 has been dropped
+               out, keep last non dropped point p.
+
+               However, if the line was completely outside the devicerect, we
+               still need to update p to avoid drawing the line after this one from
+               a bad starting position.
+            */
+            if (!fastPenAliased || moveNextStart || points == begin + 2 || points == end - 2)
+                p = p2;
+            points += 2;
+            caps = NoCaps;
+        }
+        if (path.hasImplicitClose())
+            stroke(this, p.x(), p.y(), movedTo.x(), movedTo.y(), NoCaps);
+    }
+
+
+    blend(current_span, spans, &state->penData);
+    current_span = 0;
+}
+
+//  from src/gui/painting/qcosmeticstroker.cpp, line 376, as _ZN16QCosmeticStroker10drawPointsEPK7QPointFi
+inline void QCosmeticStroker::drawPoints(const QPointF *points, int num)
+{
+    const QPointF *end = points + num;
+    while (points < end) {
+        QPointF p = (*points) * state->matrix;
+        drawPixel(this, std::floor(p.x()), std::floor(p.y()), 255);
+        ++points;
+    }
+
+    blend(current_span, spans, &state->penData);
+    current_span = 0;
+}
+
+//  from src/gui/painting/qcosmeticstroker.cpp, line 389, as _ZN16QCosmeticStroker18calculateLastPointEdddd
+inline void QCosmeticStroker::calculateLastPoint(qreal rx1, qreal ry1, qreal rx2, qreal ry2)
+{
+    // this is basically the same code as used in the aliased stroke method,
+    // but it only determines the direction and last point of a line
+    //
+    // This is being used to have proper dropout control for closed contours
+    // by calculating the direction and last pixel of the last segment in the contour.
+    // the info is then used to perform dropout control when drawing the first line segment
+    // of the contour
+    lastPixel.x = INT_MIN;
+    lastPixel.y = INT_MIN;
+
+    if (clipLine(rx1, ry1, rx2, ry2))
+        return;
+
+    int x1 = toF26Dot6(rx1);
+    int y1 = toF26Dot6(ry1);
+    int x2 = toF26Dot6(rx2);
+    int y2 = toF26Dot6(ry2);
+
+    int dx = qAbs(x2 - x1);
+    int dy = qAbs(y2 - y1);
+
+    if (dx < dy) {
+        // vertical
+        bool swapped = false;
+        if (y1 > y2) {
+            swapped = true;
+            qSwap(y1, y2);
+            qSwap(x1, x2);
+        }
+        FDot16 xinc = FDot16FixedDiv(x2 - x1, y2 - y1);
+        FDot16 x = FDot16(x1) * (1<<10);
+
+        int y = (y1 + 32) >> 6;
+        int ys = (y2 + 32) >> 6;
+
+        int round = (xinc > 0) ? 32 : 0;
+        if (y != ys) {
+            x += ((y * (1<<6)) + round - y1) * xinc >> 6;
+
+            if (swapped) {
+                lastPixel.x = x >> 16;
+                lastPixel.y = y;
+                lastDir = QCosmeticStroker::BottomToTop;
+            } else {
+                lastPixel.x = (x + (ys - y - 1)*xinc) >> 16;
+                lastPixel.y = ys - 1;
+                lastDir = QCosmeticStroker::TopToBottom;
+            }
+            lastAxisAligned = qAbs(xinc) < (1 << 14);
+        }
+    } else {
+        // horizontal
+        if (!dx)
+            return;
+
+        bool swapped = false;
+        if (x1 > x2) {
+            swapped = true;
+            qSwap(x1, x2);
+            qSwap(y1, y2);
+        }
+        FDot16 yinc = FDot16FixedDiv(y2 - y1, x2 - x1);
+        FDot16 y = FDot16(y1) * (1 << 10);
+
+        int x = (x1 + 32) >> 6;
+        int xs = (x2 + 32) >> 6;
+
+        int round = (yinc > 0) ? 32 : 0;
+        if (x != xs) {
+            y += ((x * (1<<6)) + round - x1) * yinc >> 6;
+
+            if (swapped) {
+                lastPixel.x = x;
+                lastPixel.y = y >> 16;
+                lastDir = QCosmeticStroker::RightToLeft;
+            } else {
+                lastPixel.x = xs - 1;
+                lastPixel.y = (y + (xs - x - 1)*yinc) >> 16;
+                lastDir = QCosmeticStroker::LeftToRight;
+            }
+            lastAxisAligned = qAbs(yinc) < (1 << 14);
+        }
+    }
+//    qDebug() << "   moveTo: setting last pixel to x/y dir" << lastPixel.x << lastPixel.y << lastDir;
+}
 //  -----------------------------------------------------------------------
 
 //  QCosmeticStroker::~QCosmeticStroker()

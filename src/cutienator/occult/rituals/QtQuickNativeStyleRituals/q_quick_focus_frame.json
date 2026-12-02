@@ -21,6 +21,7 @@
     "ritual_ZNK16QQuickFocusFrame21getDescriptionForItemEP10QQuickItem": [
       "address", "address", "address"
     ],
-    "ritual_take_QQuickFocusFrame": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickFocusFrame": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickFocusFrame": ["address"]
   }
 }

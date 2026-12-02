@@ -79,6 +79,7 @@
     ],
     "ritual_take_QtVirtualKeyboard_ShadowInputContext": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QtVirtualKeyboard_ShadowInputContext": ["address"]
   }
 }

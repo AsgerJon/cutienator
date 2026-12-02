@@ -22,10 +22,10 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtQml import QQmlEngine, QQmlGuardImpl
@@ -54,9 +54,10 @@ class QObjectRegistrySingleton(QObject):
   -----------
 
   Every function of Qt's QObjectRegistrySingleton that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'registerRef',
-  'deregisterRef', 'add', 'remove', 'registryForObject', 'registryForEngine',
-  'notifyRefs'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 10 names in all: 'metaObject', 'tr', 'registerRef',
+  'deregisterRef', 'add', 'remove', 'objects', 'registryForObject',
+  'registryForEngine', 'notifyRefs'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +70,6 @@ class QObjectRegistrySingleton(QObject):
     Qt's own inner workings.
   - Qt's 'QObjectRegistrySingleton::~QObjectRegistrySingleton()': the
     destructor: Python never removes a C++ QObjectRegistrySingleton.
-  - Qt's 'QSet<QObject *> QObjectRegistrySingleton::objects(const QString
-    &key) const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -91,9 +90,6 @@ class QObjectRegistrySingleton(QObject):
   - Qt tells when it has removed the C++ QObjectRegistrySingleton. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QObjectRegistrySingleton that has no cute function yet,
-    'objects', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QObjectRegistrySingleton, each a class in
@@ -574,8 +570,8 @@ class QObjectRegistrySingleton(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QObjectRegistrySingleton'
 
-  #  A C++ QObjectRegistrySingleton Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QObjectRegistrySingleton Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QObjectRegistrySingleton'
 
@@ -612,6 +608,34 @@ class QObjectRegistrySingleton(QObject):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @overload(str)
+  def objects(self, key: str) -> QSet[QObject]:
+    """
+    Calls Qt's 'QSet<QObject *> QObjectRegistrySingleton::objects(const
+    QString &key) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qobjectregistrysingleton.html#objects
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QSet[QObject]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QObject *> QObjectRegistrySingleton::objects(const QString &key)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK24QObjectRegistrySingleton7objectsERK7QString', key,
+    )
+    return QSet[QObject]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -819,14 +843,3 @@ class QObjectRegistrySingleton(QObject):
         'tNS_12NotificationE',
         key, self._addressOf(obj, 'QObject'), notification.value,
     )
-
-  @staticmethod
-  def objects(*__, **_) -> Never:
-    """
-    Qt's 'QSet<QObject *> QObjectRegistrySingleton::objects(const QString
-    &key) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QObjectRegistrySingleton.objects' has no cute function yet. Qt's "
-        "'QSet<QObject *> QObjectRegistrySingleton::objects(const QString "
-        "&key) const': gives a type Python has no way to take yet.")

@@ -68,6 +68,7 @@
       "bool"
     ],
     "ritual_take_PlaneGeometry": ["bool", "address", "chars", "address"],
+    "ritual_method_list_PlaneGeometry": ["address"],
     "ritual_drop_PlaneGeometry__PlaneGeometry_GeometryData": [
       "nothing", "address"
     ],

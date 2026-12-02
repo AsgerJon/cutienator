@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QObject, QStringList
+from ..QtCore import Qt, QList, QObject, QSet, QStringList
 from ..QtGui import QInputMethod, QInputMethodEvent
 from . import QtVirtualKeyboard
 
@@ -60,7 +60,7 @@ class QVirtualKeyboardInputContextPrivate(QObject):
   -----------
 
   Every function of Qt's QVirtualKeyboardInputContextPrivate that has a
-  ritual and that Python can call so far, 47 names in all: 'metaObject',
+  ritual and that Python can call so far, 48 names in all: 'metaObject',
   'tr', 'q_func', 'init', 'focus', 'setFocus', 'keyboardRectangle',
   'setKeyboardRectangle', 'previewRectangle', 'setPreviewRectangle',
   'previewVisible', 'setPreviewVisible', 'locale', 'setLocale', 'inputItem',
@@ -72,18 +72,18 @@ class QVirtualKeyboardInputContextPrivate(QObject):
   'hideInputPanel', 'updateAvailableLocales', 'forceCursorPosition',
   'onInputItemChanged', 'sendPreedit', 'sendInputMethodEvent', 'reset',
   'commit', 'update', 'invokeAction', 'maybeCloseOnReturn', 'filterEvent',
-  'testAttribute', 'findAttribute', 'isEmptyState',
+  'addSelectionAttribute', 'testAttribute', 'findAttribute', 'isEmptyState',
   'updateSelectionControlVisible'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QVirtualKeyboardInputContextPrivate
-  that Python can read are attributes, 24 in all: 'q_ptr',
+  that Python can read are attributes, 26 in all: 'q_ptr',
   'platformInputContext', 'inputEngine', '_shiftHandler', 'keyboardRect',
   'previewRect', '_previewVisible', 'animating', '_focus', 'stateFlags',
   'cursorPosition', 'anchorPosition', 'forceAnchorPosition',
   '_forceCursorPosition', 'inputMethodHints', 'preeditText',
   'preeditTextAttributes', 'surroundingText', 'selectedText',
   'anchorRectangle', 'cursorRectangle', 'selectionControlVisible',
-  'anchorRectIntersectsClipRect', 'cursorRectIntersectsClipRect'; see the
-  section 'NAMESPACE'.
+  'anchorRectIntersectsClipRect', 'cursorRectIntersectsClipRect',
+  'activeNavigationKeys', 'activeKeys'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,9 +103,6 @@ class QVirtualKeyboardInputContextPrivate(QObject):
   - Qt's 'QVirtualKeyboardInputContextPrivate::
     ~QVirtualKeyboardInputContextPrivate()': the destructor: Python never
     removes a C++ QVirtualKeyboardInputContextPrivate.
-  - Qt's 'void QVirtualKeyboardInputContextPrivate::addSelectionAttribute(
-    QList<QInputMethodEvent::Attribute> &attributes)': names
-    'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
   - Qt's 'void QVirtualKeyboardInputContextPrivate::setState(const State
     &state)': names 'QVirtualKeyboardInputContextPrivate::State', which has
     no cute class yet.
@@ -136,9 +133,8 @@ class QVirtualKeyboardInputContextPrivate(QObject):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QVirtualKeyboardInputContextPrivate that has no cute
-    function yet, 'addSelectionAttribute', 'clearState', 'setState',
-    'testState', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    function yet, 'clearState', 'setState', 'testState', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QVirtualKeyboardInputContextPrivate, each a
@@ -235,8 +231,8 @@ class QVirtualKeyboardInputContextPrivate(QObject):
       'navigationKeyPressed', 'navigationKeyReleased',
   )
 
-  #  A C++ QVirtualKeyboardInputContextPrivate Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ QVirtualKeyboardInputContextPrivate Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QVirtualKeyboardInputContextPrivate'
 
@@ -274,6 +270,8 @@ class QVirtualKeyboardInputContextPrivate(QObject):
   selectionControlVisible = Field()
   anchorRectIntersectsClipRect = Field()
   cursorRectIntersectsClipRect = Field()
+  activeNavigationKeys = Field()
+  activeKeys = Field()
 
   #  Virtual Variables
 
@@ -606,6 +604,39 @@ class QVirtualKeyboardInputContextPrivate(QObject):
         'ritual_get_35QVirtualKeyboardInputContextPrivate28cursorRectInters'
         'ectsClipRect',
     )
+
+  @activeNavigationKeys.GET
+  def _getActiveNavigationKeys(self) -> QSet[int]:
+    """
+    Reads Qt's data member 'QSet<int>
+    QVirtualKeyboardInputContextPrivate::activeNavigationKeys' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QVirtualKeyboardInputContextPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSet<int>
+    #      QVirtualKeyboardInputContextPrivate::activeNavigationKeys
+    address = self.uglySide.call(
+        'ritual_get_35QVirtualKeyboardInputContextPrivate20activeNavigation'
+        'Keys',
+    )
+    return QSet[int]._cuteInside(address, self)
+
+  @activeKeys.GET
+  def _getActiveKeys(self) -> QSet['quint32']:
+    """
+    Reads Qt's data member 'QSet<quint32>
+    QVirtualKeyboardInputContextPrivate::activeKeys' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QVirtualKeyboardInputContextPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSet<quint32>
+    #      QVirtualKeyboardInputContextPrivate::activeKeys
+    address = self.uglySide.call(
+        'ritual_get_35QVirtualKeyboardInputContextPrivate10activeKeys',
+    )
+    return QSet['quint32']._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -1366,6 +1397,43 @@ class QVirtualKeyboardInputContextPrivate(QObject):
         value,
     )
 
+  @activeNavigationKeys.SET
+  def _setActiveNavigationKeys(self, value: QSet[int]) -> None:
+    """
+    Writes Qt's data member 'QSet<int>
+    QVirtualKeyboardInputContextPrivate::activeNavigationKeys'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[int](value)
+    if not isinstance(value, QSet[int]):
+      raise TypeException('activeNavigationKeys', value, QSet[int])
+    #  writes the data member QSet<int>
+    #      QVirtualKeyboardInputContextPrivate::activeNavigationKeys
+    self.uglySide.call(
+        'ritual_set_35QVirtualKeyboardInputContextPrivate20activeNavigation'
+        'Keys',
+        self._valueOf(value),
+    )
+
+  @activeKeys.SET
+  def _setActiveKeys(self, value: QSet['quint32']) -> None:
+    """
+    Writes Qt's data member 'QSet<quint32>
+    QVirtualKeyboardInputContextPrivate::activeKeys'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet['quint32'](value)
+    if not isinstance(value, QSet['quint32']):
+      raise TypeException('activeKeys', value, QSet['quint32'])
+    #  writes the data member QSet<quint32>
+    #      QVirtualKeyboardInputContextPrivate::activeKeys
+    self.uglySide.call(
+        'ritual_set_35QVirtualKeyboardInputContextPrivate10activeKeys',
+        self._valueOf(value),
+    )
+
   @overload(bool)
   def setFocus(self, focus: bool) -> None:
     """
@@ -2057,6 +2125,41 @@ class QVirtualKeyboardInputContextPrivate(QObject):
         self._addressOf(event),
     )
 
+  @overload(QList[QInputMethodEvent.Attribute])
+  def addSelectionAttribute(
+      self,
+      attributes: QList[QInputMethodEvent.Attribute],
+  ) -> QList[QInputMethodEvent.Attribute]:
+    """
+    Calls Qt's 'void
+    QVirtualKeyboardInputContextPrivate::addSelectionAttribute(
+    QList<QInputMethodEvent::Attribute> &attributes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvirtualkeyboardinputcontextprivate.html
+
+    Parameters
+    ----------
+
+    attributes : QList[QInputMethodEvent.Attribute]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[QInputMethodEvent.Attribute]
+      What Qt left in 'attributes', in that order.
+    """
+    #  void QVirtualKeyboardInputContextPrivate::addSelectionAttribute(
+    #      QList<QInputMethodEvent::Attribute> &attributes)
+    self.uglySide.call(
+        'ritual_ZN35QVirtualKeyboardInputContextPrivate21addSelectionAttrib'
+        'uteER5QListIN17QInputMethodEvent9AttributeEE',
+        self._valueOf(attributes),
+    )
+    return attributes
+
   @overload(bool)
   def updateSelectionControlVisible(self, inputPanelVisible: bool) -> None:
     """
@@ -2079,21 +2182,6 @@ class QVirtualKeyboardInputContextPrivate(QObject):
         'ritual_ZN35QVirtualKeyboardInputContextPrivate29updateSelectionCon'
         'trolVisibleEb',
         inputPanelVisible,
-    )
-
-  @staticmethod
-  def addSelectionAttribute(*__, **_) -> Never:
-    """
-    Qt's 'void QVirtualKeyboardInputContextPrivate::addSelectionAttribute(
-    QList<QInputMethodEvent::Attribute> &attributes)': names
-    'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QVirtualKeyboardInputContextPrivate.addSelectionAttribute' has no "
-        "cute function yet. Qt's 'void "
-        "QVirtualKeyboardInputContextPrivate::addSelectionAttribute(QList<QI"
-        "nputMethodEvent::Attribute> &attributes)': names "
-        "'QList<QInputMethodEvent::Attribute>', which has no cute class yet."
     )
 
   @staticmethod

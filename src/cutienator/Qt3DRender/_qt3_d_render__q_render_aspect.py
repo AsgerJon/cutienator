@@ -151,8 +151,8 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QRenderAspect'
 
-  #  A C++ Qt3DRender::QRenderAspect Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ Qt3DRender::QRenderAspect Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_QRenderAspect'
 
@@ -204,9 +204,10 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList Qt3DRender::QRenderAspect::dependencies() const
-    address = self.uglySide.call(
-        'ritual_ZNK10Qt3DRender13QRenderAspect12dependenciesEv',
-    )
+    ritual = 'ritual_ZNK10Qt3DRender13QRenderAspect12dependenciesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK10Qt3DRender13QRenderAspect12dependenciesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -383,11 +384,14 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
     """
     #  QVariant Qt3DRender::QRenderAspect::executeCommand(const QStringList
     #      &args)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN10Qt3DRender13QRenderAspect14executeCommandERK5QListI7QSt'
-        'ringE',
-        self._valueOf(args),
-    )
+        'ringE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN10Qt3DRender13QRenderAspect14executeCommandERK5QLis'
+          'tI7QStringE')
+    address = self.uglySide.call(ritual, self._valueOf(args))
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 

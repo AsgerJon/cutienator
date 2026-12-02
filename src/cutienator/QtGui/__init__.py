@@ -726,6 +726,13 @@ __all__ = (
     'QWindowList',
     'QDBusMenuItemList',
     'QDBusMenuLayoutItemList',
+    'HB_Compat_Error',
+    'LayoutSide',
+    'QRhiTargetRectBoundMode',
+    'QT_FT_Glyph_Format_',
+    'QT_FT_Pixel_Mode_',
+    'QTextHTMLElements',
+    'QtPixelOrder',
     'QCss',
     'QGuiSvg',
     'QImageReaderWriterHelpers',
@@ -1448,6 +1455,13 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_window import QWindowList
   from ._q_d_bus_menu_item import QDBusMenuItemList
   from ._q_d_bus_menu_layout_item import QDBusMenuLayoutItemList
+  from ._top_enums import HB_Compat_Error
+  from ._top_enums import LayoutSide
+  from ._top_enums import QRhiTargetRectBoundMode
+  from ._top_enums import QT_FT_Glyph_Format_
+  from ._top_enums import QT_FT_Pixel_Mode_
+  from ._top_enums import QTextHTMLElements
+  from ._top_enums import QtPixelOrder
   from . import QCss
   from . import QGuiSvg
   from . import QImageReaderWriterHelpers
@@ -2169,6 +2183,13 @@ else:
       'QWindowList': '_q_window',
       'QDBusMenuItemList': '_q_d_bus_menu_item',
       'QDBusMenuLayoutItemList': '_q_d_bus_menu_layout_item',
+      'HB_Compat_Error': '_top_enums',
+      'LayoutSide': '_top_enums',
+      'QRhiTargetRectBoundMode': '_top_enums',
+      'QT_FT_Glyph_Format_': '_top_enums',
+      'QT_FT_Pixel_Mode_': '_top_enums',
+      'QTextHTMLElements': '_top_enums',
+      'QtPixelOrder': '_top_enums',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QCss', 'QGuiSvg', 'QImageReaderWriterHelpers', 'QImageScale', 'QNativeInterface', 'QPdf', 'QTest',)
@@ -2177,7 +2198,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtGui import QDBusMenuLayoutItemList'. Python calls
+    as by 'from cutienator.QtGui import QtPixelOrder'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

@@ -32,6 +32,7 @@
     "ritual_take_QItemModelSurfaceDataProxyPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QItemModelSurfaceDataProxyPrivate": ["address"],
     "ritual_get_33QItemModelSurfaceDataProxyPrivate18m_itemModelHandler": [
       "address", "address"
     ],

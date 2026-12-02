@@ -164,6 +164,24 @@ inline bool QQuickTransitionInstance::isRunning() const
 {
     return m_anim && m_anim->state() == QAbstractAnimationJob::Running;
 }
+
+//  from ../qtdeclarative/src/quick/util/qquicktransition.cpp, line 163, as _ZN24QQuickTransitionInstance21animationStateChangedEP21QAbstractAnimationJobNS0_5StateES2_
+inline void QQuickTransitionInstance::animationStateChanged(QAbstractAnimationJob *, QAbstractAnimationJob::State newState, QAbstractAnimationJob::State)
+{
+    if (!m_transition)
+        return;
+
+    QQuickTransitionPrivate *transition = QQuickTransitionPrivate::get(m_transition);
+    transition->animationStateChanged(newState);
+}
+
+//  from ../qtdeclarative/src/quick/util/qquicktransition.cpp, line 198, as _ZN24QQuickTransitionInstanceC1EP16QQuickTransitionP21QAbstractAnimationJob
+inline QQuickTransitionInstance::QQuickTransitionInstance(QQuickTransition *transition, QAbstractAnimationJob *anim)
+    : m_transition(transition)
+    , m_anim(anim)
+{
+    anim->addAnimationChangeListener(this, QAbstractAnimationJob::StateChange);
+}
 //  -----------------------------------------------------------------------
 
 //  A QQuickTransitionInstance that Python can take functions over in. Every QQuickTransitionInstance
@@ -364,4 +382,25 @@ void ritual_set_24QQuickTransitionInstance6m_anim(
     QQuickTransitionInstance *self,
     QAbstractAnimationJob *value) {
   self->m_anim = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QQuickTransitionInstance::QQuickTransitionInstance(QQuickTransition
+//      *transition, QAbstractAnimationJob *anim)
+extern "C" Q_DECL_EXPORT
+QQuickTransitionInstance *ritual_ZN24QQuickTransitionInstanceC1EP16QQuickTransitionP21QAbstractAnimationJob(
+    QQuickTransition *transition,
+    QAbstractAnimationJob *anim) {
+  return new CuteQQuickTransitionInstance(transition, anim);
+}
+
+//  QQuickTransitionInstance::QQuickTransitionInstance(const
+//      QQuickTransitionInstance &other)
+extern "C" Q_DECL_EXPORT
+QQuickTransitionInstance *ritual_ZN24QQuickTransitionInstanceC1ERKS_(
+    const QQuickTransitionInstance *other) {
+  return new CuteQQuickTransitionInstance(*other);
 }

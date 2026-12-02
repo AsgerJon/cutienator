@@ -106,6 +106,7 @@
     "ritual_take_QQuick3DRandomInstancing": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DRandomInstancing": ["address"],
     "ritual_get_24QQuick3DRandomInstancing13m_randomCount": [
       "int", "address"
     ],

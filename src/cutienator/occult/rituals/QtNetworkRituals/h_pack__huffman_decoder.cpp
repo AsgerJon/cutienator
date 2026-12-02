@@ -342,6 +342,162 @@ inline void HuffmanDecoder::setTableEntry(PrefixTable table, quint32 index,
     tableData[table.offset + index] = entry;
 }
 }  // namespace HPack
+
+//  from src/network/access/http2/bitstreams.cpp, line 141, as _ZN5HPack10BitIStream8skipBitsEy
+namespace HPack {
+inline bool BitIStream::skipBits(quint64 nBits)
+{
+    if (nBits > bitLength() || bitLength() - nBits < offset)
+        return false;
+
+    offset += nBits;
+    return true;
+}
+}  // namespace HPack
+
+//  from src/network/access/http2/bitstreams.cpp, line 136, as _ZNK5HPack10BitIStream11hasMoreBitsEv
+namespace HPack {
+inline bool BitIStream::hasMoreBits() const
+{
+    return offset < bitLength();
+}
+}  // namespace HPack
+
+//  from src/network/access/http2/bitstreams.cpp, line 131, as _ZNK5HPack10BitIStream9bitLengthEv
+namespace HPack {
+inline quint64 BitIStream::bitLength() const
+{
+    return quint64(last - first) * 8;
+}
+}  // namespace HPack
+
+//  from src/network/access/http2/huffman.cpp, line 385, as _ZN5HPack14HuffmanDecoderC1Ev
+namespace HPack {
+inline HuffmanDecoder::HuffmanDecoder()
+    : minCodeLength()
+{
+    const auto nCodes = sizeof staticHuffmanCodeTable / sizeof staticHuffmanCodeTable[0];
+
+    std::vector<CodeEntry> symbols(staticHuffmanCodeTable, staticHuffmanCodeTable + nCodes);
+    // Now we sort: by bit length first (in the descending order) and by the symbol
+    // value (descending). Descending order: to make sure we do not create prefix tables with
+    // short 'indexLength' first and having longer codes that do not fit into such tables later.
+    std::sort(symbols.begin(), symbols.end(), [](CodeEntry code1, CodeEntry code2) {
+        if (code1.bitLength == code2.bitLength)
+            return code1.byteValue > code2.byteValue;
+        return code1.bitLength > code2.bitLength;
+    });
+
+    minCodeLength = symbols.back().bitLength; // The shortest one, currently it's 5.
+
+    // TODO: add a verification - Huffman codes
+    // within a given bit length range also
+    // should be in descending order.
+
+    // Initialize 'prefixTables' and 'tableData'.
+    addTable(0, quint32(BitConstants::rootPrefix)); // 'root' table.
+
+    for (const auto &s : symbols) {
+        quint32 tableIndex = 0;
+        while (true) {
+            Q_ASSERT(tableIndex < prefixTables.size());
+            // Note, by value - since prefixTables will be updated in between.
+            const auto table = prefixTables[tableIndex];
+            // We skip prefixed bits (if any) and use indexed bits only:
+            const auto entryIndex = s.huffmanCode << table.prefixLength >> (32 - table.indexLength);
+            // Again, by value.
+            PrefixTableEntry entry = tableEntry(table, entryIndex);
+            // How many bits were coded by previous tables and this table:
+            const auto codedLength = table.prefixLength + table.indexLength;
+            if (codedLength < s.bitLength) {
+                // We have to add a new prefix table ... (if it's not done yet).
+                if (!entry.bitLength) {
+                    entry.nextTable = addTable(codedLength, std::min<quint32>(quint32(BitConstants::childPrefix),
+                                                                              s.bitLength - codedLength));
+                    entry.bitLength = s.bitLength;
+                    entry.byteValue = s.byteValue;
+                    setTableEntry(table, entryIndex, entry);
+                }
+                tableIndex = entry.nextTable;
+            } else {
+                // We found the slot for our code (terminal entry):
+                entry.byteValue = s.byteValue;
+                entry.bitLength = s.bitLength;
+                // Refer to our own table as 'nextTable':
+                entry.nextTable = tableIndex;
+                setTableEntry(table, entryIndex, entry);
+                break;
+            }
+        }
+    }
+
+    // Now, we have a table(s) and have to fill 'holes' to
+    // 'fix' terminal entries.
+    for (const auto &table : prefixTables) {
+        const quint32 codedLength = table.prefixLength + table.indexLength;
+        for (quint32 j = 0; j < table.size();) {
+            const PrefixTableEntry &entry = tableEntry(table, j);
+            if (entry.bitLength && entry.bitLength < codedLength) {
+                const quint32 range = 1 << (codedLength - entry.bitLength);
+                for (quint32 k = 1; k < range; ++k)
+                    setTableEntry(table, j + k, entry);
+                j += range;
+            } else {
+                ++j;
+            }
+        }
+    }
+}
+}  // namespace HPack
+
+//  from src/network/access/http2/huffman.cpp, line 461, as _ZN5HPack14HuffmanDecoder12decodeStreamERNS_10BitIStreamER10QByteArray
+namespace HPack {
+inline bool HuffmanDecoder::decodeStream(BitIStream &inputStream, QByteArray &outputBuffer)
+{
+    while (true) {
+        quint32 chunk = 0;
+        const quint32 readBits = inputStream.peekBits(inputStream.streamOffset(), 32, &chunk);
+        if (!readBits)
+            return !inputStream.hasMoreBits();
+
+        if (readBits < minCodeLength) {
+            inputStream.skipBits(readBits);
+            return padding_is_valid(chunk, readBits);
+        }
+
+        quint32 tableIndex = 0;
+        const PrefixTable *table = &prefixTables[tableIndex];
+        quint32 entryIndex = chunk >> (32 - table->indexLength);
+        PrefixTableEntry entry = tableEntry(*table, entryIndex);
+
+        while (true) {
+            if (entry.nextTable == tableIndex)
+                break;
+
+            tableIndex = entry.nextTable;
+            table = &prefixTables[tableIndex];
+            entryIndex = chunk << table->prefixLength >> (32 - table->indexLength);
+            entry = tableEntry(*table, entryIndex);
+        }
+
+        if (entry.bitLength > readBits) {
+            inputStream.skipBits(readBits);
+            return padding_is_valid(chunk, readBits);
+        }
+
+        if (!entry.bitLength || entry.byteValue == 256) {
+            //EOS (256) == compression error (HPACK).
+            inputStream.skipBits(readBits);
+            return false;
+        }
+
+        outputBuffer.append(entry.byteValue);
+        inputStream.skipBits(entry.bitLength);
+    }
+
+    return false;
+}
+}  // namespace HPack
 //  -----------------------------------------------------------------------
 
 //  quint32 HPack::HuffmanDecoder::addTable(quint32 prefixLength, quint32

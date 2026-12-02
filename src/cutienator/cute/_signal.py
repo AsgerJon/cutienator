@@ -251,9 +251,11 @@ class Signal(Object):
   #  The two functions of C every connection calls, made at the first.
   __call_function__ = None
   __drop_function__ = None
-  #  The method index of each signal of a program, by object, by name
-  #  and form.
-  __object_indexes__ = weakref.WeakKeyDictionary()
+  #  The extra method list of each class of a program whose objects
+  #  have signals of a program, made with the class, as its address,
+  #  with the method index of each of those signals, by name and form;
+  #  or the error the Qt of this machine gave; see 'settleClass'.
+  __class_lists__ = weakref.WeakKeyDictionary()
   #  What an object of each class needs when it is made; see '_findPlan'.
   __class_plans__ = weakref.WeakKeyDictionary()
 
@@ -494,7 +496,7 @@ class Signal(Object):
     name = self.getFieldName().encode()
     meta = sender.metaObject()
     if not self.isDeclaredByQt():
-      indexes = Signal.__object_indexes__.get(sender, {})
+      indexes = Signal._indexesOf(sender)
       found = [meta.method(indexes[key]) for key in sorted(indexes)
                if key[0] == self.getFieldName()]
     else:
@@ -835,8 +837,7 @@ class Signal(Object):
                         for form in forms)
       info = infoSpec % (self.getFieldName(), shown, known)
       raise TypeError(' '.join(info.split()))
-    index = Signal.__object_indexes__[sender][
-        (self.getFieldName(), number)]
+    index = Signal._indexesOf(sender)[(self.getFieldName(), number)]
     held, texts = [], []
     argv = (ctypes.c_void_p * (len(args) + 1))()
     try:
@@ -910,22 +911,89 @@ class Signal(Object):
   @classmethod
   def settleObject(cls, cuteObject: Any) -> None:
     """
-    Gives a QObject just made what its class declares: the signals of
-    the classes of the program it is of, added to its meta-object, and
-    the methods connected in their bodies, connected. 'CuteMixin' calls
-    this when the C++ object has just been made.
+    Gives a QObject just made what its class declares: the extra method
+    list of its class, holding the signals of the classes of the program
+    it is of, and the methods connected in their bodies, connected.
+    'CuteMixin' calls this when the C++ object has just been made.
 
     Raises
     ------
 
     RuntimeError
-      The object has a meta-object of its own already, made elsewhere.
+      The C++ object is no Cute++ object, and cannot hold the list.
     """
     declared, connected = cls._findPlan(type(cuteObject))
     if declared:
-      cls._addSignals(cuteObject, declared)
+      held = cls.__class_lists__.get(type(cuteObject), None)
+      if isinstance(held, BaseException):
+        #  Qt's library offers no method list of the class of Qt: the
+        #  list is built on that of this object, its first.
+        del cls.__class_lists__[type(cuteObject)]
+        held = cls._findClassList(
+            type(cuteObject), cuteObject._addressAs('QObject'))
+      if held is None:
+        infoSpec = """The class '%s' has no extra method list: MetaCute
+        did not make it."""
+        info = infoSpec % type(cuteObject).__name__
+        raise RuntimeError(' '.join(info.split()))
+      address = cuteObject._addressAs('QObject')
+      if not Rituals.call('ritual_cute_set_class_meta', address, held[0]):
+        infoSpec = """The signals of '%s' cannot be given to its C++
+        object: it is no Cute++ object."""
+        info = infoSpec % type(cuteObject).__name__
+        raise RuntimeError(' '.join(info.split()))
     for name, slotName in connected:
       getattr(cuteObject, name).connect(getattr(cuteObject, slotName))
+
+  @classmethod
+  def _indexesOf(cls, sender: Any) -> Dict[Tuple[str, int], int]:
+    """Gives the method index of each signal of a program an object
+    has, by name and form: those of the extra method list of its
+    class, or none."""
+    held = cls.__class_lists__.get(type(sender), None)
+    return held[1] if isinstance(held, tuple) else {}
+
+  @classmethod
+  def settleClass(cls, newClass: type) -> None:
+    """
+    Makes the extra method list of a class of a program as MetaCute
+    makes the class, when its objects have signals of a program: a
+    QObject of a class Qt does not declare. Where Qt's library does not
+    offer the method list it is built on, as for many private classes,
+    the error is kept, and the list is built when the first object of
+    the class is made, on the list that object tells Qt of; see
+    'settleObject'.
+    """
+    if '__qt_class__' in vars(newClass):
+      return
+    if not cls._isQObjectClass(newClass):
+      return
+    if not cls._findDeclared(newClass):
+      return
+    try:
+      cls._findClassList(newClass)
+    except NotImplementedError as error:
+      cls.__class_lists__[newClass] = error
+
+  @staticmethod
+  def _isQObjectClass(objectClass: type) -> bool:
+    """Says whether a class is built on Qt's QObject, read off the cute
+    classes of its MRO, since QtCore is not made yet while MetaCute
+    makes its classes."""
+    return any(
+        vars(holder).get('__qt_class__', None) == 'QObject'
+        for holder in objectClass.__mro__)
+
+  @classmethod
+  def _findDeclared(cls, objectClass: type) -> Dict[str, Any]:
+    """Gives the signals of a program the objects of a class have, by
+    name: those declared in the bodies of its classes."""
+    declared = {}  # type: Dict[str, Signal]
+    for holder in reversed(objectClass.__mro__):
+      for name, member in vars(holder).items():
+        if isinstance(member, Signal) and not member.isDeclaredByQt():
+          declared[name] = member
+    return declared
 
   @classmethod
   def _findPlan(cls, objectClass: type) -> Tuple[Dict[str, Any], list]:
@@ -953,24 +1021,90 @@ class Signal(Object):
     return plan
 
   @classmethod
-  def _addSignals(cls, cuteObject: Any, declared: Dict[str, Any]) -> None:
-    """Adds the signals of a program to the meta-object of an object,
-    and notes the method index of each form."""
-    from ..QtCore import QObject
+  def _findListParent(cls, objectClass: type) -> Optional[type]:
+    """Gives the class whose extra method list the list of a class is
+    built on, as moc builds the method list of a class on that of the
+    class it is built on: the nearest class of the program after it, a
+    QObject with signals of a program, or None, when the list is built
+    on the method list of its class of Qt."""
+    for holder in objectClass.__mro__[1:]:
+      if '__qt_class__' in vars(holder):
+        continue
+      if not cls._isQObjectClass(holder):
+        continue
+      if cls._findDeclared(holder):
+        return holder
+    return None
+
+  @classmethod
+  def _findQtMethodList(cls, objectClass: type,
+                        address: Optional[int] = None) -> int:
+    """Gives the address of the method list moc wrote for the class of
+    Qt a class of a program is built on, the nearest cute class of its
+    MRO, from the ritual RitualGenerator writes for each QObject. Where
+    Qt's library does not offer it, as for many private classes, and an
+    object of the class is given, from that object: the list it tells
+    Qt of before it holds an extra one."""
+    for holder in objectClass.__mro__:
+      qtClass = vars(holder).get('__qt_class__', None)
+      if isinstance(qtClass, str):
+        break
+    else:
+      raise TypeError('%s is no cute class' % objectClass.__name__)
+    ritualName = 'ritual_method_list_%s' % qtClass.replace('::', '_')
+    partName = objectClass._getPartName()
+    try:
+      if partName is None:
+        return Rituals.call(ritualName)
+      return Rituals.callFrom(partName, ritualName)
+    except NotImplementedError:
+      if address is None:
+        raise
+      return Rituals.call('ritual_cute_meta_of', address)
+
+  @classmethod
+  def _findClassList(cls, objectClass: type,
+                     address: Optional[int] = None) -> Tuple[
+      int, Dict[Tuple[str, int], int]]:
+    """
+    Gives the extra method list of a class of a program, made as the
+    class is made, as its address, with the method index of each signal
+    of a program its objects have, by name and form. The list holds the
+    signals its parent's list does not, as their own; a signal a class
+    declares again at a name of its parent's hides the parent's.
+    """
+    held = cls.__class_lists__.get(objectClass, None)
+    if isinstance(held, BaseException):
+      if address is None:
+        raise held
+      del cls.__class_lists__[objectClass]
+    elif held is not None:
+      return held
+    declared = cls._findDeclared(objectClass)
+    parent = cls._findListParent(objectClass)
+    if parent is None:
+      superMeta = cls._findQtMethodList(objectClass, address)
+      indexes, inherited = {}, {}  # type: Dict, Dict
+    else:
+      superMeta, indexes = cls._findClassList(parent, address)
+      inherited = cls._findDeclared(parent)
     lines, keys = [], []
     for name, signal in declared.items():
+      if inherited.get(name, None) is signal:
+        continue
       for number, form in enumerate(signal.getForms()):
         lines.append('%s(%s)' % (name, ','.join(
             cls._typeNameOf(given) for given in form)))
         keys.append((name, number))
-    first = Rituals.call(
-        'ritual_cute_add_signals', cuteObject._addressAs('QObject'),
-        type(cuteObject).__name__.encode(), '\n'.join(lines).encode(),
+    meta = Rituals.call(
+        'ritual_cute_class_meta', superMeta,
+        objectClass.__name__.encode(), '\n'.join(lines).encode(),
     )
-    if first < 0:
-      infoSpec = """The signals of '%s' cannot be added: its C++ object
-      has a meta-object of its own already."""
-      info = infoSpec % type(cuteObject).__name__
-      raise RuntimeError(' '.join(info.split()))
-    cls.__object_indexes__[cuteObject] = {
-        key: first + place for place, key in enumerate(keys)}
+    first = Rituals.call('ritual_cute_method_offset', meta)
+    own = {name for name, _ in keys}
+    indexes = {key: index for key, index in indexes.items()
+               if key[0] not in own}
+    indexes.update((key, first + place) for place, key in enumerate(keys))
+    held = (meta, indexes)
+    cls.__class_lists__[objectClass] = held
+    return held

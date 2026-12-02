@@ -212,6 +212,18 @@
     ],
     "ritual_own_ZNK27QSortFilterProxyModelHelper16sort_source_rowsER5QListIiERK11QModelIndex": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZN27QSortFilterProxyModelHelper21handle_filter_changedER5QListIiES2_RK11QModelIndexNS_9DirectionE": [
+      "address", "address", "address", "address", "address", "int"
+    ],
+    "ritual_own_ZN27QSortFilterProxyModelHelper19insert_source_itemsER5QListIiES2_RKS1_RK11QModelIndexNS_9DirectionEb": [
+      "nothing", "address", "address", "address", "address", "address", "int", "bool"
+    ],
+    "ritual_own_ZN27QSortFilterProxyModelHelper19remove_source_itemsER5QListIiES2_RKS1_RK11QModelIndexNS_9DirectionEb": [
+      "nothing", "address", "address", "address", "address", "address", "int", "bool"
+    ],
+    "ritual_own_ZN27QSortFilterProxyModelHelper25changePersistentIndexListERK5QListI11QModelIndexES4_": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

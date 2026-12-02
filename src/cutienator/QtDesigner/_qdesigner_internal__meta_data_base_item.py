@@ -95,20 +95,23 @@ class MetaDataBaseItem(QDesignerMetaDataBaseItemInterface):
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::MetaDataBaseItem'
 
-  #  A C++ qdesigner_internal::MetaDataBaseItem Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ qdesigner_internal::MetaDataBaseItem Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_qdesigner_internal_MetaDataBaseItem'
 
   #  The functions Qt calls itself that qdesigner_internal::MetaDataBaseItem
-  #  is the first to declare and that cannot be handed to Python yet, each as
-  #  Qt declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  is the first to declare. A class of a program built on it can write one
+  #  anew, and Qt then calls that. For each name: the key C++ knows the
+  #  function by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'setTabOrder': (
-          'void qdesigner_internal::MetaDataBaseItem::setTabOrder(const '
-          'QWidgetList &)',
+          ('_ZN18qdesigner_internal16MetaDataBaseItem11setTabOrderERK5QList'
+           'IP7QWidgetE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtWidgets:QWidget'),
+           )),
       ),
   }
 
@@ -257,9 +260,11 @@ class MetaDataBaseItem(QDesignerMetaDataBaseItemInterface):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QWidgetList qdesigner_internal::MetaDataBaseItem::tabOrder() const
-    address = self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal16MetaDataBaseItem8tabOrderEv',
-    )
+    ritual = 'ritual_ZNK18qdesigner_internal16MetaDataBaseItem8tabOrderEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18qdesigner_internal16MetaDataBaseItem8tabOrderEv')
+    address = self.uglySide.call(ritual)
     from ..QtWidgets import QWidget
     return QList[QWidget]._cuteOwning(address)
 
@@ -489,11 +494,14 @@ class MetaDataBaseItem(QDesignerMetaDataBaseItemInterface):
     """
     #  void qdesigner_internal::MetaDataBaseItem::setTabOrder(const
     #      QWidgetList &tabOrder)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18qdesigner_internal16MetaDataBaseItem11setTabOrderERK5QL'
-        'istIP7QWidgetE',
-        self._valueOf(tabOrder),
-    )
+        'istIP7QWidgetE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18qdesigner_internal16MetaDataBaseItem11setTabOrder'
+          'ERK5QListIP7QWidgetE')
+    self.uglySide.call(ritual, self._valueOf(tabOrder))
 
   @overload(bool)
   def setEnabled(self, b: bool) -> None:

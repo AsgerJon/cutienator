@@ -68,29 +68,21 @@ class QListModeViewBase(QCommonListViewBase):
   -----------
 
   Every function of Qt's QListModeViewBase that has a ritual and that Python
-  can call so far, 21 names in all: 'itemIndex', 'indexToListViewItem',
+  can call so far, 23 names in all: 'itemIndex', 'indexToListViewItem',
   'doBatchedItemLayout', 'clear', 'setRowCount', 'intersectingSet',
-  'dataChanged', 'scrollContentsBy', 'mapToViewport', 'horizontalOffset',
-  'verticalOffset', 'viewportSize', 'updateHorizontalScrollBar',
-  'updateVerticalScrollBar', 'position', 'dragMoveEvent', 'dropOn',
-  'initStaticLayout', 'doStaticLayout', 'perItemScrollToValue',
-  'perItemScrollingPageSteps'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QListModeViewBase that Python can read
-  are attributes, 6 in all: 'flowPositions', 'segmentPositions',
-  'segmentStartRows', 'segmentExtents', 'scrollValueMap',
-  'batchSavedPosition'; see the section 'NAMESPACE'.
+  'dataChanged', 'horizontalScrollToValue', 'verticalScrollToValue',
+  'scrollContentsBy', 'mapToViewport', 'horizontalOffset', 'verticalOffset',
+  'viewportSize', 'updateHorizontalScrollBar', 'updateVerticalScrollBar',
+  'position', 'dragMoveEvent', 'dropOn', 'initStaticLayout',
+  'doStaticLayout', 'perItemScrollToValue', 'perItemScrollingPageSteps'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QListModeViewBase that Python can read are attributes, 6 in all:
+  'flowPositions', 'segmentPositions', 'segmentStartRows', 'segmentExtents',
+  'scrollValueMap', 'batchSavedPosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'int QListModeViewBase::horizontalScrollToValue(int index,
-    QListView::ScrollHint hint, bool leftOf, bool rightOf, const QRect &area,
-    const QRect &rect) const': takes a type Python has no way to hand over
-    yet.
-  - Qt's 'int QListModeViewBase::verticalScrollToValue(int index,
-    QListView::ScrollHint hint, bool above, bool below, const QRect &area,
-    const QRect &rect) const': takes a type Python has no way to hand over
-    yet.
   - Qt's 'QListModeViewBase::~QListModeViewBase()': the destructor: Python
     removes its C++ QListModeViewBase by it, and has no other use for it.
 
@@ -339,12 +331,122 @@ class QListModeViewBase(QCommonListViewBase):
     """
     #  QList<QModelIndex> QListModeViewBase::intersectingSet(const QRect
     #      &area) const
-    address = self.uglySide.call(
-        'ritual_ZNK17QListModeViewBase15intersectingSetERK5QRect',
-        self._valueOf(area),
-    )
+    ritual = 'ritual_ZNK17QListModeViewBase15intersectingSetERK5QRect'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QListModeViewBase15intersectingSetERK5QRect'
+    address = self.uglySide.call(ritual, self._valueOf(area))
     from ..QtCore import QModelIndex
     return QList[QModelIndex]._cuteOwning(address)
+
+  @overload(int, QAbstractItemView.ScrollHint, bool, bool, QRect, QRect)
+  def horizontalScrollToValue(
+      self,
+      index: int,
+      hint: QAbstractItemView.ScrollHint,
+      leftOf: bool,
+      rightOf: bool,
+      area: QRect,
+      rect: QRect,
+  ) -> int:
+    """
+    Calls Qt's 'int QListModeViewBase::horizontalScrollToValue(int index,
+    QListView::ScrollHint hint, bool leftOf, bool rightOf, const QRect &area,
+    const QRect &rect) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlistmodeviewbase.html#horizontalScrollToValue
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    hint : QAbstractItemView.ScrollHint
+      Passed on as its number.
+
+    leftOf : bool
+      Passed on as it is.
+
+    rightOf : bool
+      Passed on as it is.
+
+    area : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    rect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+    """
+    #  int QListModeViewBase::horizontalScrollToValue(int index,
+    #      QListView::ScrollHint hint, bool leftOf, bool rightOf, const QRect
+    #      &area, const QRect &rect) const
+    ritual = (
+        'ritual_ZNK17QListModeViewBase23horizontalScrollToValueEiN17QAbstra'
+        'ctItemView10ScrollHintEbbRK5QRectS4_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK17QListModeViewBase23horizontalScrollToValueEiN17Q'
+          'AbstractItemView10ScrollHintEbbRK5QRectS4_')
+    return self.uglySide.call(
+        ritual,
+        index, hint.value, leftOf, rightOf, self._valueOf(area),
+        self._valueOf(rect),
+    )
+
+  @overload(int, QAbstractItemView.ScrollHint, bool, bool, QRect, QRect)
+  def verticalScrollToValue(
+      self,
+      index: int,
+      hint: QAbstractItemView.ScrollHint,
+      above: bool,
+      below: bool,
+      area: QRect,
+      rect: QRect,
+  ) -> int:
+    """
+    Calls Qt's 'int QListModeViewBase::verticalScrollToValue(int index,
+    QListView::ScrollHint hint, bool above, bool below, const QRect &area,
+    const QRect &rect) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlistmodeviewbase.html#verticalScrollToValue
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    hint : QAbstractItemView.ScrollHint
+      Passed on as its number.
+
+    above : bool
+      Passed on as it is.
+
+    below : bool
+      Passed on as it is.
+
+    area : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    rect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+    """
+    #  int QListModeViewBase::verticalScrollToValue(int index,
+    #      QListView::ScrollHint hint, bool above, bool below, const QRect
+    #      &area, const QRect &rect) const
+    ritual = (
+        'ritual_ZNK17QListModeViewBase21verticalScrollToValueEiN17QAbstract'
+        'ItemView10ScrollHintEbbRK5QRectS4_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK17QListModeViewBase21verticalScrollToValueEiN17QAb'
+          'stractItemView10ScrollHintEbbRK5QRectS4_')
+    return self.uglySide.call(
+        ritual,
+        index, hint.value, above, below, self._valueOf(area),
+        self._valueOf(rect),
+    )
 
   @overload(QRect)
   def mapToViewport(self, rect: QRect) -> QRect:

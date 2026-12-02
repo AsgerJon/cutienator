@@ -7,6 +7,172 @@
 #include <Qt3DCore/6.12.0/Qt3DCore/private/qgeometryview_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtGui/qvectornd.h>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <Qt3DCore/qgeometryview.h>
+#include <Qt3DCore/private/qgeometryview_p.h>
+#include <Qt3DCore/private/qgeometry_p.h>
+#include <Qt3DCore/private/buffervisitor_p.h>
+#include <Qt3DCore/QAttribute>
+#include <Qt3DCore/QBuffer>
+#include <Qt3DCore/private/vector3d_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qt3d/src/core/geometry/qgeometryview.cpp, line 19, as local:qgeometryview.cpp:FindExtremePoints
+namespace Qt3DCore {
+namespace {
+class FindExtremePoints : public Buffer3fVisitor
+{
+public:
+    FindExtremePoints()
+        : Buffer3fVisitor()
+          , xMin(0.0f), xMax(0.0f), yMin(0.0f), yMax(0.0f), zMin(0.0f), zMax(0.0f)
+    { }
+
+    float xMin, xMax, yMin, yMax, zMin, zMax;
+    Vector3D xMinPt, xMaxPt, yMinPt, yMaxPt, zMinPt, zMaxPt;
+
+    void visit(uint ndx, float x, float y, float z) override
+    {
+        if (ndx) {
+            if (x < xMin) {
+                xMin = x;
+                xMinPt = Vector3D(x, y, z);
+            }
+            if (x > xMax) {
+                xMax = x;
+                xMaxPt = Vector3D(x, y, z);
+            }
+            if (y < yMin) {
+                yMin = y;
+                yMinPt = Vector3D(x, y, z);
+            }
+            if (y > yMax) {
+                yMax = y;
+                yMaxPt = Vector3D(x, y, z);
+            }
+            if (z < zMin) {
+                zMin = z;
+                zMinPt = Vector3D(x, y, z);
+            }
+            if (z > zMax) {
+                zMax = z;
+                zMaxPt = Vector3D(x, y, z);
+            }
+        } else {
+            xMin = xMax = x;
+            yMin = yMax = y;
+            zMin = zMax = z;
+            xMinPt = xMaxPt = yMinPt = yMaxPt = zMinPt = zMaxPt = Vector3D(x, y, z);
+        }
+    }
+};
+}  // namespace
+}  // namespace Qt3DCore
+
+//  from ../qt3d/src/core/geometry/qgeometryview.cpp, line 66, as local:qgeometryview.cpp:FindMaxDistantPoint
+namespace Qt3DCore {
+namespace {
+class FindMaxDistantPoint : public Buffer3fVisitor
+{
+public:
+    FindMaxDistantPoint()
+        : Buffer3fVisitor()
+    { }
+
+    float maxLengthSquared = 0.0f;
+    bool setReferencePoint = false;
+    bool hasNoPoints = true;
+    Vector3D maxDistPt;
+    Vector3D referencePt;
+
+    void visit(uint ndx, float x, float y, float z) override
+    {
+        Q_UNUSED(ndx);
+        const Vector3D p = Vector3D(x, y, z);
+
+        if (hasNoPoints && setReferencePoint) {
+            maxLengthSquared = 0.0f;
+            referencePt = p;
+        }
+        const float lengthSquared = (p - referencePt).lengthSquared();
+        if ( lengthSquared >= maxLengthSquared ) {
+            maxDistPt = p;
+            maxLengthSquared = lengthSquared;
+        }
+        hasNoPoints = false;
+    }
+};
+}  // namespace
+}  // namespace Qt3DCore
+
+//  from ../qt3d/src/core/geometry/qgeometryview.cpp, line 99, as _ZN8Qt3DCore24BoundingVolumeCalculator5applyEPNS_10QAttributeES2_ibi
+namespace Qt3DCore {
+inline bool BoundingVolumeCalculator::apply(QAttribute *positionAttribute,
+                                     QAttribute *indexAttribute,
+                                     int drawVertexCount,
+                                     bool primitiveRestartEnabled,
+                                     int primitiveRestartIndex)
+{
+    m_radius = -1.f;
+
+    FindExtremePoints findExtremePoints;
+    if (!findExtremePoints.apply(positionAttribute, indexAttribute, drawVertexCount,
+                                 primitiveRestartEnabled, primitiveRestartIndex)) {
+        return false;
+    }
+
+    m_min = QVector3D(findExtremePoints.xMin, findExtremePoints.yMin, findExtremePoints.zMin);
+    m_max = QVector3D(findExtremePoints.xMax, findExtremePoints.yMax, findExtremePoints.zMax);
+
+    FindMaxDistantPoint maxDistantPointY;
+    maxDistantPointY.setReferencePoint = true;
+    if (!maxDistantPointY.apply(positionAttribute, indexAttribute, drawVertexCount,
+                                primitiveRestartEnabled, primitiveRestartIndex)) {
+        return false;
+    }
+    if (maxDistantPointY.hasNoPoints)
+        return false;
+
+    //const Vector3D x = maxDistantPointY.referencePt;
+    const Vector3D y = maxDistantPointY.maxDistPt;
+
+    FindMaxDistantPoint maxDistantPointZ;
+    maxDistantPointZ.setReferencePoint = false;
+    maxDistantPointZ.referencePt = y;
+    if (!maxDistantPointZ.apply(positionAttribute, indexAttribute, drawVertexCount,
+                                primitiveRestartEnabled, primitiveRestartIndex))
+        return false;
+    const Vector3D z = maxDistantPointZ.maxDistPt;
+    const Vector3D center = (y + z) * .5f;
+
+    FindMaxDistantPoint maxDistantPointCenter;
+    maxDistantPointCenter.setReferencePoint = false;
+    maxDistantPointCenter.referencePt = center;
+    if (!maxDistantPointCenter.apply(positionAttribute, indexAttribute, drawVertexCount,
+                                     primitiveRestartEnabled, primitiveRestartIndex))
+        return false;
+
+    const float radius = (center - maxDistantPointCenter.maxDistPt).length();
+
+    if (center == Vector3D{} && radius < 0.f)
+        return false;
+
+    m_radius = radius;
+    m_center = QVector3D{ center.x(), center.y(), center.z() };
+
+    return true;
+}
+}  // namespace Qt3DCore
+//  -----------------------------------------------------------------------
 
 //  Qt3DCore::BoundingVolumeCalculator::BoundingVolumeCalculator()
 extern "C" Q_DECL_EXPORT

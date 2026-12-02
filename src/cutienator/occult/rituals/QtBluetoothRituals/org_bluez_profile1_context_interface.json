@@ -31,6 +31,7 @@
     ],
     "ritual_take_OrgBluezProfile1ContextInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_OrgBluezProfile1ContextInterface": ["address"]
   }
 }

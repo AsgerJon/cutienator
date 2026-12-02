@@ -78,6 +78,7 @@
     "ritual_ZN15QBarModelMapper17onBarValueChangedEx": [
       "nothing", "address", "long long"
     ],
-    "ritual_take_QBarModelMapper": ["bool", "address", "chars", "address"]
+    "ritual_take_QBarModelMapper": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QBarModelMapper": ["address"]
   }
 }

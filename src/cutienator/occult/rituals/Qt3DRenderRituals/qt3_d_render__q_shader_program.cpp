@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DRender/qshaderprogram.h, Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <Qt3DRender/qshaderprogram.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
@@ -172,6 +174,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : Qt3DRender::QShaderProgram::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return Qt3DRender::QShaderProgram::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *Qt3DRender::QShaderProgram::metaObject() const
@@ -490,4 +535,53 @@ bool ritual_take_Qt3DRender_QShaderProgram(
     const char *key,
     void *call) {
   return static_cast<CuteQt3DRender_QShaderProgram *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for Qt3DRender::QShaderProgram, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_Qt3DRender_QShaderProgram() {
+  return &Qt3DRender::QShaderProgram::staticMetaObject;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<Qt3DRender::QShaderProgram::ShaderType>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<Qt3DRender::QShaderProgram::ShaderType> *ritual_qset_make_Qt3DRender__QShaderProgram__ShaderType() {
+  return new QSet<Qt3DRender::QShaderProgram::ShaderType>();
+}
+
+//  void QSet<Qt3DRender::QShaderProgram::ShaderType>::insert(const
+//      Qt3DRender::QShaderProgram::ShaderType &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_Qt3DRender__QShaderProgram__ShaderType(
+    QSet<Qt3DRender::QShaderProgram::ShaderType> *self,
+    Qt3DRender::QShaderProgram::ShaderType element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<Qt3DRender::QShaderProgram::ShaderType>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_Qt3DRender__QShaderProgram__ShaderType(
+    const QSet<Qt3DRender::QShaderProgram::ShaderType> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::QShaderProgram::ShaderType &QSet<Qt3DRender::QShaderPro
+//      gram::ShaderType>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram::ShaderType ritual_qset_at_Qt3DRender__QShaderProgram__ShaderType(
+    const QSet<Qt3DRender::QShaderProgram::ShaderType> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<Qt3DRender::QShaderProgram::ShaderType>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_Qt3DRender__QShaderProgram__ShaderType(
+    QSet<Qt3DRender::QShaderProgram::ShaderType> *self) {
+  delete self;
 }

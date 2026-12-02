@@ -81,6 +81,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_take_QAbstract3DAxis": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAbstract3DAxis": ["address"],
     "ritual_list_make_QAbstract3DAxis_ptr": ["address"],
     "ritual_list_add_QAbstract3DAxis_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QAbstract3DAxis_ptr": ["long long", "address"],

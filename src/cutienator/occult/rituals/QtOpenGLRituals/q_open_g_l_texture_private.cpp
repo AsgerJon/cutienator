@@ -1863,6 +1863,355 @@ inline bool QOpenGLTexturePrivate::isUsingImmutableStorage() const
                 ? features.testFlag(QOpenGLTexture::ImmutableMultisampleStorage)
                 : features.testFlag(QOpenGLTexture::ImmutableStorage));
 }
+
+//  from src/opengl/qopengltexturehelper.cpp, line 479, as _ZN20QOpenGLTextureHelper17qt_TextureImage2DEjjjijiiijjPKv
+inline void QOpenGLTextureHelper::qt_TextureImage2D(GLuint texture, GLenum target, GLenum bindingTarget, GLint level, GLenum internalFormat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, const GLvoid *pixels)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    functions->glTexImage2D(target, level, internalFormat, width, height, border, format, type, pixels);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 473, as _ZN20QOpenGLTextureHelper17qt_TextureImage3DEjjjijiiiijjPKv
+inline void QOpenGLTextureHelper::qt_TextureImage3D(GLuint texture, GLenum target, GLenum bindingTarget, GLint level, GLenum internalFormat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLenum format, GLenum type, const GLvoid *pixels)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glTexImage3D(target, level, internalFormat, width, height, depth, border, format, type, pixels);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 455, as _ZN20QOpenGLTextureHelper19qt_TextureStorage1DEjjjiji
+inline void QOpenGLTextureHelper::qt_TextureStorage1D(GLuint texture, GLenum target, GLenum bindingTarget, GLsizei levels, GLenum internalFormat, GLsizei width)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glTexStorage1D(target, levels, internalFormat, width);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 449, as _ZN20QOpenGLTextureHelper19qt_TextureStorage2DEjjjijii
+inline void QOpenGLTextureHelper::qt_TextureStorage2D(GLuint texture, GLenum target, GLenum bindingTarget, GLsizei levels, GLenum internalFormat, GLsizei width, GLsizei height)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glTexStorage2D(target, levels, internalFormat, width, height);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 443, as _ZN20QOpenGLTextureHelper19qt_TextureStorage3DEjjjijiii
+inline void QOpenGLTextureHelper::qt_TextureStorage3D(GLuint texture, GLenum target, GLenum bindingTarget, GLsizei levels, GLenum internalFormat, GLsizei width, GLsizei height, GLsizei depth)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glTexStorage3D(target, levels, internalFormat, width, height, depth);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 425, as _ZN20QOpenGLTextureHelper20qt_TextureParameterfEjjjjf
+inline void QOpenGLTextureHelper::qt_TextureParameterf(GLuint texture, GLenum target, GLenum bindingTarget, GLenum pname, GLfloat param)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    functions->glTexParameterf(target, pname, param);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 413, as _ZN20QOpenGLTextureHelper20qt_TextureParameteriEjjjji
+inline void QOpenGLTextureHelper::qt_TextureParameteri(GLuint texture, GLenum target, GLenum bindingTarget, GLenum pname, GLint param)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    functions->glTexParameteri(target, pname, param);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 503, as _ZN20QOpenGLTextureHelper20qt_TextureSubImage1DEjjjiiijjPKv
+inline void QOpenGLTextureHelper::qt_TextureSubImage1D(GLuint texture, GLenum target, GLenum bindingTarget, GLint level, GLint xoffset, GLsizei width, GLenum format, GLenum type, const GLvoid *pixels)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glTexSubImage1D(target, level, xoffset, width, format, type, pixels);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 497, as _ZN20QOpenGLTextureHelper20qt_TextureSubImage2DEjjjiiiiijjPKv
+inline void QOpenGLTextureHelper::qt_TextureSubImage2D(GLuint texture, GLenum target, GLenum bindingTarget, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, const GLvoid *pixels)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    functions->glTexSubImage2D(target, level, xoffset, yoffset, width, height, format, type, pixels);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 491, as _ZN20QOpenGLTextureHelper20qt_TextureSubImage3DEjjjiiiiiiijjPKv
+inline void QOpenGLTextureHelper::qt_TextureSubImage3D(GLuint texture, GLenum target, GLenum bindingTarget, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, const GLvoid *pixels)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glTexSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 431, as _ZN20QOpenGLTextureHelper21qt_TextureParameterfvEjjjjPKf
+inline void QOpenGLTextureHelper::qt_TextureParameterfv(GLuint texture, GLenum target, GLenum bindingTarget, GLenum pname, const GLfloat *params)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    functions->glTexParameterfv(target, pname, params);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 419, as _ZN20QOpenGLTextureHelper21qt_TextureParameterivEjjjjPKi
+inline void QOpenGLTextureHelper::qt_TextureParameteriv(GLuint texture, GLenum target, GLenum bindingTarget, GLenum pname, const GLint *params)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    functions->glTexParameteriv(target, pname, params);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 437, as _ZN20QOpenGLTextureHelper24qt_GenerateTextureMipmapEjjj
+inline void QOpenGLTextureHelper::qt_GenerateTextureMipmap(GLuint texture, GLenum target, GLenum bindingTarget)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    functions->glGenerateMipmap(target);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 539, as _ZN20QOpenGLTextureHelper27qt_CompressedTextureImage1DEjjjijiiiPKv
+inline void QOpenGLTextureHelper::qt_CompressedTextureImage1D(GLuint texture, GLenum target, GLenum bindingTarget, GLint level, GLenum internalFormat, GLsizei width, GLint border, GLsizei imageSize, const GLvoid *bits)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glCompressedTexImage1D(target, level, internalFormat, width, border, imageSize, bits);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 545, as _ZN20QOpenGLTextureHelper27qt_CompressedTextureImage2DEjjjijiiiiPKv
+inline void QOpenGLTextureHelper::qt_CompressedTextureImage2D(GLuint texture, GLenum target, GLenum bindingTarget, GLint level, GLenum internalFormat, GLsizei width, GLsizei height, GLint border, GLsizei imageSize, const GLvoid *bits)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glCompressedTexImage2D(target, level, internalFormat, width, height, border, imageSize, bits);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 551, as _ZN20QOpenGLTextureHelper27qt_CompressedTextureImage3DEjjjijiiiiiPKv
+inline void QOpenGLTextureHelper::qt_CompressedTextureImage3D(GLuint texture, GLenum target, GLenum bindingTarget, GLint level, GLenum internalFormat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLsizei imageSize, const GLvoid *bits)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glCompressedTexImage3D(target, level, internalFormat, width, height, depth, border, imageSize, bits);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 515, as _ZN20QOpenGLTextureHelper28qt_TextureImage2DMultisampleEjjjiiiih
+inline void QOpenGLTextureHelper::qt_TextureImage2DMultisample(GLuint texture, GLenum target, GLenum bindingTarget, GLsizei samples, GLint internalFormat, GLsizei width, GLsizei height, GLboolean fixedSampleLocations)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glTexImage2DMultisample(target, samples, internalFormat, width, height, fixedSampleLocations);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 509, as _ZN20QOpenGLTextureHelper28qt_TextureImage3DMultisampleEjjjiiiiih
+inline void QOpenGLTextureHelper::qt_TextureImage3DMultisample(GLuint texture, GLenum target, GLenum bindingTarget, GLsizei samples, GLint internalFormat, GLsizei width, GLsizei height, GLsizei depth, GLboolean fixedSampleLocations)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glTexImage3DMultisample(target, samples, internalFormat, width, height, depth, fixedSampleLocations);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 521, as _ZN20QOpenGLTextureHelper30qt_CompressedTextureSubImage1DEjjjiiijiPKv
+inline void QOpenGLTextureHelper::qt_CompressedTextureSubImage1D(GLuint texture, GLenum target, GLenum bindingTarget, GLint level, GLint xoffset, GLsizei width, GLenum format, GLsizei imageSize, const GLvoid *bits)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glCompressedTexSubImage1D(target, level, xoffset, width, format, imageSize, bits);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 527, as _ZN20QOpenGLTextureHelper30qt_CompressedTextureSubImage2DEjjjiiiiijiPKv
+inline void QOpenGLTextureHelper::qt_CompressedTextureSubImage2D(GLuint texture, GLenum target, GLenum bindingTarget, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLsizei imageSize, const GLvoid *bits)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height, format, imageSize, bits);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 533, as _ZN20QOpenGLTextureHelper30qt_CompressedTextureSubImage3DEjjjiiiiiiijiPKv
+inline void QOpenGLTextureHelper::qt_CompressedTextureSubImage3D(GLuint texture, GLenum target, GLenum bindingTarget, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLsizei imageSize, const GLvoid *bits)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glCompressedTexSubImage3D(target, level, xoffset, yoffset, zoffset, width, height, depth, format, imageSize, bits);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 467, as _ZN20QOpenGLTextureHelper30qt_TextureStorage2DMultisampleEjjjijiih
+inline void QOpenGLTextureHelper::qt_TextureStorage2DMultisample(GLuint texture, GLenum target, GLenum bindingTarget, GLsizei samples, GLenum internalFormat, GLsizei width, GLsizei height, GLboolean fixedSampleLocations)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glTexStorage2DMultisample(target, samples, internalFormat, width, height, fixedSampleLocations);
+}
+
+//  from src/opengl/qopengltexturehelper.cpp, line 461, as _ZN20QOpenGLTextureHelper30qt_TextureStorage3DMultisampleEjjjijiiih
+inline void QOpenGLTextureHelper::qt_TextureStorage3DMultisample(GLuint texture, GLenum target, GLenum bindingTarget, GLsizei samples, GLenum internalFormat, GLsizei width, GLsizei height, GLsizei depth, GLboolean fixedSampleLocations)
+{
+    TextureBinder binder(functions, texture, target, bindingTarget);
+    glTexStorage3DMultisample(target, samples, internalFormat, width, height, depth, fixedSampleLocations);
+}
+
+//  from src/opengl/qopengltexture.cpp, line 108, as _ZN21QOpenGLTexturePrivate25initializeOpenGLFunctionsEv
+inline void QOpenGLTexturePrivate::initializeOpenGLFunctions()
+{
+    // If we already have a functions object, there is nothing to do
+    if (texFuncs)
+        return;
+
+    // See if the context already has a suitable resource we can use.
+    // If not create a functions object and add it to the context in case
+    // others wish to use it too
+    texFuncs = context->textureFunctions();
+    if (!texFuncs) {
+        texFuncs = new QOpenGLTextureHelper(context);
+        auto *funcs = texFuncs; // lets us capture by pointer value below
+        context->setTextureFunctions(funcs, [funcs] { delete funcs; });
+    }
+}
+
+//  from src/opengl/qopengltexture.cpp, line 125, as _ZN21QOpenGLTexturePrivate6createEv
+inline bool QOpenGLTexturePrivate::create()
+{
+    if (textureId != 0)
+        return true;
+
+    QOpenGLContext *ctx = QOpenGLContext::currentContext();
+    if (!ctx) {
+        qWarning("Requires a valid current OpenGL context.\n"
+                 "Texture has not been created");
+        return false;
+    }
+    context = ctx;
+    functions = ctx->functions();
+
+    // Resolve any functions we will need based upon context version and create the texture
+    initializeOpenGLFunctions();
+
+    // What features do we have?
+    QOpenGLTexture::Feature feature = QOpenGLTexture::ImmutableStorage;
+    while (feature != QOpenGLTexture::MaxFeatureFlag) {
+        if (QOpenGLTexture::hasFeature(feature))
+            features |= feature;
+        feature = static_cast<QOpenGLTexture::Feature>(feature << 1);
+    }
+
+    functions->glGenTextures(1, &textureId);
+    return textureId != 0;
+}
+
+//  from src/opengl/qopengltexture.cpp, line 1555, as _ZN21QOpenGLTexturePrivate17setCompressedDataEiiiN14QOpenGLTexture11CubeMapFaceEiPKvPK27QOpenGLPixelTransferOptions
+inline void QOpenGLTexturePrivate::setCompressedData(int mipLevel, int layer, int layerCount,
+                                              QOpenGLTexture::CubeMapFace cubeFace,
+                                              int dataSize, const void *data,
+                                              const QOpenGLPixelTransferOptions * const options)
+{
+    if (!isCompressedFormat(format)) {
+        qWarning("Cannot set compressed data for non-compressed format 0x%x", format);
+        return;
+    }
+
+    const bool needsFullSpec = !isUsingImmutableStorage(); // was allocateStorage() a no-op?
+
+    switch (target) {
+    case QOpenGLTexture::Target1D:
+        Q_UNUSED(layer);
+        Q_UNUSED(cubeFace);
+        Q_UNUSED(layerCount);
+        if (needsFullSpec) {
+            texFuncs->glCompressedTextureImage1D(textureId, target, bindingTarget, mipLevel,
+                                                 format,
+                                                 mipLevelSize(mipLevel, dimensions[0]),
+                                                 0, dataSize, data, options);
+        } else {
+            texFuncs->glCompressedTextureSubImage1D(textureId, target, bindingTarget, mipLevel,
+                                                    0, mipLevelSize( mipLevel, dimensions[0] ),
+                                                    format, dataSize, data, options);
+        }
+        break;
+
+    case QOpenGLTexture::Target1DArray:
+        Q_UNUSED(cubeFace);
+        if (!needsFullSpec) {
+            texFuncs->glCompressedTextureSubImage2D(textureId, target, bindingTarget, mipLevel,
+                                                    0, layer,
+                                                    mipLevelSize(mipLevel, dimensions[0]),
+                                                    layerCount,
+                                                    format, dataSize, data, options);
+        }
+        break;
+
+    case QOpenGLTexture::Target2D:
+        Q_UNUSED(layer);
+        Q_UNUSED(cubeFace);
+        Q_UNUSED(layerCount);
+        if (needsFullSpec) {
+            texFuncs->glCompressedTextureImage2D(textureId, target, bindingTarget, mipLevel,
+                                                 format,
+                                                 mipLevelSize(mipLevel, dimensions[0]),
+                                                 mipLevelSize(mipLevel, dimensions[1]),
+                                                 0, dataSize, data, options);
+        } else {
+            texFuncs->glCompressedTextureSubImage2D(textureId, target, bindingTarget, mipLevel,
+                                                    0, 0,
+                                                    mipLevelSize(mipLevel, dimensions[0]),
+                                                    mipLevelSize(mipLevel, dimensions[1]),
+                                                    format, dataSize, data, options);
+        }
+        break;
+
+    case QOpenGLTexture::Target2DArray:
+        Q_UNUSED(cubeFace);
+        if (!needsFullSpec) {
+            texFuncs->glCompressedTextureSubImage3D(textureId, target, bindingTarget, mipLevel,
+                                                    0, 0, layer,
+                                                    mipLevelSize(mipLevel, dimensions[0]),
+                                                    mipLevelSize(mipLevel, dimensions[1]),
+                                                    layerCount,
+                                                    format, dataSize, data, options);
+        }
+        break;
+
+    case QOpenGLTexture::Target3D:
+        Q_UNUSED(cubeFace);
+        Q_UNUSED(layerCount);
+        if (needsFullSpec) {
+            texFuncs->glCompressedTextureImage3D(textureId, target, bindingTarget, mipLevel,
+                                                 format,
+                                                 mipLevelSize(mipLevel, dimensions[0]),
+                                                 mipLevelSize(mipLevel, dimensions[1]),
+                                                 mipLevelSize(mipLevel, dimensions[2]),
+                                                 0, dataSize, data, options);
+        } else {
+            texFuncs->glCompressedTextureSubImage3D(textureId, target, bindingTarget, mipLevel,
+                                                    0, 0, layer,
+                                                    mipLevelSize(mipLevel, dimensions[0]),
+                                                    mipLevelSize(mipLevel, dimensions[1]),
+                                                    mipLevelSize(mipLevel, dimensions[2]),
+                                                    format, dataSize, data, options);
+        }
+        break;
+
+    case QOpenGLTexture::TargetCubeMap:
+        Q_UNUSED(layer);
+        Q_UNUSED(layerCount);
+        if (needsFullSpec) {
+            texFuncs->glCompressedTextureImage2D(textureId, cubeFace, bindingTarget, mipLevel,
+                                                 format,
+                                                 mipLevelSize(mipLevel, dimensions[0]),
+                                                 mipLevelSize(mipLevel, dimensions[1]),
+                                                 0, dataSize, data, options);
+        } else {
+            texFuncs->glCompressedTextureSubImage2D(textureId, cubeFace, bindingTarget, mipLevel,
+                                                    0, 0,
+                                                    mipLevelSize(mipLevel, dimensions[0]),
+                                                    mipLevelSize(mipLevel, dimensions[1]),
+                                                    format, dataSize, data, options);
+        }
+        break;
+
+    case QOpenGLTexture::TargetCubeMapArray: {
+        int faceIndex = cubeFace - QOpenGLTexture::CubeMapPositiveX;
+        int layerFace = 6 * layer + faceIndex;
+        if (!needsFullSpec) {
+            texFuncs->glCompressedTextureSubImage3D(textureId, target, bindingTarget, mipLevel,
+                                                    0, 0, layerFace,
+                                                    mipLevelSize(mipLevel, dimensions[0]),
+                                                    mipLevelSize(mipLevel, dimensions[1]),
+                                                    layerCount,
+                                                    format, dataSize, data, options);
+        }
+        break;
+    }
+
+    case QOpenGLTexture::TargetRectangle:
+    case QOpenGLTexture::Target2DMultisample:
+    case QOpenGLTexture::Target2DMultisampleArray:
+    case QOpenGLTexture::TargetBuffer:
+        // We don't upload pixel data for these targets
+        qWarning("QOpenGLTexture::setCompressedData(): Texture target does not support pixel data upload");
+        break;
+    }
+
+    // If requested perform automatic mip map generation
+    if (mipLevel == 0 && autoGenerateMipMaps && mipLevels > 1) {
+        Q_Q(QOpenGLTexture);
+        q->generateMipMaps();
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  QOpenGLTexturePrivate::QOpenGLTexturePrivate(QOpenGLTexture::Target

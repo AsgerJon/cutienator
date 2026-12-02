@@ -147,7 +147,7 @@ class QIconLoaderEngine(QIconEngine):
   #  QIconLoaderEngine is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('str',)
 
-  #  A C++ QIconLoaderEngine Python makes is of a C++ class of ours, in which
+  #  A C++ QIconLoaderEngine Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QIconLoaderEngine'
@@ -558,10 +558,13 @@ class QIconLoaderEngine(QIconEngine):
     """
     #  QList<QSize> QIconLoaderEngine::availableSizes(QIcon::Mode mode,
     #      QIcon::State state)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN17QIconLoaderEngine14availableSizesEN5QIcon4ModeENS0_5Sta'
-        'teE',
-        mode.value, state.value,
-    )
+        'teE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QIconLoaderEngine14availableSizesEN5QIcon4ModeENS'
+          '0_5StateE')
+    address = self.uglySide.call(ritual, mode.value, state.value)
     from ..QtCore import QSize
     return QList[QSize]._cuteOwning(address)

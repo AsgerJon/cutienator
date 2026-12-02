@@ -1001,6 +1001,9 @@
     ],
     "ritual_own_ZN20QQmlJSTypePropagator16startInstructionEN3QV44Moth5Instr4TypeE": [
       "int", "address", "int"
+    ],
+    "ritual_own_ZN20QQmlJSTypePropagator13propagateCallERK5QListI16QQmlJSMetaMethodEii21QQmlJSRegisterContent": [
+      "nothing", "address", "address", "int", "int", "address"
     ]
   }
 }

@@ -66,3 +66,49 @@ void ritual_set_19QQuickGraphsSurface13SurfaceVertex5coord(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  QList<QQuickGraphsSurface::SurfaceVertex>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickGraphsSurface::SurfaceVertex> *ritual_list_make_QQuickGraphsSurface__SurfaceVertex() {
+  return new QList<QQuickGraphsSurface::SurfaceVertex>();
+}
+
+//  void QList<QQuickGraphsSurface::SurfaceVertex>::append(const
+//      QQuickGraphsSurface::SurfaceVertex &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickGraphsSurface__SurfaceVertex(
+    QList<QQuickGraphsSurface::SurfaceVertex> *self,
+    const QQuickGraphsSurface::SurfaceVertex *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickGraphsSurface::SurfaceVertex>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickGraphsSurface__SurfaceVertex(
+    const QList<QQuickGraphsSurface::SurfaceVertex> *self) {
+  return self->size();
+}
+
+//  const QQuickGraphsSurface::SurfaceVertex
+//      &QList<QQuickGraphsSurface::SurfaceVertex>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickGraphsSurface::SurfaceVertex *ritual_list_at_QQuickGraphsSurface__SurfaceVertex(
+    const QList<QQuickGraphsSurface::SurfaceVertex> *self,
+    long long index) {
+  return new QQuickGraphsSurface::SurfaceVertex(self->at(index));
+}
+
+//  QList<QQuickGraphsSurface::SurfaceVertex>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickGraphsSurface__SurfaceVertex(
+    QList<QQuickGraphsSurface::SurfaceVertex> *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))

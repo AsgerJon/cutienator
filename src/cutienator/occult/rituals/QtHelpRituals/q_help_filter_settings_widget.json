@@ -32,6 +32,7 @@
     "ritual_ZNK25QHelpFilterSettingsWidget6d_funcEv": ["address", "address"],
     "ritual_take_QHelpFilterSettingsWidget": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QHelpFilterSettingsWidget": ["address"]
   }
 }

@@ -43,6 +43,20 @@
     "ritual_get_11QLottieRoot12m_startFrame": ["int", "address"],
     "ritual_set_11QLottieRoot12m_startFrame": ["nothing", "address", "int"],
     "ritual_get_11QLottieRoot10m_endFrame": ["int", "address"],
-    "ritual_set_11QLottieRoot10m_endFrame": ["nothing", "address", "int"]
+    "ritual_set_11QLottieRoot10m_endFrame": ["nothing", "address", "int"],
+    "ritual_map_make_QHash_int_QLottieRoot_ptr": ["address"],
+    "ritual_map_put_QHash_int_QLottieRoot_ptr": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_map_size_QHash_int_QLottieRoot_ptr": ["long long", "address"],
+    "ritual_map_key_QHash_int_QLottieRoot_ptr": [
+      "int", "address", "long long"
+    ],
+    "ritual_map_value_QHash_int_QLottieRoot_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_map_has_QHash_int_QLottieRoot_ptr": ["bool", "address", "int"],
+    "ritual_map_get_QHash_int_QLottieRoot_ptr": ["address", "address", "int"],
+    "ritual_map_drop_QHash_int_QLottieRoot_ptr": ["nothing", "address"]
   }
 }

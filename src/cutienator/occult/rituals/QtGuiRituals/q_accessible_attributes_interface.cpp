@@ -12,17 +12,26 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 #if QT_CONFIG(accessibility)
-typedef const QVariant * (*CuteQAccessibleAttributesInterfaceCall0)(const void *, int, int *);
+typedef const QList<QAccessible::Attribute> * (*CuteQAccessibleAttributesInterfaceCall0)(const void *, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef const QVariant * (*CuteQAccessibleAttributesInterfaceCall1)(const void *, int, int *);
 #endif  // QT_CONFIG(accessibility)
 class CuteQAccessibleAttributesInterface : public QAccessibleAttributesInterface {
 public:
   using QAccessibleAttributesInterface::QAccessibleAttributesInterface;
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK30QAccessibleAttributesInterface14attributeValueEN11QAccessible9AttributeE")) {
+    if (!std::strcmp(key, "_ZNK30QAccessibleAttributesInterface13attributeKeysEv")) {
       taken[0] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZNK30QAccessibleAttributesInterface14attributeValueEN11QAccessible9AttributeE")) {
+      taken[1] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
@@ -30,17 +39,31 @@ public:
   }
 
 #if QT_CONFIG(accessibility)
+  //  QList<QAccessible::Attribute>
+  //      QAccessibleAttributesInterface::attributeKeys() const
+  QList<QAccessible::Attribute> attributeKeys() const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQAccessibleAttributesInterfaceCall0 cuteCall = reinterpret_cast<CuteQAccessibleAttributesInterfaceCall0>(taken[0]);
+      const QList<QAccessible::Attribute> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QList<QAccessible::Attribute>();
+  }
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
   //  QVariant
   //      QAccessibleAttributesInterface::attributeValue(QAccessible::Attri
   //      bute key) const
   QVariant attributeValue(QAccessible::Attribute key) const override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQAccessibleAttributesInterfaceCall0 call = reinterpret_cast<CuteQAccessibleAttributesInterfaceCall0>(taken[0]);
-      const QVariant * given = call(this, static_cast<int>(key), &handled);
-      if (handled && given) return *given;
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQAccessibleAttributesInterfaceCall1 cuteCall = reinterpret_cast<CuteQAccessibleAttributesInterfaceCall1>(taken[1]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(key), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QVariant();
   }
 #endif  // QT_CONFIG(accessibility)
 };
@@ -86,6 +109,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QAccessibleAttributesInterface__QList_QAccessible_Attribute(
     QList<QAccessible::Attribute> *self) {
   delete self;
+}
+
+#endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(accessibility)
+
+//  QAccessibleAttributesInterface::QAccessibleAttributesInterface()
+extern "C" Q_DECL_EXPORT
+QAccessibleAttributesInterface *ritual_ZN30QAccessibleAttributesInterfaceC1Ev() {
+  return new CuteQAccessibleAttributesInterface();
 }
 
 #endif  // QT_CONFIG(accessibility)

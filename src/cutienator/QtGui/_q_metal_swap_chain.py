@@ -18,6 +18,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
+from ..QtCore import QSet
 from . import QRhiSwapChain
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -92,8 +93,8 @@ class QMetalSwapChain(QRhiSwapChain):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QMetalSwapChain'
 
-  #  A C++ QMetalSwapChain Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QMetalSwapChain Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QMetalSwapChain'
 
@@ -509,3 +510,16 @@ class QMetalSwapChain(QRhiSwapChain):
         "nowhere, and it is no signal, slot or invokable function giving "
         "back nothing, of a class built on QObject, and Qt's source has no "
         "code for it that could be told from the rest.")
+
+
+#  Qt's 'QSet<QMetalSwapChain *>': the set of QMetalSwapChain, which
+#  'QSet[QMetalSwapChain]' gives. It is made here, so that there is one as
+#  soon as there can be a QMetalSwapChain.
+QSet.createKind(
+    QMetalSwapChain, 'address',
+    make='ritual_qset_make_QMetalSwapChain_ptr',
+    add='ritual_qset_add_QMetalSwapChain_ptr',
+    size='ritual_qset_size_QMetalSwapChain_ptr',
+    at='ritual_qset_at_QMetalSwapChain_ptr',
+    drop='ritual_qset_drop_QMetalSwapChain_ptr',
+)

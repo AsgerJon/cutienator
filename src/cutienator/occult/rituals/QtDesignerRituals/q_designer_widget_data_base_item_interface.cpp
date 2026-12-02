@@ -35,10 +35,12 @@ typedef bool (*CuteQDesignerWidgetDataBaseItemInterfaceCall20)(const void *, int
 typedef void (*CuteQDesignerWidgetDataBaseItemInterfaceCall21)(const void *, bool, int *);
 typedef QString * (*CuteQDesignerWidgetDataBaseItemInterfaceCall22)(const void *, int *);
 typedef void (*CuteQDesignerWidgetDataBaseItemInterfaceCall23)(const void *, const QString *, int *);
+typedef void (*CuteQDesignerWidgetDataBaseItemInterfaceCall24)(const void *, const QList<QVariant> *, int *);
+typedef const QList<QVariant> * (*CuteQDesignerWidgetDataBaseItemInterfaceCall25)(const void *, int *);
 class CuteQDesignerWidgetDataBaseItemInterface : public QDesignerWidgetDataBaseItemInterface {
 public:
   using QDesignerWidgetDataBaseItemInterface::QDesignerWidgetDataBaseItemInterface;
-  void *taken[24] = {};
+  void *taken[26] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK36QDesignerWidgetDataBaseItemInterface4nameEv")) {
@@ -137,295 +139,328 @@ public:
       taken[23] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZN36QDesignerWidgetDataBaseItemInterface24setDefaultPropertyValuesERK5QListI8QVariantE")) {
+      taken[24] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK36QDesignerWidgetDataBaseItemInterface21defaultPropertyValuesEv")) {
+      taken[25] = call;
+      return true;
+    }
     return false;
   }
 
   //  QString QDesignerWidgetDataBaseItemInterface::name() const
   QString name() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall0 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall0>(taken[0]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall0 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  void QDesignerWidgetDataBaseItemInterface::setName(const QString
   //      &name)
   void setName(const QString &name) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall1 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall1>(taken[1]);
-      call(this, &name, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall1 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall1>(taken[1]);
+      cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QString QDesignerWidgetDataBaseItemInterface::group() const
   QString group() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall2 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall2>(taken[2]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall2 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall2>(taken[2]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  void QDesignerWidgetDataBaseItemInterface::setGroup(const QString
   //      &group)
   void setGroup(const QString &group) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall3 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall3>(taken[3]);
-      call(this, &group, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall3 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall3>(taken[3]);
+      cuteCall(this, &group, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QString QDesignerWidgetDataBaseItemInterface::toolTip() const
   QString toolTip() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall4 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall4>(taken[4]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall4 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall4>(taken[4]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  void QDesignerWidgetDataBaseItemInterface::setToolTip(const QString
   //      &toolTip)
   void setToolTip(const QString &toolTip) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall5 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall5>(taken[5]);
-      call(this, &toolTip, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall5 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall5>(taken[5]);
+      cuteCall(this, &toolTip, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QString QDesignerWidgetDataBaseItemInterface::whatsThis() const
   QString whatsThis() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall6 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall6>(taken[6]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall6 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall6>(taken[6]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  void QDesignerWidgetDataBaseItemInterface::setWhatsThis(const QString
   //      &whatsThis)
   void setWhatsThis(const QString &whatsThis) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall7 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall7>(taken[7]);
-      call(this, &whatsThis, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall7 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall7>(taken[7]);
+      cuteCall(this, &whatsThis, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QString QDesignerWidgetDataBaseItemInterface::includeFile() const
   QString includeFile() const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall8 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall8>(taken[8]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall8 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall8>(taken[8]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  void QDesignerWidgetDataBaseItemInterface::setIncludeFile(const
   //      QString &includeFile)
   void setIncludeFile(const QString &includeFile) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall9 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall9>(taken[9]);
-      call(this, &includeFile, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall9 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall9>(taken[9]);
+      cuteCall(this, &includeFile, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QIcon QDesignerWidgetDataBaseItemInterface::icon() const
   QIcon icon() const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall10 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall10>(taken[10]);
-      const QIcon * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall10 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall10>(taken[10]);
+      const QIcon * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QIcon();
   }
 
   //  void QDesignerWidgetDataBaseItemInterface::setIcon(const QIcon &icon)
   void setIcon(const QIcon &icon) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall11 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall11>(taken[11]);
-      call(this, &icon, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall11 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall11>(taken[11]);
+      cuteCall(this, &icon, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QDesignerWidgetDataBaseItemInterface::isCompat() const
   bool isCompat() const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall12 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall12>(taken[12]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall12 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QDesignerWidgetDataBaseItemInterface::setCompat(bool compat)
   void setCompat(bool compat) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall13 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall13>(taken[13]);
-      call(this, compat, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall13 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall13>(taken[13]);
+      cuteCall(this, compat, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QDesignerWidgetDataBaseItemInterface::isContainer() const
   bool isContainer() const override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall14 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall14>(taken[14]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall14 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QDesignerWidgetDataBaseItemInterface::setContainer(bool
   //      container)
   void setContainer(bool container) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall15 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall15>(taken[15]);
-      call(this, container, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall15 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall15>(taken[15]);
+      cuteCall(this, container, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QDesignerWidgetDataBaseItemInterface::isCustom() const
   bool isCustom() const override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall16 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall16>(taken[16]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall16 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall16>(taken[16]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QDesignerWidgetDataBaseItemInterface::setCustom(bool custom)
   void setCustom(bool custom) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall17 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall17>(taken[17]);
-      call(this, custom, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall17 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall17>(taken[17]);
+      cuteCall(this, custom, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QString QDesignerWidgetDataBaseItemInterface::pluginPath() const
   QString pluginPath() const override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall18 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall18>(taken[18]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall18 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall18>(taken[18]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  void QDesignerWidgetDataBaseItemInterface::setPluginPath(const
   //      QString &path)
   void setPluginPath(const QString &path) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall19 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall19>(taken[19]);
-      call(this, &path, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall19 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall19>(taken[19]);
+      cuteCall(this, &path, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QDesignerWidgetDataBaseItemInterface::isPromoted() const
   bool isPromoted() const override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall20 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall20>(taken[20]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall20 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall20>(taken[20]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QDesignerWidgetDataBaseItemInterface::setPromoted(bool b)
   void setPromoted(bool b) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall21 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall21>(taken[21]);
-      call(this, b, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall21 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall21>(taken[21]);
+      cuteCall(this, b, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  QString QDesignerWidgetDataBaseItemInterface::extends() const
   QString extends() const override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall22 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall22>(taken[22]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall22 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall22>(taken[22]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  void QDesignerWidgetDataBaseItemInterface::setExtends(const QString
   //      &s)
   void setExtends(const QString &s) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQDesignerWidgetDataBaseItemInterfaceCall23 call = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall23>(taken[23]);
-      call(this, &s, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall23 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall23>(taken[23]);
+      cuteCall(this, &s, &cuteHandled);
+      if (cuteHandled) return;
     }
+  }
+
+  //  void
+  //      QDesignerWidgetDataBaseItemInterface::setDefaultPropertyValues(co
+  //      nst QList<QVariant> &list)
+  void setDefaultPropertyValues(const QList<QVariant> &list) override {
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall24 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall24>(taken[24]);
+      cuteCall(this, &list, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
+  //  QList<QVariant>
+  //      QDesignerWidgetDataBaseItemInterface::defaultPropertyValues()
+  //      const
+  QList<QVariant> defaultPropertyValues() const override {
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQDesignerWidgetDataBaseItemInterfaceCall25 cuteCall = reinterpret_cast<CuteQDesignerWidgetDataBaseItemInterfaceCall25>(taken[25]);
+      const QList<QVariant> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QList<QVariant>();
   }
 };
 
@@ -684,4 +719,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QDesignerWidgetDataBaseItemInterface_ptr(
     QList<QDesignerWidgetDataBaseItemInterface *> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QDesignerWidgetDataBaseItemInterface::QDesignerWidgetDataBaseItemInterfac
+//      e()
+extern "C" Q_DECL_EXPORT
+QDesignerWidgetDataBaseItemInterface *ritual_ZN36QDesignerWidgetDataBaseItemInterfaceC1Ev() {
+  return new CuteQDesignerWidgetDataBaseItemInterface();
 }

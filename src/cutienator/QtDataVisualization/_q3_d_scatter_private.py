@@ -103,7 +103,7 @@ class Q3DScatterPrivate(QAbstract3DGraphPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Q3DScatterPrivate'
 
-  #  A C++ Q3DScatterPrivate Python makes is of a C++ class of ours, in which
+  #  A C++ Q3DScatterPrivate Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Q3DScatterPrivate'

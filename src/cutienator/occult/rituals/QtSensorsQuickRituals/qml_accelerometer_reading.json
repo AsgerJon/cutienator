@@ -55,6 +55,7 @@
     "ritual_take_QmlAccelerometerReading": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QmlAccelerometerReading": ["address"],
     "ritual_own_ZNK23QmlAccelerometerReading7readingEv": [
       "address", "address"
     ],

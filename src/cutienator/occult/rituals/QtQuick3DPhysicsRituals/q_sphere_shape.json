@@ -26,6 +26,7 @@
     ],
     "ritual_ZN12QSphereShape19updatePhysXGeometryEv": ["nothing", "address"],
     "ritual_take_QSphereShape": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSphereShape": ["address"],
     "ritual_own_ZN12QSphereShape16getPhysXGeometryEv": [
       "address", "address"
     ],

@@ -405,6 +405,312 @@ inline GLTFSkeletonLoader::RawData GLTFSkeletonLoader::accessorData(int accessor
     return rd;
 }
 }  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 28, as local:gltfskeletonloader.cpp:jsonArrayToSqt
+namespace {
+inline void jsonArrayToSqt(const QJsonArray &jsonArray, Qt3DCore::Sqt &sqt)
+{
+    Q_ASSERT(jsonArray.size() == 16);
+    QMatrix4x4 m;
+    float *data = m.data();
+    int i = 0;
+    for (const auto element : jsonArray)
+        *(data + i++) = static_cast<float>(element.toDouble());
+
+    decomposeQMatrix4x4(m, sqt);
+}
+}  // namespace
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 40, as local:gltfskeletonloader.cpp:jsonArrayToVector3D
+namespace {
+inline void jsonArrayToVector3D(const QJsonArray &jsonArray, QVector3D &v)
+{
+    Q_ASSERT(jsonArray.size() == 3);
+    v.setX(static_cast<float>(jsonArray.at(0).toDouble()));
+    v.setY(static_cast<float>(jsonArray.at(1).toDouble()));
+    v.setZ(static_cast<float>(jsonArray.at(2).toDouble()));
+}
+}  // namespace
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 48, as local:gltfskeletonloader.cpp:jsonArrayToQuaternion
+namespace {
+inline void jsonArrayToQuaternion(const QJsonArray &jsonArray, QQuaternion &q)
+{
+    Q_ASSERT(jsonArray.size() == 4);
+    q.setX(static_cast<float>(jsonArray.at(0).toDouble()));
+    q.setY(static_cast<float>(jsonArray.at(1).toDouble()));
+    q.setZ(static_cast<float>(jsonArray.at(2).toDouble()));
+    q.setScalar(static_cast<float>(jsonArray.at(3).toDouble()));
+}
+}  // namespace
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 70, as local:gltfskeletonloader.cpp:KEY_BYTE_STRIDE
+#define KEY_BYTE_STRIDE             QLatin1String("byteStride")
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 71, as local:gltfskeletonloader.cpp:KEY_CAMERA
+#define KEY_CAMERA                  QLatin1String("camera")
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 75, as local:gltfskeletonloader.cpp:KEY_JOINTS
+#define KEY_JOINTS                  QLatin1String("joints")
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 76, as local:gltfskeletonloader.cpp:KEY_INVERSE_BIND_MATRICES
+#define KEY_INVERSE_BIND_MATRICES   QLatin1String("inverseBindMatrices")
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 78, as local:gltfskeletonloader.cpp:KEY_MESH
+#define KEY_MESH                    QLatin1String("mesh")
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 83, as local:gltfskeletonloader.cpp:KEY_SKIN
+#define KEY_SKIN                    QLatin1String("skin")
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 85, as local:gltfskeletonloader.cpp:KEY_TARGET
+#define KEY_TARGET                  QLatin1String("target")
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 112, as _ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferViewC1ERK11QJsonObject
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+inline GLTFSkeletonLoader::BufferView::BufferView(const QJsonObject &json)
+    : bufferIndex(json.value(KEY_BUFFER).toInt())
+    , byteOffset(json.value(KEY_BYTE_OFFSET).toInt())
+    , byteLength(json.value(KEY_BYTE_LENGTH).toInt())
+    , target(0)
+{
+    const auto targetValue = json.value(KEY_TARGET);
+    if (!targetValue.isUndefined())
+        target = targetValue.toInt();
+}
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 132, as _ZN10Qt3DRender6Render18GLTFSkeletonLoader12AccessorDataC1ERK11QJsonObject
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+inline GLTFSkeletonLoader::AccessorData::AccessorData(const QJsonObject &json)
+    : bufferViewIndex(json.value(KEY_BUFFER_VIEW).toInt(-1))
+    , type(accessorTypeFromJSON(json.value(KEY_COMPONENT_TYPE).toInt()))
+    , dataSize(accessorDataSizeFromJson(json.value(KEY_TYPE).toString()))
+    , count(json.value(KEY_COUNT).toInt())
+    , byteOffset(0)
+    , byteStride(0)
+{
+    const auto byteOffsetValue = json.value(KEY_BYTE_OFFSET);
+    if (!byteOffsetValue.isUndefined())
+        byteOffset = byteOffsetValue.toInt();
+    const auto byteStrideValue = json.value(KEY_BYTE_STRIDE);
+    if (!byteStrideValue.isUndefined())
+        byteStride = byteStrideValue.toInt();
+}
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 175, as _ZN10Qt3DRender6Render18GLTFSkeletonLoader4NodeC1ERK11QJsonObject
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+inline GLTFSkeletonLoader::Node::Node(const QJsonObject &json)
+    : localTransform()
+    , childNodeIndices()
+    , name(json.value(KEY_NAME).toString())
+    , parentNodeIndex(-1)
+    , cameraIndex(-1)
+    , meshIndex(-1)
+    , skinIndex(-1)
+{
+    // Child nodes - we setup the parent links in a later pass
+    QJsonArray childNodes = json.value(KEY_CHILDREN).toArray();
+    childNodeIndices.reserve(childNodes.size());
+    for (const auto childNodeValue : childNodes)
+        childNodeIndices.push_back(childNodeValue.toInt());
+
+    // Local transform - matrix or scale, rotation, translation
+    const auto matrixValue = json.value(KEY_MATRIX);
+    if (!matrixValue.isUndefined()) {
+        jsonArrayToSqt(matrixValue.toArray(), localTransform);
+    } else {
+        const auto scaleValue = json.value(KEY_SCALE);
+        const auto rotationValue = json.value(KEY_ROTATION);
+        const auto translationValue = json.value(KEY_TRANSLATION);
+
+        if (!scaleValue.isUndefined())
+            jsonArrayToVector3D(scaleValue.toArray(), localTransform.scale);
+
+        if (!rotationValue.isUndefined())
+            jsonArrayToQuaternion(json.value(KEY_ROTATION).toArray(), localTransform.rotation);
+
+        if (!translationValue.isUndefined())
+            jsonArrayToVector3D(json.value(KEY_TRANSLATION).toArray(), localTransform.translation);
+    }
+
+    // Referenced objects
+    const auto cameraValue = json.value(KEY_CAMERA);
+    if (!cameraValue.isUndefined())
+        cameraIndex = cameraValue.toInt();
+
+    const auto meshValue = json.value(KEY_MESH);
+    if (!meshValue.isUndefined())
+        meshIndex = meshValue.toInt();
+
+    const auto skinValue = json.value(KEY_SKIN);
+    if (!skinValue.isUndefined())
+        skinIndex = skinValue.toInt();
+}
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 154, as _ZN10Qt3DRender6Render18GLTFSkeletonLoader4SkinC1ERK11QJsonObject
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+inline GLTFSkeletonLoader::Skin::Skin(const QJsonObject &json)
+    : name(json.value(KEY_NAME).toString())
+    , inverseBindAccessorIndex(json.value(KEY_INVERSE_BIND_MATRICES).toInt())
+{
+    QJsonArray jointNodes = json.value(KEY_JOINTS).toArray();
+    jointNodeIndices.reserve(jointNodes.size());
+    for (const auto jointNodeValue : jointNodes)
+        jointNodeIndices.push_back(jointNodeValue.toInt());
+}
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 289, as _ZN10Qt3DRender6Render18GLTFSkeletonLoader4loadEP9QIODevice
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+inline bool GLTFSkeletonLoader::load(QIODevice *ioDev)
+{
+    if (Q_UNLIKELY(!setJSON(qLoadGLTF(ioDev->readAll())))) {
+        qCWarning(Jobs, "not a JSON document");
+        return false;
+    }
+
+    auto file = qobject_cast<QFile*>(ioDev);
+    if (file) {
+        QFileInfo finfo(file->fileName());
+        setBasePath(finfo.dir().absolutePath());
+    }
+
+    return parse();
+}
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 401, as _ZN10Qt3DRender6Render18GLTFSkeletonLoader5parseEv
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+inline bool GLTFSkeletonLoader::parse()
+{
+    // Find the glTF version
+    const QJsonObject asset = m_json.object().value(KEY_ASSET).toObject();
+    const QString versionString = asset.value(KEY_VERSION).toString();
+    const auto version = QVersionNumber::fromString(versionString);
+    switch (version.majorVersion()) {
+    case 2:
+        return parseGLTF2();
+
+    default:
+        qWarning() << "Unsupported version of glTF" << versionString;
+        return false;
+    }
+}
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 417, as _ZN10Qt3DRender6Render18GLTFSkeletonLoader10parseGLTF2Ev
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+inline bool GLTFSkeletonLoader::parseGLTF2()
+{
+    bool success = true;
+    const QJsonArray buffers = m_json.object().value(KEY_BUFFERS).toArray();
+    for (const auto bufferValue : buffers)
+        success &= processJSONBuffer(bufferValue.toObject());
+
+    const QJsonArray bufferViews = m_json.object().value(KEY_BUFFER_VIEWS).toArray();
+    for (const auto bufferViewValue : bufferViews)
+        success &= processJSONBufferView(bufferViewValue.toObject());
+
+    const QJsonArray accessors = m_json.object().value(KEY_ACCESSORS).toArray();
+    for (const auto accessorValue : accessors)
+        success &= processJSONAccessor(accessorValue.toObject());
+
+    const QJsonArray skins = m_json.object().value(KEY_SKINS).toArray();
+    for (const auto skinValue : skins)
+        success &= processJSONSkin(skinValue.toObject());
+
+    const QJsonArray nodes = m_json.object().value(KEY_NODES).toArray();
+    for (const auto nodeValue : nodes)
+        success &= processJSONNode(nodeValue.toObject());
+    setupNodeParentLinks();
+
+    // TODO: Make a complete GLTF 2 parser by extending to other top level elements:
+    // scenes, animations, meshes etc.
+
+    return success;
+}
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 466, as _ZN10Qt3DRender6Render18GLTFSkeletonLoader21processJSONBufferViewERK11QJsonObject
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+inline bool GLTFSkeletonLoader::processJSONBufferView(const QJsonObject &json)
+{
+    BufferView bufferView(json);
+
+    // Perform sanity checks
+    const auto bufferIndex = bufferView.bufferIndex;
+    if (Q_UNLIKELY(bufferIndex >= int(m_bufferDatas.size()))) {
+        qCWarning(Jobs, "Unknown buffer %d when processing buffer view", bufferIndex);
+        return false;
+    }
+
+    const auto &bufferData = m_bufferDatas[bufferIndex];
+    if (bufferView.byteOffset > bufferData.byteLength) {
+        qCWarning(Jobs, "Bufferview has offset greater than buffer %d length", bufferIndex);
+        return false;
+    }
+
+    if (Q_UNLIKELY(bufferView.byteOffset + bufferView.byteLength > bufferData.byteLength)) {
+        qCWarning(Jobs, "BufferView extends beyond end of buffer %d", bufferIndex);
+        return false;
+    }
+
+    m_bufferViews.push_back(bufferView);
+    return true;
+}
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 492, as _ZN10Qt3DRender6Render18GLTFSkeletonLoader19processJSONAccessorERK11QJsonObject
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+inline bool GLTFSkeletonLoader::processJSONAccessor(const QJsonObject &json)
+{
+    AccessorData accessor(json);
+
+    // TODO: Perform sanity checks
+
+    m_accessors.push_back(accessor);
+    return true;
+}
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 502, as _ZN10Qt3DRender6Render18GLTFSkeletonLoader15processJSONSkinERK11QJsonObject
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+inline bool GLTFSkeletonLoader::processJSONSkin(const QJsonObject &json)
+{
+    Skin skin(json);
+
+    // TODO: Perform sanity checks
+
+    m_skins.push_back(skin);
+    return true;
+}
+}  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/geometry/gltfskeletonloader.cpp, line 512, as _ZN10Qt3DRender6Render18GLTFSkeletonLoader15processJSONNodeERK11QJsonObject
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+inline bool GLTFSkeletonLoader::processJSONNode(const QJsonObject &json)
+{
+    Node node(json);
+
+    // TODO: Perform sanity checks
+
+    m_nodes.push_back(node);
+    return true;
+}
+}  // namespace Qt3DRender::Render
 //  -----------------------------------------------------------------------
 
 //  Qt3DRender::Render::GLTFSkeletonLoader::GLTFSkeletonLoader()

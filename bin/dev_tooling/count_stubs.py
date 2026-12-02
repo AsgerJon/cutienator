@@ -8,7 +8,8 @@ Qt its docstring names counts once, by the reason after its colon.
 Public and private go by the class heading ('Qt means X to be private').
 Names: each 'def' that is not a dunder helper counts, as the earlier
 counting did roughly. DETAIL, when given, is a file to write each
-stubbed function line into ('pub|priv<TAB>bucket<TAB>part/file<TAB>info').
+stubbed function line into, as 'pub|priv<TAB>reason group<TAB>
+part/file<TAB>info'.
 """
 from __future__ import annotations
 
@@ -23,7 +24,7 @@ STUB = re.compile(
     r'    """(.*?)"""', re.M | re.S)
 ITEM = re.compile(r"Qt's '(.*?)': (.*?)\.(?=\s*(?:- )?Qt's '|\s*$)", re.S)
 
-BUCKETS = [
+REASON_GROUPS = [
     ('enum with no class', r'whose class cannot be named'),
     ('pointer to numbers (buffer)', r'address of numbers|GLvoid|'
      r"'void'|'unsigned char'|GLchar|GLintptr|'const void"),
@@ -39,9 +40,9 @@ BUCKETS = [
 ]
 
 
-def bucketOf(reason: str) -> str:
-  """The first bucket whose words the reason of a stub has."""
-  for name, pattern in BUCKETS:
+def reasonGroupOf(reason: str) -> str:
+  """The first reason group whose words the reason of a stub has."""
+  for name, pattern in REASON_GROUPS:
     if re.search(pattern, reason):
       return name
   return 'other'
@@ -73,17 +74,17 @@ def main() -> None:
           if found is None:
             continue
           reason = found.group(2)
-          bucket = bucketOf(reason)
-          stubs[side][bucket] += 1
+          group = reasonGroupOf(reason)
+          stubs[side][group] += 1
           if detail:
             detail.write('%s\t%s\t%s/%s\t%s\t%s\n' % (
-                side, bucket, part, stem, found.group(1), reason))
+                side, group, part, stem, found.group(1), reason))
   for side in ('pub', 'priv'):
     total = sum(stubs[side].values())
     print('%s: %d names (defs), %d stubbed functions' % (
         side.upper(), names[side], total))
-    for bucket, count in stubs[side].most_common():
-      print('  %6d %s' % (count, bucket))
+    for group, count in stubs[side].most_common():
+      print('  %6d %s' % (count, group))
 
 
 if __name__ == '__main__':

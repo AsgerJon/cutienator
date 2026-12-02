@@ -17,17 +17,18 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
-from . import QGeoSatelliteInfoSource
+from ..QtCore import QList, QObject
+from . import QGeoSatelliteInfo, QGeoSatelliteInfoSource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QIODevice, QMetaObject, QVariant
+  from ..QtCore import QByteArrayView, QIODevice, QMetaObject, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArrayView = WAIT['QByteArrayView']
   QIODevice = WAIT['QIODevice']
   QVariant = WAIT['QVariant']
 
@@ -49,13 +50,13 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
   -----------
 
   Every function of Qt's QNmeaSatelliteInfoSource that has a ritual and that
-  Python can call so far, 14 names in all: 'metaObject', 'tr', 'updateMode',
+  Python can call so far, 15 names in all: 'metaObject', 'tr', 'updateMode',
   'setDevice', 'device', 'setUpdateInterval', 'minimumUpdateInterval',
   'error', 'setBackendProperty', 'backendProperty', 'startUpdates',
-  'stopUpdates', 'requestUpdate', 'setError'. It can be made from Python, in
-  1 way; see '__init__'. The data members of Qt's QNmeaSatelliteInfoSource
-  that Python can read are attributes, 1 in all: 'd'; see the section
-  'NAMESPACE'.
+  'stopUpdates', 'requestUpdate', 'parseSatellitesInUseFromNmea', 'setError'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QNmeaSatelliteInfoSource that Python can read are attributes, 1 in
+  all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,23 +67,16 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QNmeaSatelliteInfoSource::~QNmeaSatelliteInfoSource()': the
     destructor: Python never removes a C++ QNmeaSatelliteInfoSource.
-  - Qt's 'QGeoSatelliteInfo::SatelliteSystem
-    QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(const char *data,
-    int size, QList<int> &pnrsInUse)': names 'QList<int>', which has no cute
-    class yet.
-  - Qt's 'QGeoSatelliteInfo::SatelliteSystem
-    QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(QByteArrayView
-    data, QList<int> &pnrsInUse)': names 'QList<int>', which has no cute
-    class yet.
   - Qt's 'SatelliteInfoParseStatus
     QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(const char *data,
     int size, QList<QGeoSatelliteInfo> &infos,
     QGeoSatelliteInfo::SatelliteSystem &system)': names
-    'QList<QGeoSatelliteInfo>', which has no cute class yet.
+    'QGeoSatelliteInfo::SatelliteSystem', which has no cute class yet.
   - Qt's 'SatelliteInfoParseStatus
     QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(QByteArrayView data,
     QList<QGeoSatelliteInfo> &infos, QGeoSatelliteInfo::SatelliteSystem
-    &system)': names 'QList<QGeoSatelliteInfo>', which has no cute class yet.
+    &system)': names 'QGeoSatelliteInfo::SatelliteSystem', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -104,8 +98,8 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QNmeaSatelliteInfoSource that has no cute function yet,
-    'parseSatelliteInfoFromNmea', 'parseSatellitesInUseFromNmea', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'parseSatelliteInfoFromNmea', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QNmeaSatelliteInfoSource, each a class in
@@ -188,8 +182,8 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNmeaSatelliteInfoSource'
 
-  #  A C++ QNmeaSatelliteInfoSource Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QNmeaSatelliteInfoSource Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QNmeaSatelliteInfoSource'
 
@@ -602,6 +596,94 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
       ritual = 'ritual_own_ZN24QNmeaSatelliteInfoSource13requestUpdateEi'
     self.uglySide.call(ritual, timeout)
 
+  @overload(bytes, QList[int])
+  def parseSatellitesInUseFromNmea(
+      self,
+      data: bytes,
+      pnrsInUse: QList[int],
+  ) -> Tuple[QGeoSatelliteInfo.SatelliteSystem, QList[int]]:
+    """
+    Calls Qt's 'QGeoSatelliteInfo::SatelliteSystem
+    QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(const char *data,
+    int size, QList<int> &pnrsInUse)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnmeasatelliteinfosource.html
+
+    Parameters
+    ----------
+
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
+
+    pnrsInUse : QList[int]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[QGeoSatelliteInfo.SatelliteSystem, QList[int]]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QGeoSatelliteInfo.SatelliteSystem(number)' gives. Then what Qt left in
+      'pnrsInUse'.
+    """
+    #  QGeoSatelliteInfo::SatelliteSystem
+    #      QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(const char
+    #      *data, int size, QList<int> &pnrsInUse)
+    given = QGeoSatelliteInfo.SatelliteSystem(self.uglySide.call(
+        'ritual_ZN24QNmeaSatelliteInfoSource28parseSatellitesInUseFromNmeaE'
+        'PKciR5QListIiE',
+        data, len(data), self._valueOf(pnrsInUse),
+    ))
+    return given, pnrsInUse
+
+  @overload(QByteArrayView, QList[int])
+  def parseSatellitesInUseFromNmea(
+      self,
+      data: QByteArrayView,
+      pnrsInUse: QList[int],
+  ) -> Tuple[QGeoSatelliteInfo.SatelliteSystem, QList[int]]:
+    """
+    Calls Qt's 'QGeoSatelliteInfo::SatelliteSystem
+    QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(QByteArrayView
+    data, QList<int> &pnrsInUse)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnmeasatelliteinfosource.html
+
+    Parameters
+    ----------
+
+    data : QByteArrayView
+      Passed on as a value: Qt reads the C++ QByteArrayView, which stays
+      Python's own.
+
+    pnrsInUse : QList[int]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[QGeoSatelliteInfo.SatelliteSystem, QList[int]]
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QGeoSatelliteInfo.SatelliteSystem(number)' gives. Then what Qt left in
+      'pnrsInUse'.
+    """
+    #  QGeoSatelliteInfo::SatelliteSystem
+    #      QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(
+    #      QByteArrayView data, QList<int> &pnrsInUse)
+    given = QGeoSatelliteInfo.SatelliteSystem(self.uglySide.call(
+        'ritual_ZN24QNmeaSatelliteInfoSource28parseSatellitesInUseFromNmeaE'
+        '14QByteArrayViewR5QListIiE',
+        self._valueOf(data), self._valueOf(pnrsInUse),
+    ))
+    return given, pnrsInUse
+
   @staticmethod
   def parseSatelliteInfoFromNmea(*__, **_) -> Never:
     """
@@ -609,12 +691,12 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
       QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(const char *data,
       int size, QList<QGeoSatelliteInfo> &infos,
       QGeoSatelliteInfo::SatelliteSystem &system)': names
-      'QList<QGeoSatelliteInfo>', which has no cute class yet.
+      'QGeoSatelliteInfo::SatelliteSystem', which has no cute class yet.
     - Qt's 'SatelliteInfoParseStatus
       QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(QByteArrayView
       data, QList<QGeoSatelliteInfo> &infos,
       QGeoSatelliteInfo::SatelliteSystem &system)': names
-      'QList<QGeoSatelliteInfo>', which has no cute class yet.
+      'QGeoSatelliteInfo::SatelliteSystem', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QNmeaSatelliteInfoSource.parseSatelliteInfoFromNmea' has no cute "
@@ -622,32 +704,9 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
         "QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(const char "
         "*data, int size, QList<QGeoSatelliteInfo> &infos, "
         "QGeoSatelliteInfo::SatelliteSystem &system)': names "
-        "'QList<QGeoSatelliteInfo>', which has no cute class yet. Qt's "
-        "'SatelliteInfoParseStatus "
+        "'QGeoSatelliteInfo::SatelliteSystem', which has no cute class yet. "
+        "Qt's 'SatelliteInfoParseStatus "
         "QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(QByteArrayView"
         " data, QList<QGeoSatelliteInfo> &infos, "
         "QGeoSatelliteInfo::SatelliteSystem &system)': names "
-        "'QList<QGeoSatelliteInfo>', which has no cute class yet.")
-
-  @staticmethod
-  def parseSatellitesInUseFromNmea(*__, **_) -> Never:
-    """
-    - Qt's 'QGeoSatelliteInfo::SatelliteSystem
-      QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(const char
-      *data, int size, QList<int> &pnrsInUse)': names 'QList<int>', which has
-      no cute class yet.
-    - Qt's 'QGeoSatelliteInfo::SatelliteSystem
-      QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(QByteArrayView
-      data, QList<int> &pnrsInUse)': names 'QList<int>', which has no cute
-      class yet.
-    """
-    raise NotImplementedError(
-        "'QNmeaSatelliteInfoSource.parseSatellitesInUseFromNmea' has no "
-        "cute function yet. Qt's 'QGeoSatelliteInfo::SatelliteSystem "
-        "QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(const char "
-        "*data, int size, QList<int> &pnrsInUse)': names 'QList<int>', "
-        "which has no cute class yet. Qt's "
-        "'QGeoSatelliteInfo::SatelliteSystem "
-        "QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(QByteArrayVi"
-        "ew data, QList<int> &pnrsInUse)': names 'QList<int>', which has no "
-        "cute class yet.")
+        "'QGeoSatelliteInfo::SatelliteSystem', which has no cute class yet.")

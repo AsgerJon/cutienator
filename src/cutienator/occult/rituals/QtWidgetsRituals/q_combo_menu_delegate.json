@@ -34,6 +34,7 @@
     "ritual_take_QComboMenuDelegate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QComboMenuDelegate": ["address"],
     "ritual_own_ZNK18QComboMenuDelegate5paintEP8QPainterRK20QStyleOptionViewItemRK11QModelIndex": [
       "nothing", "address", "address", "address", "address"
     ],

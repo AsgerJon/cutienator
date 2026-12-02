@@ -21,6 +21,8 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteNum
 from ..occult import Rituals
+from ..QtQuick3DUtils import QSSGRenderTextureCoordOp
+from ..QtQuick3DUtils import QSSGRenderTextureFilterOp
 from . import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,35 +48,19 @@ class QSSGRenderImage(QSSGRenderGraphObject):
   can call so far, 3 names in all: 'clearDirty', 'calculateTextureTransform',
   'isImageTransformIdentity'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QSSGRenderImage that Python can read
-  are attributes, 17 in all: 'm_parent', 'm_imagePath', 'm_qsgTexture',
+  are attributes, 23 in all: 'm_parent', 'm_imagePath', 'm_qsgTexture',
   'm_rawTextureData', 'm_extensionsSource', 'm_flags', 'm_scale', 'm_pivot',
   'm_position', 'm_rotation', 'm_flipU', 'm_flipV', 'm_indexUV',
-  'm_mappingMode', 'm_format', 'm_generateMipmaps', 'm_textureTransform'; see
-  the section 'NAMESPACE'.
+  'm_mappingMode', 'm_horizontalTilingMode', 'm_verticalTilingMode',
+  'm_depthTilingMode', 'm_magFilterType', 'm_minFilterType',
+  'm_mipFilterType', 'm_format', 'm_generateMipmaps', 'm_textureTransform';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderImage::~QSSGRenderImage()': the destructor: Python never
     removes a C++ QSSGRenderImage.
-  - Qt's 'reads the data member QSSGRenderTextureCoordOp
-    QSSGRenderImage::m_horizontalTilingMode': gives the enum
-    'QSSGRenderTextureCoordOp', whose class cannot be named here.
-  - Qt's 'reads the data member QSSGRenderTextureCoordOp
-    QSSGRenderImage::m_verticalTilingMode': gives the enum
-    'QSSGRenderTextureCoordOp', whose class cannot be named here.
-  - Qt's 'reads the data member QSSGRenderTextureCoordOp
-    QSSGRenderImage::m_depthTilingMode': gives the enum
-    'QSSGRenderTextureCoordOp', whose class cannot be named here.
-  - Qt's 'reads the data member QSSGRenderTextureFilterOp
-    QSSGRenderImage::m_magFilterType': gives the enum
-    'QSSGRenderTextureFilterOp', whose class cannot be named here.
-  - Qt's 'reads the data member QSSGRenderTextureFilterOp
-    QSSGRenderImage::m_minFilterType': gives the enum
-    'QSSGRenderTextureFilterOp', whose class cannot be named here.
-  - Qt's 'reads the data member QSSGRenderTextureFilterOp
-    QSSGRenderImage::m_mipFilterType': gives the enum
-    'QSSGRenderTextureFilterOp', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -163,6 +149,12 @@ class QSSGRenderImage(QSSGRenderGraphObject):
   m_flipV = Field()
   m_indexUV = Field()
   m_mappingMode = Field()
+  m_horizontalTilingMode = Field()
+  m_verticalTilingMode = Field()
+  m_depthTilingMode = Field()
+  m_magFilterType = Field()
+  m_minFilterType = Field()
+  m_mipFilterType = Field()
   m_format = Field()
   m_generateMipmaps = Field()
   m_textureTransform = Field()
@@ -327,6 +319,78 @@ class QSSGRenderImage(QSSGRenderGraphObject):
     #  reads the data member MappingModes QSSGRenderImage::m_mappingMode
     return QSSGRenderImage.MappingModes(self.uglySide.call(
         'ritual_get_15QSSGRenderImage13m_mappingMode',
+    ))
+
+  @m_horizontalTilingMode.GET
+  def _getM_horizontalTilingMode(self) -> QSSGRenderTextureCoordOp:
+    """
+    Reads Qt's data member 'QSSGRenderTextureCoordOp
+    QSSGRenderImage::m_horizontalTilingMode'.
+    """
+    #  reads the data member QSSGRenderTextureCoordOp
+    #      QSSGRenderImage::m_horizontalTilingMode
+    return QSSGRenderTextureCoordOp(self.uglySide.call(
+        'ritual_get_15QSSGRenderImage22m_horizontalTilingMode',
+    ))
+
+  @m_verticalTilingMode.GET
+  def _getM_verticalTilingMode(self) -> QSSGRenderTextureCoordOp:
+    """
+    Reads Qt's data member 'QSSGRenderTextureCoordOp
+    QSSGRenderImage::m_verticalTilingMode'.
+    """
+    #  reads the data member QSSGRenderTextureCoordOp
+    #      QSSGRenderImage::m_verticalTilingMode
+    return QSSGRenderTextureCoordOp(self.uglySide.call(
+        'ritual_get_15QSSGRenderImage20m_verticalTilingMode',
+    ))
+
+  @m_depthTilingMode.GET
+  def _getM_depthTilingMode(self) -> QSSGRenderTextureCoordOp:
+    """
+    Reads Qt's data member 'QSSGRenderTextureCoordOp
+    QSSGRenderImage::m_depthTilingMode'.
+    """
+    #  reads the data member QSSGRenderTextureCoordOp
+    #      QSSGRenderImage::m_depthTilingMode
+    return QSSGRenderTextureCoordOp(self.uglySide.call(
+        'ritual_get_15QSSGRenderImage17m_depthTilingMode',
+    ))
+
+  @m_magFilterType.GET
+  def _getM_magFilterType(self) -> QSSGRenderTextureFilterOp:
+    """
+    Reads Qt's data member 'QSSGRenderTextureFilterOp
+    QSSGRenderImage::m_magFilterType'.
+    """
+    #  reads the data member QSSGRenderTextureFilterOp
+    #      QSSGRenderImage::m_magFilterType
+    return QSSGRenderTextureFilterOp(self.uglySide.call(
+        'ritual_get_15QSSGRenderImage15m_magFilterType',
+    ))
+
+  @m_minFilterType.GET
+  def _getM_minFilterType(self) -> QSSGRenderTextureFilterOp:
+    """
+    Reads Qt's data member 'QSSGRenderTextureFilterOp
+    QSSGRenderImage::m_minFilterType'.
+    """
+    #  reads the data member QSSGRenderTextureFilterOp
+    #      QSSGRenderImage::m_minFilterType
+    return QSSGRenderTextureFilterOp(self.uglySide.call(
+        'ritual_get_15QSSGRenderImage15m_minFilterType',
+    ))
+
+  @m_mipFilterType.GET
+  def _getM_mipFilterType(self) -> QSSGRenderTextureFilterOp:
+    """
+    Reads Qt's data member 'QSSGRenderTextureFilterOp
+    QSSGRenderImage::m_mipFilterType'.
+    """
+    #  reads the data member QSSGRenderTextureFilterOp
+    #      QSSGRenderImage::m_mipFilterType
+    return QSSGRenderTextureFilterOp(self.uglySide.call(
+        'ritual_get_15QSSGRenderImage15m_mipFilterType',
     ))
 
   @m_format.GET
@@ -574,6 +638,108 @@ class QSSGRenderImage(QSSGRenderGraphObject):
     #  writes the data member MappingModes QSSGRenderImage::m_mappingMode
     self.uglySide.call(
         'ritual_set_15QSSGRenderImage13m_mappingMode', value.value,
+    )
+
+  @m_horizontalTilingMode.SET
+  def _setM_horizontalTilingMode(
+      self,
+      value: QSSGRenderTextureCoordOp,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureCoordOp
+    QSSGRenderImage::m_horizontalTilingMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderTextureCoordOp):
+      raise TypeException(
+          'm_horizontalTilingMode', value, QSSGRenderTextureCoordOp)
+    #  writes the data member QSSGRenderTextureCoordOp
+    #      QSSGRenderImage::m_horizontalTilingMode
+    self.uglySide.call(
+        'ritual_set_15QSSGRenderImage22m_horizontalTilingMode', value.value,
+    )
+
+  @m_verticalTilingMode.SET
+  def _setM_verticalTilingMode(
+      self,
+      value: QSSGRenderTextureCoordOp,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureCoordOp
+    QSSGRenderImage::m_verticalTilingMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderTextureCoordOp):
+      raise TypeException(
+          'm_verticalTilingMode', value, QSSGRenderTextureCoordOp)
+    #  writes the data member QSSGRenderTextureCoordOp
+    #      QSSGRenderImage::m_verticalTilingMode
+    self.uglySide.call(
+        'ritual_set_15QSSGRenderImage20m_verticalTilingMode', value.value,
+    )
+
+  @m_depthTilingMode.SET
+  def _setM_depthTilingMode(self, value: QSSGRenderTextureCoordOp) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureCoordOp
+    QSSGRenderImage::m_depthTilingMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderTextureCoordOp):
+      raise TypeException(
+          'm_depthTilingMode', value, QSSGRenderTextureCoordOp)
+    #  writes the data member QSSGRenderTextureCoordOp
+    #      QSSGRenderImage::m_depthTilingMode
+    self.uglySide.call(
+        'ritual_set_15QSSGRenderImage17m_depthTilingMode', value.value,
+    )
+
+  @m_magFilterType.SET
+  def _setM_magFilterType(self, value: QSSGRenderTextureFilterOp) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureFilterOp
+    QSSGRenderImage::m_magFilterType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderTextureFilterOp):
+      raise TypeException(
+          'm_magFilterType', value, QSSGRenderTextureFilterOp)
+    #  writes the data member QSSGRenderTextureFilterOp
+    #      QSSGRenderImage::m_magFilterType
+    self.uglySide.call(
+        'ritual_set_15QSSGRenderImage15m_magFilterType', value.value,
+    )
+
+  @m_minFilterType.SET
+  def _setM_minFilterType(self, value: QSSGRenderTextureFilterOp) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureFilterOp
+    QSSGRenderImage::m_minFilterType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderTextureFilterOp):
+      raise TypeException(
+          'm_minFilterType', value, QSSGRenderTextureFilterOp)
+    #  writes the data member QSSGRenderTextureFilterOp
+    #      QSSGRenderImage::m_minFilterType
+    self.uglySide.call(
+        'ritual_set_15QSSGRenderImage15m_minFilterType', value.value,
+    )
+
+  @m_mipFilterType.SET
+  def _setM_mipFilterType(self, value: QSSGRenderTextureFilterOp) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureFilterOp
+    QSSGRenderImage::m_mipFilterType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderTextureFilterOp):
+      raise TypeException(
+          'm_mipFilterType', value, QSSGRenderTextureFilterOp)
+    #  writes the data member QSSGRenderTextureFilterOp
+    #      QSSGRenderImage::m_mipFilterType
+    self.uglySide.call(
+        'ritual_set_15QSSGRenderImage15m_mipFilterType', value.value,
     )
 
   @m_format.SET

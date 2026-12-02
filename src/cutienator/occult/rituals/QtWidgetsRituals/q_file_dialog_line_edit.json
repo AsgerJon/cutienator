@@ -12,6 +12,7 @@
     "ritual_take_QFileDialogLineEdit": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QFileDialogLineEdit": ["address"],
     "ritual_own_ZN19QFileDialogLineEdit13keyPressEventEP9QKeyEvent": [
       "nothing", "address", "address"
     ],

@@ -19,6 +19,7 @@
       "address", "address"
     ],
     "ritual_take_QQnxAudioDevices": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQnxAudioDevices": ["address"],
     "ritual_own_ZNK16QQnxAudioDevices11backendNameEv": ["address", "address"]
   }
 }

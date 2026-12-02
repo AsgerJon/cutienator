@@ -50,6 +50,7 @@
       "bool", "address", "address"
     ],
     "ritual_take_QGrpcOperation": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGrpcOperation": ["address"],
     "ritual_own_ZN14QGrpcOperation5eventEP6QEvent": [
       "bool", "address", "address"
     ]

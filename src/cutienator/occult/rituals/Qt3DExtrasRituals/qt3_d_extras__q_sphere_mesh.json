@@ -52,6 +52,7 @@
     ],
     "ritual_take_Qt3DExtras_QSphereMesh": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DExtras_QSphereMesh": ["address"]
   }
 }

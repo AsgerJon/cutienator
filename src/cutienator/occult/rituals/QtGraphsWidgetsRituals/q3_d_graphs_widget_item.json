@@ -473,6 +473,7 @@
     "ritual_take_Q3DGraphsWidgetItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Q3DGraphsWidgetItem": ["address"],
     "ritual_own_ZN19Q3DGraphsWidgetItem5eventEP6QEvent": [
       "bool", "address", "address"
     ],

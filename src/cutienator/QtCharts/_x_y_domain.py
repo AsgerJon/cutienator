@@ -146,8 +146,8 @@ class XYDomain(AbstractDomain):
   #  The class of Qt this class stands for.
   __qt_class__ = 'XYDomain'
 
-  #  A C++ XYDomain Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ XYDomain Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_XYDomain'
 
@@ -279,10 +279,13 @@ class XYDomain(AbstractDomain):
     """
     #  QList<QPointF> XYDomain::calculateGeometryPoints(const QList<QPointF>
     #      &list) const
-    address = self.uglySide.call(
-        'ritual_ZNK8XYDomain23calculateGeometryPointsERK5QListI7QPointFE',
-        self._valueOf(list),
-    )
+    ritual = (
+        'ritual_ZNK8XYDomain23calculateGeometryPointsERK5QListI7QPointFE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK8XYDomain23calculateGeometryPointsERK5QListI7QPoin'
+          'tFE')
+    address = self.uglySide.call(ritual, self._valueOf(list))
     from ..QtCore import QPointF
     return QList[QPointF]._cuteOwning(address)
 

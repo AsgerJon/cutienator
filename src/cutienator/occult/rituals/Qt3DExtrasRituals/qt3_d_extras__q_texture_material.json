@@ -66,6 +66,7 @@
     "ritual_take_Qt3DExtras_QTextureMaterial": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DExtras_QTextureMaterial": ["address"],
     "ritual_drop_Qt3DExtras_QTextureMaterial__QMatrix3x3": [
       "nothing", "address"
     ]

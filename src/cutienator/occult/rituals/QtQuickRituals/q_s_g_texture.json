@@ -60,6 +60,7 @@
     ],
     "ritual_ZN10QSGTextureC1ER17QSGTexturePrivate": ["address", "address"],
     "ritual_take_QSGTexture": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSGTexture": ["address"],
     "ritual_own_ZNK10QSGTexture10rhiTextureEv": ["address", "address"],
     "ritual_own_ZNK10QSGTexture24normalizedTextureSubRectEv": [
       "address", "address"
@@ -90,6 +91,11 @@
     "ritual_list_add_QSGTexture_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QSGTexture_ptr": ["long long", "address"],
     "ritual_list_at_QSGTexture_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_QSGTexture_ptr": ["nothing", "address"]
+    "ritual_list_drop_QSGTexture_ptr": ["nothing", "address"],
+    "ritual_qset_make_QSGTexture_ptr": ["address"],
+    "ritual_qset_add_QSGTexture_ptr": ["nothing", "address", "address"],
+    "ritual_qset_size_QSGTexture_ptr": ["long long", "address"],
+    "ritual_qset_at_QSGTexture_ptr": ["address", "address", "long long"],
+    "ritual_qset_drop_QSGTexture_ptr": ["nothing", "address"]
   }
 }

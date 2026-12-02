@@ -49,6 +49,9 @@
     ],
     "ritual_set_10Qt3DExtras22QTextureAtlasGenerator9m_atlasId": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DExtras22QTextureAtlasGeneratorC1EPKNS_20QTextureAtlasPrivateE": [
+      "address", "address"
     ]
   }
 }

@@ -66,6 +66,7 @@
     "ritual_take_QDesignerMemberSheet": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDesignerMemberSheet": ["address"],
     "ritual_own_ZNK20QDesignerMemberSheet7indexOfERK7QString": [
       "int", "address", "text"
     ],
@@ -101,6 +102,12 @@
       "text", "address", "int"
     ],
     "ritual_get_20QDesignerMemberSheet1d": ["address", "address"],
-    "ritual_set_20QDesignerMemberSheet1d": ["nothing", "address", "address"]
+    "ritual_set_20QDesignerMemberSheet1d": ["nothing", "address", "address"],
+    "ritual_own_ZNK20QDesignerMemberSheet14parameterTypesEi": [
+      "address", "address", "int"
+    ],
+    "ritual_own_ZNK20QDesignerMemberSheet14parameterNamesEi": [
+      "address", "address", "int"
+    ]
   }
 }

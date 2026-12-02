@@ -22,6 +22,10 @@
     "ritual_get_24QQuickTransitionInstance6m_anim": ["address", "address"],
     "ritual_set_24QQuickTransitionInstance6m_anim": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN24QQuickTransitionInstanceC1EP16QQuickTransitionP21QAbstractAnimationJob": [
+      "address", "address", "address"
+    ],
+    "ritual_ZN24QQuickTransitionInstanceC1ERKS_": ["address", "address"]
   }
 }

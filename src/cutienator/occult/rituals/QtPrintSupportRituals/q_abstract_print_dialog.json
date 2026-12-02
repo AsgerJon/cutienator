@@ -44,6 +44,7 @@
     ],
     "ritual_take_QAbstractPrintDialog": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QAbstractPrintDialog": ["address"]
   }
 }

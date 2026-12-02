@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt, QList, QSet
 from . import QGraphicsSceneIndexPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -58,10 +58,10 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
   'purgeRemovedItems', 'invalidateSortCache', 'climbTree',
   'closestItemFirst_withCache', 'closestItemLast_withCache', 'sortItems'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QGraphicsSceneBspTreeIndexPrivate that Python can read are attributes, 13
+  QGraphicsSceneBspTreeIndexPrivate that Python can read are attributes, 14
   in all: 'bsp', 'sceneRect', 'bspTreeDepth', 'restartIndexTimer',
   'regenerateIndex', 'lastItemCount', 'indexedItems', 'unindexedItems',
-  'untransformableItems', 'freeItemIndexes', 'purgePending',
+  'untransformableItems', 'freeItemIndexes', 'purgePending', 'removedItems',
   'sortCacheEnabled', 'updatingSortCache'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -272,8 +272,8 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
   #  'CuteSpace'.
   __implicit_from__ = ('QGraphicsScene',)
 
-  #  A C++ QGraphicsSceneBspTreeIndexPrivate Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ QGraphicsSceneBspTreeIndexPrivate Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGraphicsSceneBspTreeIndexPrivate'
 
@@ -298,6 +298,7 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
   untransformableItems = Field()
   freeItemIndexes = Field()
   purgePending = Field()
+  removedItems = Field()
   sortCacheEnabled = Field()
   updatingSortCache = Field()
 
@@ -468,6 +469,23 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
     return self.uglySide.call(
         'ritual_get_33QGraphicsSceneBspTreeIndexPrivate12purgePending',
     )
+
+  @removedItems.GET
+  def _getRemovedItems(self) -> QSet[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QSet<QGraphicsItem *>
+    QGraphicsSceneBspTreeIndexPrivate::removedItems' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGraphicsSceneBspTreeIndexPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<QGraphicsItem *>
+    #      QGraphicsSceneBspTreeIndexPrivate::removedItems
+    address = self.uglySide.call(
+        'ritual_get_33QGraphicsSceneBspTreeIndexPrivate12removedItems',
+    )
+    from . import QGraphicsItem
+    return QSet[QGraphicsItem]._cuteInside(address, self)
 
   @sortCacheEnabled.GET
   def _getSortCacheEnabled(self) -> bool:
@@ -686,6 +704,25 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
     self.uglySide.call(
         'ritual_set_33QGraphicsSceneBspTreeIndexPrivate12purgePending',
         value,
+    )
+
+  @removedItems.SET
+  def _setRemovedItems(self, value: QSet[QGraphicsItem]) -> None:
+    """
+    Writes Qt's data member 'QSet<QGraphicsItem *>
+    QGraphicsSceneBspTreeIndexPrivate::removedItems'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QSet[QGraphicsItem](value)
+    if not isinstance(value, QSet[QGraphicsItem]):
+      raise TypeException('removedItems', value, QSet[QGraphicsItem])
+    #  writes the data member QSet<QGraphicsItem *>
+    #      QGraphicsSceneBspTreeIndexPrivate::removedItems
+    self.uglySide.call(
+        'ritual_set_33QGraphicsSceneBspTreeIndexPrivate12removedItems',
+        self._valueOf(value),
     )
 
   @sortCacheEnabled.SET

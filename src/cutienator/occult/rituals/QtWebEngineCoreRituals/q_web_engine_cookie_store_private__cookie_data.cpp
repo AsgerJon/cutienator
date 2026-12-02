@@ -65,3 +65,46 @@ void ritual_set_28QWebEngineCookieStorePrivate10CookieData6origin(
     const QUrl *value) {
   self->origin = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QWebEngineCookieStorePrivate::CookieData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QWebEngineCookieStorePrivate::CookieData> *ritual_list_make_QWebEngineCookieStorePrivate__CookieData() {
+  return new QList<QWebEngineCookieStorePrivate::CookieData>();
+}
+
+//  void QList<QWebEngineCookieStorePrivate::CookieData>::append(const
+//      QWebEngineCookieStorePrivate::CookieData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QWebEngineCookieStorePrivate__CookieData(
+    QList<QWebEngineCookieStorePrivate::CookieData> *self,
+    const QWebEngineCookieStorePrivate::CookieData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QWebEngineCookieStorePrivate::CookieData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QWebEngineCookieStorePrivate__CookieData(
+    const QList<QWebEngineCookieStorePrivate::CookieData> *self) {
+  return self->size();
+}
+
+//  const QWebEngineCookieStorePrivate::CookieData
+//      &QList<QWebEngineCookieStorePrivate::CookieData>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QWebEngineCookieStorePrivate::CookieData *ritual_list_at_QWebEngineCookieStorePrivate__CookieData(
+    const QList<QWebEngineCookieStorePrivate::CookieData> *self,
+    long long index) {
+  return new QWebEngineCookieStorePrivate::CookieData(self->at(index));
+}
+
+//  QList<QWebEngineCookieStorePrivate::CookieData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QWebEngineCookieStorePrivate__CookieData(
+    QList<QWebEngineCookieStorePrivate::CookieData> *self) {
+  delete self;
+}

@@ -78,6 +78,7 @@
     "ritual_take_QtVirtualKeyboard_InputMethod": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtVirtualKeyboard_InputMethod": ["address"],
     "ritual_own_ZN17QtVirtualKeyboard11InputMethod12setInputModeERK7QStringN27QVirtualKeyboardInputEngine9InputModeE": [
       "bool", "address", "text", "int"
     ],
@@ -122,6 +123,18 @@
     ],
     "ritual_own_ZN17QtVirtualKeyboard11InputMethod8reselectEiRK6QFlagsIN27QVirtualKeyboardInputEngine12ReselectFlagEE": [
       "bool", "address", "int", "address"
+    ],
+    "ritual_own_ZN17QtVirtualKeyboard11InputMethod10inputModesERK7QString": [
+      "address", "address", "text"
+    ],
+    "ritual_own_ZN17QtVirtualKeyboard11InputMethod14selectionListsEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK17QtVirtualKeyboard11InputMethod23patternRecognitionModesEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZN17QtVirtualKeyboard11InputMethod10traceBeginEiN27QVirtualKeyboardInputEngine22PatternRecognitionModeERK4QMapI7QString8QVariantES8_": [
+      "address", "address", "int", "int", "address", "address"
     ]
   }
 }

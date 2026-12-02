@@ -41,11 +41,14 @@
       "address", "address", "text", "address"
     ],
     "ritual_take_QInternalMimeData": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QInternalMimeData": ["address"],
     "ritual_own_ZNK17QInternalMimeData9hasFormatERK7QString": [
       "bool", "address", "text"
     ],
     "ritual_own_ZNK17QInternalMimeData12retrieveDataERK7QString9QMetaType": [
       "address", "address", "text", "address"
-    ]
+    ],
+    "ritual_ZN17QInternalMimeDataC1Ev": ["address"],
+    "ritual_own_ZNK17QInternalMimeData7formatsEv": ["address", "address"]
   }
 }

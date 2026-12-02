@@ -35,6 +35,9 @@
     ],
     "ritual_drop_QAccessibleWidgetV2__QList_QAccessible_Attribute": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK19QAccessibleWidgetV213attributeKeysEv": [
+      "address", "address"
     ]
   }
 }

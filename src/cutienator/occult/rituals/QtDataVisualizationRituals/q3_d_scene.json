@@ -85,6 +85,7 @@
     "ritual_ZN8Q3DScene25graphPositionQueryChangedERK6QPoint": [
       "nothing", "address", "address"
     ],
-    "ritual_take_Q3DScene": ["bool", "address", "chars", "address"]
+    "ritual_take_Q3DScene": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Q3DScene": ["address"]
   }
 }

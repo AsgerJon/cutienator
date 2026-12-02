@@ -18,11 +18,12 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from . import QSsl, QDtls, QSslSocket, QTlsPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
   from . import QHostAddress, QSslCipher, QSslError, QUdpSocket
@@ -60,15 +61,7 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
   'continueHandshake', 'resumeHandshake', 'abortHandshake',
   'sendShutdownAlert', 'peerVerificationErrors', 'ignoreVerificationErrors',
   'dtlsSessionCipher', 'dtlsSessionProtocol', 'writeDatagramEncrypted',
-  'decryptDatagram'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
-
-  What has no ritual
-  ------------------
-
-  1 of the 23 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  'decryptDatagram'. It can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -81,9 +74,6 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QTlsPrivate::DtlsCryptograph.
-  - Each name of Qt's QTlsPrivate::DtlsCryptograph that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,27 +88,10 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTlsPrivate::DtlsCryptograph'
 
-  #  A C++ QTlsPrivate::DtlsCryptograph Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QTlsPrivate::DtlsCryptograph Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTlsPrivate_DtlsCryptograph'
-
-  #  The functions Qt calls itself that QTlsPrivate::DtlsCryptograph is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'peerVerificationErrors': (
-          'QList<QSslError> '
-          'QTlsPrivate::DtlsCryptograph::peerVerificationErrors() const',
-      ),
-      'ignoreVerificationErrors': (
-          'void '
-          'QTlsPrivate::DtlsCryptograph::ignoreVerificationErrors(const '
-          'QList<QSslError> &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QTlsPrivate::DtlsCryptograph is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -231,6 +204,19 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
            ('nothing', 'nothing', ''),
            (
                ('address', 'address', 'QtNetwork:QUdpSocket'),
+           )),
+      ),
+      'peerVerificationErrors': (
+          ('_ZNK11QTlsPrivate15DtlsCryptograph22peerVerificationErrorsEv',
+           ('address', 'list', 'QList|QtNetwork:QSslError'),
+           ()),
+      ),
+      'ignoreVerificationErrors': (
+          ('_ZN11QTlsPrivate15DtlsCryptograph24ignoreVerificationErrorsERK5'
+           'QListI9QSslErrorE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtNetwork:QSslError'),
            )),
       ),
       'dtlsSessionCipher': (
@@ -387,10 +373,14 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html
     """
 
+  @abstract
   def peerVerificationErrors(self) -> QList[QSslError]:
     """
-    Calls Qt's 'QList<QSslError>
-    QTlsPrivate::DtlsCryptograph::peerVerificationErrors() const'.
+    Qt's 'QList<QSslError>
+    QTlsPrivate::DtlsCryptograph::peerVerificationErrors() const', an
+    abstract method: a class built on DtlsCryptograph writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html
@@ -401,13 +391,6 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
     QList[QSslError]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QSslError>
-    #      QTlsPrivate::DtlsCryptograph::peerVerificationErrors() const
-    address = self.uglySide.call(
-        'ritual_ZNK11QTlsPrivate15DtlsCryptograph22peerVerificationErrorsEv',
-    )
-    from . import QSslError
-    return QList[QSslError]._cuteOwning(address)
 
   @abstract
   def dtlsSessionCipher(self) -> QSslCipher:
@@ -528,18 +511,20 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QTlsPrivate::DtlsCryptograph::DtlsCryptograph()': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's
+    'QTlsPrivate::DtlsCryptograph::DtlsCryptograph()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html#DtlsCryptograph
     """
-    raise NotImplementedError(
-        "'QTlsPrivate.DtlsCryptograph.__init__' has no cute function yet. "
-        "Qt's 'QTlsPrivate::DtlsCryptograph::DtlsCryptograph()': the class "
-        "is abstract, so C++ cannot make one, and the C++ class of ours "
-        "does not fill in every function it leaves open.")
+    #  QTlsPrivate::DtlsCryptograph::DtlsCryptograph()
+    self._noteCreation(DtlsCryptograph, lambda: Rituals.call(
+        'ritual_ZN11QTlsPrivate15DtlsCryptographC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -704,14 +689,16 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
     """
 
   @overload(QList[QSslError])
+  @abstract
   def ignoreVerificationErrors(
       self,
       errorsToIgnore: QList[QSslError],
   ) -> None:
     """
-    Calls Qt's 'void
-    QTlsPrivate::DtlsCryptograph::ignoreVerificationErrors(const
-    QList<QSslError> &errorsToIgnore)'.
+    Qt's 'void QTlsPrivate::DtlsCryptograph::ignoreVerificationErrors(const
+    QList<QSslError> &errorsToIgnore)', an abstract method: a class built on
+    DtlsCryptograph writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qtlsprivate-dtlscryptograph.html
@@ -724,13 +711,6 @@ class DtlsCryptograph(QTlsPrivate.DtlsBase):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QTlsPrivate::DtlsCryptograph::ignoreVerificationErrors(const
-    #      QList<QSslError> &errorsToIgnore)
-    self.uglySide.call(
-        'ritual_ZN11QTlsPrivate15DtlsCryptograph24ignoreVerificationErrorsE'
-        'RK5QListI9QSslErrorE',
-        self._valueOf(errorsToIgnore),
-    )
 
   @overload(QUdpSocket, QByteArray)
   @overload(NoneType, QByteArray)

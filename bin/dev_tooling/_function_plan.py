@@ -306,10 +306,11 @@ class FunctionPlan:
         return parameter
       parameter['argument'] = argument
       parameters.append(parameter)
-    changed = [p for p in parameters if p['kind'] in ('changed', 'held')]
+    changed = [p for p in parameters
+               if p['kind'] in ('changed', 'held', 'filled')]
     if changed and kind == 'constructor':
-      infoSpec = """takes a number or text to change, which a constructor
-      cannot give back"""
+      infoSpec = """takes a number, text or list to change, which a
+      constructor cannot give back"""
       return ' '.join(infoSpec.split())
     gives = None  # type: Optional[Record]
     if kind != 'constructor':
@@ -317,7 +318,7 @@ class FunctionPlan:
       if isinstance(gives, str):
         return gives
     if changed and operator is not None:
-      return 'an operator taking a number or text to change'
+      return 'an operator taking a number, text or list to change'
     pythonName = '__init__' if kind == 'constructor' else name
     if operator is not None:
       pythonName = operator['pythonName']
@@ -563,13 +564,20 @@ class FunctionPlan:
       infoSpec = """Passed on as a list of Qt: Qt reads the C++ list,
       which stays Python's own. A list or tuple of Python is made into
       one first, and refused when an element does not fit."""
+      key = 'list %s' % found['className']
+      if passing['listed'].get('container') == 'QSet':
+        infoSpec = """Passed on as a set of Qt: Qt reads the C++ set,
+        which stays Python's own. A set, frozenset, list or tuple of
+        Python is made into one first, and refused when an element does
+        not fit."""
+        key = 'set %s' % found['className']
       return dict(
           record, entry=found['entry'], annotation=found['name'],
           passed='%s._valueOf(%s)' % (helper, name),
           words=' '.join(infoSpec.split()), late=found['late'],
           lateName=found['lateName'], className=found['className'],
           bring=found['bring'], hint=found['hint'],
-          holder=found['holder'], key='list %s' % found['className'],
+          holder=found['holder'], key=key,
       )
     if kind in ('address', 'value'):
       if kind == 'address':
@@ -861,6 +869,9 @@ class FunctionPlan:
           record, kind='held', entry='str', annotation='str',
           passed=name, hidden=False, words=' '.join(infoSpec.split()),
       )
+    filled = self._planFilled(pointed, record, helper)
+    if filled is not None:
+      return filled
     found = viewer.getCuteName(pointed).findClassEntry()
     if isinstance(found, str):
       return found
@@ -878,6 +889,41 @@ class FunctionPlan:
         words=' '.join(infoSpec.split()), late=found['late'],
         className=pointed, bring=found['bring'], hint=found['hint'],
         holder=found['holder'], key='class %s' % pointed, reference=True,
+    )
+
+  def _planFilled(self, pointed: str, record: Record,
+                  helper: str) -> Any:
+    """
+    Says how a list, set or map Qt takes by a reference it may change,
+    as 'QStringList &result', looks in Python: the cute list, whose C++
+    list Qt reads and changes, given back after the result as Qt left
+    it. A list of Python given in its place is made a cute list of the
+    kind for the call, so what Qt put in it is given back all the same.
+    None for a type that is no list, set or map.
+    """
+    viewer = self.getViewer()
+    rituals = viewer.getRitualGenerator()
+    listed = rituals._findListKind(pointed)
+    mapped = None if listed else rituals._findMapKind(pointed)
+    if listed is None and mapped is None:
+      return None
+    if listed is not None:
+      found = viewer._findList(listed)
+    else:
+      found = viewer._findMap(mapped)
+    if isinstance(found, str):
+      return 'names %s' % found
+    infoSpec = """Passed on as the address of its C++ list, which Qt
+    reads and may change: the list as Qt left it is given back after the
+    result."""
+    return dict(
+        record, kind='filled', entry=found['entry'],
+        annotation=found['name'], passed='%s._valueOf(%s)' % (
+            helper, record['name']),
+        words=' '.join(infoSpec.split()), late=found['late'],
+        lateName=found['lateName'], className=found['className'],
+        bring=found['bring'], hint=found['hint'], holder=found['holder'],
+        key='list %s' % found['className'],
     )
 
   def _planGiving(self, static: bool, giving: Optional[Record] = None
@@ -978,6 +1024,9 @@ class FunctionPlan:
         return 'gives %s' % found
       infoSpec = """A new cute list around the copy Qt gave back. Python
       owns it."""
+      if giving['listed'].get('container') == 'QSet':
+        infoSpec = """A new cute set around the copy Qt gave back. Python
+        owns it."""
       return dict(
           kind=kind, annotation=found['name'], name=found['name'],
           words=' '.join(infoSpec.split()), late=found['late'],

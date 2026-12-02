@@ -12,6 +12,7 @@
     "ritual_take_SharedImageProvider": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_SharedImageProvider": ["address"],
     "ritual_own_ZN19SharedImageProvider12requestImageERK7QStringP5QSizeRKS3_RK26QQuickImageProviderOptions": [
       "address", "address", "text", "address", "address", "address"
     ]

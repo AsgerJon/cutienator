@@ -68,11 +68,10 @@ class QOpcUaNodeImpl(QObject):
   'registered', 'setRegistered', 'attributesRead', 'attributeWritten',
   'browseFinished', 'dataChangeOccurred', 'eventOccurred',
   'monitoringEnableDisable', 'monitoringStatusChanged', 'methodCallFinished',
-  'resolveBrowsePathFinished', 'readHistoryRawFinished'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back. The data members of Qt's QOpcUaNodeImpl that Python can read are
-  attributes, 2 in all: 'm_handle', 'm_registered'; see the section
-  'NAMESPACE'.
+  'resolveBrowsePathFinished', 'readHistoryRawFinished'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's QOpcUaNodeImpl
+  that Python can read are attributes, 2 in all: 'm_handle', 'm_registered';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,9 +92,7 @@ class QOpcUaNodeImpl(QObject):
   What has no ritual
   ------------------
 
-  3 of the 34 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 34 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -112,7 +109,7 @@ class QOpcUaNodeImpl(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QOpcUaNodeImpl that has no cute function yet,
-    '__init__', 'callMethod', 'writeAttributes', holds a function that raises
+    'callMethod', 'writeAttributes', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -179,8 +176,8 @@ class QOpcUaNodeImpl(QObject):
       'resolveBrowsePathFinished', 'readHistoryRawFinished',
   )
 
-  #  A C++ QOpcUaNodeImpl Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QOpcUaNodeImpl Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QOpcUaNodeImpl'
 
@@ -196,10 +193,6 @@ class QOpcUaNodeImpl(QObject):
       'callMethod': (
           'bool QOpcUaNodeImpl::callMethod(const QString &, const '
           'QList<QOpcUa::TypedVariant> &)',
-      ),
-      'resolveBrowsePath': (
-          'bool QOpcUaNodeImpl::resolveBrowsePath(const '
-          'QList<QOpcUaRelativePathElement> &)',
       ),
   }
 
@@ -290,6 +283,15 @@ class QOpcUaNodeImpl(QObject):
                ('address', 'value',
                 'QtOpcUa:QOpcUaMonitoringParameters.EventFilter'),
                ('unsigned int', 'number', ''),
+           )),
+      ),
+      'resolveBrowsePath': (
+          ('_ZN14QOpcUaNodeImpl17resolveBrowsePathERK5QListI25QOpcUaRelativ'
+           'ePathElementE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'list',
+                'QList|QtOpcUa:QOpcUaRelativePathElement'),
            )),
       ),
   }
@@ -454,18 +456,18 @@ class QOpcUaNodeImpl(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QOpcUaNodeImpl::QOpcUaNodeImpl()': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QOpcUaNodeImpl::QOpcUaNodeImpl()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuanodeimpl.html#QOpcUaNodeImpl
     """
-    raise NotImplementedError(
-        "'QOpcUaNodeImpl.__init__' has no cute function yet. Qt's "
-        "'QOpcUaNodeImpl::QOpcUaNodeImpl()': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  QOpcUaNodeImpl::QOpcUaNodeImpl()
+    self._noteCreation(QOpcUaNodeImpl, lambda: Rituals.call(
+        'ritual_ZN14QOpcUaNodeImplC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -743,13 +745,16 @@ class QOpcUaNodeImpl(QObject):
     """
 
   @overload(QList[QOpcUaRelativePathElement])
+  @abstract
   def resolveBrowsePath(
       self,
       path: QList[QOpcUaRelativePathElement],
   ) -> bool:
     """
-    Calls Qt's 'bool QOpcUaNodeImpl::resolveBrowsePath(const
-    QList<QOpcUaRelativePathElement> &path)'.
+    Qt's 'bool QOpcUaNodeImpl::resolveBrowsePath(const
+    QList<QOpcUaRelativePathElement> &path)', an abstract method: a class
+    built on QOpcUaNodeImpl writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qopcuanodeimpl.html#resolveBrowsePath
@@ -762,13 +767,6 @@ class QOpcUaNodeImpl(QObject):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  bool QOpcUaNodeImpl::resolveBrowsePath(const
-    #      QList<QOpcUaRelativePathElement> &path)
-    return self.uglySide.call(
-        'ritual_ZN14QOpcUaNodeImpl17resolveBrowsePathERK5QListI25QOpcUaRela'
-        'tivePathElementE',
-        self._valueOf(path),
-    )
 
   @overload(QList[QOpcUaReadResult], QOpcUa.UaStatusCode)
   def attributesRead(

@@ -12,10 +12,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QString
   from . import QCanBusDevice, QCanBusDeviceInfo
@@ -39,22 +40,14 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanBusFactory that has a ritual and that Python can
-  call so far, 2 names in all: 'createDevice', 'availableDevices'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  call so far, 2 names in all: 'createDevice', 'availableDevices'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCanBusFactory::~QCanBusFactory()': the destructor: Python never
     removes a C++ QCanBusFactory.
-
-  What has no ritual
-  ------------------
-
-  1 of the 4 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -67,9 +60,6 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QCanBusFactory.
-  - Each name of Qt's QCanBusFactory that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -84,21 +74,10 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QCanBusFactory'
 
-  #  A C++ QCanBusFactory Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QCanBusFactory Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QCanBusFactory'
-
-  #  The functions Qt calls itself that QCanBusFactory is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'availableDevices': (
-          'QList<QCanBusDeviceInfo> '
-          'QCanBusFactory::availableDevices(QString *) const',
-      ),
-  }
 
   #  The functions Qt calls itself that QCanBusFactory is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -110,6 +89,13 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
            ('address', 'address', 'QtSerialBus:QCanBusDevice'),
            (
                ('address', 'text', ''),
+               ('address', 'address', 'QtCore:QString'),
+           )),
+      ),
+      'availableDevices': (
+          ('_ZNK14QCanBusFactory16availableDevicesEP7QString',
+           ('address', 'list', 'QList|QtSerialBus:QCanBusDeviceInfo'),
+           (
                ('address', 'address', 'QtCore:QString'),
            )),
       ),
@@ -164,13 +150,16 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
 
   @overload(QString)
   @overload(NoneType)
+  @abstract
   def availableDevices(
       self,
       errorMessage: Optional[QString],
   ) -> QList[QCanBusDeviceInfo]:
     """
-    Calls Qt's 'QList<QCanBusDeviceInfo>
-    QCanBusFactory::availableDevices(QString *errorMessage) const'.
+    Qt's 'QList<QCanBusDeviceInfo> QCanBusFactory::availableDevices(QString
+    *errorMessage) const', an abstract method: a class built on
+    QCanBusFactory writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcanbusfactory.html#availableDevices
@@ -188,14 +177,6 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
     QList[QCanBusDeviceInfo]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QCanBusDeviceInfo> QCanBusFactory::availableDevices(QString
-    #      *errorMessage) const
-    address = self.uglySide.call(
-        'ritual_ZNK14QCanBusFactory16availableDevicesEP7QString',
-        self._addressOf(errorMessage),
-    )
-    from . import QCanBusDeviceInfo
-    return QList[QCanBusDeviceInfo]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,18 +194,18 @@ class QCanBusFactory(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QCanBusFactory::QCanBusFactory()': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's 'QCanBusFactory::QCanBusFactory()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanbusfactory.html#QCanBusFactory
     """
-    raise NotImplementedError(
-        "'QCanBusFactory.__init__' has no cute function yet. Qt's "
-        "'QCanBusFactory::QCanBusFactory()': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  QCanBusFactory::QCanBusFactory()
+    self._noteCreation(QCanBusFactory, lambda: Rituals.call(
+        'ritual_ZN14QCanBusFactoryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

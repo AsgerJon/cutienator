@@ -105,6 +105,7 @@
     ],
     "ritual_ZN11QCoapClient6d_funcEv": ["address", "address"],
     "ritual_ZNK11QCoapClient6d_funcEv": ["address", "address"],
-    "ritual_take_QCoapClient": ["bool", "address", "chars", "address"]
+    "ritual_take_QCoapClient": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCoapClient": ["address"]
   }
 }

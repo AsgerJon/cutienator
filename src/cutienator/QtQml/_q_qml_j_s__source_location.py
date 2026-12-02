@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -846,4 +846,17 @@ QList.createKind(
     size='ritual_list_size_QQmlJS__SourceLocation',
     at='ritual_list_at_QQmlJS__SourceLocation',
     drop='ritual_list_drop_QQmlJS__SourceLocation',
+)
+
+
+#  Qt's 'QSet<QQmlJS::SourceLocation>': the set of QQmlJS::SourceLocation,
+#  which 'QSet[SourceLocation]' gives. It is made here, so that there is one
+#  as soon as there can be a QQmlJS::SourceLocation.
+QSet.createKind(
+    SourceLocation, 'value',
+    make='ritual_qset_make_QQmlJS__SourceLocation',
+    add='ritual_qset_add_QQmlJS__SourceLocation',
+    size='ritual_qset_size_QQmlJS__SourceLocation',
+    at='ritual_qset_at_QQmlJS__SourceLocation',
+    drop='ritual_qset_drop_QQmlJS__SourceLocation',
 )

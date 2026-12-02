@@ -21,11 +21,9 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
-from . import QLayoutPolicy
+from . import LayoutSide, QLayoutPolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QRectF, QSizeF
   from . import QGridLayoutBox
 else:
@@ -45,24 +43,21 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGridLayoutItem that has a ritual and that Python
-  can call so far, 24 names in all: 'firstRow', 'firstColumn', 'rowSpan',
+  can call so far, 25 names in all: 'firstRow', 'firstColumn', 'rowSpan',
   'columnSpan', 'lastRow', 'lastColumn', 'setFirstRow', 'setRowSpan',
   'stretchFactor', 'setStretchFactor', 'alignment', 'setAlignment',
   'sizePolicy', 'sizeHint', 'isEmpty', 'setGeometry', 'hasDynamicConstraint',
-  'dynamicConstraintOrientation', 'toString', 'geometryWithin', 'box',
-  'transpose', 'insertOrRemoveRows', 'effectiveMaxSize'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's QGridLayoutItem
-  that Python can read are attributes, 1 in all: 'q_alignment'; see the
-  section 'NAMESPACE'.
+  'dynamicConstraintOrientation', 'controlTypes', 'toString',
+  'geometryWithin', 'box', 'transpose', 'insertOrRemoveRows',
+  'effectiveMaxSize'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QGridLayoutItem that Python can read are
+  attributes, 1 in all: 'q_alignment'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGridLayoutItem::~QGridLayoutItem()': the destructor: Python never
     removes a C++ QGridLayoutItem.
-  - Qt's 'QLayoutPolicy::ControlTypes
-    QGridLayoutItem::controlTypes(LayoutSide side) const': names the enum
-    'LayoutSide', whose class cannot be named here.
 
   What to expect
   --------------
@@ -75,9 +70,6 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGridLayoutItem.
-  - Each name of Qt's QGridLayoutItem that has no cute function yet,
-    'controlTypes', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -92,21 +84,10 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGridLayoutItem'
 
-  #  A C++ QGridLayoutItem Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QGridLayoutItem Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGridLayoutItem'
-
-  #  The functions Qt calls itself that QGridLayoutItem is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'controlTypes': (
-          'QLayoutPolicy::ControlTypes '
-          'QGridLayoutItem::controlTypes(LayoutSide) const',
-      ),
-  }
 
   #  The functions Qt calls itself that QGridLayoutItem is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -149,6 +130,13 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
           ('_ZNK15QGridLayoutItem28dynamicConstraintOrientationEv',
            ('int', 'enum', 'QtCore:Qt.Orientation'),
            ()),
+      ),
+      'controlTypes': (
+          ('_ZNK15QGridLayoutItem12controlTypesE10LayoutSide',
+           ('int', 'flags', 'QtGui:QLayoutPolicy.ControlType'),
+           (
+               ('int', 'enum', 'QtGui:LayoutSide'),
+           )),
       ),
       'toString': (
           ('_ZNK15QGridLayoutItem8toStringEv',
@@ -501,6 +489,33 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
       ritual = (
           'ritual_own_ZNK15QGridLayoutItem28dynamicConstraintOrientationEv')
     return Qt.Orientation(self.uglySide.call(ritual))
+
+  @overload(LayoutSide)
+  def controlTypes(self, side: LayoutSide) -> QLayoutPolicy.ControlTypes:
+    """
+    Calls Qt's 'QLayoutPolicy::ControlTypes
+    QGridLayoutItem::controlTypes(LayoutSide side) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgridlayoutitem.html#controlTypes
+
+    Parameters
+    ----------
+
+    side : LayoutSide
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QLayoutPolicy.ControlTypes
+      The value standing for the combination Qt gave back.
+    """
+    #  QLayoutPolicy::ControlTypes QGridLayoutItem::controlTypes(LayoutSide
+    #      side) const
+    ritual = 'ritual_ZNK15QGridLayoutItem12controlTypesE10LayoutSide'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QGridLayoutItem12controlTypesE10LayoutSide'
+    return QLayoutPolicy.ControlTypes(self.uglySide.call(ritual, side.value))
 
   def toString(self) -> str:
     """
@@ -919,19 +934,6 @@ class QGridLayoutItem(CuteMixin, metaclass=MetaCute):
         'E',
         row, delta, orientation.value,
     )
-
-  @staticmethod
-  def controlTypes(*__, **_) -> Never:
-    """
-    Qt's 'QLayoutPolicy::ControlTypes
-    QGridLayoutItem::controlTypes(LayoutSide side) const': names the enum
-    'LayoutSide', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QGridLayoutItem.controlTypes' has no cute function yet. Qt's "
-        "'QLayoutPolicy::ControlTypes "
-        "QGridLayoutItem::controlTypes(LayoutSide side) const': names the "
-        "enum 'LayoutSide', whose class cannot be named here.")
 
 
 #  Qt's 'QList<QGridLayoutItem *>': the list of QGridLayoutItem, which

@@ -17,7 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QMap, QObject
+from ..QtCore import Qt, QList, QMap, QObject, QSet
 from ..QtGui import QPaintDevice, QPalette
 from . import QSizePolicy
 
@@ -435,8 +435,8 @@ class QWidget(QObject, QPaintDevice):
       'QPaintDevice': 'ritual_cast_QWidget_QPaintDevice',
   }
 
-  #  A C++ QWidget Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QWidget Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWidget'
 
@@ -6554,6 +6554,20 @@ QWidgetList = QList.createKind(
     size='ritual_list_size_QWidget_ptr',
     at='ritual_list_at_QWidget_ptr',
     drop='ritual_list_drop_QWidget_ptr',
+)
+
+
+#  Qt's 'QSet<QWidget *>': the set of QWidget, which 'QSet[QWidget]' gives.
+#  It is made here, so that there is one as soon as there can be a QWidget.
+#  Qt has a name of its own for it.
+QWidgetSet = QSet.createKind(
+    QWidget, 'address',
+    name='QWidgetSet',
+    make='ritual_qset_make_QWidget_ptr',
+    add='ritual_qset_add_QWidget_ptr',
+    size='ritual_qset_size_QWidget_ptr',
+    at='ritual_qset_at_QWidget_ptr',
+    drop='ritual_qset_drop_QWidget_ptr',
 )
 
 

@@ -31,6 +31,7 @@
     "ritual_take_QAreaLegendMarkerPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAreaLegendMarkerPrivate": ["address"],
     "ritual_own_ZN24QAreaLegendMarkerPrivate6seriesEv": [
       "address", "address"
     ],

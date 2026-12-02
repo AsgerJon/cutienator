@@ -24,6 +24,16 @@
 #include <QtCore/qcoreapplication.h>
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qthread.h>
+#include <QtCore/qfuture.h>
+#include <QtCore/private/qfutureinterface_p.h>
+#include <QtCore/qatomic.h>
+#include <QtCore/qcoreapplication.h>
+#include <QtCore/qloggingcategory.h>
+#include <QtCore/qthread.h>
+#include <QtCore/qvarlengtharray.h>
+#include <QtCore/private/qthreadpool_p.h>
+#include <QtCore/private/qobject_p.h>
+#include <climits> // For INT_MAX
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -160,6 +170,12 @@ QT_WARNING_POP
         default: break;
     }
 }
+
+//  from src/corelib/thread/qfuturewatcher.cpp, line 444, as _ZN25QFutureWatcherBasePrivateC1Ev
+inline QFutureWatcherBasePrivate::QFutureWatcherBasePrivate()
+    : maximumPendingResultsReady(QThread::idealThreadCount() * 2),
+      resultAtConnected(0)
+{ }
 //  -----------------------------------------------------------------------
 
 //  A QFutureWatcherBasePrivate that Python can take functions over in. Every QFutureWatcherBasePrivate

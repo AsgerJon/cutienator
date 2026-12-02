@@ -77,6 +77,7 @@
     "ritual_take_QQuickItemParticle": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickItemParticle": ["address"],
     "ritual_own_ZN18QQuickItemParticle15updatePaintNodeEP7QSGNodePN10QQuickItem19UpdatePaintNodeDataE": [
       "address", "address", "address", "address"
     ],

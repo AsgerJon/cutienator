@@ -61,6 +61,8 @@
 //  'inline' put before it where Qt did not write it.
 
 using namespace Qt::StringLiterals;
+using namespace std::chrono_literals;
+using namespace std::chrono_literals;
 
 //  from src/widgets/widgets/qmdisubwindow.cpp, line 148, as local:qmdisubwindow.cpp:SubControls
 static const QStyle::SubControl SubControls[] =
@@ -902,6 +904,254 @@ inline void QMdiSubWindowPrivate::setNewWindowTitle()
         ignoreWindowTitleChange = false;
     }
 }
+
+//  from src/widgets/widgets/qmdisubwindow.cpp, line 181, as local:qmdisubwindow.cpp:getMoveDeltaComponent
+static inline int getMoveDeltaComponent(uint cflags, uint moveFlag, uint resizeFlag,
+                                        int delta, int maxDelta, int minDelta)
+{
+    if (cflags & moveFlag) {
+        if (delta > 0)
+            return (cflags & resizeFlag) ? qMin(delta, maxDelta) : delta;
+        return (cflags & resizeFlag) ? qMax(delta, minDelta) : delta;
+    }
+    return 0;
+}
+
+//  from src/widgets/widgets/qmdisubwindow.cpp, line 192, as local:qmdisubwindow.cpp:getResizeDeltaComponent
+static inline int getResizeDeltaComponent(uint cflags, uint resizeFlag,
+                                          uint resizeReverseFlag, int delta)
+{
+    if (cflags & resizeFlag) {
+        if (cflags & resizeReverseFlag)
+            return -delta;
+        return delta;
+    }
+    return 0;
+}
+
+//  from src/widgets/widgets/qmdisubwindow.cpp, line 362, as local:qmdisubwindow.cpp:ControlLabel
+namespace QMdi {
+using namespace Qt::StringLiterals;
+using namespace std::chrono_literals;
+class ControlLabel : public QWidget
+{
+    Q_OBJECT
+public:
+    ControlLabel(QWidget *parent = nullptr);
+
+    QSize sizeHint() const override;
+
+signals:
+    void _q_clicked();
+    void _q_doubleClicked();
+
+protected:
+    bool event(QEvent *event) override;
+    void paintEvent(QPaintEvent *paintEvent) override;
+    void mousePressEvent(QMouseEvent *mouseEvent) override;
+    void mouseDoubleClickEvent(QMouseEvent *mouseEvent) override;
+    void mouseReleaseEvent(QMouseEvent *mouseEvent) override;
+
+private:
+    QPixmap label;
+    bool isPressed;
+    void updateWindowIcon();
+};
+}  // namespace QMdi
+
+//  from src/widgets/widgets/qmdisubwindow.cpp, line 493, as local:qmdisubwindow.cpp:ControllerWidget
+namespace QMdi {
+using namespace Qt::StringLiterals;
+using namespace std::chrono_literals;
+class ControllerWidget : public QWidget
+{
+    Q_OBJECT
+public:
+    ControllerWidget(QWidget *parent = nullptr);
+    QSize sizeHint() const override;
+    void setControlVisible(QMdiSubWindowPrivate::WindowStateAction action, bool visible);
+    inline bool hasVisibleControls() const
+    {
+        return (visibleControls & QStyle::SC_MdiMinButton)
+               || (visibleControls & QStyle::SC_MdiNormalButton)
+               || (visibleControls & QStyle::SC_MdiCloseButton);
+    }
+
+signals:
+    void _q_minimize();
+    void _q_restore();
+    void _q_close();
+
+protected:
+    void paintEvent(QPaintEvent *event) override;
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+    void leaveEvent(QEvent *event) override;
+    bool event(QEvent *event) override;
+
+private:
+    QStyle::SubControl activeControl;
+    QStyle::SubControl hoverControl;
+    QStyle::SubControls visibleControls;
+    void initStyleOption(QStyleOptionComplex *option) const;
+    inline QStyle::SubControl getSubControl(const QPoint &pos) const
+    {
+        QStyleOptionComplex opt;
+        initStyleOption(&opt);
+        return style()->hitTestComplexControl(QStyle::CC_MdiControls, &opt, pos, this);
+    }
+};
+}  // namespace QMdi
+
+//  from src/widgets/widgets/qmdisubwindow.cpp, line 1153, as _ZN20QMdiSubWindowPrivate14setNewGeometryERK6QPoint
+inline void QMdiSubWindowPrivate::setNewGeometry(const QPoint &pos)
+{
+    Q_Q(QMdiSubWindow);
+    Q_ASSERT(currentOperation != None);
+    Q_ASSERT(parent);
+
+    uint cflags = operationMap.find(currentOperation).value().changeFlags;
+    int posX = pos.x();
+    int posY = pos.y();
+
+    const bool restrictHorizontal = !q->testOption(QMdiSubWindow::AllowOutsideAreaHorizontally);
+    const bool restrictVertical = !q->testOption(QMdiSubWindow::AllowOutsideAreaVertically);
+
+    if (restrictHorizontal || restrictVertical) {
+        QRect parentRect = q->parentWidget()->rect();
+        if (restrictVertical && (cflags & VResizeReverse || currentOperation == Move)) {
+            posY = qMin(qMax(mousePressPosition.y() - oldGeometry.y(), posY),
+                        parentRect.height() - BoundaryMargin);
+        }
+        if (currentOperation == Move) {
+            if (restrictHorizontal)
+                posX = qMin(qMax(BoundaryMargin, posX), parentRect.width() - BoundaryMargin);
+            if (restrictVertical)
+                posY = qMin(posY, parentRect.height() - BoundaryMargin);
+        } else {
+            if (restrictHorizontal) {
+                if (cflags & HResizeReverse)
+                    posX = qMax(mousePressPosition.x() - oldGeometry.x(), posX);
+                else
+                    posX = qMin(parentRect.width() - (oldGeometry.x() + oldGeometry.width()
+                                                      - mousePressPosition.x()), posX);
+            }
+            if (restrictVertical && !(cflags & VResizeReverse)) {
+                posY = qMin(parentRect.height() - (oldGeometry.y() + oldGeometry.height()
+                                                   - mousePressPosition.y()), posY);
+            }
+        }
+    }
+
+    QRect geometry;
+    if (cflags & (HMove | VMove)) {
+        int dx = getMoveDeltaComponent(cflags, HMove, HResize, posX - mousePressPosition.x(),
+                                       oldGeometry.width() - internalMinimumSize.width(),
+                                       oldGeometry.width() - q->maximumWidth());
+        int dy = getMoveDeltaComponent(cflags, VMove, VResize, posY - mousePressPosition.y(),
+                                       oldGeometry.height() - internalMinimumSize.height(),
+                                       oldGeometry.height() - q->maximumHeight());
+        geometry.setTopLeft(oldGeometry.topLeft() + QPoint(dx, dy));
+    } else {
+        geometry.setTopLeft(q->geometry().topLeft());
+    }
+
+    if (cflags & (HResize | VResize)) {
+        int dx = getResizeDeltaComponent(cflags, HResize, HResizeReverse,
+                                         posX - mousePressPosition.x());
+        int dy = getResizeDeltaComponent(cflags, VResize, VResizeReverse,
+                                         posY - mousePressPosition.y());
+        geometry.setSize(oldGeometry.size() + QSize(dx, dy));
+    } else {
+        geometry.setSize(q->geometry().size());
+    }
+
+    setNewGeometry(&geometry);
+}
+
+//  from src/widgets/widgets/qmdisubwindow.cpp, line 1476, as _ZN20QMdiSubWindowPrivate24processClickedSubControlEv
+inline void QMdiSubWindowPrivate::processClickedSubControl()
+{
+    Q_Q(QMdiSubWindow);
+    switch (activeSubControl) {
+    case QStyle::SC_TitleBarContextHelpButton:
+#if QT_CONFIG(whatsthis)
+        QWhatsThis::enterWhatsThisMode();
+#endif
+        break;
+    case QStyle::SC_TitleBarShadeButton:
+        q->showShaded();
+        hoveredSubControl = QStyle::SC_TitleBarUnshadeButton;
+        break;
+    case QStyle::SC_TitleBarUnshadeButton:
+        if (q->isShaded())
+            hoveredSubControl = QStyle::SC_TitleBarShadeButton;
+        q->showNormal();
+        break;
+    case QStyle::SC_TitleBarMinButton:
+        if (isMacStyle(q->style())) {
+            if (q->isMinimized())
+                q->showNormal();
+            else
+                q->showMinimized();
+            break;
+        }
+
+        q->showMinimized();
+        break;
+    case QStyle::SC_TitleBarNormalButton:
+        if (q->isShaded())
+            hoveredSubControl = QStyle::SC_TitleBarMinButton;
+        q->showNormal();
+        break;
+    case QStyle::SC_TitleBarMaxButton:
+        if (isMacStyle(q->style())) {
+            if (q->isMaximized())
+                q->showNormal();
+            else
+                q->showMaximized();
+            break;
+        }
+
+        q->showMaximized();
+        break;
+    case QStyle::SC_TitleBarCloseButton:
+        q->close();
+        break;
+    default:
+        break;
+    }
+}
+
+//  from src/widgets/widgets/qmdisubwindow.cpp, line 2131, as _ZN20QMdiSubWindowPrivate11setSizeGripEP9QSizeGrip
+#if QT_CONFIG(sizegrip)
+inline void QMdiSubWindowPrivate::setSizeGrip(QSizeGrip *newSizeGrip)
+{
+    Q_Q(QMdiSubWindow);
+    if (!newSizeGrip || sizeGrip || q->windowFlags() & Qt::FramelessWindowHint)
+        return;
+
+    if (layout && layout->indexOf(newSizeGrip) != -1)
+        return;
+    newSizeGrip->setFixedSize(newSizeGrip->sizeHint());
+    bool putSizeGripInLayout = layout ? true : false;
+    if (isMacStyle(q->style()))
+        putSizeGripInLayout = false;
+    if (putSizeGripInLayout) {
+        layout->addWidget(newSizeGrip);
+        layout->setAlignment(newSizeGrip, Qt::AlignBottom | Qt::AlignRight);
+    } else {
+        newSizeGrip->setParent(q);
+        newSizeGrip->move(q->isLeftToRight() ? q->width() - newSizeGrip->width() : 0,
+                          q->height() - newSizeGrip->height());
+        sizeGrip = newSizeGrip;
+    }
+    newSizeGrip->raise();
+    updateGeometryConstraints();
+    newSizeGrip->installEventFilter(q);
+}
+#endif  // QT_CONFIG(sizegrip)
 //  -----------------------------------------------------------------------
 
 //  A QMdiSubWindowPrivate that Python can take functions over in. Every QMdiSubWindowPrivate

@@ -30,6 +30,7 @@
       "bool", "text", "text", "text"
     ],
     "ritual_ZN16QAxScriptManager16scriptFileFilterEv": ["text"],
-    "ritual_take_QAxScriptManager": ["bool", "address", "chars", "address"]
+    "ritual_take_QAxScriptManager": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAxScriptManager": ["address"]
   }
 }

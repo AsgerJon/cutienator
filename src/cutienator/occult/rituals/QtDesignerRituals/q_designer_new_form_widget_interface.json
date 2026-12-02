@@ -38,6 +38,7 @@
     ],
     "ritual_take_QDesignerNewFormWidgetInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QDesignerNewFormWidgetInterface": ["address"]
   }
 }

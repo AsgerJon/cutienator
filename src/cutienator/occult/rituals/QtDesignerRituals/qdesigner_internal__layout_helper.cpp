@@ -259,6 +259,501 @@ inline QRect LayoutHelper::itemInfo(QLayout *lt, const QWidget *widget) const
     return itemInfo(lt, index);
 }
 }  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 37, as local:qlayout_widget.cpp:debugLayout
+enum { debugLayout = 0 };
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 58, as local:qlayout_widget.cpp:getGridItemPosition
+namespace {
+inline void getGridItemPosition(QGridLayout *gridLayout, int index,
+    int *row, int *column, int *rowspan, int *colspan)
+{
+    gridLayout->getItemPosition(index, row, column, rowspan, colspan);
+}
+}  // namespace
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 64, as local:qlayout_widget.cpp:gridItemInfo
+namespace {
+inline QRect gridItemInfo(QGridLayout *grid, int index)
+{
+    int row, column, rowSpan, columnSpan;
+    // getItemPosition is not const, grmbl..
+    grid->getItemPosition(index, &row, &column, &rowSpan, &columnSpan);
+    return QRect(column, row, columnSpan, rowSpan);
+}
+}  // namespace
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 75, as local:qlayout_widget.cpp:getGridItemPosition@75
+namespace {
+inline void getGridItemPosition(QFormLayout *formLayout, int index, int *row, int *column, int *rowspan, int *colspan)
+{
+    qdesigner_internal::getFormLayoutItemPosition(formLayout, index, row, column, rowspan, colspan);
+}
+}  // namespace
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 105, as local:qlayout_widget.cpp:createGridSpacer
+static inline QSpacerItem *createGridSpacer()
+{
+    return new QSpacerItem(0, 0);
+}
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 166, as local:qlayout_widget.cpp:findGridItemAt
+inline template <class GridLikeLayout>
+int findGridItemAt(GridLikeLayout *gridLayout, int at_row, int at_column)
+{
+    Q_ASSERT(gridLayout);
+    const int count = gridLayout->count();
+    for (int index = 0; index <  count; index++) {
+        int row, column, rowspan, colspan;
+        getGridItemPosition(gridLayout, index, &row, &column, &rowspan, &colspan);
+        if (at_row >= row && at_row < (row + rowspan)
+            && at_column >= column && at_column < (column + colspan)) {
+            return index;
+        }
+    }
+    return -1;
+}
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 182, as local:qlayout_widget.cpp:removeEmptyCellsOnGrid
+template <class GridLikeLayout>
+static bool removeEmptyCellsOnGrid(GridLikeLayout *grid, const QRect &area)
+{
+    // check if there are any items in the way. Should be only spacers
+    // Unique out items that span rows/columns.
+    QList<int> indexesToBeRemoved;
+    indexesToBeRemoved.reserve(grid->count());
+    const int rightColumn = area.x() + area.width();
+    const int bottomRow = area.y() + area.height();
+    for (int c = area.x(); c < rightColumn; c++)
+        for (int r = area.y(); r < bottomRow; r++) {
+            const int index = findGridItemAt(grid, r ,c);
+            if (index != -1)
+                if (QLayoutItem *item = grid->itemAt(index)) {
+                    if (qdesigner_internal::LayoutInfo::isEmptyItem(item)) {
+                        if (indexesToBeRemoved.indexOf(index) == -1)
+                            indexesToBeRemoved.push_back(index);
+                    } else {
+                        return false;
+                    }
+                }
+        }
+    // remove, starting from last
+    if (!indexesToBeRemoved.isEmpty()) {
+        std::stable_sort(indexesToBeRemoved.begin(), indexesToBeRemoved.end());
+        std::reverse(indexesToBeRemoved.begin(), indexesToBeRemoved.end());
+        for (auto i : std::as_const(indexesToBeRemoved))
+            delete grid->takeAt(i);
+    }
+    return true;
+}
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 593, as local:qlayout_widget.cpp:GridLayoutState
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+struct GridLayoutState {
+        GridLayoutState() = default;
+
+        void fromLayout(QGridLayout *l);
+        void applyToLayout(const QDesignerFormEditorInterface *core, QWidget *w) const;
+
+        void insertRow(int row);
+        void insertColumn(int column);
+
+        bool simplify(const QRect &r, bool testOnly);
+        void removeFreeRow(int row);
+        void removeFreeColumn(int column);
+
+
+        // State of a cell in one dimension
+        enum DimensionCellState {
+            Free,
+            Spanned,  // Item spans it
+            Occupied  // Item bordering on it
+        };
+        // Horiontal, Vertical pair of state
+        using CellState = std::pair<DimensionCellState, DimensionCellState>;
+        using CellStates = QList<CellState>;
+
+        // Figure out states of a cell and return as a flat vector of
+        // [column1, column2,...] (address as  row * columnCount + col)
+        static CellStates cellStates(const QList<QRect> &rects, int numRows, int numColumns);
+
+        QHash<QWidget *, QRect> widgetItemMap;
+        QHash<QWidget *, Qt::Alignment> widgetAlignmentMap;
+
+        int rowCount = 0;
+        int colCount = 0;
+    };
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 643, as local:qlayout_widget.cpp:GridLayoutState::cellStates
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline GridLayoutState::CellStates GridLayoutState::cellStates(const QList<QRect> &rects, int numRows, int numColumns)
+    {
+        CellStates rc = CellStates(numRows * numColumns, CellState(Free, Free));
+        for (const auto &rect : rects) {
+            const int leftColumn = rect.x();
+            const int topRow = rect.y();
+            const int rightColumn = leftColumn + rect.width() - 1;
+            const int bottomRow = topRow + rect.height() - 1;
+            for (int r = topRow; r <= bottomRow; r++)
+                for (int c = leftColumn; c <= rightColumn; c++) {
+                    const int flatIndex = r * numColumns + c;
+                    // Bordering horizontally?
+                    DimensionCellState &horizState = rc[flatIndex].first;
+                    if (c == leftColumn || c == rightColumn) {
+                        horizState = Occupied;
+                    } else {
+                        if (horizState < Spanned)
+                            horizState = Spanned;
+                    }
+                    // Bordering vertically?
+                    DimensionCellState &vertState = rc[flatIndex].second;
+                    if (r == topRow || r == bottomRow) {
+                        vertState = Occupied;
+                    } else {
+                        if (vertState < Spanned)
+                            vertState = Spanned;
+                    }
+                }
+        }
+        if (debugLayout) {
+            qDebug() << "GridLayoutState::cellStates: " << numRows << " x " << numColumns;
+            for (int r = 0; r < numRows; r++)
+                for (int c = 0; c < numColumns; c++)
+                    qDebug() << "  Row: " << r << " column: " << c <<  rc[r * numColumns + c];
+        }
+        return rc;
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 681, as local:qlayout_widget.cpp:GridLayoutState::fromLayout
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline void GridLayoutState::fromLayout(QGridLayout *l)
+    {
+        rowCount = l->rowCount();
+        colCount = l->columnCount();
+        const int count = l->count();
+        for (int i = 0; i < count; i++) {
+            QLayoutItem *item = l->itemAt(i);
+            if (!LayoutInfo::isEmptyItem(item)) {
+                widgetItemMap.insert(item->widget(), gridItemInfo(l, i));
+                if (item->alignment())
+                    widgetAlignmentMap.insert(item->widget(), item->alignment());
+            }
+        }
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 740, as local:qlayout_widget.cpp:GridLayoutState::insertRow
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline void GridLayoutState::insertRow(int row)
+    {
+        rowCount++;
+        for (auto it = widgetItemMap.begin(), iend = widgetItemMap.end(); it != iend; ++it) {
+            const int topRow = it.value().y();
+            if (topRow >= row) {
+                it.value().translate(0, 1);
+            } else {  //Over  it: Does it span it -> widen?
+                const int rowSpan = it.value().height();
+                if (rowSpan > 1 && topRow + rowSpan > row)
+                    it.value().setHeight(rowSpan + 1);
+            }
+        }
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 755, as local:qlayout_widget.cpp:GridLayoutState::insertColumn
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline void GridLayoutState::insertColumn(int column)
+    {
+        colCount++;
+        for (auto it = widgetItemMap.begin(), iend = widgetItemMap.end(); it != iend; ++it) {
+            const int leftColumn = it.value().x();
+            if (leftColumn >= column) {
+                it.value().translate(1, 0);
+            } else { // Left of it: Does it span it -> widen?
+                const int colSpan = it.value().width();
+                if (colSpan  > 1 &&  leftColumn + colSpan > column)
+                    it.value().setWidth(colSpan + 1);
+            }
+        }
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 775, as local:qlayout_widget.cpp:GridLayoutState::simplify
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline bool GridLayoutState::simplify(const QRect &r, bool testOnly)
+    {
+        // figure out free rows/columns.
+        QList<bool> occupiedRows(rowCount, false);
+        QList<bool> occupiedColumns(colCount, false);
+        // Mark everything outside restriction rectangle as occupied
+        const int restrictionLeftColumn = r.x();
+        const int restrictionRightColumn = restrictionLeftColumn + r.width();
+        const int restrictionTopRow = r.y();
+        const int restrictionBottomRow = restrictionTopRow + r.height();
+        if (restrictionLeftColumn > 0 || restrictionRightColumn < colCount ||
+            restrictionTopRow     > 0 || restrictionBottomRow   < rowCount) {
+            for (int r = 0; r <  rowCount; r++)
+                if (r < restrictionTopRow || r >= restrictionBottomRow)
+                    occupiedRows[r] = true;
+            for (int c = 0; c < colCount; c++)
+                if (c < restrictionLeftColumn ||  c >= restrictionRightColumn)
+                    occupiedColumns[c] = true;
+        }
+        // figure out free fields and tick off occupied rows and columns
+        const CellStates cs = cellStates(widgetItemMap.values(), rowCount, colCount);
+        for (int r = 0; r < rowCount; r++)
+            for (int c = 0; c < colCount; c++) {
+                const CellState &state = cs[r * colCount  + c];
+                if (state.first == Occupied)
+                    occupiedColumns[c] = true;
+                if (state.second == Occupied)
+                    occupiedRows[r] = true;
+            }
+        // Any free rows/columns?
+        if (occupiedRows.indexOf(false) ==  -1 && occupiedColumns.indexOf(false) == -1)
+            return false;
+        if (testOnly)
+            return true;
+        // remove rows
+        for (int r = rowCount - 1; r >= 0; r--)
+            if (!occupiedRows[r])
+                removeFreeRow(r);
+        // remove columns
+        for (int c = colCount - 1; c >= 0; c--)
+            if (!occupiedColumns[c])
+                removeFreeColumn(c);
+        return true;
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 820, as local:qlayout_widget.cpp:GridLayoutState::removeFreeRow
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline void GridLayoutState::removeFreeRow(int removeRow)
+    {
+        for (auto it = widgetItemMap.begin(), iend = widgetItemMap.end(); it != iend; ++it) {
+            const int r = it.value().y();
+            Q_ASSERT(r != removeRow); // Free rows only
+            if (r < removeRow) { // Does the item span it? - shrink it
+                const int rowSpan = it.value().height();
+                if (rowSpan > 1) {
+                    const int bottomRow = r + rowSpan;
+                    if (bottomRow > removeRow)
+                        it.value().setHeight(rowSpan - 1);
+                }
+            } else
+                if (r > removeRow) // Item below it? - move.
+                    it.value().translate(0, -1);
+        }
+        rowCount--;
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 839, as local:qlayout_widget.cpp:GridLayoutState::removeFreeColumn
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline void GridLayoutState::removeFreeColumn(int removeColumn)
+    {
+        for (auto it = widgetItemMap.begin(), iend = widgetItemMap.end(); it != iend; ++it) {
+            const int c = it.value().x();
+            Q_ASSERT(c != removeColumn); // Free columns only
+            if (c < removeColumn) { // Does the item span it? - shrink it
+                const int colSpan = it.value().width();
+                if (colSpan > 1) {
+                    const int rightColumn = c + colSpan;
+                    if (rightColumn > removeColumn)
+                        it.value().setWidth(colSpan - 1);
+                }
+            } else
+                if (c > removeColumn) // Item to the right of it?  - move.
+                    it.value().translate(-1, 0);
+        }
+        colCount--;
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 859, as local:qlayout_widget.cpp:GridLayoutHelper
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+class GridLayoutHelper : public  LayoutHelper {
+    public:
+        GridLayoutHelper() = default;
+
+        QRect itemInfo(QLayout *lt, int index) const override;
+        void insertWidget(QLayout *lt, const QRect &info, QWidget *w) override;
+        void removeWidget(QLayout *lt, QWidget *widget) override;
+        void replaceWidget(QLayout *lt, QWidget *before, QWidget *after) override;
+
+        void pushState(const QDesignerFormEditorInterface *core, const QWidget *widgetWithManagedLayout) override;
+        void popState(const QDesignerFormEditorInterface *core, QWidget *widgetWithManagedLayout) override;
+
+        bool canSimplify(const QDesignerFormEditorInterface *core, const QWidget *widgetWithManagedLayout, const QRect &restrictionArea) const override;
+        void simplify(const QDesignerFormEditorInterface *core, QWidget *widgetWithManagedLayout, const QRect &restrictionArea) override;
+
+        static void insertRow(QGridLayout *grid, int row);
+
+    private:
+        QStack<GridLayoutState> m_states;
+    };
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 880, as local:qlayout_widget.cpp:GridLayoutHelper::insertRow
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline void GridLayoutHelper::insertRow(QGridLayout *grid, int row)
+    {
+        GridLayoutState state;
+        state.fromLayout(grid);
+        state.insertRow(row);
+        QDesignerFormWindowInterface *fw = QDesignerFormWindowInterface::findFormWindow(grid);
+        state.applyToLayout(fw->core(), grid->parentWidget());
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 889, as local:qlayout_widget.cpp:GridLayoutHelper::itemInfo
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline QRect GridLayoutHelper::itemInfo(QLayout * lt, int index) const
+    {
+        QGridLayout *grid = qobject_cast<QGridLayout *>(lt);
+        Q_ASSERT(grid);
+        return gridItemInfo(grid, index);
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 896, as local:qlayout_widget.cpp:GridLayoutHelper::insertWidget
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline void GridLayoutHelper::insertWidget(QLayout *lt, const QRect &info, QWidget *w)
+    {
+        QDesignerWidgetItemInstaller wii; // Make sure we use QDesignerWidgetItem.
+        QGridLayout *gridLayout = qobject_cast<QGridLayout *>(lt);
+        Q_ASSERT(gridLayout);
+        // check if there are any items. Should be only spacers, else something is wrong
+        const int row = info.y();
+        int column = info.x();
+        int colSpan = info.width();
+        int rowSpan = info.height();
+        // If not empty: A multiselection was dropped on an empty item, insert row
+        // and spread items along new row
+        if (!removeEmptyCellsOnGrid(gridLayout, info)) {
+            int freeColumn = -1;
+            colSpan = rowSpan = 1;
+            // First look to the right for a free column
+            const int columnCount = gridLayout->columnCount();
+            for (int c = column; c <  columnCount; c++) {
+                const int idx = findGridItemAt(gridLayout, row, c);
+                if (idx != -1 && LayoutInfo::isEmptyItem(gridLayout->itemAt(idx))) {
+                    freeColumn = c;
+                    break;
+                }
+            }
+            if (freeColumn != -1) {
+                removeEmptyCellsOnGrid(gridLayout, QRect(freeColumn, row, 1, 1));
+                column = freeColumn;
+            } else {
+                GridLayoutHelper::insertRow(gridLayout, row);
+                column = 0;
+            }
+        }
+        gridLayout->addWidget(w, row , column, rowSpan, colSpan);
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 931, as local:qlayout_widget.cpp:GridLayoutHelper::removeWidget
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline void GridLayoutHelper::removeWidget(QLayout *lt, QWidget *widget)
+    {
+        QGridLayout *gridLayout = qobject_cast<QGridLayout *>(lt);
+        Q_ASSERT(gridLayout);
+        const int index = gridLayout->indexOf(widget);
+        if (index == -1) {
+            qWarning() << "GridLayoutHelper::removeWidget : Attempt to remove " << widget <<  " which is not in the layout.";
+            return;
+        }
+        // delete old item and pad with  by spacer items
+        int row, column, rowspan, colspan;
+        gridLayout->getItemPosition(index, &row, &column, &rowspan, &colspan);
+        delete gridLayout->takeAt(index);
+        const int rightColumn = column + colspan;
+        const int bottomRow = row +  rowspan;
+        for (int c = column; c < rightColumn; c++)
+            for (int r = row; r < bottomRow; r++)
+                gridLayout->addItem(createGridSpacer(), r, c);
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 951, as local:qlayout_widget.cpp:GridLayoutHelper::replaceWidget
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline void GridLayoutHelper::replaceWidget(QLayout *lt, QWidget *before, QWidget *after)
+    {
+        bool ok = false;
+        QDesignerWidgetItemInstaller wii; // Make sure we use QDesignerWidgetItem.
+        if (QGridLayout *gridLayout = qobject_cast<QGridLayout *>(lt)) {
+            const int index = gridLayout->indexOf(before);
+            if (index != -1) {
+                int row, column, rowSpan, columnSpan;
+                gridLayout->getItemPosition (index,  &row, &column, &rowSpan, &columnSpan);
+                const bool visible = before->isVisible();
+                delete gridLayout->takeAt(index);
+                if (visible)
+                    before->hide();
+                before->setParent(nullptr);
+                gridLayout->addWidget(after, row, column, rowSpan, columnSpan);
+                ok = true;
+            }
+        }
+        if (!ok)
+            qWarning() << "GridLayoutHelper::replaceWidget : Unable to replace " << before << " by " << after << " in " << lt;
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 973, as local:qlayout_widget.cpp:GridLayoutHelper::pushState
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline void GridLayoutHelper::pushState(const QDesignerFormEditorInterface *core, const QWidget *widgetWithManagedLayout)
+    {
+        QGridLayout *gridLayout = qobject_cast<QGridLayout *>(LayoutInfo::managedLayout(core, widgetWithManagedLayout));
+        Q_ASSERT(gridLayout);
+        GridLayoutState gs;
+        gs.fromLayout(gridLayout);
+        m_states.push(gs);
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 982, as local:qlayout_widget.cpp:GridLayoutHelper::popState
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline void GridLayoutHelper::popState(const QDesignerFormEditorInterface *core, QWidget *widgetWithManagedLayout)
+    {
+        Q_ASSERT(!m_states.isEmpty());
+        const GridLayoutState state = m_states.pop();
+        state.applyToLayout(core, widgetWithManagedLayout);
+    }
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/qlayout_widget.cpp, line 989, as local:qlayout_widget.cpp:GridLayoutHelper::canSimplify
+namespace qdesigner_internal {
+using namespace Qt::StringLiterals;
+inline bool GridLayoutHelper::canSimplify(const QDesignerFormEditorInterface *core, const QWidget *widgetWithManagedLayout, const QRect &restrictionArea) const
+    {
+        QGridLayout *gridLayout = qobject_cast<QGridLayout *>(LayoutInfo::managedLayout(core, widgetWithManagedLayout));
+        Q_ASSERT(gridLayout);
+        GridLayoutState gs;
+        gs.fromLayout(gridLayout);
+        return gs.simplify(restrictionArea, true);
+    }
+}  // namespace qdesigner_internal
 //  -----------------------------------------------------------------------
 
 //  A qdesigner_internal::LayoutHelper that Python can take functions over in. Every qdesigner_internal::LayoutHelper

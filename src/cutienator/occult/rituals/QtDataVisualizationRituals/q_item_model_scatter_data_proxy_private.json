@@ -32,6 +32,7 @@
     "ritual_take_QItemModelScatterDataProxyPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QItemModelScatterDataProxyPrivate": ["address"],
     "ritual_get_33QItemModelScatterDataProxyPrivate18m_itemModelHandler": [
       "address", "address"
     ],

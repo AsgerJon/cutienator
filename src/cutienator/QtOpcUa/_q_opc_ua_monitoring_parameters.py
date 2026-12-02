@@ -16,7 +16,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,7 +46,7 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaMonitoringParameters that has a ritual and
-  that Python can call so far, 36 names in all: 'samplingInterval',
+  that Python can call so far, 38 names in all: 'samplingInterval',
   'setSamplingInterval', 'filter', 'setFilter', 'clearFilter',
   'filterResult', 'setFilterResult', 'clearFilterResult', 'queueSize',
   'setQueueSize', 'discardOldest', 'setDiscardOldest', 'monitoringMode',
@@ -57,7 +57,8 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
   'setMaxNotificationsPerPublish', 'priority', 'setPriority',
   'isPublishingEnabled', 'setPublishingEnabled', 'statusCode',
   'setStatusCode', 'subscriptionType', 'setSubscriptionType', 'indexRange',
-  'setIndexRange'. It can be made from Python, in 3 ways; see '__init__'.
+  'setIndexRange', 'triggeredItemIds', 'setTriggeredItemIds'. It can be made
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,10 +69,6 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaMonitoringParameters
     &QOpcUaMonitoringParameters::operator=(const QOpcUaMonitoringParameters
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QSet<quint32> QOpcUaMonitoringParameters::triggeredItemIds()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void QOpcUaMonitoringParameters::setTriggeredItemIds(const
-    QSet<quint32> &id)': names 'QSet<quint32>', which has no cute class yet.
   - Qt's 'QHash<quint32, QOpcUa::UaStatusCode>
     QOpcUaMonitoringParameters::failedTriggeredItemsStatus() const': gives a
     type Python has no way to take yet.
@@ -98,9 +95,8 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
   - A function giving a QOpcUaMonitoringParameters back gives a copy the
     ritual made for Python, in a new cute QOpcUaMonitoringParameters.
   - Each name of Qt's QOpcUaMonitoringParameters that has no cute function
-    yet, 'failedTriggeredItemsStatus', 'setFailedTriggeredItemsStatus',
-    'setTriggeredItemIds', 'triggeredItemIds', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'failedTriggeredItemsStatus', 'setFailedTriggeredItemsStatus', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpcUaMonitoringParameters, each a class in
@@ -1298,6 +1294,26 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK26QOpcUaMonitoringParameters10indexRangeEv',
     )
 
+  def triggeredItemIds(self) -> QSet['quint32']:
+    """
+    Calls Qt's 'QSet<quint32> QOpcUaMonitoringParameters::triggeredItemIds()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuamonitoringparameters.html#triggeredItemIds
+
+    Returns
+    -------
+
+    QSet['quint32']
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<quint32> QOpcUaMonitoringParameters::triggeredItemIds() const
+    address = self.uglySide.call(
+        'ritual_ZNK26QOpcUaMonitoringParameters16triggeredItemIdsEv',
+    )
+    return QSet['quint32']._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1713,6 +1729,31 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
         indexRange,
     )
 
+  @overload(QSet['quint32'])
+  def setTriggeredItemIds(self, id: QSet['quint32']) -> None:
+    """
+    Calls Qt's 'void QOpcUaMonitoringParameters::setTriggeredItemIds(const
+    QSet<quint32> &id)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuamonitoringparameters.html
+
+    Parameters
+    ----------
+
+    id : QSet['quint32']
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QOpcUaMonitoringParameters::setTriggeredItemIds(const
+    #      QSet<quint32> &id)
+    self.uglySide.call(
+        'ritual_ZN26QOpcUaMonitoringParameters19setTriggeredItemIdsERK4QSet'
+        'IjE',
+        self._valueOf(id),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1886,28 +1927,3 @@ class QOpcUaMonitoringParameters(CuteMixin, metaclass=MetaCute):
         "QHash<quint32, QOpcUa::UaStatusCode> &status)': names "
         "'QHash<quint32, QOpcUa::UaStatusCode>', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def setTriggeredItemIds(*__, **_) -> Never:
-    """
-    Qt's 'void QOpcUaMonitoringParameters::setTriggeredItemIds(const
-    QSet<quint32> &id)': names 'QSet<quint32>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaMonitoringParameters.setTriggeredItemIds' has no cute "
-        "function yet. Qt's 'void "
-        "QOpcUaMonitoringParameters::setTriggeredItemIds(const "
-        "QSet<quint32> &id)': names 'QSet<quint32>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def triggeredItemIds(*__, **_) -> Never:
-    """
-    Qt's 'QSet<quint32> QOpcUaMonitoringParameters::triggeredItemIds()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaMonitoringParameters.triggeredItemIds' has no cute function "
-        "yet. Qt's 'QSet<quint32> "
-        "QOpcUaMonitoringParameters::triggeredItemIds() const': gives a "
-        "type Python has no way to take yet.")

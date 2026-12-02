@@ -24,7 +24,9 @@ from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QMetaObject
 from ..QtGui import QRhiGraphicsPipeline
-from ..QtQuick3DUtils import QSSGRenderShaderValue
+from ..QtQuick3DUtils import QSSGCullFaceMode, QSSGDepthDrawMode
+from ..QtQuick3DUtils import QSSGRenderShaderValue, QSSGRenderTextureCoordOp
+from ..QtQuick3DUtils import QSSGRenderTextureFilterOp
 from . import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,12 +55,12 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
   Python can call so far, 4 names in all: 'markDirty', 'clearDirty',
   'setAlwaysDirty', 'isDirty'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QSSGRenderCustomMaterial that Python
-  can read are attributes, 16 in all: 'm_customShaderPresence', 'm_iblProbe',
-  'm_emissiveMap', 'm_renderFlags', 'm_srcBlend', 'm_dstBlend',
-  'm_srcAlphaBlend', 'm_dstAlphaBlend', 'm_lineWidth', 'm_nextSibling',
-  'm_shadingMode', 'm_flags', 'incompleteBuildTimeObject',
-  'm_usesSharedVariables', 'adapter', 'debugObjectName'; see the section
-  'NAMESPACE'.
+  can read are attributes, 18 in all: 'm_customShaderPresence', 'm_iblProbe',
+  'm_emissiveMap', 'm_cullMode', 'm_depthDrawMode', 'm_renderFlags',
+  'm_srcBlend', 'm_dstBlend', 'm_srcAlphaBlend', 'm_dstAlphaBlend',
+  'm_lineWidth', 'm_nextSibling', 'm_shadingMode', 'm_flags',
+  'incompleteBuildTimeObject', 'm_usesSharedVariables', 'adapter',
+  'debugObjectName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,12 +75,6 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
     QSSGRenderCustomMaterial::m_properties': a list of
     'QSSGRenderCustomMaterial::Property', whose class has no rituals of that
     list, so its cute class makes no kind of list of it.
-  - Qt's 'reads the data member QSSGCullFaceMode
-    QSSGRenderCustomMaterial::m_cullMode': gives the enum 'QSSGCullFaceMode',
-    whose class cannot be named here.
-  - Qt's 'reads the data member QSSGDepthDrawMode
-    QSSGRenderCustomMaterial::m_depthDrawMode': gives the enum
-    'QSSGDepthDrawMode', whose class cannot be named here.
 
   What to expect
   --------------
@@ -525,11 +521,12 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
     No function of Qt's QSSGRenderCustomMaterial::TextureProperty yet. It can
     be made from Python, in 2 ways; see '__init__'. The data members of Qt's
     QSSGRenderCustomMaterial::TextureProperty that Python can read are
-    attributes, 11 in all: 'texInput', 'texImage', 'name', 'shaderDataType',
-    'lastConnectedTexture', 'minFilterChangedConn', 'magFilterChangedConn',
-    'mipFilterChangedConn', 'horizontalTilingChangedConn',
-    'verticalTilingChangedConn', 'depthTilingChangedConn'; see the section
-    'NAMESPACE'.
+    attributes, 17 in all: 'texInput', 'texImage', 'name', 'shaderDataType',
+    'minFilterType', 'magFilterType', 'mipFilterType', 'horizontalClampType',
+    'verticalClampType', 'zClampType', 'lastConnectedTexture',
+    'minFilterChangedConn', 'magFilterChangedConn', 'mipFilterChangedConn',
+    'horizontalTilingChangedConn', 'verticalTilingChangedConn',
+    'depthTilingChangedConn'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -538,24 +535,6 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
       the destructor: Python removes its C++
       QSSGRenderCustomMaterial::TextureProperty by it, and has no other use
       for it.
-    - Qt's 'reads the data member QSSGRenderTextureFilterOp
-      QSSGRenderCustomMaterial::TextureProperty::minFilterType': gives the
-      enum 'QSSGRenderTextureFilterOp', whose class cannot be named here.
-    - Qt's 'reads the data member QSSGRenderTextureFilterOp
-      QSSGRenderCustomMaterial::TextureProperty::magFilterType': gives the
-      enum 'QSSGRenderTextureFilterOp', whose class cannot be named here.
-    - Qt's 'reads the data member QSSGRenderTextureFilterOp
-      QSSGRenderCustomMaterial::TextureProperty::mipFilterType': gives the
-      enum 'QSSGRenderTextureFilterOp', whose class cannot be named here.
-    - Qt's 'reads the data member QSSGRenderTextureCoordOp
-      QSSGRenderCustomMaterial::TextureProperty::horizontalClampType': gives
-      the enum 'QSSGRenderTextureCoordOp', whose class cannot be named here.
-    - Qt's 'reads the data member QSSGRenderTextureCoordOp
-      QSSGRenderCustomMaterial::TextureProperty::verticalClampType': gives
-      the enum 'QSSGRenderTextureCoordOp', whose class cannot be named here.
-    - Qt's 'reads the data member QSSGRenderTextureCoordOp
-      QSSGRenderCustomMaterial::TextureProperty::zClampType': gives the enum
-      'QSSGRenderTextureCoordOp', whose class cannot be named here.
 
     What to expect
     --------------
@@ -606,6 +585,12 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
     texImage = Field()
     name = Field()
     shaderDataType = Field()
+    minFilterType = Field()
+    magFilterType = Field()
+    mipFilterType = Field()
+    horizontalClampType = Field()
+    verticalClampType = Field()
+    zClampType = Field()
     lastConnectedTexture = Field()
     minFilterChangedConn = Field()
     magFilterChangedConn = Field()
@@ -676,6 +661,84 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
       return QSSGRenderShaderValue.Type(self.uglySide.call(
           'ritual_get_24QSSGRenderCustomMaterial15TextureProperty14shaderDa'
           'taType',
+      ))
+
+    @minFilterType.GET
+    def _getMinFilterType(self) -> QSSGRenderTextureFilterOp:
+      """
+      Reads Qt's data member 'QSSGRenderTextureFilterOp
+      QSSGRenderCustomMaterial::TextureProperty::minFilterType'.
+      """
+      #  reads the data member QSSGRenderTextureFilterOp
+      #      QSSGRenderCustomMaterial::TextureProperty::minFilterType
+      return QSSGRenderTextureFilterOp(self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty13minFilte'
+          'rType',
+      ))
+
+    @magFilterType.GET
+    def _getMagFilterType(self) -> QSSGRenderTextureFilterOp:
+      """
+      Reads Qt's data member 'QSSGRenderTextureFilterOp
+      QSSGRenderCustomMaterial::TextureProperty::magFilterType'.
+      """
+      #  reads the data member QSSGRenderTextureFilterOp
+      #      QSSGRenderCustomMaterial::TextureProperty::magFilterType
+      return QSSGRenderTextureFilterOp(self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty13magFilte'
+          'rType',
+      ))
+
+    @mipFilterType.GET
+    def _getMipFilterType(self) -> QSSGRenderTextureFilterOp:
+      """
+      Reads Qt's data member 'QSSGRenderTextureFilterOp
+      QSSGRenderCustomMaterial::TextureProperty::mipFilterType'.
+      """
+      #  reads the data member QSSGRenderTextureFilterOp
+      #      QSSGRenderCustomMaterial::TextureProperty::mipFilterType
+      return QSSGRenderTextureFilterOp(self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty13mipFilte'
+          'rType',
+      ))
+
+    @horizontalClampType.GET
+    def _getHorizontalClampType(self) -> QSSGRenderTextureCoordOp:
+      """
+      Reads Qt's data member 'QSSGRenderTextureCoordOp
+      QSSGRenderCustomMaterial::TextureProperty::horizontalClampType'.
+      """
+      #  reads the data member QSSGRenderTextureCoordOp
+      #      QSSGRenderCustomMaterial::TextureProperty::horizontalClampType
+      return QSSGRenderTextureCoordOp(self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty19horizont'
+          'alClampType',
+      ))
+
+    @verticalClampType.GET
+    def _getVerticalClampType(self) -> QSSGRenderTextureCoordOp:
+      """
+      Reads Qt's data member 'QSSGRenderTextureCoordOp
+      QSSGRenderCustomMaterial::TextureProperty::verticalClampType'.
+      """
+      #  reads the data member QSSGRenderTextureCoordOp
+      #      QSSGRenderCustomMaterial::TextureProperty::verticalClampType
+      return QSSGRenderTextureCoordOp(self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty17vertical'
+          'ClampType',
+      ))
+
+    @zClampType.GET
+    def _getZClampType(self) -> QSSGRenderTextureCoordOp:
+      """
+      Reads Qt's data member 'QSSGRenderTextureCoordOp
+      QSSGRenderCustomMaterial::TextureProperty::zClampType'.
+      """
+      #  reads the data member QSSGRenderTextureCoordOp
+      #      QSSGRenderCustomMaterial::TextureProperty::zClampType
+      return QSSGRenderTextureCoordOp(self.uglySide.call(
+          'ritual_get_24QSSGRenderCustomMaterial15TextureProperty10zClampTy'
+          'pe',
       ))
 
     @lastConnectedTexture.GET
@@ -869,6 +932,116 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
       self.uglySide.call(
           'ritual_set_24QSSGRenderCustomMaterial15TextureProperty14shaderDa'
           'taType',
+          value.value,
+      )
+
+    @minFilterType.SET
+    def _setMinFilterType(self, value: QSSGRenderTextureFilterOp) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderTextureFilterOp
+      QSSGRenderCustomMaterial::TextureProperty::minFilterType'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderTextureFilterOp):
+        raise TypeException(
+            'minFilterType', value, QSSGRenderTextureFilterOp)
+      #  writes the data member QSSGRenderTextureFilterOp
+      #      QSSGRenderCustomMaterial::TextureProperty::minFilterType
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty13minFilte'
+          'rType',
+          value.value,
+      )
+
+    @magFilterType.SET
+    def _setMagFilterType(self, value: QSSGRenderTextureFilterOp) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderTextureFilterOp
+      QSSGRenderCustomMaterial::TextureProperty::magFilterType'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderTextureFilterOp):
+        raise TypeException(
+            'magFilterType', value, QSSGRenderTextureFilterOp)
+      #  writes the data member QSSGRenderTextureFilterOp
+      #      QSSGRenderCustomMaterial::TextureProperty::magFilterType
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty13magFilte'
+          'rType',
+          value.value,
+      )
+
+    @mipFilterType.SET
+    def _setMipFilterType(self, value: QSSGRenderTextureFilterOp) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderTextureFilterOp
+      QSSGRenderCustomMaterial::TextureProperty::mipFilterType'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderTextureFilterOp):
+        raise TypeException(
+            'mipFilterType', value, QSSGRenderTextureFilterOp)
+      #  writes the data member QSSGRenderTextureFilterOp
+      #      QSSGRenderCustomMaterial::TextureProperty::mipFilterType
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty13mipFilte'
+          'rType',
+          value.value,
+      )
+
+    @horizontalClampType.SET
+    def _setHorizontalClampType(
+        self,
+        value: QSSGRenderTextureCoordOp,
+    ) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderTextureCoordOp
+      QSSGRenderCustomMaterial::TextureProperty::horizontalClampType'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderTextureCoordOp):
+        raise TypeException(
+            'horizontalClampType', value, QSSGRenderTextureCoordOp)
+      #  writes the data member QSSGRenderTextureCoordOp
+      #      QSSGRenderCustomMaterial::TextureProperty::horizontalClampType
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty19horizont'
+          'alClampType',
+          value.value,
+      )
+
+    @verticalClampType.SET
+    def _setVerticalClampType(self, value: QSSGRenderTextureCoordOp) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderTextureCoordOp
+      QSSGRenderCustomMaterial::TextureProperty::verticalClampType'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderTextureCoordOp):
+        raise TypeException(
+            'verticalClampType', value, QSSGRenderTextureCoordOp)
+      #  writes the data member QSSGRenderTextureCoordOp
+      #      QSSGRenderCustomMaterial::TextureProperty::verticalClampType
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty17vertical'
+          'ClampType',
+          value.value,
+      )
+
+    @zClampType.SET
+    def _setZClampType(self, value: QSSGRenderTextureCoordOp) -> None:
+      """
+      Writes Qt's data member 'QSSGRenderTextureCoordOp
+      QSSGRenderCustomMaterial::TextureProperty::zClampType'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderTextureCoordOp):
+        raise TypeException('zClampType', value, QSSGRenderTextureCoordOp)
+      #  writes the data member QSSGRenderTextureCoordOp
+      #      QSSGRenderCustomMaterial::TextureProperty::zClampType
+      self.uglySide.call(
+          'ritual_set_24QSSGRenderCustomMaterial15TextureProperty10zClampTy'
+          'pe',
           value.value,
       )
 
@@ -1134,6 +1307,8 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
   m_customShaderPresence = Field()
   m_iblProbe = Field()
   m_emissiveMap = Field()
+  m_cullMode = Field()
+  m_depthDrawMode = Field()
   m_renderFlags = Field()
   m_srcBlend = Field()
   m_dstBlend = Field()
@@ -1193,6 +1368,30 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
     )
     from . import QSSGRenderImage
     return QSSGRenderImage._cuteAt(address)
+
+  @m_cullMode.GET
+  def _getM_cullMode(self) -> QSSGCullFaceMode:
+    """
+    Reads Qt's data member 'QSSGCullFaceMode
+    QSSGRenderCustomMaterial::m_cullMode'.
+    """
+    #  reads the data member QSSGCullFaceMode
+    #      QSSGRenderCustomMaterial::m_cullMode
+    return QSSGCullFaceMode(self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial10m_cullMode',
+    ))
+
+  @m_depthDrawMode.GET
+  def _getM_depthDrawMode(self) -> QSSGDepthDrawMode:
+    """
+    Reads Qt's data member 'QSSGDepthDrawMode
+    QSSGRenderCustomMaterial::m_depthDrawMode'.
+    """
+    #  reads the data member QSSGDepthDrawMode
+    #      QSSGRenderCustomMaterial::m_depthDrawMode
+    return QSSGDepthDrawMode(self.uglySide.call(
+        'ritual_get_24QSSGRenderCustomMaterial15m_depthDrawMode',
+    ))
 
   @m_renderFlags.GET
   def _getM_renderFlags(self) -> RenderFlags:
@@ -1415,6 +1614,37 @@ class QSSGRenderCustomMaterial(QSSGRenderGraphObject):
     self.uglySide.call(
         'ritual_set_24QSSGRenderCustomMaterial13m_emissiveMap',
         self._addressOf(value),
+    )
+
+  @m_cullMode.SET
+  def _setM_cullMode(self, value: QSSGCullFaceMode) -> None:
+    """
+    Writes Qt's data member 'QSSGCullFaceMode
+    QSSGRenderCustomMaterial::m_cullMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGCullFaceMode):
+      raise TypeException('m_cullMode', value, QSSGCullFaceMode)
+    #  writes the data member QSSGCullFaceMode
+    #      QSSGRenderCustomMaterial::m_cullMode
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial10m_cullMode', value.value,
+    )
+
+  @m_depthDrawMode.SET
+  def _setM_depthDrawMode(self, value: QSSGDepthDrawMode) -> None:
+    """
+    Writes Qt's data member 'QSSGDepthDrawMode
+    QSSGRenderCustomMaterial::m_depthDrawMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGDepthDrawMode):
+      raise TypeException('m_depthDrawMode', value, QSSGDepthDrawMode)
+    #  writes the data member QSSGDepthDrawMode
+    #      QSSGRenderCustomMaterial::m_depthDrawMode
+    self.uglySide.call(
+        'ritual_set_24QSSGRenderCustomMaterial15m_depthDrawMode',
+        value.value,
     )
 
   @m_renderFlags.SET

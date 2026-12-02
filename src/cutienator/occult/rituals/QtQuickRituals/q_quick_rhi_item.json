@@ -95,6 +95,7 @@
       "nothing", "address"
     ],
     "ritual_take_QQuickRhiItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickRhiItem": ["address"],
     "ritual_own_ZNK13QQuickRhiItem17isTextureProviderEv": [
       "bool", "address"
     ],

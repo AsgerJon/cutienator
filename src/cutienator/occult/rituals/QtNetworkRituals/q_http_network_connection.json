@@ -96,6 +96,7 @@
     "ritual_take_QHttpNetworkConnection": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QHttpNetworkConnection": ["address"],
     "ritual_drop_QHttpNetworkConnection__std_shared_ptr_QSslContext": [
       "nothing", "address"
     ]

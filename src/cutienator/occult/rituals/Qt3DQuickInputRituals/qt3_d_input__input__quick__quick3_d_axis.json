@@ -29,6 +29,7 @@
     "ritual_take_Qt3DInput_Input_Quick_Quick3DAxis": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DInput_Input_Quick_Quick3DAxis": ["address"],
     "ritual_drop_Qt3DInput_Input_Quick_Quick3DAxis__QQmlListProperty_Qt3DInput_QAbstractAxisInput": [
       "nothing", "address"
     ]

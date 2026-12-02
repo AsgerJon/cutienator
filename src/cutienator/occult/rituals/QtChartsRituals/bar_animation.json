@@ -27,6 +27,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_take_BarAnimation": ["bool", "address", "chars", "address"],
+    "ritual_method_list_BarAnimation": ["address"],
     "ritual_own_ZNK12BarAnimation12interpolatedERK8QVariantS2_d": [
       "address", "address", "address", "address", "double"
     ],

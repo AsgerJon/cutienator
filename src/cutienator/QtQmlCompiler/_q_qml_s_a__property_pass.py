@@ -13,6 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from . import QQmlSA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -69,8 +70,8 @@ class PropertyPass(QQmlSA.GenericPass):
   #  QQmlSA::PropertyPass is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QQmlSA.PassManager',)
 
-  #  A C++ QQmlSA::PropertyPass Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQmlSA::PropertyPass Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlSA_PropertyPass'
 
@@ -416,3 +417,16 @@ class PropertyPass(QQmlSA.GenericPass):
         self._valueOf(element), propertyName, self._valueOf(value),
         self._valueOf(writeScope), self._valueOf(location),
     )
+
+
+#  Qt's 'QSet<QQmlSA::PropertyPass *>': the set of QQmlSA::PropertyPass,
+#  which 'QSet[PropertyPass]' gives. It is made here, so that there is one as
+#  soon as there can be a QQmlSA::PropertyPass.
+QSet.createKind(
+    PropertyPass, 'address',
+    make='ritual_qset_make_QQmlSA__PropertyPass_ptr',
+    add='ritual_qset_add_QQmlSA__PropertyPass_ptr',
+    size='ritual_qset_size_QQmlSA__PropertyPass_ptr',
+    at='ritual_qset_at_QQmlSA__PropertyPass_ptr',
+    drop='ritual_qset_drop_QQmlSA__PropertyPass_ptr',
+)

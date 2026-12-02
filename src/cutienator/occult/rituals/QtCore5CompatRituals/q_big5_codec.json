@@ -23,6 +23,7 @@
     "ritual_own_ZNK10QBig5Codec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE": [
       "address", "address", "address", "int", "address"
     ],
-    "ritual_ZN10QBig5CodecC1Ev": ["address"]
+    "ritual_ZN10QBig5CodecC1Ev": ["address"],
+    "ritual_own_ZNK10QBig5Codec7aliasesEv": ["address", "address"]
   }
 }

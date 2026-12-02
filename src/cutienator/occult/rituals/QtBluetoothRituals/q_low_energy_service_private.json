@@ -54,6 +54,7 @@
     "ritual_take_QLowEnergyServicePrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QLowEnergyServicePrivate": ["address"],
     "ritual_get_24QLowEnergyServicePrivate11startHandle": [
       "unsigned short", "address"
     ],

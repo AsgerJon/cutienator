@@ -66,6 +66,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_PointRenderer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_PointRenderer": ["address"],
     "ritual_get_13PointRenderer20m_pointPaintSnapshot": [
       "address", "address"
     ],

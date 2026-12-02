@@ -69,6 +69,119 @@ inline SelectSignalDialog::Method SelectSignalDialog::methodFromIndex(const QMod
     return Method();
 }
 }  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/selectsignaldialog.cpp, line 74, as local:selectsignaldialog.cpp:createTopLevelItem
+namespace qdesigner_internal {
+static QStandardItem *createTopLevelItem(const QString &text)
+{
+    QStandardItem *result = new QStandardItem(text);
+    result->setFlags(Qt::ItemIsEnabled);
+    return result;
+}
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/selectsignaldialog.cpp, line 81, as local:selectsignaldialog.cpp:signatureLessThan
+namespace qdesigner_internal {
+static bool signatureLessThan(const SelectSignalDialog::Method &m1, const SelectSignalDialog::Method &m2)
+{
+    return m1.signature.compare(m2.signature) < 0;
+}
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/selectsignaldialog.cpp, line 87, as local:selectsignaldialog.cpp:appendClass
+namespace qdesigner_internal {
+static void appendClass(const QString &className, Methods methods, QStandardItemModel *model)
+{
+    if (methods.isEmpty())
+        return;
+    std::sort(methods.begin(), methods.end(), signatureLessThan);
+    QStandardItem *topLevelItem = createTopLevelItem(className);
+    model->appendRow(topLevelItem);
+    for (const SelectSignalDialog::Method &m : std::as_const(methods)) {
+        QStandardItem *item = new QStandardItem(m.signature);
+        item->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
+        item->setData(QVariant::fromValue(m), MethodRole);
+        topLevelItem->appendRow(item);
+    }
+}
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/selectsignaldialog.cpp, line 102, as local:selectsignaldialog.cpp:declaredInClass
+namespace qdesigner_internal {
+static QString declaredInClass(const QDesignerMetaObjectInterface *metaObject, const QString &member)
+{
+    // Find class whose superclass does not contain the method.
+    const QDesignerMetaObjectInterface *meta = metaObject;
+
+    for (;;) {
+        const QDesignerMetaObjectInterface *tmpMeta = meta->superClass();
+        if (tmpMeta == nullptr)
+            break;
+        if (tmpMeta->indexOfMethod(member) == -1)
+            break;
+        meta = tmpMeta;
+    }
+    return meta->className();
+}
+}  // namespace qdesigner_internal
+
+//  from ../qttools/src/designer/src/lib/shared/selectsignaldialog.cpp, line 151, as _ZN18qdesigner_internal18SelectSignalDialog13populateModelEP28QDesignerFormEditorInterfaceP7QObject
+namespace qdesigner_internal {
+inline void SelectSignalDialog::populateModel(QDesignerFormEditorInterface *core, QObject *object)
+{
+    m_model->removeRows(0, m_model->rowCount());
+
+    // Populate methods list in reverse order, starting from derived class.
+    if (object->isWidgetType() && qobject_cast<WidgetDataBase *>(core->widgetDataBase())) {
+        const QDesignerWidgetDataBaseInterface *db = core->widgetDataBase();
+        const QString promotedClassName = promotedCustomClassName(core, static_cast<QWidget *>(object));
+        const int index = db->indexOfClassName(promotedClassName);
+        if (index >= 0) {
+            Methods methods;
+            WidgetDataBaseItem* item = static_cast<WidgetDataBaseItem*>(db->item(index));
+            const QStringList fakeSignals = item->fakeSignals();
+            for (const QString &fakeSignal : fakeSignals)
+                methods.append(SelectSignalDialog::Method(promotedClassName, fakeSignal));
+            appendClass(promotedClassName, methods, m_model);
+        }
+    }
+
+    // fake signals
+    if (qdesigner_internal::MetaDataBase *metaDataBase
+        = qobject_cast<qdesigner_internal::MetaDataBase *>(core->metaDataBase())) {
+        Methods methods;
+        qdesigner_internal::MetaDataBaseItem *item = metaDataBase->metaDataBaseItem(object);
+        Q_ASSERT(item);
+        const QStringList fakeSignals = item->fakeSignals();
+        for (const QString &fakeSignal : fakeSignals)
+            methods.append(SelectSignalDialog::Method(item->customClassName(), fakeSignal));
+        appendClass(item->customClassName(), methods, m_model);
+    }
+
+    // "real" signals
+    if (const QDesignerMetaObjectInterface *metaObject = core->introspection()->metaObject(object)) {
+        QString lastClassName;
+        Methods methods;
+        for (int i = metaObject->methodCount() - 1; i >= 0; --i) {
+            const QDesignerMetaMethodInterface *metaMethod = metaObject->method(i);
+            if (metaMethod->methodType() == QDesignerMetaMethodInterface::Signal) {
+                const QString signature = metaMethod->signature();
+                const QString className = declaredInClass(metaObject, signature);
+                if (lastClassName.isEmpty()) {
+                    lastClassName = className;
+                } else if (className != lastClassName) {
+                    appendClass(lastClassName, methods, m_model);
+                    lastClassName = className;
+                    methods.clear();
+                }
+                methods.append(SelectSignalDialog::Method(className, signature,
+                                                          metaMethod->parameterNames()));
+            }
+        }
+        appendClass(lastClassName, methods, m_model);
+    }
+}
+}  // namespace qdesigner_internal
 //  -----------------------------------------------------------------------
 
 //  A qdesigner_internal::SelectSignalDialog that Python can take functions over in. Every qdesigner_internal::SelectSignalDialog
@@ -1072,6 +1185,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : qdesigner_internal::SelectSignalDialog::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return qdesigner_internal::SelectSignalDialog::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *qdesigner_internal::SelectSignalDialog::metaObject()
@@ -1185,6 +1341,13 @@ bool ritual_take_qdesigner_internal_SelectSignalDialog(
     const char *key,
     void *call) {
   return static_cast<Cuteqdesigner_internal_SelectSignalDialog *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for qdesigner_internal::SelectSignalDialog, for
+//      the extra method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_qdesigner_internal_SelectSignalDialog() {
+  return &qdesigner_internal::SelectSignalDialog::staticMetaObject;
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):

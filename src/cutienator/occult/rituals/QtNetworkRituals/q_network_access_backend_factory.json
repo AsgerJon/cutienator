@@ -26,6 +26,8 @@
     ],
     "ritual_take_QNetworkAccessBackendFactory": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QNetworkAccessBackendFactory": ["address"],
+    "ritual_ZN28QNetworkAccessBackendFactoryC1Ev": ["address"]
   }
 }

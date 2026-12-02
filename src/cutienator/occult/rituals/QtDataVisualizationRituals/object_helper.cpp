@@ -66,6 +66,9 @@ inline AbstractObjectHelper::~AbstractObjectHelper()
         glDeleteBuffers(1, &m_elementbuffer);
     }
 }
+
+//  from ../qtdatavis3d/src/datavisualization/utils/objecthelper.cpp, line 22, as local:objecthelper.cpp:cacheTable
+static QHash<const Abstract3DRenderer *, QHash<QString, ObjectHelperRef *> *> cacheTable;
 //  -----------------------------------------------------------------------
 
 //  A ObjectHelper that Python can take functions over in. Every ObjectHelper

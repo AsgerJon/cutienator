@@ -35,6 +35,7 @@
     "ritual_take_QCoapQUdpConnection": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QCoapQUdpConnection": ["address"],
     "ritual_own_ZN19QCoapQUdpConnection9writeDataERK10QByteArrayRK7QStringt": [
       "nothing", "address", "address", "text", "unsigned short"
     ],

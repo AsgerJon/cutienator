@@ -29,6 +29,7 @@
     ],
     "ritual_ZN12QIOOperation6d_funcEv": ["address", "address"],
     "ritual_ZNK12QIOOperation6d_funcEv": ["address", "address"],
-    "ritual_take_QIOOperation": ["bool", "address", "chars", "address"]
+    "ritual_take_QIOOperation": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QIOOperation": ["address"]
   }
 }

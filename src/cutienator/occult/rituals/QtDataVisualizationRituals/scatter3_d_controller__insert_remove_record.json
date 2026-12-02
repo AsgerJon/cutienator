@@ -32,6 +32,19 @@
     ],
     "ritual_set_19Scatter3DController18InsertRemoveRecord8m_series": [
       "nothing", "address", "address"
+    ],
+    "ritual_list_make_Scatter3DController__InsertRemoveRecord": ["address"],
+    "ritual_list_add_Scatter3DController__InsertRemoveRecord": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Scatter3DController__InsertRemoveRecord": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Scatter3DController__InsertRemoveRecord": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Scatter3DController__InsertRemoveRecord": [
+      "nothing", "address"
     ]
   }
 }

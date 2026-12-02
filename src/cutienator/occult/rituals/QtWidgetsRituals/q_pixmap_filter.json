@@ -30,6 +30,7 @@
       "address", "int", "address"
     ],
     "ritual_take_QPixmapFilter": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPixmapFilter": ["address"],
     "ritual_own_ZNK13QPixmapFilter15boundingRectForERK6QRectF": [
       "address", "address", "address"
     ]

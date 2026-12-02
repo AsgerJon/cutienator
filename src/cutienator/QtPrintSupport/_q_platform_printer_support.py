@@ -133,7 +133,7 @@ class QPlatformPrinterSupport(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformPrinterSupport'
 
-  #  A C++ QPlatformPrinterSupport Python makes is of a C++ class of ours, in
+  #  A C++ QPlatformPrinterSupport Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlatformPrinterSupport'
@@ -146,10 +146,6 @@ class QPlatformPrinterSupport(CuteMixin, metaclass=MetaCute):
       'createPrintDevice': (
           'QPrintDevice QPlatformPrinterSupport::createPrintDevice(const '
           'QString &)',
-      ),
-      'availablePrintDeviceIds': (
-          'QStringList QPlatformPrinterSupport::availablePrintDeviceIds() '
-          'const',
       ),
   }
 
@@ -175,6 +171,11 @@ class QPlatformPrinterSupport(CuteMixin, metaclass=MetaCute):
                ('address', 'address', 'QtPrintSupport:QPrintEngine'),
                ('int', 'enum', 'QtPrintSupport:QPrinter.PrinterMode'),
            )),
+      ),
+      'availablePrintDeviceIds': (
+          ('_ZNK23QPlatformPrinterSupport23availablePrintDeviceIdsEv',
+           ('address', 'list', 'QList|text'),
+           ()),
       ),
       'defaultPrintDeviceId': (
           ('_ZNK23QPlatformPrinterSupport20defaultPrintDeviceIdEv',
@@ -215,9 +216,12 @@ class QPlatformPrinterSupport(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QPlatformPrinterSupport::availablePrintDeviceIds() const
-    address = self.uglySide.call(
-        'ritual_ZNK23QPlatformPrinterSupport23availablePrintDeviceIdsEv',
-    )
+    ritual = 'ritual_ZNK23QPlatformPrinterSupport23availablePrintDeviceIdsEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK23QPlatformPrinterSupport23availablePrintDeviceIds'
+          'Ev')
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   def defaultPrintDeviceId(self) -> str:

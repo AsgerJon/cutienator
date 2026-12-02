@@ -22,6 +22,7 @@
     "ritual_ZN10Qt3DRender17QTextureRectangleD1Ev": ["nothing", "address"],
     "ritual_take_Qt3DRender_QTextureRectangle": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DRender_QTextureRectangle": ["address"]
   }
 }

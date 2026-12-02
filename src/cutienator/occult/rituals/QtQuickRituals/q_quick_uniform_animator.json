@@ -32,6 +32,7 @@
     "ritual_take_QQuickUniformAnimator": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickUniformAnimator": ["address"],
     "ritual_own_ZNK21QQuickUniformAnimator9createJobEv": [
       "address", "address"
     ],

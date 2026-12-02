@@ -44,6 +44,7 @@
     "ritual_take_QtVirtualKeyboard_AppInputPanel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtVirtualKeyboard_AppInputPanel": ["address"],
     "ritual_own_ZN17QtVirtualKeyboard13AppInputPanel4showEv": [
       "nothing", "address"
     ],

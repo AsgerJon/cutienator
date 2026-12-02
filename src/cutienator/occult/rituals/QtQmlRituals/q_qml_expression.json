@@ -53,6 +53,7 @@
     ],
     "ritual_ZN14QQmlExpression6d_funcEv": ["address", "address"],
     "ritual_ZNK14QQmlExpression6d_funcEv": ["address", "address"],
-    "ritual_take_QQmlExpression": ["bool", "address", "chars", "address"]
+    "ritual_take_QQmlExpression": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlExpression": ["address"]
   }
 }

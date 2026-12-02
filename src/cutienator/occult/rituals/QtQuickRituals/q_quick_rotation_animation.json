@@ -38,6 +38,7 @@
     ],
     "ritual_take_QQuickRotationAnimation": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickRotationAnimation": ["address"]
   }
 }

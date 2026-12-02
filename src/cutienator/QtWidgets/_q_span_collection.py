@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -43,8 +44,8 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSpanCollection that has a ritual and that Python
-  can call so far, 8 names in all: 'addSpan', 'updateSpan', 'spanAt',
-  'clear', 'updateInsertedRows', 'updateInsertedColumns',
+  can call so far, 9 names in all: 'addSpan', 'updateSpan', 'spanAt',
+  'clear', 'spansInRect', 'updateInsertedRows', 'updateInsertedColumns',
   'updateRemovedRows', 'updateRemovedColumns'. It can be made from Python, in
   2 ways; see '__init__'.
 
@@ -53,8 +54,6 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QSpanCollection::~QSpanCollection()': the destructor: Python
     removes its C++ QSpanCollection by it, and has no other use for it.
-  - Qt's 'QSet<Span *> QSpanCollection::spansInRect(int x, int y, int w, int
-    h) const': gives a type Python has no way to take yet.
   - Qt's 'bool QSpanCollection::cleanSpanSubIndex(SubIndex &subindex, int
     end, bool update)': names 'QSpanCollection::SubIndex', which has no cute
     class yet.
@@ -72,8 +71,8 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
   - A function giving a QSpanCollection back gives a copy the ritual made for
     Python, in a new cute QSpanCollection.
   - Each name of Qt's QSpanCollection that has no cute function yet,
-    'cleanSpanSubIndex', 'spansInRect', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'cleanSpanSubIndex', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The classes Qt writes inside QSpanCollection, each a class in here as in
@@ -428,6 +427,18 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QSet<QSpanCollection::Span *>': the set of QSpanCollection::Span,
+  #  which 'QSet[Span]' gives. It is made here, so that there is one as soon
+  #  as there can be a QSpanCollection::Span.
+  QSet.createKind(
+      Span, 'address',
+      make='ritual_qset_make_QSpanCollection__Span_ptr',
+      add='ritual_qset_add_QSpanCollection__Span_ptr',
+      size='ritual_qset_size_QSpanCollection__Span_ptr',
+      at='ritual_qset_at_QSpanCollection__Span_ptr',
+      drop='ritual_qset_drop_QSpanCollection__Span_ptr',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -485,6 +496,42 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK15QSpanCollection6spanAtEii', x, y,
     )
     return QSpanCollection.Span._cuteAt(address)
+
+  @overload(int, int, int, int)
+  def spansInRect(self, x: int, y: int, w: int, h: int) -> QSet[Span]:
+    """
+    Calls Qt's 'QSet<Span *> QSpanCollection::spansInRect(int x, int y, int
+    w, int h) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qspancollection.html#spansInRect
+
+    Parameters
+    ----------
+
+    x : int
+      Passed on as it is.
+
+    y : int
+      Passed on as it is.
+
+    w : int
+      Passed on as it is.
+
+    h : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QSet[Span]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<Span *> QSpanCollection::spansInRect(int x, int y, int w, int h)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK15QSpanCollection11spansInRectEiiii', x, y, w, h,
+    )
+    return QSet[QSpanCollection.Span]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -727,14 +774,3 @@ class QSpanCollection(CuteMixin, metaclass=MetaCute):
         "'bool QSpanCollection::cleanSpanSubIndex(SubIndex &subindex, int "
         "end, bool update)': names 'QSpanCollection::SubIndex', which has "
         "no cute class yet.")
-
-  @staticmethod
-  def spansInRect(*__, **_) -> Never:
-    """
-    Qt's 'QSet<Span *> QSpanCollection::spansInRect(int x, int y, int w, int
-    h) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSpanCollection.spansInRect' has no cute function yet. Qt's "
-        "'QSet<Span *> QSpanCollection::spansInRect(int x, int y, int w, "
-        "int h) const': gives a type Python has no way to take yet.")

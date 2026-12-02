@@ -53,6 +53,7 @@
     "ritual_take_QQuick3DTextureProviderExtension": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DTextureProviderExtension": ["address"],
     "ritual_own_ZN32QQuick3DTextureProviderExtension5eventEP6QEvent": [
       "bool", "address", "address"
     ],

@@ -33,6 +33,7 @@
     "ritual_take_QAmbientTemperatureReading": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAmbientTemperatureReading": ["address"],
     "ritual_own_ZN26QAmbientTemperatureReading14copyValuesFromEP14QSensorReading": [
       "nothing", "address", "address"
     ]

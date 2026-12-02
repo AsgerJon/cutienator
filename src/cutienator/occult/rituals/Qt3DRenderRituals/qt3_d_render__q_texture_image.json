@@ -51,6 +51,7 @@
     "ritual_take_Qt3DRender_QTextureImage": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_QTextureImage": ["address"],
     "ritual_drop_Qt3DRender_QTextureImage__Qt3DRender_QTextureImageDataGeneratorPtr": [
       "nothing", "address"
     ]

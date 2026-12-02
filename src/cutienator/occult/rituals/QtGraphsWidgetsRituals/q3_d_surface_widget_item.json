@@ -91,6 +91,7 @@
     "ritual_take_Q3DSurfaceWidgetItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Q3DSurfaceWidgetItem": ["address"],
     "ritual_own_ZN20Q3DSurfaceWidgetItem5eventEP6QEvent": [
       "bool", "address", "address"
     ]

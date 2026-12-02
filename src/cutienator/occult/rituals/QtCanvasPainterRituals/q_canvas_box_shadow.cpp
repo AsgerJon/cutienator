@@ -55,6 +55,126 @@ inline bool QCanvasBoxShadowPrivate::equals(const QCanvasBrushPrivate &other) co
 
     return true;
 }
+
+//  from ../qtcanvaspainter/src/canvaspainter/qcanvasboxshadow.cpp, line 489, as _ZNK23QCanvasBoxShadowPrivate11createPaintEP14QCanvasPainter
+inline QCPaint QCanvasBoxShadowPrivate::createPaint(QCanvasPainter *painter) const
+{
+    Q_UNUSED(painter);
+    auto *d = this;
+    if (d->changed) {
+        // TODO: Support non-antialiased shadows?
+        const qreal aa = 1.0;
+
+        // Adjust blur to grow equally towards in & out.
+        const qreal blurIn = QCPAINTER_BOX_SHADOW_MULTIPLIER * d->blur + 0.5 * aa;
+        const qreal blurOut = 2 * QCPAINTER_BOX_SHADOW_MULTIPLIER * d->blur + aa;
+
+        qreal extendX = d->spread - blurIn;
+        qreal extendY = d->spread - blurIn;
+
+        // Limit max extends when width & height are < 0.
+        // This reduces rendering issues of thin rects with big blur
+        // values being to sharp at center (smoothstep is clipped),
+        // but causes some extra blurriness to those.
+        if (extendX <  -0.5 * d->width) {
+            const qreal diff = extendX + 0.5 * d->width;
+            extendX -= 0.25 * diff;
+        }
+        if (extendY <  -0.5 * d->height) {
+            const qreal diff = extendY + 0.5 * d->height;
+            extendY -= 0.25 * diff;
+        }
+
+        const qreal x = d->x - extendX;
+        const qreal y = d->y - extendY;
+        const qreal width = d->width + 2 * extendX;
+        const qreal height = d->height + 2 * extendY;
+
+        QColor color = d->clampedColor();
+
+        // Use adjusted width & height extended with blur & spread.
+        // QVector4D is float-based, so the corner radii are truncated here.
+        const float commonRadius = float(d->clampedRadius(d->radius, width, height));
+        QVector4D radius { commonRadius, commonRadius, commonRadius, commonRadius };
+
+        if (d->topLeftRadius >= 0)
+            radius.setX(float(d->clampedRadius(d->topLeftRadius, width, height)));
+        if (d->topRightRadius >= 0)
+            radius.setY(float(d->clampedRadius(d->topRightRadius, width, height)));
+        if (d->bottomLeftRadius >= 0)
+            radius.setZ(float(d->clampedRadius(d->bottomLeftRadius, width, height)));
+        if (d->bottomRightRadius >= 0)
+            radius.setW(float(d->clampedRadius(d->bottomRightRadius, width, height)));
+
+        createBoxShadow(x, y, width, height, radius, blurOut, color);
+
+        const_cast<QCanvasBoxShadowPrivate *>(d)->changed = false;
+    }
+
+    return d->paint;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/qcanvasboxshadow.cpp, line 593, as _ZNK23QCanvasBoxShadowPrivate12clampedColorEv
+inline QColor QCanvasBoxShadowPrivate::clampedColor() const
+{
+    QColor c = color;
+    const qreal minSize = qMin(width + 2 * spread, height + 2 * spread);
+    const qreal blurTreshold = minSize * 0.5 * QCPAINTER_BOX_SHADOW_MULTIPLIER;
+    if (blur > blurTreshold) {
+        const qreal fade = blurTreshold / blur;
+        c.setAlphaF(color.alphaF() * fade);
+    }
+    return c;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/qcanvasboxshadow.cpp, line 575, as _ZNK23QCanvasBoxShadowPrivate13clampedRadiusEddd
+inline qreal QCanvasBoxShadowPrivate::clampedRadius(qreal rad, qreal width, qreal height) const
+{
+    const qreal maxRadius = qMin(width, height) * 0.5;
+    qreal spreadRadius = rad + spread;
+    if (radius < spread && !qFuzzyIsNull(spread)) {
+        // CSS box-shadow has a specific math to calculate radius with spread
+        // https://www.w3.org/TR/css-backgrounds-3/#shadow-shape
+        // "the spread distance is first multiplied by the proportion 1 + (r-1)^3,
+        // where r is the ratio of the border radius to the spread distance".
+        const qreal r = (rad / spread) - 1;
+        spreadRadius = rad + spread * (1 + r * r * r);
+    }
+    spreadRadius = qMax(0.0, spreadRadius);
+    return qMin(spreadRadius, maxRadius);
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/qcanvasboxshadow.cpp, line 546, as _ZNK23QCanvasBoxShadowPrivate15createBoxShadowEddddRK9QVector4Dd6QColor
+inline void QCanvasBoxShadowPrivate::createBoxShadow(qreal x, qreal y, qreal width, qreal height,
+                                  const QVector4D &radius,
+                                  qreal blur, QColor color) const
+{
+    // QCPaint is the engine-side representation, so the values are
+    // truncated to float here.
+    QCPaint &p = const_cast<QCanvasBoxShadowPrivate *>(this)->paint;
+    p.brushType = BrushBoxShadow;
+
+    p.transform = QTransform::fromTranslate(x + (width * 0.5), y + (height * 0.5));
+
+    p.extent[0] = float(width * 0.5);
+    p.extent[1] = float(height * 0.5);
+
+    // Unused, individual corner radius in outerColor
+    //p.radius = radius;
+
+    p.feather = float(blur);
+
+    p.innerColor = { color.redF(), color.greenF(), color.blueF(), color.alphaF() };
+    p.outerColor = { radius.x(), radius.y(), radius.z(), radius.w() };
+    p.imageId = 0;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/qcanvasboxshadow.cpp, line 57, as _ZN16QCanvasBoxShadow6detachEv
+inline void QCanvasBoxShadow::detach()
+{
+    if (d)
+        d.detach();
+}
 //  -----------------------------------------------------------------------
 
 //  QCanvasBoxShadow::QCanvasBoxShadow()

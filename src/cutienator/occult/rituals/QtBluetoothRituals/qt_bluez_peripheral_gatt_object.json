@@ -24,6 +24,7 @@
     "ritual_take_QtBluezPeripheralGattObject": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtBluezPeripheralGattObject": ["address"],
     "ritual_drop_QtBluezPeripheralGattObject__InterfaceList": [
       "nothing", "address"
     ],

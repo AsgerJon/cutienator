@@ -20,10 +20,11 @@ from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QObject
 from . import QDesignerFormWindowManagerInterface, qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -47,10 +48,10 @@ class QDesignerFormWindowManager(QDesignerFormWindowManagerInterface):
 
   Every function of Qt's qdesigner_internal::QDesignerFormWindowManager that
   has a ritual and that Python can call so far, 4 names in all: 'metaObject',
-  'tr', 'previewManager', 'showPluginDialog'. None can be made from Python:
-  one comes out of a function of another class that gives one back. The data
-  members of Qt's qdesigner_internal::QDesignerFormWindowManager that Python
-  can read are attributes, 1 in all: 'm_unused'; see the section 'NAMESPACE'.
+  'tr', 'previewManager', 'showPluginDialog'. It can be made from Python, in
+  1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::QDesignerFormWindowManager that Python can read are
+  attributes, 1 in all: 'm_unused'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,9 +72,7 @@ class QDesignerFormWindowManager(QDesignerFormWindowManagerInterface):
   What has no ritual
   ------------------
 
-  3 of the 10 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 10 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -91,9 +90,6 @@ class QDesignerFormWindowManager(QDesignerFormWindowManagerInterface):
     qdesigner_internal::QDesignerFormWindowManager. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's qdesigner_internal::QDesignerFormWindowManager that has
-    no cute function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,8 +152,8 @@ class QDesignerFormWindowManager(QDesignerFormWindowManagerInterface):
   __qt_class__ = 'qdesigner_internal::QDesignerFormWindowManager'
 
   #  A C++ qdesigner_internal::QDesignerFormWindowManager Python makes is of
-  #  a C++ class of ours, in which Python can take functions over. This
-  #  ritual hands one over; see 'CuteMixin._takeOver'.
+  #  a Cute++ class, in which Python can take functions over. This ritual
+  #  hands one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_qdesigner_internal_QDesignerFormWindowManager'
 
   #  The functions Qt calls itself that
@@ -268,21 +264,33 @@ class QDesignerFormWindowManager(QDesignerFormWindowManagerInterface):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'qdesigner_internal::QDesignerFormWindowManager::
-    QDesignerFormWindowManager(QObject *parent)': the class is abstract, so
-    C++ cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's
+    'qdesigner_internal::QDesignerFormWindowManager::
+    QDesignerFormWindowManager(QObject *parent)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-qdesignerformwindowmanager.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'qdesigner_internal.QDesignerFormWindowManager.__init__' has no "
-        "cute function yet. Qt's "
-        "'qdesigner_internal::QDesignerFormWindowManager::QDesignerFormWindo"
-        "wManager(QObject *parent)': the class is abstract, so C++ cannot "
-        "make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+    #  qdesigner_internal::QDesignerFormWindowManager::
+    #      QDesignerFormWindowManager(QObject *parent)
+    self._noteCreation(QDesignerFormWindowManager, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal26QDesignerFormWindowManagerC1EP7QObj'
+        'ect',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

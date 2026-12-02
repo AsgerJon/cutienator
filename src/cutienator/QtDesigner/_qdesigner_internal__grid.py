@@ -24,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPoint, QVariant
   from ..QtGui import QPaintEvent, QPainter
@@ -57,20 +57,19 @@ class Grid(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's qdesigner_internal::Grid that has a ritual and that
-  Python can call so far, 19 names in all: 'fromVariantMap', 'toVariantMap',
-  'visible', 'setVisible', 'snapX', 'setSnapX', 'snapY', 'setSnapY',
-  'deltaX', 'setDeltaX', 'deltaY', 'setDeltaY', 'paint', 'snapPoint',
-  'widgetHandleAdjustX', 'widgetHandleAdjustY', '__eq__', '__ne__',
-  'snapValue'. It can be made from Python, in 2 ways; see '__init__'. The
-  data members of Qt's qdesigner_internal::Grid that Python can read are
-  attributes, 5 in all: 'm_visible', 'm_snapX', 'm_snapY', 'm_deltaX',
-  'm_deltaY'; see the section 'NAMESPACE'.
+  Python can call so far, 20 names in all: 'fromVariantMap',
+  'addToVariantMap', 'toVariantMap', 'visible', 'setVisible', 'snapX',
+  'setSnapX', 'snapY', 'setSnapY', 'deltaX', 'setDeltaX', 'deltaY',
+  'setDeltaY', 'paint', 'snapPoint', 'widgetHandleAdjustX',
+  'widgetHandleAdjustY', '__eq__', '__ne__', 'snapValue'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  qdesigner_internal::Grid that Python can read are attributes, 5 in all:
+  'm_visible', 'm_snapX', 'm_snapY', 'm_deltaX', 'm_deltaY'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void qdesigner_internal::Grid::addToVariantMap(QVariantMap &vm,
-    bool forceKeys) const': names 'QVariantMap', which has no cute class yet.
   - Qt's 'qdesigner_internal::Grid::~Grid()': the destructor: Python removes
     its C++ qdesigner_internal::Grid by it, and has no other use for it.
 
@@ -86,9 +85,6 @@ class Grid(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a qdesigner_internal::Grid back gives a copy the ritual
     made for Python, in a new cute qdesigner_internal::Grid.
-  - Each name of Qt's qdesigner_internal::Grid that has no cute function yet,
-    'addToVariantMap', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -662,6 +658,45 @@ class Grid(CuteMixin, metaclass=MetaCute):
         self._valueOf(vm),
     )
 
+  @overload(QMap[str, QVariant])
+  @overload(QMap[str, QVariant], bool)
+  def addToVariantMap(
+      self,
+      vm: QMap[str, QVariant],
+      forceKeys: bool = False,
+  ) -> QMap[str, QVariant]:
+    """
+    Calls Qt's 'void qdesigner_internal::Grid::addToVariantMap(QVariantMap
+    &vm, bool forceKeys) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-grid.html#addToVariantMap
+
+    Parameters
+    ----------
+
+    vm : QMap[str, QVariant]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    forceKeys : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    Returns
+    -------
+
+    QMap[str, QVariant]
+      What Qt left in 'vm', in that order.
+    """
+    #  void qdesigner_internal::Grid::addToVariantMap(QVariantMap &vm, bool
+    #      forceKeys) const
+    self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal4Grid15addToVariantMapER4QMapI7QStri'
+        'ng8QVariantEb',
+        self._valueOf(vm), forceKeys,
+    )
+    return vm
+
   @overload(QWidget, QPaintEvent)
   @overload(QWidget, NoneType)
   @overload(NoneType, QPaintEvent)
@@ -733,16 +768,3 @@ class Grid(CuteMixin, metaclass=MetaCute):
         'PaintEvent',
         self._addressOf(p), self._addressOf(widget), self._addressOf(e),
     )
-
-  @staticmethod
-  def addToVariantMap(*__, **_) -> Never:
-    """
-    Qt's 'void qdesigner_internal::Grid::addToVariantMap(QVariantMap &vm,
-    bool forceKeys) const': names 'QVariantMap', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.Grid.addToVariantMap' has no cute function "
-        "yet. Qt's 'void "
-        "qdesigner_internal::Grid::addToVariantMap(QVariantMap &vm, bool "
-        "forceKeys) const': names 'QVariantMap', which has no cute class "
-        "yet.")

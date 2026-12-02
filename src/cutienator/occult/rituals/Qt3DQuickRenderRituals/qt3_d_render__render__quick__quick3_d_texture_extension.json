@@ -29,6 +29,7 @@
     "ritual_take_Qt3DRender_Render_Quick_Quick3DTextureExtension": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_Render_Quick_Quick3DTextureExtension": ["address"],
     "ritual_drop_Qt3DRender_Render_Quick_Quick3DTextureExtension__QQmlListProperty_Qt3DRender_QAbstractTextureImage": [
       "nothing", "address"
     ]

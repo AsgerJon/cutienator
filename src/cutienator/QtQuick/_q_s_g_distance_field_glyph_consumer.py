@@ -15,15 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from ..QtCore import QList
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class QSGDistanceFieldGlyphConsumer(CuteMixin, metaclass=MetaCute):
@@ -35,24 +33,16 @@ class QSGDistanceFieldGlyphConsumer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGDistanceFieldGlyphConsumer that has a ritual and
-  that Python can call so far, 1 name in all: 'invalidateGlyphs'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back. The data members of Qt's QSGDistanceFieldGlyphConsumer that
-  Python can read are attributes, 1 in all: 'node'; see the section
-  'NAMESPACE'.
+  that Python can call so far, 1 name in all: 'invalidateGlyphs'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGDistanceFieldGlyphConsumer that Python can read are attributes, 1 in
+  all: 'node'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGDistanceFieldGlyphConsumer::~QSGDistanceFieldGlyphConsumer()':
     the destructor: Python never removes a C++ QSGDistanceFieldGlyphConsumer.
-
-  What has no ritual
-  ------------------
-
-  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -65,9 +55,6 @@ class QSGDistanceFieldGlyphConsumer(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSGDistanceFieldGlyphConsumer.
-  - Each name of Qt's QSGDistanceFieldGlyphConsumer that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -82,15 +69,23 @@ class QSGDistanceFieldGlyphConsumer(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGDistanceFieldGlyphConsumer'
 
+  #  A C++ QSGDistanceFieldGlyphConsumer Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QSGDistanceFieldGlyphConsumer'
+
   #  The functions Qt calls itself that QSGDistanceFieldGlyphConsumer is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  first to declare. A class of a program built on it can write one anew,
+  #  and Qt then calls that. For each name: the key C++ knows the function
+  #  by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'invalidateGlyphs': (
-          'void QSGDistanceFieldGlyphConsumer::invalidateGlyphs(const '
-          'QList<quint32> &)',
+          ('_ZN29QSGDistanceFieldGlyphConsumer16invalidateGlyphsERK5QListIj'
+           'E',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|number:quint32'),
+           )),
       ),
   }
 
@@ -164,19 +159,20 @@ class QSGDistanceFieldGlyphConsumer(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QSGDistanceFieldGlyphConsumer::QSGDistanceFieldGlyphConsumer()':
-    the class is abstract, so C++ cannot make one, and the C++ class of ours
-    does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QSGDistanceFieldGlyphConsumer::QSGDistanceFieldGlyphConsumer()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdistancefieldglyphconsumer.html
     """
-    raise NotImplementedError(
-        "'QSGDistanceFieldGlyphConsumer.__init__' has no cute function yet. "
-        "Qt's "
-        "'QSGDistanceFieldGlyphConsumer::QSGDistanceFieldGlyphConsumer()': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+    #  QSGDistanceFieldGlyphConsumer::QSGDistanceFieldGlyphConsumer()
+    self._noteCreation(QSGDistanceFieldGlyphConsumer, lambda: Rituals.call(
+        'ritual_ZN29QSGDistanceFieldGlyphConsumerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,10 +195,14 @@ class QSGDistanceFieldGlyphConsumer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QList['quint32'])
+  @abstract
   def invalidateGlyphs(self, glyphs: QList['quint32']) -> None:
     """
-    Calls Qt's 'void QSGDistanceFieldGlyphConsumer::invalidateGlyphs(const
-    QList<quint32> &glyphs)'.
+    Qt's 'void QSGDistanceFieldGlyphConsumer::invalidateGlyphs(const
+    QList<quint32> &glyphs)', an abstract method: a class built on
+    QSGDistanceFieldGlyphConsumer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgdistancefieldglyphconsumer.html
@@ -215,11 +215,3 @@ class QSGDistanceFieldGlyphConsumer(CuteMixin, metaclass=MetaCute):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QSGDistanceFieldGlyphConsumer::invalidateGlyphs(const
-    #      QList<quint32> &glyphs)
-    self._callAs(
-        'QSGDistanceFieldGlyphConsumer',
-        'ritual_ZN29QSGDistanceFieldGlyphConsumer16invalidateGlyphsERK5QLis'
-        'tIjE',
-        self._valueOf(glyphs),
-    )

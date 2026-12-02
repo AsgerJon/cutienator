@@ -557,6 +557,102 @@ inline void QSGSoftwareInternalRectangleNode::generateCornerPixmap()
         cornerPainter.end();
     }
 }
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwareinternalrectanglenode.cpp, line 92, as _ZN32QSGSoftwareInternalRectangleNode16setGradientStopsERK5QListISt4pairId6QColorEE
+inline void QSGSoftwareInternalRectangleNode::setGradientStops(const QGradientStops &stops)
+{
+    //normalize stops
+    bool needsNormalization = false;
+    for (const QGradientStop &stop : std::as_const(stops)) {
+        if (stop.first < 0.0 || stop.first > 1.0) {
+            needsNormalization = true;
+            break;
+        }
+    }
+
+    if (needsNormalization) {
+        QGradientStops normalizedStops;
+        if (stops.size() == 1) {
+            //If there is only one stop, then the position does not matter
+            //It is just treated as a color
+            QGradientStop stop = stops.at(0);
+            stop.first = 0.0;
+            normalizedStops.append(stop);
+        } else {
+            //Clip stops to only the first below 0.0 and above 1.0
+            int below = -1;
+            int above = -1;
+            QList<int> between;
+            for (int i = 0; i < stops.size(); ++i) {
+                if (stops.at(i).first < 0.0) {
+                    below = i;
+                } else if (stops.at(i).first > 1.0) {
+                    above = i;
+                    break;
+                } else {
+                    between.append(i);
+                }
+            }
+
+            //Interpoloate new color values for above and below
+            if (below != -1 ) {
+                //If there are more than one stops left, interpolate
+                if (below + 1 < stops.size()) {
+                    normalizedStops.append(interpolateStop(stops.at(below), stops.at(below + 1), 0.0));
+                } else {
+                    QGradientStop singleStop;
+                    singleStop.first = 0.0;
+                    singleStop.second = stops.at(below).second;
+                    normalizedStops.append(singleStop);
+                }
+            }
+
+            for (int i = 0; i < between.size(); ++i)
+                normalizedStops.append(stops.at(between.at(i)));
+
+            if (above != -1) {
+                //If there stops before above, interpolate
+                if (above >= 1) {
+                    normalizedStops.append(interpolateStop(stops.at(above), stops.at(above - 1), 1.0));
+                } else {
+                    QGradientStop singleStop;
+                    singleStop.first = 1.0;
+                    singleStop.second = stops.at(above).second;
+                    normalizedStops.append(singleStop);
+                }
+            }
+        }
+
+        m_stops = normalizedStops;
+
+    } else {
+        m_stops = stops;
+    }
+    m_cornerPixmapIsDirty = true;
+    markDirty(DirtyMaterial);
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwareinternalrectanglenode.cpp, line 12, as _ZN32QSGSoftwareInternalRectangleNodeC1Ev
+inline QSGSoftwareInternalRectangleNode::QSGSoftwareInternalRectangleNode()
+    : m_penWidth(0)
+    , m_radius(0)
+    , m_topLeftRadius(0)
+    , m_topRightRadius(0)
+    , m_bottomLeftRadius(0)
+    , m_bottomRightRadius(0)
+    , m_devicePixelRatio(1)
+    , m_vertical(true)
+    , m_cornerPixmapIsDirty(true)
+    , m_isTopLeftRadiusSet(false)
+    , m_isTopRightRadiusSet(false)
+    , m_isBottomLeftRadiusSet(false)
+    , m_isBottomRightRadiusSet(false)
+{
+    m_pen.setJoinStyle(Qt::MiterJoin);
+    m_pen.setMiterLimit(0);
+    setMaterial((QSGMaterial*)1);
+    setGeometry((QSGGeometry*)1);
+}
 //  -----------------------------------------------------------------------
 
 //  void QSGSoftwareInternalRectangleNode::setRect(const QRectF &rect)

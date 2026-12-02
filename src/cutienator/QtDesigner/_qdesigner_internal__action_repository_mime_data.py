@@ -303,9 +303,13 @@ class ActionRepositoryMimeData(QMimeData):
     """
     #  QStringList qdesigner_internal::ActionRepositoryMimeData::formats()
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal24ActionRepositoryMimeData7formatsEv',
-    )
+    ritual = (
+        'ritual_ZNK18qdesigner_internal24ActionRepositoryMimeData7formatsEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18qdesigner_internal24ActionRepositoryMimeData7for'
+          'matsEv')
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

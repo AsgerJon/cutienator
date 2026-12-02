@@ -18,6 +18,7 @@
     ],
     "ritual_take_QMdi_ControlContainer": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QMdi_ControlContainer": ["address"]
   }
 }

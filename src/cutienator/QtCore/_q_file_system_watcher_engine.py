@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from . import QObject, QStringList
 
@@ -55,9 +55,8 @@ class QFileSystemWatcherEngine(QObject):
   What has no ritual
   ------------------
 
-  4 of the 11 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open; 1 leans on 'QFileSystemWatcherEngine.
+  4 of the 11 functions Qt declares: 2 not a gap; 2 leans on
+  'QFileSystemWatcherEngine.
 
   What to expect
   --------------
@@ -93,8 +92,8 @@ class QFileSystemWatcherEngine(QObject):
   #  makes each a 'Signal'.
   __qt_signals__ = ('fileChanged', 'directoryChanged')
 
-  #  A C++ QFileSystemWatcherEngine Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QFileSystemWatcherEngine Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QFileSystemWatcherEngine'
 
@@ -167,14 +166,18 @@ class QFileSystemWatcherEngine(QObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QFileSystemWatcherEngine::QFileSystemWatcherEngine(QObject
-    *parent)': the class is abstract, so C++ cannot make one, and the C++
-    class of ours does not fill in every function it leaves open.
+    *parent)': leans on
+    'QFileSystemWatcherEngine::qt_metacall(QMetaObject::Call, int, void**)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QFileSystemWatcherEngine.__init__' has no cute function yet. Qt's "
         "'QFileSystemWatcherEngine::QFileSystemWatcherEngine(QObject "
-        "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+        "*parent)': leans on "
+        "'QFileSystemWatcherEngine::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,6 +203,7 @@ class QFileSystemWatcherEngine(QObject):
   @overload(QStringList, int, NoneType)
   @overload(QStringList, NoneType, int)
   @overload(QStringList, NoneType, NoneType)
+  @abstract
   def addPaths(
       self,
       paths: QStringList,
@@ -207,8 +211,11 @@ class QFileSystemWatcherEngine(QObject):
       directories: Optional[int],
   ) -> QStringList:
     """
-    Calls Qt's 'QStringList QFileSystemWatcherEngine::addPaths(const
-    QStringList &paths, QStringList *files, QStringList *directories)'.
+    Qt's 'QStringList QFileSystemWatcherEngine::addPaths(const QStringList
+    &paths, QStringList *files, QStringList *directories)', an abstract
+    method: a class built on QFileSystemWatcherEngine writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qfilesystemwatcherengine.html#addPaths
@@ -235,19 +242,12 @@ class QFileSystemWatcherEngine(QObject):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QFileSystemWatcherEngine::addPaths(const QStringList
-    #      &paths, QStringList *files, QStringList *directories)
-    address = self.uglySide.call(
-        'ritual_ZN24QFileSystemWatcherEngine8addPathsERK5QListI7QStringEPS2'
-        '_S5_',
-        self._valueOf(paths), files, directories,
-    )
-    return QStringList._cuteOwning(address)
 
   @overload(QStringList, int, int)
   @overload(QStringList, int, NoneType)
   @overload(QStringList, NoneType, int)
   @overload(QStringList, NoneType, NoneType)
+  @abstract
   def removePaths(
       self,
       paths: QStringList,
@@ -255,8 +255,11 @@ class QFileSystemWatcherEngine(QObject):
       directories: Optional[int],
   ) -> QStringList:
     """
-    Calls Qt's 'QStringList QFileSystemWatcherEngine::removePaths(const
-    QStringList &paths, QStringList *files, QStringList *directories)'.
+    Qt's 'QStringList QFileSystemWatcherEngine::removePaths(const QStringList
+    &paths, QStringList *files, QStringList *directories)', an abstract
+    method: a class built on QFileSystemWatcherEngine writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qfilesystemwatcherengine.html#removePaths
@@ -283,14 +286,6 @@ class QFileSystemWatcherEngine(QObject):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QFileSystemWatcherEngine::removePaths(const QStringList
-    #      &paths, QStringList *files, QStringList *directories)
-    address = self.uglySide.call(
-        'ritual_ZN24QFileSystemWatcherEngine11removePathsERK5QListI7QString'
-        'EPS2_S5_',
-        self._valueOf(paths), files, directories,
-    )
-    return QStringList._cuteOwning(address)
 
   @overload(str, bool)
   def fileChanged(self, path: str, removed: bool) -> None:

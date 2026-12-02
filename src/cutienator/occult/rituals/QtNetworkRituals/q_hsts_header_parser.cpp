@@ -119,6 +119,201 @@ inline bool QHstsHeaderParser::processDirective(const QByteArray &name, const QB
 
     return true;
 }
+
+//  from src/network/access/qhsts.cpp, line 281, as local:qhsts.cpp:isSeparator
+static bool isSeparator(char c)
+{
+    // separators     = "(" | ")" | "<" | ">" | "@"
+    //                      | "," | ";" | ":" | "\" | <">
+    //                      | "/" | "[" | "]" | "?" | "="
+    //                      | "{" | "}" | SP | HT
+    static const char separators[] = "()<>@,;:\\\"/[]?={}";
+    static const char *end = separators + sizeof separators - 1;
+    return isLWS(c) || std::find(separators, end, c) != end;
+}
+
+//  from src/network/access/qhsts.cpp, line 301, as local:qhsts.cpp:isTOKEN
+static bool isTOKEN(char c)
+{
+    // token          = 1*<any CHAR except CTLs or separators>
+    return isCHAR(c) && !isCTL(c) && !isSeparator(c);
+}
+
+//  from src/network/access/qhsts.cpp, line 330, as _ZN17QHstsHeaderParser5parseERK12QHttpHeaders
+inline bool QHstsHeaderParser::parse(const QHttpHeaders &headers)
+{
+    const auto stsHeaders = headers.values(QHttpHeaders::WellKnownHeader::StrictTransportSecurity);
+    for (const auto &value : stsHeaders) {
+        header = value;
+        // RFC6797, 8.1:
+        //
+        //  The UA MUST ignore any STS header fields not conforming to the
+        // grammar specified in Section 6.1 ("Strict-Transport-Security HTTP
+        // Response Header Field").
+        //
+        // If a UA receives more than one STS header field in an HTTP
+        // response message over secure transport, then the UA MUST process
+        // only the first such header field.
+        //
+        // We read this as: ignore all invalid headers and take the first valid:
+        if (parseSTSHeader() && maxAgeFound) {
+            expiry = QDateTime::currentDateTimeUtc().addSecs(maxAge);
+            return true;
+        }
+    }
+
+    // In case it was set by a syntactically correct header (but without
+    // REQUIRED max-age directive):
+    subDomainsFound = false;
+
+    return false;
+}
+
+//  from src/network/access/qhsts.cpp, line 359, as _ZN17QHstsHeaderParser14parseSTSHeaderEv
+inline bool QHstsHeaderParser::parseSTSHeader()
+{
+    expiry = QDateTime();
+    maxAgeFound = false;
+    subDomainsFound = false;
+    maxAge = 0;
+    tokenPos = 0;
+    token.clear();
+
+    while (tokenPos < header.size()) {
+        if (!parseDirective())
+            return false;
+
+        if (token.size() && token != ";") {
+            // After a directive we can only have a ";" or no more tokens.
+            // Invalid syntax.
+            return false;
+        }
+    }
+
+    return true;
+}
+
+//  from src/network/access/qhsts.cpp, line 382, as _ZN17QHstsHeaderParser14parseDirectiveEv
+inline bool QHstsHeaderParser::parseDirective()
+{
+    // RFC 6797, 6.1:
+    //
+    // directive = directive-name [ "=" directive-value ]
+    // directive-name = token
+    // directive-value = token | quoted-string
+
+
+    // RFC 2616, 2.2:
+    //
+    // token          = 1*<any CHAR except CTLs or separators>
+
+    if (!nextToken())
+        return false;
+
+    if (!token.size()) // No more data, but no error.
+        return true;
+
+    if (token == ";") // That's a weird grammar, but that's what it is.
+        return true;
+
+    if (!isTOKEN(token.at(0))) // Not a valid directive-name.
+        return false;
+
+    const QByteArray directiveName = token;
+    // 2. Try to read "=" or ";".
+    if (!nextToken())
+        return false;
+
+    QByteArray directiveValue;
+    if (token == ";") // No directive-value
+        return processDirective(directiveName, directiveValue);
+
+    if (token == "=") {
+        // We expect a directive-value now:
+        if (!nextToken() || !token.size())
+            return false;
+        directiveValue = token;
+    } else if (token.size()) {
+        // Invalid syntax:
+        return false;
+    }
+
+    if (!processDirective(directiveName, directiveValue))
+        return false;
+
+    // Read either ";", or 'end of header', or some invalid token.
+    return nextToken();
+}
+
+//  from src/network/access/qhsts.cpp, line 476, as _ZN17QHstsHeaderParser9nextTokenEv
+inline bool QHstsHeaderParser::nextToken()
+{
+    // Returns true if we found a valid token or we have no more data (token is
+    // empty then).
+
+    token.clear();
+
+    // Fortunately enough, by this point qhttpnetworkreply already got rid of
+    // [CRLF] parts, but we can have 1*(SP|HT) yet.
+    while (tokenPos < header.size() && isLWS(header.at(tokenPos)))
+        ++tokenPos;
+
+    if (tokenPos == header.size())
+        return true;
+
+    const char ch = header.at(tokenPos);
+    if (ch == ';' || ch == '=') {
+        token.append(ch);
+        ++tokenPos;
+        return true;
+    }
+
+    // RFC 2616, 2.2.
+    //
+    // quoted-string  = ( <"> *(qdtext | quoted-pair ) <"> )
+    // qdtext         = <any TEXT except <">>
+    if (ch == '"') {
+        int last = tokenPos + 1;
+        while (last < header.size()) {
+            if (header.at(last) == '"') {
+                // The end of a quoted-string.
+                break;
+            } else if (header.at(last) == '\\') {
+                // quoted-pair    = "\" CHAR
+                if (last + 1 < header.size() && isCHAR(header.at(last + 1)))
+                    last += 2;
+                else
+                    return false;
+            } else {
+                if (!isTEXT(header.at(last)))
+                    return false;
+                ++last;
+            }
+        }
+
+        if (last >= header.size()) // no closing '"':
+            return false;
+
+        token = header.mid(tokenPos, last - tokenPos + 1);
+        tokenPos = last + 1;
+        return true;
+    }
+
+    // RFC 2616, 2.2:
+    //
+    // token          = 1*<any CHAR except CTLs or separators>
+    if (!isTOKEN(ch))
+        return false;
+
+    int last = tokenPos + 1;
+    while (last < header.size() && isTOKEN(header.at(last)))
+        ++last;
+
+    token = header.mid(tokenPos, last - tokenPos);
+    tokenPos = last;
+
+    return true;
+}
 //  -----------------------------------------------------------------------
 
 //  QDateTime QHstsHeaderParser::expirationDate() const

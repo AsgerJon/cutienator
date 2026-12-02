@@ -29,6 +29,7 @@
     "ritual_take_Qt3DCore_Quick_Quick3DJoint": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DCore_Quick_Quick3DJoint": ["address"],
     "ritual_drop_Qt3DCore_Quick_Quick3DJoint__QQmlListProperty_Qt3DCore_QJoint": [
       "nothing", "address"
     ]

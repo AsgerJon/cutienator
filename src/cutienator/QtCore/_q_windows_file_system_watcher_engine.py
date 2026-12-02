@@ -805,9 +805,9 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
       'driveLockForRemoval', 'driveLockForRemovalFailed', 'driveRemoved',
   )
 
-  #  A C++ QWindowsFileSystemWatcherEngine Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QWindowsFileSystemWatcherEngine Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWindowsFileSystemWatcherEngine'
 
   #  Fallback Variables
@@ -1005,10 +1005,15 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     """
     #  QStringList QWindowsFileSystemWatcherEngine::addPaths(const
     #      QStringList &paths, QStringList *files, QStringList *directories)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN31QWindowsFileSystemWatcherEngine8addPathsERK5QListI7QStr'
-        'ingEPS2_S5_',
-        self._valueOf(paths), files, directories,
+        'ingEPS2_S5_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN31QWindowsFileSystemWatcherEngine8addPathsERK5QList'
+          'I7QStringEPS2_S5_')
+    address = self.uglySide.call(
+        ritual, self._valueOf(paths), files, directories,
     )
     return QStringList._cuteOwning(address)
 
@@ -1054,10 +1059,15 @@ class QWindowsFileSystemWatcherEngine(QFileSystemWatcherEngine):
     """
     #  QStringList QWindowsFileSystemWatcherEngine::removePaths(const
     #      QStringList &paths, QStringList *files, QStringList *directories)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN31QWindowsFileSystemWatcherEngine11removePathsERK5QListI7'
-        'QStringEPS2_S5_',
-        self._valueOf(paths), files, directories,
+        'QStringEPS2_S5_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN31QWindowsFileSystemWatcherEngine11removePathsERK5Q'
+          'ListI7QStringEPS2_S5_')
+    address = self.uglySide.call(
+        ritual, self._valueOf(paths), files, directories,
     )
     return QStringList._cuteOwning(address)
 

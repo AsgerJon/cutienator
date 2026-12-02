@@ -17,9 +17,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -39,7 +42,9 @@ class GraphPath(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QtGraphicsAnchorLayout::GraphPath yet. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QtGraphicsAnchorLayout::GraphPath that Python can read are attributes, 2 in
+  all: 'positives', 'negatives'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +99,13 @@ class GraphPath(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtGraphicsAnchorLayout::GraphPath, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  positives = Field()
+  negatives = Field()
 
   #  Virtual Variables
 
@@ -101,9 +113,85 @@ class GraphPath(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @positives.GET
+  def _getPositives(self) -> QSet[QtGraphicsAnchorLayout.AnchorData]:
+    """
+    Reads Qt's data member 'QSet<QtGraphicsAnchorLayout::AnchorData *>
+    QtGraphicsAnchorLayout::GraphPath::positives' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QtGraphicsAnchorLayout::GraphPath. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<AnchorData *>
+    #      QtGraphicsAnchorLayout::GraphPath::positives
+    address = self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout9GraphPath9positives',
+    )
+    return QSet[QtGraphicsAnchorLayout.AnchorData]._cuteInside(address, self)
+
+  @negatives.GET
+  def _getNegatives(self) -> QSet[QtGraphicsAnchorLayout.AnchorData]:
+    """
+    Reads Qt's data member 'QSet<QtGraphicsAnchorLayout::AnchorData *>
+    QtGraphicsAnchorLayout::GraphPath::negatives' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QtGraphicsAnchorLayout::GraphPath. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<AnchorData *>
+    #      QtGraphicsAnchorLayout::GraphPath::negatives
+    address = self.uglySide.call(
+        'ritual_get_22QtGraphicsAnchorLayout9GraphPath9negatives',
+    )
+    return QSet[QtGraphicsAnchorLayout.AnchorData]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @positives.SET
+  def _setPositives(
+      self,
+      value: QSet[QtGraphicsAnchorLayout.AnchorData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<QtGraphicsAnchorLayout::AnchorData *>
+    QtGraphicsAnchorLayout::GraphPath::positives'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QtGraphicsAnchorLayout.AnchorData](value)
+    if not isinstance(value, QSet[QtGraphicsAnchorLayout.AnchorData]):
+      raise TypeException(
+          'positives', value, QSet[QtGraphicsAnchorLayout.AnchorData])
+    #  writes the data member QSet<AnchorData *>
+    #      QtGraphicsAnchorLayout::GraphPath::positives
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout9GraphPath9positives',
+        self._valueOf(value),
+    )
+
+  @negatives.SET
+  def _setNegatives(
+      self,
+      value: QSet[QtGraphicsAnchorLayout.AnchorData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<QtGraphicsAnchorLayout::AnchorData *>
+    QtGraphicsAnchorLayout::GraphPath::negatives'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QtGraphicsAnchorLayout.AnchorData](value)
+    if not isinstance(value, QSet[QtGraphicsAnchorLayout.AnchorData]):
+      raise TypeException(
+          'negatives', value, QSet[QtGraphicsAnchorLayout.AnchorData])
+    #  writes the data member QSet<AnchorData *>
+    #      QtGraphicsAnchorLayout::GraphPath::negatives
+    self.uglySide.call(
+        'ritual_set_22QtGraphicsAnchorLayout9GraphPath9negatives',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -79,6 +79,7 @@
     ],
     "ritual_take_DarwinBluetooth_LECBManagerNotifier": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_DarwinBluetooth_LECBManagerNotifier": ["address"]
   }
 }

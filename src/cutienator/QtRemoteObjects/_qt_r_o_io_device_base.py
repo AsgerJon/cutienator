@@ -14,7 +14,7 @@ from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -45,11 +45,11 @@ class QtROIoDeviceBase(QObject):
   -----------
 
   Every function of Qt's QtROIoDeviceBase that has a ritual and that Python
-  can call so far, 16 names in all: 'metaObject', 'tr', 'write', 'isOpen',
+  can call so far, 17 names in all: 'metaObject', 'tr', 'write', 'isOpen',
   'close', 'bytesAvailable', 'connection', 'initializeDataStream',
-  'isClosing', 'addSource', 'removeSource', 'readyRead', 'disconnected',
-  'deviceType', 'doClose', 'd_func'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'isClosing', 'addSource', 'removeSource', 'remoteObjects', 'readyRead',
+  'disconnected', 'deviceType', 'doClose', 'd_func'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,8 +64,6 @@ class QtROIoDeviceBase(QObject):
     QtROIoDeviceBase::read(QtRemoteObjects::QRemoteObjectPacketTypeEnum &a0,
     QString &a1)': names 'QtRemoteObjects::QRemoteObjectPacketTypeEnum',
     which has no cute class yet.
-  - Qt's 'QSet<QString> QtROIoDeviceBase::remoteObjects() const': gives a
-    type Python has no way to take yet.
   - Qt's 'const QtROIoDeviceBasePrivate *QtROIoDeviceBase::d_func() const':
     takes in Python what 'QtROIoDeviceBasePrivate
     *QtROIoDeviceBase::d_func()' takes.
@@ -90,8 +88,8 @@ class QtROIoDeviceBase(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QtROIoDeviceBase that has no cute function yet, 'read',
-    'remoteObjects', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,7 +150,7 @@ class QtROIoDeviceBase(QObject):
   #  each a 'Signal'.
   __qt_signals__ = ('readyRead', 'disconnected')
 
-  #  A C++ QtROIoDeviceBase Python makes is of a C++ class of ours, in which
+  #  A C++ QtROIoDeviceBase Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtROIoDeviceBase'
@@ -290,6 +288,25 @@ class QtROIoDeviceBase(QObject):
     """
     #  bool QtROIoDeviceBase::isClosing() const
     return self.uglySide.call('ritual_ZNK16QtROIoDeviceBase9isClosingEv')
+
+  def remoteObjects(self) -> QSet[str]:
+    """
+    Calls Qt's 'QSet<QString> QtROIoDeviceBase::remoteObjects() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtroiodevicebase.html#remoteObjects
+
+    Returns
+    -------
+
+    QSet[str]
+      A new cute set around the copy Qt gave back. Python owns it.
+    """
+    #  QSet<QString> QtROIoDeviceBase::remoteObjects() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QtROIoDeviceBase13remoteObjectsEv',
+    )
+    return QSet[str]._cuteOwning(address)
 
   @abstract
   def deviceType(self) -> str:
@@ -566,16 +583,18 @@ class QtROIoDeviceBase(QObject):
         "'QtRemoteObjects::QRemoteObjectPacketTypeEnum', which has no cute "
         "class yet.")
 
-  @staticmethod
-  def remoteObjects(*__, **_) -> Never:
-    """
-    Qt's 'QSet<QString> QtROIoDeviceBase::remoteObjects() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QtROIoDeviceBase.remoteObjects' has no cute function yet. Qt's "
-        "'QSet<QString> QtROIoDeviceBase::remoteObjects() const': gives a "
-        "type Python has no way to take yet.")
+
+#  Qt's 'QSet<QtROIoDeviceBase *>': the set of QtROIoDeviceBase, which
+#  'QSet[QtROIoDeviceBase]' gives. It is made here, so that there is one as
+#  soon as there can be a QtROIoDeviceBase.
+QSet.createKind(
+    QtROIoDeviceBase, 'address',
+    make='ritual_qset_make_QtROIoDeviceBase_ptr',
+    add='ritual_qset_add_QtROIoDeviceBase_ptr',
+    size='ritual_qset_size_QtROIoDeviceBase_ptr',
+    at='ritual_qset_at_QtROIoDeviceBase_ptr',
+    drop='ritual_qset_drop_QtROIoDeviceBase_ptr',
+)
 
 
 #  Qt's 'QList<QtROIoDeviceBase *>': the list of QtROIoDeviceBase, which

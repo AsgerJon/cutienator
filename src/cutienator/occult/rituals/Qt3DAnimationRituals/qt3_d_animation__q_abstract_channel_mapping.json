@@ -32,6 +32,7 @@
     "ritual_take_Qt3DAnimation_QAbstractChannelMapping": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DAnimation_QAbstractChannelMapping": ["address"],
     "ritual_list_make_Qt3DAnimation__QAbstractChannelMapping_ptr": [
       "address"
     ],

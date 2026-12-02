@@ -412,6 +412,7 @@
     "ritual_ZNK10QQuickItem6d_funcEv": ["address", "address"],
     "ritual_cast_QQuickItem_QQmlParserStatus": ["address", "address"],
     "ritual_take_QQuickItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickItem": ["address"],
     "ritual_own_ZNK10QQuickItem12boundingRectEv": ["address", "address"],
     "ritual_own_ZNK10QQuickItem8clipRectEv": ["address", "address"],
     "ritual_own_ZNK10QQuickItem8containsERK7QPointF": [
@@ -508,6 +509,11 @@
     "ritual_drop_QQuickItem__QBindable_qreal": ["nothing", "address"],
     "ritual_drop_QQuickItem__QSharedPointer_QQuickItemGrabResult": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_qset_make_QQuickItem_ptr": ["address"],
+    "ritual_qset_add_QQuickItem_ptr": ["nothing", "address", "address"],
+    "ritual_qset_size_QQuickItem_ptr": ["long long", "address"],
+    "ritual_qset_at_QQuickItem_ptr": ["address", "address", "long long"],
+    "ritual_qset_drop_QQuickItem_ptr": ["nothing", "address"]
   }
 }

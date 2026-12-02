@@ -42,31 +42,34 @@ typedef bool (*CuteQQmlDebugConnectorCall5)(const void *, const QString *, QQmlD
 #if !(!QT_CONFIG(qml_debug))
 typedef bool (*CuteQQmlDebugConnectorCall6)(const void *, const QString *, int *);
 #endif  // !(!QT_CONFIG(qml_debug))
+#if !(!QT_CONFIG(qml_debug))
+typedef bool (*CuteQQmlDebugConnectorCall7)(const void *, const QHash<QString, QVariant> *, int *);
+#endif  // !(!QT_CONFIG(qml_debug))
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQmlDebugConnectorCall7)(const void *, QEvent *, int *);
+typedef bool (*CuteQQmlDebugConnectorCall8)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQmlDebugConnectorCall8)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQQmlDebugConnectorCall9)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlDebugConnectorCall9)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQQmlDebugConnectorCall10)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlDebugConnectorCall10)(const void *, QChildEvent *, int *);
+typedef void (*CuteQQmlDebugConnectorCall11)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlDebugConnectorCall11)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlDebugConnectorCall12)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQmlDebugConnectorCall12)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQmlDebugConnectorCall13)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQmlDebugConnectorCall14)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQQmlDebugConnector : public QQmlDebugConnector {
 public:
   using QQmlDebugConnector::QQmlDebugConnector;
-  void *taken[14] = {};
+  void *taken[15] = {};
 
   bool take(const char *key, void *call) {
 #if !(!QT_CONFIG(qml_debug))
@@ -111,45 +114,51 @@ public:
       return true;
     }
 #endif  // !(!QT_CONFIG(qml_debug))
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+#if !(!QT_CONFIG(qml_debug))
+    if (!std::strcmp(key, "_ZN18QQmlDebugConnector4openERK5QHashI7QString8QVariantE")) {
       taken[7] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
+#endif  // !(!QT_CONFIG(qml_debug))
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[13] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -160,12 +169,12 @@ public:
   //  bool QQmlDebugConnector::blockingMode() const
   bool blockingMode() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQmlDebugConnectorCall0 call = reinterpret_cast<CuteQQmlDebugConnectorCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlDebugConnectorCall0 cuteCall = reinterpret_cast<CuteQQmlDebugConnectorCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // !(!QT_CONFIG(qml_debug))
 
@@ -174,12 +183,12 @@ public:
   //      const
   QQmlDebugService *service(const QString &name) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQmlDebugConnectorCall1 call = reinterpret_cast<CuteQQmlDebugConnectorCall1>(taken[1]);
-      void * given = call(this, &name, &handled);
-      if (handled) return static_cast<QQmlDebugService *>(given);
+      int cuteHandled = 0;
+      CuteQQmlDebugConnectorCall1 cuteCall = reinterpret_cast<CuteQQmlDebugConnectorCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return static_cast<QQmlDebugService *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // !(!QT_CONFIG(qml_debug))
 
@@ -187,10 +196,10 @@ public:
   //  void QQmlDebugConnector::addEngine(QJSEngine *engine)
   void addEngine(QJSEngine *engine) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQmlDebugConnectorCall2 call = reinterpret_cast<CuteQQmlDebugConnectorCall2>(taken[2]);
-      call(this, engine, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlDebugConnectorCall2 cuteCall = reinterpret_cast<CuteQQmlDebugConnectorCall2>(taken[2]);
+      cuteCall(this, engine, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // !(!QT_CONFIG(qml_debug))
@@ -199,10 +208,10 @@ public:
   //  void QQmlDebugConnector::removeEngine(QJSEngine *engine)
   void removeEngine(QJSEngine *engine) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQQmlDebugConnectorCall3 call = reinterpret_cast<CuteQQmlDebugConnectorCall3>(taken[3]);
-      call(this, engine, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlDebugConnectorCall3 cuteCall = reinterpret_cast<CuteQQmlDebugConnectorCall3>(taken[3]);
+      cuteCall(this, engine, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // !(!QT_CONFIG(qml_debug))
@@ -211,12 +220,12 @@ public:
   //  bool QQmlDebugConnector::hasEngine(QJSEngine *engine) const
   bool hasEngine(QJSEngine *engine) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQQmlDebugConnectorCall4 call = reinterpret_cast<CuteQQmlDebugConnectorCall4>(taken[4]);
-      bool given = call(this, engine, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlDebugConnectorCall4 cuteCall = reinterpret_cast<CuteQQmlDebugConnectorCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, engine, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // !(!QT_CONFIG(qml_debug))
 
@@ -225,12 +234,12 @@ public:
   //      QQmlDebugService *service)
   bool addService(const QString &name, QQmlDebugService *service) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQQmlDebugConnectorCall5 call = reinterpret_cast<CuteQQmlDebugConnectorCall5>(taken[5]);
-      bool given = call(this, &name, service, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlDebugConnectorCall5 cuteCall = reinterpret_cast<CuteQQmlDebugConnectorCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &name, service, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // !(!QT_CONFIG(qml_debug))
 
@@ -238,23 +247,36 @@ public:
   //  bool QQmlDebugConnector::removeService(const QString &name)
   bool removeService(const QString &name) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQQmlDebugConnectorCall6 call = reinterpret_cast<CuteQQmlDebugConnectorCall6>(taken[6]);
-      bool given = call(this, &name, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlDebugConnectorCall6 cuteCall = reinterpret_cast<CuteQQmlDebugConnectorCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
+  }
+#endif  // !(!QT_CONFIG(qml_debug))
+
+#if !(!QT_CONFIG(qml_debug))
+  //  bool QQmlDebugConnector::open(const QVariantHash &configuration)
+  bool open(const QVariantHash &configuration) override {
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQQmlDebugConnectorCall7 cuteCall = reinterpret_cast<CuteQQmlDebugConnectorCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &configuration, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return bool();
   }
 #endif  // !(!QT_CONFIG(qml_debug))
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQQmlDebugConnectorCall7 call = reinterpret_cast<CuteQQmlDebugConnectorCall7>(taken[7]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQQmlDebugConnectorCall8 cuteCall = reinterpret_cast<CuteQQmlDebugConnectorCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -263,11 +285,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQQmlDebugConnectorCall8 call = reinterpret_cast<CuteQQmlDebugConnectorCall8>(taken[8]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQQmlDebugConnectorCall9 cuteCall = reinterpret_cast<CuteQQmlDebugConnectorCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -276,11 +298,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQQmlDebugConnectorCall9 call = reinterpret_cast<CuteQQmlDebugConnectorCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQQmlDebugConnectorCall10 cuteCall = reinterpret_cast<CuteQQmlDebugConnectorCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -289,11 +311,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQQmlDebugConnectorCall10 call = reinterpret_cast<CuteQQmlDebugConnectorCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQQmlDebugConnectorCall11 cuteCall = reinterpret_cast<CuteQQmlDebugConnectorCall11>(taken[11]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -302,11 +324,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQQmlDebugConnectorCall11 call = reinterpret_cast<CuteQQmlDebugConnectorCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQQmlDebugConnectorCall12 cuteCall = reinterpret_cast<CuteQQmlDebugConnectorCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -315,11 +337,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQQmlDebugConnectorCall12 call = reinterpret_cast<CuteQQmlDebugConnectorCall12>(taken[12]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQQmlDebugConnectorCall13 cuteCall = reinterpret_cast<CuteQQmlDebugConnectorCall13>(taken[13]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -328,15 +350,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQQmlDebugConnectorCall13 call = reinterpret_cast<CuteQQmlDebugConnectorCall13>(taken[13]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQQmlDebugConnectorCall14 cuteCall = reinterpret_cast<CuteQQmlDebugConnectorCall14>(taken[14]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QQmlDebugConnector::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QQmlDebugConnector::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QQmlDebugConnector::metaObject() const
@@ -479,6 +544,27 @@ bool ritual_take_QQmlDebugConnector(
     const char *key,
     void *call) {
   return static_cast<CuteQQmlDebugConnector *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QQmlDebugConnector, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQmlDebugConnector() {
+  return &QQmlDebugConnector::staticMetaObject;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  QQmlDebugConnector::QQmlDebugConnector()
+extern "C" Q_DECL_EXPORT
+QQmlDebugConnector *ritual_ZN18QQmlDebugConnectorC1Ev() {
+  return new CuteQQmlDebugConnector();
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))

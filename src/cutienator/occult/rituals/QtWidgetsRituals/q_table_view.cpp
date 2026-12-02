@@ -34,6 +34,7 @@ struct OwnQTableView : QTableView {
   using QTableView::moveCursor;
   using QTableView::setSelection;
   using QTableView::visualRegionForSelection;
+  using QTableView::selectedIndexes;
   using QTableView::updateGeometries;
   using QTableView::viewportSizeHint;
   using QTableView::sizeHintForRow;
@@ -133,19 +134,19 @@ typedef const QRegion * (*CuteQTableViewCall16)(const void *, const QItemSelecti
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(tableview)
-typedef void (*CuteQTableViewCall17)(const void *, int *);
+typedef const QList<QModelIndex> * (*CuteQTableViewCall17)(const void *, int *);
+#endif  // QT_CONFIG(tableview)
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(tableview)
+typedef void (*CuteQTableViewCall18)(const void *, int *);
 #endif  // QT_CONFIG(tableview)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(scrollarea)
 #if QT_CONFIG(tableview)
-typedef const QSize * (*CuteQTableViewCall18)(const void *, int *);
+typedef const QSize * (*CuteQTableViewCall19)(const void *, int *);
 #endif  // QT_CONFIG(tableview)
 #endif  // QT_CONFIG(scrollarea)
-#if QT_CONFIG(itemviews)
-#if QT_CONFIG(tableview)
-typedef int (*CuteQTableViewCall19)(const void *, int, int *);
-#endif  // QT_CONFIG(tableview)
-#endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(tableview)
 typedef int (*CuteQTableViewCall20)(const void *, int, int *);
@@ -153,7 +154,7 @@ typedef int (*CuteQTableViewCall20)(const void *, int, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(tableview)
-typedef void (*CuteQTableViewCall21)(const void *, int, int *);
+typedef int (*CuteQTableViewCall21)(const void *, int, int *);
 #endif  // QT_CONFIG(tableview)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
@@ -163,191 +164,199 @@ typedef void (*CuteQTableViewCall22)(const void *, int, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(tableview)
-typedef bool (*CuteQTableViewCall23)(const void *, const QModelIndex *, int *);
+typedef void (*CuteQTableViewCall23)(const void *, int, int *);
 #endif  // QT_CONFIG(tableview)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(tableview)
-typedef void (*CuteQTableViewCall24)(const void *, const QItemSelection *, const QItemSelection *, int *);
+typedef bool (*CuteQTableViewCall24)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(tableview)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(tableview)
-typedef void (*CuteQTableViewCall25)(const void *, const QModelIndex *, const QModelIndex *, int *);
+typedef void (*CuteQTableViewCall25)(const void *, const QItemSelection *, const QItemSelection *, int *);
 #endif  // QT_CONFIG(tableview)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall26)(const void *, const QString *, int *);
+#if QT_CONFIG(tableview)
+typedef void (*CuteQTableViewCall26)(const void *, const QModelIndex *, const QModelIndex *, int *);
+#endif  // QT_CONFIG(tableview)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void * (*CuteQTableViewCall27)(const void *, const QModelIndex *, int *);
+typedef void (*CuteQTableViewCall27)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef const QVariant * (*CuteQTableViewCall28)(const void *, int, int *);
+typedef void * (*CuteQTableViewCall28)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall29)(const void *, int *);
+typedef const QVariant * (*CuteQTableViewCall29)(const void *, int, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 typedef void (*CuteQTableViewCall30)(const void *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall31)(const void *, const QModelIndex *, int, int, int *);
+typedef void (*CuteQTableViewCall31)(const void *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall32)(const void *, const QModelIndex *, int, int, int *);
+typedef void (*CuteQTableViewCall32)(const void *, const QModelIndex *, const QModelIndex *, const QList<int> *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall33)(const void *, int *);
+typedef void (*CuteQTableViewCall33)(const void *, const QModelIndex *, int, int, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall34)(const void *, int *);
+typedef void (*CuteQTableViewCall34)(const void *, const QModelIndex *, int, int, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall35)(const void *, int, int *);
+typedef void (*CuteQTableViewCall35)(const void *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall36)(const void *, int, int *);
+typedef void (*CuteQTableViewCall36)(const void *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall37)(const void *, QWidget *, int, int *);
+typedef void (*CuteQTableViewCall37)(const void *, int, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall38)(const void *, QWidget *, int *);
+typedef void (*CuteQTableViewCall38)(const void *, int, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall39)(const void *, QObject *, int *);
+typedef void (*CuteQTableViewCall39)(const void *, QWidget *, int, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef bool (*CuteQTableViewCall40)(const void *, const QModelIndex *, int, QEvent *, int *);
+typedef void (*CuteQTableViewCall40)(const void *, QWidget *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef int (*CuteQTableViewCall41)(const void *, const QModelIndex *, const QEvent *, int *);
+typedef void (*CuteQTableViewCall41)(const void *, QObject *, int *);
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+typedef bool (*CuteQTableViewCall42)(const void *, const QModelIndex *, int, QEvent *, int *);
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+typedef int (*CuteQTableViewCall43)(const void *, const QModelIndex *, const QEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQTableViewCall42)(const void *, int, int *);
+typedef void (*CuteQTableViewCall44)(const void *, int, int *);
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef bool (*CuteQTableViewCall43)(const void *, bool, int *);
+typedef bool (*CuteQTableViewCall45)(const void *, bool, int *);
 #endif  // QT_CONFIG(itemviews)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(itemviews)
-typedef bool (*CuteQTableViewCall44)(const void *, QEvent *, int *);
+typedef bool (*CuteQTableViewCall46)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(scrollarea)
 #if QT_CONFIG(itemviews)
-typedef bool (*CuteQTableViewCall45)(const void *, QEvent *, int *);
+typedef bool (*CuteQTableViewCall47)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(scrollarea)
-#if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall46)(const void *, QMouseEvent *, int *);
-#endif  // QT_CONFIG(itemviews)
-#if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall47)(const void *, QMouseEvent *, int *);
-#endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 typedef void (*CuteQTableViewCall48)(const void *, QMouseEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 typedef void (*CuteQTableViewCall49)(const void *, QMouseEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+typedef void (*CuteQTableViewCall50)(const void *, QMouseEvent *, int *);
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+typedef void (*CuteQTableViewCall51)(const void *, QMouseEvent *, int *);
+#endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(draganddrop)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall50)(const void *, QDragEnterEvent *, int *);
+typedef void (*CuteQTableViewCall52)(const void *, QDragEnterEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall51)(const void *, QDragMoveEvent *, int *);
+typedef void (*CuteQTableViewCall53)(const void *, QDragMoveEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall52)(const void *, QDragLeaveEvent *, int *);
+typedef void (*CuteQTableViewCall54)(const void *, QDragLeaveEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall53)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQTableViewCall55)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall54)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQTableViewCall56)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall55)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQTableViewCall57)(const void *, QKeyEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall56)(const void *, QResizeEvent *, int *);
+typedef void (*CuteQTableViewCall58)(const void *, QResizeEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-typedef void (*CuteQTableViewCall57)(const void *, QInputMethodEvent *, int *);
+typedef void (*CuteQTableViewCall59)(const void *, QInputMethodEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(itemviews)
-typedef bool (*CuteQTableViewCall58)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQTableViewCall60)(const void *, QObject *, QEvent *, int *);
 #endif  // QT_CONFIG(itemviews)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(scrollarea)
-typedef const QSize * (*CuteQTableViewCall59)(const void *, int *);
+typedef const QSize * (*CuteQTableViewCall61)(const void *, int *);
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(scrollarea)
-typedef const QSize * (*CuteQTableViewCall60)(const void *, int *);
+typedef const QSize * (*CuteQTableViewCall62)(const void *, int *);
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(scrollarea)
-typedef void (*CuteQTableViewCall61)(const void *, QWidget *, int *);
+typedef void (*CuteQTableViewCall63)(const void *, QWidget *, int *);
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(wheelevent)
 #if QT_CONFIG(scrollarea)
-typedef void (*CuteQTableViewCall62)(const void *, QWheelEvent *, int *);
+typedef void (*CuteQTableViewCall64)(const void *, QWheelEvent *, int *);
 #endif  // QT_CONFIG(scrollarea)
 #endif  // QT_CONFIG(wheelevent)
 #if !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(scrollarea)
-typedef void (*CuteQTableViewCall63)(const void *, QContextMenuEvent *, int *);
+typedef void (*CuteQTableViewCall65)(const void *, QContextMenuEvent *, int *);
 #endif  // QT_CONFIG(scrollarea)
 #endif  // !defined(QT_NO_CONTEXTMENU)
-typedef void (*CuteQTableViewCall64)(const void *, QEvent *, int *);
-typedef void (*CuteQTableViewCall65)(const void *, QStyleOptionFrame *, int *);
-typedef int (*CuteQTableViewCall66)(const void *, int *);
-typedef void (*CuteQTableViewCall67)(const void *, bool, int *);
-typedef int (*CuteQTableViewCall68)(const void *, int, int *);
-typedef bool (*CuteQTableViewCall69)(const void *, int *);
-typedef void * (*CuteQTableViewCall70)(const void *, int *);
-typedef void (*CuteQTableViewCall71)(const void *, QKeyEvent *, int *);
-typedef void (*CuteQTableViewCall72)(const void *, QEnterEvent *, int *);
-typedef void (*CuteQTableViewCall73)(const void *, QEvent *, int *);
-typedef void (*CuteQTableViewCall74)(const void *, QMoveEvent *, int *);
-typedef void (*CuteQTableViewCall75)(const void *, QCloseEvent *, int *);
+typedef void (*CuteQTableViewCall66)(const void *, QEvent *, int *);
+typedef void (*CuteQTableViewCall67)(const void *, QStyleOptionFrame *, int *);
+typedef int (*CuteQTableViewCall68)(const void *, int *);
+typedef void (*CuteQTableViewCall69)(const void *, bool, int *);
+typedef int (*CuteQTableViewCall70)(const void *, int, int *);
+typedef bool (*CuteQTableViewCall71)(const void *, int *);
+typedef void * (*CuteQTableViewCall72)(const void *, int *);
+typedef void (*CuteQTableViewCall73)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQTableViewCall74)(const void *, QEnterEvent *, int *);
+typedef void (*CuteQTableViewCall75)(const void *, QEvent *, int *);
+typedef void (*CuteQTableViewCall76)(const void *, QMoveEvent *, int *);
+typedef void (*CuteQTableViewCall77)(const void *, QCloseEvent *, int *);
 #if QT_CONFIG(tabletevent)
-typedef void (*CuteQTableViewCall76)(const void *, QTabletEvent *, int *);
+typedef void (*CuteQTableViewCall78)(const void *, QTabletEvent *, int *);
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
-typedef void (*CuteQTableViewCall77)(const void *, QActionEvent *, int *);
+typedef void (*CuteQTableViewCall79)(const void *, QActionEvent *, int *);
 #endif  // !defined(QT_NO_ACTION)
-typedef void (*CuteQTableViewCall78)(const void *, QShowEvent *, int *);
-typedef void (*CuteQTableViewCall79)(const void *, QHideEvent *, int *);
-typedef int (*CuteQTableViewCall80)(const void *, int, int *);
-typedef void (*CuteQTableViewCall81)(const void *, QPainter *, int *);
-typedef void * (*CuteQTableViewCall82)(const void *, QPoint *, int *);
-typedef void * (*CuteQTableViewCall83)(const void *, int *);
+typedef void (*CuteQTableViewCall80)(const void *, QShowEvent *, int *);
+typedef void (*CuteQTableViewCall81)(const void *, QHideEvent *, int *);
+typedef int (*CuteQTableViewCall82)(const void *, int, int *);
+typedef void (*CuteQTableViewCall83)(const void *, QPainter *, int *);
+typedef void * (*CuteQTableViewCall84)(const void *, QPoint *, int *);
+typedef void * (*CuteQTableViewCall85)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTableViewCall84)(const void *, QChildEvent *, int *);
+typedef void (*CuteQTableViewCall86)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTableViewCall85)(const void *, QEvent *, int *);
+typedef void (*CuteQTableViewCall87)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTableViewCall86)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQTableViewCall88)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTableViewCall87)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQTableViewCall89)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQTableView : public QTableView {
 public:
   using QTableView::QTableView;
-  void *taken[88] = {};
+  void *taken[90] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemviews)
@@ -486,8 +495,16 @@ public:
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(tableview)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView16updateGeometriesEv")) {
+    if (!std::strcmp(key, "_ZNK17QAbstractItemView15selectedIndexesEv")) {
       taken[17] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(tableview)
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(tableview)
+    if (!std::strcmp(key, "_ZN17QAbstractItemView16updateGeometriesEv")) {
+      taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(tableview)
@@ -495,7 +512,7 @@ public:
 #if QT_CONFIG(scrollarea)
 #if QT_CONFIG(tableview)
     if (!std::strcmp(key, "_ZNK19QAbstractScrollArea16viewportSizeHintEv")) {
-      taken[18] = call;
+      taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(tableview)
@@ -503,14 +520,6 @@ public:
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(tableview)
     if (!std::strcmp(key, "_ZNK17QAbstractItemView14sizeHintForRowEi")) {
-      taken[19] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(tableview)
-#endif  // QT_CONFIG(itemviews)
-#if QT_CONFIG(itemviews)
-#if QT_CONFIG(tableview)
-    if (!std::strcmp(key, "_ZNK17QAbstractItemView17sizeHintForColumnEi")) {
       taken[20] = call;
       return true;
     }
@@ -518,7 +527,7 @@ public:
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(tableview)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView23verticalScrollbarActionEi")) {
+    if (!std::strcmp(key, "_ZNK17QAbstractItemView17sizeHintForColumnEi")) {
       taken[21] = call;
       return true;
     }
@@ -526,7 +535,7 @@ public:
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(tableview)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView25horizontalScrollbarActionEi")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView23verticalScrollbarActionEi")) {
       taken[22] = call;
       return true;
     }
@@ -534,7 +543,7 @@ public:
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(tableview)
-    if (!std::strcmp(key, "_ZNK17QAbstractItemView13isIndexHiddenERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView25horizontalScrollbarActionEi")) {
       taken[23] = call;
       return true;
     }
@@ -542,7 +551,7 @@ public:
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(tableview)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView16selectionChangedERK14QItemSelectionS2_")) {
+    if (!std::strcmp(key, "_ZNK17QAbstractItemView13isIndexHiddenERK11QModelIndex")) {
       taken[24] = call;
       return true;
     }
@@ -550,126 +559,140 @@ public:
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(tableview)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView14currentChangedERK11QModelIndexS2_")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView16selectionChangedERK14QItemSelectionS2_")) {
       taken[25] = call;
       return true;
     }
 #endif  // QT_CONFIG(tableview)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView14keyboardSearchERK7QString")) {
+#if QT_CONFIG(tableview)
+    if (!std::strcmp(key, "_ZN17QAbstractItemView14currentChangedERK11QModelIndexS2_")) {
       taken[26] = call;
       return true;
     }
+#endif  // QT_CONFIG(tableview)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZNK17QAbstractItemView20itemDelegateForIndexERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView14keyboardSearchERK7QString")) {
       taken[27] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZNK17QAbstractItemView20itemDelegateForIndexERK11QModelIndex")) {
       taken[28] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView5resetEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
       taken[29] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView9selectAllEv")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView5resetEv")) {
       taken[30] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView12rowsInsertedERK11QModelIndexii")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView9selectAllEv")) {
       taken[31] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView20rowsAboutToBeRemovedERK11QModelIndexii")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView11dataChangedERK11QModelIndexS2_RK5QListIiE")) {
       taken[32] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView16updateEditorDataEv")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView12rowsInsertedERK11QModelIndexii")) {
       taken[33] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView22updateEditorGeometriesEv")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView20rowsAboutToBeRemovedERK11QModelIndexii")) {
       taken[34] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView29verticalScrollbarValueChangedEi")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView16updateEditorDataEv")) {
       taken[35] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView31horizontalScrollbarValueChangedEi")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView22updateEditorGeometriesEv")) {
       taken[36] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView11closeEditorEP7QWidgetN21QAbstractItemDelegate11EndEditHintE")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView29verticalScrollbarValueChangedEi")) {
       taken[37] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView10commitDataEP7QWidget")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView31horizontalScrollbarValueChangedEi")) {
       taken[38] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView15editorDestroyedEP7QObject")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView11closeEditorEP7QWidgetN21QAbstractItemDelegate11EndEditHintE")) {
       taken[39] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN17QAbstractItemView4editERK11QModelIndexNS_11EditTriggerEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView10commitDataEP7QWidget")) {
       taken[40] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZNK17QAbstractItemView16selectionCommandERK11QModelIndexPK6QEvent")) {
+    if (!std::strcmp(key, "_ZN17QAbstractItemView15editorDestroyedEP7QObject")) {
       taken[41] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+    if (!std::strcmp(key, "_ZN17QAbstractItemView4editERK11QModelIndexNS_11EditTriggerEP6QEvent")) {
+      taken[42] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+    if (!std::strcmp(key, "_ZNK17QAbstractItemView16selectionCommandERK11QModelIndexPK6QEvent")) {
+      taken[43] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(draganddrop)
     if (!std::strcmp(key, "_ZN17QAbstractItemView9startDragE6QFlagsIN2Qt10DropActionEE")) {
-      taken[42] = call;
+      taken[44] = call;
       return true;
     }
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
-      taken[43] = call;
+      taken[45] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[44] = call;
+      taken[46] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
@@ -677,39 +700,39 @@ public:
 #if QT_CONFIG(scrollarea)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZN19QAbstractScrollArea13viewportEventEP6QEvent")) {
-      taken[45] = call;
+      taken[47] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZN7QWidget15mousePressEventEP11QMouseEvent")) {
-      taken[46] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemviews)
-#if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN7QWidget14mouseMoveEventEP11QMouseEvent")) {
-      taken[47] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemviews)
-#if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN7QWidget17mouseReleaseEventEP11QMouseEvent")) {
       taken[48] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN7QWidget21mouseDoubleClickEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget14mouseMoveEventEP11QMouseEvent")) {
       taken[49] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+    if (!std::strcmp(key, "_ZN7QWidget17mouseReleaseEventEP11QMouseEvent")) {
+      taken[50] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+    if (!std::strcmp(key, "_ZN7QWidget21mouseDoubleClickEventEP11QMouseEvent")) {
+      taken[51] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(draganddrop)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZN7QWidget14dragEnterEventEP15QDragEnterEvent")) {
-      taken[50] = call;
+      taken[52] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
@@ -717,7 +740,7 @@ public:
 #if QT_CONFIG(draganddrop)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZN7QWidget13dragMoveEventEP14QDragMoveEvent")) {
-      taken[51] = call;
+      taken[53] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
@@ -725,71 +748,71 @@ public:
 #if QT_CONFIG(draganddrop)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZN7QWidget14dragLeaveEventEP15QDragLeaveEvent")) {
-      taken[52] = call;
+      taken[54] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZN7QWidget12focusInEventEP11QFocusEvent")) {
-      taken[53] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemviews)
-#if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN7QWidget13focusOutEventEP11QFocusEvent")) {
-      taken[54] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemviews)
-#if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN7QWidget13keyPressEventEP9QKeyEvent")) {
       taken[55] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN7QWidget11resizeEventEP12QResizeEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget13focusOutEventEP11QFocusEvent")) {
       taken[56] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if QT_CONFIG(itemviews)
-    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget13keyPressEventEP9QKeyEvent")) {
       taken[57] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+    if (!std::strcmp(key, "_ZN7QWidget11resizeEventEP12QResizeEvent")) {
+      taken[58] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+      taken[59] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(itemviews)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[58] = call;
+      taken[60] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemviews)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(scrollarea)
     if (!std::strcmp(key, "_ZNK7QWidget15minimumSizeHintEv")) {
-      taken[59] = call;
+      taken[61] = call;
       return true;
     }
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(scrollarea)
     if (!std::strcmp(key, "_ZNK7QWidget8sizeHintEv")) {
-      taken[60] = call;
+      taken[62] = call;
       return true;
     }
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(scrollarea)
     if (!std::strcmp(key, "_ZN19QAbstractScrollArea13setupViewportEP7QWidget")) {
-      taken[61] = call;
+      taken[63] = call;
       return true;
     }
 #endif  // QT_CONFIG(scrollarea)
 #if QT_CONFIG(wheelevent)
 #if QT_CONFIG(scrollarea)
     if (!std::strcmp(key, "_ZN7QWidget10wheelEventEP11QWheelEvent")) {
-      taken[62] = call;
+      taken[64] = call;
       return true;
     }
 #endif  // QT_CONFIG(scrollarea)
@@ -797,116 +820,116 @@ public:
 #if !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(scrollarea)
     if (!std::strcmp(key, "_ZN7QWidget16contextMenuEventEP17QContextMenuEvent")) {
-      taken[63] = call;
+      taken[65] = call;
       return true;
     }
 #endif  // QT_CONFIG(scrollarea)
 #endif  // !defined(QT_NO_CONTEXTMENU)
     if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
-      taken[64] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK6QFrame15initStyleOptionEP17QStyleOptionFrame")) {
-      taken[65] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
       taken[66] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
+    if (!std::strcmp(key, "_ZNK6QFrame15initStyleOptionEP17QStyleOptionFrame")) {
       taken[67] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
       taken[68] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
+    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
       taken[69] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
       taken[70] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget15keyReleaseEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
       taken[71] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
       taken[72] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget15keyReleaseEventEP9QKeyEvent")) {
       taken[73] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
       taken[74] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
       taken[75] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
+      taken[76] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
+      taken[77] = call;
       return true;
     }
 #if QT_CONFIG(tabletevent)
     if (!std::strcmp(key, "_ZN7QWidget11tabletEventEP12QTabletEvent")) {
-      taken[76] = call;
+      taken[78] = call;
       return true;
     }
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
     if (!std::strcmp(key, "_ZN7QWidget11actionEventEP12QActionEvent")) {
-      taken[77] = call;
+      taken[79] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ACTION)
     if (!std::strcmp(key, "_ZN7QWidget9showEventEP10QShowEvent")) {
-      taken[78] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN7QWidget9hideEventEP10QHideEvent")) {
-      taken[79] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[80] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+    if (!std::strcmp(key, "_ZN7QWidget9hideEventEP10QHideEvent")) {
       taken[81] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[82] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[83] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+      taken[84] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+      taken[85] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[84] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
-      taken[85] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[86] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[87] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[88] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[89] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -918,10 +941,10 @@ public:
   //  void QTableView::setModel(QAbstractItemModel *model)
   void setModel(QAbstractItemModel *model) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTableViewCall0 call = reinterpret_cast<CuteQTableViewCall0>(taken[0]);
-      call(this, model, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTableViewCall0 cuteCall = reinterpret_cast<CuteQTableViewCall0>(taken[0]);
+      cuteCall(this, model, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::setModel(model);
   }
@@ -933,10 +956,10 @@ public:
   //  void QTableView::setRootIndex(const QModelIndex &index)
   void setRootIndex(const QModelIndex &index) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQTableViewCall1 call = reinterpret_cast<CuteQTableViewCall1>(taken[1]);
-      call(this, &index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTableViewCall1 cuteCall = reinterpret_cast<CuteQTableViewCall1>(taken[1]);
+      cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::setRootIndex(index);
   }
@@ -949,10 +972,10 @@ public:
   //      *selectionModel)
   void setSelectionModel(QItemSelectionModel *selectionModel) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQTableViewCall2 call = reinterpret_cast<CuteQTableViewCall2>(taken[2]);
-      call(this, selectionModel, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTableViewCall2 cuteCall = reinterpret_cast<CuteQTableViewCall2>(taken[2]);
+      cuteCall(this, selectionModel, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::setSelectionModel(selectionModel);
   }
@@ -964,10 +987,10 @@ public:
   //  void QTableView::doItemsLayout()
   void doItemsLayout() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQTableViewCall3 call = reinterpret_cast<CuteQTableViewCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTableViewCall3 cuteCall = reinterpret_cast<CuteQTableViewCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::doItemsLayout();
   }
@@ -979,10 +1002,10 @@ public:
   //  QRect QTableView::visualRect(const QModelIndex &index) const
   QRect visualRect(const QModelIndex &index) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQTableViewCall4 call = reinterpret_cast<CuteQTableViewCall4>(taken[4]);
-      const QRect * given = call(this, &index, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTableViewCall4 cuteCall = reinterpret_cast<CuteQTableViewCall4>(taken[4]);
+      const QRect * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QTableView::visualRect(index);
   }
@@ -996,10 +1019,10 @@ public:
       const QModelIndex &index,
       QAbstractItemView::ScrollHint hint) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQTableViewCall5 call = reinterpret_cast<CuteQTableViewCall5>(taken[5]);
-      call(this, &index, static_cast<int>(hint), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTableViewCall5 cuteCall = reinterpret_cast<CuteQTableViewCall5>(taken[5]);
+      cuteCall(this, &index, static_cast<int>(hint), &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::scrollTo(index, hint);
   }
@@ -1011,10 +1034,10 @@ public:
   //  QModelIndex QTableView::indexAt(const QPoint &p) const
   QModelIndex indexAt(const QPoint &p) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQTableViewCall6 call = reinterpret_cast<CuteQTableViewCall6>(taken[6]);
-      const QModelIndex * given = call(this, &p, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTableViewCall6 cuteCall = reinterpret_cast<CuteQTableViewCall6>(taken[6]);
+      const QModelIndex * cuteGiven = cuteCall(this, &p, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QTableView::indexAt(p);
   }
@@ -1026,10 +1049,10 @@ public:
   //  void QTableView::scrollContentsBy(int dx, int dy)
   void scrollContentsBy(int dx, int dy) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQTableViewCall7 call = reinterpret_cast<CuteQTableViewCall7>(taken[7]);
-      call(this, dx, dy, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTableViewCall7 cuteCall = reinterpret_cast<CuteQTableViewCall7>(taken[7]);
+      cuteCall(this, dx, dy, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::scrollContentsBy(dx, dy);
   }
@@ -1042,10 +1065,10 @@ public:
   //      const
   void initViewItemOption(QStyleOptionViewItem *option) const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQTableViewCall8 call = reinterpret_cast<CuteQTableViewCall8>(taken[8]);
-      call(this, option, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTableViewCall8 cuteCall = reinterpret_cast<CuteQTableViewCall8>(taken[8]);
+      cuteCall(this, option, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::initViewItemOption(option);
   }
@@ -1056,10 +1079,10 @@ public:
   //  void QTableView::paintEvent(QPaintEvent *e)
   void paintEvent(QPaintEvent *e) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQTableViewCall9 call = reinterpret_cast<CuteQTableViewCall9>(taken[9]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTableViewCall9 cuteCall = reinterpret_cast<CuteQTableViewCall9>(taken[9]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::paintEvent(e);
   }
@@ -1070,10 +1093,10 @@ public:
   //  void QTableView::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQTableViewCall10 call = reinterpret_cast<CuteQTableViewCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTableViewCall10 cuteCall = reinterpret_cast<CuteQTableViewCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::timerEvent(event);
   }
@@ -1085,10 +1108,10 @@ public:
   //  void QTableView::dropEvent(QDropEvent *event)
   void dropEvent(QDropEvent *event) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQTableViewCall11 call = reinterpret_cast<CuteQTableViewCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTableViewCall11 cuteCall = reinterpret_cast<CuteQTableViewCall11>(taken[11]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::dropEvent(event);
   }
@@ -1100,10 +1123,10 @@ public:
   //  int QTableView::horizontalOffset() const
   int horizontalOffset() const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQTableViewCall12 call = reinterpret_cast<CuteQTableViewCall12>(taken[12]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTableViewCall12 cuteCall = reinterpret_cast<CuteQTableViewCall12>(taken[12]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTableView::horizontalOffset();
   }
@@ -1115,10 +1138,10 @@ public:
   //  int QTableView::verticalOffset() const
   int verticalOffset() const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQTableViewCall13 call = reinterpret_cast<CuteQTableViewCall13>(taken[13]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQTableViewCall13 cuteCall = reinterpret_cast<CuteQTableViewCall13>(taken[13]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTableView::verticalOffset();
   }
@@ -1133,10 +1156,10 @@ public:
       QAbstractItemView::CursorAction cursorAction,
       Qt::KeyboardModifiers modifiers) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQTableViewCall14 call = reinterpret_cast<CuteQTableViewCall14>(taken[14]);
-      const QModelIndex * given = call(this, static_cast<int>(cursorAction), static_cast<int>(modifiers.toInt()), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTableViewCall14 cuteCall = reinterpret_cast<CuteQTableViewCall14>(taken[14]);
+      const QModelIndex * cuteGiven = cuteCall(this, static_cast<int>(cursorAction), static_cast<int>(modifiers.toInt()), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QTableView::moveCursor(cursorAction, modifiers);
   }
@@ -1151,10 +1174,10 @@ public:
       const QRect &rect,
       QItemSelectionModel::SelectionFlags command) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQTableViewCall15 call = reinterpret_cast<CuteQTableViewCall15>(taken[15]);
-      call(this, &rect, static_cast<int>(command.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTableViewCall15 cuteCall = reinterpret_cast<CuteQTableViewCall15>(taken[15]);
+      cuteCall(this, &rect, static_cast<int>(command.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::setSelection(rect, command);
   }
@@ -1168,10 +1191,10 @@ public:
   QRegion visualRegionForSelection(
       const QItemSelection &selection) const override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQTableViewCall16 call = reinterpret_cast<CuteQTableViewCall16>(taken[16]);
-      const QRegion * given = call(this, &selection, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQTableViewCall16 cuteCall = reinterpret_cast<CuteQTableViewCall16>(taken[16]);
+      const QRegion * cuteGiven = cuteCall(this, &selection, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QTableView::visualRegionForSelection(selection);
   }
@@ -1180,13 +1203,28 @@ public:
 
 #if QT_CONFIG(itemviews)
 #if QT_CONFIG(tableview)
+  //  QModelIndexList QTableView::selectedIndexes() const
+  QModelIndexList selectedIndexes() const override {
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall17 cuteCall = reinterpret_cast<CuteQTableViewCall17>(taken[17]);
+      const QList<QModelIndex> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QTableView::selectedIndexes();
+  }
+#endif  // QT_CONFIG(tableview)
+#endif  // QT_CONFIG(itemviews)
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(tableview)
   //  void QTableView::updateGeometries()
   void updateGeometries() override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQTableViewCall17 call = reinterpret_cast<CuteQTableViewCall17>(taken[17]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall18 cuteCall = reinterpret_cast<CuteQTableViewCall18>(taken[18]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::updateGeometries();
   }
@@ -1197,11 +1235,11 @@ public:
 #if QT_CONFIG(tableview)
   //  QSize QTableView::viewportSizeHint() const
   QSize viewportSizeHint() const override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQTableViewCall18 call = reinterpret_cast<CuteQTableViewCall18>(taken[18]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall19 cuteCall = reinterpret_cast<CuteQTableViewCall19>(taken[19]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QTableView::viewportSizeHint();
   }
@@ -1212,11 +1250,11 @@ public:
 #if QT_CONFIG(tableview)
   //  int QTableView::sizeHintForRow(int row) const
   int sizeHintForRow(int row) const override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQTableViewCall19 call = reinterpret_cast<CuteQTableViewCall19>(taken[19]);
-      int given = call(this, row, &handled);
-      if (handled) return given;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall20 cuteCall = reinterpret_cast<CuteQTableViewCall20>(taken[20]);
+      int cuteGiven = cuteCall(this, row, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTableView::sizeHintForRow(row);
   }
@@ -1227,11 +1265,11 @@ public:
 #if QT_CONFIG(tableview)
   //  int QTableView::sizeHintForColumn(int column) const
   int sizeHintForColumn(int column) const override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQTableViewCall20 call = reinterpret_cast<CuteQTableViewCall20>(taken[20]);
-      int given = call(this, column, &handled);
-      if (handled) return given;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall21 cuteCall = reinterpret_cast<CuteQTableViewCall21>(taken[21]);
+      int cuteGiven = cuteCall(this, column, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTableView::sizeHintForColumn(column);
   }
@@ -1242,11 +1280,11 @@ public:
 #if QT_CONFIG(tableview)
   //  void QTableView::verticalScrollbarAction(int action)
   void verticalScrollbarAction(int action) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQTableViewCall21 call = reinterpret_cast<CuteQTableViewCall21>(taken[21]);
-      call(this, action, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall22 cuteCall = reinterpret_cast<CuteQTableViewCall22>(taken[22]);
+      cuteCall(this, action, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::verticalScrollbarAction(action);
   }
@@ -1257,11 +1295,11 @@ public:
 #if QT_CONFIG(tableview)
   //  void QTableView::horizontalScrollbarAction(int action)
   void horizontalScrollbarAction(int action) override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQTableViewCall22 call = reinterpret_cast<CuteQTableViewCall22>(taken[22]);
-      call(this, action, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall23 cuteCall = reinterpret_cast<CuteQTableViewCall23>(taken[23]);
+      cuteCall(this, action, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::horizontalScrollbarAction(action);
   }
@@ -1272,11 +1310,11 @@ public:
 #if QT_CONFIG(tableview)
   //  bool QTableView::isIndexHidden(const QModelIndex &index) const
   bool isIndexHidden(const QModelIndex &index) const override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQTableViewCall23 call = reinterpret_cast<CuteQTableViewCall23>(taken[23]);
-      bool given = call(this, &index, &handled);
-      if (handled) return given;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall24 cuteCall = reinterpret_cast<CuteQTableViewCall24>(taken[24]);
+      bool cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTableView::isIndexHidden(index);
   }
@@ -1290,11 +1328,11 @@ public:
   void selectionChanged(
       const QItemSelection &selected,
       const QItemSelection &deselected) override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQTableViewCall24 call = reinterpret_cast<CuteQTableViewCall24>(taken[24]);
-      call(this, &selected, &deselected, &handled);
-      if (handled) return;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall25 cuteCall = reinterpret_cast<CuteQTableViewCall25>(taken[25]);
+      cuteCall(this, &selected, &deselected, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::selectionChanged(selected, deselected);
   }
@@ -1308,11 +1346,11 @@ public:
   void currentChanged(
       const QModelIndex &current,
       const QModelIndex &previous) override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQTableViewCall25 call = reinterpret_cast<CuteQTableViewCall25>(taken[25]);
-      call(this, &current, &previous, &handled);
-      if (handled) return;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall26 cuteCall = reinterpret_cast<CuteQTableViewCall26>(taken[26]);
+      cuteCall(this, &current, &previous, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTableView::currentChanged(current, previous);
   }
@@ -1322,11 +1360,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::keyboardSearch(const QString &search)
   void keyboardSearch(const QString &search) override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQTableViewCall26 call = reinterpret_cast<CuteQTableViewCall26>(taken[26]);
-      call(this, &search, &handled);
-      if (handled) return;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall27 cuteCall = reinterpret_cast<CuteQTableViewCall27>(taken[27]);
+      cuteCall(this, &search, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::keyboardSearch(search);
   }
@@ -1337,11 +1375,11 @@ public:
   //      QModelIndex &index) const
   QAbstractItemDelegate *itemDelegateForIndex(
       const QModelIndex &index) const override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQTableViewCall27 call = reinterpret_cast<CuteQTableViewCall27>(taken[27]);
-      void * given = call(this, &index, &handled);
-      if (handled) return static_cast<QAbstractItemDelegate *>(given);
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall28 cuteCall = reinterpret_cast<CuteQTableViewCall28>(taken[28]);
+      void * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstractItemDelegate *>(cuteGiven);
     }
     return QAbstractItemView::itemDelegateForIndex(index);
   }
@@ -1351,11 +1389,11 @@ public:
   //  QVariant QAbstractItemView::inputMethodQuery(Qt::InputMethodQuery
   //      query) const
   QVariant inputMethodQuery(Qt::InputMethodQuery query) const override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQTableViewCall28 call = reinterpret_cast<CuteQTableViewCall28>(taken[28]);
-      const QVariant * given = call(this, static_cast<int>(query), &handled);
-      if (handled && given) return *given;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall29 cuteCall = reinterpret_cast<CuteQTableViewCall29>(taken[29]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(query), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractItemView::inputMethodQuery(query);
   }
@@ -1364,11 +1402,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::reset()
   void reset() override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQTableViewCall29 call = reinterpret_cast<CuteQTableViewCall29>(taken[29]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall30 cuteCall = reinterpret_cast<CuteQTableViewCall30>(taken[30]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::reset();
   }
@@ -1377,13 +1415,30 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::selectAll()
   void selectAll() override {
-    if (taken[30]) {
-      int handled = 0;
-      CuteQTableViewCall30 call = reinterpret_cast<CuteQTableViewCall30>(taken[30]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall31 cuteCall = reinterpret_cast<CuteQTableViewCall31>(taken[31]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::selectAll();
+  }
+#endif  // QT_CONFIG(itemviews)
+
+#if QT_CONFIG(itemviews)
+  //  void QAbstractItemView::dataChanged(const QModelIndex &topLeft, const
+  //      QModelIndex &bottomRight, const QList<int> &roles)
+  void dataChanged(
+      const QModelIndex &topLeft,
+      const QModelIndex &bottomRight,
+      const QList<int> &roles) override {
+    if (taken[32]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall32 cuteCall = reinterpret_cast<CuteQTableViewCall32>(taken[32]);
+      cuteCall(this, &topLeft, &bottomRight, &roles, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QAbstractItemView::dataChanged(topLeft, bottomRight, roles);
   }
 #endif  // QT_CONFIG(itemviews)
 
@@ -1391,11 +1446,11 @@ public:
   //  void QAbstractItemView::rowsInserted(const QModelIndex &parent, int
   //      start, int end)
   void rowsInserted(const QModelIndex &parent, int start, int end) override {
-    if (taken[31]) {
-      int handled = 0;
-      CuteQTableViewCall31 call = reinterpret_cast<CuteQTableViewCall31>(taken[31]);
-      call(this, &parent, start, end, &handled);
-      if (handled) return;
+    if (taken[33]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall33 cuteCall = reinterpret_cast<CuteQTableViewCall33>(taken[33]);
+      cuteCall(this, &parent, start, end, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::rowsInserted(parent, start, end);
   }
@@ -1408,11 +1463,11 @@ public:
       const QModelIndex &parent,
       int start,
       int end) override {
-    if (taken[32]) {
-      int handled = 0;
-      CuteQTableViewCall32 call = reinterpret_cast<CuteQTableViewCall32>(taken[32]);
-      call(this, &parent, start, end, &handled);
-      if (handled) return;
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall34 cuteCall = reinterpret_cast<CuteQTableViewCall34>(taken[34]);
+      cuteCall(this, &parent, start, end, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::rowsAboutToBeRemoved(parent, start, end);
   }
@@ -1421,11 +1476,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::updateEditorData()
   void updateEditorData() override {
-    if (taken[33]) {
-      int handled = 0;
-      CuteQTableViewCall33 call = reinterpret_cast<CuteQTableViewCall33>(taken[33]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[35]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall35 cuteCall = reinterpret_cast<CuteQTableViewCall35>(taken[35]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::updateEditorData();
   }
@@ -1434,11 +1489,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::updateEditorGeometries()
   void updateEditorGeometries() override {
-    if (taken[34]) {
-      int handled = 0;
-      CuteQTableViewCall34 call = reinterpret_cast<CuteQTableViewCall34>(taken[34]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[36]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall36 cuteCall = reinterpret_cast<CuteQTableViewCall36>(taken[36]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::updateEditorGeometries();
   }
@@ -1447,11 +1502,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::verticalScrollbarValueChanged(int value)
   void verticalScrollbarValueChanged(int value) override {
-    if (taken[35]) {
-      int handled = 0;
-      CuteQTableViewCall35 call = reinterpret_cast<CuteQTableViewCall35>(taken[35]);
-      call(this, value, &handled);
-      if (handled) return;
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall37 cuteCall = reinterpret_cast<CuteQTableViewCall37>(taken[37]);
+      cuteCall(this, value, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::verticalScrollbarValueChanged(value);
   }
@@ -1460,11 +1515,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::horizontalScrollbarValueChanged(int value)
   void horizontalScrollbarValueChanged(int value) override {
-    if (taken[36]) {
-      int handled = 0;
-      CuteQTableViewCall36 call = reinterpret_cast<CuteQTableViewCall36>(taken[36]);
-      call(this, value, &handled);
-      if (handled) return;
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall38 cuteCall = reinterpret_cast<CuteQTableViewCall38>(taken[38]);
+      cuteCall(this, value, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::horizontalScrollbarValueChanged(value);
   }
@@ -1476,11 +1531,11 @@ public:
   void closeEditor(
       QWidget *editor,
       QAbstractItemDelegate::EndEditHint hint) override {
-    if (taken[37]) {
-      int handled = 0;
-      CuteQTableViewCall37 call = reinterpret_cast<CuteQTableViewCall37>(taken[37]);
-      call(this, editor, static_cast<int>(hint), &handled);
-      if (handled) return;
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall39 cuteCall = reinterpret_cast<CuteQTableViewCall39>(taken[39]);
+      cuteCall(this, editor, static_cast<int>(hint), &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::closeEditor(editor, hint);
   }
@@ -1489,11 +1544,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::commitData(QWidget *editor)
   void commitData(QWidget *editor) override {
-    if (taken[38]) {
-      int handled = 0;
-      CuteQTableViewCall38 call = reinterpret_cast<CuteQTableViewCall38>(taken[38]);
-      call(this, editor, &handled);
-      if (handled) return;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall40 cuteCall = reinterpret_cast<CuteQTableViewCall40>(taken[40]);
+      cuteCall(this, editor, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::commitData(editor);
   }
@@ -1502,11 +1557,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::editorDestroyed(QObject *editor)
   void editorDestroyed(QObject *editor) override {
-    if (taken[39]) {
-      int handled = 0;
-      CuteQTableViewCall39 call = reinterpret_cast<CuteQTableViewCall39>(taken[39]);
-      call(this, editor, &handled);
-      if (handled) return;
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall41 cuteCall = reinterpret_cast<CuteQTableViewCall41>(taken[41]);
+      cuteCall(this, editor, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::editorDestroyed(editor);
   }
@@ -1519,11 +1574,11 @@ public:
       const QModelIndex &index,
       QAbstractItemView::EditTrigger trigger,
       QEvent *event) override {
-    if (taken[40]) {
-      int handled = 0;
-      CuteQTableViewCall40 call = reinterpret_cast<CuteQTableViewCall40>(taken[40]);
-      bool given = call(this, &index, static_cast<int>(trigger), event, &handled);
-      if (handled) return given;
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall42 cuteCall = reinterpret_cast<CuteQTableViewCall42>(taken[42]);
+      bool cuteGiven = cuteCall(this, &index, static_cast<int>(trigger), event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemView::edit(index, trigger, event);
   }
@@ -1536,11 +1591,11 @@ public:
   QItemSelectionModel::SelectionFlags selectionCommand(
       const QModelIndex &index,
       const QEvent *event) const override {
-    if (taken[41]) {
-      int handled = 0;
-      CuteQTableViewCall41 call = reinterpret_cast<CuteQTableViewCall41>(taken[41]);
-      int given = call(this, &index, event, &handled);
-      if (handled) return QFlags<QItemSelectionModel::SelectionFlag>::fromInt(given);
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall43 cuteCall = reinterpret_cast<CuteQTableViewCall43>(taken[43]);
+      int cuteGiven = cuteCall(this, &index, event, &cuteHandled);
+      if (cuteHandled) return QFlags<QItemSelectionModel::SelectionFlag>::fromInt(cuteGiven);
     }
     return QAbstractItemView::selectionCommand(index, event);
   }
@@ -1550,11 +1605,11 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QAbstractItemView::startDrag(Qt::DropActions supportedActions)
   void startDrag(Qt::DropActions supportedActions) override {
-    if (taken[42]) {
-      int handled = 0;
-      CuteQTableViewCall42 call = reinterpret_cast<CuteQTableViewCall42>(taken[42]);
-      call(this, static_cast<int>(supportedActions.toInt()), &handled);
-      if (handled) return;
+    if (taken[44]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall44 cuteCall = reinterpret_cast<CuteQTableViewCall44>(taken[44]);
+      cuteCall(this, static_cast<int>(supportedActions.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::startDrag(supportedActions);
   }
@@ -1564,11 +1619,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  bool QAbstractItemView::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
-    if (taken[43]) {
-      int handled = 0;
-      CuteQTableViewCall43 call = reinterpret_cast<CuteQTableViewCall43>(taken[43]);
-      bool given = call(this, next, &handled);
-      if (handled) return given;
+    if (taken[45]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall45 cuteCall = reinterpret_cast<CuteQTableViewCall45>(taken[45]);
+      bool cuteGiven = cuteCall(this, next, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemView::focusNextPrevChild(next);
   }
@@ -1578,11 +1633,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  bool QAbstractItemView::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[44]) {
-      int handled = 0;
-      CuteQTableViewCall44 call = reinterpret_cast<CuteQTableViewCall44>(taken[44]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[46]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall46 cuteCall = reinterpret_cast<CuteQTableViewCall46>(taken[46]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemView::event(event);
   }
@@ -1593,11 +1648,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  bool QAbstractItemView::viewportEvent(QEvent *event)
   bool viewportEvent(QEvent *event) override {
-    if (taken[45]) {
-      int handled = 0;
-      CuteQTableViewCall45 call = reinterpret_cast<CuteQTableViewCall45>(taken[45]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[47]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall47 cuteCall = reinterpret_cast<CuteQTableViewCall47>(taken[47]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemView::viewportEvent(event);
   }
@@ -1607,11 +1662,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::mousePressEvent(QMouseEvent *event)
   void mousePressEvent(QMouseEvent *event) override {
-    if (taken[46]) {
-      int handled = 0;
-      CuteQTableViewCall46 call = reinterpret_cast<CuteQTableViewCall46>(taken[46]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[48]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall48 cuteCall = reinterpret_cast<CuteQTableViewCall48>(taken[48]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::mousePressEvent(event);
   }
@@ -1620,11 +1675,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::mouseMoveEvent(QMouseEvent *event)
   void mouseMoveEvent(QMouseEvent *event) override {
-    if (taken[47]) {
-      int handled = 0;
-      CuteQTableViewCall47 call = reinterpret_cast<CuteQTableViewCall47>(taken[47]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[49]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall49 cuteCall = reinterpret_cast<CuteQTableViewCall49>(taken[49]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::mouseMoveEvent(event);
   }
@@ -1633,11 +1688,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::mouseReleaseEvent(QMouseEvent *event)
   void mouseReleaseEvent(QMouseEvent *event) override {
-    if (taken[48]) {
-      int handled = 0;
-      CuteQTableViewCall48 call = reinterpret_cast<CuteQTableViewCall48>(taken[48]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[50]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall50 cuteCall = reinterpret_cast<CuteQTableViewCall50>(taken[50]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::mouseReleaseEvent(event);
   }
@@ -1646,11 +1701,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::mouseDoubleClickEvent(QMouseEvent *event)
   void mouseDoubleClickEvent(QMouseEvent *event) override {
-    if (taken[49]) {
-      int handled = 0;
-      CuteQTableViewCall49 call = reinterpret_cast<CuteQTableViewCall49>(taken[49]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[51]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall51 cuteCall = reinterpret_cast<CuteQTableViewCall51>(taken[51]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::mouseDoubleClickEvent(event);
   }
@@ -1660,11 +1715,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::dragEnterEvent(QDragEnterEvent *event)
   void dragEnterEvent(QDragEnterEvent *event) override {
-    if (taken[50]) {
-      int handled = 0;
-      CuteQTableViewCall50 call = reinterpret_cast<CuteQTableViewCall50>(taken[50]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[52]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall52 cuteCall = reinterpret_cast<CuteQTableViewCall52>(taken[52]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::dragEnterEvent(event);
   }
@@ -1675,11 +1730,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::dragMoveEvent(QDragMoveEvent *event)
   void dragMoveEvent(QDragMoveEvent *event) override {
-    if (taken[51]) {
-      int handled = 0;
-      CuteQTableViewCall51 call = reinterpret_cast<CuteQTableViewCall51>(taken[51]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[53]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall53 cuteCall = reinterpret_cast<CuteQTableViewCall53>(taken[53]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::dragMoveEvent(event);
   }
@@ -1690,11 +1745,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::dragLeaveEvent(QDragLeaveEvent *event)
   void dragLeaveEvent(QDragLeaveEvent *event) override {
-    if (taken[52]) {
-      int handled = 0;
-      CuteQTableViewCall52 call = reinterpret_cast<CuteQTableViewCall52>(taken[52]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[54]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall54 cuteCall = reinterpret_cast<CuteQTableViewCall54>(taken[54]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::dragLeaveEvent(event);
   }
@@ -1704,11 +1759,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
-    if (taken[53]) {
-      int handled = 0;
-      CuteQTableViewCall53 call = reinterpret_cast<CuteQTableViewCall53>(taken[53]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[55]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall55 cuteCall = reinterpret_cast<CuteQTableViewCall55>(taken[55]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::focusInEvent(event);
   }
@@ -1717,11 +1772,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
-    if (taken[54]) {
-      int handled = 0;
-      CuteQTableViewCall54 call = reinterpret_cast<CuteQTableViewCall54>(taken[54]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[56]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall56 cuteCall = reinterpret_cast<CuteQTableViewCall56>(taken[56]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::focusOutEvent(event);
   }
@@ -1730,11 +1785,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::keyPressEvent(QKeyEvent *event)
   void keyPressEvent(QKeyEvent *event) override {
-    if (taken[55]) {
-      int handled = 0;
-      CuteQTableViewCall55 call = reinterpret_cast<CuteQTableViewCall55>(taken[55]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[57]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall57 cuteCall = reinterpret_cast<CuteQTableViewCall57>(taken[57]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::keyPressEvent(event);
   }
@@ -1743,11 +1798,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::resizeEvent(QResizeEvent *event)
   void resizeEvent(QResizeEvent *event) override {
-    if (taken[56]) {
-      int handled = 0;
-      CuteQTableViewCall56 call = reinterpret_cast<CuteQTableViewCall56>(taken[56]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[58]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall58 cuteCall = reinterpret_cast<CuteQTableViewCall58>(taken[58]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::resizeEvent(event);
   }
@@ -1756,11 +1811,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  void QAbstractItemView::inputMethodEvent(QInputMethodEvent *event)
   void inputMethodEvent(QInputMethodEvent *event) override {
-    if (taken[57]) {
-      int handled = 0;
-      CuteQTableViewCall57 call = reinterpret_cast<CuteQTableViewCall57>(taken[57]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[59]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall59 cuteCall = reinterpret_cast<CuteQTableViewCall59>(taken[59]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractItemView::inputMethodEvent(event);
   }
@@ -1770,11 +1825,11 @@ public:
 #if QT_CONFIG(itemviews)
   //  bool QAbstractItemView::eventFilter(QObject *object, QEvent *event)
   bool eventFilter(QObject *object, QEvent *event) override {
-    if (taken[58]) {
-      int handled = 0;
-      CuteQTableViewCall58 call = reinterpret_cast<CuteQTableViewCall58>(taken[58]);
-      bool given = call(this, object, event, &handled);
-      if (handled) return given;
+    if (taken[60]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall60 cuteCall = reinterpret_cast<CuteQTableViewCall60>(taken[60]);
+      bool cuteGiven = cuteCall(this, object, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractItemView::eventFilter(object, event);
   }
@@ -1784,11 +1839,11 @@ public:
 #if QT_CONFIG(scrollarea)
   //  QSize QAbstractScrollArea::minimumSizeHint() const
   QSize minimumSizeHint() const override {
-    if (taken[59]) {
-      int handled = 0;
-      CuteQTableViewCall59 call = reinterpret_cast<CuteQTableViewCall59>(taken[59]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[61]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall61 cuteCall = reinterpret_cast<CuteQTableViewCall61>(taken[61]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractScrollArea::minimumSizeHint();
   }
@@ -1797,11 +1852,11 @@ public:
 #if QT_CONFIG(scrollarea)
   //  QSize QAbstractScrollArea::sizeHint() const
   QSize sizeHint() const override {
-    if (taken[60]) {
-      int handled = 0;
-      CuteQTableViewCall60 call = reinterpret_cast<CuteQTableViewCall60>(taken[60]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[62]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall62 cuteCall = reinterpret_cast<CuteQTableViewCall62>(taken[62]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractScrollArea::sizeHint();
   }
@@ -1810,11 +1865,11 @@ public:
 #if QT_CONFIG(scrollarea)
   //  void QAbstractScrollArea::setupViewport(QWidget *viewport)
   void setupViewport(QWidget *viewport) override {
-    if (taken[61]) {
-      int handled = 0;
-      CuteQTableViewCall61 call = reinterpret_cast<CuteQTableViewCall61>(taken[61]);
-      call(this, viewport, &handled);
-      if (handled) return;
+    if (taken[63]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall63 cuteCall = reinterpret_cast<CuteQTableViewCall63>(taken[63]);
+      cuteCall(this, viewport, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractScrollArea::setupViewport(viewport);
   }
@@ -1824,11 +1879,11 @@ public:
 #if QT_CONFIG(scrollarea)
   //  void QAbstractScrollArea::wheelEvent(QWheelEvent *a0)
   void wheelEvent(QWheelEvent *a0) override {
-    if (taken[62]) {
-      int handled = 0;
-      CuteQTableViewCall62 call = reinterpret_cast<CuteQTableViewCall62>(taken[62]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[64]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall64 cuteCall = reinterpret_cast<CuteQTableViewCall64>(taken[64]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractScrollArea::wheelEvent(a0);
   }
@@ -1839,11 +1894,11 @@ public:
 #if QT_CONFIG(scrollarea)
   //  void QAbstractScrollArea::contextMenuEvent(QContextMenuEvent *a0)
   void contextMenuEvent(QContextMenuEvent *a0) override {
-    if (taken[63]) {
-      int handled = 0;
-      CuteQTableViewCall63 call = reinterpret_cast<CuteQTableViewCall63>(taken[63]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[65]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall65 cuteCall = reinterpret_cast<CuteQTableViewCall65>(taken[65]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractScrollArea::contextMenuEvent(a0);
   }
@@ -1852,132 +1907,132 @@ public:
 
   //  void QFrame::changeEvent(QEvent *a0)
   void changeEvent(QEvent *a0) override {
-    if (taken[64]) {
-      int handled = 0;
-      CuteQTableViewCall64 call = reinterpret_cast<CuteQTableViewCall64>(taken[64]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[66]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall66 cuteCall = reinterpret_cast<CuteQTableViewCall66>(taken[66]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFrame::changeEvent(a0);
   }
 
   //  void QFrame::initStyleOption(QStyleOptionFrame *option) const
   void initStyleOption(QStyleOptionFrame *option) const override {
-    if (taken[65]) {
-      int handled = 0;
-      CuteQTableViewCall65 call = reinterpret_cast<CuteQTableViewCall65>(taken[65]);
-      call(this, option, &handled);
-      if (handled) return;
+    if (taken[67]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall67 cuteCall = reinterpret_cast<CuteQTableViewCall67>(taken[67]);
+      cuteCall(this, option, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFrame::initStyleOption(option);
   }
 
   //  int QWidget::devType() const
   int devType() const override {
-    if (taken[66]) {
-      int handled = 0;
-      CuteQTableViewCall66 call = reinterpret_cast<CuteQTableViewCall66>(taken[66]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[68]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall68 cuteCall = reinterpret_cast<CuteQTableViewCall68>(taken[68]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::devType();
   }
 
   //  void QWidget::setVisible(bool visible)
   void setVisible(bool visible) override {
-    if (taken[67]) {
-      int handled = 0;
-      CuteQTableViewCall67 call = reinterpret_cast<CuteQTableViewCall67>(taken[67]);
-      call(this, visible, &handled);
-      if (handled) return;
+    if (taken[69]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall69 cuteCall = reinterpret_cast<CuteQTableViewCall69>(taken[69]);
+      cuteCall(this, visible, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::setVisible(visible);
   }
 
   //  int QWidget::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
-    if (taken[68]) {
-      int handled = 0;
-      CuteQTableViewCall68 call = reinterpret_cast<CuteQTableViewCall68>(taken[68]);
-      int given = call(this, a0, &handled);
-      if (handled) return given;
+    if (taken[70]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall70 cuteCall = reinterpret_cast<CuteQTableViewCall70>(taken[70]);
+      int cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::heightForWidth(a0);
   }
 
   //  bool QWidget::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
-    if (taken[69]) {
-      int handled = 0;
-      CuteQTableViewCall69 call = reinterpret_cast<CuteQTableViewCall69>(taken[69]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[71]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall71 cuteCall = reinterpret_cast<CuteQTableViewCall71>(taken[71]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::hasHeightForWidth();
   }
 
   //  QPaintEngine *QWidget::paintEngine() const
   QPaintEngine *paintEngine() const override {
-    if (taken[70]) {
-      int handled = 0;
-      CuteQTableViewCall70 call = reinterpret_cast<CuteQTableViewCall70>(taken[70]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+    if (taken[72]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall72 cuteCall = reinterpret_cast<CuteQTableViewCall72>(taken[72]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QWidget::paintEngine();
   }
 
   //  void QWidget::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
-    if (taken[71]) {
-      int handled = 0;
-      CuteQTableViewCall71 call = reinterpret_cast<CuteQTableViewCall71>(taken[71]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[73]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall73 cuteCall = reinterpret_cast<CuteQTableViewCall73>(taken[73]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::keyReleaseEvent(event);
   }
 
   //  void QWidget::enterEvent(QEnterEvent *event)
   void enterEvent(QEnterEvent *event) override {
-    if (taken[72]) {
-      int handled = 0;
-      CuteQTableViewCall72 call = reinterpret_cast<CuteQTableViewCall72>(taken[72]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[74]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall74 cuteCall = reinterpret_cast<CuteQTableViewCall74>(taken[74]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::enterEvent(event);
   }
 
   //  void QWidget::leaveEvent(QEvent *event)
   void leaveEvent(QEvent *event) override {
-    if (taken[73]) {
-      int handled = 0;
-      CuteQTableViewCall73 call = reinterpret_cast<CuteQTableViewCall73>(taken[73]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[75]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall75 cuteCall = reinterpret_cast<CuteQTableViewCall75>(taken[75]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::leaveEvent(event);
   }
 
   //  void QWidget::moveEvent(QMoveEvent *event)
   void moveEvent(QMoveEvent *event) override {
-    if (taken[74]) {
-      int handled = 0;
-      CuteQTableViewCall74 call = reinterpret_cast<CuteQTableViewCall74>(taken[74]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[76]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall76 cuteCall = reinterpret_cast<CuteQTableViewCall76>(taken[76]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::moveEvent(event);
   }
 
   //  void QWidget::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
-    if (taken[75]) {
-      int handled = 0;
-      CuteQTableViewCall75 call = reinterpret_cast<CuteQTableViewCall75>(taken[75]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[77]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall77 cuteCall = reinterpret_cast<CuteQTableViewCall77>(taken[77]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::closeEvent(event);
   }
@@ -1985,11 +2040,11 @@ public:
 #if QT_CONFIG(tabletevent)
   //  void QWidget::tabletEvent(QTabletEvent *event)
   void tabletEvent(QTabletEvent *event) override {
-    if (taken[76]) {
-      int handled = 0;
-      CuteQTableViewCall76 call = reinterpret_cast<CuteQTableViewCall76>(taken[76]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[78]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall78 cuteCall = reinterpret_cast<CuteQTableViewCall78>(taken[78]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::tabletEvent(event);
   }
@@ -1998,11 +2053,11 @@ public:
 #if !defined(QT_NO_ACTION)
   //  void QWidget::actionEvent(QActionEvent *event)
   void actionEvent(QActionEvent *event) override {
-    if (taken[77]) {
-      int handled = 0;
-      CuteQTableViewCall77 call = reinterpret_cast<CuteQTableViewCall77>(taken[77]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[79]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall79 cuteCall = reinterpret_cast<CuteQTableViewCall79>(taken[79]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::actionEvent(event);
   }
@@ -2010,66 +2065,66 @@ public:
 
   //  void QWidget::showEvent(QShowEvent *event)
   void showEvent(QShowEvent *event) override {
-    if (taken[78]) {
-      int handled = 0;
-      CuteQTableViewCall78 call = reinterpret_cast<CuteQTableViewCall78>(taken[78]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[80]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall80 cuteCall = reinterpret_cast<CuteQTableViewCall80>(taken[80]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::showEvent(event);
   }
 
   //  void QWidget::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
-    if (taken[79]) {
-      int handled = 0;
-      CuteQTableViewCall79 call = reinterpret_cast<CuteQTableViewCall79>(taken[79]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[81]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall81 cuteCall = reinterpret_cast<CuteQTableViewCall81>(taken[81]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::hideEvent(event);
   }
 
   //  int QWidget::metric(PaintDeviceMetric a0) const
   int metric(QPaintDevice::PaintDeviceMetric a0) const override {
-    if (taken[80]) {
-      int handled = 0;
-      CuteQTableViewCall80 call = reinterpret_cast<CuteQTableViewCall80>(taken[80]);
-      int given = call(this, static_cast<int>(a0), &handled);
-      if (handled) return given;
+    if (taken[82]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall82 cuteCall = reinterpret_cast<CuteQTableViewCall82>(taken[82]);
+      int cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::metric(a0);
   }
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[81]) {
-      int handled = 0;
-      CuteQTableViewCall81 call = reinterpret_cast<CuteQTableViewCall81>(taken[81]);
-      call(this, painter, &handled);
-      if (handled) return;
+    if (taken[83]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall83 cuteCall = reinterpret_cast<CuteQTableViewCall83>(taken[83]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::initPainter(painter);
   }
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[82]) {
-      int handled = 0;
-      CuteQTableViewCall82 call = reinterpret_cast<CuteQTableViewCall82>(taken[82]);
-      void * given = call(this, offset, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+    if (taken[84]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall84 cuteCall = reinterpret_cast<CuteQTableViewCall84>(taken[84]);
+      void * cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QWidget::redirected(offset);
   }
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[83]) {
-      int handled = 0;
-      CuteQTableViewCall83 call = reinterpret_cast<CuteQTableViewCall83>(taken[83]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+    if (taken[85]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall85 cuteCall = reinterpret_cast<CuteQTableViewCall85>(taken[85]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QWidget::sharedPainter();
   }
@@ -2077,11 +2132,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[84]) {
-      int handled = 0;
-      CuteQTableViewCall84 call = reinterpret_cast<CuteQTableViewCall84>(taken[84]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[86]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall86 cuteCall = reinterpret_cast<CuteQTableViewCall86>(taken[86]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -2090,11 +2145,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[85]) {
-      int handled = 0;
-      CuteQTableViewCall85 call = reinterpret_cast<CuteQTableViewCall85>(taken[85]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[87]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall87 cuteCall = reinterpret_cast<CuteQTableViewCall87>(taken[87]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -2103,11 +2158,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[86]) {
-      int handled = 0;
-      CuteQTableViewCall86 call = reinterpret_cast<CuteQTableViewCall86>(taken[86]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[88]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall88 cuteCall = reinterpret_cast<CuteQTableViewCall88>(taken[88]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -2116,15 +2171,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[87]) {
-      int handled = 0;
-      CuteQTableViewCall87 call = reinterpret_cast<CuteQTableViewCall87>(taken[87]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[89]) {
+      int cuteHandled = 0;
+      CuteQTableViewCall89 cuteCall = reinterpret_cast<CuteQTableViewCall89>(taken[89]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QTableView::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QTableView::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QTableView::metaObject() const
@@ -2792,6 +2890,13 @@ bool ritual_take_QTableView(QTableView *self, const char *key, void *call) {
   return static_cast<CuteQTableView *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QTableView, for the extra method lists of
+//      the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QTableView() {
+  return &QTableView::staticMetaObject;
+}
+
 //  void QTableView::setModel(QAbstractItemModel *model)
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN10QTableView8setModelEP18QAbstractItemModel(
@@ -3031,6 +3136,24 @@ QModelIndex *ritual_own_ZN10QTableView10moveCursorEN17QAbstractItemView12CursorA
       static_cast<OwnQTableView *>(self)->OwnQTableView::moveCursor(
           cursorAction,
           QFlags<Qt::KeyboardModifier>::fromInt(modifiers)));
+}
+
+#endif  // QT_CONFIG(tableview)
+#endif  // QT_CONFIG(tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(tableview)
+#if QT_CONFIG(tableview)
+
+//  QModelIndexList QTableView::selectedIndexes() const
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_own_ZNK10QTableView15selectedIndexesEv(
+    const QTableView *self) {
+  return new QList<QModelIndex>(
+      static_cast<const OwnQTableView *>(self)->OwnQTableView::selectedIndexes());
 }
 
 #endif  // QT_CONFIG(tableview)

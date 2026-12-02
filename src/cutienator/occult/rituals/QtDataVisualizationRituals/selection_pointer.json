@@ -42,6 +42,7 @@
     ],
     "ritual_cast_SelectionPointer_QOpenGLFunctions": ["address", "address"],
     "ritual_take_SelectionPointer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_SelectionPointer": ["address"],
     "ritual_get_16SelectionPointer13m_labelShader": ["address", "address"],
     "ritual_set_16SelectionPointer13m_labelShader": [
       "nothing", "address", "address"

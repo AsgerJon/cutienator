@@ -143,6 +143,7 @@
     "ritual_take_QQuickEllipseShape": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickEllipseShape": ["address"],
     "ritual_own_ZN18QQuickEllipseShape10itemChangeEN10QQuickItem10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
     ],

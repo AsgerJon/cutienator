@@ -35,6 +35,7 @@
     "ritual_take_QmlSensorOutputRange": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QmlSensorOutputRange": ["address"],
     "ritual_get_20QmlSensorOutputRange3min": ["double", "address"],
     "ritual_set_20QmlSensorOutputRange3min": ["nothing", "address", "double"],
     "ritual_get_20QmlSensorOutputRange3max": ["double", "address"],

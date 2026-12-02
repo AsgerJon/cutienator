@@ -13,10 +13,10 @@
 typedef bool (*CuteQAccessibleTableCellInterfaceCall0)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef int (*CuteQAccessibleTableCellInterfaceCall1)(const void *, int *);
+typedef const QList<QAccessibleInterface *> * (*CuteQAccessibleTableCellInterfaceCall1)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef int (*CuteQAccessibleTableCellInterfaceCall2)(const void *, int *);
+typedef const QList<QAccessibleInterface *> * (*CuteQAccessibleTableCellInterfaceCall2)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 typedef int (*CuteQAccessibleTableCellInterfaceCall3)(const void *, int *);
@@ -25,12 +25,18 @@ typedef int (*CuteQAccessibleTableCellInterfaceCall3)(const void *, int *);
 typedef int (*CuteQAccessibleTableCellInterfaceCall4)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void * (*CuteQAccessibleTableCellInterfaceCall5)(const void *, int *);
+typedef int (*CuteQAccessibleTableCellInterfaceCall5)(const void *, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef int (*CuteQAccessibleTableCellInterfaceCall6)(const void *, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef void * (*CuteQAccessibleTableCellInterfaceCall7)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 class CuteQAccessibleTableCellInterface : public QAccessibleTableCellInterface {
 public:
   using QAccessibleTableCellInterface::QAccessibleTableCellInterface;
-  void *taken[6] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(accessibility)
@@ -40,32 +46,44 @@ public:
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK29QAccessibleTableCellInterface11columnIndexEv")) {
+    if (!std::strcmp(key, "_ZNK29QAccessibleTableCellInterface17columnHeaderCellsEv")) {
       taken[1] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK29QAccessibleTableCellInterface8rowIndexEv")) {
+    if (!std::strcmp(key, "_ZNK29QAccessibleTableCellInterface14rowHeaderCellsEv")) {
       taken[2] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK29QAccessibleTableCellInterface12columnExtentEv")) {
+    if (!std::strcmp(key, "_ZNK29QAccessibleTableCellInterface11columnIndexEv")) {
       taken[3] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK29QAccessibleTableCellInterface9rowExtentEv")) {
+    if (!std::strcmp(key, "_ZNK29QAccessibleTableCellInterface8rowIndexEv")) {
       taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK29QAccessibleTableCellInterface5tableEv")) {
+    if (!std::strcmp(key, "_ZNK29QAccessibleTableCellInterface12columnExtentEv")) {
       taken[5] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZNK29QAccessibleTableCellInterface9rowExtentEv")) {
+      taken[6] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZNK29QAccessibleTableCellInterface5tableEv")) {
+      taken[7] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
@@ -76,10 +94,38 @@ public:
   //  bool QAccessibleTableCellInterface::isSelected() const
   bool isSelected() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAccessibleTableCellInterfaceCall0 call = reinterpret_cast<CuteQAccessibleTableCellInterfaceCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAccessibleTableCellInterfaceCall0 cuteCall = reinterpret_cast<CuteQAccessibleTableCellInterfaceCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return bool();
+  }
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+  //  QList<QAccessibleInterface *>
+  //      QAccessibleTableCellInterface::columnHeaderCells() const
+  QList<QAccessibleInterface *> columnHeaderCells() const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQAccessibleTableCellInterfaceCall1 cuteCall = reinterpret_cast<CuteQAccessibleTableCellInterfaceCall1>(taken[1]);
+      const QList<QAccessibleInterface *> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return {};
+  }
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+  //  QList<QAccessibleInterface *>
+  //      QAccessibleTableCellInterface::rowHeaderCells() const
+  QList<QAccessibleInterface *> rowHeaderCells() const override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQAccessibleTableCellInterfaceCall2 cuteCall = reinterpret_cast<CuteQAccessibleTableCellInterfaceCall2>(taken[2]);
+      const QList<QAccessibleInterface *> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return {};
   }
@@ -88,65 +134,65 @@ public:
 #if QT_CONFIG(accessibility)
   //  int QAccessibleTableCellInterface::columnIndex() const
   int columnIndex() const override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQAccessibleTableCellInterfaceCall1 call = reinterpret_cast<CuteQAccessibleTableCellInterfaceCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQAccessibleTableCellInterfaceCall3 cuteCall = reinterpret_cast<CuteQAccessibleTableCellInterfaceCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 #endif  // QT_CONFIG(accessibility)
 
 #if QT_CONFIG(accessibility)
   //  int QAccessibleTableCellInterface::rowIndex() const
   int rowIndex() const override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQAccessibleTableCellInterfaceCall2 call = reinterpret_cast<CuteQAccessibleTableCellInterfaceCall2>(taken[2]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQAccessibleTableCellInterfaceCall4 cuteCall = reinterpret_cast<CuteQAccessibleTableCellInterfaceCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 #endif  // QT_CONFIG(accessibility)
 
 #if QT_CONFIG(accessibility)
   //  int QAccessibleTableCellInterface::columnExtent() const
   int columnExtent() const override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQAccessibleTableCellInterfaceCall3 call = reinterpret_cast<CuteQAccessibleTableCellInterfaceCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQAccessibleTableCellInterfaceCall5 cuteCall = reinterpret_cast<CuteQAccessibleTableCellInterfaceCall5>(taken[5]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 #endif  // QT_CONFIG(accessibility)
 
 #if QT_CONFIG(accessibility)
   //  int QAccessibleTableCellInterface::rowExtent() const
   int rowExtent() const override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQAccessibleTableCellInterfaceCall4 call = reinterpret_cast<CuteQAccessibleTableCellInterfaceCall4>(taken[4]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQAccessibleTableCellInterfaceCall6 cuteCall = reinterpret_cast<CuteQAccessibleTableCellInterfaceCall6>(taken[6]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 #endif  // QT_CONFIG(accessibility)
 
 #if QT_CONFIG(accessibility)
   //  QAccessibleInterface *QAccessibleTableCellInterface::table() const
   QAccessibleInterface *table() const override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQAccessibleTableCellInterfaceCall5 call = reinterpret_cast<CuteQAccessibleTableCellInterfaceCall5>(taken[5]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QAccessibleInterface *>(given);
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQAccessibleTableCellInterfaceCall7 cuteCall = reinterpret_cast<CuteQAccessibleTableCellInterfaceCall7>(taken[7]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(accessibility)
 };
@@ -224,6 +270,20 @@ bool ritual_take_QAccessibleTableCellInterface(
     const char *key,
     void *call) {
   return static_cast<CuteQAccessibleTableCellInterface *>(self)->take(key, call);
+}
+
+#endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(accessibility)
+
+//  QAccessibleTableCellInterface::QAccessibleTableCellInterface()
+extern "C" Q_DECL_EXPORT
+QAccessibleTableCellInterface *ritual_ZN29QAccessibleTableCellInterfaceC1Ev() {
+  return new CuteQAccessibleTableCellInterface();
 }
 
 #endif  // QT_CONFIG(accessibility)

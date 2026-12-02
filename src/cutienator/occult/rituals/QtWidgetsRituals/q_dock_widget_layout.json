@@ -53,6 +53,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_take_QDockWidgetLayout": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDockWidgetLayout": ["address"],
     "ritual_own_ZN17QDockWidgetLayout7addItemEP11QLayoutItem": [
       "nothing", "address", "address"
     ],

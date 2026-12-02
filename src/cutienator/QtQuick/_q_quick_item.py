@@ -18,7 +18,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QObject
+from ..QtCore import Qt, QList, QObject, QSet
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -882,8 +882,8 @@ class QQuickItem(QObject, QQmlParserStatus):
   #  'CuteSpace'.
   __implicit_from__ = ('QQuickItemPrivate',)
 
-  #  A C++ QQuickItem Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QQuickItem Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickItem'
 
@@ -4784,4 +4784,17 @@ QList.createKind(
     size='ritual_list_size_QQuickItem_ptr',
     at='ritual_list_at_QQuickItem_ptr',
     drop='ritual_list_drop_QQuickItem_ptr',
+)
+
+
+#  Qt's 'QSet<QQuickItem *>': the set of QQuickItem, which 'QSet[QQuickItem]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QQuickItem.
+QSet.createKind(
+    QQuickItem, 'address',
+    make='ritual_qset_make_QQuickItem_ptr',
+    add='ritual_qset_add_QQuickItem_ptr',
+    size='ritual_qset_size_QQuickItem_ptr',
+    at='ritual_qset_at_QQuickItem_ptr',
+    drop='ritual_qset_drop_QQuickItem_ptr',
 )

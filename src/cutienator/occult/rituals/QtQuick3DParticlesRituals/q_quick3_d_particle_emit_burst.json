@@ -54,6 +54,7 @@
     "ritual_take_QQuick3DParticleEmitBurst": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DParticleEmitBurst": ["address"],
     "ritual_own_ZN25QQuick3DParticleEmitBurst17componentCompleteEv": [
       "nothing", "address"
     ],

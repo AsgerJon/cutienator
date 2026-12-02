@@ -110,6 +110,16 @@ inline void QQmlTypeLoaderThread::dropThread(const QQmlDataBlob::Ptr &b)
     // Simply drop the reference to b
     Q_UNUSED(b);
 }
+
+//  from ../qtdeclarative/src/qml/qml/qqmltypeloaderthread.cpp, line 48, as _ZNK20QQmlTypeLoaderThread17networkReplyProxyEv
+#if QT_CONFIG(qml_network)
+inline QQmlTypeLoaderNetworkReplyProxy *QQmlTypeLoaderThread::networkReplyProxy() const
+{
+    Q_ASSERT(isThisThread());
+    Q_ASSERT(m_networkReplyProxy); // Must call networkAccessManager() first
+    return m_networkReplyProxy;
+}
+#endif  // QT_CONFIG(qml_network)
 //  -----------------------------------------------------------------------
 
 //  QQmlTypeLoaderThread::~QQmlTypeLoaderThread()

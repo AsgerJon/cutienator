@@ -88,6 +88,107 @@ inline QRayCastingServicePrivate::QRayCastingServicePrivate(const QString &descr
 {
 }
 }  // namespace Qt3DRender::RayCasting
+
+//  from ../qt3d/src/render/raycasting/qraycastingservice.cpp, line 37, as local:qraycastingservice.cpp:compareHitsDistance
+namespace Qt3DRender::RayCasting {
+using namespace Qt3DCore;
+namespace {
+inline bool compareHitsDistance(const Hit &a, const Hit &b)
+{
+    return a.distance < b.distance;
+}
+}  // namespace
+}  // namespace Qt3DRender::RayCasting
+
+//  from ../qt3d/src/render/raycasting/qraycastingservice.cpp, line 52, as local:qraycastingservice.cpp:reduceToFirstHit
+namespace Qt3DRender::RayCasting {
+using namespace Qt3DCore;
+namespace {
+inline Hit reduceToFirstHit(Hit &result, const Hit &intermediate)
+{
+    if (intermediate.intersects) {
+        if (result.distance == -1.0f ||
+                (intermediate.distance >= 0.0f &&
+                 intermediate.distance < result.distance))
+            result = intermediate;
+    }
+    return result;
+}
+}  // namespace
+}  // namespace Qt3DRender::RayCasting
+
+//  from ../qt3d/src/render/raycasting/qraycastingservice.cpp, line 64, as local:qraycastingservice.cpp:reduceToAllHits
+namespace Qt3DRender::RayCasting {
+using namespace Qt3DCore;
+namespace {
+inline QList<Hit> reduceToAllHits(QList<Hit> &results, const Hit &intermediate)
+{
+    if (intermediate.intersects)
+        results.push_back(intermediate);
+    return results;
+}
+}  // namespace
+}  // namespace Qt3DRender::RayCasting
+
+//  from ../qt3d/src/render/raycasting/qraycastingservice.cpp, line 86, as _ZN10Qt3DRender10RayCasting25QRayCastingServicePrivate8collidesERKNS0_6QRay3DEPNS0_23QBoundingVolumeProviderENS0_30QAbstractCollisionQueryService9QueryModeERKi
+namespace Qt3DRender::RayCasting {
+using namespace Qt3DCore;
+inline QCollisionQueryResult QRayCastingServicePrivate::collides(const QRay3D &ray, QBoundingVolumeProvider *provider,
+                                                          QAbstractCollisionQueryService::QueryMode mode, const QQueryHandle &handle)
+{
+    Q_Q(QRayCastingService);
+
+    const QList<QBoundingVolume *> volumes(provider->boundingVolumes());
+    QCollisionQueryResult result;
+    q->setResultHandle(result, handle);
+
+    CollisionGathererFunctor gathererFunctor;
+    gathererFunctor.ray = ray;
+
+    if (mode == QAbstractCollisionQueryService::FirstHit) {
+#if QT_CONFIG(concurrent)
+        Hit firstHit = QtConcurrent::blockingMappedReduced<Hit>(volumes, gathererFunctor, reduceToFirstHit);
+#else
+        Hit firstHit;
+        for (const QBoundingVolume *volume : volumes)
+            firstHit = reduceToFirstHit(firstHit, gathererFunctor(volume));
+#endif
+        if (firstHit.intersects)
+            q->addEntityHit(result, firstHit.id, firstHit.intersection, firstHit.distance, firstHit.uvw);
+    } else {
+#if QT_CONFIG(concurrent)
+        QList<Hit> hits = QtConcurrent::blockingMappedReduced<QList<Hit>>(volumes, gathererFunctor, reduceToAllHits);
+#else
+        QList<Hit> hits;
+        for (const QBoundingVolume *volume : volumes)
+            hits = reduceToAllHits(hits, gathererFunctor(volume));
+#endif
+        std::sort(hits.begin(), hits.end(), compareHitsDistance);
+        for (const Hit &hit : std::as_const(hits))
+            q->addEntityHit(result, hit.id, hit.intersection, hit.distance, hit.uvw);
+    }
+
+    return result;
+}
+}  // namespace Qt3DRender::RayCasting
+
+//  from ../qt3d/src/render/raycasting/qraycastingservice.cpp, line 124, as _ZN10Qt3DRender10RayCasting25QRayCastingServicePrivate8collidesERKNS0_6QRay3DEPKNS0_15QBoundingVolumeE
+namespace Qt3DRender::RayCasting {
+using namespace Qt3DCore;
+inline QCollisionQueryResult::Hit QRayCastingServicePrivate::collides(const QRay3D &ray, const QBoundingVolume *volume)
+{
+    QCollisionQueryResult::Hit result;
+    Hit hit = volumeRayIntersection(volume, ray);
+    if (hit.intersects)
+    {
+        result.m_distance = hit.distance;
+        result.m_entityId = hit.id;
+        result.m_intersection = hit.intersection;
+        result.m_uvw = hit.uvw;
+    }
+    return result;
+}
+}  // namespace Qt3DRender::RayCasting
 //  -----------------------------------------------------------------------
 
 //  Qt3DRender::RayCasting::QRayCastingServicePrivate::QRayCastingServicePriv

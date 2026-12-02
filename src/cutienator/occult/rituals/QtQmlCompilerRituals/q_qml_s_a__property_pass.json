@@ -37,6 +37,15 @@
     "ritual_own_ZN6QQmlSA12PropertyPass7onWriteERKNS_7ElementERK7QStringS3_S3_NS_14SourceLocationE": [
       "nothing", "address", "address", "text", "address", "address",
       "address"
-    ]
+    ],
+    "ritual_qset_make_QQmlSA__PropertyPass_ptr": ["address"],
+    "ritual_qset_add_QQmlSA__PropertyPass_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QQmlSA__PropertyPass_ptr": ["long long", "address"],
+    "ritual_qset_at_QQmlSA__PropertyPass_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QQmlSA__PropertyPass_ptr": ["nothing", "address"]
   }
 }

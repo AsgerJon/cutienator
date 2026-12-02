@@ -22,6 +22,7 @@
       "long long", "address", "chars", "long long"
     ],
     "ritual_take_QLocalUnixSocket": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QLocalUnixSocket": ["address"],
     "ritual_own_ZN16QLocalUnixSocket8readDataEPcx": [
       "long long", "address", "address", "long long"
     ]

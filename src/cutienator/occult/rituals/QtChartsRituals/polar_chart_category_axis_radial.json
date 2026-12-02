@@ -33,8 +33,15 @@
     "ritual_take_PolarChartCategoryAxisRadial": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_PolarChartCategoryAxisRadial": ["address"],
     "ritual_drop_PolarChartCategoryAxisRadial__QList_qreal": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK28PolarChartCategoryAxisRadial15calculateLayoutEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZN28PolarChartCategoryAxisRadial16createAxisLabelsERK5QListIdE": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -217,8 +217,8 @@ class QNetworkAccessBackend(QObject):
   #  QNetworkAccessBackend is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QNetworkAccessBackend.TargetType',)
 
-  #  A C++ QNetworkAccessBackend Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QNetworkAccessBackend Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QNetworkAccessBackend'
 
@@ -269,6 +269,12 @@ class QNetworkAccessBackend(QObject):
           ('_ZN21QNetworkAccessBackend15ignoreSslErrorsEv',
            ('nothing', 'nothing', ''),
            ()),
+          ('_ZN21QNetworkAccessBackend15ignoreSslErrorsERK5QListI9QSslError'
+           'E',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtNetwork:QSslError'),
+           )),
       ),
       'bytesAvailable': (
           ('_ZNK21QNetworkAccessBackend14bytesAvailableEv',
@@ -1114,11 +1120,14 @@ class QNetworkAccessBackend(QObject):
     """
     #  void QNetworkAccessBackend::ignoreSslErrors(const QList<QSslError>
     #      &errors)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN21QNetworkAccessBackend15ignoreSslErrorsERK5QListI9QSslEr'
-        'rorE',
-        self._valueOf(errors),
-    )
+        'rorE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QNetworkAccessBackend15ignoreSslErrorsERK5QListI9'
+          'QSslErrorE')
+    self.uglySide.call(ritual, self._valueOf(errors))
 
   def readPointer(self) -> QByteArrayView:
     """

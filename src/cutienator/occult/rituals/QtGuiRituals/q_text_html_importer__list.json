@@ -13,6 +13,15 @@
     "ritual_get_17QTextHtmlImporter4List8listNode": ["int", "address"],
     "ritual_set_17QTextHtmlImporter4List8listNode": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_list_make_QTextHtmlImporter__List": ["address"],
+    "ritual_list_add_QTextHtmlImporter__List": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QTextHtmlImporter__List": ["long long", "address"],
+    "ritual_list_at_QTextHtmlImporter__List": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QTextHtmlImporter__List": ["nothing", "address"]
   }
 }

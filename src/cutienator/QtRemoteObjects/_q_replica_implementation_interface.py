@@ -61,8 +61,8 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
   ------------------
 
   1 of the 11 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -92,9 +92,9 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QReplicaImplementationInterface'
 
-  #  A C++ QReplicaImplementationInterface Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QReplicaImplementationInterface Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QReplicaImplementationInterface'
 
   #  The functions Qt calls itself that QReplicaImplementationInterface is
@@ -106,16 +106,6 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
       'setProperties': (
           'void '
           'QReplicaImplementationInterface::setProperties(QVariantList &&)',
-      ),
-      '_q_send': (
-          'void '
-          'QReplicaImplementationInterface::_q_send(QMetaObject::Call, '
-          'int, const QVariantList &)',
-      ),
-      '_q_sendWithReply': (
-          'QRemoteObjectPendingCall '
-          'QReplicaImplementationInterface::_q_sendWithReply(QMetaObject::C'
-          'all, int, const QVariantList &)',
       ),
   }
 
@@ -160,6 +150,26 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
           ('_ZNK31QReplicaImplementationInterface4nodeEv',
            ('address', 'address', 'QtRemoteObjects:QRemoteObjectNode'),
            ()),
+      ),
+      '_q_send': (
+          ('_ZN31QReplicaImplementationInterface7_q_sendEN11QMetaObject4Cal'
+           'lEiRK5QListI8QVariantE',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'enum', 'QtCore:QMetaObject.Call'),
+               ('int', 'number', ''),
+               ('address', 'list', 'QList|QtCore:QVariant'),
+           )),
+      ),
+      '_q_sendWithReply': (
+          ('_ZN31QReplicaImplementationInterface16_q_sendWithReplyEN11QMeta'
+           'Object4CallEiRK5QListI8QVariantE',
+           ('address', 'value', 'QtRemoteObjects:QRemoteObjectPendingCall'),
+           (
+               ('int', 'enum', 'QtCore:QMetaObject.Call'),
+               ('int', 'number', ''),
+               ('address', 'list', 'QList|QtCore:QVariant'),
+           )),
       ),
   }
 
@@ -298,15 +308,15 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
     """
     Qt's
     'QReplicaImplementationInterface::QReplicaImplementationInterface()': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    class is abstract, so C++ cannot make one, and the Cute++ class does not
+    fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QReplicaImplementationInterface.__init__' has no cute function "
         "yet. Qt's "
         "'QReplicaImplementationInterface::QReplicaImplementationInterface()"
-        "': the class is abstract, so C++ cannot make one, and the C++ "
-        "class of ours does not fill in every function it leaves open.")
+        "': the class is abstract, so C++ cannot make one, and the Cute++ "
+        "class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,6 +358,7 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(QMetaObject.Call, int, QList[QVariant])
+  @abstract
   def _q_send(
       self,
       call: QMetaObject.Call,
@@ -355,9 +366,11 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
       args: QList[QVariant],
   ) -> None:
     """
-    Calls Qt's 'void
-    QReplicaImplementationInterface::_q_send(QMetaObject::Call call, int
-    index, const QVariantList &args)'.
+    Qt's 'void QReplicaImplementationInterface::_q_send(QMetaObject::Call
+    call, int index, const QVariantList &args)', an abstract method: a class
+    built on QReplicaImplementationInterface writes it, and Qt calls what it
+    wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qreplicaimplementationinterface.html#_q_send
@@ -376,16 +389,9 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QReplicaImplementationInterface::_q_send(QMetaObject::Call call,
-    #      int index, const QVariantList &args)
-    self._callAs(
-        'QReplicaImplementationInterface',
-        'ritual_ZN31QReplicaImplementationInterface7_q_sendEN11QMetaObject4'
-        'CallEiRK5QListI8QVariantE',
-        call.value, index, self._valueOf(args),
-    )
 
   @overload(QMetaObject.Call, int, QList[QVariant])
+  @abstract
   def _q_sendWithReply(
       self,
       call: QMetaObject.Call,
@@ -393,9 +399,12 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
       args: QList[QVariant],
   ) -> QRemoteObjectPendingCall:
     """
-    Calls Qt's 'QRemoteObjectPendingCall
+    Qt's 'QRemoteObjectPendingCall
     QReplicaImplementationInterface::_q_sendWithReply(QMetaObject::Call call,
-    int index, const QVariantList &args)'.
+    int index, const QVariantList &args)', an abstract method: a class built
+    on QReplicaImplementationInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qreplicaimplementationinterface.html
@@ -421,17 +430,6 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
       A new cute QRemoteObjectPendingCall around the copy Qt gave back.
       Python owns it.
     """
-    #  QRemoteObjectPendingCall
-    #      QReplicaImplementationInterface::_q_sendWithReply(QMetaObject::
-    #      Call call, int index, const QVariantList &args)
-    address = self._callAs(
-        'QReplicaImplementationInterface',
-        'ritual_ZN31QReplicaImplementationInterface16_q_sendWithReplyEN11QM'
-        'etaObject4CallEiRK5QListI8QVariantE',
-        call.value, index, self._valueOf(args),
-    )
-    from . import QRemoteObjectPendingCall
-    return QRemoteObjectPendingCall._cuteOwning(address)
 
   @staticmethod
   def setProperties(*__, **_) -> Never:

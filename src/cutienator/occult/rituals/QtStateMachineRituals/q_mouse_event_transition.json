@@ -39,6 +39,7 @@
     "ritual_take_QMouseEventTransition": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QMouseEventTransition": ["address"],
     "ritual_own_ZN21QMouseEventTransition9eventTestEP6QEvent": [
       "bool", "address", "address"
     ],

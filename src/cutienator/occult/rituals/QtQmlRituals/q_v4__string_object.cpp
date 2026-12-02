@@ -87,6 +87,22 @@ inline PropertyAttributes StringObject::virtualGetOwnProperty(const Managed *m, 
     return Object::virtualGetOwnProperty(m, id, p);
 }
 }  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4stringobject.cpp, line 66, as _ZN3QV412StringObject21virtualDeletePropertyEPNS_7ManagedENS_11PropertyKeyE
+namespace QV4 {
+using namespace Qt::Literals::StringLiterals;
+inline bool StringObject::virtualDeleteProperty(Managed *m, PropertyKey id)
+{
+    Q_ASSERT(m->as<StringObject>());
+    if (id.isArrayIndex()) {
+        StringObject *o = static_cast<StringObject *>(m);
+        uint index = id.asArrayIndex();
+        if (index < static_cast<uint>(o->d()->string->toQString().size()))
+            return false;
+    }
+    return Object::virtualDeleteProperty(m, id);
+}
+}  // namespace QV4
 //  -----------------------------------------------------------------------
 
 //  void QV4::StringObject::__dataTest()

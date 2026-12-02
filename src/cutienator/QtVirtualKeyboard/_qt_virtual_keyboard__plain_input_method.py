@@ -140,8 +140,8 @@ class PlainInputMethod(QVirtualKeyboardAbstractInputMethod):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtVirtualKeyboard::PlainInputMethod'
 
-  #  A C++ QtVirtualKeyboard::PlainInputMethod Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ QtVirtualKeyboard::PlainInputMethod Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtVirtualKeyboard_PlainInputMethod'
 
@@ -330,11 +330,14 @@ class PlainInputMethod(QVirtualKeyboardAbstractInputMethod):
     #  QList<QVirtualKeyboardInputEngine::InputMode>
     #      QtVirtualKeyboard::PlainInputMethod::inputModes(const QString
     #      &locale)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN17QtVirtualKeyboard16PlainInputMethod10inputModesERK7QStr'
-        'ing',
-        locale,
-    )
+        'ing')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QtVirtualKeyboard16PlainInputMethod10inputModesER'
+          'K7QString')
+    address = self.uglySide.call(ritual, locale)
     return QList[QVirtualKeyboardInputEngine.InputMode]._cuteOwning(address)
 
   @overload(Qt.Key, str, Qt.KeyboardModifiers)

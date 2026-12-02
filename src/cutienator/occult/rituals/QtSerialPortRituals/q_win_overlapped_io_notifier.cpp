@@ -62,11 +62,8 @@ void ritual_ZN24QWinOverlappedIoNotifierD1Ev(
 //  of each file it comes from, as its own SPDX line has it:
 //    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
 //      GPL-3.0-only
-//  Taken by hand on 2026-11-30: the whole of src/serialport/qwinoverlappedionotifier.cpp,
-//  as Qt wrote it, its includes of its own folder made the part's
-//  private ones and moc's code (Qt 6.12.0) put where it includes it.
-//  Nothing is made inline: this is the one definition of each function
-//  in the target file, which the other ritual files of the part call.
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
 #include <QtSerialPort/private/qwinoverlappedionotifier_p.h>
 #include <qdebug.h>
 #include <qatomic.h>
@@ -626,6 +623,86 @@ void QWinOverlappedIoNotifier::_q_notify()
     QMetaObject::activate(this, &staticMetaObject, 1, nullptr);
 }
 QT_WARNING_POP
+
+//  from ../qtserialport/src/serialport/qwinoverlappedionotifier.cpp, line 224, as _ZN24QWinOverlappedIoNotifierC1EP7QObject
+inline QWinOverlappedIoNotifier::QWinOverlappedIoNotifier(QObject *parent)
+    : QObject(*new QWinOverlappedIoNotifierPrivate, parent)
+{
+    Q_D(QWinOverlappedIoNotifier);
+    WaitForSingleObject(d->iocpInstanceLock, INFINITE);
+    if (!d->iocp)
+        d->iocp = new QWinIoCompletionPort;
+    d->iocpInstanceRefCount++;
+    ReleaseMutex(d->iocpInstanceLock);
+
+    d->hSemaphore = CreateSemaphore(NULL, 0, 255, NULL);
+    d->hResultsMutex = CreateMutex(NULL, FALSE, NULL);
+    connect(this, SIGNAL(_q_notify()), this, SLOT(_q_notified()), Qt::QueuedConnection);
+}
+
+//  from ../qtserialport/src/serialport/qwinoverlappedionotifier.cpp, line 239, as _ZN24QWinOverlappedIoNotifierD1Ev
+inline QWinOverlappedIoNotifier::~QWinOverlappedIoNotifier()
+{
+    Q_D(QWinOverlappedIoNotifier);
+    setEnabled(false);
+    CloseHandle(d->hResultsMutex);
+    CloseHandle(d->hSemaphore);
+
+    WaitForSingleObject(d->iocpInstanceLock, INFINITE);
+    if (!--d->iocpInstanceRefCount) {
+        delete d->iocp;
+        d->iocp = 0;
+    }
+    ReleaseMutex(d->iocpInstanceLock);
+}
+
+//  from ../qtserialport/src/serialport/qwinoverlappedionotifier.cpp, line 254, as _ZN24QWinOverlappedIoNotifier9setHandleEPv
+inline void QWinOverlappedIoNotifier::setHandle(Qt::HANDLE h)
+{
+    Q_D(QWinOverlappedIoNotifier);
+    d->hHandle = h;
+}
+
+//  from ../qtserialport/src/serialport/qwinoverlappedionotifier.cpp, line 260, as _ZNK24QWinOverlappedIoNotifier6handleEv
+inline Qt::HANDLE QWinOverlappedIoNotifier::handle() const
+{
+    Q_D(const QWinOverlappedIoNotifier);
+    return d->hHandle;
+}
+
+//  from ../qtserialport/src/serialport/qwinoverlappedionotifier.cpp, line 266, as _ZN24QWinOverlappedIoNotifier10setEnabledEb
+inline void QWinOverlappedIoNotifier::setEnabled(bool enabled)
+{
+    Q_D(QWinOverlappedIoNotifier);
+    if (enabled)
+        d->iocp->registerNotifier(d);
+    else
+        d->iocp->unregisterNotifier(d);
+}
+
+//  from ../qtserialport/src/serialport/qwinoverlappedionotifier.cpp, line 326, as _ZN24QWinOverlappedIoNotifier18waitForAnyNotifiedE14QDeadlineTimer
+inline OVERLAPPED *QWinOverlappedIoNotifier::waitForAnyNotified(QDeadlineTimer deadline)
+{
+    Q_D(QWinOverlappedIoNotifier);
+    QScopedAtomicIntIncrementor saii(d->waiting);
+    OVERLAPPED *result = d->waitForAnyNotified(deadline);
+    return result;
+}
+
+//  from ../qtserialport/src/serialport/qwinoverlappedionotifier.cpp, line 341, as _ZN24QWinOverlappedIoNotifier15waitForNotifiedE14QDeadlineTimerP11_OVERLAPPED
+inline bool QWinOverlappedIoNotifier::waitForNotified(QDeadlineTimer deadline, OVERLAPPED *overlapped)
+{
+    Q_D(QWinOverlappedIoNotifier);
+    QScopedAtomicIntIncrementor saii(d->waiting);
+    while (!deadline.hasExpired()) {
+        OVERLAPPED *triggeredOverlapped = waitForAnyNotified(deadline);
+        if (!triggeredOverlapped)
+            return false;
+        if (triggeredOverlapped == overlapped)
+            return true;
+    }
+    return false;
+}
 //  -----------------------------------------------------------------------
 #endif  // defined(Q_OS_WIN)
 
@@ -794,6 +871,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QWinOverlappedIoNotifier::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QWinOverlappedIoNotifier::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  QString QWinOverlappedIoNotifier::tr(const char *s, const char *c, int n)
@@ -855,6 +975,13 @@ bool ritual_take_QWinOverlappedIoNotifier(
     const char *key,
     void *call) {
   return static_cast<CuteQWinOverlappedIoNotifier *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QWinOverlappedIoNotifier, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWinOverlappedIoNotifier() {
+  return &QWinOverlappedIoNotifier::staticMetaObject;
 }
 
 #endif  // defined(Q_OS_WIN)

@@ -55,6 +55,7 @@
     "ritual_take_QSurfaceCaptureGrabber": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSurfaceCaptureGrabber": ["address"],
     "ritual_own_ZN22QSurfaceCaptureGrabber25initializeGrabbingContextEv": [
       "nothing", "address"
     ],

@@ -161,7 +161,7 @@ class QQuickStateChangeScript(QQuickStateOperation, QQuickStateActionEvent):
   #  QQuickStateChangeScript is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QObject',)
 
-  #  A C++ QQuickStateChangeScript Python makes is of a C++ class of ours, in
+  #  A C++ QQuickStateChangeScript Python makes is of a Cute++ class, in
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickStateChangeScript'
@@ -390,9 +390,10 @@ class QQuickStateChangeScript(QQuickStateOperation, QQuickStateActionEvent):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  ActionList QQuickStateChangeScript::actions()
-    address = self.uglySide.call(
-        'ritual_ZN23QQuickStateChangeScript7actionsEv',
-    )
+    ritual = 'ritual_ZN23QQuickStateChangeScript7actionsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN23QQuickStateChangeScript7actionsEv'
+    address = self.uglySide.call(ritual)
     from . import QQuickStateAction
     return QList[QQuickStateAction]._cuteOwning(address)
 

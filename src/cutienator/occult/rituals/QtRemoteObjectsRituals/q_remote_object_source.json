@@ -11,6 +11,7 @@
     "ritual_take_QRemoteObjectSource": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QRemoteObjectSource": ["address"],
     "ritual_own_ZNK19QRemoteObjectSource6isRootEv": ["bool", "address"],
     "ritual_own_ZNK19QRemoteObjectSource4nameEv": ["text", "address"],
     "ritual_get_19QRemoteObjectSource6m_name": ["text", "address"],

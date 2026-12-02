@@ -466,6 +466,11 @@
     "ritual_drop_QByteArray__QByteArray_const_reverse_iterator": [
       "nothing", "address"
     ],
-    "ritual_drop_QByteArray__std_string": ["nothing", "address"]
+    "ritual_drop_QByteArray__std_string": ["nothing", "address"],
+    "ritual_qset_make_QByteArray": ["address"],
+    "ritual_qset_add_QByteArray": ["nothing", "address", "address"],
+    "ritual_qset_size_QByteArray": ["long long", "address"],
+    "ritual_qset_at_QByteArray": ["address", "address", "long long"],
+    "ritual_qset_drop_QByteArray": ["nothing", "address"]
   }
 }

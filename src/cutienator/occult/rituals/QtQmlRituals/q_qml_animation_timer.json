@@ -62,6 +62,7 @@
     "ritual_take_QQmlAnimationTimer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlAnimationTimer": ["address"],
     "ritual_own_ZN18QQmlAnimationTimer21restartAnimationTimerEv": [
       "nothing", "address"
     ],

@@ -51,6 +51,7 @@
     "ritual_take_QQuick3DInstanceList": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DInstanceList": ["address"],
     "ritual_drop_QQuick3DInstanceList__QQmlListProperty_QQuick3DInstanceListEntry": [
       "nothing", "address"
     ],

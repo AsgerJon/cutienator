@@ -19,7 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 
 
 class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
@@ -522,6 +522,19 @@ class QGeoTileSpec(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN12QGeoTileSpec4swapERS_', self._addressOf(other),
     )
+
+
+#  Qt's 'QSet<QGeoTileSpec>': the set of QGeoTileSpec, which
+#  'QSet[QGeoTileSpec]' gives. It is made here, so that there is one as soon
+#  as there can be a QGeoTileSpec.
+QSet.createKind(
+    QGeoTileSpec, 'value',
+    make='ritual_qset_make_QGeoTileSpec',
+    add='ritual_qset_add_QGeoTileSpec',
+    size='ritual_qset_size_QGeoTileSpec',
+    at='ritual_qset_at_QGeoTileSpec',
+    drop='ritual_qset_drop_QGeoTileSpec',
+)
 
 
 #  Qt's 'QList<QGeoTileSpec>': the list of QGeoTileSpec, which

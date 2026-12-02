@@ -29,6 +29,7 @@
     "ritual_ZNK10Qt3DRender9QCullFace6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DRender_QCullFace": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DRender_QCullFace": ["address"]
   }
 }

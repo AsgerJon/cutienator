@@ -28,6 +28,7 @@
     "ritual_take_QQuick3DAudioListener": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DAudioListener": ["address"],
     "ritual_own_ZN21QQuick3DAudioListener17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],

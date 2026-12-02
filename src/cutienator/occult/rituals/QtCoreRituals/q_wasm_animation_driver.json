@@ -34,6 +34,7 @@
     "ritual_take_QWasmAnimationDriver": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWasmAnimationDriver": ["address"],
     "ritual_own_ZNK20QWasmAnimationDriver7elapsedEv": [
       "long long", "address"
     ],

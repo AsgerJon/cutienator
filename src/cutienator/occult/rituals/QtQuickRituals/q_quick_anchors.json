@@ -152,6 +152,7 @@
     ],
     "ritual_ZN13QQuickAnchors6d_funcEv": ["address", "address"],
     "ritual_ZNK13QQuickAnchors6d_funcEv": ["address", "address"],
-    "ritual_take_QQuickAnchors": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickAnchors": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickAnchors": ["address"]
   }
 }

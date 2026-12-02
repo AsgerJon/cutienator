@@ -12,12 +12,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from ..QtCore import QList
 from . import QAccessible
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QVariant
 
 
@@ -31,8 +30,7 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QAccessibleAttributesInterface that has a ritual and
   that Python can call so far, 2 names in all: 'attributeKeys',
-  'attributeValue'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'attributeValue'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,9 +42,7 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 8 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  4 of the 8 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -59,9 +55,6 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAccessibleAttributesInterface.
-  - Each name of Qt's QAccessibleAttributesInterface that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -76,28 +69,21 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAccessibleAttributesInterface'
 
-  #  A C++ QAccessibleAttributesInterface Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QAccessibleAttributesInterface Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAccessibleAttributesInterface'
-
-  #  The functions Qt calls itself that QAccessibleAttributesInterface is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'attributeKeys': (
-          'QList<QAccessible::Attribute> '
-          'QAccessibleAttributesInterface::attributeKeys() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QAccessibleAttributesInterface is the
   #  first to declare. A class of a program built on it can write one anew,
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
   __virtual_functions__ = {
+      'attributeKeys': (
+          ('_ZNK30QAccessibleAttributesInterface13attributeKeysEv',
+           ('address', 'list', 'QList|QtGui:QAccessible.Attribute'),
+           ()),
+      ),
       'attributeValue': (
           ('_ZNK30QAccessibleAttributesInterface14attributeValueEN11QAccess'
            'ible9AttributeE',
@@ -120,10 +106,14 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def attributeKeys(self) -> QList[QAccessible.Attribute]:
     """
-    Calls Qt's 'QList<QAccessible::Attribute>
-    QAccessibleAttributesInterface::attributeKeys() const'.
+    Qt's 'QList<QAccessible::Attribute>
+    QAccessibleAttributesInterface::attributeKeys() const', an abstract
+    method: a class built on QAccessibleAttributesInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleattributesinterface.html#attributeKeys
@@ -134,13 +124,6 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
     QList[QAccessible.Attribute]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QAccessible::Attribute>
-    #      QAccessibleAttributesInterface::attributeKeys() const
-    address = self._callAs(
-        'QAccessibleAttributesInterface',
-        'ritual_ZNK30QAccessibleAttributesInterface13attributeKeysEv',
-    )
-    return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)
   @abstract
@@ -185,19 +168,20 @@ class QAccessibleAttributesInterface(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QAccessibleAttributesInterface::QAccessibleAttributesInterface()':
-    the class is abstract, so C++ cannot make one, and the C++ class of ours
-    does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QAccessibleAttributesInterface::QAccessibleAttributesInterface()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleattributesinterface.html
     """
-    raise NotImplementedError(
-        "'QAccessibleAttributesInterface.__init__' has no cute function "
-        "yet. Qt's "
-        "'QAccessibleAttributesInterface::QAccessibleAttributesInterface()':"
-        " the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+    #  QAccessibleAttributesInterface::QAccessibleAttributesInterface()
+    self._noteCreation(QAccessibleAttributesInterface, lambda: Rituals.call(
+        'ritual_ZN30QAccessibleAttributesInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

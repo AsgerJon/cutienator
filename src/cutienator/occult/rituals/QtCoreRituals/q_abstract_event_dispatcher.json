@@ -91,6 +91,7 @@
     "ritual_take_QAbstractEventDispatcher": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstractEventDispatcher": ["address"],
     "ritual_own_ZN24QAbstractEventDispatcher10startingUpEv": [
       "nothing", "address"
     ],
@@ -102,6 +103,10 @@
     ],
     "ritual_drop_QAbstractEventDispatcher__QList_QAbstractEventDispatcher_TimerInfoV2": [
       "nothing", "address"
+    ],
+    "ritual_ZN24QAbstractEventDispatcherC1EP7QObject": ["address", "address"],
+    "ritual_ZN24QAbstractEventDispatcherC1ER31QAbstractEventDispatcherPrivateP7QObject": [
+      "address", "address", "address"
     ]
   }
 }

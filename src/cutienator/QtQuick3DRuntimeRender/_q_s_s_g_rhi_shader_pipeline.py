@@ -22,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtQuick3DUtils import QSSGRenderShaderValue
+from ..QtQuick3DUtils import QSSGRenderShaderValue, QSSGRenderTextureCoordOp
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -58,28 +58,29 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRhiShaderPipeline that has a ritual and that
-  Python can call so far, 47 names in all: 'context', 'isNull', 'addStage',
+  Python can call so far, 48 names in all: 'context', 'isNull', 'addStage',
   'cbeginStages', 'cendStages', 'vertexStage', 'fragmentStage', 'ub0Size',
   'ub0LightDataOffset', 'ub0DirectionalLightDataOffset', 'setUniformValue',
   'setUniform', 'setUniformArray', 'bindingForTexture', 'bindingForImage',
   'setShaderResources', 'setLightsEnabled', 'isLightingEnabled',
-  'ensureCombinedUniformBuffer', 'ensureUniformBuffer', 'lightProbeTexture',
-  'setScreenTexture', 'screenTexture', 'setDepthTexture', 'depthTexture',
-  'setNormalTexture', 'normalTexture', 'setSsaoTexture', 'ssaoTexture',
-  'setLightmapTexture', 'lightmapTexture', 'setMotionVectorTexture',
-  'MotionVectorTexture', 'setShadowMapAtlasTexture', 'shadowMapAtlasTexture',
+  'ensureCombinedUniformBuffer', 'ensureUniformBuffer',
+  'setLightProbeTexture', 'lightProbeTexture', 'setScreenTexture',
+  'screenTexture', 'setDepthTexture', 'depthTexture', 'setNormalTexture',
+  'normalTexture', 'setSsaoTexture', 'ssaoTexture', 'setLightmapTexture',
+  'lightmapTexture', 'setMotionVectorTexture', 'MotionVectorTexture',
+  'setShadowMapAtlasTexture', 'shadowMapAtlasTexture',
   'setShadowMapBlueNoiseTexture', 'shadowMapBlueNoiseTexture',
   'setOITImages', 'oitImages', 'resetExtraTextures', 'addExtraTexture',
   'extraTextureCount', 'extraTextureAt', 'lightsUniformData',
   'directionalLightsUniformData', 'instanceBufferLocations',
   'offsetOfUniform'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QSSGRhiShaderPipeline that Python can read are
-  attributes, 15 in all: 'm_context', 'm_ub0Size', 'm_ub0NextUBufOffset',
+  attributes, 17 in all: 'm_context', 'm_ub0Size', 'm_ub0NextUBufOffset',
   'm_lightsEnabled', 'm_lightsUniformData', 'm_directionalLightsUniformData',
   'm_shadowMapAtlasTexture', 'm_shadowMapBlueNoiseTexture',
-  'm_lightProbeTexture', 'm_screenTexture', 'm_depthTexture',
-  'm_normalTexture', 'm_ssaoTexture', 'm_lightmapTexture',
-  'm_motionVectorTexture'; see the section 'NAMESPACE'.
+  'm_lightProbeTexture', 'm_lightProbeHorzTile', 'm_lightProbeVertTile',
+  'm_screenTexture', 'm_depthTexture', 'm_normalTexture', 'm_ssaoTexture',
+  'm_lightmapTexture', 'm_motionVectorTexture'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,22 +89,12 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
     QShaderDescription::InOutVariable> &QSSGRhiShaderPipeline::vertexInputs()
     const': gives 'QHash<QSSGRhiInputAssemblerState::InputSemantic,
     QShaderDescription::InOutVariable>', which has no cute class yet.
-  - Qt's 'void QSSGRhiShaderPipeline::setLightProbeTexture(QRhiTexture
-    *texture, QSSGRenderTextureCoordOp hTile, QSSGRenderTextureCoordOp
-    vTile)': names the enum 'QSSGRenderTextureCoordOp', whose class cannot be
-    named here.
   - Qt's 'QPair<QSSGRenderTextureCoordOp, QSSGRenderTextureCoordOp>
     QSSGRhiShaderPipeline::lightProbeTiling() const': gives a type Python has
     no way to take yet.
   - Qt's 'QSSGRhiTexture &QSSGRhiShaderPipeline::extraTextureAt(int index)':
     takes in Python what 'const QSSGRhiTexture
     &QSSGRhiShaderPipeline::extraTextureAt(int index) const' takes.
-  - Qt's 'reads the data member QSSGRenderTextureCoordOp
-    QSSGRhiShaderPipeline::m_lightProbeHorzTile': gives the enum
-    'QSSGRenderTextureCoordOp', whose class cannot be named here.
-  - Qt's 'reads the data member QSSGRenderTextureCoordOp
-    QSSGRhiShaderPipeline::m_lightProbeVertTile': gives the enum
-    'QSSGRenderTextureCoordOp', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -122,8 +113,8 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGRhiShaderPipeline.
   - Each name of Qt's QSSGRhiShaderPipeline that has no cute function yet,
-    'lightProbeTiling', 'setLightProbeTexture', 'vertexInputs', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'lightProbeTiling', 'vertexInputs', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGRhiShaderPipeline, each a class in here
@@ -2470,6 +2461,8 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
   m_shadowMapAtlasTexture = Field()
   m_shadowMapBlueNoiseTexture = Field()
   m_lightProbeTexture = Field()
+  m_lightProbeHorzTile = Field()
+  m_lightProbeVertTile = Field()
   m_screenTexture = Field()
   m_depthTexture = Field()
   m_normalTexture = Field()
@@ -2600,6 +2593,30 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
     )
     from ..QtGui import QRhiTexture
     return QRhiTexture._cuteAt(address)
+
+  @m_lightProbeHorzTile.GET
+  def _getM_lightProbeHorzTile(self) -> QSSGRenderTextureCoordOp:
+    """
+    Reads Qt's data member 'QSSGRenderTextureCoordOp
+    QSSGRhiShaderPipeline::m_lightProbeHorzTile'.
+    """
+    #  reads the data member QSSGRenderTextureCoordOp
+    #      QSSGRhiShaderPipeline::m_lightProbeHorzTile
+    return QSSGRenderTextureCoordOp(self.uglySide.call(
+        'ritual_get_21QSSGRhiShaderPipeline20m_lightProbeHorzTile',
+    ))
+
+  @m_lightProbeVertTile.GET
+  def _getM_lightProbeVertTile(self) -> QSSGRenderTextureCoordOp:
+    """
+    Reads Qt's data member 'QSSGRenderTextureCoordOp
+    QSSGRhiShaderPipeline::m_lightProbeVertTile'.
+    """
+    #  reads the data member QSSGRenderTextureCoordOp
+    #      QSSGRhiShaderPipeline::m_lightProbeVertTile
+    return QSSGRenderTextureCoordOp(self.uglySide.call(
+        'ritual_get_21QSSGRhiShaderPipeline20m_lightProbeVertTile',
+    ))
 
   @m_screenTexture.GET
   def _getM_screenTexture(self) -> Optional[QRhiTexture]:
@@ -3241,6 +3258,46 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
         self._addressOf(value),
     )
 
+  @m_lightProbeHorzTile.SET
+  def _setM_lightProbeHorzTile(
+      self,
+      value: QSSGRenderTextureCoordOp,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureCoordOp
+    QSSGRhiShaderPipeline::m_lightProbeHorzTile'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderTextureCoordOp):
+      raise TypeException(
+          'm_lightProbeHorzTile', value, QSSGRenderTextureCoordOp)
+    #  writes the data member QSSGRenderTextureCoordOp
+    #      QSSGRhiShaderPipeline::m_lightProbeHorzTile
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiShaderPipeline20m_lightProbeHorzTile',
+        value.value,
+    )
+
+  @m_lightProbeVertTile.SET
+  def _setM_lightProbeVertTile(
+      self,
+      value: QSSGRenderTextureCoordOp,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureCoordOp
+    QSSGRhiShaderPipeline::m_lightProbeVertTile'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderTextureCoordOp):
+      raise TypeException(
+          'm_lightProbeVertTile', value, QSSGRenderTextureCoordOp)
+    #  writes the data member QSSGRenderTextureCoordOp
+    #      QSSGRhiShaderPipeline::m_lightProbeVertTile
+    self.uglySide.call(
+        'ritual_set_21QSSGRhiShaderPipeline20m_lightProbeVertTile',
+        value.value,
+    )
+
   @m_screenTexture.SET
   def _setM_screenTexture(self, value: QRhiTexture) -> None:
     """
@@ -3595,6 +3652,49 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
     #  void QSSGRhiShaderPipeline::setLightsEnabled(bool enable)
     self.uglySide.call(
         'ritual_ZN21QSSGRhiShaderPipeline16setLightsEnabledEb', enable,
+    )
+
+  @overload(QRhiTexture)
+  @overload(NoneType)
+  @overload(QRhiTexture, QSSGRenderTextureCoordOp)
+  @overload(NoneType, QSSGRenderTextureCoordOp)
+  @overload(QRhiTexture, QSSGRenderTextureCoordOp, QSSGRenderTextureCoordOp)
+  @overload(NoneType, QSSGRenderTextureCoordOp, QSSGRenderTextureCoordOp)
+  def setLightProbeTexture(
+      self,
+      texture: Optional[QRhiTexture],
+      hTile: QSSGRenderTextureCoordOp = QSSGRenderTextureCoordOp.ClampToEdge,
+      vTile: QSSGRenderTextureCoordOp = QSSGRenderTextureCoordOp.ClampToEdge,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGRhiShaderPipeline::setLightProbeTexture(QRhiTexture
+    *texture, QSSGRenderTextureCoordOp hTile, QSSGRenderTextureCoordOp
+    vTile)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhishaderpipeline.html#setLightProbeTexture
+
+    Parameters
+    ----------
+
+    texture : Optional[QRhiTexture]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    hTile : QSSGRenderTextureCoordOp
+      Passed on as its number. May be left out, as in Qt: it is then
+      QSSGRenderTextureCoordOp.ClampToEdge.
+
+    vTile : QSSGRenderTextureCoordOp
+      Passed on as its number. May be left out, as in Qt: it is then
+      QSSGRenderTextureCoordOp.ClampToEdge.
+    """
+    #  void QSSGRhiShaderPipeline::setLightProbeTexture(QRhiTexture *texture,
+    #      QSSGRenderTextureCoordOp hTile, QSSGRenderTextureCoordOp vTile)
+    self.uglySide.call(
+        'ritual_ZN21QSSGRhiShaderPipeline20setLightProbeTextureEP11QRhiText'
+        'ure24QSSGRenderTextureCoordOpS2_',
+        self._addressOf(texture), hTile.value, vTile.value,
     )
 
   @overload(QRhiTexture)
@@ -4164,22 +4264,6 @@ class QSSGRhiShaderPipeline(CuteMixin, metaclass=MetaCute):
         "Qt's 'QPair<QSSGRenderTextureCoordOp, QSSGRenderTextureCoordOp> "
         "QSSGRhiShaderPipeline::lightProbeTiling() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def setLightProbeTexture(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGRhiShaderPipeline::setLightProbeTexture(QRhiTexture
-    *texture, QSSGRenderTextureCoordOp hTile, QSSGRenderTextureCoordOp
-    vTile)': names the enum 'QSSGRenderTextureCoordOp', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'QSSGRhiShaderPipeline.setLightProbeTexture' has no cute function "
-        "yet. Qt's 'void "
-        "QSSGRhiShaderPipeline::setLightProbeTexture(QRhiTexture *texture, "
-        "QSSGRenderTextureCoordOp hTile, QSSGRenderTextureCoordOp vTile)': "
-        "names the enum 'QSSGRenderTextureCoordOp', whose class cannot be "
-        "named here.")
 
   @staticmethod
   def vertexInputs(*__, **_) -> Never:

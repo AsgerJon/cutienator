@@ -44,6 +44,7 @@
     ],
     "ritual_take_Qt3DRender_QAbstractLight": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DRender_QAbstractLight": ["address"]
   }
 }

@@ -78,6 +78,7 @@
       "address"
     ],
     "ritual_take_CuboidGeometry": ["bool", "address", "chars", "address"],
+    "ritual_method_list_CuboidGeometry": ["address"],
     "ritual_drop_CuboidGeometry__CuboidGeometry_GeometryData": [
       "nothing", "address"
     ],

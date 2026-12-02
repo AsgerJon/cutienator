@@ -29,6 +29,7 @@
     "ritual_ZN16QPlaceMatchReply6d_funcEv": ["address", "address"],
     "ritual_ZNK16QPlaceMatchReply6d_funcEv": ["address", "address"],
     "ritual_take_QPlaceMatchReply": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPlaceMatchReply": ["address"],
     "ritual_own_ZNK16QPlaceMatchReply4typeEv": ["int", "address"]
   }
 }

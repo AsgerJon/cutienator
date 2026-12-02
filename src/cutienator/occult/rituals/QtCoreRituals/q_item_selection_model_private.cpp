@@ -365,6 +365,212 @@ inline void QItemSelectionModelPrivate::disconnectModel()
     for (auto &connection : connections)
         QObject::disconnect(connection);
 }
+
+//  from src/corelib/itemmodels/qitemselectionmodel.cpp, line 305, as local:qitemselectionmodel.cpp:isSelectableAndEnabled
+static inline bool isSelectableAndEnabled(Qt::ItemFlags flags)
+{
+    return flags.testFlags(Qt::ItemIsSelectable | Qt::ItemIsEnabled);
+}
+
+//  from src/corelib/itemmodels/qitemselectionmodel.cpp, line 310, as local:qitemselectionmodel.cpp:indexesFromRange
+template<typename ModelIndexContainer>
+static void indexesFromRange(const QItemSelectionRange &range, ModelIndexContainer &result)
+{
+    if (range.isValid() && range.model()) {
+        const QModelIndex topLeft = range.topLeft();
+        const int bottom = range.bottom();
+        const int right = range.right();
+        for (int row = topLeft.row(); row <= bottom; ++row) {
+            const QModelIndex columnLeader = topLeft.sibling(row, topLeft.column());
+            for (int column = topLeft.column(); column <= right; ++column) {
+                QModelIndex index = columnLeader.sibling(row, column);
+                if (isSelectableAndEnabled(range.model()->flags(index)))
+                    result.push_back(index);
+            }
+        }
+    }
+}
+
+//  from src/corelib/itemmodels/qitemselectionmodel.cpp, line 924, as local:qitemselectionmodel.cpp:mergeRowLengths
+static QItemSelection mergeRowLengths(const QList<std::pair<QPersistentModelIndex, uint>> &rowLengths)
+{
+    if (rowLengths.isEmpty())
+      return QItemSelection();
+
+    QItemSelection result;
+    int i = 0;
+    while (i < rowLengths.size()) {
+        const QPersistentModelIndex &tl = rowLengths.at(i).first;
+        if (!tl.isValid()) {
+            ++i;
+            continue;
+        }
+        QPersistentModelIndex br = tl;
+        const uint length = rowLengths.at(i).second;
+        while (++i < rowLengths.size()) {
+            const QPersistentModelIndex &next = rowLengths.at(i).first;
+            if (!next.isValid())
+                continue;
+            const uint nextLength = rowLengths.at(i).second;
+            if ((nextLength == length)
+                && (next.row() == br.row() + 1)
+                && (next.column() == br.column())
+                && (next.parent() == br.parent())) {
+                br = next;
+            } else {
+                break;
+            }
+        }
+        result.append(QItemSelectionRange(tl, br.sibling(br.row(), br.column() + length - 1)));
+    }
+    return result;
+}
+
+//  from src/corelib/itemmodels/qitemselectionmodel.cpp, line 597, as _ZN26QItemSelectionModelPrivate9initModelEP18QAbstractItemModel
+inline void QItemSelectionModelPrivate::initModel(QAbstractItemModel *m)
+{
+    Q_Q(QItemSelectionModel);
+    const QAbstractItemModel *oldModel = model.valueBypassingBindings();
+    if (oldModel == m)
+        return;
+
+    if (oldModel) {
+        q->reset();
+        disconnectModel();
+    }
+
+    // Caller has to call notify(), unless calling during construction (the common case).
+    model.setValueBypassingBindings(m);
+
+    if (m) {
+        connections = std::array<QMetaObject::Connection, 12> {
+            QObjectPrivate::connect(m, &QAbstractItemModel::rowsAboutToBeRemoved,
+                                    this, &QItemSelectionModelPrivate::rowsAboutToBeRemoved),
+            QObjectPrivate::connect(m, &QAbstractItemModel::columnsAboutToBeRemoved,
+                                    this, &QItemSelectionModelPrivate::columnsAboutToBeRemoved),
+            QObjectPrivate::connect(m, &QAbstractItemModel::rowsAboutToBeInserted,
+                                    this, &QItemSelectionModelPrivate::rowsAboutToBeInserted),
+            QObjectPrivate::connect(m, &QAbstractItemModel::columnsAboutToBeInserted,
+                                    this, &QItemSelectionModelPrivate::columnsAboutToBeInserted),
+            QObjectPrivate::connect(m, &QAbstractItemModel::rowsAboutToBeMoved,
+                                    this, &QItemSelectionModelPrivate::triggerLayoutToBeChanged),
+            QObjectPrivate::connect(m, &QAbstractItemModel::columnsAboutToBeMoved,
+                                    this, &QItemSelectionModelPrivate::triggerLayoutToBeChanged),
+            QObjectPrivate::connect(m, &QAbstractItemModel::rowsMoved,
+                                    this, &QItemSelectionModelPrivate::triggerLayoutChanged),
+            QObjectPrivate::connect(m, &QAbstractItemModel::columnsMoved,
+                                    this, &QItemSelectionModelPrivate::triggerLayoutChanged),
+            QObjectPrivate::connect(m, &QAbstractItemModel::layoutAboutToBeChanged,
+                                    this, &QItemSelectionModelPrivate::layoutAboutToBeChanged),
+            QObjectPrivate::connect(m, &QAbstractItemModel::layoutChanged,
+                                    this, &QItemSelectionModelPrivate::layoutChanged),
+            QObject::connect(m, &QAbstractItemModel::modelReset,
+                             q, &QItemSelectionModel::reset),
+            QObjectPrivate::connect(m, &QAbstractItemModel::destroyed,
+                                    this, &QItemSelectionModelPrivate::modelDestroyed)
+        };
+    }
+}
+
+//  from src/corelib/itemmodels/qitemselectionmodel.cpp, line 881, as _ZN26QItemSelectionModelPrivate22layoutAboutToBeChangedERK5QListI21QPersistentModelIndexEN18QAbstractItemModel16LayoutChangeHintE
+inline void QItemSelectionModelPrivate::layoutAboutToBeChanged(const QList<QPersistentModelIndex> &,
+                                                        QAbstractItemModel::LayoutChangeHint hint)
+{
+    savedPersistentIndexes.clear();
+    savedPersistentCurrentIndexes.clear();
+    savedPersistentRowLengths.clear();
+    savedPersistentCurrentRowLengths.clear();
+
+    // optimization for when all indexes are selected
+    // (only if there is lots of items (1000) because this is not entirely correct)
+    if (ranges.isEmpty() && currentSelection.size() == 1) {
+        QItemSelectionRange range = currentSelection.constFirst();
+        QModelIndex parent = range.parent();
+        tableRowCount = model->rowCount(parent);
+        tableColCount = model->columnCount(parent);
+        if (tableRowCount * tableColCount > 1000
+            && range.top() == 0
+            && range.left() == 0
+            && range.bottom() == tableRowCount - 1
+            && range.right() == tableColCount - 1) {
+            tableSelected = true;
+            tableParent = parent;
+            return;
+        }
+    }
+    tableSelected = false;
+
+    if (hint == QAbstractItemModel::VerticalSortHint) {
+        // Special case when we know we're sorting vertically. We can assume that all indexes for columns
+        // are displaced the same way, and therefore we only need to track an index from one column per
+        // row with a QPersistentModelIndex together with the length of items to the right of it
+        // which are displaced the same way.
+        // An algorithm which contains the same assumption is used to process layoutChanged.
+        savedPersistentRowLengths = qSelectionPersistentRowLengths(ranges);
+        savedPersistentCurrentRowLengths = qSelectionPersistentRowLengths(currentSelection);
+    } else {
+        savedPersistentIndexes = qSelectionIndexes<QList<QPersistentModelIndex>>(ranges);
+        savedPersistentCurrentIndexes = qSelectionIndexes<QList<QPersistentModelIndex>>(currentSelection);
+    }
+}
+
+//  from src/corelib/itemmodels/qitemselectionmodel.cpp, line 1047, as _ZN26QItemSelectionModelPrivate13layoutChangedERK5QListI21QPersistentModelIndexEN18QAbstractItemModel16LayoutChangeHintE
+inline void QItemSelectionModelPrivate::layoutChanged(const QList<QPersistentModelIndex> &, QAbstractItemModel::LayoutChangeHint hint)
+{
+    // special case for when all indexes are selected
+    if (tableSelected && tableColCount == model->columnCount(tableParent)
+        && tableRowCount == model->rowCount(tableParent)) {
+        ranges.clear();
+        currentSelection.clear();
+        int bottom = tableRowCount - 1;
+        int right = tableColCount - 1;
+        QModelIndex tl = model->index(0, 0, tableParent);
+        QModelIndex br = model->index(bottom, right, tableParent);
+        currentSelection << QItemSelectionRange(tl, br);
+        tableParent = QModelIndex();
+        tableSelected = false;
+        return;
+    }
+
+    if ((hint != QAbstractItemModel::VerticalSortHint && savedPersistentCurrentIndexes.isEmpty() && savedPersistentIndexes.isEmpty())
+     || (hint == QAbstractItemModel::VerticalSortHint && savedPersistentRowLengths.isEmpty() && savedPersistentCurrentRowLengths.isEmpty())) {
+        // either the selection was actually empty, or we
+        // didn't get the layoutAboutToBeChanged() signal
+        return;
+    }
+
+    // clear the "old" selection
+    ranges.clear();
+    currentSelection.clear();
+
+    if (hint != QAbstractItemModel::VerticalSortHint) {
+        // sort the "new" selection, as preparation for merging
+        std::stable_sort(savedPersistentIndexes.begin(), savedPersistentIndexes.end(),
+                         qt_PersistentModelIndexLessThan);
+        std::stable_sort(savedPersistentCurrentIndexes.begin(), savedPersistentCurrentIndexes.end(),
+                         qt_PersistentModelIndexLessThan);
+
+        // update the selection by merging the individual indexes
+        ranges = mergeIndexes(savedPersistentIndexes);
+        currentSelection = mergeIndexes(savedPersistentCurrentIndexes);
+
+        // release the persistent indexes
+        savedPersistentIndexes.clear();
+        savedPersistentCurrentIndexes.clear();
+    } else {
+        // sort the "new" selection, as preparation for merging
+        std::stable_sort(savedPersistentRowLengths.begin(), savedPersistentRowLengths.end());
+        std::stable_sort(savedPersistentCurrentRowLengths.begin(), savedPersistentCurrentRowLengths.end());
+
+        // update the selection by merging the individual indexes
+        ranges = mergeRowLengths(savedPersistentRowLengths);
+        currentSelection = mergeRowLengths(savedPersistentCurrentRowLengths);
+
+        // release the persistent indexes
+        savedPersistentRowLengths.clear();
+        savedPersistentCurrentRowLengths.clear();
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  QItemSelectionModel *QItemSelectionModelPrivate::q_func()

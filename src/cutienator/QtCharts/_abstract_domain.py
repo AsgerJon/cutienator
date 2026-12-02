@@ -25,7 +25,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QPointF, QRectF, QSizeF
   from . import QAbstractAxis
@@ -66,12 +66,12 @@ class AbstractDomain(QObject):
   'updated', 'rangeHorizontalChanged', 'rangeVerticalChanged',
   'handleVerticalAxisRangeChanged', 'handleHorizontalAxisRangeChanged',
   'handleReverseXChanged', 'handleReverseYChanged', 'adjustLogDomainRanges',
-  'fixZoomRect'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's AbstractDomain
-  that Python can read are attributes, 13 in all: 'm_minX', 'm_maxX',
-  'm_minY', 'm_maxY', 'm_size', 'm_signalsBlocked', 'm_zoomed',
-  'm_zoomResetMinX', 'm_zoomResetMaxX', 'm_zoomResetMinY', 'm_zoomResetMaxY',
-  'm_reverseX', 'm_reverseY'; see the section 'NAMESPACE'.
+  'fixZoomRect'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's AbstractDomain that Python can read are attributes, 13
+  in all: 'm_minX', 'm_maxX', 'm_minY', 'm_maxY', 'm_size',
+  'm_signalsBlocked', 'm_zoomed', 'm_zoomResetMinX', 'm_zoomResetMaxX',
+  'm_zoomResetMinY', 'm_zoomResetMaxY', 'm_reverseX', 'm_reverseY'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,16 +86,14 @@ class AbstractDomain(QObject):
   What has no ritual
   ------------------
 
-  6 of the 56 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open; 1 leans on 'operator==(AbstractDomain const&,
-  AbstractDomain const&)', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken; 1 leans on
-  'operator!=(AbstractDomain const&, AbstractDomain const&)', which Qt's
+  5 of the 56 functions Qt declares: 2 not a gap; 1 leans on
+  'operator==(AbstractDomain const&, AbstractDomain const&)', which Qt's
   source does not mark for use from outside Qt and has no code for that could
-  be taken; 1 leans on 'operator<<(QDebug, AbstractDomain const&)', which
-  Qt's source does not mark for use from outside Qt and has no code for that
-  could be taken.
+  be taken; 1 leans on 'operator!=(AbstractDomain const&, AbstractDomain
+  const&)', which Qt's source does not mark for use from outside Qt and has
+  no code for that could be taken; 1 leans on 'operator<<(QDebug,
+  AbstractDomain const&)', which Qt's source does not mark for use from
+  outside Qt and has no code for that could be taken.
 
   What to expect
   --------------
@@ -111,9 +109,6 @@ class AbstractDomain(QObject):
   - Qt tells when it has removed the C++ AbstractDomain. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's AbstractDomain that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside AbstractDomain, each a class in here as in
@@ -264,21 +259,10 @@ class AbstractDomain(QObject):
       'updated', 'rangeHorizontalChanged', 'rangeVerticalChanged',
   )
 
-  #  A C++ AbstractDomain Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ AbstractDomain Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_AbstractDomain'
-
-  #  The functions Qt calls itself that AbstractDomain is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'calculateGeometryPoints': (
-          'QList<QPointF> AbstractDomain::calculateGeometryPoints(const '
-          'QList<QPointF> &) const',
-      ),
-  }
 
   #  The functions Qt calls itself that AbstractDomain is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -342,6 +326,14 @@ class AbstractDomain(QObject):
            ('address', 'value', 'QtCore:QPointF'),
            (
                ('address', 'value', 'QtCore:QPointF'),
+           )),
+      ),
+      'calculateGeometryPoints': (
+          ('_ZNK14AbstractDomain23calculateGeometryPointsERK5QListI7QPointF'
+           'E',
+           ('address', 'list', 'QList|QtCore:QPointF'),
+           (
+               ('address', 'list', 'QList|QtCore:QPointF'),
            )),
       ),
       'attachAxis': (
@@ -671,10 +663,13 @@ class AbstractDomain(QObject):
     """
 
   @overload(QList[QPointF])
+  @abstract
   def calculateGeometryPoints(self, list: QList[QPointF]) -> QList[QPointF]:
     """
-    Calls Qt's 'QList<QPointF> AbstractDomain::calculateGeometryPoints(const
-    QList<QPointF> &list) const'.
+    Qt's 'QList<QPointF> AbstractDomain::calculateGeometryPoints(const
+    QList<QPointF> &list) const', an abstract method: a class built on
+    AbstractDomain writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/abstractdomain.html#calculateGeometryPoints
@@ -693,15 +688,6 @@ class AbstractDomain(QObject):
     QList[QPointF]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QPointF> AbstractDomain::calculateGeometryPoints(const
-    #      QList<QPointF> &list) const
-    address = self.uglySide.call(
-        'ritual_ZNK14AbstractDomain23calculateGeometryPointsERK5QListI7QPoi'
-        'ntFE',
-        self._valueOf(list),
-    )
-    from ..QtCore import QPointF
-    return QList[QPointF]._cuteOwning(address)
 
   def isReverseX(self) -> bool:
     """
@@ -1072,18 +1058,28 @@ class AbstractDomain(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, object: Optional[QObject] = None) -> None:
     """
-    Qt's 'AbstractDomain::AbstractDomain(QObject *object)': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's 'AbstractDomain::AbstractDomain(QObject
+    *object)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/abstractdomain.html#AbstractDomain
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'AbstractDomain.__init__' has no cute function yet. Qt's "
-        "'AbstractDomain::AbstractDomain(QObject *object)': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+    #  AbstractDomain::AbstractDomain(QObject *object)
+    self._noteCreation(AbstractDomain, lambda: Rituals.call(
+        'ritual_ZN14AbstractDomainC1EP7QObject',
+        self._addressOf(object, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

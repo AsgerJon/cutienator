@@ -258,6 +258,7 @@
     "ritual_take_QtVirtualKeyboard_Settings": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtVirtualKeyboard_Settings": ["address"],
     "ritual_ZNK17QtVirtualKeyboard8Settings16availableLocalesEv": [
       "address", "address"
     ],

@@ -1156,9 +1156,13 @@ class SplineChartItem(XYChart):
     """
     #  void SplineChartItem::updateChart(const QList<QPointF> &oldPoints,
     #      const QList<QPointF> &newPoints, int index)
+    ritual = 'ritual_ZN15SplineChartItem11updateChartERK5QListI7QPointFES4_i'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15SplineChartItem11updateChartERK5QListI7QPointFES4'
+          '_i')
     self.uglySide.call(
-        'ritual_ZN15SplineChartItem11updateChartERK5QListI7QPointFES4_i',
-        self._valueOf(oldPoints), self._valueOf(newPoints), index,
+        ritual, self._valueOf(oldPoints), self._valueOf(newPoints), index,
     )
 
   @overload(QGraphicsSceneMouseEvent)

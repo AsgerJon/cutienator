@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QItemSelectionModel, QList, QMetaObject
+from ..QtCore import Qt, QItemSelectionModel, QList, QMetaObject, QSet
 from . import QAbstractItemView, QAbstractScrollAreaPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -89,18 +89,18 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   'delegateRefCount', 'isPersistent', 'selectedDraggableIndexes',
   'maybeStartDrag', 'doDelayedReset', 'visualRect', 'delegateForIndex'. It
   can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QAbstractItemViewPrivate that Python can read are attributes, 58 in all:
+  QAbstractItemViewPrivate that Python can read are attributes, 59 in all:
   'model', 'ctrlDragSelectionFlag', 'noSelectionOnMousePress',
-  'selectionMode', 'selectionBehavior', 'currentlyCommittingEditor',
-  'lastEditedIndex', 'pressClosedEditor', 'waitForIMCommit', 'enteredIndex',
-  'pressedIndex', 'currentSelectionStartIndex', 'pressedModifiers',
-  'pressedPosition', 'draggedPosition', 'pressedAlreadySelected',
-  'releaseFromDoubleClick', 'viewportEnteredNeeded', 'state',
-  'stateBeforeAnimation', 'editTriggers', 'lastTrigger', 'root', 'hover',
-  'tabKeyNavigation', 'showDropIndicator', 'dropIndicatorRect',
-  'dragEnabled', 'dragDropMode', 'overwrite', 'dropEventMoved',
-  'dropIndicatorPosition', 'defaultDropAction', 'keyboardInput',
-  'keyboardInputTime', 'keyboardSearchFlags', 'autoScroll',
+  'selectionMode', 'selectionBehavior', 'persistent',
+  'currentlyCommittingEditor', 'lastEditedIndex', 'pressClosedEditor',
+  'waitForIMCommit', 'enteredIndex', 'pressedIndex',
+  'currentSelectionStartIndex', 'pressedModifiers', 'pressedPosition',
+  'draggedPosition', 'pressedAlreadySelected', 'releaseFromDoubleClick',
+  'viewportEnteredNeeded', 'state', 'stateBeforeAnimation', 'editTriggers',
+  'lastTrigger', 'root', 'hover', 'tabKeyNavigation', 'showDropIndicator',
+  'dropIndicatorRect', 'dragEnabled', 'dragDropMode', 'overwrite',
+  'dropEventMoved', 'dropIndicatorPosition', 'defaultDropAction',
+  'keyboardInput', 'keyboardInputTime', 'keyboardSearchFlags', 'autoScroll',
   'autoScrollMargin', 'autoScrollCount', 'shouldScrollToCurrentOnShow',
   'shouldClearStatusTip', 'alternatingColors', 'iconSize', 'textElideMode',
   'updateRegion', 'scrollDelayOffset', 'verticalScrollMode',
@@ -154,8 +154,8 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractItemViewPrivate'
 
-  #  A C++ QAbstractItemViewPrivate Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractItemViewPrivate Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractItemViewPrivate'
 
@@ -167,11 +167,6 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
       'dropOn': (
           'bool QAbstractItemViewPrivate::dropOn(QDropEvent *, int *, int '
           '*, QModelIndex *)',
-      ),
-      'draggablePaintPairs': (
-          'QItemViewPaintPairs '
-          'QAbstractItemViewPrivate::draggablePaintPairs(const '
-          'QModelIndexList &, QRect *) const',
       ),
   }
 
@@ -289,6 +284,15 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
                ('address', 'value', 'QtCore:QModelIndex'),
            )),
       ),
+      'draggablePaintPairs': (
+          ('_ZNK24QAbstractItemViewPrivate19draggablePaintPairsERK5QListI11'
+           'QModelIndexEP5QRect',
+           ('address', 'list', 'QList|QtWidgets:QItemViewPaintPair'),
+           (
+               ('address', 'list', 'QList|QtCore:QModelIndex'),
+               ('address', 'address', 'QtCore:QRect'),
+           )),
+      ),
       'adjustViewOptionsForIndex': (
           ('_ZNK24QAbstractItemViewPrivate25adjustViewOptionsForIndexEP20QS'
            'tyleOptionViewItemRK11QModelIndex',
@@ -338,6 +342,7 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
   noSelectionOnMousePress = Field()
   selectionMode = Field()
   selectionBehavior = Field()
+  persistent = Field()
   currentlyCommittingEditor = Field()
   lastEditedIndex = Field()
   pressClosedEditor = Field()
@@ -459,6 +464,22 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     return QAbstractItemView.SelectionBehavior(self.uglySide.call(
         'ritual_get_24QAbstractItemViewPrivate17selectionBehavior',
     ))
+
+  @persistent.GET
+  def _getPersistent(self) -> QSet[QWidget]:
+    """
+    Reads Qt's data member 'QSet<QWidget *>
+    QAbstractItemViewPrivate::persistent' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QAbstractItemViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QWidget *>
+    #      QAbstractItemViewPrivate::persistent
+    address = self.uglySide.call(
+        'ritual_get_24QAbstractItemViewPrivate10persistent',
+    )
+    from . import QWidget
+    return QSet[QWidget]._cuteInside(address, self)
 
   @currentlyCommittingEditor.GET
   def _getCurrentlyCommittingEditor(self) -> Optional[QWidget]:
@@ -1534,10 +1555,15 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     #  QItemViewPaintPairs
     #      QAbstractItemViewPrivate::draggablePaintPairs(const
     #      QModelIndexList &indexes, QRect *r) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK24QAbstractItemViewPrivate19draggablePaintPairsERK5QList'
-        'I11QModelIndexEP5QRect',
-        self._valueOf(indexes), self._addressOf(r),
+        'I11QModelIndexEP5QRect')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK24QAbstractItemViewPrivate19draggablePaintPairsERK'
+          '5QListI11QModelIndexEP5QRect')
+    address = self.uglySide.call(
+        ritual, self._valueOf(indexes), self._addressOf(r),
     )
     from . import QItemViewPaintPair
     return QList[QItemViewPaintPair]._cuteOwning(address)
@@ -2137,6 +2163,25 @@ class QAbstractItemViewPrivate(QAbstractScrollAreaPrivate):
     self.uglySide.call(
         'ritual_set_24QAbstractItemViewPrivate17selectionBehavior',
         value.value,
+    )
+
+  @persistent.SET
+  def _setPersistent(self, value: QSet[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QSet<QWidget *>
+    QAbstractItemViewPrivate::persistent'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QSet[QWidget](value)
+    if not isinstance(value, QSet[QWidget]):
+      raise TypeException('persistent', value, QSet[QWidget])
+    #  writes the data member QSet<QWidget *>
+    #      QAbstractItemViewPrivate::persistent
+    self.uglySide.call(
+        'ritual_set_24QAbstractItemViewPrivate10persistent',
+        self._valueOf(value),
     )
 
   @currentlyCommittingEditor.SET

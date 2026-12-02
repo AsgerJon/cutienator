@@ -61,6 +61,7 @@
     "ritual_take_Qt3DCore_QAspectEngine": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DCore_QAspectEngine": ["address"],
     "ritual_drop_Qt3DCore_QAspectEngine__Qt3DCore_QEntityPtr": [
       "nothing", "address"
     ],

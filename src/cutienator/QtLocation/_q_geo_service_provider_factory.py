@@ -89,8 +89,8 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoServiceProviderFactory'
 
-  #  A C++ QGeoServiceProviderFactory Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QGeoServiceProviderFactory Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGeoServiceProviderFactory'
 
@@ -200,9 +200,16 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
     #      *QGeoServiceProviderFactory::createGeocodingManagerEngine(const
     #      QVariantMap &parameters, QGeoServiceProvider::Error *error,
     #      QString *errorString) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK26QGeoServiceProviderFactory28createGeocodingManagerEngi'
-        'neERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_',
+        'neERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QGeoServiceProviderFactory28createGeocodingManag'
+          'erEngineERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5Error'
+          'EPS1_')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(parameters), error, self._addressOf(errorString),
     )
     from . import QGeoCodingManagerEngine
@@ -255,9 +262,16 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
     #      *QGeoServiceProviderFactory::createMappingManagerEngine(const
     #      QVariantMap &parameters, QGeoServiceProvider::Error *error,
     #      QString *errorString) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK26QGeoServiceProviderFactory26createMappingManagerEngine'
-        'ERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_',
+        'ERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QGeoServiceProviderFactory26createMappingManager'
+          'EngineERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEP'
+          'S1_')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(parameters), error, self._addressOf(errorString),
     )
     from . import QGeoMappingManagerEngine
@@ -310,9 +324,16 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
     #      *QGeoServiceProviderFactory::createRoutingManagerEngine(const
     #      QVariantMap &parameters, QGeoServiceProvider::Error *error,
     #      QString *errorString) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK26QGeoServiceProviderFactory26createRoutingManagerEngine'
-        'ERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_',
+        'ERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QGeoServiceProviderFactory26createRoutingManager'
+          'EngineERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEP'
+          'S1_')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(parameters), error, self._addressOf(errorString),
     )
     from . import QGeoRoutingManagerEngine
@@ -365,9 +386,16 @@ class QGeoServiceProviderFactory(CuteMixin, metaclass=MetaCute):
     #      *QGeoServiceProviderFactory::createPlaceManagerEngine(const
     #      QVariantMap &parameters, QGeoServiceProvider::Error *error,
     #      QString *errorString) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK26QGeoServiceProviderFactory24createPlaceManagerEngineER'
-        'K4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_',
+        'K4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QGeoServiceProviderFactory24createPlaceManagerEn'
+          'gineERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1'
+          '_')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(parameters), error, self._addressOf(errorString),
     )
     from . import QPlaceManagerEngine

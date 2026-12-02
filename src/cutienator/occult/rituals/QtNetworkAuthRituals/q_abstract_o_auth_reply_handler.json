@@ -45,6 +45,7 @@
     ],
     "ritual_take_QAbstractOAuthReplyHandler": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QAbstractOAuthReplyHandler": ["address"]
   }
 }

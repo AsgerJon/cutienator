@@ -26,6 +26,7 @@
     "ritual_take_QDesignerMemberSheetFactory": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDesignerMemberSheetFactory": ["address"],
     "ritual_own_ZNK27QDesignerMemberSheetFactory15createExtensionEP7QObjectRK7QStringS1_": [
       "address", "address", "address", "text", "address"
     ]

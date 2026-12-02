@@ -48,6 +48,7 @@
     "ritual_take_QCommandLinkButton": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QCommandLinkButton": ["address"],
     "ritual_own_ZNK18QCommandLinkButton8sizeHintEv": ["address", "address"],
     "ritual_own_ZNK18QCommandLinkButton14heightForWidthEi": [
       "int", "address", "int"

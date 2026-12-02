@@ -31,6 +31,7 @@
     ],
     "ritual_take_QtBluetoothPrivate_OrgBluezBattery1Interface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QtBluetoothPrivate_OrgBluezBattery1Interface": ["address"]
   }
 }

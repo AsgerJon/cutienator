@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -61,8 +62,8 @@ class QQuick3DEffect(QQuick3DObject):
   'updateSpatialNode', 'itemChange', 'onPropertyDirty', 'onTextureDirty',
   'onPassDirty', 'setDynamicTextureMap', 'markDirty', 'updateSceneManager'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQuick3DEffect that Python can read are attributes, 1 in all:
-  'm_dirtyAttributes'; see the section 'NAMESPACE'.
+  Qt's QQuick3DEffect that Python can read are attributes, 2 in all:
+  'm_dirtyAttributes', 'm_dynamicTextureMaps'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -311,6 +312,7 @@ class QQuick3DEffect(QQuick3DObject):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_dirtyAttributes = Field()
+  m_dynamicTextureMaps = Field()
 
   #  Virtual Variables
 
@@ -327,6 +329,24 @@ class QQuick3DEffect(QQuick3DObject):
     return self.uglySide.call(
         'ritual_get_14QQuick3DEffect17m_dirtyAttributes',
     )
+
+  @m_dynamicTextureMaps.GET
+  def _getM_dynamicTextureMaps(
+      self,
+  ) -> QSet[QQuick3DShaderUtilsTextureInput]:
+    """
+    Reads Qt's data member 'QSet<QQuick3DShaderUtilsTextureInput *>
+    QQuick3DEffect::m_dynamicTextureMaps' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DEffect. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQuick3DShaderUtilsTextureInput *>
+    #      QQuick3DEffect::m_dynamicTextureMaps
+    address = self.uglySide.call(
+        'ritual_get_14QQuick3DEffect20m_dynamicTextureMaps',
+    )
+    from . import QQuick3DShaderUtilsTextureInput
+    return QSet[QQuick3DShaderUtilsTextureInput]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -361,6 +381,29 @@ class QQuick3DEffect(QQuick3DObject):
     #  writes the data member quint32 QQuick3DEffect::m_dirtyAttributes
     self.uglySide.call(
         'ritual_set_14QQuick3DEffect17m_dirtyAttributes', value,
+    )
+
+  @m_dynamicTextureMaps.SET
+  def _setM_dynamicTextureMaps(
+      self,
+      value: QSet[QQuick3DShaderUtilsTextureInput],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuick3DShaderUtilsTextureInput *>
+    QQuick3DEffect::m_dynamicTextureMaps'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DShaderUtilsTextureInput
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuick3DShaderUtilsTextureInput](value)
+    if not isinstance(value, QSet[QQuick3DShaderUtilsTextureInput]):
+      raise TypeException(
+          'm_dynamicTextureMaps', value, QSet[QQuick3DShaderUtilsTextureInput])
+    #  writes the data member QSet<QQuick3DShaderUtilsTextureInput *>
+    #      QQuick3DEffect::m_dynamicTextureMaps
+    self.uglySide.call(
+        'ritual_set_14QQuick3DEffect20m_dynamicTextureMaps',
+        self._valueOf(value),
     )
 
   @overload(QQuick3DShaderUtilsTextureInput)

@@ -17,11 +17,21 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QMap
+from . import QSSGLightmapIODataTag
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+  from ..QtCore import QByteArray, QVariant
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+  QVariant = WAIT['QVariant']
 
 
 class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
@@ -33,9 +43,10 @@ class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGLightmapWriter that has a ritual and that Python
-  can call so far, 1 name in all: 'close'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QSSGLightmapWriter that
-  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  can call so far, 5 names in all: 'writeF32Image', 'writeU32Image',
+  'writeData', 'writeMap', 'close'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QSSGLightmapWriter that Python can
+  read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,18 +58,6 @@ class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
     which has no cute class yet.
   - Qt's 'QSharedPointer<QSSGLightmapWriter> QSSGLightmapWriter::open(const
     QString &path)': gives a type Python has no way to take yet.
-  - Qt's 'bool QSSGLightmapWriter::writeF32Image(const QString &key,
-    QSSGLightmapIODataTag tag, const QByteArray &imageFP32)': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
-  - Qt's 'bool QSSGLightmapWriter::writeU32Image(const QString &key,
-    QSSGLightmapIODataTag tag, const QByteArray &imageU32)': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
-  - Qt's 'bool QSSGLightmapWriter::writeData(const QString &key,
-    QSSGLightmapIODataTag tag, const QByteArray &buffer)': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
-  - Qt's 'bool QSSGLightmapWriter::writeMap(const QString &key,
-    QSSGLightmapIODataTag tag, const QVariantMap &data)': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
   - Qt's 'writes the data member struct QSSGLightmapIOPrivate *
     QSSGLightmapWriter::d': a data member of a type Python has no way to hand
     over yet.
@@ -80,8 +79,8 @@ class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGLightmapWriter.
   - Each name of Qt's QSSGLightmapWriter that has no cute function yet,
-    'open', 'writeData', 'writeF32Image', 'writeMap', 'writeU32Image', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'open', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,6 +183,145 @@ class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str, QSSGLightmapIODataTag, QByteArray)
+  def writeF32Image(
+      self,
+      key: str,
+      tag: QSSGLightmapIODataTag,
+      imageFP32: QByteArray,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSSGLightmapWriter::writeF32Image(const QString &key,
+    QSSGLightmapIODataTag tag, const QByteArray &imageFP32)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglightmapwriter.html#writeF32Image
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    tag : QSSGLightmapIODataTag
+      Passed on as its number.
+
+    imageFP32 : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+    """
+    #  bool QSSGLightmapWriter::writeF32Image(const QString &key,
+    #      QSSGLightmapIODataTag tag, const QByteArray &imageFP32)
+    return self.uglySide.call(
+        'ritual_ZN18QSSGLightmapWriter13writeF32ImageERK7QString21QSSGLight'
+        'mapIODataTagRK10QByteArray',
+        key, tag.value, self._valueOf(imageFP32),
+    )
+
+  @overload(str, QSSGLightmapIODataTag, QByteArray)
+  def writeU32Image(
+      self,
+      key: str,
+      tag: QSSGLightmapIODataTag,
+      imageU32: QByteArray,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSSGLightmapWriter::writeU32Image(const QString &key,
+    QSSGLightmapIODataTag tag, const QByteArray &imageU32)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglightmapwriter.html#writeU32Image
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    tag : QSSGLightmapIODataTag
+      Passed on as its number.
+
+    imageU32 : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+    """
+    #  bool QSSGLightmapWriter::writeU32Image(const QString &key,
+    #      QSSGLightmapIODataTag tag, const QByteArray &imageU32)
+    return self.uglySide.call(
+        'ritual_ZN18QSSGLightmapWriter13writeU32ImageERK7QString21QSSGLight'
+        'mapIODataTagRK10QByteArray',
+        key, tag.value, self._valueOf(imageU32),
+    )
+
+  @overload(str, QSSGLightmapIODataTag, QByteArray)
+  def writeData(
+      self,
+      key: str,
+      tag: QSSGLightmapIODataTag,
+      buffer: QByteArray,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSSGLightmapWriter::writeData(const QString &key,
+    QSSGLightmapIODataTag tag, const QByteArray &buffer)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssglightmapwriter.html#writeData
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    tag : QSSGLightmapIODataTag
+      Passed on as its number.
+
+    buffer : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+    """
+    #  bool QSSGLightmapWriter::writeData(const QString &key,
+    #      QSSGLightmapIODataTag tag, const QByteArray &buffer)
+    return self.uglySide.call(
+        'ritual_ZN18QSSGLightmapWriter9writeDataERK7QString21QSSGLightmapIO'
+        'DataTagRK10QByteArray',
+        key, tag.value, self._valueOf(buffer),
+    )
+
+  @overload(str, QSSGLightmapIODataTag, QMap[str, QVariant])
+  def writeMap(
+      self,
+      key: str,
+      tag: QSSGLightmapIODataTag,
+      data: QMap[str, QVariant],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QSSGLightmapWriter::writeMap(const QString &key,
+    QSSGLightmapIODataTag tag, const QVariantMap &data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssglightmapwriter.html#writeMap
+
+    Parameters
+    ----------
+
+    key : str
+      Passed on as it is: a QString is made of it for the call.
+
+    tag : QSSGLightmapIODataTag
+      Passed on as its number.
+
+    data : QMap[str, QVariant]
+      Passed on as a map of Qt: Qt reads the C++ map, which stays Python's
+      own. A dict of Python is made into one first, and refused when a key or
+      a value does not fit.
+    """
+    #  bool QSSGLightmapWriter::writeMap(const QString &key,
+    #      QSSGLightmapIODataTag tag, const QVariantMap &data)
+    return self.uglySide.call(
+        'ritual_ZN18QSSGLightmapWriter8writeMapERK7QString21QSSGLightmapIOD'
+        'ataTagRK4QMapIS0_8QVariantE',
+        key, tag.value, self._valueOf(data),
+    )
+
   @staticmethod
   def open(*__, **_) -> Never:
     """
@@ -200,56 +338,3 @@ class QSSGLightmapWriter(CuteMixin, metaclass=MetaCute):
         "'QSharedPointer<QIODevice>', which has no cute class yet. Qt's "
         "'QSharedPointer<QSSGLightmapWriter> QSSGLightmapWriter::open(const "
         "QString &path)': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def writeData(*__, **_) -> Never:
-    """
-    Qt's 'bool QSSGLightmapWriter::writeData(const QString &key,
-    QSSGLightmapIODataTag tag, const QByteArray &buffer)': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGLightmapWriter.writeData' has no cute function yet. Qt's "
-        "'bool QSSGLightmapWriter::writeData(const QString &key, "
-        "QSSGLightmapIODataTag tag, const QByteArray &buffer)': names the "
-        "enum 'QSSGLightmapIODataTag', whose class cannot be named here.")
-
-  @staticmethod
-  def writeF32Image(*__, **_) -> Never:
-    """
-    Qt's 'bool QSSGLightmapWriter::writeF32Image(const QString &key,
-    QSSGLightmapIODataTag tag, const QByteArray &imageFP32)': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGLightmapWriter.writeF32Image' has no cute function yet. Qt's "
-        "'bool QSSGLightmapWriter::writeF32Image(const QString &key, "
-        "QSSGLightmapIODataTag tag, const QByteArray &imageFP32)': names "
-        "the enum 'QSSGLightmapIODataTag', whose class cannot be named here."
-    )
-
-  @staticmethod
-  def writeMap(*__, **_) -> Never:
-    """
-    Qt's 'bool QSSGLightmapWriter::writeMap(const QString &key,
-    QSSGLightmapIODataTag tag, const QVariantMap &data)': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGLightmapWriter.writeMap' has no cute function yet. Qt's 'bool "
-        "QSSGLightmapWriter::writeMap(const QString &key, "
-        "QSSGLightmapIODataTag tag, const QVariantMap &data)': names the "
-        "enum 'QSSGLightmapIODataTag', whose class cannot be named here.")
-
-  @staticmethod
-  def writeU32Image(*__, **_) -> Never:
-    """
-    Qt's 'bool QSSGLightmapWriter::writeU32Image(const QString &key,
-    QSSGLightmapIODataTag tag, const QByteArray &imageU32)': names the enum
-    'QSSGLightmapIODataTag', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGLightmapWriter.writeU32Image' has no cute function yet. Qt's "
-        "'bool QSSGLightmapWriter::writeU32Image(const QString &key, "
-        "QSSGLightmapIODataTag tag, const QByteArray &imageU32)': names the "
-        "enum 'QSSGLightmapIODataTag', whose class cannot be named here.")

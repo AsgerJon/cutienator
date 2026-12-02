@@ -50,3 +50,45 @@ void ritual_set_23QQuickMultiPointHandler9PointData5angle(
     qreal value) {
   self->angle = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQuickMultiPointHandler::PointData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickMultiPointHandler::PointData> *ritual_list_make_QQuickMultiPointHandler__PointData() {
+  return new QList<QQuickMultiPointHandler::PointData>();
+}
+
+//  void QList<QQuickMultiPointHandler::PointData>::append(const
+//      QQuickMultiPointHandler::PointData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickMultiPointHandler__PointData(
+    QList<QQuickMultiPointHandler::PointData> *self,
+    const QQuickMultiPointHandler::PointData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickMultiPointHandler::PointData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickMultiPointHandler__PointData(
+    const QList<QQuickMultiPointHandler::PointData> *self) {
+  return self->size();
+}
+
+//  const QQuickMultiPointHandler::PointData
+//      &QList<QQuickMultiPointHandler::PointData>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickMultiPointHandler::PointData *ritual_list_at_QQuickMultiPointHandler__PointData(
+    const QList<QQuickMultiPointHandler::PointData> *self,
+    long long index) {
+  return new QQuickMultiPointHandler::PointData(self->at(index));
+}
+
+//  QList<QQuickMultiPointHandler::PointData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickMultiPointHandler__PointData(
+    QList<QQuickMultiPointHandler::PointData> *self) {
+  delete self;
+}

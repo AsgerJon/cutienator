@@ -71,6 +71,7 @@
     "ritual_take_QPlatformAudioDevices": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlatformAudioDevices": ["address"],
     "ritual_own_ZN21QPlatformAudioDevices17createAudioSourceERK12QAudioDeviceRK12QAudioFormatP7QObject": [
       "address", "address", "address", "address", "address"
     ],
@@ -85,6 +86,12 @@
     ],
     "ritual_drop_QPlatformAudioDevices__std_unique_ptr_QPlatformAudioDevices": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK21QPlatformAudioDevices15findAudioInputsEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK21QPlatformAudioDevices16findAudioOutputsEv": [
+      "address", "address"
     ]
   }
 }

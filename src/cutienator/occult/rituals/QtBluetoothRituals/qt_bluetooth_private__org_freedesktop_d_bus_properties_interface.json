@@ -41,6 +41,7 @@
     "ritual_take_QtBluetoothPrivate_OrgFreedesktopDBusPropertiesInterface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtBluetoothPrivate_OrgFreedesktopDBusPropertiesInterface": ["address"],
     "ritual_drop_QtBluetoothPrivate_OrgFreedesktopDBusPropertiesInterface__QDBusPendingReply_QDBusVariant": [
       "nothing", "address"
     ],

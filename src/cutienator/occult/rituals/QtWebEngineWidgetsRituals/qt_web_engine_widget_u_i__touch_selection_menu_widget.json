@@ -14,6 +14,7 @@
     "ritual_take_QtWebEngineWidgetUI_TouchSelectionMenuWidget": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtWebEngineWidgetUI_TouchSelectionMenuWidget": ["address"],
     "ritual_own_ZN19QtWebEngineWidgetUI24TouchSelectionMenuWidget11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
     ]

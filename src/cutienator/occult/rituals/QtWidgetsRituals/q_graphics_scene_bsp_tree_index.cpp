@@ -366,6 +366,58 @@ inline int QGraphicsSceneBspTreeIndex::bspTreeDepth() const
     Q_D(const QGraphicsSceneBspTreeIndex);
     return d->bspTreeDepth;
 }
+
+//  from src/widgets/graphicsview/qgraphicsscenebsptreeindex.cpp, line 517, as _ZNK26QGraphicsSceneBspTreeIndex5itemsEN2Qt9SortOrderE
+inline QList<QGraphicsItem *> QGraphicsSceneBspTreeIndex::items(Qt::SortOrder order) const
+{
+    Q_D(const QGraphicsSceneBspTreeIndex);
+    const_cast<QGraphicsSceneBspTreeIndexPrivate*>(d)->purgeRemovedItems();
+    QList<QGraphicsItem *> itemList;
+    itemList.reserve(d->indexedItems.size() + d->unindexedItems.size());
+
+    // Rebuild the list of items to avoid holes. ### We could also just
+    // compress the item lists at this point.
+    QGraphicsItem *null = nullptr; // work-around for (at least) MSVC 2012 emitting
+                                   // warning C4100 for its own header <algorithm>
+                                   // when passing nullptr directly to remove_copy:
+    std::remove_copy(d->indexedItems.cbegin(), d->indexedItems.cend(),
+                     std::back_inserter(itemList), null);
+    std::remove_copy(d->unindexedItems.cbegin(), d->unindexedItems.cend(),
+                     std::back_inserter(itemList), null);
+
+    d->sortItems(&itemList, order, d->sortCacheEnabled);
+    return itemList;
+}
+
+//  from src/widgets/graphicsview/qgraphicsscenebsptreeindex.cpp, line 380, as _ZN33QGraphicsSceneBspTreeIndexPrivate9sortItemsEP5QListIP13QGraphicsItemEN2Qt9SortOrderEbb
+inline void QGraphicsSceneBspTreeIndexPrivate::sortItems(QList<QGraphicsItem *> *itemList, Qt::SortOrder order,
+                                                  bool sortCacheEnabled, bool onlyTopLevelItems)
+{
+    if (order == Qt::SortOrder(-1))
+        return;
+
+    if (onlyTopLevelItems) {
+        if (order == Qt::DescendingOrder)
+            std::sort(itemList->begin(), itemList->end(), qt_closestLeaf);
+        else if (order == Qt::AscendingOrder)
+            std::sort(itemList->begin(), itemList->end(), qt_notclosestLeaf);
+        return;
+    }
+
+    if (sortCacheEnabled) {
+        if (order == Qt::DescendingOrder) {
+            std::sort(itemList->begin(), itemList->end(), closestItemFirst_withCache);
+        } else if (order == Qt::AscendingOrder) {
+            std::sort(itemList->begin(), itemList->end(), closestItemLast_withCache);
+        }
+    } else {
+        if (order == Qt::DescendingOrder) {
+            std::sort(itemList->begin(), itemList->end(), qt_closestItemFirst);
+        } else if (order == Qt::AscendingOrder) {
+            std::sort(itemList->begin(), itemList->end(), qt_closestItemLast);
+        }
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QGraphicsSceneBspTreeIndex may call these functions of it.
@@ -378,129 +430,201 @@ struct OwnQGraphicsSceneBspTreeIndex : QGraphicsSceneBspTreeIndex {
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsSceneBspTreeIndexCall0)(const void *, const QRectF *, int *);
+typedef const QList<QGraphicsItem *> * (*CuteQGraphicsSceneBspTreeIndexCall0)(const void *, const QRectF *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QList<QGraphicsItem *> * (*CuteQGraphicsSceneBspTreeIndexCall1)(const void *, const QRectF *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QList<QGraphicsItem *> * (*CuteQGraphicsSceneBspTreeIndexCall2)(const void *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CuteQGraphicsSceneBspTreeIndexCall3)(const void *, const QRectF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQGraphicsSceneBspTreeIndexCall1)(const void *, QEvent *, int *);
+typedef bool (*CuteQGraphicsSceneBspTreeIndexCall4)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsSceneBspTreeIndexCall2)(const void *, int *);
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsSceneBspTreeIndexCall3)(const void *, QGraphicsItem *, int *);
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsSceneBspTreeIndexCall4)(const void *, QGraphicsItem *, int *);
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsSceneBspTreeIndexCall5)(const void *, const QGraphicsItem *, int *);
+typedef void (*CuteQGraphicsSceneBspTreeIndexCall5)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteQGraphicsSceneBspTreeIndexCall6)(const void *, QGraphicsItem *, int *);
 #endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CuteQGraphicsSceneBspTreeIndexCall7)(const void *, QGraphicsItem *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CuteQGraphicsSceneBspTreeIndexCall8)(const void *, const QGraphicsItem *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QList<QGraphicsItem *> * (*CuteQGraphicsSceneBspTreeIndexCall9)(const void *, const QPointF *, int, int, const QTransform *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QList<QGraphicsItem *> * (*CuteQGraphicsSceneBspTreeIndexCall10)(const void *, const QRectF *, int, int, const QTransform *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QList<QGraphicsItem *> * (*CuteQGraphicsSceneBspTreeIndexCall11)(const void *, const QPolygonF *, int, int, const QTransform *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QList<QGraphicsItem *> * (*CuteQGraphicsSceneBspTreeIndexCall12)(const void *, const QPainterPath *, int, int, const QTransform *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QList<QGraphicsItem *> * (*CuteQGraphicsSceneBspTreeIndexCall13)(const void *, const QPointF *, int, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CuteQGraphicsSceneBspTreeIndexCall14)(const void *, QGraphicsItem *, int *);
+#endif  // QT_CONFIG(graphicsview)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQGraphicsSceneBspTreeIndexCall7)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQGraphicsSceneBspTreeIndexCall15)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGraphicsSceneBspTreeIndexCall8)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQGraphicsSceneBspTreeIndexCall16)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGraphicsSceneBspTreeIndexCall9)(const void *, QChildEvent *, int *);
+typedef void (*CuteQGraphicsSceneBspTreeIndexCall17)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGraphicsSceneBspTreeIndexCall10)(const void *, QEvent *, int *);
+typedef void (*CuteQGraphicsSceneBspTreeIndexCall18)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGraphicsSceneBspTreeIndexCall11)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQGraphicsSceneBspTreeIndexCall19)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGraphicsSceneBspTreeIndexCall12)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQGraphicsSceneBspTreeIndexCall20)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQGraphicsSceneBspTreeIndex : public QGraphicsSceneBspTreeIndex {
 public:
   using QGraphicsSceneBspTreeIndex::QGraphicsSceneBspTreeIndex;
-  void *taken[13] = {};
+  void *taken[21] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN19QGraphicsSceneIndex15updateSceneRectERK6QRectF")) {
+    if (!std::strcmp(key, "_ZNK19QGraphicsSceneIndex13estimateItemsERK6QRectFN2Qt9SortOrderE")) {
       taken[0] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK19QGraphicsSceneIndex21estimateTopLevelItemsERK6QRectFN2Qt9SortOrderE")) {
+      taken[1] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK19QGraphicsSceneIndex5itemsEN2Qt9SortOrderE")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN19QGraphicsSceneIndex15updateSceneRectERK6QRectF")) {
+      taken[3] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[1] = call;
+      taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZN19QGraphicsSceneIndex5clearEv")) {
-      taken[2] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN19QGraphicsSceneIndex7addItemEP13QGraphicsItem")) {
-      taken[3] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN19QGraphicsSceneIndex10removeItemEP13QGraphicsItem")) {
-      taken[4] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN19QGraphicsSceneIndex25prepareBoundingRectChangeEPK13QGraphicsItem")) {
       taken[5] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN19QGraphicsSceneIndex10deleteItemEP13QGraphicsItem")) {
+    if (!std::strcmp(key, "_ZN19QGraphicsSceneIndex7addItemEP13QGraphicsItem")) {
       taken[6] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN19QGraphicsSceneIndex10removeItemEP13QGraphicsItem")) {
+      taken[7] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN19QGraphicsSceneIndex25prepareBoundingRectChangeEPK13QGraphicsItem")) {
+      taken[8] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK19QGraphicsSceneIndex5itemsERK7QPointFN2Qt17ItemSelectionModeENS3_9SortOrderERK10QTransform")) {
+      taken[9] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK19QGraphicsSceneIndex5itemsERK6QRectFN2Qt17ItemSelectionModeENS3_9SortOrderERK10QTransform")) {
+      taken[10] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK19QGraphicsSceneIndex5itemsERK9QPolygonFN2Qt17ItemSelectionModeENS3_9SortOrderERK10QTransform")) {
+      taken[11] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK19QGraphicsSceneIndex5itemsERK12QPainterPathN2Qt17ItemSelectionModeENS3_9SortOrderERK10QTransform")) {
+      taken[12] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK19QGraphicsSceneIndex13estimateItemsERK7QPointFN2Qt9SortOrderE")) {
+      taken[13] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN19QGraphicsSceneIndex10deleteItemEP13QGraphicsItem")) {
+      taken[14] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[7] = call;
+      taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[8] = call;
+      taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[9] = call;
+      taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
-      taken[10] = call;
+      taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
-      taken[11] = call;
+      taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
-      taken[12] = call;
+      taken[20] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -508,13 +632,61 @@ public:
   }
 
 #if QT_CONFIG(graphicsview)
+  //  QList<QGraphicsItem *>
+  //      QGraphicsSceneBspTreeIndex::estimateItems(const QRectF &rect,
+  //      Qt::SortOrder order) const
+  QList<QGraphicsItem *> estimateItems(
+      const QRectF &rect,
+      Qt::SortOrder order) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall0 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall0>(taken[0]);
+      const QList<QGraphicsItem *> * cuteGiven = cuteCall(this, &rect, static_cast<int>(order), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QGraphicsSceneBspTreeIndex::estimateItems(rect, order);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QList<QGraphicsItem *>
+  //      QGraphicsSceneBspTreeIndex::estimateTopLevelItems(const QRectF
+  //      &rect, Qt::SortOrder order) const
+  QList<QGraphicsItem *> estimateTopLevelItems(
+      const QRectF &rect,
+      Qt::SortOrder order) const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall1 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall1>(taken[1]);
+      const QList<QGraphicsItem *> * cuteGiven = cuteCall(this, &rect, static_cast<int>(order), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QGraphicsSceneBspTreeIndex::estimateTopLevelItems(rect, order);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QList<QGraphicsItem *>
+  //      QGraphicsSceneBspTreeIndex::items(Qt::SortOrder order) const
+  QList<QGraphicsItem *> items(Qt::SortOrder order) const override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall2 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall2>(taken[2]);
+      const QList<QGraphicsItem *> * cuteGiven = cuteCall(this, static_cast<int>(order), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QGraphicsSceneBspTreeIndex::items(order);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
   //  void QGraphicsSceneBspTreeIndex::updateSceneRect(const QRectF &rect)
   void updateSceneRect(const QRectF &rect) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQGraphicsSceneBspTreeIndexCall0 call = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall0>(taken[0]);
-      call(this, &rect, &handled);
-      if (handled) return;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall3 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall3>(taken[3]);
+      cuteCall(this, &rect, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsSceneBspTreeIndex::updateSceneRect(rect);
   }
@@ -524,11 +696,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsSceneBspTreeIndex::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQGraphicsSceneBspTreeIndexCall1 call = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall4 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsSceneBspTreeIndex::event(event);
   }
@@ -538,11 +710,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsSceneBspTreeIndex::clear()
   void clear() override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQGraphicsSceneBspTreeIndexCall2 call = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall5 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsSceneBspTreeIndex::clear();
   }
@@ -551,11 +723,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsSceneBspTreeIndex::addItem(QGraphicsItem *item)
   void addItem(QGraphicsItem *item) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQGraphicsSceneBspTreeIndexCall3 call = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall3>(taken[3]);
-      call(this, item, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall6 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall6>(taken[6]);
+      cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsSceneBspTreeIndex::addItem(item);
   }
@@ -564,11 +736,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsSceneBspTreeIndex::removeItem(QGraphicsItem *item)
   void removeItem(QGraphicsItem *item) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQGraphicsSceneBspTreeIndexCall4 call = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall4>(taken[4]);
-      call(this, item, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall7 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall7>(taken[7]);
+      cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsSceneBspTreeIndex::removeItem(item);
   }
@@ -578,24 +750,116 @@ public:
   //  void QGraphicsSceneBspTreeIndex::prepareBoundingRectChange(const
   //      QGraphicsItem *item)
   void prepareBoundingRectChange(const QGraphicsItem *item) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQGraphicsSceneBspTreeIndexCall5 call = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall5>(taken[5]);
-      call(this, item, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall8 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall8>(taken[8]);
+      cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsSceneBspTreeIndex::prepareBoundingRectChange(item);
   }
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
+  //  QList<QGraphicsItem *> QGraphicsSceneIndex::items(const QPointF &pos,
+  //      Qt::ItemSelectionMode mode, Qt::SortOrder order, const QTransform
+  //      &deviceTransform) const
+  QList<QGraphicsItem *> items(
+      const QPointF &pos,
+      Qt::ItemSelectionMode mode,
+      Qt::SortOrder order,
+      const QTransform &deviceTransform) const override {
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall9 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall9>(taken[9]);
+      const QList<QGraphicsItem *> * cuteGiven = cuteCall(this, &pos, static_cast<int>(mode), static_cast<int>(order), &deviceTransform, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QGraphicsSceneIndex::items(pos, mode, order, deviceTransform);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QList<QGraphicsItem *> QGraphicsSceneIndex::items(const QRectF &rect,
+  //      Qt::ItemSelectionMode mode, Qt::SortOrder order, const QTransform
+  //      &deviceTransform) const
+  QList<QGraphicsItem *> items(
+      const QRectF &rect,
+      Qt::ItemSelectionMode mode,
+      Qt::SortOrder order,
+      const QTransform &deviceTransform) const override {
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall10 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall10>(taken[10]);
+      const QList<QGraphicsItem *> * cuteGiven = cuteCall(this, &rect, static_cast<int>(mode), static_cast<int>(order), &deviceTransform, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QGraphicsSceneIndex::items(rect, mode, order, deviceTransform);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QList<QGraphicsItem *> QGraphicsSceneIndex::items(const QPolygonF
+  //      &polygon, Qt::ItemSelectionMode mode, Qt::SortOrder order, const
+  //      QTransform &deviceTransform) const
+  QList<QGraphicsItem *> items(
+      const QPolygonF &polygon,
+      Qt::ItemSelectionMode mode,
+      Qt::SortOrder order,
+      const QTransform &deviceTransform) const override {
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall11 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall11>(taken[11]);
+      const QList<QGraphicsItem *> * cuteGiven = cuteCall(this, &polygon, static_cast<int>(mode), static_cast<int>(order), &deviceTransform, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QGraphicsSceneIndex::items(polygon, mode, order, deviceTransform);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QList<QGraphicsItem *> QGraphicsSceneIndex::items(const QPainterPath
+  //      &path, Qt::ItemSelectionMode mode, Qt::SortOrder order, const
+  //      QTransform &deviceTransform) const
+  QList<QGraphicsItem *> items(
+      const QPainterPath &path,
+      Qt::ItemSelectionMode mode,
+      Qt::SortOrder order,
+      const QTransform &deviceTransform) const override {
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall12 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall12>(taken[12]);
+      const QList<QGraphicsItem *> * cuteGiven = cuteCall(this, &path, static_cast<int>(mode), static_cast<int>(order), &deviceTransform, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QGraphicsSceneIndex::items(path, mode, order, deviceTransform);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  QList<QGraphicsItem *> QGraphicsSceneIndex::estimateItems(const
+  //      QPointF &point, Qt::SortOrder order) const
+  QList<QGraphicsItem *> estimateItems(
+      const QPointF &point,
+      Qt::SortOrder order) const override {
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall13 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall13>(taken[13]);
+      const QList<QGraphicsItem *> * cuteGiven = cuteCall(this, &point, static_cast<int>(order), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QGraphicsSceneIndex::estimateItems(point, order);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
   //  void QGraphicsSceneIndex::deleteItem(QGraphicsItem *item)
   void deleteItem(QGraphicsItem *item) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQGraphicsSceneBspTreeIndexCall6 call = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall6>(taken[6]);
-      call(this, item, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall14 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall14>(taken[14]);
+      cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsSceneIndex::deleteItem(item);
   }
@@ -604,11 +868,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQGraphicsSceneBspTreeIndexCall7 call = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall7>(taken[7]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall15 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -617,11 +881,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQGraphicsSceneBspTreeIndexCall8 call = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall16 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall16>(taken[16]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -630,11 +894,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQGraphicsSceneBspTreeIndexCall9 call = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall17 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall17>(taken[17]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -643,11 +907,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQGraphicsSceneBspTreeIndexCall10 call = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall18 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall18>(taken[18]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -656,11 +920,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQGraphicsSceneBspTreeIndexCall11 call = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall11>(taken[11]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall19 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall19>(taken[19]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -669,15 +933,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQGraphicsSceneBspTreeIndexCall12 call = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall12>(taken[12]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneBspTreeIndexCall20 cuteCall = reinterpret_cast<CuteQGraphicsSceneBspTreeIndexCall20>(taken[20]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QGraphicsSceneBspTreeIndex::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QGraphicsSceneBspTreeIndex::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QGraphicsSceneBspTreeIndex::metaObject() const
@@ -837,11 +1144,39 @@ bool ritual_take_QGraphicsSceneBspTreeIndex(
   return static_cast<CuteQGraphicsSceneBspTreeIndex *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QGraphicsSceneBspTreeIndex, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QGraphicsSceneBspTreeIndex() {
+  return &QGraphicsSceneBspTreeIndex::staticMetaObject;
+}
+
 //  void QGraphicsSceneBspTreeIndex::clear()
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN26QGraphicsSceneBspTreeIndex5clearEv(
     QGraphicsSceneBspTreeIndex *self) {
   static_cast<OwnQGraphicsSceneBspTreeIndex *>(self)->OwnQGraphicsSceneBspTreeIndex::clear();
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  QList<QGraphicsItem *> QGraphicsSceneBspTreeIndex::items(Qt::SortOrder
+//      order) const
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsItem *> *ritual_own_ZNK26QGraphicsSceneBspTreeIndex5itemsEN2Qt9SortOrderE(
+    const QGraphicsSceneBspTreeIndex *self,
+    Qt::SortOrder order) {
+  return new QList<QGraphicsItem *>(
+      self->QGraphicsSceneBspTreeIndex::items(
+          order));
 }
 
 #endif  // QT_CONFIG(graphicsview)

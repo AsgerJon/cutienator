@@ -24,6 +24,7 @@
     "ritual_take_QQmlAbstractGrpcChannel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlAbstractGrpcChannel": ["address"],
     "ritual_drop_QQmlAbstractGrpcChannel__std_shared_ptr_QAbstractGrpcChannel": [
       "nothing", "address"
     ]

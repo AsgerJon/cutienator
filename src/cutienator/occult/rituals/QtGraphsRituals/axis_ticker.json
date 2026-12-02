@@ -97,6 +97,7 @@
     "ritual_ZN10AxisTicker18logarithmicChangedEv": ["nothing", "address"],
     "ritual_ZN10AxisTicker11baseChangedEv": ["nothing", "address"],
     "ritual_take_AxisTicker": ["bool", "address", "chars", "address"],
+    "ritual_method_list_AxisTicker": ["address"],
     "ritual_own_ZN10AxisTicker17componentCompleteEv": ["nothing", "address"],
     "ritual_own_ZN10AxisTicker14geometryChangeERK6QRectFS2_": [
       "nothing", "address", "address", "address"

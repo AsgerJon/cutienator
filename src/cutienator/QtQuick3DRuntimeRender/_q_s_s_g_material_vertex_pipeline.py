@@ -23,7 +23,8 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
-from . import QSSGRenderLayer, QSSGShaderKeyVertexAttribute
+from . import QSSGShaderGeneratorStage, QSSGRenderLayer
+from . import QSSGShaderKeyVertexAttribute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -61,11 +62,11 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGMaterialVertexPipeline that has a ritual and
-  that Python can call so far, 25 names in all: 'setCode', 'hasCode',
+  that Python can call so far, 26 names in all: 'setCode', 'hasCode',
   'programGenerator', 'vertex', 'fragment', 'generateObjectNormal',
   'generateDepth', 'addIncoming', 'addOutgoing', 'addUniform',
   'addUniformArray', 'addInclude', 'addFunction', 'addConstantBuffer',
-  'addConstantBufferParam', 'addDefinition', '__lshift__', 'append',
+  'addConstantBufferParam', 'addDefinition', '__lshift__', 'append', 'stage',
   'beginFragmentGeneration', 'assignOutput', 'endVertexGeneration',
   'endFragmentGeneration', 'activeStage', 'addInterpolationParameter',
   'addFlatParameter'. It can be made from Python, in 2 ways; see '__init__'.
@@ -111,9 +112,6 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QSSGMaterialVertexPipeline::generateVertexColor(const
     QSSGShaderDefaultMaterialKey &inKey)': names
     'QSSGShaderDefaultMaterialKey', which has no cute class yet.
-  - Qt's 'QSSGShaderGeneratorStage QSSGMaterialVertexPipeline::stage()
-    const': gives the enum 'QSSGShaderGeneratorStage', whose class cannot be
-    named here.
   - Qt's 'void QSSGMaterialVertexPipeline::beginVertexGeneration(const
     QSSGShaderDefaultMaterialKey &inKey, const QSSGShaderFeatures
     &inFeatureSet, QSSGShaderLibraryManager &shaderLibraryManager)': names
@@ -151,8 +149,8 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
     'generateShadowWorldPosition', 'generateUVCoords',
     'generateVarTangentAndBinormal', 'generateVertexColor',
     'generateViewVector', 'generateWorldNormal', 'generateWorldPosition',
-    'hasAttributeInKey', 'stage', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'hasAttributeInKey', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGMaterialVertexPipeline, each a class in
@@ -422,6 +420,27 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
     )
     from . import QSSGProgramGenerator
     return QSSGProgramGenerator._cuteAt(address)
+
+  def stage(self) -> QSSGShaderGeneratorStage:
+    """
+    Calls Qt's 'QSSGShaderGeneratorStage QSSGMaterialVertexPipeline::stage()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmaterialvertexpipeline.html#stage
+
+    Returns
+    -------
+
+    QSSGShaderGeneratorStage
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QSSGShaderGeneratorStage(number)' gives.
+    """
+    #  QSSGShaderGeneratorStage QSSGMaterialVertexPipeline::stage() const
+    return QSSGShaderGeneratorStage(self.uglySide.call(
+        'ritual_ZNK26QSSGMaterialVertexPipeline5stageEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1567,16 +1586,3 @@ class QSSGMaterialVertexPipeline(CuteMixin, metaclass=MetaCute):
         "tribute::VertexAttributeBits inAttr, const "
         "QSSGShaderDefaultMaterialKey &inKey)': names "
         "'QSSGShaderDefaultMaterialKey', which has no cute class yet.")
-
-  @staticmethod
-  def stage(*__, **_) -> Never:
-    """
-    Qt's 'QSSGShaderGeneratorStage QSSGMaterialVertexPipeline::stage()
-    const': gives the enum 'QSSGShaderGeneratorStage', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'QSSGMaterialVertexPipeline.stage' has no cute function yet. Qt's "
-        "'QSSGShaderGeneratorStage QSSGMaterialVertexPipeline::stage() "
-        "const': gives the enum 'QSSGShaderGeneratorStage', whose class "
-        "cannot be named here.")

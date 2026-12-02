@@ -76,6 +76,7 @@
     ],
     "ritual_take_QWebEngineClientHints": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QWebEngineClientHints": ["address"]
   }
 }

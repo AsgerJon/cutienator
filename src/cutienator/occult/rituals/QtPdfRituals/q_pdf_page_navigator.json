@@ -55,6 +55,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK17QPdfPageNavigator11currentLinkEv": ["address", "address"],
-    "ritual_take_QPdfPageNavigator": ["bool", "address", "chars", "address"]
+    "ritual_take_QPdfPageNavigator": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPdfPageNavigator": ["address"]
   }
 }

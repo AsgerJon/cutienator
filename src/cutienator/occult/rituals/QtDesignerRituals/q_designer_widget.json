@@ -25,6 +25,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QDesignerWidget": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDesignerWidget": ["address"],
     "ritual_own_ZNK15QDesignerWidget15minimumSizeHintEv": [
       "address", "address"
     ],

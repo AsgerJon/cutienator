@@ -127,6 +127,7 @@
     "ritual_take_QQuickDoubleSpinBox": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickDoubleSpinBox": ["address"],
     "ritual_own_ZN19QQuickDoubleSpinBox8increaseEv": ["nothing", "address"],
     "ritual_own_ZN19QQuickDoubleSpinBox8decreaseEv": ["nothing", "address"],
     "ritual_own_ZN19QQuickDoubleSpinBox12focusInEventEP11QFocusEvent": [

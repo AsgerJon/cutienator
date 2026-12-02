@@ -49,34 +49,36 @@ typedef const QRectF * (*CuteAbstractChartLayoutCall7)(const void *, const QRect
 typedef const QRectF * (*CuteAbstractChartLayoutCall8)(const void *, const QRectF *, ChartTitle *, int *);
 typedef const QRectF * (*CuteAbstractChartLayoutCall9)(const void *, const QRectF *, QLegend *, bool, int *);
 typedef const QRectF * (*CuteAbstractChartLayoutCall10)(const void *, const QRectF *, QLegend *, int *);
+typedef const QRectF * (*CuteAbstractChartLayoutCall11)(const void *, const QRectF *, const QList<ChartAxisElement *> *, bool, int *);
+typedef const QRectF * (*CuteAbstractChartLayoutCall12)(const void *, const QRectF *, const QList<ChartAxisElement *> *, int *);
 #if QT_CONFIG(graphicsview)
-typedef const QSizeF * (*CuteAbstractChartLayoutCall11)(const void *, int, const QSizeF *, int *);
+typedef const QSizeF * (*CuteAbstractChartLayoutCall13)(const void *, int, const QSizeF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef int (*CuteAbstractChartLayoutCall12)(const void *, int *);
+typedef int (*CuteAbstractChartLayoutCall14)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void * (*CuteAbstractChartLayoutCall13)(const void *, int, int *);
+typedef void * (*CuteAbstractChartLayoutCall15)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteAbstractChartLayoutCall14)(const void *, int, int *);
+typedef void (*CuteAbstractChartLayoutCall16)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteAbstractChartLayoutCall15)(const void *, int *);
+typedef void (*CuteAbstractChartLayoutCall17)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteAbstractChartLayoutCall16)(const void *, int *);
+typedef void (*CuteAbstractChartLayoutCall18)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteAbstractChartLayoutCall17)(const void *, QEvent *, int *);
+typedef void (*CuteAbstractChartLayoutCall19)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteAbstractChartLayoutCall18)(const void *, int *);
+typedef bool (*CuteAbstractChartLayoutCall20)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CuteAbstractChartLayout : public AbstractChartLayout {
 public:
   using AbstractChartLayout::AbstractChartLayout;
-  void *taken[19] = {};
+  void *taken[21] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN19AbstractChartLayout10setMarginsERK8QMargins")) {
@@ -125,51 +127,59 @@ public:
       taken[10] = call;
       return true;
     }
-#if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem8sizeHintEN2Qt8SizeHintERK6QSizeF")) {
+    if (!std::strcmp(key, "_ZNK19AbstractChartLayout21calculateAxisGeometryERK6QRectFRK5QListIP16ChartAxisElementEb")) {
       taken[11] = call;
       return true;
     }
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK15QGraphicsLayout5countEv")) {
+    if (!std::strcmp(key, "_ZNK19AbstractChartLayout20calculateAxisMinimumERK6QRectFRK5QListIP16ChartAxisElementE")) {
       taken[12] = call;
       return true;
     }
-#endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK15QGraphicsLayout6itemAtEi")) {
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem8sizeHintEN2Qt8SizeHintERK6QSizeF")) {
       taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsLayout8removeAtEi")) {
+    if (!std::strcmp(key, "_ZNK15QGraphicsLayout5countEv")) {
       taken[14] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsLayout10invalidateEv")) {
+    if (!std::strcmp(key, "_ZNK15QGraphicsLayout6itemAtEi")) {
       taken[15] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem14updateGeometryEv")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsLayout8removeAtEi")) {
       taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsLayout11widgetEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsLayout10invalidateEv")) {
       taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
+    if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem14updateGeometryEv")) {
       taken[18] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN15QGraphicsLayout11widgetEventEP6QEvent")) {
+      taken[19] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
+      taken[20] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -179,10 +189,10 @@ public:
   //  void AbstractChartLayout::setMargins(const QMargins &margins)
   void setMargins(const QMargins &margins) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall0 call = reinterpret_cast<CuteAbstractChartLayoutCall0>(taken[0]);
-      call(this, &margins, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall0 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall0>(taken[0]);
+      cuteCall(this, &margins, &cuteHandled);
+      if (cuteHandled) return;
     }
     AbstractChartLayout::setMargins(margins);
   }
@@ -190,10 +200,10 @@ public:
   //  QMargins AbstractChartLayout::margins() const
   QMargins margins() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall1 call = reinterpret_cast<CuteAbstractChartLayoutCall1>(taken[1]);
-      const QMargins * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall1 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall1>(taken[1]);
+      const QMargins * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return AbstractChartLayout::margins();
   }
@@ -202,10 +212,10 @@ public:
   //  void AbstractChartLayout::setGeometry(const QRectF &rect)
   void setGeometry(const QRectF &rect) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall2 call = reinterpret_cast<CuteAbstractChartLayoutCall2>(taken[2]);
-      call(this, &rect, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall2 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall2>(taken[2]);
+      cuteCall(this, &rect, &cuteHandled);
+      if (cuteHandled) return;
     }
     AbstractChartLayout::setGeometry(rect);
   }
@@ -218,10 +228,10 @@ public:
       ChartBackground *background,
       bool update) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall3 call = reinterpret_cast<CuteAbstractChartLayoutCall3>(taken[3]);
-      const QRectF * given = call(this, &geometry, background, update, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall3 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall3>(taken[3]);
+      const QRectF * cuteGiven = cuteCall(this, &geometry, background, update, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return AbstractChartLayout::calculateBackgroundGeometry(geometry, background, update);
   }
@@ -230,10 +240,10 @@ public:
   //      &minimum) const
   QRectF calculateBackgroundMinimum(const QRectF &minimum) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall4 call = reinterpret_cast<CuteAbstractChartLayoutCall4>(taken[4]);
-      const QRectF * given = call(this, &minimum, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall4 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall4>(taken[4]);
+      const QRectF * cuteGiven = cuteCall(this, &minimum, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return AbstractChartLayout::calculateBackgroundMinimum(minimum);
   }
@@ -242,10 +252,10 @@ public:
   //      &geometry) const
   QRectF calculateContentGeometry(const QRectF &geometry) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall5 call = reinterpret_cast<CuteAbstractChartLayoutCall5>(taken[5]);
-      const QRectF * given = call(this, &geometry, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall5 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall5>(taken[5]);
+      const QRectF * cuteGiven = cuteCall(this, &geometry, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return AbstractChartLayout::calculateContentGeometry(geometry);
   }
@@ -254,10 +264,10 @@ public:
   //      &minimum) const
   QRectF calculateContentMinimum(const QRectF &minimum) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall6 call = reinterpret_cast<CuteAbstractChartLayoutCall6>(taken[6]);
-      const QRectF * given = call(this, &minimum, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall6 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall6>(taken[6]);
+      const QRectF * cuteGiven = cuteCall(this, &minimum, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return AbstractChartLayout::calculateContentMinimum(minimum);
   }
@@ -269,10 +279,10 @@ public:
       ChartTitle *title,
       bool update) const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall7 call = reinterpret_cast<CuteAbstractChartLayoutCall7>(taken[7]);
-      const QRectF * given = call(this, &geometry, title, update, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall7 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall7>(taken[7]);
+      const QRectF * cuteGiven = cuteCall(this, &geometry, title, update, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return AbstractChartLayout::calculateTitleGeometry(geometry, title, update);
   }
@@ -283,10 +293,10 @@ public:
       const QRectF &minimum,
       ChartTitle *title) const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall8 call = reinterpret_cast<CuteAbstractChartLayoutCall8>(taken[8]);
-      const QRectF * given = call(this, &minimum, title, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall8 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall8>(taken[8]);
+      const QRectF * cuteGiven = cuteCall(this, &minimum, title, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return AbstractChartLayout::calculateTitleMinimum(minimum, title);
   }
@@ -298,10 +308,10 @@ public:
       QLegend *legend,
       bool update) const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall9 call = reinterpret_cast<CuteAbstractChartLayoutCall9>(taken[9]);
-      const QRectF * given = call(this, &geometry, legend, update, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall9 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall9>(taken[9]);
+      const QRectF * cuteGiven = cuteCall(this, &geometry, legend, update, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return AbstractChartLayout::calculateLegendGeometry(geometry, legend, update);
   }
@@ -312,12 +322,42 @@ public:
       const QRectF &minimum,
       QLegend *legend) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall10 call = reinterpret_cast<CuteAbstractChartLayoutCall10>(taken[10]);
-      const QRectF * given = call(this, &minimum, legend, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall10 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall10>(taken[10]);
+      const QRectF * cuteGiven = cuteCall(this, &minimum, legend, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return AbstractChartLayout::calculateLegendMinimum(minimum, legend);
+  }
+
+  //  QRectF AbstractChartLayout::calculateAxisGeometry(const QRectF
+  //      &geometry, const QList<ChartAxisElement *> &axes, bool update)
+  //      const
+  QRectF calculateAxisGeometry(
+      const QRectF &geometry,
+      const QList<ChartAxisElement *> &axes,
+      bool update) const override {
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall11 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall11>(taken[11]);
+      const QRectF * cuteGiven = cuteCall(this, &geometry, &axes, update, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QRectF();
+  }
+
+  //  QRectF AbstractChartLayout::calculateAxisMinimum(const QRectF
+  //      &minimum, const QList<ChartAxisElement *> &axes) const
+  QRectF calculateAxisMinimum(
+      const QRectF &minimum,
+      const QList<ChartAxisElement *> &axes) const override {
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall12 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall12>(taken[12]);
+      const QRectF * cuteGiven = cuteCall(this, &minimum, &axes, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QRectF();
   }
 
 #if QT_CONFIG(graphicsview)
@@ -326,11 +366,11 @@ public:
   QSizeF sizeHint(
       Qt::SizeHint which,
       const QSizeF &constraint) const override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall11 call = reinterpret_cast<CuteAbstractChartLayoutCall11>(taken[11]);
-      const QSizeF * given = call(this, static_cast<int>(which), &constraint, &handled);
-      if (handled && given) return *given;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall13 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall13>(taken[13]);
+      const QSizeF * cuteGiven = cuteCall(this, static_cast<int>(which), &constraint, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return AbstractChartLayout::sizeHint(which, constraint);
   }
@@ -339,11 +379,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  int AbstractChartLayout::count() const
   int count() const override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall12 call = reinterpret_cast<CuteAbstractChartLayoutCall12>(taken[12]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall14 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall14>(taken[14]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return AbstractChartLayout::count();
   }
@@ -352,11 +392,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QGraphicsLayoutItem *AbstractChartLayout::itemAt(int a0) const
   QGraphicsLayoutItem *itemAt(int a0) const override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall13 call = reinterpret_cast<CuteAbstractChartLayoutCall13>(taken[13]);
-      void * given = call(this, a0, &handled);
-      if (handled) return static_cast<QGraphicsLayoutItem *>(given);
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall15 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall15>(taken[15]);
+      void * cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return static_cast<QGraphicsLayoutItem *>(cuteGiven);
     }
     return AbstractChartLayout::itemAt(a0);
   }
@@ -365,11 +405,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void AbstractChartLayout::removeAt(int a0)
   void removeAt(int a0) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall14 call = reinterpret_cast<CuteAbstractChartLayoutCall14>(taken[14]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall16 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall16>(taken[16]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     AbstractChartLayout::removeAt(a0);
   }
@@ -378,11 +418,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsLayout::invalidate()
   void invalidate() override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall15 call = reinterpret_cast<CuteAbstractChartLayoutCall15>(taken[15]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall17 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall17>(taken[17]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsLayout::invalidate();
   }
@@ -391,11 +431,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsLayout::updateGeometry()
   void updateGeometry() override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall16 call = reinterpret_cast<CuteAbstractChartLayoutCall16>(taken[16]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall18 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall18>(taken[18]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsLayout::updateGeometry();
   }
@@ -404,11 +444,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsLayout::widgetEvent(QEvent *e)
   void widgetEvent(QEvent *e) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall17 call = reinterpret_cast<CuteAbstractChartLayoutCall17>(taken[17]);
-      call(this, e, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall19 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall19>(taken[19]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsLayout::widgetEvent(e);
   }
@@ -417,11 +457,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsLayoutItem::isEmpty() const
   bool isEmpty() const override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteAbstractChartLayoutCall18 call = reinterpret_cast<CuteAbstractChartLayoutCall18>(taken[18]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteAbstractChartLayoutCall20 cuteCall = reinterpret_cast<CuteAbstractChartLayoutCall20>(taken[20]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsLayoutItem::isEmpty();
   }
@@ -821,4 +861,15 @@ void ritual_set_19AbstractChartLayout13m_minAxisRect(
     AbstractChartLayout *self,
     const QRectF *value) {
   self->m_minAxisRect = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  AbstractChartLayout::AbstractChartLayout(ChartPresenter *presenter)
+extern "C" Q_DECL_EXPORT
+AbstractChartLayout *ritual_ZN19AbstractChartLayoutC1EP14ChartPresenter(
+    ChartPresenter *presenter) {
+  return new CuteAbstractChartLayout(presenter);
 }

@@ -50,6 +50,7 @@
     "ritual_take_QQuickWebEngineFileDialogRequest": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWebEngineFileDialogRequest": ["address"],
     "ritual_get_32QQuickWebEngineFileDialogRequest10m_filename": [
       "text", "address"
     ],

@@ -16,6 +16,8 @@
     "ritual_ZN12QOpcUaPlugin12createClientERK4QMapI7QString8QVariantE": [
       "address", "address", "address"
     ],
-    "ritual_take_QOpcUaPlugin": ["bool", "address", "chars", "address"]
+    "ritual_take_QOpcUaPlugin": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QOpcUaPlugin": ["address"],
+    "ritual_ZN12QOpcUaPluginC1EP7QObject": ["address", "address"]
   }
 }

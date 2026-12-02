@@ -46,6 +46,8 @@
       "bool", "address", "address"
     ],
     "ritual_ZN18QQmlDebugConnector20commandLineArgumentsEv": ["text"],
-    "ritual_take_QQmlDebugConnector": ["bool", "address", "chars", "address"]
+    "ritual_take_QQmlDebugConnector": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlDebugConnector": ["address"],
+    "ritual_ZN18QQmlDebugConnectorC1Ev": ["address"]
   }
 }

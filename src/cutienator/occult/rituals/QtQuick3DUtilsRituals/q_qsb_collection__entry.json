@@ -26,6 +26,15 @@
     "ritual_get_14QQsbCollection5Entry7hashKey": ["size_t", "address"],
     "ritual_set_14QQsbCollection5Entry7hashKey": [
       "nothing", "address", "size_t"
-    ]
+    ],
+    "ritual_qset_make_QQsbCollection__Entry": ["address"],
+    "ritual_qset_add_QQsbCollection__Entry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QQsbCollection__Entry": ["long long", "address"],
+    "ritual_qset_at_QQsbCollection__Entry": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QQsbCollection__Entry": ["nothing", "address"]
   }
 }

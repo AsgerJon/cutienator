@@ -23,6 +23,7 @@
     ],
     "ritual_take_QAccessibleBridgePlugin": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QAccessibleBridgePlugin": ["address"]
   }
 }

@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QSSGRenderComponentType, QSSGRenderDrawMode, QSSGRenderWinding
 from . import QSSGMesh
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,11 +56,12 @@ class Mesh(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGMesh::Mesh that has a ritual and that Python can
-  call so far, 9 names in all: 'vertexBuffer', 'indexBuffer', 'targetBuffer',
-  'loadMesh', 'fromRuntimeData', 'isValid', 'save', 'hasLightmapUVChannel',
-  'createLightmapUVChannel'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QSSGMesh::Mesh that Python can read
-  are attributes, 3 in all: 'm_vertexBuffer', 'm_indexBuffer',
+  call so far, 11 names in all: 'vertexBuffer', 'indexBuffer',
+  'targetBuffer', 'loadMesh', 'fromRuntimeData', 'isValid', 'drawMode',
+  'winding', 'save', 'hasLightmapUVChannel', 'createLightmapUVChannel'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QSSGMesh::Mesh that Python can read are attributes, 5 in all:
+  'm_drawMode', 'm_winding', 'm_vertexBuffer', 'm_indexBuffer',
   'm_targetBuffer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
@@ -74,16 +76,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     indexComponentType, const QVector<AssetMeshSubset> &subsets, quint32
     numTargets, quint32 numTargetComps)': names
     'QVector<QSSGMesh::AssetVertexEntry>', which has no cute class yet.
-  - Qt's 'DrawMode QSSGMesh::Mesh::drawMode() const': gives the enum
-    'QSSGRenderDrawMode', whose class cannot be named here.
-  - Qt's 'Winding QSSGMesh::Mesh::winding() const': gives the enum
-    'QSSGRenderWinding', whose class cannot be named here.
   - Qt's 'QSSGMesh::Mesh::~Mesh()': the destructor: Python removes its C++
     QSSGMesh::Mesh by it, and has no other use for it.
-  - Qt's 'reads the data member DrawMode QSSGMesh::Mesh::m_drawMode': gives
-    the enum 'QSSGRenderDrawMode', whose class cannot be named here.
-  - Qt's 'reads the data member Winding QSSGMesh::Mesh::m_winding': gives the
-    enum 'QSSGRenderWinding', whose class cannot be named here.
   - Qt's 'reads the data member QVector<Subset> QSSGMesh::Mesh::m_subsets': a
     list of 'QSSGMesh::Mesh::Subset', whose class has no rituals of that
     list, so its cute class makes no kind of list of it.
@@ -101,8 +95,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGMesh::Mesh back gives a copy the ritual made for
     Python, in a new cute QSSGMesh::Mesh.
   - Each name of Qt's QSSGMesh::Mesh that has no cute function yet,
-    'drawMode', 'fromAssetData', 'loadAll', 'subsets', 'winding', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'fromAssetData', 'loadAll', 'subsets', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QSSGMesh::Mesh, each a class in here as in
@@ -123,8 +117,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's QSSGMesh::Mesh::IndexBuffer yet. It can be made from
     Python, in 2 ways; see '__init__'. The data members of Qt's
-    QSSGMesh::Mesh::IndexBuffer that Python can read are attributes, 1 in
-    all: 'data'; see the section 'NAMESPACE'.
+    QSSGMesh::Mesh::IndexBuffer that Python can read are attributes, 2 in
+    all: 'componentType', 'data'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -132,9 +126,6 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSSGMesh::Mesh::IndexBuffer::~IndexBuffer()': the destructor:
       Python removes its C++ QSSGMesh::Mesh::IndexBuffer by it, and has no
       other use for it.
-    - Qt's 'reads the data member ComponentType
-      QSSGMesh::Mesh::IndexBuffer::componentType': gives the enum
-      'QSSGRenderComponentType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -178,6 +169,7 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    componentType = Field()
     data = Field()
 
     #  Virtual Variables
@@ -185,6 +177,18 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @componentType.GET
+    def _getComponentType(self) -> QSSGRenderComponentType:
+      """
+      Reads Qt's data member 'QSSGMesh::Mesh::ComponentType
+      QSSGMesh::Mesh::IndexBuffer::componentType'.
+      """
+      #  reads the data member ComponentType
+      #      QSSGMesh::Mesh::IndexBuffer::componentType
+      return QSSGRenderComponentType(self.uglySide.call(
+          'ritual_get_8QSSGMesh4Mesh11IndexBuffer13componentType',
+      ))
 
     @data.GET
     def _getData(self) -> QByteArray:
@@ -204,6 +208,22 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @componentType.SET
+    def _setComponentType(self, value: QSSGRenderComponentType) -> None:
+      """
+      Writes Qt's data member 'QSSGMesh::Mesh::ComponentType
+      QSSGMesh::Mesh::IndexBuffer::componentType'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderComponentType):
+        raise TypeException('componentType', value, QSSGRenderComponentType)
+      #  writes the data member ComponentType
+      #      QSSGMesh::Mesh::IndexBuffer::componentType
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh4Mesh11IndexBuffer13componentType',
+          value.value,
+      )
 
     @data.SET
     def _setData(self, value: QByteArray) -> None:
@@ -1461,8 +1481,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     ritual and that Python can call so far, 1 name in all:
     'toRenderVertexBufferEntry'. It can be made from Python, in 2 ways; see
     '__init__'. The data members of Qt's QSSGMesh::Mesh::VertexBufferEntry
-    that Python can read are attributes, 3 in all: 'componentCount',
-    'offset', 'name'; see the section 'NAMESPACE'.
+    that Python can read are attributes, 4 in all: 'componentType',
+    'componentCount', 'offset', 'name'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1470,9 +1490,6 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSSGMesh::Mesh::VertexBufferEntry::~VertexBufferEntry()': the
       destructor: Python removes its C++ QSSGMesh::Mesh::VertexBufferEntry by
       it, and has no other use for it.
-    - Qt's 'reads the data member ComponentType
-      QSSGMesh::Mesh::VertexBufferEntry::componentType': gives the enum
-      'QSSGRenderComponentType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -1517,6 +1534,7 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  so a change made through it changes this object, as in C++. One that
     #  cannot be changed has no function writing it, and writing it is
     #  refused.
+    componentType = Field()
     componentCount = Field()
     offset = Field()
     name = Field()
@@ -1526,6 +1544,18 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @componentType.GET
+    def _getComponentType(self) -> QSSGRenderComponentType:
+      """
+      Reads Qt's data member 'QSSGMesh::Mesh::ComponentType
+      QSSGMesh::Mesh::VertexBufferEntry::componentType'.
+      """
+      #  reads the data member ComponentType
+      #      QSSGMesh::Mesh::VertexBufferEntry::componentType
+      return QSSGRenderComponentType(self.uglySide.call(
+          'ritual_get_8QSSGMesh4Mesh17VertexBufferEntry13componentType',
+      ))
 
     @componentCount.GET
     def _getComponentCount(self) -> int:
@@ -1596,6 +1626,22 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @componentType.SET
+    def _setComponentType(self, value: QSSGRenderComponentType) -> None:
+      """
+      Writes Qt's data member 'QSSGMesh::Mesh::ComponentType
+      QSSGMesh::Mesh::VertexBufferEntry::componentType'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSSGRenderComponentType):
+        raise TypeException('componentType', value, QSSGRenderComponentType)
+      #  writes the data member ComponentType
+      #      QSSGMesh::Mesh::VertexBufferEntry::componentType
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh4Mesh17VertexBufferEntry13componentType',
+          value.value,
+      )
 
     @componentCount.SET
     def _setComponentCount(self, value: int) -> None:
@@ -1830,6 +1876,8 @@ class Mesh(CuteMixin, metaclass=MetaCute):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_drawMode = Field()
+  m_winding = Field()
   m_vertexBuffer = Field()
   m_indexBuffer = Field()
   m_targetBuffer = Field()
@@ -1839,6 +1887,28 @@ class Mesh(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_drawMode.GET
+  def _getM_drawMode(self) -> QSSGRenderDrawMode:
+    """
+    Reads Qt's data member 'QSSGMesh::Mesh::DrawMode
+    QSSGMesh::Mesh::m_drawMode'.
+    """
+    #  reads the data member DrawMode QSSGMesh::Mesh::m_drawMode
+    return QSSGRenderDrawMode(self.uglySide.call(
+        'ritual_get_8QSSGMesh4Mesh10m_drawMode',
+    ))
+
+  @m_winding.GET
+  def _getM_winding(self) -> QSSGRenderWinding:
+    """
+    Reads Qt's data member 'QSSGMesh::Mesh::Winding
+    QSSGMesh::Mesh::m_winding'.
+    """
+    #  reads the data member Winding QSSGMesh::Mesh::m_winding
+    return QSSGRenderWinding(self.uglySide.call(
+        'ritual_get_8QSSGMesh4Mesh9m_winding',
+    ))
 
   @m_vertexBuffer.GET
   def _getM_vertexBuffer(self) -> VertexBuffer:
@@ -1936,6 +2006,44 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  bool QSSGMesh::Mesh::isValid() const
     return self.uglySide.call('ritual_ZNK8QSSGMesh4Mesh7isValidEv')
 
+  def drawMode(self) -> QSSGRenderDrawMode:
+    """
+    Calls Qt's 'DrawMode QSSGMesh::Mesh::drawMode() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgmesh-mesh.html#drawMode
+
+    Returns
+    -------
+
+    QSSGRenderDrawMode
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QSSGRenderDrawMode(number)' gives.
+    """
+    #  DrawMode QSSGMesh::Mesh::drawMode() const
+    return QSSGRenderDrawMode(self.uglySide.call(
+        'ritual_ZNK8QSSGMesh4Mesh8drawModeEv',
+    ))
+
+  def winding(self) -> QSSGRenderWinding:
+    """
+    Calls Qt's 'Winding QSSGMesh::Mesh::winding() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgmesh-mesh.html#winding
+
+    Returns
+    -------
+
+    QSSGRenderWinding
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QSSGRenderWinding(number)' gives.
+    """
+    #  Winding QSSGMesh::Mesh::winding() const
+    return QSSGRenderWinding(self.uglySide.call(
+        'ritual_ZNK8QSSGMesh4Mesh7windingEv',
+    ))
+
   @overload(QIODevice)
   @overload(NoneType)
   @overload(QIODevice, int)
@@ -1978,6 +2086,30 @@ class Mesh(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_drawMode.SET
+  def _setM_drawMode(self, value: QSSGRenderDrawMode) -> None:
+    """
+    Writes Qt's data member 'QSSGMesh::Mesh::DrawMode
+    QSSGMesh::Mesh::m_drawMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderDrawMode):
+      raise TypeException('m_drawMode', value, QSSGRenderDrawMode)
+    #  writes the data member DrawMode QSSGMesh::Mesh::m_drawMode
+    self.uglySide.call('ritual_set_8QSSGMesh4Mesh10m_drawMode', value.value)
+
+  @m_winding.SET
+  def _setM_winding(self, value: QSSGRenderWinding) -> None:
+    """
+    Writes Qt's data member 'QSSGMesh::Mesh::Winding
+    QSSGMesh::Mesh::m_winding'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderWinding):
+      raise TypeException('m_winding', value, QSSGRenderWinding)
+    #  writes the data member Winding QSSGMesh::Mesh::m_winding
+    self.uglySide.call('ritual_set_8QSSGMesh4Mesh9m_winding', value.value)
 
   @m_vertexBuffer.SET
   def _setM_vertexBuffer(self, value: VertexBuffer) -> None:
@@ -2131,17 +2263,6 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def drawMode(*__, **_) -> Never:
-    """
-    Qt's 'DrawMode QSSGMesh::Mesh::drawMode() const': gives the enum
-    'QSSGRenderDrawMode', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGMesh.Mesh.drawMode' has no cute function yet. Qt's 'DrawMode "
-        "QSSGMesh::Mesh::drawMode() const': gives the enum "
-        "'QSSGRenderDrawMode', whose class cannot be named here.")
-
-  @staticmethod
   def fromAssetData(*__, **_) -> Never:
     """
     Qt's 'Mesh QSSGMesh::Mesh::fromAssetData(const QVector<AssetVertexEntry>
@@ -2180,14 +2301,3 @@ class Mesh(CuteMixin, metaclass=MetaCute):
         "'QSSGMesh.Mesh.subsets' has no cute function yet. Qt's "
         "'QVector<Subset> QSSGMesh::Mesh::subsets() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def winding(*__, **_) -> Never:
-    """
-    Qt's 'Winding QSSGMesh::Mesh::winding() const': gives the enum
-    'QSSGRenderWinding', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGMesh.Mesh.winding' has no cute function yet. Qt's 'Winding "
-        "QSSGMesh::Mesh::winding() const': gives the enum "
-        "'QSSGRenderWinding', whose class cannot be named here.")

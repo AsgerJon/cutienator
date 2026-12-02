@@ -244,6 +244,7 @@
     "ritual_take_QDesignerFormWindowInterface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDesignerFormWindowInterface": ["address"],
     "ritual_own_ZNK28QDesignerFormWindowInterface4coreEv": [
       "address", "address"
     ]

@@ -84,6 +84,13 @@
     ],
     "ritual_own_ZN20QRemoteObjectPackets9CodecBase5resetEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QRemoteObjectPackets9CodecBaseC1Ev": ["address"],
+    "ritual_ZN20QRemoteObjectPackets9CodecBaseC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_ZN20QRemoteObjectPackets9CodecBaseC1EOS0_": [
+      "address", "address"
     ]
   }
 }

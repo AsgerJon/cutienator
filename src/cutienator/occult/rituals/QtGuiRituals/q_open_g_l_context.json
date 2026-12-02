@@ -79,6 +79,7 @@
     ],
     "ritual_ZN14QOpenGLContext7destroyEv": ["nothing", "address"],
     "ritual_take_QOpenGLContext": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QOpenGLContext": ["address"],
     "ritual_list_make_QOpenGLContext_ptr": ["address"],
     "ritual_list_add_QOpenGLContext_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QOpenGLContext_ptr": ["long long", "address"],

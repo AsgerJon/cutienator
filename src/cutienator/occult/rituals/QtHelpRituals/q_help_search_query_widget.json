@@ -44,6 +44,7 @@
     "ritual_take_QHelpSearchQueryWidget": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QHelpSearchQueryWidget": ["address"],
     "ritual_own_ZN22QHelpSearchQueryWidget12focusInEventEP11QFocusEvent": [
       "nothing", "address", "address"
     ],

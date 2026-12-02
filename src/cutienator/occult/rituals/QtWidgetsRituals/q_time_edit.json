@@ -18,6 +18,7 @@
     "ritual_ZN9QTimeEdit15userTimeChangedE5QTime": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QTimeEdit": ["bool", "address", "chars", "address"]
+    "ritual_take_QTimeEdit": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTimeEdit": ["address"]
   }
 }

@@ -55,6 +55,7 @@
     "ritual_take_QQuickAnimatorController": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickAnimatorController": ["address"],
     "ritual_own_ZN24QQuickAnimatorController17animationFinishedEP21QAbstractAnimationJob": [
       "nothing", "address", "address"
     ],

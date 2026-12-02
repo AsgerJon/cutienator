@@ -109,7 +109,7 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
           'ritual_cast_QAccessibleWidget_QAccessibleActionInterface',
   }
 
-  #  A C++ QAccessibleWidget Python makes is of a C++ class of ours, in which
+  #  A C++ QAccessibleWidget Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAccessibleWidget'
@@ -426,9 +426,10 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QAccessibleWidget::actionNames() const
-    address = self._callAs(
-        'QAccessibleWidget', 'ritual_ZNK17QAccessibleWidget11actionNamesEv',
-    )
+    ritual = 'ritual_ZNK17QAccessibleWidget11actionNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QAccessibleWidget11actionNamesEv'
+    address = self._callAs('QAccessibleWidget', ritual)
     return QStringList._cuteOwning(address)
 
   @overload(str)
@@ -454,11 +455,12 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     """
     #  QStringList QAccessibleWidget::keyBindingsForAction(const QString
     #      &actionName) const
-    address = self._callAs(
-        'QAccessibleWidget',
-        'ritual_ZNK17QAccessibleWidget20keyBindingsForActionERK7QString',
-        actionName,
-    )
+    ritual = 'ritual_ZNK17QAccessibleWidget20keyBindingsForActionERK7QString'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK17QAccessibleWidget20keyBindingsForActionERK7QStri'
+          'ng')
+    address = self._callAs('QAccessibleWidget', ritual, actionName)
     return QStringList._cuteOwning(address)
 
   def widget(self) -> Optional[QWidget]:

@@ -37,6 +37,7 @@
     ],
     "ritual_ZN17QOpenGLTimerQuery6d_funcEv": ["address", "address"],
     "ritual_ZNK17QOpenGLTimerQuery6d_funcEv": ["address", "address"],
-    "ritual_take_QOpenGLTimerQuery": ["bool", "address", "chars", "address"]
+    "ritual_take_QOpenGLTimerQuery": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QOpenGLTimerQuery": ["address"]
   }
 }

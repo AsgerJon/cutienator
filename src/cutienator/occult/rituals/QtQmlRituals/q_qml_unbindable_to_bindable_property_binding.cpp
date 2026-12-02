@@ -51,6 +51,47 @@ inline void QQmlUnbindableToBindablePropertyBinding::update()
 
     notifyNonRecursive(bindingObservers);
 }
+
+//  from ../qtdeclarative/src/qml/qml/qqmlpropertytopropertybinding.cpp, line 193, as _ZN37QQmlPropertyToBindablePropertyBindingC2EP10QQmlEngineRK12QQmlPropertyS4_PKN9QtPrivate21BindingFunctionVTableE
+inline QQmlPropertyToBindablePropertyBinding::QQmlPropertyToBindablePropertyBinding(
+        QQmlEngine *engine, const QQmlProperty &source, const QQmlProperty &target,
+        const QtPrivate::BindingFunctionVTable *vtable)
+    : QQmlPropertyBindingBase(target.object(), QQmlPropertyPrivate::propertyIndex(target),
+                              target.propertyMetaType(), vtable, BindingKind::PropertyToProperty),
+      m_binding(engine, source)
+{
+    errorCallBack = [](QPropertyBindingPrivate *that) {
+        auto self = static_cast<QQmlPropertyToBindablePropertyBinding *>(that);
+        if (self->m_binding.engine) {
+            const auto error = self->bindingError();
+            if (error.type() == QPropertyBindingError::BindingLoop) {
+                qmlWarning(self->m_binding.sourceObject)
+                        << QStringLiteral("Binding loop detected for property bound to ")
+                        << self->propertyDataPtr;
+            }
+        }
+    };
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmlpropertytopropertybinding.cpp, line 52, as _ZN29QQmlPropertyToPropertyBindingC1EP10QQmlEngineRK12QQmlProperty
+inline QQmlPropertyToPropertyBinding::QQmlPropertyToPropertyBinding(
+        QQmlEngine *engine, const QQmlProperty &source)
+    : engine(engine)
+    , sourceObject(source.object())
+    , sourcePropertyIndex(QQmlPropertyPrivate::get(source)->encodedIndex())
+{
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmlpropertytopropertybinding.cpp, line 213, as _ZN39QQmlUnbindableToBindablePropertyBindingC1EP10QQmlEngineRK12QQmlPropertyS4_
+inline QQmlUnbindableToBindablePropertyBinding::QQmlUnbindableToBindablePropertyBinding(
+        QQmlEngine *engine, const QQmlProperty &source, const QQmlProperty &target)
+    : QQmlPropertyToBindablePropertyBinding(
+              engine, source, target,
+              &QtPrivate::bindingFunctionVTableForQQmlPropertyToBindablePropertyBinding<
+                      QQmlUnbindableToBindablePropertyBinding>)
+    , QQmlNotifierEndpoint(QQmlUnbindableToBindableGuard)
+{
+}
 //  -----------------------------------------------------------------------
 
 //  void QQmlUnbindableToBindablePropertyBinding::update()

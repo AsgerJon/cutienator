@@ -19,7 +19,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QtMsgType, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -43,9 +43,9 @@ class QQmlLoggingCategoryBase(QObject):
   -----------
 
   Every function of Qt's QQmlLoggingCategoryBase that has a ritual and that
-  Python can call so far, 4 names in all: 'metaObject', 'tr', 'category',
-  'forceCompletion'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  Python can call so far, 5 names in all: 'metaObject', 'tr', 'category',
+  'setCategory', 'forceCompletion'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,16 +56,13 @@ class QQmlLoggingCategoryBase(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'void QQmlLoggingCategoryBase::qt_qmlMarker_anonymous()': one of
     Qt's own inner workings.
-  - Qt's 'void QQmlLoggingCategoryBase::setCategory(const char *name,
-    QtMsgType type)': names the enum 'QtMsgType', whose class cannot be named
-    here.
 
   What has no ritual
   ------------------
 
   3 of the 11 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -82,8 +79,8 @@ class QQmlLoggingCategoryBase(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlLoggingCategoryBase that has no cute function yet,
-    '__init__', 'setCategory', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QQmlLoggingCategoryBase, each a class in here
@@ -204,6 +201,32 @@ class QQmlLoggingCategoryBase(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(str, QtMsgType)
+  @overload(NoneType, QtMsgType)
+  def setCategory(self, name: Optional[str], type: QtMsgType) -> None:
+    """
+    Calls Qt's 'void QQmlLoggingCategoryBase::setCategory(const char *name,
+    QtMsgType type)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlloggingcategorybase.html#setCategory
+
+    Parameters
+    ----------
+
+    name : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    type : QtMsgType
+      Passed on as its number.
+    """
+    #  void QQmlLoggingCategoryBase::setCategory(const char *name, QtMsgType
+    #      type)
+    self.uglySide.call(
+        'ritual_ZN23QQmlLoggingCategoryBase11setCategoryEPKc9QtMsgType',
+        self._bytesOf(name), type.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,14 +243,14 @@ class QQmlLoggingCategoryBase(QObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QQmlLoggingCategoryBase::QQmlLoggingCategoryBase(QObject *parent)':
-    the class is abstract, so C++ cannot make one, and the C++ class of ours
-    does not fill in every function it leaves open.
+    the class is abstract, so C++ cannot make one, and the Cute++ class does
+    not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QQmlLoggingCategoryBase.__init__' has no cute function yet. Qt's "
         "'QQmlLoggingCategoryBase::QQmlLoggingCategoryBase(QObject "
         "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+        "Cute++ class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,16 +304,3 @@ class QQmlLoggingCategoryBase(QObject):
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlloggingcategorybase.html#forceCompletion
     """
-
-  @staticmethod
-  def setCategory(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlLoggingCategoryBase::setCategory(const char *name,
-    QtMsgType type)': names the enum 'QtMsgType', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QQmlLoggingCategoryBase.setCategory' has no cute function yet. "
-        "Qt's 'void QQmlLoggingCategoryBase::setCategory(const char *name, "
-        "QtMsgType type)': names the enum 'QtMsgType', whose class cannot "
-        "be named here.")

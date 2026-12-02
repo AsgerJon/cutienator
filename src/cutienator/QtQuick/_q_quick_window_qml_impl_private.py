@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QMetaObject
+from ..QtGui import QWindow
 from . import QQuickWindowPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,11 +47,18 @@ class QQuickWindowQmlImplPrivate(QQuickWindowPrivate):
 
   No function of Qt's QQuickWindowQmlImplPrivate yet. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuickWindowQmlImplPrivate that Python can read are attributes, 9 in all:
-  'componentComplete', 'visible', 'visibleExplicitlySet',
+  QQuickWindowQmlImplPrivate that Python can read are attributes, 10 in all:
+  'componentComplete', 'visible', 'visibleExplicitlySet', 'visibility',
   'visibilityExplicitlySet', 'rootItemMarker',
   'itemParentWindowChangeListener', 'visualParent', 'z', 'screenInfo'; see
   the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'writes the data member QQuickWindow::Visibility
+    QQuickWindowQmlImplPrivate::visibility': names the enum
+    'QQuickWindow::Visibility', whose class cannot be named here.
 
   What to expect
   --------------
@@ -77,8 +85,8 @@ class QQuickWindowQmlImplPrivate(QQuickWindowPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickWindowQmlImplPrivate'
 
-  #  A C++ QQuickWindowQmlImplPrivate Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickWindowQmlImplPrivate Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickWindowQmlImplPrivate'
 
@@ -95,6 +103,7 @@ class QQuickWindowQmlImplPrivate(QQuickWindowPrivate):
   componentComplete = Field()
   visible = Field()
   visibleExplicitlySet = Field()
+  visibility = Field()
   visibilityExplicitlySet = Field()
   rootItemMarker = Field()
   itemParentWindowChangeListener = Field()
@@ -141,6 +150,18 @@ class QQuickWindowQmlImplPrivate(QQuickWindowPrivate):
     return self.uglySide.call(
         'ritual_get_26QQuickWindowQmlImplPrivate20visibleExplicitlySet',
     )
+
+  @visibility.GET
+  def _getVisibility(self) -> QWindow.Visibility:
+    """
+    Reads Qt's data member 'QQuickWindow::Visibility
+    QQuickWindowQmlImplPrivate::visibility'.
+    """
+    #  reads the data member QQuickWindow::Visibility
+    #      QQuickWindowQmlImplPrivate::visibility
+    return QWindow.Visibility(self.uglySide.call(
+        'ritual_get_26QQuickWindowQmlImplPrivate10visibility',
+    ))
 
   @visibilityExplicitlySet.GET
   def _getVisibilityExplicitlySet(self) -> bool:

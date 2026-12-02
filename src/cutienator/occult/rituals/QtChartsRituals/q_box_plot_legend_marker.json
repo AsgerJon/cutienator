@@ -29,6 +29,7 @@
     "ritual_take_QBoxPlotLegendMarker": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QBoxPlotLegendMarker": ["address"],
     "ritual_own_ZN20QBoxPlotLegendMarker4typeEv": ["int", "address"],
     "ritual_own_ZN20QBoxPlotLegendMarker6seriesEv": ["address", "address"]
   }

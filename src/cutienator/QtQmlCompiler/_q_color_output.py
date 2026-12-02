@@ -18,9 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..QtCore import QtMsgType
 
 
 class QColorOutput(CuteMixin, metaclass=MetaCute):
@@ -32,18 +30,16 @@ class QColorOutput(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QColorOutput that has a ritual and that Python can
-  call so far, 8 names in all: 'isSilent', 'setSilent', 'insertMapping',
-  'writeUncolored', 'write', 'colorify', 'flushBuffer', 'discardBuffer'. It
-  can be made from Python, in 1 way; see '__init__'.
+  call so far, 9 names in all: 'isSilent', 'setSilent', 'insertMapping',
+  'writeUncolored', 'write', 'writePrefixedMessage', 'colorify',
+  'flushBuffer', 'discardBuffer'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QColorOutput::~QColorOutput()': the destructor: Python never
     removes a C++ QColorOutput.
-  - Qt's 'void QColorOutput::writePrefixedMessage(const QString &message,
-    QtMsgType type, const QString &prefix)': names the enum 'QtMsgType',
-    whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -61,9 +57,6 @@ class QColorOutput(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QColorOutput.
-  - Each name of Qt's QColorOutput that has no cute function yet,
-    'writePrefixedMessage', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QColorOutput, each a class in here as in C++,
@@ -295,6 +288,42 @@ class QColorOutput(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QColorOutput5writeE11QStringViewi', message, color,
     )
 
+  @overload(str, QtMsgType)
+  @overload(str, QtMsgType, str)
+  def writePrefixedMessage(
+      self,
+      message: str,
+      type: QtMsgType,
+      prefix: str = '',
+  ) -> None:
+    """
+    Calls Qt's 'void QColorOutput::writePrefixedMessage(const QString
+    &message, QtMsgType type, const QString &prefix)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoloroutput.html#writePrefixedMessage
+
+    Parameters
+    ----------
+
+    message : str
+      Passed on as it is: a QString is made of it for the call.
+
+    type : QtMsgType
+      Passed on as its number.
+
+    prefix : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  void QColorOutput::writePrefixedMessage(const QString &message,
+    #      QtMsgType type, const QString &prefix)
+    self.uglySide.call(
+        'ritual_ZN12QColorOutput20writePrefixedMessageERK7QString9QtMsgType'
+        'S2_',
+        message, type.value, prefix,
+    )
+
   def flushBuffer(self) -> None:
     """
     Calls Qt's 'void QColorOutput::flushBuffer()'.
@@ -312,16 +341,3 @@ class QColorOutput(CuteMixin, metaclass=MetaCute):
     """
     #  void QColorOutput::discardBuffer()
     self.uglySide.call('ritual_ZN12QColorOutput13discardBufferEv')
-
-  @staticmethod
-  def writePrefixedMessage(*__, **_) -> Never:
-    """
-    Qt's 'void QColorOutput::writePrefixedMessage(const QString &message,
-    QtMsgType type, const QString &prefix)': names the enum 'QtMsgType',
-    whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QColorOutput.writePrefixedMessage' has no cute function yet. Qt's "
-        "'void QColorOutput::writePrefixedMessage(const QString &message, "
-        "QtMsgType type, const QString &prefix)': names the enum "
-        "'QtMsgType', whose class cannot be named here.")

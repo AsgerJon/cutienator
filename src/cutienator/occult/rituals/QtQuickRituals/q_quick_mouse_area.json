@@ -179,6 +179,7 @@
     "ritual_ZN15QQuickMouseArea6d_funcEv": ["address", "address"],
     "ritual_ZNK15QQuickMouseArea6d_funcEv": ["address", "address"],
     "ritual_take_QQuickMouseArea": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickMouseArea": ["address"],
     "ritual_own_ZN15QQuickMouseArea15mousePressEventEP11QMouseEvent": [
       "nothing", "address", "address"
     ],

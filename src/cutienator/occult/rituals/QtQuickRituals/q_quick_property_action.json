@@ -55,6 +55,7 @@
     "ritual_take_QQuickPropertyAction": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickPropertyAction": ["address"],
     "ritual_drop_QQuickPropertyAction__QQmlListProperty_QObject": [
       "nothing", "address"
     ],

@@ -104,6 +104,7 @@
     ],
     "ritual_ZN7Q3DBars4dptrEv": ["address", "address"],
     "ritual_ZNK7Q3DBars5dptrcEv": ["address", "address"],
-    "ritual_take_Q3DBars": ["bool", "address", "chars", "address"]
+    "ritual_take_Q3DBars": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Q3DBars": ["address"]
   }
 }

@@ -76,6 +76,7 @@
     "ritual_take_QDeclarativeCircleMapItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeCircleMapItem": ["address"],
     "ritual_own_ZN25QDeclarativeCircleMapItem6setMapEP18QDeclarativeGeoMapP7QGeoMap": [
       "nothing", "address", "address", "address"
     ],

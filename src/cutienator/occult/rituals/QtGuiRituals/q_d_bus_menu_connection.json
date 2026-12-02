@@ -30,6 +30,7 @@
     "ritual_take_QDBusMenuConnection": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDBusMenuConnection": ["address"],
     "ritual_get_19QDBusMenuConnection13m_serviceName": ["text", "address"],
     "ritual_set_19QDBusMenuConnection13m_serviceName": [
       "nothing", "address", "text"

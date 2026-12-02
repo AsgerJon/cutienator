@@ -62,6 +62,7 @@
       "address", "address"
     ],
     "ritual_cast_QQmlSynchronizer_QQmlFinalizerHook": ["address", "address"],
-    "ritual_take_QQmlSynchronizer": ["bool", "address", "chars", "address"]
+    "ritual_take_QQmlSynchronizer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlSynchronizer": ["address"]
   }
 }

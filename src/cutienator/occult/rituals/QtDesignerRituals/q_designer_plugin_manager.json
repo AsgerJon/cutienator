@@ -82,6 +82,7 @@
     "ritual_take_QDesignerPluginManager": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDesignerPluginManager": ["address"],
     "ritual_get_22QDesignerPluginManager3m_d": ["address", "address"],
     "ritual_set_22QDesignerPluginManager3m_d": [
       "nothing", "address", "address"

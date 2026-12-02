@@ -37,6 +37,7 @@
     "ritual_take_QPlaceSearchSuggestionReply": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlaceSearchSuggestionReply": ["address"],
     "ritual_own_ZNK27QPlaceSearchSuggestionReply4typeEv": ["int", "address"]
   }
 }

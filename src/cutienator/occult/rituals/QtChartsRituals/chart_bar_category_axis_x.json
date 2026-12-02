@@ -39,6 +39,7 @@
     "ritual_take_ChartBarCategoryAxisX": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_ChartBarCategoryAxisX": ["address"],
     "ritual_own_ZNK21ChartBarCategoryAxisX8sizeHintEN2Qt8SizeHintERK6QSizeF": [
       "address", "address", "int", "address"
     ],
@@ -51,6 +52,9 @@
     ],
     "ritual_set_21ChartBarCategoryAxisX16m_categoriesAxis": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK21ChartBarCategoryAxisX15calculateLayoutEv": [
+      "address", "address"
     ]
   }
 }

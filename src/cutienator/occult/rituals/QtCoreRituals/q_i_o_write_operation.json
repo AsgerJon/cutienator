@@ -10,6 +10,7 @@
     "ritual_ZN17QIOWriteOperationC1ER19QIOOperationPrivateP7QObject": [
       "address", "address", "address"
     ],
-    "ritual_take_QIOWriteOperation": ["bool", "address", "chars", "address"]
+    "ritual_take_QIOWriteOperation": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QIOWriteOperation": ["address"]
   }
 }

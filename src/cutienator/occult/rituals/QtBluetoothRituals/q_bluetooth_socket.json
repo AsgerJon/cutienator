@@ -100,6 +100,7 @@
       "address", "address", "int", "address"
     ],
     "ritual_take_QBluetoothSocket": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QBluetoothSocket": ["address"],
     "ritual_own_ZN16QBluetoothSocket5closeEv": ["nothing", "address"],
     "ritual_own_ZNK16QBluetoothSocket12isSequentialEv": ["bool", "address"],
     "ritual_own_ZNK16QBluetoothSocket14bytesAvailableEv": [

@@ -34,6 +34,7 @@
     "ritual_ZN15QGeoRouteParserC1ER22QGeoRouteParserPrivateP7QObject": [
       "address", "address", "address"
     ],
-    "ritual_take_QGeoRouteParser": ["bool", "address", "chars", "address"]
+    "ritual_take_QGeoRouteParser": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGeoRouteParser": ["address"]
   }
 }

@@ -46,6 +46,7 @@
     "ritual_take_Qt3DRender_QSortPolicy": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_QSortPolicy": ["address"],
     "ritual_drop_Qt3DRender_QSortPolicy__QList_Qt3DRender_QSortPolicy_SortType": [
       "nothing", "address"
     ],

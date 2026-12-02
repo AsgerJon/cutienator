@@ -24,6 +24,7 @@
     ],
     "ritual_ZN11XYAnimation9chartItemEv": ["address", "address"],
     "ritual_take_XYAnimation": ["bool", "address", "chars", "address"],
+    "ritual_method_list_XYAnimation": ["address"],
     "ritual_own_ZNK11XYAnimation12interpolatedERK8QVariantS2_d": [
       "address", "address", "address", "address", "double"
     ],

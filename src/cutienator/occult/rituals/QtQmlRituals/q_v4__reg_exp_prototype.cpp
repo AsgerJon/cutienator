@@ -247,6 +247,105 @@ inline ReturnedValue RegExpPrototype::exec(ExecutionEngine *engine, const Object
     return re->builtinExec(engine, s);
 }
 }  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4regexpobject.cpp, line 752, as _ZN3QV415RegExpPrototype12method_splitEPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue RegExpPrototype::method_split(const FunctionObject *f, const Value *thisObject, const Value *argv, int argc)
+{
+    Scope scope(f);
+    ScopedObject rx(scope, thisObject);
+    if (!rx)
+        return scope.engine->throwTypeError();
+
+    ScopedString s(scope, (argc ? argv[0] : Value::undefinedValue()).toString(scope.engine));
+    if (scope.hasException())
+        return Encode::undefined();
+
+    ScopedValue flagsValue(scope, rx->get(scope.engine->id_flags()));
+    ScopedString flags(scope, flagsValue->toString(scope.engine));
+    if (scope.hasException())
+        return Encode::undefined();
+    QString flagsString = flags->toQString();
+    if (!flagsString.contains(QLatin1Char('y')))
+        flags = scope.engine->newString(flagsString + QLatin1Char('y'));
+    bool unicodeMatching = flagsString.contains(QLatin1Char('u'));
+
+    const FunctionObject *C = rx->speciesConstructor(scope, scope.engine->regExpCtor());
+    if (!C)
+        return Encode::undefined();
+
+    Value *args = scope.constructUndefined(2);
+    args[0] = rx;
+    args[1] = flags;
+    ScopedObject splitter(scope, C->callAsConstructor(args, 2, f));
+    if (scope.hasException())
+        return Encode::undefined();
+
+    ScopedArrayObject A(scope, scope.engine->newArrayObject());
+    uint lengthA = 0;
+    uint limit = argc < 2 ? UINT_MAX : argv[1].toUInt32();
+    if (limit == 0)
+        return A->asReturnedValue();
+
+    QString S = s->toQString();
+    int size = S.size();
+    if (size == 0) {
+        ScopedValue z(scope, exec(scope.engine, splitter, s));
+        if (z->isNull())
+            A->push_back(s);
+        return A->asReturnedValue();
+    }
+
+    int p = 0;
+    int q = 0;
+    ScopedValue v(scope);
+    ScopedValue z(scope);
+    ScopedObject zz(scope);
+    ScopedString t(scope);
+    while (q < size) {
+        Value qq = Value::fromInt32(q);
+        if (!splitter->put(scope.engine->id_lastIndex(), qq))
+            return scope.engine->throwTypeError();
+        z = exec(scope.engine, splitter, s);
+        if (scope.hasException())
+            return Encode::undefined();
+
+        if (z->isNull()) {
+            q = advanceStringIndex(q, S, unicodeMatching);
+            continue;
+        }
+
+        v = splitter->get(scope.engine->id_lastIndex());
+        int e = qMin(v->toInt32(), size);
+        if (e == p) {
+            q = advanceStringIndex(q, S, unicodeMatching);
+            continue;
+        }
+        QString T = S.mid(p, q - p);
+        t = scope.engine->newString(T);
+        A->push_back(t);
+        ++lengthA;
+        if (lengthA == limit)
+            return A->asReturnedValue();
+        p = e;
+        zz = *z;
+        uint numberOfCaptures = qMax(zz->getLength() - 1, 0ll);
+        for (uint i = 1; i <= numberOfCaptures; ++i) {
+            v = zz->get(PropertyKey::fromArrayIndex(i));
+            A->push_back(v);
+            ++lengthA;
+            if (lengthA == limit)
+                return A->asReturnedValue();
+        }
+        q = p;
+    }
+
+    QString T = S.mid(p);
+    t = scope.engine->newString(T);
+    A->push_back(t);
+    return A->asReturnedValue();
+}
+}  // namespace QV4
 //  -----------------------------------------------------------------------
 
 //  ReturnedValue QV4::RegExpPrototype::method_exec(const FunctionObject *a0,

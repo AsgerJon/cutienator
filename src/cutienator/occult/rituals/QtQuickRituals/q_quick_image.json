@@ -69,6 +69,7 @@
     "ritual_ZN11QQuickImage6d_funcEv": ["address", "address"],
     "ritual_ZNK11QQuickImage6d_funcEv": ["address", "address"],
     "ritual_take_QQuickImage": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickImage": ["address"],
     "ritual_own_ZNK11QQuickImage12boundingRectEv": ["address", "address"],
     "ritual_own_ZNK11QQuickImage17isTextureProviderEv": ["bool", "address"],
     "ritual_own_ZNK11QQuickImage15textureProviderEv": ["address", "address"],

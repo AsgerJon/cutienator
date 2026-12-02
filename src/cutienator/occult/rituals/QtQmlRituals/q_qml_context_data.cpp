@@ -91,6 +91,44 @@ inline void IdentifierHash::addEntry(PropertyKey identifier, int value)
     (d->entries + idx)->value = value;
 }
 }  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4identifierhash.cpp, line 77, as _ZNK3QV414IdentifierHash12toIdentifierERK7QString
+namespace QV4 {
+inline PropertyKey IdentifierHash::toIdentifier(const QString &str) const
+{
+    Q_ASSERT(d);
+    return d->identifierTable->asPropertyKey(str, IdentifierTable::ForceConversionToId);
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4identifierhash.cpp, line 60, as _ZNK3QV414IdentifierHash6lookupENS_11PropertyKeyE
+namespace QV4 {
+inline int IdentifierHash::lookup(PropertyKey identifier) const
+{
+    if (!d || !identifier.isStringOrSymbol())
+        return -1;
+    Q_ASSERT(d->entries);
+
+    uint idx = identifier.id() % d->alloc;
+    while (1) {
+        if (!d->entries[idx].identifier.isValid())
+            return -1;
+        if (d->entries[idx].identifier == identifier)
+            return (d->entries + idx)->value;
+        ++idx;
+        idx %= d->alloc;
+    }
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4identifierhash.cpp, line 83, as _ZNK3QV414IdentifierHash12toIdentifierEPNS_4Heap6StringE
+namespace QV4 {
+inline PropertyKey IdentifierHash::toIdentifier(Heap::String *str) const
+{
+    Q_ASSERT(d);
+    return d->identifierTable->asPropertyKey(str);
+}
+}  // namespace QV4
 //  -----------------------------------------------------------------------
 
 //  QQmlRefPointer<QQmlContextData> QQmlContextData::createRefCounted(const

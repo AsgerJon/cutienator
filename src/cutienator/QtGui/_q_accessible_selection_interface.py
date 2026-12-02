@@ -12,10 +12,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QAccessibleInterface
 else:
@@ -40,8 +41,7 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QAccessibleSelectionInterface that has a ritual and
   that Python can call so far, 8 names in all: 'selectedItemCount',
   'selectedItems', 'selectedItem', 'isSelected', 'select', 'unselect',
-  'selectAll', 'clear'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'selectAll', 'clear'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,9 +52,7 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 14 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  4 of the 14 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -67,9 +65,6 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAccessibleSelectionInterface.
-  - Each name of Qt's QAccessibleSelectionInterface that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -84,22 +79,10 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAccessibleSelectionInterface'
 
-  #  A C++ QAccessibleSelectionInterface Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QAccessibleSelectionInterface Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAccessibleSelectionInterface'
-
-  #  The functions Qt calls itself that QAccessibleSelectionInterface is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'selectedItems': (
-          'QList<QAccessibleInterface *> '
-          'QAccessibleSelectionInterface::selectedItems() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QAccessibleSelectionInterface is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -109,6 +92,11 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
       'selectedItemCount': (
           ('_ZNK29QAccessibleSelectionInterface17selectedItemCountEv',
            ('int', 'number', ''),
+           ()),
+      ),
+      'selectedItems': (
+          ('_ZNK29QAccessibleSelectionInterface13selectedItemsEv',
+           ('address', 'list', 'QList|QtGui:QAccessibleInterface'),
            ()),
       ),
       'selectedItem': (
@@ -178,10 +166,14 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
     https://doc.qt.io/qt-6/qaccessibleselectioninterface.html
     """
 
+  @abstract
   def selectedItems(self) -> QList[QAccessibleInterface]:
     """
-    Calls Qt's 'QList<QAccessibleInterface *>
-    QAccessibleSelectionInterface::selectedItems() const'.
+    Qt's 'QList<QAccessibleInterface *>
+    QAccessibleSelectionInterface::selectedItems() const', an abstract
+    method: a class built on QAccessibleSelectionInterface writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibleselectioninterface.html#selectedItems
@@ -192,14 +184,6 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
     QList[QAccessibleInterface]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QAccessibleInterface *>
-    #      QAccessibleSelectionInterface::selectedItems() const
-    address = self._callAs(
-        'QAccessibleSelectionInterface',
-        'ritual_ZNK29QAccessibleSelectionInterface13selectedItemsEv',
-    )
-    from . import QAccessibleInterface
-    return QList[QAccessibleInterface]._cuteOwning(address)
 
   @overload(int)
   def selectedItem(
@@ -286,19 +270,20 @@ class QAccessibleSelectionInterface(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QAccessibleSelectionInterface::QAccessibleSelectionInterface()':
-    the class is abstract, so C++ cannot make one, and the C++ class of ours
-    does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QAccessibleSelectionInterface::QAccessibleSelectionInterface()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleselectioninterface.html
     """
-    raise NotImplementedError(
-        "'QAccessibleSelectionInterface.__init__' has no cute function yet. "
-        "Qt's "
-        "'QAccessibleSelectionInterface::QAccessibleSelectionInterface()': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+    #  QAccessibleSelectionInterface::QAccessibleSelectionInterface()
+    self._noteCreation(QAccessibleSelectionInterface, lambda: Rituals.call(
+        'ritual_ZN29QAccessibleSelectionInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

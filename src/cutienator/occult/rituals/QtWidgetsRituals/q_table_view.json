@@ -181,6 +181,7 @@
     "ritual_ZN10QTableView6d_funcEv": ["address", "address"],
     "ritual_ZNK10QTableView6d_funcEv": ["address", "address"],
     "ritual_take_QTableView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTableView": ["address"],
     "ritual_own_ZN10QTableView8setModelEP18QAbstractItemModel": [
       "nothing", "address", "address"
     ],
@@ -248,6 +249,7 @@
     ],
     "ritual_own_ZN10QTableView10moveCursorEN17QAbstractItemView12CursorActionE6QFlagsIN2Qt16KeyboardModifierEE": [
       "address", "address", "int", "int"
-    ]
+    ],
+    "ritual_own_ZNK10QTableView15selectedIndexesEv": ["address", "address"]
   }
 }

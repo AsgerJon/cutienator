@@ -55,6 +55,7 @@
     "ritual_take_QQuick3DShaderUtilsRenderPass": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DShaderUtilsRenderPass": ["address"],
     "ritual_drop_QQuick3DShaderUtilsRenderPass__QQmlListProperty_QQuick3DShaderUtilsRenderCommand": [
       "nothing", "address"
     ],

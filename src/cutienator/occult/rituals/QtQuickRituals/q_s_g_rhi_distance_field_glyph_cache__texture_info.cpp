@@ -105,3 +105,46 @@ void ritual_set_29QSGRhiDistanceFieldGlyphCache11TextureInfo7padding(
     int value) {
   self->padding = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QSGRhiDistanceFieldGlyphCache::TextureInfo>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSGRhiDistanceFieldGlyphCache::TextureInfo> *ritual_list_make_QSGRhiDistanceFieldGlyphCache__TextureInfo() {
+  return new QList<QSGRhiDistanceFieldGlyphCache::TextureInfo>();
+}
+
+//  void QList<QSGRhiDistanceFieldGlyphCache::TextureInfo>::append(const
+//      QSGRhiDistanceFieldGlyphCache::TextureInfo &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSGRhiDistanceFieldGlyphCache__TextureInfo(
+    QList<QSGRhiDistanceFieldGlyphCache::TextureInfo> *self,
+    const QSGRhiDistanceFieldGlyphCache::TextureInfo *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QSGRhiDistanceFieldGlyphCache::TextureInfo>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSGRhiDistanceFieldGlyphCache__TextureInfo(
+    const QList<QSGRhiDistanceFieldGlyphCache::TextureInfo> *self) {
+  return self->size();
+}
+
+//  const QSGRhiDistanceFieldGlyphCache::TextureInfo
+//      &QList<QSGRhiDistanceFieldGlyphCache::TextureInfo>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QSGRhiDistanceFieldGlyphCache::TextureInfo *ritual_list_at_QSGRhiDistanceFieldGlyphCache__TextureInfo(
+    const QList<QSGRhiDistanceFieldGlyphCache::TextureInfo> *self,
+    long long index) {
+  return new QSGRhiDistanceFieldGlyphCache::TextureInfo(self->at(index));
+}
+
+//  QList<QSGRhiDistanceFieldGlyphCache::TextureInfo>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSGRhiDistanceFieldGlyphCache__TextureInfo(
+    QList<QSGRhiDistanceFieldGlyphCache::TextureInfo> *self) {
+  delete self;
+}

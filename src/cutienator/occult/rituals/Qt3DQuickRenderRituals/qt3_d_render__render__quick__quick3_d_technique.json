@@ -35,6 +35,7 @@
     "ritual_take_Qt3DRender_Render_Quick_Quick3DTechnique": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_Render_Quick_Quick3DTechnique": ["address"],
     "ritual_drop_Qt3DRender_Render_Quick_Quick3DTechnique__QQmlListProperty_Qt3DRender_QFilterKey": [
       "nothing", "address"
     ],

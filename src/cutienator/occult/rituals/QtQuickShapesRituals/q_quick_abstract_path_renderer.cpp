@@ -26,19 +26,20 @@ typedef void (*CuteQQuickAbstractPathRendererCall5)(const void *, int, qreal, in
 typedef void (*CuteQQuickAbstractPathRendererCall6)(const void *, int, bool, int *);
 typedef void (*CuteQQuickAbstractPathRendererCall7)(const void *, int, int, int, int *);
 typedef void (*CuteQQuickAbstractPathRendererCall8)(const void *, int, int, int *);
-typedef void (*CuteQQuickAbstractPathRendererCall9)(const void *, int, const QColor *, int *);
-typedef void (*CuteQQuickAbstractPathRendererCall10)(const void *, int, int, int *);
-typedef void (*CuteQQuickAbstractPathRendererCall11)(const void *, int, QQuickShapeGradient *, int *);
+typedef void (*CuteQQuickAbstractPathRendererCall9)(const void *, int, int, qreal, const QList<qreal> *, int *);
+typedef void (*CuteQQuickAbstractPathRendererCall10)(const void *, int, const QColor *, int *);
+typedef void (*CuteQQuickAbstractPathRendererCall11)(const void *, int, int, int *);
 typedef void (*CuteQQuickAbstractPathRendererCall12)(const void *, int, QQuickShapeGradient *, int *);
-typedef void (*CuteQQuickAbstractPathRendererCall13)(const void *, int, QQuickItem *, int *);
-typedef void (*CuteQQuickAbstractPathRendererCall14)(const void *, int, const QSGTransform *, int *);
-typedef void (*CuteQQuickAbstractPathRendererCall15)(const void *, int, qreal, int *);
-typedef void (*CuteQQuickAbstractPathRendererCall16)(const void *, QQuickWindow *, int *);
-typedef void (*CuteQQuickAbstractPathRendererCall17)(const void *, int *);
+typedef void (*CuteQQuickAbstractPathRendererCall13)(const void *, int, QQuickShapeGradient *, int *);
+typedef void (*CuteQQuickAbstractPathRendererCall14)(const void *, int, QQuickItem *, int *);
+typedef void (*CuteQQuickAbstractPathRendererCall15)(const void *, int, const QSGTransform *, int *);
+typedef void (*CuteQQuickAbstractPathRendererCall16)(const void *, int, qreal, int *);
+typedef void (*CuteQQuickAbstractPathRendererCall17)(const void *, QQuickWindow *, int *);
+typedef void (*CuteQQuickAbstractPathRendererCall18)(const void *, int *);
 class CuteQQuickAbstractPathRenderer : public QQuickAbstractPathRenderer {
 public:
   using QQuickAbstractPathRenderer::QQuickAbstractPathRenderer;
-  void *taken[18] = {};
+  void *taken[19] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer7endSyncEb")) {
@@ -77,40 +78,44 @@ public:
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer12setFillColorEiRK6QColor")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer14setStrokeStyleEiN15QQuickShapePath11StrokeStyleEdRK5QListIdE")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer11setFillRuleEiN15QQuickShapePath8FillRuleE")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer12setFillColorEiRK6QColor")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer15setFillGradientEiP19QQuickShapeGradient")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer11setFillRuleEiN15QQuickShapePath8FillRuleE")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer17setStrokeGradientEiP19QQuickShapeGradient")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer15setFillGradientEiP19QQuickShapeGradient")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer22setFillTextureProviderEiP10QQuickItem")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer17setStrokeGradientEiP19QQuickShapeGradient")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer16setFillTransformEiRK12QSGTransform")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer22setFillTextureProviderEiP10QQuickItem")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer21setTriangulationScaleEid")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer16setFillTransformEiRK12QSGTransform")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer17handleSceneChangeEP12QQuickWindow")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer21setTriangulationScaleEid")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer10updateNodeEv")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer17handleSceneChangeEP12QQuickWindow")) {
       taken[17] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer10updateNodeEv")) {
+      taken[18] = call;
       return true;
     }
     return false;
@@ -119,20 +124,20 @@ public:
   //  void QQuickAbstractPathRenderer::endSync(bool async)
   void endSync(bool async) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall0 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall0>(taken[0]);
-      call(this, async, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall0 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall0>(taken[0]);
+      cuteCall(this, async, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  Flags QQuickAbstractPathRenderer::flags() const
   QQuickAbstractPathRenderer::Flags flags() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall1 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QQuickAbstractPathRenderer::Flag>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall1 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QQuickAbstractPathRenderer::Flag>::fromInt(cuteGiven);
     }
     return QQuickAbstractPathRenderer::flags();
   }
@@ -141,10 +146,10 @@ public:
   //      *path)
   void setPath(int index, const QQuickPath *path) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall2 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall2>(taken[2]);
-      call(this, index, path, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall2 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall2>(taken[2]);
+      cuteCall(this, index, path, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickAbstractPathRenderer::setPath(index, path);
   }
@@ -156,10 +161,10 @@ public:
       const QPainterPath &path,
       QQuickShapePath::PathHints pathHints) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall3 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall3>(taken[3]);
-      call(this, index, &path, static_cast<int>(pathHints.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall3 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall3>(taken[3]);
+      cuteCall(this, index, &path, static_cast<int>(pathHints.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -167,30 +172,30 @@ public:
   //      QColor &color)
   void setStrokeColor(int index, const QColor &color) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall4 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall4>(taken[4]);
-      call(this, index, &color, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall4 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall4>(taken[4]);
+      cuteCall(this, index, &color, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QQuickAbstractPathRenderer::setStrokeWidth(int index, qreal w)
   void setStrokeWidth(int index, qreal w) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall5 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall5>(taken[5]);
-      call(this, index, w, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall5 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall5>(taken[5]);
+      cuteCall(this, index, w, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QQuickAbstractPathRenderer::setCosmeticStroke(int index, bool c)
   void setCosmeticStroke(int index, bool c) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall6 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall6>(taken[6]);
-      call(this, index, c, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall6 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall6>(taken[6]);
+      cuteCall(this, index, c, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -201,10 +206,10 @@ public:
       QQuickShapePath::JoinStyle joinStyle,
       int miterLimit) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall7 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall7>(taken[7]);
-      call(this, index, static_cast<int>(joinStyle), miterLimit, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall7 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall7>(taken[7]);
+      cuteCall(this, index, static_cast<int>(joinStyle), miterLimit, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -212,54 +217,70 @@ public:
   //      QQuickShapePath::CapStyle capStyle)
   void setCapStyle(int index, QQuickShapePath::CapStyle capStyle) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall8 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall8>(taken[8]);
-      call(this, index, static_cast<int>(capStyle), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall8 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall8>(taken[8]);
+      cuteCall(this, index, static_cast<int>(capStyle), &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
+  //  void QQuickAbstractPathRenderer::setStrokeStyle(int index,
+  //      QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
+  //      QList<qreal> &dashPattern)
+  void setStrokeStyle(
+      int index,
+      QQuickShapePath::StrokeStyle strokeStyle,
+      qreal dashOffset,
+      const QList<qreal> &dashPattern) override {
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall9 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall9>(taken[9]);
+      cuteCall(this, index, static_cast<int>(strokeStyle), dashOffset, &dashPattern, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QQuickAbstractPathRenderer::setFillColor(int index, const QColor
   //      &color)
   void setFillColor(int index, const QColor &color) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall9 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall9>(taken[9]);
-      call(this, index, &color, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall10 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall10>(taken[10]);
+      cuteCall(this, index, &color, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QQuickAbstractPathRenderer::setFillRule(int index,
   //      QQuickShapePath::FillRule fillRule)
   void setFillRule(int index, QQuickShapePath::FillRule fillRule) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall10 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall10>(taken[10]);
-      call(this, index, static_cast<int>(fillRule), &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall11 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall11>(taken[11]);
+      cuteCall(this, index, static_cast<int>(fillRule), &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QQuickAbstractPathRenderer::setFillGradient(int index,
   //      QQuickShapeGradient *gradient)
   void setFillGradient(int index, QQuickShapeGradient *gradient) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall11 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall11>(taken[11]);
-      call(this, index, gradient, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall12 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall12>(taken[12]);
+      cuteCall(this, index, gradient, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QQuickAbstractPathRenderer::setStrokeGradient(int index,
   //      QQuickShapeGradient *gradient)
   void setStrokeGradient(int index, QQuickShapeGradient *gradient) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall12 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall12>(taken[12]);
-      call(this, index, gradient, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall13 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall13>(taken[13]);
+      cuteCall(this, index, gradient, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -268,33 +289,33 @@ public:
   void setFillTextureProvider(
       int index,
       QQuickItem *textureProviderItem) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall13 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall13>(taken[13]);
-      call(this, index, textureProviderItem, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall14 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall14>(taken[14]);
+      cuteCall(this, index, textureProviderItem, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QQuickAbstractPathRenderer::setFillTransform(int index, const
   //      QSGTransform &transform)
   void setFillTransform(int index, const QSGTransform &transform) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall14 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall14>(taken[14]);
-      call(this, index, &transform, &handled);
-      if (handled) return;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall15 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall15>(taken[15]);
+      cuteCall(this, index, &transform, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QQuickAbstractPathRenderer::setTriangulationScale(int a0, qreal
   //      a1)
   void setTriangulationScale(int a0, qreal a1) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall15 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall15>(taken[15]);
-      call(this, a0, a1, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall16 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall16>(taken[16]);
+      cuteCall(this, a0, a1, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickAbstractPathRenderer::setTriangulationScale(a0, a1);
   }
@@ -302,21 +323,21 @@ public:
   //  void QQuickAbstractPathRenderer::handleSceneChange(QQuickWindow
   //      *window)
   void handleSceneChange(QQuickWindow *window) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall16 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall16>(taken[16]);
-      call(this, window, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall17 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall17>(taken[17]);
+      cuteCall(this, window, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QQuickAbstractPathRenderer::updateNode()
   void updateNode() override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQQuickAbstractPathRendererCall17 call = reinterpret_cast<CuteQQuickAbstractPathRendererCall17>(taken[17]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQQuickAbstractPathRendererCall18 cuteCall = reinterpret_cast<CuteQQuickAbstractPathRendererCall18>(taken[18]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 };

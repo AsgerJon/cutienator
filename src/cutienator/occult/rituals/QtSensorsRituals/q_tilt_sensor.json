@@ -16,6 +16,7 @@
     "ritual_ZN11QTiltSensorD1Ev": ["nothing", "address"],
     "ritual_ZNK11QTiltSensor7readingEv": ["address", "address"],
     "ritual_ZN11QTiltSensor9calibrateEv": ["nothing", "address"],
-    "ritual_take_QTiltSensor": ["bool", "address", "chars", "address"]
+    "ritual_take_QTiltSensor": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTiltSensor": ["address"]
   }
 }

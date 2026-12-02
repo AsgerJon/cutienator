@@ -34,6 +34,7 @@
     "ritual_take_QQmlBluetoothPermission": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlBluetoothPermission": ["address"],
     "ritual_get_23QQmlBluetoothPermission12m_permission": [
       "address", "address"
     ],

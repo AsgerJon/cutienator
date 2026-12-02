@@ -68,33 +68,33 @@ class QDataStream(QIODeviceBase):
   - Qt's 'QDataStream &QDataStream::operator>>(char &i)': names 'char', which
     has no cute class yet.
   - Qt's 'QDataStream &QDataStream::operator>>(qint8 &i)': an operator taking
-    a number or text to change.
+    a number, text or list to change.
   - Qt's 'QDataStream &QDataStream::operator>>(quint8 &i)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QDataStream &QDataStream::operator>>(qint16 &i)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QDataStream &QDataStream::operator>>(quint16 &i)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QDataStream &QDataStream::operator>>(qint32 &i)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QDataStream &QDataStream::operator>>(quint32 &i)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QDataStream &QDataStream::operator>>(qint64 &i)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QDataStream &QDataStream::operator>>(quint64 &i)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QDataStream &QDataStream::operator>>(std::nullptr_t &ptr)': names
     'std::nullptr_t', which has no cute class yet.
   - Qt's 'QDataStream &QDataStream::operator>>(bool &i)': an operator taking
-    a number or text to change.
+    a number, text or list to change.
   - Qt's 'QDataStream &QDataStream::operator>>(float &f)': an operator taking
-    a number or text to change.
+    a number, text or list to change.
   - Qt's 'QDataStream &QDataStream::operator>>(double &f)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QDataStream &QDataStream::operator>>(char16_t &c)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QDataStream &QDataStream::operator>>(char32_t &c)': an operator
-    taking a number or text to change.
+    taking a number, text or list to change.
   - Qt's 'QDataStream &QDataStream::operator<<(quint8 i)': takes in Python
     what 'QDataStream &QDataStream::operator<<(qint8 i)' takes.
   - Qt's 'QDataStream &QDataStream::operator<<(qint16 i)': takes in Python

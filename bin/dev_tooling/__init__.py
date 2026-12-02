@@ -29,6 +29,7 @@ from ._ritual_generator import RitualGenerator
 from ._ritual_tester import RitualTester
 from ._enum_generator import EnumGenerator
 from ._namespace_generator import NamespaceGenerator
+from ._top_enum_generator import TopEnumGenerator
 from ._enum_tester import EnumTester
 from ._cute_name import CuteName
 from ._default_value import DefaultValue
@@ -46,6 +47,7 @@ __all__ = (
     'RitualTester',
     'EnumGenerator',
     'NamespaceGenerator',
+    'TopEnumGenerator',
     'EnumTester',
     'CuteName',
     'DefaultValue',

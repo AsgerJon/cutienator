@@ -120,6 +120,7 @@
     ],
     "ritual_take_Qt3DRender_QRenderCapabilities": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DRender_QRenderCapabilities": ["address"]
   }
 }

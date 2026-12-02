@@ -24,6 +24,7 @@
     "ritual_take_DefaultNotificationPresenter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_DefaultNotificationPresenter": ["address"],
     "ritual_get_28DefaultNotificationPresenter16m_systemTrayIcon": [
       "address", "address"
     ],

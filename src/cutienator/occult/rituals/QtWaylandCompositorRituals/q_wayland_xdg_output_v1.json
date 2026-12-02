@@ -80,6 +80,7 @@
     "ritual_take_QWaylandXdgOutputV1": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWaylandXdgOutputV1": ["address"],
     "ritual_drop_QWaylandXdgOutputV1__QQmlListProperty_QObject": [
       "nothing", "address"
     ],

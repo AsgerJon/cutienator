@@ -24,6 +24,7 @@
     "ritual_take_QCustom3DLabelPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QCustom3DLabelPrivate": ["address"],
     "ritual_get_21QCustom3DLabelPrivate6m_text": ["text", "address"],
     "ritual_set_21QCustom3DLabelPrivate6m_text": [
       "nothing", "address", "text"

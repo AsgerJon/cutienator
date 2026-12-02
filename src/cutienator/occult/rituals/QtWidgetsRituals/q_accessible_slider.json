@@ -12,6 +12,7 @@
     "ritual_take_QAccessibleSlider": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK17QAccessibleSlider4textEN11QAccessible4TextE": [
       "text", "address", "int"
-    ]
+    ],
+    "ritual_ZN17QAccessibleSliderC1EP7QWidget": ["address", "address"]
   }
 }

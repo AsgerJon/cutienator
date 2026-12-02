@@ -145,6 +145,7 @@
     "ritual_ZN15QAbstractSocket6d_funcEv": ["address", "address"],
     "ritual_ZNK15QAbstractSocket6d_funcEv": ["address", "address"],
     "ritual_take_QAbstractSocket": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAbstractSocket": ["address"],
     "ritual_own_ZN15QAbstractSocket6resumeEv": ["nothing", "address"],
     "ritual_own_ZN15QAbstractSocket4bindERK12QHostAddresst6QFlagsINS_8BindFlagEE": [
       "bool", "address", "address", "unsigned short", "int"

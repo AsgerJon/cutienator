@@ -16,7 +16,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QCborValue, Qt
+from . import QCborSimpleType, QCborValue, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -57,32 +57,27 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborValueConstRef that has a ritual and that Python
-  can call so far, 55 names in all: 'type', 'isInteger', 'isByteArray',
+  can call so far, 56 names in all: 'type', 'isInteger', 'isByteArray',
   'isString', 'isArray', 'isMap', 'isTag', 'isFalse', 'isTrue', 'isBool',
   'isNull', 'isUndefined', 'isDouble', 'isDateTime', 'isUrl',
   'isRegularExpression', 'isUuid', 'isInvalid', 'isContainer',
-  'isSimpleType', 'taggedValue', 'toInteger', 'toBool', 'toDouble',
-  'toByteArray', 'toString', 'toStringView', 'toDateTime', 'toUrl',
-  'toRegularExpression', 'toUuid', 'toArray', 'toMap', '__getitem__',
-  'compare', 'toVariant', 'toJsonValue', 'toCbor', 'toDiagnosticNotation',
-  'concrete', 'comparesEqual_helper', 'compareThreeWay_helper', '__eq__',
-  '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'concreteType',
-  'concreteBoolean', 'concreteDouble', 'concreteIntegral',
-  'concreteByteArray', 'concreteString', 'concreteStringView'. It can be made
-  from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QCborValueConstRef that Python can read are attributes, 2 in all: 'd', 'i';
-  see the section 'NAMESPACE'.
+  'isSimpleType', 'toSimpleType', 'taggedValue', 'toInteger', 'toBool',
+  'toDouble', 'toByteArray', 'toString', 'toStringView', 'toDateTime',
+  'toUrl', 'toRegularExpression', 'toUuid', 'toArray', 'toMap',
+  '__getitem__', 'compare', 'toVariant', 'toJsonValue', 'toCbor',
+  'toDiagnosticNotation', 'concrete', 'comparesEqual_helper',
+  'compareThreeWay_helper', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
+  '__ge__', 'concreteType', 'concreteBoolean', 'concreteDouble',
+  'concreteIntegral', 'concreteByteArray', 'concreteString',
+  'concreteStringView'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's QCborValueConstRef that Python can
+  read are attributes, 2 in all: 'd', 'i'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCborValue QCborValueConstRef::operator QCborValue() const': an
     operator Python has no name for.
-  - Qt's 'bool QCborValueConstRef::isSimpleType(QCborSimpleType st) const':
-    names the enum 'QCborSimpleType', whose class cannot be named here.
-  - Qt's 'QCborSimpleType QCborValueConstRef::toSimpleType(QCborSimpleType
-    defaultValue) const': names the enum 'QCborSimpleType', whose class
-    cannot be named here.
   - Qt's 'QCborTag QCborValueConstRef::tag(QCborTag defaultValue) const':
     names the enum 'QCborTag', whose class cannot be named here.
   - Qt's 'bool operator==(const QCborValue &lhs, const QCborValueConstRef
@@ -124,8 +119,8 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
   - A function giving a QCborValueConstRef back gives a copy the ritual made
     for Python, in a new cute QCborValueConstRef.
   - Each name of Qt's QCborValueConstRef that has no cute function yet,
-    'tag', 'toSimpleType', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'tag', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -743,6 +738,7 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK18QCborValueConstRef11isContainerEv',
     )
 
+  @overload()
   def isSimpleType(self) -> bool:
     """
     Calls Qt's 'bool QCborValueConstRef::isSimpleType() const'.
@@ -754,6 +750,62 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK18QCborValueConstRef12isSimpleTypeEv',
     )
+
+  @overload(QCborSimpleType)
+  def isSimpleType(self, st: QCborSimpleType) -> bool:
+    """
+    Calls Qt's 'bool QCborValueConstRef::isSimpleType(QCborSimpleType st)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborvalueconstref.html#isSimpleType
+
+    Parameters
+    ----------
+
+    st : QCborSimpleType
+      Passed on as its number.
+    """
+    #  bool QCborValueConstRef::isSimpleType(QCborSimpleType st) const
+    return self.uglySide.call(
+        'ritual_ZNK18QCborValueConstRef12isSimpleTypeE15QCborSimpleType',
+        st.value,
+    )
+
+  @overload()
+  @overload(QCborSimpleType)
+  def toSimpleType(
+      self,
+      defaultValue: QCborSimpleType = QCborSimpleType.Undefined,
+  ) -> QCborSimpleType:
+    """
+    Calls Qt's 'QCborSimpleType
+    QCborValueConstRef::toSimpleType(QCborSimpleType defaultValue) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborvalueconstref.html#toSimpleType
+
+    Parameters
+    ----------
+
+    defaultValue : QCborSimpleType
+      Passed on as its number. May be left out, as in Qt: it is then
+      QCborSimpleType.Undefined.
+
+    Returns
+    -------
+
+    QCborSimpleType
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QCborSimpleType(number)'
+      gives.
+    """
+    #  QCborSimpleType QCborValueConstRef::toSimpleType(QCborSimpleType
+    #      defaultValue) const
+    return QCborSimpleType(self.uglySide.call(
+        'ritual_ZNK18QCborValueConstRef12toSimpleTypeE15QCborSimpleType',
+        defaultValue.value,
+    ))
 
   @overload()
   @overload(QCborValue)
@@ -1933,16 +1985,3 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
         "'QCborValueConstRef.tag' has no cute function yet. Qt's 'QCborTag "
         "QCborValueConstRef::tag(QCborTag defaultValue) const': names the "
         "enum 'QCborTag', whose class cannot be named here.")
-
-  @staticmethod
-  def toSimpleType(*__, **_) -> Never:
-    """
-    Qt's 'QCborSimpleType QCborValueConstRef::toSimpleType(QCborSimpleType
-    defaultValue) const': names the enum 'QCborSimpleType', whose class
-    cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QCborValueConstRef.toSimpleType' has no cute function yet. Qt's "
-        "'QCborSimpleType QCborValueConstRef::toSimpleType(QCborSimpleType "
-        "defaultValue) const': names the enum 'QCborSimpleType', whose "
-        "class cannot be named here.")

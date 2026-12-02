@@ -20,7 +20,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT, CuteJoin
 from ..occult import Rituals
-from . import QList, QStringList
+from . import QList, QSet, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -1916,4 +1916,16 @@ QList.createKind(
     size='ritual_list_size_QUrl',
     at='ritual_list_at_QUrl',
     drop='ritual_list_drop_QUrl',
+)
+
+
+#  Qt's 'QSet<QUrl>': the set of QUrl, which 'QSet[QUrl]' gives. It is made
+#  here, so that there is one as soon as there can be a QUrl.
+QSet.createKind(
+    QUrl, 'value',
+    make='ritual_qset_make_QUrl',
+    add='ritual_qset_add_QUrl',
+    size='ritual_qset_size_QUrl',
+    at='ritual_qset_at_QUrl',
+    drop='ritual_qset_drop_QUrl',
 )

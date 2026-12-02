@@ -191,6 +191,7 @@
     "ritual_ZN17QDeclarativePlace7managerEv": ["address", "address"],
     "ritual_cast_QDeclarativePlace_QQmlParserStatus": ["address", "address"],
     "ritual_take_QDeclarativePlace": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDeclarativePlace": ["address"],
     "ritual_own_ZN17QDeclarativePlace10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN17QDeclarativePlace17componentCompleteEv": [
       "nothing", "address"

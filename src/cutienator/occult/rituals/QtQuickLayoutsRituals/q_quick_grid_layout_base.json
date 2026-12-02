@@ -81,6 +81,7 @@
     "ritual_take_QQuickGridLayoutBase": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickGridLayoutBase": ["address"],
     "ritual_own_ZN20QQuickGridLayoutBase17componentCompleteEv": [
       "nothing", "address"
     ],

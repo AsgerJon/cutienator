@@ -21,18 +21,20 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
+from ..QtWidgets import QGraphicsItem
 from . import ChartAxisElement
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QRectF, QSizeF
   from ..QtGui import QBrush, QColor, QPen
-  from . import QValueAxis
+  from . import QAbstractAxis, QValueAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAbstractAxis = WAIT['QtCharts:QAbstractAxis']
   QBrush = WAIT['QBrush']
   QColor = WAIT['QColor']
   QPen = WAIT['QPen']
@@ -65,10 +67,9 @@ class CartesianChartAxis(ChartAxisElement):
   'handleMinorGridPenChanged', 'handleGridLineColorChanged',
   'handleMinorGridLineColorChanged', 'updateLabelsValues',
   'updateLabelsDateTimes', 'createItems', 'deleteItems',
-  'updateMinorTickItems'. None can be made from Python: one comes out of a
-  function of another class that gives one back. The data members of Qt's
-  CartesianChartAxis that Python can read are attributes, 1 in all:
-  'm_gridRect'; see the section 'NAMESPACE'.
+  'updateMinorTickItems'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's CartesianChartAxis that Python can
+  read are attributes, 1 in all: 'm_gridRect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,9 +84,7 @@ class CartesianChartAxis(ChartAxisElement):
   What has no ritual
   ------------------
 
-  3 of the 29 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 29 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -101,9 +100,6 @@ class CartesianChartAxis(ChartAxisElement):
   - Qt tells when it has removed the C++ CartesianChartAxis. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's CartesianChartAxis that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,8 +157,14 @@ class CartesianChartAxis(ChartAxisElement):
   #  The class of Qt this class stands for.
   __qt_class__ = 'CartesianChartAxis'
 
-  #  A C++ CartesianChartAxis Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  What C++ makes a CartesianChartAxis of, unasked, where a
+  #  CartesianChartAxis is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  CartesianChartAxis is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QAbstractAxis',)
+
+  #  A C++ CartesianChartAxis Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_CartesianChartAxis'
 
@@ -398,20 +400,52 @@ class CartesianChartAxis(ChartAxisElement):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QAbstractAxis)
+  @overload(NoneType)
+  @overload(QAbstractAxis, QGraphicsItem)
+  @overload(QAbstractAxis, NoneType)
+  @overload(NoneType, QGraphicsItem)
+  @overload(NoneType, NoneType)
+  @overload(QAbstractAxis, QGraphicsItem, bool)
+  @overload(QAbstractAxis, NoneType, bool)
+  @overload(NoneType, QGraphicsItem, bool)
+  @overload(NoneType, NoneType, bool)
+  def __init__(
+      self,
+      axis: Optional[QAbstractAxis],
+      item: Optional[QGraphicsItem] = None,
+      intervalAxis: bool = False,
+  ) -> None:
     """
-    Qt's 'CartesianChartAxis::CartesianChartAxis(QAbstractAxis *axis,
-    QGraphicsItem *item, bool intervalAxis)': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's
+    'CartesianChartAxis::CartesianChartAxis(QAbstractAxis *axis,
+    QGraphicsItem *item, bool intervalAxis)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cartesianchartaxis.html#CartesianChartAxis
+
+    Parameters
+    ----------
+
+    axis : Optional[QAbstractAxis]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    item : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    intervalAxis : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
     """
-    raise NotImplementedError(
-        "'CartesianChartAxis.__init__' has no cute function yet. Qt's "
-        "'CartesianChartAxis::CartesianChartAxis(QAbstractAxis *axis, "
-        "QGraphicsItem *item, bool intervalAxis)': the class is abstract, "
-        "so C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+    #  CartesianChartAxis::CartesianChartAxis(QAbstractAxis *axis,
+    #      QGraphicsItem *item, bool intervalAxis)
+    self._noteCreation(CartesianChartAxis, lambda: Rituals.call(
+        'ritual_ZN18CartesianChartAxisC1EP13QAbstractAxisP13QGraphicsItemb',
+        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
+        intervalAxis,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,10 +495,10 @@ class CartesianChartAxis(ChartAxisElement):
       an element does not fit.
     """
     #  void CartesianChartAxis::updateLayout(const QList<qreal> &layout)
-    self.uglySide.call(
-        'ritual_ZN18CartesianChartAxis12updateLayoutERK5QListIdE',
-        self._valueOf(layout),
-    )
+    ritual = 'ritual_ZN18CartesianChartAxis12updateLayoutERK5QListIdE'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN18CartesianChartAxis12updateLayoutERK5QListIdE'
+    self.uglySide.call(ritual, self._valueOf(layout))
 
   @overload(QPen)
   def handleArrowPenChanged(self, pen: QPen) -> None:

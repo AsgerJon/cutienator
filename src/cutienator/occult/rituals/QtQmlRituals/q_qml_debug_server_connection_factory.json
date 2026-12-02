@@ -26,6 +26,7 @@
     "ritual_take_QQmlDebugServerConnectionFactory": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlDebugServerConnectionFactory": ["address"],
     "ritual_ZN32QQmlDebugServerConnectionFactoryC1Ev": ["address"]
   }
 }

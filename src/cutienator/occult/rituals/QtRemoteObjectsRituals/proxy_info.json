@@ -28,6 +28,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_ProxyInfo": ["bool", "address", "chars", "address"],
+    "ritual_method_list_ProxyInfo": ["address"],
     "ritual_get_9ProxyInfo9proxyNode": ["address", "address"],
     "ritual_set_9ProxyInfo9proxyNode": ["nothing", "address", "address"],
     "ritual_get_9ProxyInfo10parentNode": ["address", "address"],

@@ -403,3 +403,49 @@ void ritual_set_12AxisRenderer14AxisProperties7logBase(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  QList<AxisRenderer::AxisProperties>::QList()
+extern "C" Q_DECL_EXPORT
+QList<AxisRenderer::AxisProperties> *ritual_list_make_AxisRenderer__AxisProperties() {
+  return new QList<AxisRenderer::AxisProperties>();
+}
+
+//  void QList<AxisRenderer::AxisProperties>::append(const
+//      AxisRenderer::AxisProperties &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_AxisRenderer__AxisProperties(
+    QList<AxisRenderer::AxisProperties> *self,
+    const AxisRenderer::AxisProperties *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<AxisRenderer::AxisProperties>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_AxisRenderer__AxisProperties(
+    const QList<AxisRenderer::AxisProperties> *self) {
+  return self->size();
+}
+
+//  const AxisRenderer::AxisProperties
+//      &QList<AxisRenderer::AxisProperties>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+AxisRenderer::AxisProperties *ritual_list_at_AxisRenderer__AxisProperties(
+    const QList<AxisRenderer::AxisProperties> *self,
+    long long index) {
+  return new AxisRenderer::AxisProperties(self->at(index));
+}
+
+//  QList<AxisRenderer::AxisProperties>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_AxisRenderer__AxisProperties(
+    QList<AxisRenderer::AxisProperties> *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))

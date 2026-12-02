@@ -131,6 +131,7 @@
     "ritual_ZN15QWaylandSurface9configureEb": ["nothing", "address", "bool"],
     "ritual_ZN15QWaylandSurface6redrawEv": ["nothing", "address"],
     "ritual_take_QWaylandSurface": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWaylandSurface": ["address"],
     "ritual_list_make_QWaylandSurface_ptr": ["address"],
     "ritual_list_add_QWaylandSurface_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QWaylandSurface_ptr": ["long long", "address"],

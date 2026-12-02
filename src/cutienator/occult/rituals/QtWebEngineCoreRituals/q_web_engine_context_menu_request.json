@@ -83,6 +83,7 @@
     ],
     "ritual_take_QWebEngineContextMenuRequest": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QWebEngineContextMenuRequest": ["address"]
   }
 }

@@ -17,9 +17,10 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QCryptographicHash, QObject
+from . import QDtlsError
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject
   from . import QDtlsClientVerifierPrivate, QHostAddress, QUdpSocket
@@ -48,10 +49,10 @@ class QDtlsClientVerifier(QObject):
   -----------
 
   Every function of Qt's QDtlsClientVerifier that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr',
+  Python can call so far, 9 names in all: 'metaObject', 'tr',
   'setCookieGeneratorParameters', 'cookieGeneratorParameters',
-  'verifyClient', 'verifiedHello', 'dtlsErrorString', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'verifyClient', 'verifiedHello', 'dtlsError', 'dtlsErrorString', 'd_func'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +63,6 @@ class QDtlsClientVerifier(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QDtlsClientVerifier::~QDtlsClientVerifier()': the destructor:
     Python never removes a C++ QDtlsClientVerifier.
-  - Qt's 'QDtlsError QDtlsClientVerifier::dtlsError() const': gives the enum
-    'QDtlsError', whose class cannot be named here.
   - Qt's 'const QDtlsClientVerifierPrivate *QDtlsClientVerifier::d_func()
     const': takes in Python what 'QDtlsClientVerifierPrivate
     *QDtlsClientVerifier::d_func()' takes.
@@ -87,9 +86,6 @@ class QDtlsClientVerifier(QObject):
   - Qt tells when it has removed the C++ QDtlsClientVerifier. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QDtlsClientVerifier that has no cute function yet,
-    'dtlsError', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The classes Qt writes inside QDtlsClientVerifier, each a class in here
@@ -427,8 +423,8 @@ class QDtlsClientVerifier(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDtlsClientVerifier'
 
-  #  A C++ QDtlsClientVerifier Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QDtlsClientVerifier Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDtlsClientVerifier'
 
@@ -506,6 +502,25 @@ class QDtlsClientVerifier(QObject):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  def dtlsError(self) -> QDtlsError:
+    """
+    Calls Qt's 'QDtlsError QDtlsClientVerifier::dtlsError() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdtlsclientverifier.html#dtlsError
+
+    Returns
+    -------
+
+    QDtlsError
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QDtlsError(number)'
+      gives.
+    """
+    #  QDtlsError QDtlsClientVerifier::dtlsError() const
+    return QDtlsError(self.uglySide.call(
+        'ritual_ZNK19QDtlsClientVerifier9dtlsErrorEv',
+    ))
 
   def dtlsErrorString(self) -> str:
     """
@@ -673,14 +688,3 @@ class QDtlsClientVerifier(QObject):
     address = self.uglySide.call('ritual_ZN19QDtlsClientVerifier6d_funcEv')
     from . import QDtlsClientVerifierPrivate
     return QDtlsClientVerifierPrivate._cuteAt(address)
-
-  @staticmethod
-  def dtlsError(*__, **_) -> Never:
-    """
-    Qt's 'QDtlsError QDtlsClientVerifier::dtlsError() const': gives the enum
-    'QDtlsError', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QDtlsClientVerifier.dtlsError' has no cute function yet. Qt's "
-        "'QDtlsError QDtlsClientVerifier::dtlsError() const': gives the "
-        "enum 'QDtlsError', whose class cannot be named here.")

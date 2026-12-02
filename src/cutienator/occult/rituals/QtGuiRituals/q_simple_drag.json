@@ -15,6 +15,7 @@
       "nothing", "address", "address", "int", "int"
     ],
     "ritual_take_QSimpleDrag": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSimpleDrag": ["address"],
     "ritual_own_ZN11QSimpleDrag9startDragEv": ["nothing", "address"],
     "ritual_own_ZN11QSimpleDrag6cancelEv": ["nothing", "address"],
     "ritual_own_ZN11QSimpleDrag4moveERK6QPoint6QFlagsIN2Qt11MouseButtonEES3_INS4_16KeyboardModifierEE": [

@@ -1387,7 +1387,7 @@ class Rituals:
     back, as the 'str' a program gives from 'textFromValue', and gives
     its address.
 
-    The C++ class of ours that asked copies the QString and removes
+    The Cute++ class that asked copies the QString and removes
     it, so nothing of Python removes it.
 
     Parameters

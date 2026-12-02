@@ -46,6 +46,7 @@
     "ritual_ZN17QQuickApplication14screensChangedEv": ["nothing", "address"],
     "ritual_ZN17QQuickApplication13updateScreensEv": ["nothing", "address"],
     "ritual_take_QQuickApplication": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickApplication": ["address"],
     "ritual_drop_QQuickApplication__QQmlListProperty_QQuickScreenInfo": [
       "nothing", "address"
     ]

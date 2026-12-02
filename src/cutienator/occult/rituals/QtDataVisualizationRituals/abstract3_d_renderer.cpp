@@ -2206,326 +2206,346 @@ struct OwnAbstract3DRenderer : Abstract3DRenderer {
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef void (*CuteAbstract3DRendererCall0)(const void *, int *);
-typedef void (*CuteAbstract3DRendererCall1)(const void *, int *);
-typedef void (*CuteAbstract3DRendererCall2)(const void *, int *);
-typedef void * (*CuteAbstract3DRendererCall3)(const void *, QAbstract3DSeries *, int *);
-typedef void (*CuteAbstract3DRendererCall4)(const void *, SeriesRenderCache *, int *);
-typedef void (*CuteAbstract3DRendererCall5)(const void *, GLuint, int *);
-typedef void (*CuteAbstract3DRendererCall6)(const void *, Q3DTheme *, int *);
-typedef void (*CuteAbstract3DRendererCall7)(const void *, int, int *);
-typedef void (*CuteAbstract3DRendererCall8)(const void *, int, int *);
-typedef void (*CuteAbstract3DRendererCall9)(const void *, Q3DScene *, int *);
-typedef void (*CuteAbstract3DRendererCall10)(const void *, int *);
-typedef void (*CuteAbstract3DRendererCall11)(const void *, int *);
-typedef void (*CuteAbstract3DRendererCall12)(const void *, int, int *);
+typedef void (*CuteAbstract3DRendererCall1)(const void *, const QList<QAbstract3DSeries *> *, int *);
+typedef void (*CuteAbstract3DRendererCall2)(const void *, const QList<QCustom3DItem *> *, int *);
+typedef void (*CuteAbstract3DRendererCall3)(const void *, int *);
+typedef void (*CuteAbstract3DRendererCall4)(const void *, int *);
+typedef void * (*CuteAbstract3DRendererCall5)(const void *, QAbstract3DSeries *, int *);
+typedef void (*CuteAbstract3DRendererCall6)(const void *, SeriesRenderCache *, int *);
+typedef void (*CuteAbstract3DRendererCall7)(const void *, GLuint, int *);
+typedef void (*CuteAbstract3DRendererCall8)(const void *, Q3DTheme *, int *);
+typedef void (*CuteAbstract3DRendererCall9)(const void *, int, int *);
+typedef void (*CuteAbstract3DRendererCall10)(const void *, int, int *);
+typedef void (*CuteAbstract3DRendererCall11)(const void *, Q3DScene *, int *);
+typedef void (*CuteAbstract3DRendererCall12)(const void *, int *);
 typedef void (*CuteAbstract3DRendererCall13)(const void *, int *);
 typedef void (*CuteAbstract3DRendererCall14)(const void *, int, int *);
-typedef void (*CuteAbstract3DRendererCall15)(const void *, const QString *, const QString *, int *);
-typedef void (*CuteAbstract3DRendererCall16)(const void *, const QString *, const QString *, int *);
-typedef void (*CuteAbstract3DRendererCall17)(const void *, const QString *, const QString *, const QString *, const QString *, int *);
+typedef void (*CuteAbstract3DRendererCall15)(const void *, int *);
+typedef void (*CuteAbstract3DRendererCall16)(const void *, int, int *);
+typedef void (*CuteAbstract3DRendererCall17)(const void *, const QString *, const QString *, int *);
 typedef void (*CuteAbstract3DRendererCall18)(const void *, const QString *, const QString *, int *);
-typedef void (*CuteAbstract3DRendererCall19)(const void *, const QString *, const QString *, int *);
-typedef void (*CuteAbstract3DRendererCall20)(const void *, const QString *, const QString *, const QString *, const QString *, const QString *, const QString *, int *);
+typedef void (*CuteAbstract3DRendererCall19)(const void *, const QString *, const QString *, const QString *, const QString *, int *);
+typedef void (*CuteAbstract3DRendererCall20)(const void *, const QString *, const QString *, int *);
 typedef void (*CuteAbstract3DRendererCall21)(const void *, const QString *, const QString *, int *);
-typedef void (*CuteAbstract3DRendererCall22)(const void *, const QString *, const QString *, int *);
-typedef void (*CuteAbstract3DRendererCall23)(const void *, int *);
-typedef void (*CuteAbstract3DRendererCall24)(const void *, int, int, int *);
-typedef void (*CuteAbstract3DRendererCall25)(const void *, int, const QString *, int *);
-typedef void (*CuteAbstract3DRendererCall26)(const void *, int, float, float, int *);
-typedef void (*CuteAbstract3DRendererCall27)(const void *, int, int, int *);
-typedef void (*CuteAbstract3DRendererCall28)(const void *, int, int, int *);
-typedef void (*CuteAbstract3DRendererCall29)(const void *, int, const QString *, int *);
-typedef void (*CuteAbstract3DRendererCall30)(const void *, int, bool, int *);
-typedef void (*CuteAbstract3DRendererCall31)(const void *, int, QValue3DAxisFormatter *, int *);
-typedef void (*CuteAbstract3DRendererCall32)(const void *, int, float, int *);
+typedef void (*CuteAbstract3DRendererCall22)(const void *, const QString *, const QString *, const QString *, const QString *, const QString *, const QString *, int *);
+typedef void (*CuteAbstract3DRendererCall23)(const void *, const QString *, const QString *, int *);
+typedef void (*CuteAbstract3DRendererCall24)(const void *, const QString *, const QString *, int *);
+typedef void (*CuteAbstract3DRendererCall25)(const void *, int *);
+typedef void (*CuteAbstract3DRendererCall26)(const void *, int, int, int *);
+typedef void (*CuteAbstract3DRendererCall27)(const void *, int, const QString *, int *);
+typedef void (*CuteAbstract3DRendererCall28)(const void *, int, const QList<QString> *, int *);
+typedef void (*CuteAbstract3DRendererCall29)(const void *, int, float, float, int *);
+typedef void (*CuteAbstract3DRendererCall30)(const void *, int, int, int *);
+typedef void (*CuteAbstract3DRendererCall31)(const void *, int, int, int *);
+typedef void (*CuteAbstract3DRendererCall32)(const void *, int, const QString *, int *);
 typedef void (*CuteAbstract3DRendererCall33)(const void *, int, bool, int *);
-typedef void (*CuteAbstract3DRendererCall34)(const void *, int, bool, int *);
-typedef void (*CuteAbstract3DRendererCall35)(const void *, QString *, int, int *);
-typedef void * (*CuteAbstract3DRendererCall36)(const void *, QCustom3DItem *, int *);
-typedef void (*CuteAbstract3DRendererCall37)(const void *, CustomRenderItem *, int *);
-typedef void (*CuteAbstract3DRendererCall38)(const void *, float, int *);
-typedef void (*CuteAbstract3DRendererCall39)(const void *, float, int *);
-typedef void (*CuteAbstract3DRendererCall40)(const void *, bool, int *);
-typedef void (*CuteAbstract3DRendererCall41)(const void *, float, int *);
+typedef void (*CuteAbstract3DRendererCall34)(const void *, int, QValue3DAxisFormatter *, int *);
+typedef void (*CuteAbstract3DRendererCall35)(const void *, int, float, int *);
+typedef void (*CuteAbstract3DRendererCall36)(const void *, int, bool, int *);
+typedef void (*CuteAbstract3DRendererCall37)(const void *, int, bool, int *);
+typedef void (*CuteAbstract3DRendererCall38)(const void *, const QList<QAbstract3DSeries *> *, int *);
+typedef void (*CuteAbstract3DRendererCall39)(const void *, QString *, int, int *);
+typedef void * (*CuteAbstract3DRendererCall40)(const void *, QCustom3DItem *, int *);
+typedef void (*CuteAbstract3DRendererCall41)(const void *, CustomRenderItem *, int *);
 typedef void (*CuteAbstract3DRendererCall42)(const void *, float, int *);
-typedef const QVector3D * (*CuteAbstract3DRendererCall43)(const void *, const QVector3D *, bool, int *);
-typedef void (*CuteAbstract3DRendererCall44)(const void *, int *);
-typedef void (*CuteAbstract3DRendererCall45)(const void *, int *);
-typedef void (*CuteAbstract3DRendererCall46)(const void *, int *);
-typedef void (*CuteAbstract3DRendererCall47)(const void *, int *);
+typedef void (*CuteAbstract3DRendererCall43)(const void *, float, int *);
+typedef void (*CuteAbstract3DRendererCall44)(const void *, bool, int *);
+typedef void (*CuteAbstract3DRendererCall45)(const void *, float, int *);
+typedef void (*CuteAbstract3DRendererCall46)(const void *, float, int *);
+typedef const QVector3D * (*CuteAbstract3DRendererCall47)(const void *, const QVector3D *, bool, int *);
 typedef void (*CuteAbstract3DRendererCall48)(const void *, int *);
-typedef void (*CuteAbstract3DRendererCall49)(const void *, QVector3D *, int *);
-typedef void (*CuteAbstract3DRendererCall50)(const void *, QVector3D *, QVector3D *, int *);
+typedef void (*CuteAbstract3DRendererCall49)(const void *, int *);
+typedef void (*CuteAbstract3DRendererCall50)(const void *, int *);
+typedef void (*CuteAbstract3DRendererCall51)(const void *, int *);
+typedef void (*CuteAbstract3DRendererCall52)(const void *, int *);
+typedef void (*CuteAbstract3DRendererCall53)(const void *, QVector3D *, int *);
+typedef void (*CuteAbstract3DRendererCall54)(const void *, QVector3D *, QVector3D *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteAbstract3DRendererCall51)(const void *, QEvent *, int *);
+typedef bool (*CuteAbstract3DRendererCall55)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteAbstract3DRendererCall52)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteAbstract3DRendererCall56)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteAbstract3DRendererCall53)(const void *, QTimerEvent *, int *);
+typedef void (*CuteAbstract3DRendererCall57)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteAbstract3DRendererCall54)(const void *, QChildEvent *, int *);
+typedef void (*CuteAbstract3DRendererCall58)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteAbstract3DRendererCall55)(const void *, QEvent *, int *);
+typedef void (*CuteAbstract3DRendererCall59)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteAbstract3DRendererCall56)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteAbstract3DRendererCall60)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteAbstract3DRendererCall57)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteAbstract3DRendererCall61)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteAbstract3DRenderer : public Abstract3DRenderer {
 public:
   using Abstract3DRenderer::Abstract3DRenderer;
-  void *taken[58] = {};
+  void *taken[62] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN18Abstract3DRenderer10updateDataEv")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer17updateCustomItemsEv")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer12updateSeriesERK5QListIP17QAbstract3DSeriesE")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer25updateCustomItemPositionsEv")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer16updateCustomDataERK5QListIP13QCustom3DItemE")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer14createNewCacheEP17QAbstract3DSeries")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer17updateCustomItemsEv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer10cleanCacheEP17SeriesRenderCache")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer25updateCustomItemPositionsEv")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer6renderEj")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer14createNewCacheEP17QAbstract3DSeries")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer11updateThemeEP8Q3DTheme")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer10cleanCacheEP17SeriesRenderCache")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer19updateSelectionModeE6QFlagsIN16QAbstract3DGraph13SelectionFlagEE")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer6renderEj")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer22updateOptimizationHintE6QFlagsIN16QAbstract3DGraph16OptimizationHintEE")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer11updateThemeEP8Q3DTheme")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer11updateSceneEP8Q3DScene")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer19updateSelectionModeE6QFlagsIN16QAbstract3DGraph13SelectionFlagEE")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer14updateTexturesEv")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer22updateOptimizationHintE6QFlagsIN16QAbstract3DGraph16OptimizationHintEE")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer19initSelectionBufferEv")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer11updateSceneEP8Q3DScene")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer20updateSelectionStateENS_14SelectionStateE")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer14updateTexturesEv")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer17updateDepthBufferEv")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer19initSelectionBufferEv")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer19updateShadowQualityEN16QAbstract3DGraph13ShadowQualityE")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer20updateSelectionStateENS_14SelectionStateE")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer11initShadersERK7QStringS2_")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer17updateDepthBufferEv")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer19initGradientShadersERK7QStringS2_")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer19updateShadowQualityEN16QAbstract3DGraph13ShadowQualityE")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer29initStaticSelectedItemShadersERK7QStringS2_S2_S2_")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer11initShadersERK7QStringS2_")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer21initBackgroundShadersERK7QStringS2_")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer19initGradientShadersERK7QStringS2_")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer21initCustomItemShadersERK7QStringS2_")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer29initStaticSelectedItemShadersERK7QStringS2_S2_S2_")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer24initVolumeTextureShadersERK7QStringS2_S2_S2_S2_S2_")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer21initBackgroundShadersERK7QStringS2_")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer16initLabelShadersERK7QStringS2_")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer21initCustomItemShadersERK7QStringS2_")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer25initCursorPositionShadersERK7QStringS2_")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer24initVolumeTextureShadersERK7QStringS2_S2_S2_S2_S2_")) {
       taken[22] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer24initCursorPositionBufferEv")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer16initLabelShadersERK7QStringS2_")) {
       taken[23] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer14updateAxisTypeEN15QAbstract3DAxis15AxisOrientationENS0_8AxisTypeE")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer25initCursorPositionShadersERK7QStringS2_")) {
       taken[24] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer15updateAxisTitleEN15QAbstract3DAxis15AxisOrientationERK7QString")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer24initCursorPositionBufferEv")) {
       taken[25] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer15updateAxisRangeEN15QAbstract3DAxis15AxisOrientationEff")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer14updateAxisTypeEN15QAbstract3DAxis15AxisOrientationENS0_8AxisTypeE")) {
       taken[26] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer22updateAxisSegmentCountEN15QAbstract3DAxis15AxisOrientationEi")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer15updateAxisTitleEN15QAbstract3DAxis15AxisOrientationERK7QString")) {
       taken[27] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer25updateAxisSubSegmentCountEN15QAbstract3DAxis15AxisOrientationEi")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer16updateAxisLabelsEN15QAbstract3DAxis15AxisOrientationERK5QListI7QStringE")) {
       taken[28] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer21updateAxisLabelFormatEN15QAbstract3DAxis15AxisOrientationERK7QString")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer15updateAxisRangeEN15QAbstract3DAxis15AxisOrientationEff")) {
       taken[29] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer18updateAxisReversedEN15QAbstract3DAxis15AxisOrientationEb")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer22updateAxisSegmentCountEN15QAbstract3DAxis15AxisOrientationEi")) {
       taken[30] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer19updateAxisFormatterEN15QAbstract3DAxis15AxisOrientationEP21QValue3DAxisFormatter")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer25updateAxisSubSegmentCountEN15QAbstract3DAxis15AxisOrientationEi")) {
       taken[31] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer27updateAxisLabelAutoRotationEN15QAbstract3DAxis15AxisOrientationEf")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer21updateAxisLabelFormatEN15QAbstract3DAxis15AxisOrientationERK7QString")) {
       taken[32] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer25updateAxisTitleVisibilityEN15QAbstract3DAxis15AxisOrientationEb")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer18updateAxisReversedEN15QAbstract3DAxis15AxisOrientationEb")) {
       taken[33] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer20updateAxisTitleFixedEN15QAbstract3DAxis15AxisOrientationEb")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer19updateAxisFormatterEN15QAbstract3DAxis15AxisOrientationEP21QValue3DAxisFormatter")) {
       taken[34] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer15fixMeshFileNameER7QStringN17QAbstract3DSeries4MeshE")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer27updateAxisLabelAutoRotationEN15QAbstract3DAxis15AxisOrientationEf")) {
       taken[35] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer13addCustomItemEP13QCustom3DItem")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer25updateAxisTitleVisibilityEN15QAbstract3DAxis15AxisOrientationEb")) {
       taken[36] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer16updateCustomItemEP16CustomRenderItem")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer20updateAxisTitleFixedEN15QAbstract3DAxis15AxisOrientationEb")) {
       taken[37] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer17updateAspectRatioEf")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer18modifiedSeriesListERK5QListIP17QAbstract3DSeriesE")) {
       taken[38] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer27updateHorizontalAspectRatioEf")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer15fixMeshFileNameER7QStringN17QAbstract3DSeries4MeshE")) {
       taken[39] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer11updatePolarEb")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer13addCustomItemEP13QCustom3DItem")) {
       taken[40] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer23updateRadialLabelOffsetEf")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer16updateCustomItemEP16CustomRenderItem")) {
       taken[41] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer12updateMarginEf")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer17updateAspectRatioEf")) {
       taken[42] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer28convertPositionToTranslationERK9QVector3Db")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer27updateHorizontalAspectRatioEf")) {
       taken[43] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer14contextCleanupEv")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer11updatePolarEb")) {
       taken[44] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer16initializeOpenGLEv")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer23updateRadialLabelOffsetEf")) {
       taken[45] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer25handleShadowQualityChangeEv")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer12updateMarginEf")) {
       taken[46] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer12handleResizeEv")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer28convertPositionToTranslationERK9QVector3Db")) {
       taken[47] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer18lowerShadowQualityEv")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer14contextCleanupEv")) {
       taken[48] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer15fixCameraTargetER9QVector3D")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer16initializeOpenGLEv")) {
       taken[49] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18Abstract3DRenderer20getVisibleItemBoundsER9QVector3DS1_")) {
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer25handleShadowQualityChangeEv")) {
       taken[50] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer12handleResizeEv")) {
+      taken[51] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer18lowerShadowQualityEv")) {
+      taken[52] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer15fixCameraTargetER9QVector3D")) {
+      taken[53] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN18Abstract3DRenderer20getVisibleItemBoundsER9QVector3DS1_")) {
+      taken[54] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[51] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[52] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[53] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[54] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[55] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[56] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[57] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+      taken[58] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+      taken[59] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[60] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[61] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -2535,31 +2555,55 @@ public:
   //  void Abstract3DRenderer::updateData()
   void updateData() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall0 call = reinterpret_cast<CuteAbstract3DRendererCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall0 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
+  }
+
+  //  void Abstract3DRenderer::updateSeries(const QList<QAbstract3DSeries
+  //      *> &seriesList)
+  void updateSeries(const QList<QAbstract3DSeries *> &seriesList) override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall1 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall1>(taken[1]);
+      cuteCall(this, &seriesList, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    Abstract3DRenderer::updateSeries(seriesList);
+  }
+
+  //  void Abstract3DRenderer::updateCustomData(const QList<QCustom3DItem
+  //      *> &customItems)
+  void updateCustomData(const QList<QCustom3DItem *> &customItems) override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall2 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall2>(taken[2]);
+      cuteCall(this, &customItems, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    Abstract3DRenderer::updateCustomData(customItems);
   }
 
   //  void Abstract3DRenderer::updateCustomItems()
   void updateCustomItems() override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall1 call = reinterpret_cast<CuteAbstract3DRendererCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall3 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateCustomItems();
   }
 
   //  void Abstract3DRenderer::updateCustomItemPositions()
   void updateCustomItemPositions() override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall2 call = reinterpret_cast<CuteAbstract3DRendererCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall4 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateCustomItemPositions();
   }
@@ -2567,44 +2611,44 @@ public:
   //  SeriesRenderCache
   //      *Abstract3DRenderer::createNewCache(QAbstract3DSeries *series)
   SeriesRenderCache *createNewCache(QAbstract3DSeries *series) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall3 call = reinterpret_cast<CuteAbstract3DRendererCall3>(taken[3]);
-      void * given = call(this, series, &handled);
-      if (handled) return static_cast<SeriesRenderCache *>(given);
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall5 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, series, &cuteHandled);
+      if (cuteHandled) return static_cast<SeriesRenderCache *>(cuteGiven);
     }
     return Abstract3DRenderer::createNewCache(series);
   }
 
   //  void Abstract3DRenderer::cleanCache(SeriesRenderCache *cache)
   void cleanCache(SeriesRenderCache *cache) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall4 call = reinterpret_cast<CuteAbstract3DRendererCall4>(taken[4]);
-      call(this, cache, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall6 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall6>(taken[6]);
+      cuteCall(this, cache, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::cleanCache(cache);
   }
 
   //  void Abstract3DRenderer::render(GLuint defaultFboHandle)
   void render(GLuint defaultFboHandle) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall5 call = reinterpret_cast<CuteAbstract3DRendererCall5>(taken[5]);
-      call(this, defaultFboHandle, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall7 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall7>(taken[7]);
+      cuteCall(this, defaultFboHandle, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::render(defaultFboHandle);
   }
 
   //  void Abstract3DRenderer::updateTheme(Q3DTheme *theme)
   void updateTheme(Q3DTheme *theme) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall6 call = reinterpret_cast<CuteAbstract3DRendererCall6>(taken[6]);
-      call(this, theme, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall8 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall8>(taken[8]);
+      cuteCall(this, theme, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateTheme(theme);
   }
@@ -2613,11 +2657,11 @@ public:
   //      ionFlags newMode)
   void updateSelectionMode(
       QAbstract3DGraph::SelectionFlags newMode) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall7 call = reinterpret_cast<CuteAbstract3DRendererCall7>(taken[7]);
-      call(this, static_cast<int>(newMode.toInt()), &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall9 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall9>(taken[9]);
+      cuteCall(this, static_cast<int>(newMode.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateSelectionMode(newMode);
   }
@@ -2626,66 +2670,66 @@ public:
   //      imizationHints hint)
   void updateOptimizationHint(
       QAbstract3DGraph::OptimizationHints hint) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall8 call = reinterpret_cast<CuteAbstract3DRendererCall8>(taken[8]);
-      call(this, static_cast<int>(hint.toInt()), &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall10 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall10>(taken[10]);
+      cuteCall(this, static_cast<int>(hint.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateOptimizationHint(hint);
   }
 
   //  void Abstract3DRenderer::updateScene(Q3DScene *scene)
   void updateScene(Q3DScene *scene) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall9 call = reinterpret_cast<CuteAbstract3DRendererCall9>(taken[9]);
-      call(this, scene, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall11 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall11>(taken[11]);
+      cuteCall(this, scene, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateScene(scene);
   }
 
   //  void Abstract3DRenderer::updateTextures()
   void updateTextures() override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall10 call = reinterpret_cast<CuteAbstract3DRendererCall10>(taken[10]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall12 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall12>(taken[12]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateTextures();
   }
 
   //  void Abstract3DRenderer::initSelectionBuffer()
   void initSelectionBuffer() override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall11 call = reinterpret_cast<CuteAbstract3DRendererCall11>(taken[11]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall13 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall13>(taken[13]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void Abstract3DRenderer::updateSelectionState(SelectionState state)
   void updateSelectionState(
       Abstract3DRenderer::SelectionState state) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall12 call = reinterpret_cast<CuteAbstract3DRendererCall12>(taken[12]);
-      call(this, static_cast<int>(state), &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall14 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall14>(taken[14]);
+      cuteCall(this, static_cast<int>(state), &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateSelectionState(state);
   }
 
   //  void Abstract3DRenderer::updateDepthBuffer()
   void updateDepthBuffer() override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall13 call = reinterpret_cast<CuteAbstract3DRendererCall13>(taken[13]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall15 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall15>(taken[15]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -2693,11 +2737,11 @@ public:
   //      Quality quality)
   void updateShadowQuality(
       QAbstract3DGraph::ShadowQuality quality) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall14 call = reinterpret_cast<CuteAbstract3DRendererCall14>(taken[14]);
-      call(this, static_cast<int>(quality), &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall16 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall16>(taken[16]);
+      cuteCall(this, static_cast<int>(quality), &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -2706,11 +2750,11 @@ public:
   void initShaders(
       const QString &vertexShader,
       const QString &fragmentShader) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall15 call = reinterpret_cast<CuteAbstract3DRendererCall15>(taken[15]);
-      call(this, &vertexShader, &fragmentShader, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall17 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall17>(taken[17]);
+      cuteCall(this, &vertexShader, &fragmentShader, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -2719,11 +2763,11 @@ public:
   void initGradientShaders(
       const QString &vertexShader,
       const QString &fragmentShader) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall16 call = reinterpret_cast<CuteAbstract3DRendererCall16>(taken[16]);
-      call(this, &vertexShader, &fragmentShader, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall18 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall18>(taken[18]);
+      cuteCall(this, &vertexShader, &fragmentShader, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::initGradientShaders(vertexShader, fragmentShader);
   }
@@ -2736,11 +2780,11 @@ public:
       const QString &fragmentShader,
       const QString &gradientVertexShader,
       const QString &gradientFragmentShader) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall17 call = reinterpret_cast<CuteAbstract3DRendererCall17>(taken[17]);
-      call(this, &vertexShader, &fragmentShader, &gradientVertexShader, &gradientFragmentShader, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall19 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall19>(taken[19]);
+      cuteCall(this, &vertexShader, &fragmentShader, &gradientVertexShader, &gradientFragmentShader, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::initStaticSelectedItemShaders(vertexShader, fragmentShader, gradientVertexShader, gradientFragmentShader);
   }
@@ -2750,11 +2794,11 @@ public:
   void initBackgroundShaders(
       const QString &vertexShader,
       const QString &fragmentShader) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall18 call = reinterpret_cast<CuteAbstract3DRendererCall18>(taken[18]);
-      call(this, &vertexShader, &fragmentShader, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall20 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall20>(taken[20]);
+      cuteCall(this, &vertexShader, &fragmentShader, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -2763,11 +2807,11 @@ public:
   void initCustomItemShaders(
       const QString &vertexShader,
       const QString &fragmentShader) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall19 call = reinterpret_cast<CuteAbstract3DRendererCall19>(taken[19]);
-      call(this, &vertexShader, &fragmentShader, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall21 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall21>(taken[21]);
+      cuteCall(this, &vertexShader, &fragmentShader, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::initCustomItemShaders(vertexShader, fragmentShader);
   }
@@ -2783,11 +2827,11 @@ public:
       const QString &sliceShader,
       const QString &sliceFrameVertexShader,
       const QString &sliceFrameShader) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall20 call = reinterpret_cast<CuteAbstract3DRendererCall20>(taken[20]);
-      call(this, &vertexShader, &fragmentShader, &fragmentLowDefShader, &sliceShader, &sliceFrameVertexShader, &sliceFrameShader, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall22 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall22>(taken[22]);
+      cuteCall(this, &vertexShader, &fragmentShader, &fragmentLowDefShader, &sliceShader, &sliceFrameVertexShader, &sliceFrameShader, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::initVolumeTextureShaders(vertexShader, fragmentShader, fragmentLowDefShader, sliceShader, sliceFrameVertexShader, sliceFrameShader);
   }
@@ -2797,11 +2841,11 @@ public:
   void initLabelShaders(
       const QString &vertexShader,
       const QString &fragmentShader) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall21 call = reinterpret_cast<CuteAbstract3DRendererCall21>(taken[21]);
-      call(this, &vertexShader, &fragmentShader, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall23 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall23>(taken[23]);
+      cuteCall(this, &vertexShader, &fragmentShader, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::initLabelShaders(vertexShader, fragmentShader);
   }
@@ -2811,22 +2855,22 @@ public:
   void initCursorPositionShaders(
       const QString &vertexShader,
       const QString &fragmentShader) override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall22 call = reinterpret_cast<CuteAbstract3DRendererCall22>(taken[22]);
-      call(this, &vertexShader, &fragmentShader, &handled);
-      if (handled) return;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall24 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall24>(taken[24]);
+      cuteCall(this, &vertexShader, &fragmentShader, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::initCursorPositionShaders(vertexShader, fragmentShader);
   }
 
   //  void Abstract3DRenderer::initCursorPositionBuffer()
   void initCursorPositionBuffer() override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall23 call = reinterpret_cast<CuteAbstract3DRendererCall23>(taken[23]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall25 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall25>(taken[25]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::initCursorPositionBuffer();
   }
@@ -2837,11 +2881,11 @@ public:
   void updateAxisType(
       QAbstract3DAxis::AxisOrientation orientation,
       QAbstract3DAxis::AxisType type) override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall24 call = reinterpret_cast<CuteAbstract3DRendererCall24>(taken[24]);
-      call(this, static_cast<int>(orientation), static_cast<int>(type), &handled);
-      if (handled) return;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall26 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall26>(taken[26]);
+      cuteCall(this, static_cast<int>(orientation), static_cast<int>(type), &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateAxisType(orientation, type);
   }
@@ -2852,13 +2896,28 @@ public:
   void updateAxisTitle(
       QAbstract3DAxis::AxisOrientation orientation,
       const QString &title) override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall25 call = reinterpret_cast<CuteAbstract3DRendererCall25>(taken[25]);
-      call(this, static_cast<int>(orientation), &title, &handled);
-      if (handled) return;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall27 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall27>(taken[27]);
+      cuteCall(this, static_cast<int>(orientation), &title, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateAxisTitle(orientation, title);
+  }
+
+  //  void
+  //      Abstract3DRenderer::updateAxisLabels(QAbstract3DAxis::AxisOrienta
+  //      tion orientation, const QStringList &labels)
+  void updateAxisLabels(
+      QAbstract3DAxis::AxisOrientation orientation,
+      const QStringList &labels) override {
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall28 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall28>(taken[28]);
+      cuteCall(this, static_cast<int>(orientation), &labels, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    Abstract3DRenderer::updateAxisLabels(orientation, labels);
   }
 
   //  void
@@ -2868,11 +2927,11 @@ public:
       QAbstract3DAxis::AxisOrientation orientation,
       float min,
       float max) override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall26 call = reinterpret_cast<CuteAbstract3DRendererCall26>(taken[26]);
-      call(this, static_cast<int>(orientation), min, max, &handled);
-      if (handled) return;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall29 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall29>(taken[29]);
+      cuteCall(this, static_cast<int>(orientation), min, max, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateAxisRange(orientation, min, max);
   }
@@ -2882,11 +2941,11 @@ public:
   void updateAxisSegmentCount(
       QAbstract3DAxis::AxisOrientation orientation,
       int count) override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall27 call = reinterpret_cast<CuteAbstract3DRendererCall27>(taken[27]);
-      call(this, static_cast<int>(orientation), count, &handled);
-      if (handled) return;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall30 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall30>(taken[30]);
+      cuteCall(this, static_cast<int>(orientation), count, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateAxisSegmentCount(orientation, count);
   }
@@ -2896,11 +2955,11 @@ public:
   void updateAxisSubSegmentCount(
       QAbstract3DAxis::AxisOrientation orientation,
       int count) override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall28 call = reinterpret_cast<CuteAbstract3DRendererCall28>(taken[28]);
-      call(this, static_cast<int>(orientation), count, &handled);
-      if (handled) return;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall31 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall31>(taken[31]);
+      cuteCall(this, static_cast<int>(orientation), count, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateAxisSubSegmentCount(orientation, count);
   }
@@ -2910,11 +2969,11 @@ public:
   void updateAxisLabelFormat(
       QAbstract3DAxis::AxisOrientation orientation,
       const QString &format) override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall29 call = reinterpret_cast<CuteAbstract3DRendererCall29>(taken[29]);
-      call(this, static_cast<int>(orientation), &format, &handled);
-      if (handled) return;
+    if (taken[32]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall32 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall32>(taken[32]);
+      cuteCall(this, static_cast<int>(orientation), &format, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateAxisLabelFormat(orientation, format);
   }
@@ -2924,11 +2983,11 @@ public:
   void updateAxisReversed(
       QAbstract3DAxis::AxisOrientation orientation,
       bool enable) override {
-    if (taken[30]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall30 call = reinterpret_cast<CuteAbstract3DRendererCall30>(taken[30]);
-      call(this, static_cast<int>(orientation), enable, &handled);
-      if (handled) return;
+    if (taken[33]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall33 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall33>(taken[33]);
+      cuteCall(this, static_cast<int>(orientation), enable, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateAxisReversed(orientation, enable);
   }
@@ -2938,11 +2997,11 @@ public:
   void updateAxisFormatter(
       QAbstract3DAxis::AxisOrientation orientation,
       QValue3DAxisFormatter *formatter) override {
-    if (taken[31]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall31 call = reinterpret_cast<CuteAbstract3DRendererCall31>(taken[31]);
-      call(this, static_cast<int>(orientation), formatter, &handled);
-      if (handled) return;
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall34 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall34>(taken[34]);
+      cuteCall(this, static_cast<int>(orientation), formatter, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateAxisFormatter(orientation, formatter);
   }
@@ -2952,11 +3011,11 @@ public:
   void updateAxisLabelAutoRotation(
       QAbstract3DAxis::AxisOrientation orientation,
       float angle) override {
-    if (taken[32]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall32 call = reinterpret_cast<CuteAbstract3DRendererCall32>(taken[32]);
-      call(this, static_cast<int>(orientation), angle, &handled);
-      if (handled) return;
+    if (taken[35]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall35 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall35>(taken[35]);
+      cuteCall(this, static_cast<int>(orientation), angle, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateAxisLabelAutoRotation(orientation, angle);
   }
@@ -2966,11 +3025,11 @@ public:
   void updateAxisTitleVisibility(
       QAbstract3DAxis::AxisOrientation orientation,
       bool visible) override {
-    if (taken[33]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall33 call = reinterpret_cast<CuteAbstract3DRendererCall33>(taken[33]);
-      call(this, static_cast<int>(orientation), visible, &handled);
-      if (handled) return;
+    if (taken[36]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall36 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall36>(taken[36]);
+      cuteCall(this, static_cast<int>(orientation), visible, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateAxisTitleVisibility(orientation, visible);
   }
@@ -2980,13 +3039,26 @@ public:
   void updateAxisTitleFixed(
       QAbstract3DAxis::AxisOrientation orientation,
       bool fixed) override {
-    if (taken[34]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall34 call = reinterpret_cast<CuteAbstract3DRendererCall34>(taken[34]);
-      call(this, static_cast<int>(orientation), fixed, &handled);
-      if (handled) return;
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall37 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall37>(taken[37]);
+      cuteCall(this, static_cast<int>(orientation), fixed, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateAxisTitleFixed(orientation, fixed);
+  }
+
+  //  void Abstract3DRenderer::modifiedSeriesList(const
+  //      QList<QAbstract3DSeries *> &seriesList)
+  void modifiedSeriesList(
+      const QList<QAbstract3DSeries *> &seriesList) override {
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall38 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall38>(taken[38]);
+      cuteCall(this, &seriesList, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    Abstract3DRenderer::modifiedSeriesList(seriesList);
   }
 
   //  void Abstract3DRenderer::fixMeshFileName(QString &fileName,
@@ -2994,11 +3066,11 @@ public:
   void fixMeshFileName(
       QString &fileName,
       QAbstract3DSeries::Mesh mesh) override {
-    if (taken[35]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall35 call = reinterpret_cast<CuteAbstract3DRendererCall35>(taken[35]);
-      call(this, &fileName, static_cast<int>(mesh), &handled);
-      if (handled) return;
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall39 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall39>(taken[39]);
+      cuteCall(this, &fileName, static_cast<int>(mesh), &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::fixMeshFileName(fileName, mesh);
   }
@@ -3006,11 +3078,11 @@ public:
   //  CustomRenderItem *Abstract3DRenderer::addCustomItem(QCustom3DItem
   //      *item)
   CustomRenderItem *addCustomItem(QCustom3DItem *item) override {
-    if (taken[36]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall36 call = reinterpret_cast<CuteAbstract3DRendererCall36>(taken[36]);
-      void * given = call(this, item, &handled);
-      if (handled) return static_cast<CustomRenderItem *>(given);
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall40 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall40>(taken[40]);
+      void * cuteGiven = cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return static_cast<CustomRenderItem *>(cuteGiven);
     }
     return Abstract3DRenderer::addCustomItem(item);
   }
@@ -3018,66 +3090,66 @@ public:
   //  void Abstract3DRenderer::updateCustomItem(CustomRenderItem
   //      *renderItem)
   void updateCustomItem(CustomRenderItem *renderItem) override {
-    if (taken[37]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall37 call = reinterpret_cast<CuteAbstract3DRendererCall37>(taken[37]);
-      call(this, renderItem, &handled);
-      if (handled) return;
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall41 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall41>(taken[41]);
+      cuteCall(this, renderItem, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateCustomItem(renderItem);
   }
 
   //  void Abstract3DRenderer::updateAspectRatio(float ratio)
   void updateAspectRatio(float ratio) override {
-    if (taken[38]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall38 call = reinterpret_cast<CuteAbstract3DRendererCall38>(taken[38]);
-      call(this, ratio, &handled);
-      if (handled) return;
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall42 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall42>(taken[42]);
+      cuteCall(this, ratio, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateAspectRatio(ratio);
   }
 
   //  void Abstract3DRenderer::updateHorizontalAspectRatio(float ratio)
   void updateHorizontalAspectRatio(float ratio) override {
-    if (taken[39]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall39 call = reinterpret_cast<CuteAbstract3DRendererCall39>(taken[39]);
-      call(this, ratio, &handled);
-      if (handled) return;
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall43 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall43>(taken[43]);
+      cuteCall(this, ratio, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateHorizontalAspectRatio(ratio);
   }
 
   //  void Abstract3DRenderer::updatePolar(bool enable)
   void updatePolar(bool enable) override {
-    if (taken[40]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall40 call = reinterpret_cast<CuteAbstract3DRendererCall40>(taken[40]);
-      call(this, enable, &handled);
-      if (handled) return;
+    if (taken[44]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall44 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall44>(taken[44]);
+      cuteCall(this, enable, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updatePolar(enable);
   }
 
   //  void Abstract3DRenderer::updateRadialLabelOffset(float offset)
   void updateRadialLabelOffset(float offset) override {
-    if (taken[41]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall41 call = reinterpret_cast<CuteAbstract3DRendererCall41>(taken[41]);
-      call(this, offset, &handled);
-      if (handled) return;
+    if (taken[45]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall45 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall45>(taken[45]);
+      cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateRadialLabelOffset(offset);
   }
 
   //  void Abstract3DRenderer::updateMargin(float margin)
   void updateMargin(float margin) override {
-    if (taken[42]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall42 call = reinterpret_cast<CuteAbstract3DRendererCall42>(taken[42]);
-      call(this, margin, &handled);
-      if (handled) return;
+    if (taken[46]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall46 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall46>(taken[46]);
+      cuteCall(this, margin, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::updateMargin(margin);
   }
@@ -3087,77 +3159,77 @@ public:
   QVector3D convertPositionToTranslation(
       const QVector3D &position,
       bool isAbsolute) override {
-    if (taken[43]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall43 call = reinterpret_cast<CuteAbstract3DRendererCall43>(taken[43]);
-      const QVector3D * given = call(this, &position, isAbsolute, &handled);
-      if (handled && given) return *given;
+    if (taken[47]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall47 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall47>(taken[47]);
+      const QVector3D * cuteGiven = cuteCall(this, &position, isAbsolute, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QVector3D();
   }
 
   //  void Abstract3DRenderer::contextCleanup()
   void contextCleanup() override {
-    if (taken[44]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall44 call = reinterpret_cast<CuteAbstract3DRendererCall44>(taken[44]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[48]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall48 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall48>(taken[48]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::contextCleanup();
   }
 
   //  void Abstract3DRenderer::initializeOpenGL()
   void initializeOpenGL() override {
-    if (taken[45]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall45 call = reinterpret_cast<CuteAbstract3DRendererCall45>(taken[45]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[49]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall49 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall49>(taken[49]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::initializeOpenGL();
   }
 
   //  void Abstract3DRenderer::handleShadowQualityChange()
   void handleShadowQualityChange() override {
-    if (taken[46]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall46 call = reinterpret_cast<CuteAbstract3DRendererCall46>(taken[46]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[50]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall50 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall50>(taken[50]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::handleShadowQualityChange();
   }
 
   //  void Abstract3DRenderer::handleResize()
   void handleResize() override {
-    if (taken[47]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall47 call = reinterpret_cast<CuteAbstract3DRendererCall47>(taken[47]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[51]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall51 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall51>(taken[51]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::handleResize();
   }
 
   //  void Abstract3DRenderer::lowerShadowQuality()
   void lowerShadowQuality() override {
-    if (taken[48]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall48 call = reinterpret_cast<CuteAbstract3DRendererCall48>(taken[48]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[52]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall52 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall52>(taken[52]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     Abstract3DRenderer::lowerShadowQuality();
   }
 
   //  void Abstract3DRenderer::fixCameraTarget(QVector3D &target)
   void fixCameraTarget(QVector3D &target) override {
-    if (taken[49]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall49 call = reinterpret_cast<CuteAbstract3DRendererCall49>(taken[49]);
-      call(this, &target, &handled);
-      if (handled) return;
+    if (taken[53]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall53 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall53>(taken[53]);
+      cuteCall(this, &target, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
@@ -3166,22 +3238,22 @@ public:
   void getVisibleItemBounds(
       QVector3D &minBounds,
       QVector3D &maxBounds) override {
-    if (taken[50]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall50 call = reinterpret_cast<CuteAbstract3DRendererCall50>(taken[50]);
-      call(this, &minBounds, &maxBounds, &handled);
-      if (handled) return;
+    if (taken[54]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall54 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall54>(taken[54]);
+      cuteCall(this, &minBounds, &maxBounds, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[51]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall51 call = reinterpret_cast<CuteAbstract3DRendererCall51>(taken[51]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[55]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall55 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall55>(taken[55]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -3190,11 +3262,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[52]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall52 call = reinterpret_cast<CuteAbstract3DRendererCall52>(taken[52]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[56]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall56 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall56>(taken[56]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -3203,11 +3275,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[53]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall53 call = reinterpret_cast<CuteAbstract3DRendererCall53>(taken[53]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[57]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall57 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall57>(taken[57]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -3216,11 +3288,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[54]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall54 call = reinterpret_cast<CuteAbstract3DRendererCall54>(taken[54]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[58]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall58 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall58>(taken[58]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -3229,11 +3301,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[55]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall55 call = reinterpret_cast<CuteAbstract3DRendererCall55>(taken[55]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[59]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall59 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall59>(taken[59]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -3242,11 +3314,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[56]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall56 call = reinterpret_cast<CuteAbstract3DRendererCall56>(taken[56]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[60]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall60 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall60>(taken[60]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -3255,15 +3327,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[57]) {
-      int handled = 0;
-      CuteAbstract3DRendererCall57 call = reinterpret_cast<CuteAbstract3DRendererCall57>(taken[57]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[61]) {
+      int cuteHandled = 0;
+      CuteAbstract3DRendererCall61 cuteCall = reinterpret_cast<CuteAbstract3DRendererCall61>(taken[61]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : Abstract3DRenderer::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return Abstract3DRenderer::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *Abstract3DRenderer::metaObject() const
@@ -4017,6 +4132,13 @@ bool ritual_take_Abstract3DRenderer(
     const char *key,
     void *call) {
   return static_cast<CuteAbstract3DRenderer *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for Abstract3DRenderer, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_Abstract3DRenderer() {
+  return &Abstract3DRenderer::staticMetaObject;
 }
 
 //  void Abstract3DRenderer::updateCustomItems()
@@ -5513,4 +5635,35 @@ void ritual_own_ZN18Abstract3DRenderer15fixMeshFileNameER7QStringN17QAbstract3DS
     QString *fileName,
     QAbstract3DSeries::Mesh mesh) {
   self->Abstract3DRenderer::fixMeshFileName(*fileName, mesh);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void Abstract3DRenderer::updateSeries(const QList<QAbstract3DSeries *>
+//      &seriesList)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN18Abstract3DRenderer12updateSeriesERK5QListIP17QAbstract3DSeriesE(
+    Abstract3DRenderer *self,
+    const QList<QAbstract3DSeries *> *seriesList) {
+  self->Abstract3DRenderer::updateSeries(*seriesList);
+}
+
+//  void Abstract3DRenderer::updateCustomData(const QList<QCustom3DItem *>
+//      &customItems)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN18Abstract3DRenderer16updateCustomDataERK5QListIP13QCustom3DItemE(
+    Abstract3DRenderer *self,
+    const QList<QCustom3DItem *> *customItems) {
+  self->Abstract3DRenderer::updateCustomData(*customItems);
+}
+
+//  void Abstract3DRenderer::modifiedSeriesList(const QList<QAbstract3DSeries
+//      *> &seriesList)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN18Abstract3DRenderer18modifiedSeriesListERK5QListIP17QAbstract3DSeriesE(
+    Abstract3DRenderer *self,
+    const QList<QAbstract3DSeries *> *seriesList) {
+  self->Abstract3DRenderer::modifiedSeriesList(*seriesList);
 }

@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QObject, QSet
 from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -69,11 +69,12 @@ class QQuick3DSceneManager(QObject):
   'getOrSetWindowAttachment', 'needsUpdate', 'windowChanged',
   'updateResources', 'updateNodes', 'updateExtensions'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QQuick3DSceneManager that Python can read are attributes, 8 in all:
-  'dirtyBoundingBoxList', 'resourceCleanupQueue', 'autoRegisteredExtensions',
-  'userRenderPasses', 'm_window', 'inputHandlingEnabled',
-  'sharedResourceRemoved', 'autoRegisteredExtensionsDirty'; see the section
-  'NAMESPACE'.
+  QQuick3DSceneManager that Python can read are attributes, 12 in all:
+  'dirtySecondPassResources', 'dirtyBoundingBoxList', 'cleanupNodeList',
+  'resourceCleanupQueue', 'parentlessItems', 'resourceLoaders',
+  'autoRegisteredExtensions', 'userRenderPasses', 'm_window',
+  'inputHandlingEnabled', 'sharedResourceRemoved',
+  'autoRegisteredExtensionsDirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -558,8 +559,8 @@ class QQuick3DSceneManager(QObject):
   #  makes each a 'Signal'.
   __qt_signals__ = ('needsUpdate', 'windowChanged')
 
-  #  A C++ QQuick3DSceneManager Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuick3DSceneManager Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuick3DSceneManager'
 
@@ -573,8 +574,12 @@ class QQuick3DSceneManager(QObject):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  dirtySecondPassResources = Field()
   dirtyBoundingBoxList = Field()
+  cleanupNodeList = Field()
   resourceCleanupQueue = Field()
+  parentlessItems = Field()
+  resourceLoaders = Field()
   autoRegisteredExtensions = Field()
   userRenderPasses = Field()
   m_window = Field()
@@ -587,6 +592,22 @@ class QQuick3DSceneManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dirtySecondPassResources.GET
+  def _getDirtySecondPassResources(self) -> QSet[QQuick3DObject]:
+    """
+    Reads Qt's data member 'QSet<QQuick3DObject *>
+    QQuick3DSceneManager::dirtySecondPassResources' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DSceneManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQuick3DObject *>
+    #      QQuick3DSceneManager::dirtySecondPassResources
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager24dirtySecondPassResources',
+    )
+    from . import QQuick3DObject
+    return QSet[QQuick3DObject]._cuteInside(address, self)
 
   @dirtyBoundingBoxList.GET
   def _getDirtyBoundingBoxList(self) -> QList[QQuick3DObject]:
@@ -604,6 +625,21 @@ class QQuick3DSceneManager(QObject):
     from . import QQuick3DObject
     return QList[QQuick3DObject]._cuteInside(address, self)
 
+  @cleanupNodeList.GET
+  def _getCleanupNodeList(self) -> QSet[QSSGRenderGraphObject]:
+    """
+    Reads Qt's data member 'QSet<QSSGRenderGraphObject *>
+    QQuick3DSceneManager::cleanupNodeList' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DSceneManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QSSGRenderGraphObject *>
+    #      QQuick3DSceneManager::cleanupNodeList
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager15cleanupNodeList',
+    )
+    return QSet[QSSGRenderGraphObject]._cuteInside(address, self)
+
   @resourceCleanupQueue.GET
   def _getResourceCleanupQueue(self) -> QList[QSSGRenderGraphObject]:
     """
@@ -618,6 +654,37 @@ class QQuick3DSceneManager(QObject):
         'ritual_get_20QQuick3DSceneManager20resourceCleanupQueue',
     )
     return QList[QSSGRenderGraphObject]._cuteInside(address, self)
+
+  @parentlessItems.GET
+  def _getParentlessItems(self) -> QSet[QQuick3DObject]:
+    """
+    Reads Qt's data member 'QSet<QQuick3DObject *>
+    QQuick3DSceneManager::parentlessItems' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DSceneManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQuick3DObject *>
+    #      QQuick3DSceneManager::parentlessItems
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager15parentlessItems',
+    )
+    from . import QQuick3DObject
+    return QSet[QQuick3DObject]._cuteInside(address, self)
+
+  @resourceLoaders.GET
+  def _getResourceLoaders(self) -> QSet[QSSGRenderGraphObject]:
+    """
+    Reads Qt's data member 'QSet<QSSGRenderGraphObject *>
+    QQuick3DSceneManager::resourceLoaders' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DSceneManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QSSGRenderGraphObject *>
+    #      QQuick3DSceneManager::resourceLoaders
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager15resourceLoaders',
+    )
+    return QSet[QSSGRenderGraphObject]._cuteInside(address, self)
 
   @autoRegisteredExtensions.GET
   def _getAutoRegisteredExtensions(self) -> QList[QSSGRenderExtension]:
@@ -758,6 +825,29 @@ class QQuick3DSceneManager(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @dirtySecondPassResources.SET
+  def _setDirtySecondPassResources(
+      self,
+      value: QSet[QQuick3DObject],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuick3DObject *>
+    QQuick3DSceneManager::dirtySecondPassResources'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DObject
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuick3DObject](value)
+    if not isinstance(value, QSet[QQuick3DObject]):
+      raise TypeException(
+          'dirtySecondPassResources', value, QSet[QQuick3DObject])
+    #  writes the data member QSet<QQuick3DObject *>
+    #      QQuick3DSceneManager::dirtySecondPassResources
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSceneManager24dirtySecondPassResources',
+        self._valueOf(value),
+    )
+
   @dirtyBoundingBoxList.SET
   def _setDirtyBoundingBoxList(self, value: QList[QQuick3DObject]) -> None:
     """
@@ -775,6 +865,25 @@ class QQuick3DSceneManager(QObject):
     #      QQuick3DSceneManager::dirtyBoundingBoxList
     self.uglySide.call(
         'ritual_set_20QQuick3DSceneManager20dirtyBoundingBoxList',
+        self._valueOf(value),
+    )
+
+  @cleanupNodeList.SET
+  def _setCleanupNodeList(self, value: QSet[QSSGRenderGraphObject]) -> None:
+    """
+    Writes Qt's data member 'QSet<QSSGRenderGraphObject *>
+    QQuick3DSceneManager::cleanupNodeList'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QSSGRenderGraphObject](value)
+    if not isinstance(value, QSet[QSSGRenderGraphObject]):
+      raise TypeException(
+          'cleanupNodeList', value, QSet[QSSGRenderGraphObject])
+    #  writes the data member QSet<QSSGRenderGraphObject *>
+    #      QQuick3DSceneManager::cleanupNodeList
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSceneManager15cleanupNodeList',
         self._valueOf(value),
     )
 
@@ -797,6 +906,44 @@ class QQuick3DSceneManager(QObject):
     #      QQuick3DSceneManager::resourceCleanupQueue
     self.uglySide.call(
         'ritual_set_20QQuick3DSceneManager20resourceCleanupQueue',
+        self._valueOf(value),
+    )
+
+  @parentlessItems.SET
+  def _setParentlessItems(self, value: QSet[QQuick3DObject]) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuick3DObject *>
+    QQuick3DSceneManager::parentlessItems'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DObject
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuick3DObject](value)
+    if not isinstance(value, QSet[QQuick3DObject]):
+      raise TypeException('parentlessItems', value, QSet[QQuick3DObject])
+    #  writes the data member QSet<QQuick3DObject *>
+    #      QQuick3DSceneManager::parentlessItems
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSceneManager15parentlessItems',
+        self._valueOf(value),
+    )
+
+  @resourceLoaders.SET
+  def _setResourceLoaders(self, value: QSet[QSSGRenderGraphObject]) -> None:
+    """
+    Writes Qt's data member 'QSet<QSSGRenderGraphObject *>
+    QQuick3DSceneManager::resourceLoaders'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QSSGRenderGraphObject](value)
+    if not isinstance(value, QSet[QSSGRenderGraphObject]):
+      raise TypeException(
+          'resourceLoaders', value, QSet[QSSGRenderGraphObject])
+    #  writes the data member QSet<QSSGRenderGraphObject *>
+    #      QQuick3DSceneManager::resourceLoaders
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSceneManager15resourceLoaders',
         self._valueOf(value),
     )
 

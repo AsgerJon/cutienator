@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qqsbcollection_p.h, Qt
 //  6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qtquick3dutilsglobal_p.h>
 #include <QtQuick3DUtils/QtQuick3DUtils>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -95,4 +97,46 @@ void ritual_set_14QQsbCollection5Entry7hashKey(
     QQsbCollection::Entry *self,
     size_t value) {
   self->hashKey = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QQsbCollection::Entry>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QQsbCollection::Entry> *ritual_qset_make_QQsbCollection__Entry() {
+  return new QSet<QQsbCollection::Entry>();
+}
+
+//  void QSet<QQsbCollection::Entry>::insert(const QQsbCollection::Entry
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QQsbCollection__Entry(
+    QSet<QQsbCollection::Entry> *self,
+    const QQsbCollection::Entry *element) {
+  self->insert(*element);
+}
+
+//  qsizetype QSet<QQsbCollection::Entry>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QQsbCollection__Entry(
+    const QSet<QQsbCollection::Entry> *self) {
+  return self->size();
+}
+
+//  const QQsbCollection::Entry
+//      &QSet<QQsbCollection::Entry>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QQsbCollection::Entry *ritual_qset_at_QQsbCollection__Entry(
+    const QSet<QQsbCollection::Entry> *self,
+    long long index) {
+  return new QQsbCollection::Entry(*std::next(self->cbegin(), index));
+}
+
+//  QSet<QQsbCollection::Entry>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QQsbCollection__Entry(
+    QSet<QQsbCollection::Entry> *self) {
+  delete self;
 }

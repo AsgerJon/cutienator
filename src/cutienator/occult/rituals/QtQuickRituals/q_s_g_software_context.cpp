@@ -1120,6 +1120,121 @@ inline const QPixmap &QSGSoftwareInternalImageNode::pixmap() const
     static const QPixmap nullPixmap;
     return nullPixmap;
 }
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwareinternalrectanglenode.cpp, line 92, as _ZN32QSGSoftwareInternalRectangleNode16setGradientStopsERK5QListISt4pairId6QColorEE
+inline void QSGSoftwareInternalRectangleNode::setGradientStops(const QGradientStops &stops)
+{
+    //normalize stops
+    bool needsNormalization = false;
+    for (const QGradientStop &stop : std::as_const(stops)) {
+        if (stop.first < 0.0 || stop.first > 1.0) {
+            needsNormalization = true;
+            break;
+        }
+    }
+
+    if (needsNormalization) {
+        QGradientStops normalizedStops;
+        if (stops.size() == 1) {
+            //If there is only one stop, then the position does not matter
+            //It is just treated as a color
+            QGradientStop stop = stops.at(0);
+            stop.first = 0.0;
+            normalizedStops.append(stop);
+        } else {
+            //Clip stops to only the first below 0.0 and above 1.0
+            int below = -1;
+            int above = -1;
+            QList<int> between;
+            for (int i = 0; i < stops.size(); ++i) {
+                if (stops.at(i).first < 0.0) {
+                    below = i;
+                } else if (stops.at(i).first > 1.0) {
+                    above = i;
+                    break;
+                } else {
+                    between.append(i);
+                }
+            }
+
+            //Interpoloate new color values for above and below
+            if (below != -1 ) {
+                //If there are more than one stops left, interpolate
+                if (below + 1 < stops.size()) {
+                    normalizedStops.append(interpolateStop(stops.at(below), stops.at(below + 1), 0.0));
+                } else {
+                    QGradientStop singleStop;
+                    singleStop.first = 0.0;
+                    singleStop.second = stops.at(below).second;
+                    normalizedStops.append(singleStop);
+                }
+            }
+
+            for (int i = 0; i < between.size(); ++i)
+                normalizedStops.append(stops.at(between.at(i)));
+
+            if (above != -1) {
+                //If there stops before above, interpolate
+                if (above >= 1) {
+                    normalizedStops.append(interpolateStop(stops.at(above), stops.at(above - 1), 1.0));
+                } else {
+                    QGradientStop singleStop;
+                    singleStop.first = 1.0;
+                    singleStop.second = stops.at(above).second;
+                    normalizedStops.append(singleStop);
+                }
+            }
+        }
+
+        m_stops = normalizedStops;
+
+    } else {
+        m_stops = stops;
+    }
+    m_cornerPixmapIsDirty = true;
+    markDirty(DirtyMaterial);
+}
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwareinternalrectanglenode.cpp, line 579, as _ZN32QSGSoftwareInternalRectangleNode20generateCornerPixmapEv
+inline void QSGSoftwareInternalRectangleNode::generateCornerPixmap()
+{
+    //Generate new corner Pixmap
+    int radius = qFloor(qMin(qMin(m_rect.width(), m_rect.height()) * 0.5, m_radius));
+    const auto width = qRound(radius * 2 * m_devicePixelRatio);
+
+    if (m_cornerPixmap.width() != width)
+        m_cornerPixmap = QPixmap(width, width);
+
+    m_cornerPixmap.setDevicePixelRatio(m_devicePixelRatio);
+    m_cornerPixmap.fill(Qt::transparent);
+
+    if (radius > 0) {
+        QPainter cornerPainter(&m_cornerPixmap);
+        cornerPainter.setRenderHint(QPainter::Antialiasing);
+        cornerPainter.setCompositionMode(QPainter::CompositionMode_Source);
+
+        //Paint outer cicle
+        if (m_penWidth > 0) {
+            cornerPainter.setPen(Qt::NoPen);
+            cornerPainter.setBrush(m_penColor);
+            cornerPainter.drawRoundedRect(QRectF(0, 0, radius * 2, radius *2), radius, radius);
+        }
+
+        //Paint inner circle
+        if (radius > m_penWidth) {
+            cornerPainter.setPen(Qt::NoPen);
+            if (m_stops.isEmpty())
+                cornerPainter.setBrush(m_brush);
+            else
+                cornerPainter.setBrush(Qt::transparent);
+
+            QMarginsF adjustmentMargins(m_penWidth, m_penWidth, m_penWidth, m_penWidth);
+            QRectF cornerCircleRect = QRectF(0, 0, radius * 2, radius * 2).marginsRemoved(adjustmentMargins);
+            cornerPainter.drawRoundedRect(cornerCircleRect, radius, radius);
+        }
+        cornerPainter.end();
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  A QSGSoftwareContext that Python can take functions over in. Every QSGSoftwareContext
@@ -1771,6 +1886,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QSGSoftwareContext::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QSGSoftwareContext::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QSGSoftwareContext::metaObject() const
@@ -1962,6 +2120,13 @@ bool ritual_take_QSGSoftwareContext(
     const char *key,
     void *call) {
   return static_cast<CuteQSGSoftwareContext *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QSGSoftwareContext, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QSGSoftwareContext() {
+  return &QSGSoftwareContext::staticMetaObject;
 }
 
 //  QSGRenderContext *QSGSoftwareContext::createRenderContext()

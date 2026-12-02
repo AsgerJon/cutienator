@@ -46,6 +46,7 @@
     ],
     "ritual_ZN16QScrollerPrivate15targetDestroyedEv": ["nothing", "address"],
     "ritual_take_QScrollerPrivate": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QScrollerPrivate": ["address"],
     "ritual_get_16QScrollerPrivate6target": ["address", "address"],
     "ritual_set_16QScrollerPrivate6target": ["nothing", "address", "address"],
     "ritual_get_16QScrollerPrivate10properties": ["address", "address"],

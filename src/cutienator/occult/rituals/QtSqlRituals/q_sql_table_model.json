@@ -126,6 +126,7 @@
       "address", "address", "int"
     ],
     "ritual_take_QSqlTableModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSqlTableModel": ["address"],
     "ritual_own_ZN14QSqlTableModel8setTableERK7QString": [
       "nothing", "address", "text"
     ],

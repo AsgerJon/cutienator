@@ -54,6 +54,7 @@
     "ritual_take_QPlatformAudioSink": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlatformAudioSink": ["address"],
     "ritual_own_ZN18QPlatformAudioSink14hasCallbackAPIEv": [
       "bool", "address"
     ],

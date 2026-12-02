@@ -111,6 +111,7 @@
     "ritual_ZN6QStyle7setNameERK7QString": ["nothing", "address", "text"],
     "ritual_ZN6QStyle8setProxyEPS_": ["nothing", "address", "address"],
     "ritual_take_QStyle": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QStyle": ["address"],
     "ritual_own_ZN6QStyle6polishEP7QWidget": [
       "nothing", "address", "address"
     ],

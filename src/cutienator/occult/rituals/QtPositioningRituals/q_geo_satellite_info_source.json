@@ -78,6 +78,7 @@
     "ritual_take_QGeoSatelliteInfoSource": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGeoSatelliteInfoSource": ["address"],
     "ritual_own_ZN23QGeoSatelliteInfoSource17setUpdateIntervalEi": [
       "nothing", "address", "int"
     ],

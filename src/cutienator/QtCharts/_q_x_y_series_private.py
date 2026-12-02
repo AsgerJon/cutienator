@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt, QList, QSet
 from . import QAbstractAxis, QAbstractSeriesPrivate, QChart
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -64,13 +64,13 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
   'isMarkerSizeDefault', 'setMarkerSize', 'colorByData', 'seriesUpdated',
   'q_func'. None can be made from Python: one comes out of a function of
   another class that gives one back. The data members of Qt's
-  QXYSeriesPrivate that Python can read are attributes, 17 in all:
-  'm_points', 'm_pen', 'm_selectedColor', 'm_brush', 'm_pointsVisible',
-  'm_pointLabelsFormat', 'm_pointLabelsVisible', 'm_pointLabelsFont',
-  'm_pointLabelsColor', 'm_pointLabelsClipping', 'm_lightMarker',
-  'm_selectedLightMarker', 'm_bestFitLinePen', 'm_bestFitLineVisible',
-  'm_markerSize', 'm_markerSizeDefault', 'm_colorByData'; see the section
-  'NAMESPACE'.
+  QXYSeriesPrivate that Python can read are attributes, 18 in all:
+  'm_points', 'm_selectedPoints', 'm_pen', 'm_selectedColor', 'm_brush',
+  'm_pointsVisible', 'm_pointLabelsFormat', 'm_pointLabelsVisible',
+  'm_pointLabelsFont', 'm_pointLabelsColor', 'm_pointLabelsClipping',
+  'm_lightMarker', 'm_selectedLightMarker', 'm_bestFitLinePen',
+  'm_bestFitLineVisible', 'm_markerSize', 'm_markerSizeDefault',
+  'm_colorByData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,8 +95,8 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
   ------------------
 
   3 of the 26 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -187,6 +187,7 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_points = Field()
+  m_selectedPoints = Field()
   m_pen = Field()
   m_selectedColor = Field()
   m_brush = Field()
@@ -222,6 +223,20 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
     address = self.uglySide.call('ritual_get_16QXYSeriesPrivate8m_points')
     from ..QtCore import QPointF
     return QList[QPointF]._cuteInside(address, self)
+
+  @m_selectedPoints.GET
+  def _getM_selectedPoints(self) -> QSet[int]:
+    """
+    Reads Qt's data member 'QSet<int> QXYSeriesPrivate::m_selectedPoints' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QXYSeriesPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSet<int> QXYSeriesPrivate::m_selectedPoints
+    address = self.uglySide.call(
+        'ritual_get_16QXYSeriesPrivate16m_selectedPoints',
+    )
+    return QSet[int]._cuteInside(address, self)
 
   @m_pen.GET
   def _getM_pen(self) -> QPen:
@@ -553,6 +568,22 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
         'ritual_set_16QXYSeriesPrivate8m_points', self._valueOf(value),
     )
 
+  @m_selectedPoints.SET
+  def _setM_selectedPoints(self, value: QSet[int]) -> None:
+    """
+    Writes Qt's data member 'QSet<int> QXYSeriesPrivate::m_selectedPoints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[int](value)
+    if not isinstance(value, QSet[int]):
+      raise TypeException('m_selectedPoints', value, QSet[int])
+    #  writes the data member QSet<int> QXYSeriesPrivate::m_selectedPoints
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate16m_selectedPoints',
+        self._valueOf(value),
+    )
+
   @m_pen.SET
   def _setM_pen(self, value: QPen) -> None:
     """
@@ -851,14 +882,14 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QXYSeriesPrivate::QXYSeriesPrivate(QXYSeries *q)': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    abstract, so C++ cannot make one, and the Cute++ class does not fill in
+    every function it leaves open.
     """
     raise NotImplementedError(
         "'QXYSeriesPrivate.__init__' has no cute function yet. Qt's "
         "'QXYSeriesPrivate::QXYSeriesPrivate(QXYSeries *q)': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+        "abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -975,10 +1006,11 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
     """
     #  QList<QLegendMarker *> QXYSeriesPrivate::createLegendMarkers(QLegend
     #      *legend)
-    address = self.uglySide.call(
-        'ritual_ZN16QXYSeriesPrivate19createLegendMarkersEP7QLegend',
-        self._addressOf(legend),
-    )
+    ritual = 'ritual_ZN16QXYSeriesPrivate19createLegendMarkersEP7QLegend'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN16QXYSeriesPrivate19createLegendMarkersEP7QLegend')
+    address = self.uglySide.call(ritual, self._addressOf(legend))
     from . import QLegendMarker
     return QList[QLegendMarker]._cuteOwning(address)
 

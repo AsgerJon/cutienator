@@ -38,6 +38,15 @@
     "ritual_get_23QRhiTextureRenderTarget7m_flags": ["int", "address"],
     "ritual_set_23QRhiTextureRenderTarget7m_flags": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_qset_make_QRhiTextureRenderTarget_ptr": ["address"],
+    "ritual_qset_add_QRhiTextureRenderTarget_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_qset_size_QRhiTextureRenderTarget_ptr": ["long long", "address"],
+    "ritual_qset_at_QRhiTextureRenderTarget_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_qset_drop_QRhiTextureRenderTarget_ptr": ["nothing", "address"]
   }
 }

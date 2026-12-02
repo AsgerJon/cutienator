@@ -29,6 +29,7 @@
     "ritual_take_QtVirtualKeyboard_EnterKeyAction": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtVirtualKeyboard_EnterKeyAction": ["address"],
     "ritual_ZN17QtVirtualKeyboard14EnterKeyActionC1Ev": ["address"]
   }
 }

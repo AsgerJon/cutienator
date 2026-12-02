@@ -20,6 +20,15 @@
     ],
     "ritual_set_14QQuickShortcut8Shortcut11keySequence": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_list_make_QQuickShortcut__Shortcut": ["address"],
+    "ritual_list_add_QQuickShortcut__Shortcut": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickShortcut__Shortcut": ["long long", "address"],
+    "ritual_list_at_QQuickShortcut__Shortcut": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickShortcut__Shortcut": ["nothing", "address"]
   }
 }

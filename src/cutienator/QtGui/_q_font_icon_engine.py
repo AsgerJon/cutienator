@@ -125,8 +125,8 @@ class QFontIconEngine(QIconEngine):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFontIconEngine'
 
-  #  A C++ QFontIconEngine Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QFontIconEngine Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QFontIconEngine'
 
@@ -483,11 +483,14 @@ class QFontIconEngine(QIconEngine):
     """
     #  QList<QSize> QFontIconEngine::availableSizes(QIcon::Mode a0,
     #      QIcon::State a1)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN15QFontIconEngine14availableSizesEN5QIcon4ModeENS0_5State'
-        'E',
-        Mode.value, State.value,
-    )
+        'E')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QFontIconEngine14availableSizesEN5QIcon4ModeENS0_'
+          '5StateE')
+    address = self.uglySide.call(ritual, Mode.value, State.value)
     from ..QtCore import QSize
     return QList[QSize]._cuteOwning(address)
 

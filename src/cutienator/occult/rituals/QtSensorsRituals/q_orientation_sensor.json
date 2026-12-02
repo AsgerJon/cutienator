@@ -18,6 +18,7 @@
     "ritual_ZN18QOrientationSensorC1EP7QObject": ["address", "address"],
     "ritual_ZN18QOrientationSensorD1Ev": ["nothing", "address"],
     "ritual_ZNK18QOrientationSensor7readingEv": ["address", "address"],
-    "ritual_take_QOrientationSensor": ["bool", "address", "chars", "address"]
+    "ritual_take_QOrientationSensor": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QOrientationSensor": ["address"]
   }
 }

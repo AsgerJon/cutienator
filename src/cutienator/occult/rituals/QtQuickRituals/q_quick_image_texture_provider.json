@@ -27,6 +27,7 @@
     "ritual_take_QQuickImageTextureProvider": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickImageTextureProvider": ["address"],
     "ritual_own_ZNK26QQuickImageTextureProvider7textureEv": [
       "address", "address"
     ],

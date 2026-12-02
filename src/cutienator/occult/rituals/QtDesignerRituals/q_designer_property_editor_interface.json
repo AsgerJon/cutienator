@@ -50,6 +50,7 @@
     "ritual_take_QDesignerPropertyEditorInterface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDesignerPropertyEditorInterface": ["address"],
     "ritual_own_ZNK32QDesignerPropertyEditorInterface4coreEv": [
       "address", "address"
     ]

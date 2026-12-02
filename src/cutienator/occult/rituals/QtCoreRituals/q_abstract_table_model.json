@@ -43,6 +43,7 @@
     "ritual_take_QAbstractTableModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstractTableModel": ["address"],
     "ritual_own_ZNK19QAbstractTableModel5indexEiiRK11QModelIndex": [
       "address", "address", "int", "int", "address"
     ],

@@ -52,6 +52,7 @@
     "ritual_take_QAbstract3DAxisPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstract3DAxisPrivate": ["address"],
     "ritual_own_ZN22QAbstract3DAxisPrivate8setRangeEffb": [
       "nothing", "address", "float", "float", "bool"
     ],

@@ -58,6 +58,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QHelpFilterEngine": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHelpFilterEngine": ["address"],
     "ritual_drop_QHelpFilterEngine__QMap_QString_QString": [
       "nothing", "address"
     ],

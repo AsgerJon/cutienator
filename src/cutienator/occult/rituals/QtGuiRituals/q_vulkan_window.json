@@ -128,6 +128,7 @@
       "bool", "address", "address"
     ],
     "ritual_take_QVulkanWindow": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QVulkanWindow": ["address"],
     "ritual_own_ZN13QVulkanWindow14createRendererEv": ["address", "address"],
     "ritual_own_ZN13QVulkanWindow11exposeEventEP12QExposeEvent": [
       "nothing", "address", "address"

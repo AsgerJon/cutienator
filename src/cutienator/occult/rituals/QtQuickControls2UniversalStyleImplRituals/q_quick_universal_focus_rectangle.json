@@ -27,6 +27,7 @@
     "ritual_take_QQuickUniversalFocusRectangle": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickUniversalFocusRectangle": ["address"],
     "ritual_own_ZN29QQuickUniversalFocusRectangle5paintEP8QPainter": [
       "nothing", "address", "address"
     ]

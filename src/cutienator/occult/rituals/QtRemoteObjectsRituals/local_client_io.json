@@ -29,6 +29,7 @@
       "nothing", "address"
     ],
     "ritual_take_LocalClientIo": ["bool", "address", "chars", "address"],
+    "ritual_method_list_LocalClientIo": ["address"],
     "ritual_own_ZNK13LocalClientIo10connectionEv": ["address", "address"],
     "ritual_own_ZN13LocalClientIo15connectToServerEv": [
       "nothing", "address"

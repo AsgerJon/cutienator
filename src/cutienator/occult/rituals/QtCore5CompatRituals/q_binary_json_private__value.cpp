@@ -146,6 +146,38 @@ inline uint Value::valueToStore(const QBinaryJsonValue &v, uint offset)
     return 0;
 }
 }  // namespace QBinaryJsonPrivate
+
+//  from ../qt5compat/src/core5/serialization/qbinaryjson.cpp, line 534, as _ZNK18QBinaryJsonPrivate5Value13isValidHelperEPKNS_4BaseER15QVarLengthArrayINS_12IsValidFrameELx16EE
+namespace QBinaryJsonPrivate {
+inline bool Value::isValidHelper(const Base *b, IsValidStack &stack) const
+{
+    switch (type()) {
+    case QJsonValue::Null:
+    case QJsonValue::Bool:
+        return true;
+    case QJsonValue::Double:
+        return isLatinOrIntValue() || isValidValueOffset(value(), b->tableOffset);
+    case QJsonValue::String:
+        if (!isValidValueOffset(value(), b->tableOffset))
+            return false;
+        if (isLatinOrIntValue())
+            return asLatin1String(b).isValid(b->tableOffset - value());
+        return asString(b).isValid(b->tableOffset - value());
+    case QJsonValue::Array:
+    case QJsonValue::Object:
+        // do not recurse, instead only check the offset and push the nested
+        // object check on the stack
+        if (isValidValueOffset(value(), b->tableOffset)) {
+            stack.push_back(IsValidFrame(base(b), b->tableOffset - value()));
+            return true;
+        } else {
+            return false;
+        }
+    default:
+        return false;
+    }
+}
+}  // namespace QBinaryJsonPrivate
 //  -----------------------------------------------------------------------
 
 //  int QBinaryJsonPrivate::Value::intValue() const

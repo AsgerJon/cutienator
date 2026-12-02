@@ -95,6 +95,7 @@
     "ritual_ZN13QDateTimeAxis6d_funcEv": ["address", "address"],
     "ritual_ZNK13QDateTimeAxis6d_funcEv": ["address", "address"],
     "ritual_take_QDateTimeAxis": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDateTimeAxis": ["address"],
     "ritual_own_ZNK13QDateTimeAxis4typeEv": ["int", "address"]
   }
 }

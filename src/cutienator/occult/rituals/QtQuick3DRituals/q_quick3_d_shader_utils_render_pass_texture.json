@@ -35,6 +35,7 @@
     ],
     "ritual_take_QQuick3DShaderUtilsRenderPassTexture": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuick3DShaderUtilsRenderPassTexture": ["address"]
   }
 }

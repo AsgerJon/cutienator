@@ -64,6 +64,7 @@
     ],
     "ritual_take_QVBoxPlotModelMapper": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QVBoxPlotModelMapper": ["address"]
   }
 }

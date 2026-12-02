@@ -94,6 +94,7 @@
     "ritual_ZN14QStyleKitStyle6d_funcEv": ["address", "address"],
     "ritual_ZNK14QStyleKitStyle6d_funcEv": ["address", "address"],
     "ritual_take_QStyleKitStyle": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QStyleKitStyle": ["address"],
     "ritual_own_ZNK14QStyleKitStyle13drawPrimitiveEN6QStyle16PrimitiveElementEPK12QStyleOptionP8QPainterPK7QWidget": [
       "nothing", "address", "int", "address", "address", "address"
     ],

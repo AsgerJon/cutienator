@@ -24,12 +24,13 @@ from . import QAbstractFileEngine, QFileDevice
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
-  from . import QByteArray, QFileSystemEntry, QFileSystemMetaData
+  from . import QByteArray, QDateTime, QFileSystemEntry, QFileSystemMetaData
   from . import QSystemError
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QDateTime = WAIT['QDateTime']
   QFileSystemEntry = WAIT['QFileSystemEntry']
   QFileSystemMetaData = WAIT['QFileSystemMetaData']
   QSystemError = WAIT['QSystemError']
@@ -48,16 +49,14 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFileSystemEngine that has a ritual and that Python
-  can call so far, 8 names in all: 'getJunctionTarget', 'resolveUserName',
-  'resolveGroupName', 'bundleName', 'cloneFile', 'id', 'setPermissions',
-  'slowCanonicalized'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 9 names in all: 'getJunctionTarget', 'resolveUserName',
+  'resolveGroupName', 'bundleName', 'cloneFile', 'id', 'setFileTime',
+  'setPermissions', 'slowCanonicalized'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'bool QFileSystemEngine::setFileTime(int fd, const QDateTime
-    &newDate, QFile::FileTime whatTime, QSystemError &error)': takes a type
-    Python has no way to hand over yet.
   - Qt's 'QFileSystemEngine::~QFileSystemEngine()': the destructor: Python
     removes its C++ QFileSystemEngine by it, and has no other use for it.
 
@@ -86,9 +85,8 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     'getLinkTarget', 'getRawLinkPath', 'homePath', 'isCaseSensitive',
     'mkdir', 'mkpath', 'moveFileToTrash', 'removeDirectory', 'removeFile',
     'renameFile', 'renameOverwriteFile', 'rmdir', 'rmpath', 'rootPath',
-    'setCurrentPath', 'setFileTime', 'supportsMoveFileToTrash', 'tempPath',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'setCurrentPath', 'supportsMoveFileToTrash', 'tempPath', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,6 +279,46 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
     address = Rituals.call('ritual_ZN17QFileSystemEngine2idEi', fd)
     from . import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @staticmethod
+  @overload(int, QDateTime, QFileDevice.FileTime, QSystemError)
+  def setFileTime(
+      fd: int,
+      newDate: QDateTime,
+      whatTime: QFileDevice.FileTime,
+      error: QSystemError,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QFileSystemEngine::setFileTime(int fd, const QDateTime
+    &newDate, QFile::FileTime whatTime, QSystemError &error)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfilesystemengine.html#setFileTime
+
+    Parameters
+    ----------
+
+    fd : int
+      Passed on as it is.
+
+    newDate : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+
+    whatTime : QFileDevice.FileTime
+      Passed on as its number.
+
+    error : QSystemError
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  bool QFileSystemEngine::setFileTime(int fd, const QDateTime &newDate,
+    #      QFile::FileTime whatTime, QSystemError &error)
+    return Rituals.call(
+        'ritual_ZN17QFileSystemEngine11setFileTimeEiRK9QDateTimeN11QFileDev'
+        'ice8FileTimeER12QSystemError',
+        fd, CuteMixin._valueOf(newDate), whatTime.value,
+        CuteMixin._addressOf(error),
+    )
 
   @staticmethod
   @overload(int, QFileDevice.Permissions, QSystemError)
@@ -965,36 +1003,6 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
         "'QFileSystemEngine.setCurrentPath' has no cute function yet. Qt's "
         "'bool QFileSystemEngine::setCurrentPath(const QFileSystemEntry "
         "&entry)': cannot be called and cannot be called through the "
-        "meta-object and cannot be copied: no header file has its code, "
-        "Qt's source does not mark it or its class for use from outside Qt "
-        "or writes it 'inline' or nowhere, and it is no signal, slot or "
-        "invokable function giving back nothing, of a class built on "
-        "QObject, and Qt's source has no code for it that could be told "
-        "from the rest.")
-
-  @staticmethod
-  def setFileTime(*__, **_) -> Never:
-    """
-    - Qt's 'bool QFileSystemEngine::setFileTime(int fd, const QDateTime
-      &newDate, QFile::FileTime whatTime, QSystemError &error)': takes a type
-      Python has no way to hand over yet.
-    - Qt's 'bool QFileSystemEngine::setFileTime(const QFileSystemEntry
-      &entry, const QDateTime &newDate, QFile::FileTime whatTime,
-      QSystemError &error)': cannot be called and cannot be called through
-      the meta-object and cannot be copied: no header file has its code, Qt's
-      source does not mark it or its class for use from outside Qt or writes
-      it 'inline' or nowhere, and it is no signal, slot or invokable function
-      giving back nothing, of a class built on QObject, and Qt's source has
-      no code for it that could be told from the rest.
-    """
-    raise NotImplementedError(
-        "'QFileSystemEngine.setFileTime' has no cute function yet. Qt's "
-        "'bool QFileSystemEngine::setFileTime(int fd, const QDateTime "
-        "&newDate, QFile::FileTime whatTime, QSystemError &error)': takes a "
-        "type Python has no way to hand over yet. Qt's 'bool "
-        "QFileSystemEngine::setFileTime(const QFileSystemEntry &entry, "
-        "const QDateTime &newDate, QFile::FileTime whatTime, QSystemError "
-        "&error)': cannot be called and cannot be called through the "
         "meta-object and cannot be copied: no header file has its code, "
         "Qt's source does not mark it or its class for use from outside Qt "
         "or writes it 'inline' or nowhere, and it is no signal, slot or "

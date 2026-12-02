@@ -134,6 +134,7 @@
     "ritual_take_QDeclarativeGeocodeModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeGeocodeModel": ["address"],
     "ritual_own_ZN24QDeclarativeGeocodeModel10classBeginEv": [
       "nothing", "address"
     ],
@@ -217,6 +218,9 @@
     "ritual_get_24QDeclarativeGeocodeModel7offset_": ["int", "address"],
     "ritual_set_24QDeclarativeGeocodeModel7offset_": [
       "nothing", "address", "int"
+    ],
+    "ritual_own_ZNK24QDeclarativeGeocodeModel9roleNamesEv": [
+      "address", "address"
     ]
   }
 }

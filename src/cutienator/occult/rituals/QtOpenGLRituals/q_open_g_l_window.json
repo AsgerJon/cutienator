@@ -52,6 +52,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QOpenGLWindow": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QOpenGLWindow": ["address"],
     "ritual_own_ZN13QOpenGLWindow12initializeGLEv": ["nothing", "address"],
     "ritual_own_ZN13QOpenGLWindow8resizeGLEii": [
       "nothing", "address", "int", "int"

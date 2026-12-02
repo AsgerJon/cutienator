@@ -27,7 +27,7 @@ from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -47,12 +47,13 @@ class QAbstractRayCasterPrivate(Qt3DCore.QComponentPrivate):
   -----------
 
   Every function of Qt's Qt3DRender::QAbstractRayCasterPrivate that has a
-  ritual and that Python can call so far, 4 names in all: 'get', 'pick',
-  'dispatchHits', 'q_func'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's Qt3DRender::QAbstractRayCasterPrivate
-  that Python can read are attributes, 9 in all: 'm_rayCasterType',
-  'm_runMode', 'm_hits', 'm_position', 'm_origin', 'm_direction', 'm_length',
-  'm_filterMode', 'm_layers'; see the section 'NAMESPACE'.
+  ritual and that Python can call so far, 5 names in all: 'get',
+  'updateHitEntites', 'pick', 'dispatchHits', 'q_func'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QAbstractRayCasterPrivate that Python can read are attributes,
+  9 in all: 'm_rayCasterType', 'm_runMode', 'm_hits', 'm_position',
+  'm_origin', 'm_direction', 'm_length', 'm_filterMode', 'm_layers'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,9 +63,6 @@ class QAbstractRayCasterPrivate(Qt3DCore.QComponentPrivate):
     *obj)': takes in Python what 'QAbstractRayCasterPrivate
     *Qt3DRender::QAbstractRayCasterPrivate::get(QAbstractRayCaster *obj)'
     takes.
-  - Qt's 'void Qt3DRender::QAbstractRayCasterPrivate::updateHitEntites(
-    QAbstractRayCaster::Hits &hits, Qt3DCore::QScene *scene)': names
-    'Qt3DRender::QAbstractRayCaster::Hits', which has no cute class yet.
   - Qt's 'const QAbstractRayCaster
     *Qt3DRender::QAbstractRayCasterPrivate::q_func() const': takes in Python
     what 'QAbstractRayCaster
@@ -81,9 +79,6 @@ class QAbstractRayCasterPrivate(Qt3DCore.QComponentPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::QAbstractRayCasterPrivate.
-  - Each name of Qt's Qt3DRender::QAbstractRayCasterPrivate that has no cute
-    function yet, 'updateHitEntites', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::QAbstractRayCasterPrivate, each a
@@ -140,6 +135,46 @@ class QAbstractRayCasterPrivate(Qt3DCore.QComponentPrivate):
     )
     return QAbstractRayCasterPrivate._cuteAt(address)
 
+  @staticmethod
+  @overload(QList[WAIT['Qt3DRender.QRayCasterHit']], WAIT['Qt3DCore.QScene'])
+  @overload(QList[WAIT['Qt3DRender.QRayCasterHit']], NoneType)
+  def updateHitEntites(
+      hits: QList[Qt3DRender.QRayCasterHit],
+      scene: Optional[Qt3DCore.QScene],
+  ) -> QList[Qt3DRender.QRayCasterHit]:
+    """
+    Calls Qt's 'void Qt3DRender::QAbstractRayCasterPrivate::updateHitEntites(
+    QAbstractRayCaster::Hits &hits, Qt3DCore::QScene *scene)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qabstractraycasterprivate.html
+
+    Parameters
+    ----------
+
+    hits : QList[Qt3DRender.QRayCasterHit]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    scene : Optional[Qt3DCore.QScene]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QRayCasterHit]
+      What Qt left in 'hits', in that order.
+    """
+    #  void Qt3DRender::QAbstractRayCasterPrivate::updateHitEntites(
+    #      QAbstractRayCaster::Hits &hits, Qt3DCore::QScene *scene)
+    Rituals.call(
+        'ritual_ZN10Qt3DRender25QAbstractRayCasterPrivate16updateHitEntites'
+        'ER5QListINS_13QRayCasterHitEEPN8Qt3DCore6QSceneE',
+        CuteMixin._valueOf(hits), CuteMixin._addressOf(scene),
+    )
+    return hits
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,20 +183,24 @@ class QAbstractRayCasterPrivate(Qt3DCore.QComponentPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QAbstractRayCasterPrivate'
 
-  #  A C++ Qt3DRender::QAbstractRayCasterPrivate Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ Qt3DRender::QAbstractRayCasterPrivate Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_QAbstractRayCasterPrivate'
 
   #  The functions Qt calls itself that Qt3DRender::QAbstractRayCasterPrivate
-  #  is the first to declare and that cannot be handed to Python yet, each as
-  #  Qt declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  is the first to declare. A class of a program built on it can write one
+  #  anew, and Qt then calls that. For each name: the key C++ knows the
+  #  function by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'dispatchHits': (
-          'void Qt3DRender::QAbstractRayCasterPrivate::dispatchHits(const '
-          'QAbstractRayCaster::Hits &)',
+          ('_ZN10Qt3DRender25QAbstractRayCasterPrivate12dispatchHitsERK5QLi'
+           'stINS_13QRayCasterHitEE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list',
+                'QList|Qt3DRender:Qt3DRender.QRayCasterHit'),
+           )),
       ),
   }
 
@@ -577,11 +616,14 @@ class QAbstractRayCasterPrivate(Qt3DCore.QComponentPrivate):
     """
     #  void Qt3DRender::QAbstractRayCasterPrivate::dispatchHits(const
     #      QAbstractRayCaster::Hits &hits)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN10Qt3DRender25QAbstractRayCasterPrivate12dispatchHitsERK5'
-        'QListINS_13QRayCasterHitEE',
-        self._valueOf(hits),
-    )
+        'QListINS_13QRayCasterHitEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN10Qt3DRender25QAbstractRayCasterPrivate12dispatchHi'
+          'tsERK5QListINS_13QRayCasterHitEE')
+    self.uglySide.call(ritual, self._valueOf(hits))
 
   def q_func(self) -> Optional[Qt3DRender.QAbstractRayCaster]:
     """
@@ -603,18 +645,3 @@ class QAbstractRayCasterPrivate(Qt3DCore.QComponentPrivate):
         'ritual_ZN10Qt3DRender25QAbstractRayCasterPrivate6q_funcEv',
     )
     return Qt3DRender.QAbstractRayCaster._cuteAt(address)
-
-  @staticmethod
-  def updateHitEntites(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DRender::QAbstractRayCasterPrivate::updateHitEntites(
-    QAbstractRayCaster::Hits &hits, Qt3DCore::QScene *scene)': names
-    'Qt3DRender::QAbstractRayCaster::Hits', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QAbstractRayCasterPrivate.updateHitEntites' has no "
-        "cute function yet. Qt's 'void "
-        "Qt3DRender::QAbstractRayCasterPrivate::updateHitEntites(QAbstractRa"
-        "yCaster::Hits &hits, Qt3DCore::QScene *scene)': names "
-        "'Qt3DRender::QAbstractRayCaster::Hits', which has no cute class "
-        "yet.")

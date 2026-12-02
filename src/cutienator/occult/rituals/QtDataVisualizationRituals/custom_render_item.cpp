@@ -108,6 +108,73 @@ inline void CustomRenderItem::setSliceFrameColor(const QColor &color)
                                   float(qBlue(rgb)) / 255.0f,
                                   float(1.0f)); // Alpha not supported for frames
 }
+
+//  from ../qtdatavis3d/src/datavisualization/utils/objecthelper.cpp, line 22, as local:objecthelper.cpp:cacheTable
+static QHash<const Abstract3DRenderer *, QHash<QString, ObjectHelperRef *> *> cacheTable;
+
+//  from ../qtdatavis3d/src/datavisualization/utils/objecthelper.cpp, line 42, as _ZN12ObjectHelper19releaseObjectHelperEPK18Abstract3DRendererRPS_
+inline void ObjectHelper::releaseObjectHelper(const Abstract3DRenderer *cacheId, ObjectHelper *&obj)
+{
+    Q_ASSERT(cacheId);
+
+    if (obj) {
+        QHash<QString, ObjectHelperRef *> *objectTable = cacheTable.value(cacheId, 0);
+        if (objectTable) {
+            // Delete object if last reference is released
+            ObjectHelperRef *objRef = objectTable->value(obj->m_objectFile, 0);
+            if (objRef) {
+                objRef->refCount--;
+                if (objRef->refCount <= 0) {
+                    objectTable->remove(obj->m_objectFile);
+                    delete objRef->obj;
+                    delete objRef;
+                }
+            }
+            if (objectTable->isEmpty()) {
+                // Remove the entire cache if last object was removed
+                cacheTable.remove(cacheId);
+                delete objectTable;
+            }
+        } else {
+            // Just delete the object if unknown cache
+            delete obj;
+        }
+        obj = 0;
+    }
+}
+
+//  from ../qtdatavis3d/src/datavisualization/data/customrenderitem.cpp, line 8, as _ZN16CustomRenderItemC1Ev
+inline CustomRenderItem::CustomRenderItem()
+    : AbstractRenderItem(),
+      m_texture(0),
+      m_positionAbsolute(false),
+      m_scalingAbsolute(true),
+      m_object(0),
+      m_needBlend(true),
+      m_visible(true),
+      m_valid(true),
+      m_index(0),
+      m_shadowCasting(false),
+      m_isFacingCamera(false),
+      m_item(0),
+      m_renderer(0),
+      m_labelItem(false),
+      m_textureWidth(0),
+      m_textureHeight(0),
+      m_textureDepth(0),
+      m_isVolume(false),
+      m_textureFormat(QImage::Format_ARGB32),
+      m_sliceIndexX(-1),
+      m_sliceIndexY(-1),
+      m_sliceIndexZ(-1),
+      m_alphaMultiplier(1.0f),
+      m_preserveOpacity(true),
+      m_useHighDefShader(true),
+      m_drawSlices(false),
+      m_drawSliceFrames(false)
+
+{
+}
 //  -----------------------------------------------------------------------
 
 //  CustomRenderItem::~CustomRenderItem()

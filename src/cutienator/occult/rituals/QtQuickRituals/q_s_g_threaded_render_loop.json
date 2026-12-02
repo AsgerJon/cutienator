@@ -90,6 +90,7 @@
     "ritual_take_QSGThreadedRenderLoop": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGThreadedRenderLoop": ["address"],
     "ritual_own_ZN21QSGThreadedRenderLoop4showEP12QQuickWindow": [
       "nothing", "address", "address"
     ],

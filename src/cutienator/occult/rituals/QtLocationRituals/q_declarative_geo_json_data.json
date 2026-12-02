@@ -62,6 +62,7 @@
     "ritual_take_QDeclarativeGeoJsonData": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeGeoJsonData": ["address"],
     "ritual_get_23QDeclarativeGeoJsonData9m_content": ["address", "address"],
     "ritual_set_23QDeclarativeGeoJsonData9m_content": [
       "nothing", "address", "address"

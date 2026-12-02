@@ -90,9 +90,9 @@ class BackendNode(Qt3DCore.QBackendNode):
   #  of it; see 'CuteSpace'.
   __implicit_from__ = ('Qt3DCore.QBackendNode.Mode',)
 
-  #  A C++ Qt3DAnimation::Animation::BackendNode Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ Qt3DAnimation::Animation::BackendNode Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DAnimation_Animation_BackendNode'
 
   #  Fallback Variables

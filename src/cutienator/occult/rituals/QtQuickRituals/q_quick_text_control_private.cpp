@@ -244,6 +244,48 @@ inline void QQuickTextControlPrivate::cancelPreedit()
 }
 #endif  // QT_CONFIG(im)
 #endif  // !defined(QT_NO_TEXTCONTROL)
+
+//  from ../qtdeclarative/src/quick/items/qquicktextcontrol.cpp, line 975, as _ZNK24QQuickTextControlPrivate15rectForPositionEi
+#if !defined(QT_NO_TEXTCONTROL)
+inline QRectF QQuickTextControlPrivate::rectForPosition(int position) const
+{
+    Q_Q(const QQuickTextControl);
+    const QTextBlock block = doc->findBlock(position);
+    if (!block.isValid())
+        return QRectF();
+    const QTextLayout *layout = block.layout();
+    const QPointF layoutPos = q->blockBoundingRect(block).topLeft();
+    int relativePos = position - block.position();
+#if QT_CONFIG(im)
+    if (preeditCursor != 0) {
+        int preeditPos = layout->preeditAreaPosition();
+        if (relativePos == preeditPos)
+            relativePos += preeditCursor;
+        else if (relativePos > preeditPos)
+            relativePos += layout->preeditAreaText().size();
+    }
+#endif
+    QTextLine line = layout->lineForTextPosition(relativePos);
+
+    QRectF r;
+
+    if (line.isValid()) {
+        qreal x = line.cursorToX(relativePos);
+        qreal w = 0;
+        if (overwriteMode) {
+            if (relativePos < line.textLength() - line.textStart())
+                w = line.cursorToX(relativePos + 1) - x;
+            else
+                w = QFontMetrics(block.layout()->font()).horizontalAdvance(QLatin1Char(' ')); // in sync with QTextLine::draw()
+        }
+        r = QRectF(layoutPos.x() + x, layoutPos.y() + line.y(), textCursorWidth + w, line.height());
+    } else {
+        r = QRectF(layoutPos.x(), layoutPos.y(), textCursorWidth, 10); // #### correct height
+    }
+
+    return r;
+}
+#endif  // !defined(QT_NO_TEXTCONTROL)
 //  -----------------------------------------------------------------------
 
 //  QQuickTextControl *QQuickTextControlPrivate::q_func()

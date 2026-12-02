@@ -90,7 +90,7 @@ class RitualGenerator:
     none claims cannot be passed yet.
   - The rest, one job each: the '#if' lines ('ConditionExpert'), names
     written in full ('SpellingExpert'), the compiler's view of a file
-    ('ProbeExpert'), the C++ class of ours through which Python takes
+    ('ProbeExpert'), the Cute++ class through which Python takes
     functions over ('CuteClassExpert'), and the text of the ritual file
     and of the sigil file ('RitualFileExpert').
 
@@ -462,7 +462,7 @@ class RitualGenerator:
     return os.path.join(self.getWorkFolder(), name)
 
   def getCuteClassName(self) -> str:
-    """Gives the name of the C++ class of ours that is built on the
+    """Gives the name of the Cute++ class that is built on the
     class of Qt, as 'CuteQWidget'. Python never sees it."""
     return 'Cute%s' % self.getClassName().replace('::', '_')
 
@@ -651,7 +651,7 @@ class RitualGenerator:
     return self.getExpert(ConditionExpert).getFileConditions()
 
   def hasCuteClass(self) -> bool:
-    """Says whether the class gets a C++ class of ours built on it; see
+    """Says whether the class gets a Cute++ class built on it; see
     'CuteClassExpert.hasCuteClass'."""
     return self.getExpert(CuteClassExpert).hasCuteClass()
 
@@ -970,14 +970,51 @@ class RitualGenerator:
     return self.__type_tables__
 
   def _followAliases(self, cppType: str) -> str:
-    """Gives the type a name stands for, through every second name,
-    and last through '__system_numbers__'."""
+    """Gives the type a name stands for, through every second name and
+    every name a class has from a class it is built on, as
+    'QFile::FileTime' for Qt's 'QFileDevice::FileTime', and last through
+    '__system_numbers__'."""
     aliases = self._getTypeTables()['aliases']
     seen = set()  # type: Set[str]
-    while cppType in aliases and cppType not in seen:
+    while cppType not in seen:
       seen.add(cppType)
-      cppType = aliases[cppType]
+      if cppType in aliases:
+        cppType = aliases[cppType]
+        continue
+      inherited = self._findInheritedName(cppType)
+      if inherited is None:
+        break
+      cppType = inherited
     return self.__system_numbers__.get(cppType, cppType)
+
+  def _findInheritedName(self, cppType: str) -> Optional[str]:
+    """
+    Gives the full name of an enum, class or second name that a name
+    reaches through the class it names, where that class has it from a
+    class it is built on: 'QFile::FileTime' is Qt's
+    'QFileDevice::FileTime', as C++ looks the name up. None for a name
+    the tree knows as it is, and for any other.
+    """
+    tables = self._getTypeTables()
+    known = (tables['enums'], tables['classes'], tables['aliases'])
+    if any(cppType in table for table in known):
+      return None
+    className, _, ownName = cppType.rpartition('::')
+    if not className or not re.fullmatch(r'\w+', ownName):
+      return None
+    if className not in tables['classes']:
+      return None
+    tree = self.getDependencyTree()
+    try:
+      partName = self._keyOf(className)[0]
+      ancestors = tree.getAncestors(className, partName)
+    except LookupError:
+      return None
+    for _, baseName in reversed(ancestors):
+      found = '%s::%s' % (baseName, ownName)
+      if any(found in table for table in known):
+        return found
+    return None
 
   def _spellOutside(self, cppType: str) -> str:
     """Writes a type the way it has to be written outside the class;
@@ -1175,11 +1212,16 @@ class RitualGenerator:
     fieldPlans, fieldReasons = self.getExpert(FieldExpert).planFields()
     written.extend(fieldPlans)
     unwritten.extend(fieldReasons)
-    #  A class with a C++ class of ours gets the ritual that hands a
+    #  A class with a Cute++ class gets the ritual that hands a
     #  Python function over, and one for each function of its own that
     #  runs just that function.
     if cuteExpert.hasCuteClass():
       written.append(cuteExpert.planTake())
+      #  A QObject also gets the ritual giving its method list, on
+      #  which MetaCute builds the extra method list of a class of
+      #  Python; not one built on two QObjects, for which C++ has two.
+      if cuteExpert.isQObject() and not cuteExpert.isMetaObjectAmbiguous():
+        written.append(cuteExpert.planMethodList())
     if cuteExpert.isWithinLimit(className):
       written.extend(cuteExpert.planOwn())
     #  A class some list of Qt holds gets the rituals of that list, and
@@ -1441,7 +1483,7 @@ class RitualGenerator:
       given, gives = '%s *' % className, 'address'
       made = className
       if self.hasCuteClass():
-        #  Every object Python makes is of the C++ class of ours.
+        #  Every object Python makes is of the Cute++ class.
         made = self.getCuteClassName()
       opening, called = 'return ', 'new %s' % made
       if placing:
@@ -1759,7 +1801,7 @@ class RitualGenerator:
       cuteExpert = self.getExpert(CuteClassExpert)
       if not cuteExpert.fillsEveryOpenFunction():
         infoSpec = """the class is abstract, so C++ cannot make one, and
-        the C++ class of ours does not fill in every function it leaves
+        the Cute++ class does not fill in every function it leaves
         open"""
         return ' '.join(infoSpec.split())
     if self.__making_functions__.get(plan['kind']) in barred:

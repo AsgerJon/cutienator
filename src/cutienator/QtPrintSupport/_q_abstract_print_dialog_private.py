@@ -94,20 +94,22 @@ class QAbstractPrintDialogPrivate(QDialogPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractPrintDialogPrivate'
 
-  #  A C++ QAbstractPrintDialogPrivate Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QAbstractPrintDialogPrivate Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractPrintDialogPrivate'
 
   #  The functions Qt calls itself that QAbstractPrintDialogPrivate is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  first to declare. A class of a program built on it can write one anew,
+  #  and Qt then calls that. For each name: the key C++ knows the function
+  #  by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'setTabs': (
-          'void QAbstractPrintDialogPrivate::setTabs(const QList<QWidget '
-          '*> &)',
+          ('_ZN27QAbstractPrintDialogPrivate7setTabsERK5QListIP7QWidgetE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtWidgets:QWidget'),
+           )),
       ),
   }
 
@@ -352,10 +354,13 @@ class QAbstractPrintDialogPrivate(QDialogPrivate):
       an element does not fit.
     """
     #  void QAbstractPrintDialogPrivate::setTabs(const QList<QWidget *> &a0)
-    self.uglySide.call(
-        'ritual_ZN27QAbstractPrintDialogPrivate7setTabsERK5QListIP7QWidgetE',
-        self._valueOf(tabWidgets),
-    )
+    ritual = (
+        'ritual_ZN27QAbstractPrintDialogPrivate7setTabsERK5QListIP7QWidgetE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN27QAbstractPrintDialogPrivate7setTabsERK5QListIP7QW'
+          'idgetE')
+    self.uglySide.call(ritual, self._valueOf(tabWidgets))
 
   @overload(QPrinter)
   @overload(NoneType)

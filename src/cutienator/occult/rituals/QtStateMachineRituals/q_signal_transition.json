@@ -50,6 +50,7 @@
     "ritual_ZN17QSignalTransition6d_funcEv": ["address", "address"],
     "ritual_ZNK17QSignalTransition6d_funcEv": ["address", "address"],
     "ritual_take_QSignalTransition": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSignalTransition": ["address"],
     "ritual_own_ZN17QSignalTransition9eventTestEP6QEvent": [
       "bool", "address", "address"
     ],

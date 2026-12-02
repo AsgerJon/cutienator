@@ -188,6 +188,7 @@
     "ritual_take_Qt3DRender_QAbstractTexture": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_QAbstractTexture": ["address"],
     "ritual_drop_Qt3DRender_QAbstractTexture__QList_Qt3DRender_QAbstractTextureImage": [
       "nothing", "address"
     ]

@@ -93,8 +93,8 @@ class QAbstractBarSeriesPrivate(QAbstractSeriesPrivate):
   ------------------
 
   3 of the 62 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  C++ cannot make one, and the Cute++ class does not fill in every function
+  it leaves open.
 
   What to expect
   --------------
@@ -868,16 +868,16 @@ class QAbstractBarSeriesPrivate(QAbstractSeriesPrivate):
     """
     Qt's
     'QAbstractBarSeriesPrivate::QAbstractBarSeriesPrivate(QAbstractBarSeries
-    *parent)': the class is abstract, so C++ cannot make one, and the C++
-    class of ours does not fill in every function it leaves open.
+    *parent)': the class is abstract, so C++ cannot make one, and the Cute++
+    class does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QAbstractBarSeriesPrivate.__init__' has no cute function yet. "
         "Qt's "
         "'QAbstractBarSeriesPrivate::QAbstractBarSeriesPrivate(QAbstractBarS"
         "eries *parent)': the class is abstract, so C++ cannot make one, "
-        "and the C++ class of ours does not fill in every function it "
-        "leaves open.")
+        "and the Cute++ class does not fill in every function it leaves "
+        "open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1035,11 +1035,14 @@ class QAbstractBarSeriesPrivate(QAbstractSeriesPrivate):
     """
     #  QList<QLegendMarker *>
     #      QAbstractBarSeriesPrivate::createLegendMarkers(QLegend *legend)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN25QAbstractBarSeriesPrivate19createLegendMarkersEP7QLegen'
-        'd',
-        self._addressOf(legend),
-    )
+        'd')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN25QAbstractBarSeriesPrivate19createLegendMarkersEP7'
+          'QLegend')
+    address = self.uglySide.call(ritual, self._addressOf(legend))
     from . import QLegendMarker
     return QList[QLegendMarker]._cuteOwning(address)
 

@@ -116,6 +116,7 @@
     ],
     "ritual_ZN13QBarDataProxy4dptrEv": ["address", "address"],
     "ritual_ZNK13QBarDataProxy5dptrcEv": ["address", "address"],
-    "ritual_take_QBarDataProxy": ["bool", "address", "chars", "address"]
+    "ritual_take_QBarDataProxy": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QBarDataProxy": ["address"]
   }
 }

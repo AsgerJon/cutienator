@@ -93,6 +93,7 @@
       "nothing", "address"
     ],
     "ritual_take_QQuickVideoOutput": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickVideoOutput": ["address"],
     "ritual_own_ZN17QQuickVideoOutput15updatePaintNodeEP7QSGNodePN10QQuickItem19UpdatePaintNodeDataE": [
       "address", "address", "address", "address"
     ],

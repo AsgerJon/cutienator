@@ -61,6 +61,7 @@
     "ritual_take_QAbstractSeriesPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstractSeriesPrivate": ["address"],
     "ritual_own_ZN22QAbstractSeriesPrivate9setDomainEP14AbstractDomain": [
       "nothing", "address", "address"
     ],
@@ -104,6 +105,9 @@
     "ritual_get_22QAbstractSeriesPrivate13m_blockOpenGL": ["bool", "address"],
     "ritual_set_22QAbstractSeriesPrivate13m_blockOpenGL": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN22QAbstractSeriesPrivateC1EP15QAbstractSeries": [
+      "address", "address"
     ]
   }
 }

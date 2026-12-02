@@ -71,6 +71,12 @@
     ],
     "ritual_set_13Qt3DAnimation9Animation13LerpClipBlend13m_blendFactor": [
       "nothing", "address", "float"
+    ],
+    "ritual_own_ZNK13Qt3DAnimation9Animation13LerpClipBlend16allDependencyIdsEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK13Qt3DAnimation9Animation13LerpClipBlend20currentDependencyIdsEv": [
+      "address", "address"
     ]
   }
 }

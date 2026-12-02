@@ -145,6 +145,7 @@
     "ritual_take_QQuick3DParticleLineParticle": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DParticleLineParticle": ["address"],
     "ritual_own_ZN28QQuick3DParticleLineParticle22handleMaxAmountChangedEi": [
       "nothing", "address", "int"
     ],

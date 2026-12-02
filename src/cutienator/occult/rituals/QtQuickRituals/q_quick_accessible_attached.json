@@ -261,6 +261,7 @@
     "ritual_take_QQuickAccessibleAttached": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickAccessibleAttached": ["address"],
     "ritual_get_24QQuickAccessibleAttached6m_role": ["int", "address"],
     "ritual_set_24QQuickAccessibleAttached6m_role": [
       "nothing", "address", "int"

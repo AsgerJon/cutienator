@@ -60,6 +60,7 @@
     "ritual_ZN16QDoubleValidator6d_funcEv": ["address", "address"],
     "ritual_ZNK16QDoubleValidator6d_funcEv": ["address", "address"],
     "ritual_take_QDoubleValidator": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDoubleValidator": ["address"],
     "ritual_get_16QDoubleValidator1b": ["double", "address"],
     "ritual_set_16QDoubleValidator1b": ["nothing", "address", "double"],
     "ritual_get_16QDoubleValidator1t": ["double", "address"],

@@ -16,6 +16,7 @@
     "ritual_ZNK8Qt3DCore17QTickClockService6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DCore_QTickClockService": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DCore_QTickClockService": ["address"]
   }
 }

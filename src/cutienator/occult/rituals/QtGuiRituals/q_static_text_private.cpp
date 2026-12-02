@@ -220,6 +220,125 @@ inline QStaticTextPrivate *QStaticTextPrivate::get(const QStaticText *q)
 {
     return q->data.data();
 }
+
+//  from src/gui/text/qstatictext.cpp, line 491, as local:qstatictext.cpp:DrawTextItemDevice
+namespace {
+class DrawTextItemDevice: public QPaintDevice
+    {
+    public:
+        DrawTextItemDevice(bool untransformedCoordinates, bool useBackendOptimizations)
+        {
+            m_paintEngine = new DrawTextItemRecorder(untransformedCoordinates,
+                                                     useBackendOptimizations);
+        }
+
+        ~DrawTextItemDevice()
+        {
+            delete m_paintEngine;
+        }
+
+        int metric(PaintDeviceMetric m) const override
+        {
+            int val;
+            switch (m) {
+            case PdmWidth:
+            case PdmHeight:
+            case PdmWidthMM:
+            case PdmHeightMM:
+                val = 0;
+                break;
+            case PdmDpiX:
+            case PdmPhysicalDpiX:
+                val = qt_defaultDpiX();
+                break;
+            case PdmDpiY:
+            case PdmPhysicalDpiY:
+                val = qt_defaultDpiY();
+                break;
+            case PdmNumColors:
+                val = 16777216;
+                break;
+            case PdmDepth:
+                val = 24;
+                break;
+            case PdmDevicePixelRatio:
+                val = 1;
+                break;
+            case PdmDevicePixelRatioScaled:
+                val = devicePixelRatioFScale();
+                break;
+            default:
+                val = 0;
+                qWarning("DrawTextItemDevice::metric: Invalid metric command");
+            }
+            return val;
+        }
+
+        virtual QPaintEngine *paintEngine() const override
+        {
+            return m_paintEngine;
+        }
+
+        QList<glyph_t> glyphs() const
+        {
+            return m_paintEngine->glyphs();
+        }
+
+        QList<QFixedPoint> positions() const
+        {
+            return m_paintEngine->positions();
+        }
+
+        QList<QStaticTextItem> items() const
+        {
+            return m_paintEngine->items();
+        }
+
+    private:
+        DrawTextItemRecorder *m_paintEngine;
+    };
+}  // namespace
+
+//  from src/gui/text/qstatictext.cpp, line 634, as _ZN18QStaticTextPrivate4initEv
+inline void QStaticTextPrivate::init()
+{
+    delete[] items;
+    delete[] glyphPool;
+    delete[] positionPool;
+
+    position = QPointF(0, 0);
+
+    DrawTextItemDevice device(untransformedCoordinates, useBackendOptimizations);
+    {
+        QPainter painter(&device);
+        painter.setFont(font);
+        painter.setTransform(matrix);
+
+        paintText(QPointF(0, 0), &painter, QColor(0, 0, 0, 0));
+    }
+
+    QList<QStaticTextItem> deviceItems = device.items();
+    QList<QFixedPoint> positions = device.positions();
+    QList<glyph_t> glyphs = device.glyphs();
+
+    itemCount = deviceItems.size();
+    items = new QStaticTextItem[itemCount];
+
+    glyphPool = new glyph_t[glyphs.size()];
+    memcpy(glyphPool, glyphs.constData(), glyphs.size() * sizeof(glyph_t));
+
+    positionPool = new QFixedPoint[positions.size()];
+    memcpy(positionPool, positions.constData(), positions.size() * sizeof(QFixedPoint));
+
+    for (int i=0; i<itemCount; ++i) {
+        items[i] = deviceItems.at(i);
+
+        items[i].glyphs = glyphPool + items[i].glyphOffset;
+        items[i].glyphPositions = positionPool + items[i].positionOffset;
+    }
+
+    needsRelayout = false;
+}
 //  -----------------------------------------------------------------------
 
 //  QStaticTextPrivate::QStaticTextPrivate()

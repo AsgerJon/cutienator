@@ -26,6 +26,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QRasterWindow": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QRasterWindow": ["address"],
     "ritual_own_ZNK13QRasterWindow6metricEN12QPaintDevice17PaintDeviceMetricE": [
       "int", "address", "int"
     ],

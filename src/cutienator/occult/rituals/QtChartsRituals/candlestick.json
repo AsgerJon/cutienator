@@ -91,6 +91,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_Candlestick": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Candlestick": ["address"],
     "ritual_own_ZN11Candlestick15mousePressEventEP24QGraphicsSceneMouseEvent": [
       "nothing", "address", "address"
     ],

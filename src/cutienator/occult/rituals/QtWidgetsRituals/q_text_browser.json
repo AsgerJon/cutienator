@@ -89,6 +89,7 @@
     "ritual_ZN12QTextBrowser6d_funcEv": ["address", "address"],
     "ritual_ZNK12QTextBrowser6d_funcEv": ["address", "address"],
     "ritual_take_QTextBrowser": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTextBrowser": ["address"],
     "ritual_own_ZN12QTextBrowser12loadResourceEiRK4QUrl": [
       "address", "address", "int", "address"
     ],

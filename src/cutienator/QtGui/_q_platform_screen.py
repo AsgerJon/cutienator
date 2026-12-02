@@ -498,8 +498,8 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformScreen'
 
-  #  A C++ QPlatformScreen Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QPlatformScreen Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlatformScreen'
 
@@ -513,13 +513,6 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
       ),
       'logicalBaseDpi': (
           'QDpi QPlatformScreen::logicalBaseDpi() const',
-      ),
-      'virtualSiblings': (
-          'QList<QPlatformScreen *> QPlatformScreen::virtualSiblings() '
-          'const',
-      ),
-      'modes': (
-          'QList<Mode> QPlatformScreen::modes() const',
       ),
   }
 
@@ -601,6 +594,11 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
                ('address', 'value', 'QtCore:QPoint'),
            )),
       ),
+      'virtualSiblings': (
+          ('_ZNK15QPlatformScreen15virtualSiblingsEv',
+           ('address', 'list', 'QList|QtGui:QPlatformScreen'),
+           ()),
+      ),
       'name': (
           ('_ZNK15QPlatformScreen4nameEv',
            ('address', 'text', ''),
@@ -642,6 +640,11 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
            (
                ('int', 'enum', 'QtGui:QPlatformScreen.PowerState'),
            )),
+      ),
+      'modes': (
+          ('_ZNK15QPlatformScreen5modesEv',
+           ('address', 'list', 'QList|QtGui:QPlatformScreen.Mode'),
+           ()),
       ),
       'currentMode': (
           ('_ZNK15QPlatformScreen11currentModeEv',
@@ -963,9 +966,10 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QPlatformScreen *> QPlatformScreen::virtualSiblings() const
-    address = self.uglySide.call(
-        'ritual_ZNK15QPlatformScreen15virtualSiblingsEv',
-    )
+    ritual = 'ritual_ZNK15QPlatformScreen15virtualSiblingsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QPlatformScreen15virtualSiblingsEv'
+    address = self.uglySide.call(ritual)
     return QList[QPlatformScreen]._cuteOwning(address)
 
   @overload(QPoint)
@@ -1169,7 +1173,10 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<Mode> QPlatformScreen::modes() const
-    address = self.uglySide.call('ritual_ZNK15QPlatformScreen5modesEv')
+    ritual = 'ritual_ZNK15QPlatformScreen5modesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QPlatformScreen5modesEv'
+    address = self.uglySide.call(ritual)
     return QList[QPlatformScreen.Mode]._cuteOwning(address)
 
   def currentMode(self) -> int:

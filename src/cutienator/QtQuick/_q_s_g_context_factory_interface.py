@@ -18,10 +18,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteFlags, WAIT
+from ..occult import Rituals
 from ..QtCore import QFactoryInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QImage
   from . import QQuickTextureFactory, QSGContext, QSGRenderLoop
@@ -46,16 +47,8 @@ class QSGContextFactoryInterface(QFactoryInterface):
 
   Every function of Qt's QSGContextFactoryInterface that has a ritual and
   that Python can call so far, 4 names in all: 'create', 'flags',
-  'createTextureFactoryFromImage', 'createWindowManager'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
-
-  What has no ritual
-  ------------------
-
-  1 of the 5 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  'createTextureFactoryFromImage', 'createWindowManager'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -68,9 +61,6 @@ class QSGContextFactoryInterface(QFactoryInterface):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSGContextFactoryInterface.
-  - Each name of Qt's QSGContextFactoryInterface that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QSGContextFactoryInterface, each a class in
@@ -100,8 +90,8 @@ class QSGContextFactoryInterface(QFactoryInterface):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGContextFactoryInterface'
 
-  #  A C++ QSGContextFactoryInterface Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QSGContextFactoryInterface Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSGContextFactoryInterface'
 
@@ -218,18 +208,20 @@ class QSGContextFactoryInterface(QFactoryInterface):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QSGContextFactoryInterface::QSGContextFactoryInterface()': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QSGContextFactoryInterface::QSGContextFactoryInterface()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgcontextfactoryinterface.html
     """
-    raise NotImplementedError(
-        "'QSGContextFactoryInterface.__init__' has no cute function yet. "
-        "Qt's 'QSGContextFactoryInterface::QSGContextFactoryInterface()': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+    #  QSGContextFactoryInterface::QSGContextFactoryInterface()
+    self._noteCreation(QSGContextFactoryInterface, lambda: Rituals.call(
+        'ritual_ZN26QSGContextFactoryInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

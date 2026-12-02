@@ -1,5 +1,6 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/qwidget.h, Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
 #include <QtGui/qtguiglobal.h>
 #include <QtCore/qglobal.h>
 #include <QtWidgets/qwidget.h>
@@ -902,6 +903,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QWidget::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QWidget::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QWidget::metaObject() const
@@ -3297,6 +3341,13 @@ bool ritual_take_QWidget(QWidget *self, const char *key, void *call) {
   return static_cast<CuteQWidget *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QWidget, for the extra method lists of the
+//      classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWidget() {
+  return &QWidget::staticMetaObject;
+}
+
 //  int QWidget::devType() const
 extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK7QWidget7devTypeEv(const QWidget *self) {
@@ -3724,5 +3775,41 @@ QWidget *ritual_map_get_QMap_int_QWidget_ptr(
 //  QMap<int, QWidget *>: ~QMap()
 extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QMap_int_QWidget_ptr(QMap<int, QWidget *> *self) {
+  delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QWidget *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QWidget *> *ritual_qset_make_QWidget_ptr() {
+  return new QSet<QWidget *>();
+}
+
+//  void QSet<QWidget *>::insert(const QWidget * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QWidget_ptr(QSet<QWidget *> *self, QWidget *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QWidget *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QWidget_ptr(const QSet<QWidget *> *self) {
+  return self->size();
+}
+
+//  const QWidget * &QSet<QWidget *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_qset_at_QWidget_ptr(
+    const QSet<QWidget *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QWidget *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QWidget_ptr(QSet<QWidget *> *self) {
   delete self;
 }

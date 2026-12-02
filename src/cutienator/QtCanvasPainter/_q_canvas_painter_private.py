@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 from . import QCanvasPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -67,9 +67,9 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
   'setBrushTransform', 'setFont', 'fillText', 'fillShapedText',
   'textBoundingBox', 'drawBoxShadow', 'setAntialiasingEnabled'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QCanvasPainterPrivate that Python can read are attributes, 4 in all:
-  'm_imageTracker', 'm_renderer', 'm_maxTextures', 'm_trackingDisabled'; see
-  the section 'NAMESPACE'.
+  QCanvasPainterPrivate that Python can read are attributes, 5 in all:
+  'm_imageTracker', 'm_pendingNativeTextureDelete', 'm_renderer',
+  'm_maxTextures', 'm_trackingDisabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,6 +150,7 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_imageTracker = Field()
+  m_pendingNativeTextureDelete = Field()
   m_renderer = Field()
   m_maxTextures = Field()
   m_trackingDisabled = Field()
@@ -175,6 +176,21 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
     )
     from . import QCanvasImageTracker
     return QCanvasImageTracker._cuteInside(address, self)
+
+  @m_pendingNativeTextureDelete.GET
+  def _getM_pendingNativeTextureDelete(self) -> QSet[int]:
+    """
+    Reads Qt's data member 'QSet<int>
+    QCanvasPainterPrivate::m_pendingNativeTextureDelete' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QCanvasPainterPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<int>
+    #      QCanvasPainterPrivate::m_pendingNativeTextureDelete
+    address = self.uglySide.call(
+        'ritual_get_21QCanvasPainterPrivate28m_pendingNativeTextureDelete',
+    )
+    return QSet[int]._cuteInside(address, self)
 
   @m_renderer.GET
   def _getM_renderer(self) -> Optional[QCPainterRhiRenderer]:
@@ -360,6 +376,24 @@ class QCanvasPainterPrivate(CuteMixin, metaclass=MetaCute):
     #      QCanvasPainterPrivate::m_imageTracker
     self.uglySide.call(
         'ritual_set_21QCanvasPainterPrivate14m_imageTracker',
+        self._valueOf(value),
+    )
+
+  @m_pendingNativeTextureDelete.SET
+  def _setM_pendingNativeTextureDelete(self, value: QSet[int]) -> None:
+    """
+    Writes Qt's data member 'QSet<int>
+    QCanvasPainterPrivate::m_pendingNativeTextureDelete'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[int](value)
+    if not isinstance(value, QSet[int]):
+      raise TypeException('m_pendingNativeTextureDelete', value, QSet[int])
+    #  writes the data member QSet<int>
+    #      QCanvasPainterPrivate::m_pendingNativeTextureDelete
+    self.uglySide.call(
+        'ritual_set_21QCanvasPainterPrivate28m_pendingNativeTextureDelete',
         self._valueOf(value),
     )
 

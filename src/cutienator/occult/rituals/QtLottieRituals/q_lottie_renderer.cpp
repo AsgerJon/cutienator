@@ -58,12 +58,13 @@ typedef void (*CuteQLottieRendererCall19)(const void *, const QLottieFreeFormSha
 typedef void (*CuteQLottieRendererCall20)(const void *, const QLottieTrimPath *, int *);
 typedef void (*CuteQLottieRendererCall21)(const void *, const QLottieFillEffect *, int *);
 typedef void (*CuteQLottieRendererCall22)(const void *, const QLottieRepeater *, int *);
-typedef void (*CuteQLottieRendererCall23)(const void *, const QLottieLayer *, int *);
-typedef void (*CuteQLottieRendererCall24)(const void *, const QLottieGroup *, int *);
+typedef void (*CuteQLottieRendererCall23)(const void *, const QList<QLottieBase *> *, int *);
+typedef void (*CuteQLottieRendererCall24)(const void *, const QLottieLayer *, int *);
+typedef void (*CuteQLottieRendererCall25)(const void *, const QLottieGroup *, int *);
 class CuteQLottieRenderer : public QLottieRenderer {
 public:
   using QLottieRenderer::QLottieRenderer;
-  void *taken[25] = {};
+  void *taken[26] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN15QLottieRenderer9saveStateEv")) {
@@ -158,12 +159,16 @@ public:
       taken[22] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN15QLottieRenderer6finishERK12QLottieLayer")) {
+    if (!std::strcmp(key, "_ZN15QLottieRenderer18renderPathElementsERK5QListIP11QLottieBaseE")) {
       taken[23] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN15QLottieRenderer6finishERK12QLottieGroup")) {
+    if (!std::strcmp(key, "_ZN15QLottieRenderer6finishERK12QLottieLayer")) {
       taken[24] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN15QLottieRenderer6finishERK12QLottieGroup")) {
+      taken[25] = call;
       return true;
     }
     return false;
@@ -172,30 +177,30 @@ public:
   //  void QLottieRenderer::saveState()
   void saveState() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQLottieRendererCall0 call = reinterpret_cast<CuteQLottieRendererCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall0 cuteCall = reinterpret_cast<CuteQLottieRendererCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::restoreState()
   void restoreState() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQLottieRendererCall1 call = reinterpret_cast<CuteQLottieRendererCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall1 cuteCall = reinterpret_cast<CuteQLottieRendererCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::setTrimmingState(TrimmingState state)
   void setTrimmingState(QLottieRenderer::TrimmingState state) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQLottieRendererCall2 call = reinterpret_cast<CuteQLottieRendererCall2>(taken[2]);
-      call(this, static_cast<int>(state), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall2 cuteCall = reinterpret_cast<CuteQLottieRendererCall2>(taken[2]);
+      cuteCall(this, static_cast<int>(state), &cuteHandled);
+      if (cuteHandled) return;
     }
     QLottieRenderer::setTrimmingState(state);
   }
@@ -203,10 +208,10 @@ public:
   //  TrimmingState QLottieRenderer::trimmingState() const
   QLottieRenderer::TrimmingState trimmingState() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQLottieRendererCall3 call = reinterpret_cast<CuteQLottieRendererCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QLottieRenderer::TrimmingState>(given);
+      int cuteHandled = 0;
+      CuteQLottieRendererCall3 cuteCall = reinterpret_cast<CuteQLottieRendererCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QLottieRenderer::TrimmingState>(cuteGiven);
     }
     return QLottieRenderer::trimmingState();
   }
@@ -214,40 +219,40 @@ public:
   //  void QLottieRenderer::render(const QLottiePrecomposition &precomp)
   void render(const QLottiePrecomposition &precomp) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQLottieRendererCall4 call = reinterpret_cast<CuteQLottieRendererCall4>(taken[4]);
-      call(this, &precomp, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall4 cuteCall = reinterpret_cast<CuteQLottieRendererCall4>(taken[4]);
+      cuteCall(this, &precomp, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottieLayer &layer)
   void render(const QLottieLayer &layer) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQLottieRendererCall5 call = reinterpret_cast<CuteQLottieRendererCall5>(taken[5]);
-      call(this, &layer, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall5 cuteCall = reinterpret_cast<CuteQLottieRendererCall5>(taken[5]);
+      cuteCall(this, &layer, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottieSolidLayer &layer)
   void render(const QLottieSolidLayer &layer) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQLottieRendererCall6 call = reinterpret_cast<CuteQLottieRendererCall6>(taken[6]);
-      call(this, &layer, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall6 cuteCall = reinterpret_cast<CuteQLottieRendererCall6>(taken[6]);
+      cuteCall(this, &layer, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottieTextLayer &a0)
   void render(const QLottieTextLayer &a0) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQLottieRendererCall7 call = reinterpret_cast<CuteQLottieRendererCall7>(taken[7]);
-      call(this, &a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall7 cuteCall = reinterpret_cast<CuteQLottieRendererCall7>(taken[7]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QLottieRenderer::render(a0);
   }
@@ -255,10 +260,10 @@ public:
   //  void QLottieRenderer::render(const QLottieGroup &a0)
   void render(const QLottieGroup &a0) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQLottieRendererCall8 call = reinterpret_cast<CuteQLottieRendererCall8>(taken[8]);
-      call(this, &a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall8 cuteCall = reinterpret_cast<CuteQLottieRendererCall8>(taken[8]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QLottieRenderer::render(a0);
   }
@@ -266,161 +271,173 @@ public:
   //  void QLottieRenderer::render(const QLottieRect &rect)
   void render(const QLottieRect &rect) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQLottieRendererCall9 call = reinterpret_cast<CuteQLottieRendererCall9>(taken[9]);
-      call(this, &rect, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall9 cuteCall = reinterpret_cast<CuteQLottieRendererCall9>(taken[9]);
+      cuteCall(this, &rect, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottieEllipse &ellipse)
   void render(const QLottieEllipse &ellipse) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQLottieRendererCall10 call = reinterpret_cast<CuteQLottieRendererCall10>(taken[10]);
-      call(this, &ellipse, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall10 cuteCall = reinterpret_cast<CuteQLottieRendererCall10>(taken[10]);
+      cuteCall(this, &ellipse, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottiePolyStar &star)
   void render(const QLottiePolyStar &star) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQLottieRendererCall11 call = reinterpret_cast<CuteQLottieRendererCall11>(taken[11]);
-      call(this, &star, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall11 cuteCall = reinterpret_cast<CuteQLottieRendererCall11>(taken[11]);
+      cuteCall(this, &star, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottieRound &round)
   void render(const QLottieRound &round) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQLottieRendererCall12 call = reinterpret_cast<CuteQLottieRendererCall12>(taken[12]);
-      call(this, &round, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall12 cuteCall = reinterpret_cast<CuteQLottieRendererCall12>(taken[12]);
+      cuteCall(this, &round, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottieFill &fill)
   void render(const QLottieFill &fill) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQLottieRendererCall13 call = reinterpret_cast<CuteQLottieRendererCall13>(taken[13]);
-      call(this, &fill, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall13 cuteCall = reinterpret_cast<CuteQLottieRendererCall13>(taken[13]);
+      cuteCall(this, &fill, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottieGFill &fill)
   void render(const QLottieGFill &fill) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQLottieRendererCall14 call = reinterpret_cast<CuteQLottieRendererCall14>(taken[14]);
-      call(this, &fill, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall14 cuteCall = reinterpret_cast<CuteQLottieRendererCall14>(taken[14]);
+      cuteCall(this, &fill, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottieImage &image)
   void render(const QLottieImage &image) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQLottieRendererCall15 call = reinterpret_cast<CuteQLottieRendererCall15>(taken[15]);
-      call(this, &image, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall15 cuteCall = reinterpret_cast<CuteQLottieRendererCall15>(taken[15]);
+      cuteCall(this, &image, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottieStroke &stroke)
   void render(const QLottieStroke &stroke) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQLottieRendererCall16 call = reinterpret_cast<CuteQLottieRendererCall16>(taken[16]);
-      call(this, &stroke, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall16 cuteCall = reinterpret_cast<CuteQLottieRendererCall16>(taken[16]);
+      cuteCall(this, &stroke, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottieBasicTransform &trans)
   void render(const QLottieBasicTransform &trans) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQLottieRendererCall17 call = reinterpret_cast<CuteQLottieRendererCall17>(taken[17]);
-      call(this, &trans, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall17 cuteCall = reinterpret_cast<CuteQLottieRendererCall17>(taken[17]);
+      cuteCall(this, &trans, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottieShapeTransform &trans)
   void render(const QLottieShapeTransform &trans) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQLottieRendererCall18 call = reinterpret_cast<CuteQLottieRendererCall18>(taken[18]);
-      call(this, &trans, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall18 cuteCall = reinterpret_cast<CuteQLottieRendererCall18>(taken[18]);
+      cuteCall(this, &trans, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottieFreeFormShape &shape)
   void render(const QLottieFreeFormShape &shape) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQLottieRendererCall19 call = reinterpret_cast<CuteQLottieRendererCall19>(taken[19]);
-      call(this, &shape, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall19 cuteCall = reinterpret_cast<CuteQLottieRendererCall19>(taken[19]);
+      cuteCall(this, &shape, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottieTrimPath &trans)
   void render(const QLottieTrimPath &trans) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQLottieRendererCall20 call = reinterpret_cast<CuteQLottieRendererCall20>(taken[20]);
-      call(this, &trans, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall20 cuteCall = reinterpret_cast<CuteQLottieRendererCall20>(taken[20]);
+      cuteCall(this, &trans, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottieFillEffect &effect)
   void render(const QLottieFillEffect &effect) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQLottieRendererCall21 call = reinterpret_cast<CuteQLottieRendererCall21>(taken[21]);
-      call(this, &effect, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall21 cuteCall = reinterpret_cast<CuteQLottieRendererCall21>(taken[21]);
+      cuteCall(this, &effect, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::render(const QLottieRepeater &repeater)
   void render(const QLottieRepeater &repeater) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQLottieRendererCall22 call = reinterpret_cast<CuteQLottieRendererCall22>(taken[22]);
-      call(this, &repeater, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLottieRendererCall22 cuteCall = reinterpret_cast<CuteQLottieRendererCall22>(taken[22]);
+      cuteCall(this, &repeater, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
+  //  void QLottieRenderer::renderPathElements(const QList<QLottieBase *>
+  //      &pathElements)
+  void renderPathElements(
+      const QList<QLottieBase *> &pathElements) override {
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQLottieRendererCall23 cuteCall = reinterpret_cast<CuteQLottieRendererCall23>(taken[23]);
+      cuteCall(this, &pathElements, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QLottieRenderer::finish(const QLottieLayer &a0)
   void finish(const QLottieLayer &a0) override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQLottieRendererCall23 call = reinterpret_cast<CuteQLottieRendererCall23>(taken[23]);
-      call(this, &a0, &handled);
-      if (handled) return;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQLottieRendererCall24 cuteCall = reinterpret_cast<CuteQLottieRendererCall24>(taken[24]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QLottieRenderer::finish(a0);
   }
 
   //  void QLottieRenderer::finish(const QLottieGroup &a0)
   void finish(const QLottieGroup &a0) override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQLottieRendererCall24 call = reinterpret_cast<CuteQLottieRendererCall24>(taken[24]);
-      call(this, &a0, &handled);
-      if (handled) return;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQLottieRendererCall25 cuteCall = reinterpret_cast<CuteQLottieRendererCall25>(taken[25]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QLottieRenderer::finish(a0);
   }

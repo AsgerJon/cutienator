@@ -86,3 +86,51 @@ void ritual_set_36QLowEnergyControllerPrivateBluezDBus7GattJob9writeMode(
 }
 
 #endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  QList<QLowEnergyControllerPrivateBluezDBus::GattJob>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QLowEnergyControllerPrivateBluezDBus::GattJob> *ritual_list_make_QLowEnergyControllerPrivateBluezDBus__GattJob() {
+  return new QList<QLowEnergyControllerPrivateBluezDBus::GattJob>();
+}
+
+//  void QList<QLowEnergyControllerPrivateBluezDBus::GattJob>::append(const
+//      QLowEnergyControllerPrivateBluezDBus::GattJob &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QLowEnergyControllerPrivateBluezDBus__GattJob(
+    QList<QLowEnergyControllerPrivateBluezDBus::GattJob> *self,
+    const QLowEnergyControllerPrivateBluezDBus::GattJob *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QLowEnergyControllerPrivateBluezDBus::GattJob>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QLowEnergyControllerPrivateBluezDBus__GattJob(
+    const QList<QLowEnergyControllerPrivateBluezDBus::GattJob> *self) {
+  return self->size();
+}
+
+//  const QLowEnergyControllerPrivateBluezDBus::GattJob
+//      &QList<QLowEnergyControllerPrivateBluezDBus::GattJob>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QLowEnergyControllerPrivateBluezDBus::GattJob *ritual_list_at_QLowEnergyControllerPrivateBluezDBus__GattJob(
+    const QList<QLowEnergyControllerPrivateBluezDBus::GattJob> *self,
+    long long index) {
+  return new QLowEnergyControllerPrivateBluezDBus::GattJob(self->at(index));
+}
+
+//  QList<QLowEnergyControllerPrivateBluezDBus::GattJob>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QLowEnergyControllerPrivateBluezDBus__GattJob(
+    QList<QLowEnergyControllerPrivateBluezDBus::GattJob> *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))

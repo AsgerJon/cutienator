@@ -29,6 +29,19 @@
     ],
     "ritual_set_20QQmlDelayedCallQueue19DelayedFunctionCall9m_guarded": [
       "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QQmlDelayedCallQueue__DelayedFunctionCall": ["address"],
+    "ritual_list_add_QQmlDelayedCallQueue__DelayedFunctionCall": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlDelayedCallQueue__DelayedFunctionCall": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQmlDelayedCallQueue__DelayedFunctionCall": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlDelayedCallQueue__DelayedFunctionCall": [
+      "nothing", "address"
     ]
   }
 }

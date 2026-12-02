@@ -17,6 +17,7 @@
     ],
     "ritual_ZN18DeclarativeXYPointC1EP7QObject": ["address", "address"],
     "ritual_cast_DeclarativeXYPoint_QPointF": ["address", "address"],
-    "ritual_take_DeclarativeXYPoint": ["bool", "address", "chars", "address"]
+    "ritual_take_DeclarativeXYPoint": ["bool", "address", "chars", "address"],
+    "ritual_method_list_DeclarativeXYPoint": ["address"]
   }
 }

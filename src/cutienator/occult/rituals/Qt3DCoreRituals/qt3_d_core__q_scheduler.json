@@ -25,6 +25,7 @@
     "ritual_take_Qt3DCore_QScheduler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DCore_QScheduler": ["address"],
     "ritual_get_8Qt3DCore10QScheduler15m_aspectManager": [
       "address", "address"
     ],

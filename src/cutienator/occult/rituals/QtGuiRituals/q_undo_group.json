@@ -57,6 +57,7 @@
     "ritual_ZN10QUndoGroup15redoTextChangedERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_take_QUndoGroup": ["bool", "address", "chars", "address"]
+    "ritual_take_QUndoGroup": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QUndoGroup": ["address"]
   }
 }

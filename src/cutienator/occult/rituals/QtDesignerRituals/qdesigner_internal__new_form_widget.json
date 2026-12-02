@@ -83,6 +83,7 @@
     "ritual_take_qdesigner_internal_NewFormWidget": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_NewFormWidget": ["address"],
     "ritual_own_ZNK18qdesigner_internal13NewFormWidget18hasCurrentTemplateEv": [
       "bool", "address"
     ],

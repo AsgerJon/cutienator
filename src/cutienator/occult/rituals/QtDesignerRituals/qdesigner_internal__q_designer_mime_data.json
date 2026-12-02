@@ -53,6 +53,7 @@
     "ritual_take_qdesigner_internal_QDesignerMimeData": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_QDesignerMimeData": ["address"],
     "ritual_get_18qdesigner_internal17QDesignerMimeData7m_items": [
       "address", "address"
     ],

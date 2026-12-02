@@ -61,6 +61,7 @@
     ],
     "ritual_ZN17QQuickVectorImage10updateItemEv": ["nothing", "address"],
     "ritual_take_QQuickVectorImage": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickVectorImage": ["address"],
     "ritual_own_ZN17QQuickVectorImage17componentCompleteEv": [
       "nothing", "address"
     ],

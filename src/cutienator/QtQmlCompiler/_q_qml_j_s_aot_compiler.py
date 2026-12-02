@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QtMsgType, QStringList
 from ..QtQml import QQmlJS, QV4, QmlIR
 from . import QQmlJSCompilePass
 
@@ -49,8 +49,8 @@ class QQmlJSAotCompiler(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSAotCompiler that has a ritual and that Python
-  can call so far, 7 names in all: 'setDocument', 'setScope', 'globalCode',
-  'isLintCompiler', 'noAotValidation', 'doCompile',
+  can call so far, 8 names in all: 'setDocument', 'setScope', 'globalCode',
+  'isLintCompiler', 'noAotValidation', 'diagnose', 'doCompile',
   'doCompileAndRecordAotStats'. It can be made from Python, in 1 way; see
   '__init__'. The data members of Qt's QQmlJSAotCompiler that Python can read
   are attributes, 9 in all: 'm_flags', 'm_resourcePath', 'm_qmldirFiles',
@@ -75,9 +75,6 @@ class QQmlJSAotCompiler(CuteMixin, metaclass=MetaCute):
   - Qt's 'std::optional<QList<QQmlJS::DiagnosticMessage>>
     QQmlJSAotCompiler::finalizeBindingOrFunction()': gives a type Python has
     no way to take yet.
-  - Qt's 'QQmlJS::DiagnosticMessage QQmlJSAotCompiler::diagnose(const QString
-    &message, QtMsgType type, const QQmlJS::SourceLocation &location) const':
-    names the enum 'QtMsgType', whose class cannot be named here.
 
   What to expect
   --------------
@@ -91,9 +88,9 @@ class QQmlJSAotCompiler(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlJSAotCompiler.
   - Each name of Qt's QQmlJSAotCompiler that has no cute function yet,
-    'compileBinding', 'compileFunction', 'diagnose',
-    'finalizeBindingOrFunction', 'lookupSignatures', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'compileBinding', 'compileFunction', 'finalizeBindingOrFunction',
+    'lookupSignatures', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlJSAotCompiler, each a class in here as in
@@ -124,7 +121,7 @@ class QQmlJSAotCompiler(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlJSAotCompiler'
 
-  #  A C++ QQmlJSAotCompiler Python makes is of a C++ class of ours, in which
+  #  A C++ QQmlJSAotCompiler Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlJSAotCompiler'
@@ -145,10 +142,6 @@ class QQmlJSAotCompiler(CuteMixin, metaclass=MetaCute):
           'QList<QQmlJS::DiagnosticMessage>> '
           'QQmlJSAotCompiler::compileFunction(const QV4::Compiler::Context '
           '*, const QString &, QQmlJS::AST::Node *)',
-      ),
-      'diagnose': (
-          'QQmlJS::DiagnosticMessage QQmlJSAotCompiler::diagnose(const '
-          'QString &, QtMsgType, const QQmlJS::SourceLocation &) const',
       ),
   }
 
@@ -178,6 +171,16 @@ class QQmlJSAotCompiler(CuteMixin, metaclass=MetaCute):
           ('_ZNK17QQmlJSAotCompiler10globalCodeEv',
            ('address', 'value', 'QtQmlCompiler:QQmlJSAotFunction'),
            ()),
+      ),
+      'diagnose': (
+          ('_ZNK17QQmlJSAotCompiler8diagnoseERK7QString9QtMsgTypeRKN6QQmlJS'
+           '14SourceLocationE',
+           ('address', 'value', 'QtQml:QQmlJS.DiagnosticMessage'),
+           (
+               ('address', 'text', ''),
+               ('int', 'enum', 'QtCore:QtMsgType'),
+               ('address', 'value', 'QtQml:QQmlJS.SourceLocation'),
+           )),
       ),
   }
 
@@ -358,6 +361,55 @@ class QQmlJSAotCompiler(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK17QQmlJSAotCompiler15noAotValidationEv',
     )
+
+  @overload(str, QtMsgType, WAIT['QQmlJS.SourceLocation'])
+  def diagnose(
+      self,
+      message: str,
+      type: QtMsgType,
+      location: QQmlJS.SourceLocation,
+  ) -> QQmlJS.DiagnosticMessage:
+    """
+    Calls Qt's 'QQmlJS::DiagnosticMessage QQmlJSAotCompiler::diagnose(const
+    QString &message, QtMsgType type, const QQmlJS::SourceLocation &location)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsaotcompiler.html#diagnose
+
+    Parameters
+    ----------
+
+    message : str
+      Passed on as it is: a QString is made of it for the call.
+
+    type : QtMsgType
+      Passed on as its number.
+
+    location : QQmlJS.SourceLocation
+      Passed on as a value: Qt reads the C++ QQmlJS::SourceLocation, which
+      stays Python's own.
+
+    Returns
+    -------
+
+    QQmlJS.DiagnosticMessage
+      A new cute QQmlJS::DiagnosticMessage around the copy Qt gave back.
+      Python owns it.
+    """
+    #  QQmlJS::DiagnosticMessage QQmlJSAotCompiler::diagnose(const QString
+    #      &message, QtMsgType type, const QQmlJS::SourceLocation &location)
+    #      const
+    ritual = (
+        'ritual_ZNK17QQmlJSAotCompiler8diagnoseERK7QString9QtMsgTypeRKN6QQm'
+        'lJS14SourceLocationE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK17QQmlJSAotCompiler8diagnoseERK7QString9QtMsgTypeR'
+          'KN6QQmlJS14SourceLocationE')
+    address = self.uglySide.call(
+        ritual, message, type.value, self._valueOf(location),
+    )
+    return QQmlJS.DiagnosticMessage._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -764,20 +816,6 @@ class QQmlJSAotCompiler(CuteMixin, metaclass=MetaCute):
         "QQmlJSAotCompiler::compileFunction(const QV4::Compiler::Context "
         "*context, const QString &name, QQmlJS::AST::Node *astNode)': gives "
         "a type Python has no way to take yet.")
-
-  @staticmethod
-  def diagnose(*__, **_) -> Never:
-    """
-    Qt's 'QQmlJS::DiagnosticMessage QQmlJSAotCompiler::diagnose(const QString
-    &message, QtMsgType type, const QQmlJS::SourceLocation &location) const':
-    names the enum 'QtMsgType', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQmlJSAotCompiler.diagnose' has no cute function yet. Qt's "
-        "'QQmlJS::DiagnosticMessage QQmlJSAotCompiler::diagnose(const "
-        "QString &message, QtMsgType type, const QQmlJS::SourceLocation "
-        "&location) const': names the enum 'QtMsgType', whose class cannot "
-        "be named here.")
 
   @staticmethod
   def finalizeBindingOrFunction(*__, **_) -> Never:

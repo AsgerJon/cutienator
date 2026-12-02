@@ -34,6 +34,7 @@
     "ritual_take_QSGShaderEffectNode": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGShaderEffectNode": ["address"],
     "ritual_own_ZN19QSGShaderEffectNode6acceptEP16QSGNodeVisitorEx": [
       "nothing", "address", "address"
     ],

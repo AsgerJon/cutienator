@@ -298,6 +298,9 @@
     "ritual_set_16QTreeViewPrivate20sortHeaderConnection": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN16QTreeViewPrivateC1Ev": ["address"]
+    "ritual_ZN16QTreeViewPrivateC1Ev": ["address"],
+    "ritual_own_ZNK16QTreeViewPrivate19draggablePaintPairsERK5QListI11QModelIndexEP5QRect": [
+      "address", "address", "address", "address"
+    ]
   }
 }

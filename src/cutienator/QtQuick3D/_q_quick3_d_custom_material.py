@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from . import QQuick3DMaterial, QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -68,11 +69,11 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
   'lineWidthChanged', 'updateSpatialNode', 'itemChange', 'markAllDirty',
   'markDirty', 'onPropertyDirty', 'onTextureDirty', 'setDynamicTextureMap'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQuick3DCustomMaterial that Python can read are attributes, 12 in all:
-  'm_dirtyAttributes', 'm_srcBlend', 'm_dstBlend', 'm_srcAlphaBlend',
-  'm_dstAlphaBlend', 'm_shadingMode', 'm_vertexShader', 'm_fragmentShader',
-  'm_vertexShaderCode', 'm_fragmentShaderCode', 'm_alwaysDirty',
-  'm_lineWidth'; see the section 'NAMESPACE'.
+  Qt's QQuick3DCustomMaterial that Python can read are attributes, 13 in all:
+  'm_dynamicTextureMaps', 'm_dirtyAttributes', 'm_srcBlend', 'm_dstBlend',
+  'm_srcAlphaBlend', 'm_dstAlphaBlend', 'm_shadingMode', 'm_vertexShader',
+  'm_fragmentShader', 'm_vertexShaderCode', 'm_fragmentShaderCode',
+  'm_alwaysDirty', 'm_lineWidth'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -245,8 +246,8 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
       'dstAlphaBlendChanged', 'alwaysDirtyChanged', 'lineWidthChanged',
   )
 
-  #  A C++ QQuick3DCustomMaterial Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuick3DCustomMaterial Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuick3DCustomMaterial'
 
@@ -260,6 +261,7 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_dynamicTextureMaps = Field()
   m_dirtyAttributes = Field()
   m_srcBlend = Field()
   m_dstBlend = Field()
@@ -278,6 +280,24 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dynamicTextureMaps.GET
+  def _getM_dynamicTextureMaps(
+      self,
+  ) -> QSet[QQuick3DShaderUtilsTextureInput]:
+    """
+    Reads Qt's data member 'QSet<QQuick3DShaderUtilsTextureInput *>
+    QQuick3DCustomMaterial::m_dynamicTextureMaps' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DCustomMaterial. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQuick3DShaderUtilsTextureInput *>
+    #      QQuick3DCustomMaterial::m_dynamicTextureMaps
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DCustomMaterial20m_dynamicTextureMaps',
+    )
+    from . import QQuick3DShaderUtilsTextureInput
+    return QSet[QQuick3DShaderUtilsTextureInput]._cuteInside(address, self)
 
   @m_dirtyAttributes.GET
   def _getM_dirtyAttributes(self) -> int:
@@ -644,6 +664,29 @@ class QQuick3DCustomMaterial(QQuick3DMaterial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dynamicTextureMaps.SET
+  def _setM_dynamicTextureMaps(
+      self,
+      value: QSet[QQuick3DShaderUtilsTextureInput],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuick3DShaderUtilsTextureInput *>
+    QQuick3DCustomMaterial::m_dynamicTextureMaps'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DShaderUtilsTextureInput
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuick3DShaderUtilsTextureInput](value)
+    if not isinstance(value, QSet[QQuick3DShaderUtilsTextureInput]):
+      raise TypeException(
+          'm_dynamicTextureMaps', value, QSet[QQuick3DShaderUtilsTextureInput])
+    #  writes the data member QSet<QQuick3DShaderUtilsTextureInput *>
+    #      QQuick3DCustomMaterial::m_dynamicTextureMaps
+    self.uglySide.call(
+        'ritual_set_22QQuick3DCustomMaterial20m_dynamicTextureMaps',
+        self._valueOf(value),
+    )
 
   @m_dirtyAttributes.SET
   def _setM_dirtyAttributes(self, value: int) -> None:

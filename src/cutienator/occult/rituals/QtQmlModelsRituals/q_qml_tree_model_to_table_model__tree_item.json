@@ -28,6 +28,19 @@
     ],
     "ritual_set_25QQmlTreeModelToTableModel8TreeItem8expanded": [
       "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QQmlTreeModelToTableModel__TreeItem": ["address"],
+    "ritual_list_add_QQmlTreeModelToTableModel__TreeItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlTreeModelToTableModel__TreeItem": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQmlTreeModelToTableModel__TreeItem": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlTreeModelToTableModel__TreeItem": [
+      "nothing", "address"
     ]
   }
 }

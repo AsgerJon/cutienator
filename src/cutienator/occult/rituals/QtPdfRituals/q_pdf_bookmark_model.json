@@ -41,6 +41,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QPdfBookmarkModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPdfBookmarkModel": ["address"],
     "ritual_own_ZNK17QPdfBookmarkModel4dataERK11QModelIndexi": [
       "address", "address", "address", "int"
     ],
@@ -55,6 +56,7 @@
     ],
     "ritual_own_ZNK17QPdfBookmarkModel11columnCountERK11QModelIndex": [
       "int", "address", "address"
-    ]
+    ],
+    "ritual_own_ZNK17QPdfBookmarkModel9roleNamesEv": ["address", "address"]
   }
 }

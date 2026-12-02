@@ -36,6 +36,7 @@
     "ritual_take_QNetworkAccessFileBackend": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QNetworkAccessFileBackend": ["address"],
     "ritual_own_ZN25QNetworkAccessFileBackend4openEv": [
       "nothing", "address"
     ],

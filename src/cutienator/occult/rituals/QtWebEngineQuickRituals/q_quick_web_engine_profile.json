@@ -213,6 +213,7 @@
     "ritual_ZNK22QQuickWebEngineProfile8settingsEv": ["address", "address"],
     "ritual_take_QQuickWebEngineProfile": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickWebEngineProfile": ["address"]
   }
 }

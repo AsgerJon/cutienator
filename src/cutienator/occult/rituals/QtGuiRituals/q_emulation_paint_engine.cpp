@@ -205,6 +205,84 @@ inline void QEmulationPaintEngine::fillBGRect(const QRectF &r)
     QVectorPath vp(pts, 4, nullptr, QVectorPath::RectangleHint);
     real_engine->fill(vp, state()->bgBrush);
 }
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 49, as _ZN21QEmulationPaintEngine4fillERK11QVectorPathRK6QBrush
+inline void QEmulationPaintEngine::fill(const QVectorPath &path, const QBrush &brush)
+{
+    QPainterState *s = state();
+
+    if (s->bgMode == Qt::OpaqueMode) {
+        Qt::BrushStyle style = brush.style();
+        if ((style >= Qt::Dense1Pattern && style <= Qt::DiagCrossPattern) || (style == Qt::TexturePattern ))
+            real_engine->fill(path, s->bgBrush);
+    }
+
+    Qt::BrushStyle style = qbrush_style(brush);
+    if (style >= Qt::LinearGradientPattern && style <= Qt::ConicalGradientPattern) {
+        QGradient::CoordinateMode coMode = brush.gradient()->coordinateMode();
+        if (coMode > QGradient::LogicalMode) {
+            QBrush copy = brush;
+            const QPaintDevice *d = real_engine->painter()->device();
+            QRectF r = (coMode == QGradient::StretchToDeviceMode) ? QRectF(0, 0, d->width(), d->height()) : path.controlPointRect();
+            combineXForm(&copy, r);
+            real_engine->fill(path, copy);
+            return;
+        }
+    } else if (style == Qt::TexturePattern) {
+        qreal dpr = qHasPixmapTexture(brush) ? brush.texture().devicePixelRatio() : brush.textureImage().devicePixelRatio();
+        if (!qFuzzyCompare(dpr, qreal(1.0))) {
+            QBrush copy = brush;
+            combineXForm(&copy, QRectF(0, 0, 1.0/dpr, 1.0/dpr));
+            real_engine->fill(path, copy);
+            return;
+        }
+    }
+
+    real_engine->fill(path, brush);
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 83, as _ZN21QEmulationPaintEngine6strokeERK11QVectorPathRK4QPen
+inline void QEmulationPaintEngine::stroke(const QVectorPath &path, const QPen &pen)
+{
+    QPainterState *s = state();
+
+    if (s->bgMode == Qt::OpaqueMode && pen.style() > Qt::SolidLine) {
+        QPen bgPen = pen;
+        bgPen.setBrush(s->bgBrush);
+        bgPen.setStyle(Qt::SolidLine);
+        real_engine->stroke(path, bgPen);
+    }
+
+    QBrush brush = pen.brush();
+    QPen copy = pen;
+    Qt::BrushStyle style = qbrush_style(brush);
+    if (style >= Qt::LinearGradientPattern && style <= Qt::ConicalGradientPattern ) {
+        QGradient::CoordinateMode coMode = brush.gradient()->coordinateMode();
+        if (coMode > QGradient::LogicalMode) {
+            const QPaintDevice *d = real_engine->painter()->device();
+            QRectF r = (coMode == QGradient::StretchToDeviceMode) ? QRectF(0, 0, d->width(), d->height()) : path.controlPointRect();
+            combineXForm(&brush, r);
+            copy.setBrush(brush);
+            real_engine->stroke(path, copy);
+            return;
+        }
+    }
+
+    real_engine->stroke(path, pen);
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 112, as _ZN21QEmulationPaintEngine4clipERK11QVectorPathN2Qt13ClipOperationE
+inline void QEmulationPaintEngine::clip(const QVectorPath &path, Qt::ClipOperation op)
+{
+    real_engine->clip(path, op);
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 12, as _ZN21QEmulationPaintEngineC1EP14QPaintEngineEx
+inline QEmulationPaintEngine::QEmulationPaintEngine(QPaintEngineEx *engine)
+    : real_engine(engine)
+{
+    QPaintEngine::state = real_engine->state();
+}
 //  -----------------------------------------------------------------------
 
 //  bool QEmulationPaintEngine::begin(QPaintDevice *pdev)

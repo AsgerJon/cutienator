@@ -59,6 +59,7 @@
     "ritual_ZNK21QQmlApplicationEngine6d_funcEv": ["address", "address"],
     "ritual_take_QQmlApplicationEngine": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQmlApplicationEngine": ["address"]
   }
 }

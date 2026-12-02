@@ -97,6 +97,7 @@
     "ritual_take_QPlatformMediaCaptureSession": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlatformMediaCaptureSession": ["address"],
     "ritual_own_ZN28QPlatformMediaCaptureSession9setCameraEP15QPlatformCamera": [
       "nothing", "address", "address"
     ],

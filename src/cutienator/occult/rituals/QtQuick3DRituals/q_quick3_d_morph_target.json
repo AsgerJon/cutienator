@@ -44,6 +44,7 @@
     "ritual_take_QQuick3DMorphTarget": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DMorphTarget": ["address"],
     "ritual_own_ZN19QQuick3DMorphTarget17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],

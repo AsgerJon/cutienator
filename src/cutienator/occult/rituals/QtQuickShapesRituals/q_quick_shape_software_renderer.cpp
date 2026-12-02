@@ -213,6 +213,78 @@ inline void QQuickShapeSoftwareRenderer::setNode(QQuickShapeSoftwareRenderNode *
     m_node = node;
     m_accDirty |= DirtyList;
 }
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapesoftwarerenderer.cpp, line 127, as local:qquickshapesoftwarerenderer.cpp:copyGradient
+static QBrush copyGradient(const QQuickShapeGradient *gradient, const QColor &color)
+{
+    if (const QQuickShapeLinearGradient *g = qobject_cast<const QQuickShapeLinearGradient *>(gradient)) {
+        QLinearGradient painterGradient(g->x1(), g->y1(), g->x2(), g->y2());
+        setupPainterGradient(&painterGradient, *g);
+        return QBrush(painterGradient);
+    } else if (const QQuickShapeRadialGradient *g = qobject_cast<const QQuickShapeRadialGradient *>(gradient)) {
+        QRadialGradient painterGradient(g->centerX(), g->centerY(), g->centerRadius(),
+                                        g->focalX(), g->focalY(), g->focalRadius());
+        setupPainterGradient(&painterGradient, *g);
+        return QBrush(painterGradient);
+    } else if (const QQuickShapeConicalGradient *g = qobject_cast<const QQuickShapeConicalGradient *>(gradient)) {
+        QConicalGradient painterGradient(g->centerX(), g->centerY(), g->angle());
+        setupPainterGradient(&painterGradient, *g);
+        return QBrush(painterGradient);
+    } else {
+        return QBrush(color);
+    }
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapesoftwarerenderer.cpp, line 10, as _ZN27QQuickShapeSoftwareRenderer9beginSyncEiPb
+inline void QQuickShapeSoftwareRenderer::beginSync(int totalCount, bool *countChanged)
+{
+    if (m_sp.size() != totalCount) {
+        m_sp.resize(totalCount);
+        m_accDirty |= DirtyList;
+        *countChanged = true;
+    } else {
+        *countChanged = false;
+    }
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapesoftwarerenderer.cpp, line 89, as _ZN27QQuickShapeSoftwareRenderer14setStrokeStyleEiN15QQuickShapePath11StrokeStyleEdRK5QListIdE
+inline void QQuickShapeSoftwareRenderer::setStrokeStyle(int index, QQuickShapePath::StrokeStyle strokeStyle,
+                                                    qreal dashOffset, const QList<qreal> &dashPattern)
+{
+    ShapePathGuiData &d(m_sp[index]);
+    switch (strokeStyle) {
+    case QQuickShapePath::SolidLine:
+        d.pen.setStyle(Qt::SolidLine);
+        break;
+    case QQuickShapePath::DashLine:
+        d.pen.setStyle(Qt::CustomDashLine);
+        d.pen.setDashPattern(dashPattern);
+        d.pen.setDashOffset(dashOffset);
+        break;
+    default:
+        break;
+    }
+    d.dirty |= DirtyPen;
+    m_accDirty |= DirtyPen;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapesoftwarerenderer.cpp, line 147, as _ZN27QQuickShapeSoftwareRenderer15setFillGradientEiP19QQuickShapeGradient
+inline void QQuickShapeSoftwareRenderer::setFillGradient(int index, QQuickShapeGradient *gradient)
+{
+    ShapePathGuiData &d(m_sp[index]);
+    d.brush = copyGradient(gradient, d.fillColor);
+    d.dirty |= DirtyBrush;
+    m_accDirty |= DirtyBrush;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapesoftwarerenderer.cpp, line 155, as _ZN27QQuickShapeSoftwareRenderer17setStrokeGradientEiP19QQuickShapeGradient
+inline void QQuickShapeSoftwareRenderer::setStrokeGradient(int index, QQuickShapeGradient *gradient)
+{
+    ShapePathGuiData &d(m_sp[index]);
+    d.pen.setBrush(copyGradient(gradient, d.pen.color()));
+    d.dirty |= DirtyPen;
+    m_accDirty |= DirtyPen;
+}
 //  -----------------------------------------------------------------------
 
 //  void QQuickShapeSoftwareRenderer::beginSync(int totalCount, bool

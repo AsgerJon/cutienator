@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
+from ..QtCore import QSet
 from . import QAbstractPhysicsNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -45,7 +48,9 @@ class QTriggerBody(QAbstractPhysicsNode):
   call so far, 9 names in all: 'metaObject', 'tr', 'registerCollision',
   'deregisterCollision', 'collisionCount', 'createPhysXBackend',
   'bodyEntered', 'bodyExited', 'collisionCountChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QTriggerBody
+  that Python can read are attributes, 1 in all: 'm_collisions'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,12 +144,31 @@ class QTriggerBody(QAbstractPhysicsNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTriggerBody, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_collisions = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_collisions.GET
+  def _getM_collisions(self) -> QSet[QAbstractPhysicsNode]:
+    """
+    Reads Qt's data member 'QSet<QAbstractPhysicsNode *>
+    QTriggerBody::m_collisions' in place: what it gives stands for the member
+    itself, and a change made through it changes this QTriggerBody. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QSet<QAbstractPhysicsNode *>
+    #      QTriggerBody::m_collisions
+    address = self.uglySide.call('ritual_get_12QTriggerBody12m_collisions')
+    return QSet[QAbstractPhysicsNode]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -176,6 +200,23 @@ class QTriggerBody(QAbstractPhysicsNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_collisions.SET
+  def _setM_collisions(self, value: QSet[QAbstractPhysicsNode]) -> None:
+    """
+    Writes Qt's data member 'QSet<QAbstractPhysicsNode *>
+    QTriggerBody::m_collisions'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[QAbstractPhysicsNode](value)
+    if not isinstance(value, QSet[QAbstractPhysicsNode]):
+      raise TypeException('m_collisions', value, QSet[QAbstractPhysicsNode])
+    #  writes the data member QSet<QAbstractPhysicsNode *>
+    #      QTriggerBody::m_collisions
+    self.uglySide.call(
+        'ritual_set_12QTriggerBody12m_collisions', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

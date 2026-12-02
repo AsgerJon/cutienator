@@ -12,11 +12,10 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QByteArray
 
 
@@ -32,8 +31,8 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 14 names in all: 'count', 'indexOf',
   'memberName', 'memberGroup', 'setMemberGroup', 'isVisible', 'setVisible',
   'isSignal', 'isSlot', 'inheritedFromWidget', 'declaredInClass',
-  'signature', 'parameterTypes', 'parameterNames'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'signature', 'parameterTypes', 'parameterNames'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,9 +43,7 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 20 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  4 of the 20 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -59,9 +56,6 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDesignerMemberSheetExtension.
-  - Each name of Qt's QDesignerMemberSheetExtension that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -76,26 +70,10 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDesignerMemberSheetExtension'
 
-  #  A C++ QDesignerMemberSheetExtension Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QDesignerMemberSheetExtension Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDesignerMemberSheetExtension'
-
-  #  The functions Qt calls itself that QDesignerMemberSheetExtension is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'parameterTypes': (
-          'QList<QByteArray> '
-          'QDesignerMemberSheetExtension::parameterTypes(int) const',
-      ),
-      'parameterNames': (
-          'QList<QByteArray> '
-          'QDesignerMemberSheetExtension::parameterNames(int) const',
-      ),
-  }
 
   #  The functions Qt calls itself that QDesignerMemberSheetExtension is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -182,6 +160,20 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
       'signature': (
           ('_ZNK29QDesignerMemberSheetExtension9signatureEi',
            ('address', 'text', ''),
+           (
+               ('int', 'number', ''),
+           )),
+      ),
+      'parameterTypes': (
+          ('_ZNK29QDesignerMemberSheetExtension14parameterTypesEi',
+           ('address', 'list', 'QList|QtCore:QByteArray'),
+           (
+               ('int', 'number', ''),
+           )),
+      ),
+      'parameterNames': (
+          ('_ZNK29QDesignerMemberSheetExtension14parameterNamesEi',
+           ('address', 'list', 'QList|QtCore:QByteArray'),
            (
                ('int', 'number', ''),
            )),
@@ -413,10 +405,14 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(int)
+  @abstract
   def parameterTypes(self, index: int) -> QList[QByteArray]:
     """
-    Calls Qt's 'QList<QByteArray>
-    QDesignerMemberSheetExtension::parameterTypes(int index) const'.
+    Qt's 'QList<QByteArray> QDesignerMemberSheetExtension::parameterTypes(int
+    index) const', an abstract method: a class built on
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#parameterTypes
@@ -433,21 +429,16 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     QList[QByteArray]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QByteArray> QDesignerMemberSheetExtension::parameterTypes(int
-    #      index) const
-    address = self._callAs(
-        'QDesignerMemberSheetExtension',
-        'ritual_ZNK29QDesignerMemberSheetExtension14parameterTypesEi',
-        index,
-    )
-    from ..QtCore import QByteArray
-    return QList[QByteArray]._cuteOwning(address)
 
   @overload(int)
+  @abstract
   def parameterNames(self, index: int) -> QList[QByteArray]:
     """
-    Calls Qt's 'QList<QByteArray>
-    QDesignerMemberSheetExtension::parameterNames(int index) const'.
+    Qt's 'QList<QByteArray> QDesignerMemberSheetExtension::parameterNames(int
+    index) const', an abstract method: a class built on
+    QDesignerMemberSheetExtension writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignermembersheetextension.html#parameterNames
@@ -464,15 +455,6 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
     QList[QByteArray]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QByteArray> QDesignerMemberSheetExtension::parameterNames(int
-    #      index) const
-    address = self._callAs(
-        'QDesignerMemberSheetExtension',
-        'ritual_ZNK29QDesignerMemberSheetExtension14parameterNamesEi',
-        index,
-    )
-    from ..QtCore import QByteArray
-    return QList[QByteArray]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -535,19 +517,20 @@ class QDesignerMemberSheetExtension(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QDesignerMemberSheetExtension::QDesignerMemberSheetExtension()':
-    the class is abstract, so C++ cannot make one, and the C++ class of ours
-    does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QDesignerMemberSheetExtension::QDesignerMemberSheetExtension()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignermembersheetextension.html
     """
-    raise NotImplementedError(
-        "'QDesignerMemberSheetExtension.__init__' has no cute function yet. "
-        "Qt's "
-        "'QDesignerMemberSheetExtension::QDesignerMemberSheetExtension()': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+    #  QDesignerMemberSheetExtension::QDesignerMemberSheetExtension()
+    self._noteCreation(QDesignerMemberSheetExtension, lambda: Rituals.call(
+        'ritual_ZN29QDesignerMemberSheetExtensionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

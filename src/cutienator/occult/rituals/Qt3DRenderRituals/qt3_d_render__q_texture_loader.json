@@ -44,6 +44,7 @@
     ],
     "ritual_take_Qt3DRender_QTextureLoader": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DRender_QTextureLoader": ["address"]
   }
 }

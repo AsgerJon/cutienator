@@ -26,6 +26,7 @@
     ],
     "ritual_take_QAmbientTemperatureSensor": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QAmbientTemperatureSensor": ["address"]
   }
 }

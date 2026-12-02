@@ -39,6 +39,7 @@
     ],
     "ritual_take_QInputDeviceManager": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QInputDeviceManager": ["address"]
   }
 }

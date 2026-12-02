@@ -74,11 +74,16 @@ APPLICATION_NAME = 'QCoreApplication'
 
 #  The names the package of a part lists before its cute classes, each
 #  with the stem of its file: what no generator of classes writes. In
-#  QtCore the lists and maps of Qt, which cutienator has by hand.
+#  QtCore the lists and maps of Qt, which cutienator has by hand; in
+#  QtDBus the replies of its calls.
 LISTED_FIRST = dict(
     QtCore=(
         ('QList', '_q_list'), ('QStringList', '_q_string_list'),
+        ('QSet', '_q_set'),
         ('QMap', '_q_map'), ('QHash', '_q_hash'),
+    ),
+    QtDBus=(
+        ('QDBusReply', '_q_d_bus_reply'),
     ),
 )
 

@@ -41,6 +41,7 @@
     ],
     "ritual_take_Qt3DRender_QSubtreeEnabler": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DRender_QSubtreeEnabler": ["address"]
   }
 }

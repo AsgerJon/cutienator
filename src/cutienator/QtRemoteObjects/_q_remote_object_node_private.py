@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList, QObjectPrivate
+from ..QtCore import QHash, QList, QObjectPrivate, QSet
 from . import QRemoteObjectNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -62,9 +62,10 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
   'handleNewAcquire', 'checkSignatures', 'q_func'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QRemoteObjectNodePrivate that Python can read are
-  attributes, 11 in all: 'registryAddress', 'registry', 'retryInterval',
-  'lastError', 'rxName', 'rxObjects', 'rxArgs', 'rxValue', 'persistedStore',
-  'm_heartbeatInterval', 'dynamicTypeManager'; see the section 'NAMESPACE'.
+  attributes, 13 in all: 'registryAddress', 'pendingReconnect',
+  'requestedUrls', 'registry', 'retryInterval', 'lastError', 'rxName',
+  'rxObjects', 'rxArgs', 'rxValue', 'persistedStore', 'm_heartbeatInterval',
+  'dynamicTypeManager'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -390,27 +391,22 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRemoteObjectNodePrivate'
 
-  #  A C++ QRemoteObjectNodePrivate Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QRemoteObjectNodePrivate Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRemoteObjectNodePrivate'
-
-  #  The functions Qt calls itself that QRemoteObjectNodePrivate is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'remoteObjectAddresses': (
-          'QRemoteObjectSourceLocations '
-          'QRemoteObjectNodePrivate::remoteObjectAddresses() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QRemoteObjectNodePrivate is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'remoteObjectAddresses': (
+          ('_ZNK24QRemoteObjectNodePrivate21remoteObjectAddressesEv',
+           ('address', 'map',
+            'QHash|str|QtRemoteObjects:QRemoteObjectSourceLocationInfo'),
+           ()),
+      ),
       'handleNewAcquire': (
           ('_ZN24QRemoteObjectNodePrivate16handleNewAcquireEPK11QMetaObject'
            'P20QRemoteObjectReplicaRK7QString',
@@ -436,6 +432,8 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   registryAddress = Field()
+  pendingReconnect = Field()
+  requestedUrls = Field()
   registry = Field()
   retryInterval = Field()
   lastError = Field()
@@ -467,6 +465,38 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
     )
     from ..QtCore import QUrl
     return QUrl._cuteInside(address, self)
+
+  @pendingReconnect.GET
+  def _getPendingReconnect(self) -> QSet[QtROClientIoDevice]:
+    """
+    Reads Qt's data member 'QSet<QtROClientIoDevice *>
+    QRemoteObjectNodePrivate::pendingReconnect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRemoteObjectNodePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QtROClientIoDevice *>
+    #      QRemoteObjectNodePrivate::pendingReconnect
+    address = self.uglySide.call(
+        'ritual_get_24QRemoteObjectNodePrivate16pendingReconnect',
+    )
+    from . import QtROClientIoDevice
+    return QSet[QtROClientIoDevice]._cuteInside(address, self)
+
+  @requestedUrls.GET
+  def _getRequestedUrls(self) -> QSet[QUrl]:
+    """
+    Reads Qt's data member 'QSet<QUrl>
+    QRemoteObjectNodePrivate::requestedUrls' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QRemoteObjectNodePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QUrl>
+    #      QRemoteObjectNodePrivate::requestedUrls
+    address = self.uglySide.call(
+        'ritual_get_24QRemoteObjectNodePrivate13requestedUrls',
+    )
+    from ..QtCore import QUrl
+    return QSet[QUrl]._cuteInside(address, self)
 
   @registry.GET
   def _getRegistry(self) -> Optional[QRemoteObjectRegistry]:
@@ -619,9 +649,12 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
     """
     #  QRemoteObjectSourceLocations
     #      QRemoteObjectNodePrivate::remoteObjectAddresses() const
-    address = self.uglySide.call(
-        'ritual_ZNK24QRemoteObjectNodePrivate21remoteObjectAddressesEv',
-    )
+    ritual = 'ritual_ZNK24QRemoteObjectNodePrivate21remoteObjectAddressesEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK24QRemoteObjectNodePrivate21remoteObjectAddressesE'
+          'v')
+    address = self.uglySide.call(ritual)
     from . import QRemoteObjectSourceLocationInfo
     return QHash[str, QRemoteObjectSourceLocationInfo]._cuteOwning(address)
 
@@ -641,6 +674,45 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
     #  writes the data member QUrl QRemoteObjectNodePrivate::registryAddress
     self.uglySide.call(
         'ritual_set_24QRemoteObjectNodePrivate15registryAddress',
+        self._valueOf(value),
+    )
+
+  @pendingReconnect.SET
+  def _setPendingReconnect(self, value: QSet[QtROClientIoDevice]) -> None:
+    """
+    Writes Qt's data member 'QSet<QtROClientIoDevice *>
+    QRemoteObjectNodePrivate::pendingReconnect'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QtROClientIoDevice
+    if isinstance(value, (list, tuple)):
+      value = QSet[QtROClientIoDevice](value)
+    if not isinstance(value, QSet[QtROClientIoDevice]):
+      raise TypeException(
+          'pendingReconnect', value, QSet[QtROClientIoDevice])
+    #  writes the data member QSet<QtROClientIoDevice *>
+    #      QRemoteObjectNodePrivate::pendingReconnect
+    self.uglySide.call(
+        'ritual_set_24QRemoteObjectNodePrivate16pendingReconnect',
+        self._valueOf(value),
+    )
+
+  @requestedUrls.SET
+  def _setRequestedUrls(self, value: QSet[QUrl]) -> None:
+    """
+    Writes Qt's data member 'QSet<QUrl>
+    QRemoteObjectNodePrivate::requestedUrls'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if isinstance(value, (list, tuple)):
+      value = QSet[QUrl](value)
+    if not isinstance(value, QSet[QUrl]):
+      raise TypeException('requestedUrls', value, QSet[QUrl])
+    #  writes the data member QSet<QUrl>
+    #      QRemoteObjectNodePrivate::requestedUrls
+    self.uglySide.call(
+        'ritual_set_24QRemoteObjectNodePrivate13requestedUrls',
         self._valueOf(value),
     )
 

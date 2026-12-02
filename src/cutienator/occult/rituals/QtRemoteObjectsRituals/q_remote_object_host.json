@@ -37,6 +37,7 @@
     "ritual_ZN17QRemoteObjectHost6d_funcEv": ["address", "address"],
     "ritual_ZNK17QRemoteObjectHost6d_funcEv": ["address", "address"],
     "ritual_take_QRemoteObjectHost": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QRemoteObjectHost": ["address"],
     "ritual_own_ZNK17QRemoteObjectHost7hostUrlEv": ["address", "address"],
     "ritual_own_ZN17QRemoteObjectHost10setHostUrlERK4QUrlN21QRemoteObjectHostBase14AllowedSchemasE": [
       "bool", "address", "address", "int"

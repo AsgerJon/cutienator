@@ -91,6 +91,7 @@
       "long long", "address", "chars", "long long"
     ],
     "ritual_take_QLocalSocket": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QLocalSocket": ["address"],
     "ritual_own_ZNK12QLocalSocket12isSequentialEv": ["bool", "address"],
     "ritual_own_ZNK12QLocalSocket14bytesAvailableEv": [
       "long long", "address"

@@ -62,6 +62,9 @@
       "bool", "address", "address"
     ],
     "ritual_own_ZN17QAccessibleTabBar9selectAllEv": ["bool", "address"],
-    "ritual_own_ZN17QAccessibleTabBar5clearEv": ["bool", "address"]
+    "ritual_own_ZN17QAccessibleTabBar5clearEv": ["bool", "address"],
+    "ritual_own_ZNK17QAccessibleTabBar13selectedItemsEv": [
+      "address", "address"
+    ]
   }
 }

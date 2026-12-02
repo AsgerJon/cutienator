@@ -111,6 +111,7 @@
     "ritual_take_QAbstractTextDocumentLayout": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAbstractTextDocumentLayout": ["address"],
     "ritual_own_ZN27QAbstractTextDocumentLayout18resizeInlineObjectE17QTextInlineObjectiRK11QTextFormat": [
       "nothing", "address", "address", "int", "address"
     ],

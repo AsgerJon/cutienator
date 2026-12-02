@@ -41,6 +41,7 @@
       "size_t"
     ],
     "ritual_take_QmlLidReading": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QmlLidReading": ["address"],
     "ritual_own_ZNK13QmlLidReading7readingEv": ["address", "address"],
     "ritual_own_ZN13QmlLidReading13readingUpdateEv": ["nothing", "address"],
     "ritual_drop_QmlLidReading__QBindable_bool": ["nothing", "address"],

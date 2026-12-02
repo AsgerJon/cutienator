@@ -65,6 +65,7 @@
     "ritual_ZN13QQuickMenuBar6d_funcEv": ["address", "address"],
     "ritual_ZNK13QQuickMenuBar6d_funcEv": ["address", "address"],
     "ritual_take_QQuickMenuBar": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickMenuBar": ["address"],
     "ritual_own_ZN13QQuickMenuBar11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
     ],

@@ -21,6 +21,7 @@
       "nothing", "address", "int", "address", "address", "int"
     ],
     "ritual_take_QSGVideoTexture": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSGVideoTexture": ["address"],
     "ritual_own_ZNK15QSGVideoTexture13comparisonKeyEv": [
       "long long", "address"
     ],

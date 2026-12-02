@@ -43,6 +43,7 @@
       "nothing", "address", "int"
     ],
     "ritual_take_ChartValueAxisX": ["bool", "address", "chars", "address"],
+    "ritual_method_list_ChartValueAxisX": ["address"],
     "ritual_own_ZNK15ChartValueAxisX8sizeHintEN2Qt8SizeHintERK6QSizeF": [
       "address", "address", "int", "address"
     ],
@@ -51,6 +52,9 @@
     ],
     "ritual_drop_ChartValueAxisX__QList_qreal": ["nothing", "address"],
     "ritual_get_15ChartValueAxisX6m_axis": ["address", "address"],
-    "ritual_set_15ChartValueAxisX6m_axis": ["nothing", "address", "address"]
+    "ritual_set_15ChartValueAxisX6m_axis": ["nothing", "address", "address"],
+    "ritual_own_ZNK15ChartValueAxisX15calculateLayoutEv": [
+      "address", "address"
+    ]
   }
 }

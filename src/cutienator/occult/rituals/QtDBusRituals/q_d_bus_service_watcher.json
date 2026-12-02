@@ -60,6 +60,7 @@
     "ritual_take_QDBusServiceWatcher": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDBusServiceWatcher": ["address"],
     "ritual_drop_QDBusServiceWatcher__QBindable_QStringList": [
       "nothing", "address"
     ],

@@ -17,7 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 
 
 class QSSGRenderGraphObject(CuteMixin, metaclass=MetaCute):
@@ -512,4 +512,17 @@ QList.createKind(
     size='ritual_list_size_QSSGRenderGraphObject_ptr',
     at='ritual_list_at_QSSGRenderGraphObject_ptr',
     drop='ritual_list_drop_QSSGRenderGraphObject_ptr',
+)
+
+
+#  Qt's 'QSet<QSSGRenderGraphObject *>': the set of QSSGRenderGraphObject,
+#  which 'QSet[QSSGRenderGraphObject]' gives. It is made here, so that there
+#  is one as soon as there can be a QSSGRenderGraphObject.
+QSet.createKind(
+    QSSGRenderGraphObject, 'address',
+    make='ritual_qset_make_QSSGRenderGraphObject_ptr',
+    add='ritual_qset_add_QSSGRenderGraphObject_ptr',
+    size='ritual_qset_size_QSSGRenderGraphObject_ptr',
+    at='ritual_qset_at_QSSGRenderGraphObject_ptr',
+    drop='ritual_qset_drop_QSSGRenderGraphObject_ptr',
 )

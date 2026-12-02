@@ -523,6 +523,285 @@ inline void QNetworkHeadersPrivate::invalidateHeaderCache()
     rawHeaderCache.headersList.clear();
     rawHeaderCache.isCached = false;
 }
+
+//  from src/network/access/qnetworkrequest.cpp, line 1263, as local:qnetworkrequest.cpp:toWellKnownHeader
+static std::optional<QHttpHeaders::WellKnownHeader> toWellKnownHeader(QNetworkRequest::KnownHeaders key)
+{
+    auto pred = [key](const HeaderPair &pair) { return pair.knownHeader == key; };
+    const auto it = std::find_if(std::begin(knownHeadersArr), std::end(knownHeadersArr), pred);
+    if (it == std::end(knownHeadersArr))
+        return std::nullopt;
+    return it->wellKnownHeader;
+}
+
+//  from src/network/access/qnetworkrequest.cpp, line 1286, as local:qnetworkrequest.cpp:makeCookieHeader@1286
+static QByteArray makeCookieHeader(const QVariant &value, QNetworkCookie::RawForm type,
+                                   QByteArrayView separator)
+{
+    const QList<QNetworkCookie> *cookies = get_if<QList<QNetworkCookie>>(&value);
+    if (!cookies)
+        return {};
+    return makeCookieHeader(*cookies, type, separator);
+}
+
+//  from src/network/access/qnetworkrequest.cpp, line 1295, as local:qnetworkrequest.cpp:headerValue
+static QByteArray headerValue(QNetworkRequest::KnownHeaders header, const QVariant &value)
+{
+    switch (header) {
+    case QNetworkRequest::ContentTypeHeader:
+    case QNetworkRequest::ContentLengthHeader:
+    case QNetworkRequest::ContentDispositionHeader:
+    case QNetworkRequest::UserAgentHeader:
+    case QNetworkRequest::ServerHeader:
+    case QNetworkRequest::ETagHeader:
+    case QNetworkRequest::IfMatchHeader:
+    case QNetworkRequest::IfNoneMatchHeader:
+        return value.toByteArray();
+
+    case QNetworkRequest::LocationHeader:
+        switch (value.userType()) {
+        case QMetaType::QUrl:
+            return value.toUrl().toEncoded();
+
+        default:
+            return value.toByteArray();
+        }
+
+    case QNetworkRequest::LastModifiedHeader:
+    case QNetworkRequest::IfModifiedSinceHeader:
+        switch (value.userType()) {
+            // Generate RFC 1123/822 dates:
+        case QMetaType::QDate:
+            return QNetworkHeadersPrivate::toHttpDate(value.toDate().startOfDay(QTimeZone::UTC));
+        case QMetaType::QDateTime:
+            return QNetworkHeadersPrivate::toHttpDate(value.toDateTime());
+
+        default:
+            return value.toByteArray();
+        }
+
+    case QNetworkRequest::CookieHeader:
+        return makeCookieHeader(value, QNetworkCookie::NameAndValueOnly, "; ");
+
+    case QNetworkRequest::SetCookieHeader:
+        return makeCookieHeader(value, QNetworkCookie::Full, ", ");
+
+    default:
+        Q_UNREACHABLE_RETURN({});
+    }
+}
+
+//  from src/network/access/qnetworkrequest.cpp, line 1456, as local:qnetworkrequest.cpp:parseIfNoneMatch
+static QStringList parseIfNoneMatch(QByteArrayView raw)
+{
+    return parseMatchImpl(raw, [](QByteArrayView element) {
+        return (element.startsWith('"') || element.startsWith(R"(W/")")) && element.endsWith('"');
+    });
+}
+
+//  from src/network/access/qnetworkrequest.cpp, line 1464, as local:qnetworkrequest.cpp:parseHeaderValue
+static QVariant parseHeaderValue(QNetworkRequest::KnownHeaders header, QByteArrayView value)
+{
+    // header is always a valid value
+    switch (header) {
+    case QNetworkRequest::UserAgentHeader:
+    case QNetworkRequest::ServerHeader:
+    case QNetworkRequest::ContentTypeHeader:
+    case QNetworkRequest::ContentDispositionHeader:
+        // copy exactly, convert to QString
+        return QString::fromLatin1(value);
+
+    case QNetworkRequest::ContentLengthHeader: {
+        bool ok;
+        qint64 result = QByteArrayView(value).trimmed().toLongLong(&ok);
+        if (ok)
+            return result;
+        return QVariant();
+    }
+
+    case QNetworkRequest::LocationHeader: {
+        QUrl result = QUrl::fromEncoded(value, QUrl::StrictMode);
+        if (result.isValid() && !result.scheme().isEmpty())
+            return result;
+        return QVariant();
+    }
+
+    case QNetworkRequest::LastModifiedHeader:
+    case QNetworkRequest::IfModifiedSinceHeader:
+        return parseHttpDate(value);
+
+    case QNetworkRequest::ETagHeader:
+        return parseETag(value);
+
+    case QNetworkRequest::IfMatchHeader:
+        return parseIfMatch(value);
+
+    case QNetworkRequest::IfNoneMatchHeader:
+        return parseIfNoneMatch(value);
+
+    case QNetworkRequest::CookieHeader:
+        return QVariant::fromValue(parseCookieHeader(value));
+
+    case QNetworkRequest::SetCookieHeader:
+        return QVariant::fromValue(QNetworkCookie::parseCookies(value));
+
+    default:
+        Q_UNREACHABLE_RETURN({});
+    }
+}
+
+//  from src/network/access/qnetworkrequest.cpp, line 1514, as local:qnetworkrequest.cpp:parseHeaderValue@1514
+static QVariant parseHeaderValue(QNetworkRequest::KnownHeaders header, QList<QByteArray> values)
+{
+    if (values.empty())
+        return QVariant();
+
+    // header is always a valid value
+    switch (header) {
+    case QNetworkRequest::IfMatchHeader: {
+        QStringList res;
+        for (const auto &val : values)
+            res << parseIfMatch(val);
+        return res;
+    }
+    case QNetworkRequest::IfNoneMatchHeader: {
+        QStringList res;
+        for (const auto &val : values)
+            res << parseIfNoneMatch(val);
+        return res;
+    }
+    case QNetworkRequest::CookieHeader: {
+        auto listOpt = QNetworkHeadersPrivate::toCookieList(values);
+        return listOpt.has_value() ? QVariant::fromValue(listOpt.value()) : QVariant();
+    }
+    case QNetworkRequest::SetCookieHeader: {
+        QList<QNetworkCookie> res;
+        for (const auto &val : values)
+            res << QNetworkCookie::parseCookies(val);
+        return QVariant::fromValue(res);
+    }
+    default:
+        return parseHeaderValue(header, values.first());
+    }
+    return QVariant();
+}
+
+//  from src/network/access/qnetworkrequest.cpp, line 1555, as local:qnetworkrequest.cpp:isSetCookie@1555
+static bool isSetCookie(QHttpHeaders::WellKnownHeader name)
+{
+    return name == QHttpHeaders::WellKnownHeader::SetCookie;
+}
+
+//  from src/network/access/qnetworkrequest.cpp, line 1628, as _ZN22QNetworkHeadersPrivate12setRawHeaderERK10QByteArrayS2_
+inline void QNetworkHeadersPrivate::setRawHeader(const QByteArray &key, const QByteArray &value)
+{
+    if (key.isEmpty())
+        // refuse to accept an empty raw header
+        return;
+
+    setFromRawHeader(httpHeaders, key, value);
+    parseAndSetHeader(key, value);
+
+    invalidateHeaderCache();
+}
+
+//  from src/network/access/qnetworkrequest.cpp, line 1640, as _ZN22QNetworkHeadersPrivate15setCookedHeaderEN15QNetworkRequest12KnownHeadersERK8QVariant
+inline void QNetworkHeadersPrivate::setCookedHeader(QNetworkRequest::KnownHeaders header,
+                                             const QVariant &value)
+{
+    const auto wellKnownOpt = toWellKnownHeader(header);
+    if (!wellKnownOpt) {
+        // verifies that \a header is a known value
+        qWarning("QNetworkRequest::setHeader: invalid header value KnownHeader(%d) received", header);
+        return;
+    }
+
+    if (value.isNull()) {
+        httpHeaders.removeAll(wellKnownOpt.value());
+        cookedHeaders.remove(header);
+    } else {
+        QByteArray rawValue = headerValue(header, value);
+        if (rawValue.isEmpty()) {
+            qWarning("QNetworkRequest::setHeader: QVariant of type %s cannot be used with header %s",
+                     value.typeName(),
+                     QHttpHeaders::wellKnownHeaderName(wellKnownOpt.value()).constData());
+            return;
+        }
+
+        setFromRawHeader(httpHeaders, wellKnownOpt.value(), rawValue);
+        cookedHeaders.insert(header, value);
+    }
+
+    invalidateHeaderCache();
+}
+
+//  from src/network/access/qnetworkrequest.cpp, line 1674, as _ZN22QNetworkHeadersPrivate10setHeadersERK12QHttpHeaders
+inline void QNetworkHeadersPrivate::setHeaders(const QHttpHeaders &newHeaders)
+{
+    httpHeaders = newHeaders;
+    setCookedFromHttp(httpHeaders);
+    invalidateHeaderCache();
+}
+
+//  from src/network/access/qnetworkrequest.cpp, line 1681, as _ZN22QNetworkHeadersPrivate10setHeadersEO12QHttpHeaders
+inline void QNetworkHeadersPrivate::setHeaders(QHttpHeaders &&newHeaders)
+{
+    httpHeaders = std::move(newHeaders);
+    setCookedFromHttp(httpHeaders);
+    invalidateHeaderCache();
+}
+
+//  from src/network/access/qnetworkrequest.cpp, line 1938, as _ZN22QNetworkHeadersPrivate17setCookedFromHttpERK12QHttpHeaders
+inline void QNetworkHeadersPrivate::setCookedFromHttp(const QHttpHeaders &newHeaders)
+{
+    cookedHeaders.clear();
+
+    QMap<QNetworkRequest::KnownHeaders, QList<QByteArray>> multipleHeadersMap;
+    for (int i = 0; i < newHeaders.size(); ++i) {
+        const auto name = newHeaders.nameAt(i);
+        const auto value = newHeaders.valueAt(i);
+
+        const int parsedKeyAsInt = parseHeaderName(name);
+        if (parsedKeyAsInt == -1)
+            continue;
+
+        const QNetworkRequest::KnownHeaders parsedKey
+                = static_cast<QNetworkRequest::KnownHeaders>(parsedKeyAsInt);
+
+        auto &list = multipleHeadersMap[parsedKey];
+        list.append(value.toByteArray());
+    }
+
+    for (auto i = multipleHeadersMap.cbegin(), end = multipleHeadersMap.cend(); i != end; ++i)
+        cookedHeaders.insert(i.key(), parseHeaderValue(i.key(), i.value()));
+}
+
+//  from src/network/access/qnetworkrequest.cpp, line 1707, as _ZN22QNetworkHeadersPrivate17parseAndSetHeaderE14QByteArrayViewS0_
+inline void QNetworkHeadersPrivate::parseAndSetHeader(QByteArrayView key, QByteArrayView value)
+{
+    // is it a known header?
+    const int parsedKeyAsInt = parseHeaderName(key);
+    if (parsedKeyAsInt != -1) {
+        const QNetworkRequest::KnownHeaders parsedKey
+                = static_cast<QNetworkRequest::KnownHeaders>(parsedKeyAsInt);
+        parseAndSetHeader(parsedKey, value);
+    }
+}
+
+//  from src/network/access/qnetworkrequest.cpp, line 1718, as _ZN22QNetworkHeadersPrivate17parseAndSetHeaderEN15QNetworkRequest12KnownHeadersE14QByteArrayView
+inline void QNetworkHeadersPrivate::parseAndSetHeader(QNetworkRequest::KnownHeaders key,
+                                               QByteArrayView value)
+{
+    if (value.isNull()) {
+        cookedHeaders.remove(key);
+    } else if (key == QNetworkRequest::ContentLengthHeader
+               && cookedHeaders.contains(QNetworkRequest::ContentLengthHeader)) {
+        // Only set the cooked header "Content-Length" once.
+        // See bug QTBUG-15311
+    } else {
+        cookedHeaders.insert(key, parseHeaderValue(key, value));
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  const RawHeadersList &QNetworkHeadersPrivate::allRawHeaders() const

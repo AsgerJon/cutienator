@@ -250,6 +250,7 @@
     ],
     "ritual_take_QItemModelSurfaceDataProxy": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QItemModelSurfaceDataProxy": ["address"]
   }
 }

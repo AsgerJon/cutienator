@@ -138,31 +138,32 @@ class QNetworkCookieJar(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNetworkCookieJar'
 
-  #  A C++ QNetworkCookieJar Python makes is of a C++ class of ours, in which
+  #  A C++ QNetworkCookieJar Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QNetworkCookieJar'
-
-  #  The functions Qt calls itself that QNetworkCookieJar is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'cookiesForUrl': (
-          'QList<QNetworkCookie> QNetworkCookieJar::cookiesForUrl(const '
-          'QUrl &) const',
-      ),
-      'setCookiesFromUrl': (
-          'bool QNetworkCookieJar::setCookiesFromUrl(const '
-          'QList<QNetworkCookie> &, const QUrl &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QNetworkCookieJar is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'cookiesForUrl': (
+          ('_ZNK17QNetworkCookieJar13cookiesForUrlERK4QUrl',
+           ('address', 'list', 'QList|QtNetwork:QNetworkCookie'),
+           (
+               ('address', 'value', 'QtCore:QUrl'),
+           )),
+      ),
+      'setCookiesFromUrl': (
+          ('_ZN17QNetworkCookieJar17setCookiesFromUrlERK5QListI14QNetworkCo'
+           'okieERK4QUrl',
+           ('bool', 'number', ''),
+           (
+               ('address', 'list', 'QList|QtNetwork:QNetworkCookie'),
+               ('address', 'value', 'QtCore:QUrl'),
+           )),
+      ),
       'insertCookie': (
           ('_ZN17QNetworkCookieJar12insertCookieERK14QNetworkCookie',
            ('bool', 'number', ''),
@@ -250,10 +251,10 @@ class QNetworkCookieJar(QObject):
     """
     #  QList<QNetworkCookie> QNetworkCookieJar::cookiesForUrl(const QUrl
     #      &url) const
-    address = self.uglySide.call(
-        'ritual_ZNK17QNetworkCookieJar13cookiesForUrlERK4QUrl',
-        self._valueOf(url),
-    )
+    ritual = 'ritual_ZNK17QNetworkCookieJar13cookiesForUrlERK4QUrl'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QNetworkCookieJar13cookiesForUrlERK4QUrl'
+    address = self.uglySide.call(ritual, self._valueOf(url))
     from . import QNetworkCookie
     return QList[QNetworkCookie]._cuteOwning(address)
 
@@ -338,10 +339,15 @@ class QNetworkCookieJar(QObject):
     """
     #  bool QNetworkCookieJar::setCookiesFromUrl(const QList<QNetworkCookie>
     #      &cookieList, const QUrl &url)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN17QNetworkCookieJar17setCookiesFromUrlERK5QListI14QNetwor'
-        'kCookieERK4QUrl',
-        self._valueOf(cookieList), self._valueOf(url),
+        'kCookieERK4QUrl')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QNetworkCookieJar17setCookiesFromUrlERK5QListI14Q'
+          'NetworkCookieERK4QUrl')
+    return self.uglySide.call(
+        ritual, self._valueOf(cookieList), self._valueOf(url),
     )
 
   @overload(QList[QNetworkCookie])

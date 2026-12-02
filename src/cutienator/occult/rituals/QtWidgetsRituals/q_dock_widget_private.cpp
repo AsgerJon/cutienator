@@ -333,6 +333,65 @@ inline void QDockWidgetPrivate::recalculatePressPos(QResizeEvent *event)
     qreal ratio = event->oldSize().width() / (1.0 * event->size().width());
     state->pressPos.setX(state->pressPos.x() / ratio);
 }
+
+//  from src/widgets/widgets/qdockwidget.cpp, line 57, as local:qdockwidget.cpp:hasFeature@57
+static inline bool hasFeature(const QDockWidget *dockwidget, QDockWidget::DockWidgetFeature feature)
+{ return (dockwidget->features() & feature) == feature; }
+
+//  from src/widgets/widgets/qdockwidget.cpp, line 678, as _ZN18QDockWidgetPrivate13updateButtonsEv
+inline void QDockWidgetPrivate::updateButtons()
+{
+    Q_Q(QDockWidget);
+    QDockWidgetLayout *dwLayout = qobject_cast<QDockWidgetLayout*>(layout);
+
+    QStyleOptionDockWidget opt;
+    q->initStyleOption(&opt);
+
+    bool customTitleBar = dwLayout->widgetForRole(QDockWidgetLayout::TitleBar) != nullptr;
+    bool nativeDeco = dwLayout->nativeWindowDeco();
+    bool hideButtons = nativeDeco || customTitleBar;
+
+    bool canClose = hasFeature(this, QDockWidget::DockWidgetClosable);
+    bool canFloat = hasFeature(this, QDockWidget::DockWidgetFloatable);
+
+    QAbstractButton *button
+        = qobject_cast<QAbstractButton*>(dwLayout->widgetForRole(QDockWidgetLayout::FloatButton));
+    button->setIcon(q->style()->standardIcon(QStyle::SP_TitleBarNormalButton, &opt, q));
+    button->setVisible(canFloat && !hideButtons);
+#if QT_CONFIG(accessibility)
+    //: Accessible name for button undocking a dock widget (floating state)
+    button->setAccessibleName(QDockWidget::tr("Float"));
+    button->setAccessibleDescription(QDockWidget::tr("Undocks and re-attaches the dock widget"));
+#endif
+    button
+        = qobject_cast <QAbstractButton*>(dwLayout->widgetForRole(QDockWidgetLayout::CloseButton));
+    button->setIcon(q->style()->standardIcon(QStyle::SP_TitleBarCloseButton, &opt, q));
+    button->setVisible(canClose && !hideButtons);
+#if QT_CONFIG(accessibility)
+    //: Accessible name for button closing a dock widget
+    button->setAccessibleName(QDockWidget::tr("Close"));
+    button->setAccessibleDescription(QDockWidget::tr("Closes the dock widget"));
+#endif
+
+    layout->invalidate();
+}
+
+//  from src/widgets/widgets/qdockwidget.cpp, line 947, as _ZN18QDockWidgetPrivate21mouseDoubleClickEventEP11QMouseEvent
+inline bool QDockWidgetPrivate::mouseDoubleClickEvent(QMouseEvent *event)
+{
+    QDockWidgetLayout *dwLayout = qobject_cast<QDockWidgetLayout*>(layout);
+
+    if (!dwLayout->nativeWindowDeco()) {
+        QRect titleArea = dwLayout->titleArea();
+
+        if (event->button() == Qt::LeftButton && titleArea.contains(event->position().toPoint()) &&
+            hasFeature(this, QDockWidget::DockWidgetFloatable)) {
+            toggleTopLevel();
+            return true;
+        }
+    }
+    return false;
+}
 //  -----------------------------------------------------------------------
 
 //  QDockWidget *QDockWidgetPrivate::q_func()

@@ -29,6 +29,7 @@
     "ritual_ZN11QPanGesture15setAccelerationEd": [
       "nothing", "address", "double"
     ],
-    "ritual_take_QPanGesture": ["bool", "address", "chars", "address"]
+    "ritual_take_QPanGesture": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPanGesture": ["address"]
   }
 }

@@ -71,6 +71,7 @@
     "ritual_take_qdesigner_internal_Layout": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_Layout": ["address"],
     "ritual_own_ZN18qdesigner_internal6Layout5setupEv": [
       "nothing", "address"
     ],

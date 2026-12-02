@@ -60,6 +60,7 @@
     "ritual_ZN14QQuickTreeView6d_funcEv": ["address", "address"],
     "ritual_ZNK14QQuickTreeView6d_funcEv": ["address", "address"],
     "ritual_take_QQuickTreeView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickTreeView": ["address"],
     "ritual_own_ZNK14QQuickTreeView10modelIndexERK6QPoint": [
       "address", "address", "address"
     ],

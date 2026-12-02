@@ -73,8 +73,8 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
   ------------------
 
   1 of the 23 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -130,8 +130,8 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQuickAbstractPathRenderer'
 
-  #  A C++ QQuickAbstractPathRenderer Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickAbstractPathRenderer Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickAbstractPathRenderer'
 
@@ -147,10 +147,6 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
       'setAsyncCallback': (
           'void QQuickAbstractPathRenderer::setAsyncCallback(void (*)(void '
           '*), void *)',
-      ),
-      'setStrokeStyle': (
-          'void QQuickAbstractPathRenderer::setStrokeStyle(int, '
-          'QQuickShapePath::StrokeStyle, qreal, const QList<qreal> &)',
       ),
   }
 
@@ -228,6 +224,17 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
            (
                ('int', 'number', ''),
                ('int', 'enum', 'QtQuickShapes:QQuickShapePath.CapStyle'),
+           )),
+      ),
+      'setStrokeStyle': (
+          ('_ZN26QQuickAbstractPathRenderer14setStrokeStyleEiN15QQuickShape'
+           'Path11StrokeStyleEdRK5QListIdE',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'number', ''),
+               ('int', 'enum', 'QtQuickShapes:QQuickShapePath.StrokeStyle'),
+               ('double', 'number', ''),
+               ('address', 'list', 'QList|number:qreal'),
            )),
       ),
       'setFillColor': (
@@ -561,6 +568,7 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(int, QQuickShapePath.StrokeStyle, float, QList[float])
+  @abstract
   def setStrokeStyle(
       self,
       index: int,
@@ -569,9 +577,12 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
       dashPattern: QList[float],
   ) -> None:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::setStrokeStyle(int index,
+    Qt's 'void QQuickAbstractPathRenderer::setStrokeStyle(int index,
     QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
-    QList<qreal> &dashPattern)'.
+    QList<qreal> &dashPattern)', an abstract method: a class built on
+    QQuickAbstractPathRenderer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#setStrokeStyle
@@ -593,14 +604,6 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QQuickAbstractPathRenderer::setStrokeStyle(int index,
-    #      QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
-    #      QList<qreal> &dashPattern)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer14setStrokeStyleEiN15QQuickSh'
-        'apePath11StrokeStyleEdRK5QListIdE',
-        index, strokeStyle.value, dashOffset, self._valueOf(dashPattern),
-    )
 
   @overload(int, QColor)
   @abstract
@@ -808,14 +811,14 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QQuickAbstractPathRenderer::QQuickAbstractPathRenderer()': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    class is abstract, so C++ cannot make one, and the Cute++ class does not
+    fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QQuickAbstractPathRenderer.__init__' has no cute function yet. "
         "Qt's 'QQuickAbstractPathRenderer::QQuickAbstractPathRenderer()': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+        "the class is abstract, so C++ cannot make one, and the Cute++ "
+        "class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

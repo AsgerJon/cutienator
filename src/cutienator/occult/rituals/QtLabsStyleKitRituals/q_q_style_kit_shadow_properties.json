@@ -89,6 +89,7 @@
     ],
     "ritual_take_QQStyleKitShadowProperties": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQStyleKitShadowProperties": ["address"]
   }
 }

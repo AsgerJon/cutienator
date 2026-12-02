@@ -134,3 +134,46 @@ void ritual_set_20QQmlDelayedCallQueue19DelayedFunctionCall9m_guarded(
     bool value) {
   self->m_guarded = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQmlDelayedCallQueue::DelayedFunctionCall>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlDelayedCallQueue::DelayedFunctionCall> *ritual_list_make_QQmlDelayedCallQueue__DelayedFunctionCall() {
+  return new QList<QQmlDelayedCallQueue::DelayedFunctionCall>();
+}
+
+//  void QList<QQmlDelayedCallQueue::DelayedFunctionCall>::append(const
+//      QQmlDelayedCallQueue::DelayedFunctionCall &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlDelayedCallQueue__DelayedFunctionCall(
+    QList<QQmlDelayedCallQueue::DelayedFunctionCall> *self,
+    const QQmlDelayedCallQueue::DelayedFunctionCall *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlDelayedCallQueue::DelayedFunctionCall>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlDelayedCallQueue__DelayedFunctionCall(
+    const QList<QQmlDelayedCallQueue::DelayedFunctionCall> *self) {
+  return self->size();
+}
+
+//  const QQmlDelayedCallQueue::DelayedFunctionCall
+//      &QList<QQmlDelayedCallQueue::DelayedFunctionCall>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQmlDelayedCallQueue::DelayedFunctionCall *ritual_list_at_QQmlDelayedCallQueue__DelayedFunctionCall(
+    const QList<QQmlDelayedCallQueue::DelayedFunctionCall> *self,
+    long long index) {
+  return new QQmlDelayedCallQueue::DelayedFunctionCall(self->at(index));
+}
+
+//  QList<QQmlDelayedCallQueue::DelayedFunctionCall>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlDelayedCallQueue__DelayedFunctionCall(
+    QList<QQmlDelayedCallQueue::DelayedFunctionCall> *self) {
+  delete self;
+}

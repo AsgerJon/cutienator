@@ -23,6 +23,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QComboBoxListView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QComboBoxListView": ["address"],
     "ritual_own_ZN17QComboBoxListView11resizeEventEP12QResizeEvent": [
       "nothing", "address", "address"
     ],

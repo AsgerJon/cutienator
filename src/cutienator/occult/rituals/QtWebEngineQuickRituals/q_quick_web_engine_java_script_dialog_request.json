@@ -56,6 +56,7 @@
     "ritual_take_QQuickWebEngineJavaScriptDialogRequest": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWebEngineJavaScriptDialogRequest": ["address"],
     "ritual_get_38QQuickWebEngineJavaScriptDialogRequest9m_message": [
       "text", "address"
     ],

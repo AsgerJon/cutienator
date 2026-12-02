@@ -61,6 +61,7 @@
     ],
     "ritual_take_Qt3DCore_Quick_Quick3DEntityLoader": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DCore_Quick_Quick3DEntityLoader": ["address"]
   }
 }

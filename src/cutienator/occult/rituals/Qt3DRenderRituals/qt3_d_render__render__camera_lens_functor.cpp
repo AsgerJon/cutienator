@@ -63,6 +63,17 @@ inline void CameraLensFunctor::destroy(QNodeId id) const
     m_manager->releaseResource(id);
 }
 }  // namespace Qt3DRender::Render
+
+//  from ../qt3d/src/render/backend/cameralens.cpp, line 179, as _ZN10Qt3DRender6Render17CameraLensFunctorC1EPNS0_16AbstractRendererEPNS_13QRenderAspectE
+namespace Qt3DRender::Render {
+using namespace Qt3DCore;
+inline CameraLensFunctor::CameraLensFunctor(AbstractRenderer *renderer, QRenderAspect *renderAspect)
+    : m_manager(renderer->nodeManagers()->manager<CameraLens, CameraManager>())
+    , m_renderer(renderer)
+    , m_renderAspect(renderAspect)
+{
+}
+}  // namespace Qt3DRender::Render
 //  -----------------------------------------------------------------------
 
 //  Qt3DCore::QBackendNode

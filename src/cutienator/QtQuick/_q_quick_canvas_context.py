@@ -71,9 +71,8 @@ class QQuickCanvasContext(QObject):
   What has no ritual
   ------------------
 
-  4 of the 17 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open; 1 leans on 'QQuickCanvasContext.
+  4 of the 17 functions Qt declares: 2 not a gap; 2 leans on
+  'QQuickCanvasContext.
 
   What to expect
   --------------
@@ -109,30 +108,30 @@ class QQuickCanvasContext(QObject):
   #  makes each a 'Signal'.
   __qt_signals__ = ('textureChanged',)
 
-  #  A C++ QQuickCanvasContext Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickCanvasContext Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickCanvasContext'
-
-  #  The functions Qt calls itself that QQuickCanvasContext is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'contextNames': (
-          'QStringList QQuickCanvasContext::contextNames() const',
-      ),
-      'init': (
-          'void QQuickCanvasContext::init(QQuickCanvasItem *, const '
-          'QVariantMap &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QQuickCanvasContext is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'contextNames': (
+          ('_ZNK19QQuickCanvasContext12contextNamesEv',
+           ('address', 'list', 'QList|text'),
+           ()),
+      ),
+      'init': (
+          ('_ZN19QQuickCanvasContext4initEP16QQuickCanvasItemRK4QMapI7QStri'
+           'ng8QVariantE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtQuick:QQuickCanvasItem'),
+               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+           )),
+      ),
       'prepare': (
           ('_ZN19QQuickCanvasContext7prepareERK5QSizeS2_RK5QRectS5_bb',
            ('nothing', 'nothing', ''),
@@ -209,9 +208,13 @@ class QQuickCanvasContext(QObject):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  @abstract
   def contextNames(self) -> QStringList:
     """
-    Calls Qt's 'QStringList QQuickCanvasContext::contextNames() const'.
+    Qt's 'QStringList QQuickCanvasContext::contextNames() const', an abstract
+    method: a class built on QQuickCanvasContext writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickcanvascontext.html#contextNames
@@ -222,11 +225,6 @@ class QQuickCanvasContext(QObject):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QQuickCanvasContext::contextNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QQuickCanvasContext12contextNamesEv',
-    )
-    return QStringList._cuteOwning(address)
 
   @abstract
   def v4Engine(self) -> Optional[QV4.ExecutionEngine]:
@@ -297,15 +295,17 @@ class QQuickCanvasContext(QObject):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QQuickCanvasContext::QQuickCanvasContext(QObject *parent)': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    Qt's 'QQuickCanvasContext::QQuickCanvasContext(QObject *parent)': leans
+    on 'QQuickCanvasContext::qt_metacall(QMetaObject::Call, int, void**)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickCanvasContext.__init__' has no cute function yet. Qt's "
-        "'QQuickCanvasContext::QQuickCanvasContext(QObject *parent)': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+        "'QQuickCanvasContext::QQuickCanvasContext(QObject *parent)': leans "
+        "on 'QQuickCanvasContext::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -329,14 +329,17 @@ class QQuickCanvasContext(QObject):
 
   @overload(QQuickCanvasItem, QMap[str, QVariant])
   @overload(NoneType, QMap[str, QVariant])
+  @abstract
   def init(
       self,
       canvasItem: Optional[QQuickCanvasItem],
       args: QMap[str, QVariant],
   ) -> None:
     """
-    Calls Qt's 'void QQuickCanvasContext::init(QQuickCanvasItem *canvasItem,
-    const QVariantMap &args)'.
+    Qt's 'void QQuickCanvasContext::init(QQuickCanvasItem *canvasItem, const
+    QVariantMap &args)', an abstract method: a class built on
+    QQuickCanvasContext writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qquickcanvascontext.html#init
 
@@ -352,13 +355,6 @@ class QQuickCanvasContext(QObject):
       own. A dict of Python is made into one first, and refused when a key or
       a value does not fit.
     """
-    #  void QQuickCanvasContext::init(QQuickCanvasItem *canvasItem, const
-    #      QVariantMap &args)
-    self.uglySide.call(
-        'ritual_ZN19QQuickCanvasContext4initEP16QQuickCanvasItemRK4QMapI7QS'
-        'tring8QVariantE',
-        self._addressOf(canvasItem), self._valueOf(args),
-    )
 
   @overload(QSize, QSize, QRect, QRect, bool, bool)
   def prepare(

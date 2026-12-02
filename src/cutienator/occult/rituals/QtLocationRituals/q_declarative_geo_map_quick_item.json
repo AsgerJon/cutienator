@@ -87,6 +87,7 @@
     "ritual_take_QDeclarativeGeoMapQuickItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeGeoMapQuickItem": ["address"],
     "ritual_own_ZN27QDeclarativeGeoMapQuickItem6setMapEP18QDeclarativeGeoMapP7QGeoMap": [
       "nothing", "address", "address", "address"
     ],

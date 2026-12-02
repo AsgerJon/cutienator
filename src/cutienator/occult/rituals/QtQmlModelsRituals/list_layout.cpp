@@ -213,6 +213,60 @@ inline const ListLayout::Role &ListLayout::createRole(const QString &key, ListLa
 
     return *r;
 }
+
+//  from ../qtdeclarative/src/qmlmodels/qqmllistmodel.cpp, line 207, as _ZN10ListLayout15getRoleOrCreateERK7QStringRK8QVariant
+inline const ListLayout::Role *ListLayout::getRoleOrCreate(const QString &key, const QVariant &data)
+{
+    Role::DataType type;
+
+    switch (data.userType()) {
+        case QMetaType::Double:      type = Role::Number;      break;
+        case QMetaType::Int:         type = Role::Number;      break;
+        case QMetaType::Bool:        type = Role::Bool;        break;
+        case QMetaType::QString:     type = Role::String;      break;
+        case QMetaType::QVariantMap: type = Role::VariantMap;  break;
+        case QMetaType::QDateTime:   type = Role::DateTime;    break;
+        case QMetaType::QUrl:        type = Role::Url;         break;
+        default:    {
+            if (data.userType() == qMetaTypeId<QJSValue>() &&
+                data.value<QJSValue>().isCallable()) {
+                type = Role::Function;
+                break;
+            } else if (data.userType() == qMetaTypeId<const QV4::CompiledData::Binding*>()
+                       && data.value<const QV4::CompiledData::Binding*>()->isTranslationBinding()) {
+                type = Role::String;
+                break;
+            } else if (data.userType() >= QMetaType::User) {
+                type = Role::List;
+                break;
+            } else {
+                type = Role::Invalid;
+                break;
+            }
+        }
+    }
+
+    if (type == Role::Invalid) {
+        qmlWarning(nullptr) << "Can't create role for unsupported data type";
+        return nullptr;
+    }
+
+    return &getRoleOrCreate(key, type);
+}
+
+//  from ../qtdeclarative/src/qmlmodels/qqmllistmodel.cpp, line 70, as _ZN10ListLayout15getRoleOrCreateERK7QStringNS_4Role8DataTypeE
+inline const ListLayout::Role &ListLayout::getRoleOrCreate(const QString &key, Role::DataType type)
+{
+    QStringHash<Role *>::Node *node = roleHash.findNode(key);
+    if (node) {
+        const Role &r = *node->value;
+        if (type != r.type)
+            qmlWarning(nullptr) << QStringLiteral("Can't assign to existing role '%1' of different type [%2 -> %3]").arg(r.name).arg(roleTypeName(type)).arg(roleTypeName(r.type));
+        return r;
+    }
+
+    return createRole(key, type);
+}
 //  -----------------------------------------------------------------------
 
 //  ListLayout::ListLayout()

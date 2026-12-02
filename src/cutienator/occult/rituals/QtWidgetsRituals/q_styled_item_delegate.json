@@ -58,6 +58,7 @@
     "ritual_take_QStyledItemDelegate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QStyledItemDelegate": ["address"],
     "ritual_own_ZNK19QStyledItemDelegate5paintEP8QPainterRK20QStyleOptionViewItemRK11QModelIndex": [
       "nothing", "address", "address", "address", "address"
     ],

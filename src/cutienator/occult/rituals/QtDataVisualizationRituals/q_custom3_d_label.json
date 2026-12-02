@@ -72,6 +72,7 @@
     ],
     "ritual_ZN14QCustom3DLabel4dptrEv": ["address", "address"],
     "ritual_ZNK14QCustom3DLabel5dptrcEv": ["address", "address"],
-    "ritual_take_QCustom3DLabel": ["bool", "address", "chars", "address"]
+    "ritual_take_QCustom3DLabel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCustom3DLabel": ["address"]
   }
 }

@@ -21,10 +21,10 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtGui import QAction
@@ -34,6 +34,7 @@ else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QAction = WAIT['QAction']
   QDesignerFormWindowInterface = WAIT['QDesignerFormWindowInterface']
   QWidget = WAIT['QWidget']
 
@@ -55,11 +56,12 @@ class FormLayoutMenu(QObject):
   -----------
 
   Every function of Qt's qdesigner_internal::FormLayoutMenu that has a ritual
-  and that Python can call so far, 4 names in all: 'metaObject', 'tr',
-  'preferredEditAction', 'slotAddRow'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's qdesigner_internal::FormLayoutMenu
-  that Python can read are attributes, 3 in all: 'm_separator1',
-  'm_populateFormAction', 'm_separator2'; see the section 'NAMESPACE'.
+  and that Python can call so far, 5 names in all: 'metaObject', 'tr',
+  'populate', 'preferredEditAction', 'slotAddRow'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::FormLayoutMenu that Python can read are attributes, 3
+  in all: 'm_separator1', 'm_populateFormAction', 'm_separator2'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,10 +71,6 @@ class FormLayoutMenu(QObject):
   - Qt's 'int
     qdesigner_internal::FormLayoutMenu::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'void qdesigner_internal::FormLayoutMenu::populate(QWidget *w,
-    QDesignerFormWindowInterface *fw, ActionList &actions)': names
-    'qdesigner_internal::FormLayoutMenu::ActionList', which has no cute class
-    yet.
 
   What has no ritual
   ------------------
@@ -93,9 +91,6 @@ class FormLayoutMenu(QObject):
   - Qt tells when it has removed the C++ qdesigner_internal::FormLayoutMenu.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's qdesigner_internal::FormLayoutMenu that has no cute
-    function yet, 'populate', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,6 +348,53 @@ class FormLayoutMenu(QObject):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QWidget, QDesignerFormWindowInterface, QList[QAction])
+  @overload(QWidget, NoneType, QList[QAction])
+  @overload(NoneType, QDesignerFormWindowInterface, QList[QAction])
+  @overload(NoneType, NoneType, QList[QAction])
+  def populate(
+      self,
+      w: Optional[QWidget],
+      fw: Optional[QDesignerFormWindowInterface],
+      actions: QList[QAction],
+  ) -> QList[QAction]:
+    """
+    Calls Qt's 'void qdesigner_internal::FormLayoutMenu::populate(QWidget *w,
+    QDesignerFormWindowInterface *fw, ActionList &actions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-formlayoutmenu.html#populate
+
+    Parameters
+    ----------
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    fw : Optional[QDesignerFormWindowInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    actions : QList[QAction]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[QAction]
+      What Qt left in 'actions', in that order.
+    """
+    #  void qdesigner_internal::FormLayoutMenu::populate(QWidget *w,
+    #      QDesignerFormWindowInterface *fw, ActionList &actions)
+    self.uglySide.call(
+        'ritual_ZN18qdesigner_internal14FormLayoutMenu8populateEP7QWidgetP2'
+        '8QDesignerFormWindowInterfaceR5QListIP7QActionE',
+        self._addressOf(w), self._addressOf(fw), self._valueOf(actions),
+    )
+    return actions
+
   @overload(QWidget, QDesignerFormWindowInterface)
   @overload(QWidget, NoneType)
   @overload(NoneType, QDesignerFormWindowInterface)
@@ -410,19 +452,3 @@ class FormLayoutMenu(QObject):
     self.uglySide.call(
         'ritual_ZN18qdesigner_internal14FormLayoutMenu10slotAddRowEv',
     )
-
-  @staticmethod
-  def populate(*__, **_) -> Never:
-    """
-    Qt's 'void qdesigner_internal::FormLayoutMenu::populate(QWidget *w,
-    QDesignerFormWindowInterface *fw, ActionList &actions)': names
-    'qdesigner_internal::FormLayoutMenu::ActionList', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.FormLayoutMenu.populate' has no cute function "
-        "yet. Qt's 'void "
-        "qdesigner_internal::FormLayoutMenu::populate(QWidget *w, "
-        "QDesignerFormWindowInterface *fw, ActionList &actions)': names "
-        "'qdesigner_internal::FormLayoutMenu::ActionList', which has no "
-        "cute class yet.")

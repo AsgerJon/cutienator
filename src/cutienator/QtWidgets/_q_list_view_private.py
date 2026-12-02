@@ -22,11 +22,11 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QItemSelectionModel, QList
+from ..QtCore import Qt, QItemSelectionModel, QList, QSet
 from . import QAbstractItemView, QAbstractItemViewPrivate, QListView
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QItemSelection, QModelIndex, QPoint, QRect, QSize
   from ..QtGui import QDropEvent
@@ -61,24 +61,25 @@ class QListViewPrivate(QAbstractItemViewPrivate):
   -----------
 
   Every function of Qt's QListViewPrivate that has a ritual and that Python
-  can call so far, 42 names in all: 'q_func', 'clear', 'prepareItemsLayout',
+  can call so far, 44 names in all: 'q_func', 'clear', 'prepareItemsLayout',
   'doItemsLayout', 'intersectingSet', 'resetBatchStartRow', 'batchStartRow',
   'contentsSize', 'setContentsSize', 'flipX', 'viewItemRect',
   'indexToListViewItem', 'listViewItemToIndex', 'hasRectForIndex',
   'rectForIndex', 'cellRectForIndex', 'viewUpdateGeometries',
   'mapToViewport', 'closestIndex', 'itemSize', 'selectionAllowed',
-  'selection', 'selectAll', 'position', 'dropOn', 'accessibleChildIndex',
-  'setGridSize', 'gridSize', 'setWrapping', 'isWrapping', 'setSpacing',
-  'spacing', 'setSelectionRectVisible', 'isSelectionRectVisible',
-  'modelIndex', 'isHidden', 'hiddenRowIds', 'isHiddenOrDisabled',
+  'horizontalScrollToValue', 'verticalScrollToValue', 'selection',
+  'selectAll', 'position', 'dropOn', 'accessibleChildIndex', 'setGridSize',
+  'gridSize', 'setWrapping', 'isWrapping', 'setSpacing', 'spacing',
+  'setSelectionRectVisible', 'isSelectionRectVisible', 'modelIndex',
+  'isHidden', 'hiddenRowIds', 'isHiddenOrDisabled',
   'removeCurrentAndDisabled', 'scrollElasticBandBy', 'draggablePaintPairs',
   'emitIndexesMoved'. It can be made from Python, in 1 way; see '__init__'.
   The data members of Qt's QListViewPrivate that Python can read are
-  attributes, 18 in all: 'commonListView', 'wrap', 'space', 'grid', 'flow',
+  attributes, 19 in all: 'commonListView', 'wrap', 'space', 'grid', 'flow',
   'movement', 'resizeMode', 'layoutMode', 'viewMode', 'modeProperties',
-  'layoutBounds', 'column', 'uniformItemSizes', 'cachedItemSize',
-  'batchSize', 'elasticBand', 'showElasticBand', 'itemAlignment'; see the
-  section 'NAMESPACE'.
+  'layoutBounds', 'hiddenRows', 'column', 'uniformItemSizes',
+  'cachedItemSize', 'batchSize', 'elasticBand', 'showElasticBand',
+  'itemAlignment'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +88,6 @@ class QListViewPrivate(QAbstractItemViewPrivate):
     what 'QListView *QListViewPrivate::q_func()' takes.
   - Qt's 'QListViewPrivate::~QListViewPrivate()': the destructor: Python
     never removes a C++ QListViewPrivate.
-  - Qt's 'int QListViewPrivate::horizontalScrollToValue(const QModelIndex
-    &index, const QRect &rect, QListView::ScrollHint hint) const': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'int QListViewPrivate::verticalScrollToValue(const QModelIndex
-    &index, const QRect &rect, QListView::ScrollHint hint) const': takes a
-    type Python has no way to hand over yet.
 
   What to expect
   --------------
@@ -105,9 +100,6 @@ class QListViewPrivate(QAbstractItemViewPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QListViewPrivate.
-  - Each name of Qt's QListViewPrivate that has no cute function yet,
-    'horizontalScrollToValue', 'verticalScrollToValue', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QListViewPrivate, each a class in here as in
@@ -139,7 +131,7 @@ class QListViewPrivate(QAbstractItemViewPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QListViewPrivate'
 
-  #  A C++ QListViewPrivate Python makes is of a C++ class of ours, in which
+  #  A C++ QListViewPrivate Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QListViewPrivate'
@@ -165,6 +157,7 @@ class QListViewPrivate(QAbstractItemViewPrivate):
   viewMode = Field()
   modeProperties = Field()
   layoutBounds = Field()
+  hiddenRows = Field()
   column = Field()
   uniformItemSizes = Field()
   cachedItemSize = Field()
@@ -299,6 +292,20 @@ class QListViewPrivate(QAbstractItemViewPrivate):
     )
     from ..QtCore import QRect
     return QRect._cuteInside(address, self)
+
+  @hiddenRows.GET
+  def _getHiddenRows(self) -> QSet[QPersistentModelIndex]:
+    """
+    Reads Qt's data member 'QSet<QPersistentModelIndex>
+    QListViewPrivate::hiddenRows' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QListViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QPersistentModelIndex>
+    #      QListViewPrivate::hiddenRows
+    address = self.uglySide.call('ritual_get_16QListViewPrivate10hiddenRows')
+    from ..QtCore import QPersistentModelIndex
+    return QSet[QPersistentModelIndex]._cuteInside(address, self)
 
   @column.GET
   def _getColumn(self) -> int:
@@ -794,6 +801,77 @@ class QListViewPrivate(QAbstractItemViewPrivate):
           'ex')
     return self.uglySide.call(ritual, self._valueOf(index))
 
+  @overload(QModelIndex, QRect, QAbstractItemView.ScrollHint)
+  def horizontalScrollToValue(
+      self,
+      index: QModelIndex,
+      rect: QRect,
+      hint: QAbstractItemView.ScrollHint,
+  ) -> int:
+    """
+    Calls Qt's 'int QListViewPrivate::horizontalScrollToValue(const
+    QModelIndex &index, const QRect &rect, QListView::ScrollHint hint)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlistviewprivate.html#horizontalScrollToValue
+
+    Parameters
+    ----------
+
+    index : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    rect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    hint : QAbstractItemView.ScrollHint
+      Passed on as its number.
+    """
+    #  int QListViewPrivate::horizontalScrollToValue(const QModelIndex
+    #      &index, const QRect &rect, QListView::ScrollHint hint) const
+    return self.uglySide.call(
+        'ritual_ZNK16QListViewPrivate23horizontalScrollToValueERK11QModelIn'
+        'dexRK5QRectN17QAbstractItemView10ScrollHintE',
+        self._valueOf(index), self._valueOf(rect), hint.value,
+    )
+
+  @overload(QModelIndex, QRect, QAbstractItemView.ScrollHint)
+  def verticalScrollToValue(
+      self,
+      index: QModelIndex,
+      rect: QRect,
+      hint: QAbstractItemView.ScrollHint,
+  ) -> int:
+    """
+    Calls Qt's 'int QListViewPrivate::verticalScrollToValue(const QModelIndex
+    &index, const QRect &rect, QListView::ScrollHint hint) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlistviewprivate.html#verticalScrollToValue
+
+    Parameters
+    ----------
+
+    index : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    rect : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    hint : QAbstractItemView.ScrollHint
+      Passed on as its number.
+    """
+    #  int QListViewPrivate::verticalScrollToValue(const QModelIndex &index,
+    #      const QRect &rect, QListView::ScrollHint hint) const
+    return self.uglySide.call(
+        'ritual_ZNK16QListViewPrivate21verticalScrollToValueERK11QModelInde'
+        'xRK5QRectN17QAbstractItemView10ScrollHintE',
+        self._valueOf(index), self._valueOf(rect), hint.value,
+    )
+
   @overload(QRect)
   def selection(self, rect: QRect) -> QItemSelection:
     """
@@ -1059,10 +1137,15 @@ class QListViewPrivate(QAbstractItemViewPrivate):
     """
     #  QItemViewPaintPairs QListViewPrivate::draggablePaintPairs(const
     #      QModelIndexList &indexes, QRect *r) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK16QListViewPrivate19draggablePaintPairsERK5QListI11QMode'
-        'lIndexEP5QRect',
-        self._valueOf(indexes), self._addressOf(r),
+        'lIndexEP5QRect')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK16QListViewPrivate19draggablePaintPairsERK5QListI1'
+          '1QModelIndexEP5QRect')
+    address = self.uglySide.call(
+        ritual, self._valueOf(indexes), self._addressOf(r),
     )
     from . import QItemViewPaintPair
     return QList[QItemViewPaintPair]._cuteOwning(address)
@@ -1213,6 +1296,24 @@ class QListViewPrivate(QAbstractItemViewPrivate):
     #  writes the data member QRect QListViewPrivate::layoutBounds
     self.uglySide.call(
         'ritual_set_16QListViewPrivate12layoutBounds', self._valueOf(value),
+    )
+
+  @hiddenRows.SET
+  def _setHiddenRows(self, value: QSet[QPersistentModelIndex]) -> None:
+    """
+    Writes Qt's data member 'QSet<QPersistentModelIndex>
+    QListViewPrivate::hiddenRows'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if isinstance(value, (list, tuple)):
+      value = QSet[QPersistentModelIndex](value)
+    if not isinstance(value, QSet[QPersistentModelIndex]):
+      raise TypeException('hiddenRows', value, QSet[QPersistentModelIndex])
+    #  writes the data member QSet<QPersistentModelIndex>
+    #      QListViewPrivate::hiddenRows
+    self.uglySide.call(
+        'ritual_set_16QListViewPrivate10hiddenRows', self._valueOf(value),
     )
 
   @column.SET
@@ -1700,29 +1801,3 @@ class QListViewPrivate(QAbstractItemViewPrivate):
         'exE',
         self._valueOf(indexes),
     )
-
-  @staticmethod
-  def horizontalScrollToValue(*__, **_) -> Never:
-    """
-    Qt's 'int QListViewPrivate::horizontalScrollToValue(const QModelIndex
-    &index, const QRect &rect, QListView::ScrollHint hint) const': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QListViewPrivate.horizontalScrollToValue' has no cute function "
-        "yet. Qt's 'int QListViewPrivate::horizontalScrollToValue(const "
-        "QModelIndex &index, const QRect &rect, QListView::ScrollHint hint) "
-        "const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def verticalScrollToValue(*__, **_) -> Never:
-    """
-    Qt's 'int QListViewPrivate::verticalScrollToValue(const QModelIndex
-    &index, const QRect &rect, QListView::ScrollHint hint) const': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QListViewPrivate.verticalScrollToValue' has no cute function yet. "
-        "Qt's 'int QListViewPrivate::verticalScrollToValue(const "
-        "QModelIndex &index, const QRect &rect, QListView::ScrollHint hint) "
-        "const': takes a type Python has no way to hand over yet.")

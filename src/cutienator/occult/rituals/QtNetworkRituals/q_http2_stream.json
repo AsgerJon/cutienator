@@ -119,6 +119,7 @@
       "nothing", "address", "unsigned int", "text"
     ],
     "ritual_take_QHttp2Stream": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHttp2Stream": ["address"],
     "ritual_drop_QHttp2Stream__HPack_HttpHeader": ["nothing", "address"],
     "ritual_get_12QHttp2Stream10m_streamID": ["unsigned int", "address"],
     "ritual_get_12QHttp2Stream12m_recvWindow": ["int", "address"],

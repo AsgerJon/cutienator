@@ -383,6 +383,99 @@ inline void QQStyleKitPropertyResolver::addInstanceVariationsToReader(
         }
     }
 }
+
+//  from ../qtdeclarative/src/labs/stylekit/qqstylekitpropertyresolver.cpp, line 645, as _ZN26QQStyleKitPropertyResolver18writeStylePropertyEPK23QQStyleKitPropertyGroupN4QQSK8PropertyERK8QVariant
+inline bool QQStyleKitPropertyResolver::writeStyleProperty(
+    const QQStyleKitPropertyGroup *group,
+    const QQSK::Property property,
+    const QVariant &value)
+{
+    // While readStyleProperty() takes propagation into account, writeStyleProperty() doesn't.
+    // Instead it writes \a value directly to the storage that the group belongs to.
+    Q_ASSERT(group);
+    const QQStyleKitControlProperties *controlProperties = group->controlProperties();
+    const QQSK::PropertyPathFlags pathFlags = group->pathFlags();
+    const QQSK::Subclass subclass = controlProperties->subclass();
+    const PropertyPathId propertyPathId = group->propertyPathId(property, PropertyPathId::Flag::IncludeSubtype);
+
+    if (pathFlags.testFlag(QQSK::PropertyPathFlag::Global)) {
+        qmlWarning(controlProperties) << "Properties inside 'global' are read-only!";
+        return false;
+    }
+
+    if (subclass == QQSK::Subclass::QQStyleKitReader) {
+        // This is a write to a StyleKitReader, probably from an ongoing transition
+        QQStyleKitReader *reader = controlProperties->asQQStyleKitReader();
+        const PropertyStorageId key = propertyPathId.storageId(QQSK::StateFlag::Normal);
+        const QVariant currentValue = reader->readStyleProperty(key);
+        const bool valueChanged = currentValue != value;
+        if (valueChanged) {
+            reader->writeStyleProperty(key, value);
+            QQStyleKitDebug::notifyPropertyWrite(group, property, reader, QQSK::StateFlag::Normal, key, value);
+        }
+        return valueChanged;
+    }
+
+    if (subclass == QQSK::Subclass::QQStyleKitState) {
+        // This is a write to a control inside the StyleKit style
+        const QQStyleKitControlState *controlState = controlProperties->asQQStyleKitState();
+        QQStyleKitControl *control = controlState->control();
+        const QQSK::State nestedState = controlState->nestedState();
+        const PropertyStorageId key = propertyPathId.storageId(nestedState);
+        const QVariant currentValue = control->readStyleProperty(key);
+        const bool valueChanged = currentValue != value;
+        if (valueChanged) {
+            /* Optimization: Allow a control to track which states it stores property values for.
+             * When later reading a property via propagation, we can skip that control entirely
+             * if it has no stored values corresponding to the state requested by the StyleKitReader. */
+            control->m_writtenStates |= nestedState;
+            /* Optimization: Track which properties a style, theme, or variation defines
+             * values for, and for which states. When reading a property later, we can skip
+             * the style/theme/variation entirely if it has no stored values for it, or if
+             * none match the state requested by the StyleKitReader. */
+            QQStyleKitControls *controls = control->controls();
+            const QQSK::State alreadyWrittenStates = controls->m_writtenPropertyPaths[propertyPathId.pathId()];
+            controls->m_writtenPropertyPaths[propertyPathId.pathId()] = alreadyWrittenStates | nestedState;
+
+            control->writeStyleProperty(key, value);
+            QQStyleKitDebug::notifyPropertyWrite(group, property, control, nestedState, key, value);
+        }
+        return valueChanged;
+    }
+
+    Q_UNREACHABLE();
+    return false;
+}
+
+//  from ../qtdeclarative/src/labs/stylekit/qqstylekitpropertyresolver.cpp, line 707, as _ZN26QQStyleKitPropertyResolver21hasLocalStylePropertyEPK23QQStyleKitPropertyGroupN4QQSK8PropertyE
+inline bool QQStyleKitPropertyResolver::hasLocalStyleProperty(
+    const QQStyleKitPropertyGroup *group,
+    const QQSK::Property property)
+{
+    Q_ASSERT(group);
+    const QQStyleKitControlProperties *controlProperties = group->controlProperties();
+    const QQSK::PropertyPathFlags pathFlags = group->pathFlags();
+    const PropertyPathId propertyPathId = group->propertyPathId(property, PropertyPathId::Flag::IncludeSubtype);
+    const QQSK::Subclass subclass = controlProperties->subclass();
+
+    if (pathFlags.testFlag(QQSK::PropertyPathFlag::Global))
+        return false;
+
+    if (subclass == QQSK::Subclass::QQStyleKitReader) {
+        const PropertyStorageId key = propertyPathId.storageId(QQSK::StateFlag::Normal);
+        return controlProperties->asQQStyleKitReader()->readStyleProperty(key).isValid();
+    }
+
+    if (subclass == QQSK::Subclass::QQStyleKitState) {
+        const QQStyleKitControlState *controlState = controlProperties->asQQStyleKitState();
+        const QQStyleKitControl *control = controlState->control();
+        const PropertyStorageId key = propertyPathId.storageId(controlState->nestedState());
+        return control->readStyleProperty(key).isValid();
+    }
+
+    Q_UNREACHABLE();
+    return false;
+}
 //  -----------------------------------------------------------------------
 
 //  const QList<QQStyleKitExtendableControlType> QQStyleKitPropertyResolver::

@@ -23,6 +23,7 @@
       "address", "address", "chars", "int"
     ],
     "ritual_take_QKeyMapper": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QKeyMapper": ["address"],
     "ritual_ZNK10QKeyMapper15nativeInterfaceIN16QNativeInterface7Private15QEvdevKeyMapperENS2_15NativeInterfaceIS3_EES_Lb1EEEPT_v": [
       "address", "address"
     ]

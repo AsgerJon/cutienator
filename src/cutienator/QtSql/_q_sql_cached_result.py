@@ -14,15 +14,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
+from ..cute import WAIT
+from ..QtCore import QList
 from . import QSql, QSqlResult
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from ..QtCore import QVariant
   from . import QSqlCachedResultPrivate
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QVariant = WAIT['QVariant']
 
 
 class QSqlCachedResult(QSqlResult):
@@ -37,9 +44,9 @@ class QSqlCachedResult(QSqlResult):
   -----------
 
   Every function of Qt's QSqlCachedResult that has a ritual and that Python
-  can call so far, 16 names in all: 'd_func', 'init', 'cleanup',
-  'clearValues', 'data', 'isNull', 'fetch', 'fetchNext', 'fetchPrevious',
-  'fetchFirst', 'fetchLast', 'colCount', 'virtual_hook',
+  can call so far, 17 names in all: 'd_func', 'init', 'cleanup',
+  'clearValues', 'gotoNext', 'data', 'isNull', 'fetch', 'fetchNext',
+  'fetchPrevious', 'fetchFirst', 'fetchLast', 'colCount', 'virtual_hook',
   'detachFromResultSet', 'setNumericalPrecisionPolicy', 'cacheNext'. None can
   be made from Python: one comes out of a function of another class that
   gives one back.
@@ -50,8 +57,6 @@ class QSqlCachedResult(QSqlResult):
   - Qt's 'const QSqlCachedResultPrivate *QSqlCachedResult::d_func() const':
     takes in Python what 'QSqlCachedResultPrivate
     *QSqlCachedResult::d_func()' takes.
-  - Qt's 'bool QSqlCachedResult::gotoNext(ValueCache &values, int index)':
-    names 'QSqlCachedResult::ValueCache', which has no cute class yet.
   - Qt's 'ValueCache &QSqlCachedResult::cache()': gives 'QList<QVariant>',
     which has no cute class yet.
 
@@ -59,8 +64,8 @@ class QSqlCachedResult(QSqlResult):
   ------------------
 
   1 of the 20 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -74,8 +79,8 @@ class QSqlCachedResult(QSqlResult):
     is as in C++.
   - Python never removes the C++ QSqlCachedResult.
   - Each name of Qt's QSqlCachedResult that has no cute function yet,
-    '__init__', 'cache', 'gotoNext', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'cache', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,14 +175,14 @@ class QSqlCachedResult(QSqlResult):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QSqlCachedResult::QSqlCachedResult(QSqlCachedResultPrivate &d)':
-    the class is abstract, so C++ cannot make one, and the C++ class of ours
-    does not fill in every function it leaves open.
+    the class is abstract, so C++ cannot make one, and the Cute++ class does
+    not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QSqlCachedResult.__init__' has no cute function yet. Qt's "
         "'QSqlCachedResult::QSqlCachedResult(QSqlCachedResultPrivate &d)': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+        "the class is abstract, so C++ cannot make one, and the Cute++ "
+        "class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,6 +255,38 @@ class QSqlCachedResult(QSqlResult):
     """
     #  void QSqlCachedResult::clearValues()
     self.uglySide.call('ritual_ZN16QSqlCachedResult11clearValuesEv')
+
+  @overload(QList[QVariant], int)
+  @abstract
+  def gotoNext(
+      self,
+      values: QList[QVariant],
+      index: int,
+  ) -> Tuple[bool, QList[QVariant]]:
+    """
+    Qt's 'bool QSqlCachedResult::gotoNext(ValueCache &values, int index)', an
+    abstract method: a class built on QSqlCachedResult writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsqlcachedresult.html#gotoNext
+
+    Parameters
+    ----------
+
+    values : QList[QVariant]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    index : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    Tuple[bool, QList[QVariant]]
+      The result Qt takes, then what 'values' are to hold.
+    """
 
   @overload(int)
   def data(self, i: int) -> QVariant:
@@ -424,14 +461,3 @@ class QSqlCachedResult(QSqlResult):
         "'QSqlCachedResult.cache' has no cute function yet. Qt's "
         "'ValueCache &QSqlCachedResult::cache()': gives 'QList<QVariant>', "
         "which has no cute class yet.")
-
-  @staticmethod
-  def gotoNext(*__, **_) -> Never:
-    """
-    Qt's 'bool QSqlCachedResult::gotoNext(ValueCache &values, int index)':
-    names 'QSqlCachedResult::ValueCache', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSqlCachedResult.gotoNext' has no cute function yet. Qt's 'bool "
-        "QSqlCachedResult::gotoNext(ValueCache &values, int index)': names "
-        "'QSqlCachedResult::ValueCache', which has no cute class yet.")

@@ -37,6 +37,7 @@
     "ritual_take_QQuick3DShaderUtilsBufferInput": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DShaderUtilsBufferInput": ["address"],
     "ritual_own_ZN30QQuick3DShaderUtilsBufferInput12cloneCommandEv": [
       "address", "address"
     ],

@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from ..QtQuick import QSGRootNode
 
@@ -26,10 +27,12 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QRectF, QSize
   from ..QtGui import QMouseEvent
+  from . import MouseEventResponse
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  MouseEventResponse = WAIT['MouseEventResponse']
   QMouseEvent = WAIT['QMouseEvent']
   QRectF = WAIT['QRectF']
   QSize = WAIT['QSize']
@@ -48,10 +51,10 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
   -----------
 
   Every function of Qt's DeclarativeAbstractRenderNode that has a ritual and
-  that Python can call so far, 5 names in all: 'setTextureSize',
-  'textureSize', 'setRect', 'setAntialiasing', 'addMouseEvents'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  that Python can call so far, 6 names in all: 'setTextureSize',
+  'textureSize', 'setRect', 'setAntialiasing', 'addMouseEvents',
+  'takeMouseEventResponses'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,16 +62,6 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
   - Qt's 'void DeclarativeAbstractRenderNode::setSeriesData(bool mapDirty,
     const GLXYDataMap &dataMap)': names 'GLXYDataMap', which has no cute
     class yet.
-  - Qt's 'void DeclarativeAbstractRenderNode::takeMouseEventResponses(
-    QList<MouseEventResponse> &responses)': names
-    'QList<MouseEventResponse>', which has no cute class yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 8 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -82,8 +75,8 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
     is as in C++.
   - Python never removes the C++ DeclarativeAbstractRenderNode.
   - Each name of Qt's DeclarativeAbstractRenderNode that has no cute function
-    yet, '__init__', 'setSeriesData', 'takeMouseEventResponses', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, 'setSeriesData', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,9 +91,9 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'DeclarativeAbstractRenderNode'
 
-  #  A C++ DeclarativeAbstractRenderNode Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ DeclarativeAbstractRenderNode Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_DeclarativeAbstractRenderNode'
 
   #  The functions Qt calls itself that DeclarativeAbstractRenderNode is the
@@ -112,10 +105,6 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
       'setSeriesData': (
           'void DeclarativeAbstractRenderNode::setSeriesData(bool, const '
           'GLXYDataMap &)',
-      ),
-      'addMouseEvents': (
-          'void DeclarativeAbstractRenderNode::addMouseEvents(const '
-          'QList<QMouseEvent *> &)',
       ),
       'takeMouseEventResponses': (
           'void '
@@ -153,6 +142,14 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
            ('nothing', 'nothing', ''),
            (
                ('bool', 'number', ''),
+           )),
+      ),
+      'addMouseEvents': (
+          ('_ZN29DeclarativeAbstractRenderNode14addMouseEventsERK5QListIP11'
+           'QMouseEventE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtGui:QMouseEvent'),
            )),
       ),
   }
@@ -262,19 +259,20 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'DeclarativeAbstractRenderNode::DeclarativeAbstractRenderNode()':
-    the class is abstract, so C++ cannot make one, and the C++ class of ours
-    does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'DeclarativeAbstractRenderNode::DeclarativeAbstractRenderNode()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/declarativeabstractrendernode.html
     """
-    raise NotImplementedError(
-        "'DeclarativeAbstractRenderNode.__init__' has no cute function yet. "
-        "Qt's "
-        "'DeclarativeAbstractRenderNode::DeclarativeAbstractRenderNode()': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+    #  DeclarativeAbstractRenderNode::DeclarativeAbstractRenderNode()
+    self._noteCreation(DeclarativeAbstractRenderNode, lambda: Rituals.call(
+        'ritual_ZN29DeclarativeAbstractRenderNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,10 +295,14 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QList[QMouseEvent])
+  @abstract
   def addMouseEvents(self, events: QList[QMouseEvent]) -> None:
     """
-    Calls Qt's 'void DeclarativeAbstractRenderNode::addMouseEvents(const
-    QList<QMouseEvent *> &events)'.
+    Qt's 'void DeclarativeAbstractRenderNode::addMouseEvents(const
+    QList<QMouseEvent *> &events)', an abstract method: a class built on
+    DeclarativeAbstractRenderNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/declarativeabstractrendernode.html#addMouseEvents
@@ -313,14 +315,36 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void DeclarativeAbstractRenderNode::addMouseEvents(const
-    #      QList<QMouseEvent *> &events)
-    self._callAs(
-        'DeclarativeAbstractRenderNode',
-        'ritual_ZN29DeclarativeAbstractRenderNode14addMouseEventsERK5QListI'
-        'P11QMouseEventE',
-        self._valueOf(events),
-    )
+
+  @overload(QList[MouseEventResponse])
+  @abstract
+  def takeMouseEventResponses(
+      self,
+      responses: QList[MouseEventResponse],
+  ) -> QList[MouseEventResponse]:
+    """
+    Qt's 'void DeclarativeAbstractRenderNode::takeMouseEventResponses(
+    QList<MouseEventResponse> &responses)', an abstract method: a class built
+    on DeclarativeAbstractRenderNode writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/declarativeabstractrendernode.html
+
+    Parameters
+    ----------
+
+    responses : QList[MouseEventResponse]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[MouseEventResponse]
+      What 'responses' are to hold, in that order.
+    """
 
   @staticmethod
   def setSeriesData(*__, **_) -> Never:
@@ -334,17 +358,3 @@ class DeclarativeAbstractRenderNode(QSGRootNode):
         "yet. Qt's 'void DeclarativeAbstractRenderNode::setSeriesData(bool "
         "mapDirty, const GLXYDataMap &dataMap)': names 'GLXYDataMap', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def takeMouseEventResponses(*__, **_) -> Never:
-    """
-    Qt's 'void DeclarativeAbstractRenderNode::takeMouseEventResponses(
-    QList<MouseEventResponse> &responses)': names
-    'QList<MouseEventResponse>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'DeclarativeAbstractRenderNode.takeMouseEventResponses' has no "
-        "cute function yet. Qt's 'void "
-        "DeclarativeAbstractRenderNode::takeMouseEventResponses(QList<MouseE"
-        "ventResponse> &responses)': names 'QList<MouseEventResponse>', "
-        "which has no cute class yet.")

@@ -52,6 +52,7 @@
     "ritual_take_QQuickGeoCoordinateAnimation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickGeoCoordinateAnimation": ["address"],
     "ritual_drop_QQuickGeoCoordinateAnimation__QBindable_QQuickGeoCoordinateAnimation_Direction": [
       "nothing", "address"
     ]

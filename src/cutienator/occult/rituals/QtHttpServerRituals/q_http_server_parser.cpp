@@ -321,6 +321,49 @@ inline QString QHttpServerParser::getClientIpAddressAndPort() const
     result.append(QString::number(remotePort));
     return result;
 }
+
+//  from ../qthttpserver/src/httpserver/qhttpserverparser.cpp, line 410, as _ZN17QHttpServerParser5parseEP12QHttp2Stream
+#if QT_CONFIG(http)
+inline bool QHttpServerParser::parse(QHttp2Stream *socket)
+{
+    clear();
+
+    majorVersion = 2;
+    minorVersion = 0;
+
+    for (const auto &pair : socket->receivedHeaders()) {
+        if (pair.name == ":method") {
+            method = parseRequestMethod(pair.value);
+        } else if (pair.name == ":scheme") {
+            url.setScheme(QLatin1StringView(pair.value));
+        } else if (pair.name == ":authority") {
+            url.setAuthority(QLatin1StringView(pair.value));
+        } else if (pair.name == ":path") {
+            auto path = QUrl::fromEncoded(pair.value);
+            url.setPath(path.path());
+            url.setQuery(path.query());
+        } else {
+            headerParser.appendHeaderField(pair.name, pair.value);
+        }
+    }
+    headers = headerParser.headers();
+
+    if (url.scheme().isEmpty())
+        url.setScheme(u"https"_s);
+
+    if (url.host().isEmpty())
+        url.setHost(u"127.0.0.1"_s);
+
+    if (url.port() == -1)
+        url.setPort(port);
+
+    bodyLength = contentLength(); // cache the length
+
+    body = socket->downloadBuffer().readAll();
+
+    return true;
+}
+#endif  // QT_CONFIG(http)
 //  -----------------------------------------------------------------------
 
 //  QHttpServerParser::QHttpServerParser(const QHostAddress &remoteAddress,

@@ -96,8 +96,8 @@ class QRemoteObjectRegistryHostPrivate(QRemoteObjectHostBasePrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRemoteObjectRegistryHostPrivate'
 
-  #  A C++ QRemoteObjectRegistryHostPrivate Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
+  #  A C++ QRemoteObjectRegistryHostPrivate Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRemoteObjectRegistryHostPrivate'
 
@@ -151,10 +151,14 @@ class QRemoteObjectRegistryHostPrivate(QRemoteObjectHostBasePrivate):
     """
     #  QRemoteObjectSourceLocations
     #      QRemoteObjectRegistryHostPrivate::remoteObjectAddresses() const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK32QRemoteObjectRegistryHostPrivate21remoteObjectAddresse'
-        'sEv',
-    )
+        'sEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK32QRemoteObjectRegistryHostPrivate21remoteObjectAd'
+          'dressesEv')
+    address = self.uglySide.call(ritual)
     from . import QRemoteObjectSourceLocationInfo
     return QHash[str, QRemoteObjectSourceLocationInfo]._cuteOwning(address)
 

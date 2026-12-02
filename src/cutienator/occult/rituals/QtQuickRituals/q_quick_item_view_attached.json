@@ -73,6 +73,7 @@
     "ritual_take_QQuickItemViewAttached": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickItemViewAttached": ["address"],
     "ritual_get_22QQuickItemViewAttached11m_isCurrent": ["bool", "address"],
     "ritual_set_22QQuickItemViewAttached11m_isCurrent": [
       "nothing", "address", "bool"

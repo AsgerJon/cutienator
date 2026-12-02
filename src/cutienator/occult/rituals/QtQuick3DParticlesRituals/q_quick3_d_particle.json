@@ -140,6 +140,7 @@
     ],
     "ritual_ZNK16QQuick3DParticle9depthBiasEv": ["float", "address"],
     "ritual_take_QQuick3DParticle": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DParticle": ["address"],
     "ritual_own_ZN16QQuick3DParticle17componentCompleteEv": [
       "nothing", "address"
     ],

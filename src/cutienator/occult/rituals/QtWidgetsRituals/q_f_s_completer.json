@@ -15,6 +15,7 @@
       "address", "address", "text"
     ],
     "ritual_take_QFSCompleter": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QFSCompleter": ["address"],
     "ritual_own_ZNK12QFSCompleter13pathFromIndexERK11QModelIndex": [
       "text", "address", "address"
     ],
@@ -25,6 +26,9 @@
     "ritual_get_12QFSCompleter11sourceModel": ["address", "address"],
     "ritual_set_12QFSCompleter11sourceModel": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK12QFSCompleter9splitPathERK7QString": [
+      "address", "address", "text"
     ]
   }
 }

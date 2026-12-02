@@ -30,6 +30,7 @@
     "ritual_take_QmlAmbientTemperatureSensor": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QmlAmbientTemperatureSensor": ["address"],
     "ritual_own_ZNK27QmlAmbientTemperatureSensor6sensorEv": [
       "address", "address"
     ],

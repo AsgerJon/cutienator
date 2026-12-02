@@ -43,8 +43,8 @@ class RecursiveMethodGuard(CuteMixin, metaclass=MetaCute):
   ------------------------------------------
 
   - Qt's 'QtVirtualKeyboard::RecursiveMethodGuard::RecursiveMethodGuard(bool
-    &flag)': takes a number or text to change, which a constructor cannot
-    give back.
+    &flag)': takes a number, text or list to change, which a constructor
+    cannot give back.
   - Qt's 'QtVirtualKeyboard::RecursiveMethodGuard::~RecursiveMethodGuard()':
     the destructor: Python never removes a C++
     QtVirtualKeyboard::RecursiveMethodGuard.
@@ -146,15 +146,15 @@ class RecursiveMethodGuard(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QtVirtualKeyboard::RecursiveMethodGuard::RecursiveMethodGuard(bool
-    &flag)': takes a number or text to change, which a constructor cannot
-    give back.
+    &flag)': takes a number, text or list to change, which a constructor
+    cannot give back.
     """
     raise NotImplementedError(
         "'QtVirtualKeyboard.RecursiveMethodGuard.__init__' has no cute "
         "function yet. Qt's "
         "'QtVirtualKeyboard::RecursiveMethodGuard::RecursiveMethodGuard(bool"
-        " &flag)': takes a number or text to change, which a constructor "
-        "cannot give back.")
+        " &flag)': takes a number, text or list to change, which a "
+        "constructor cannot give back.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

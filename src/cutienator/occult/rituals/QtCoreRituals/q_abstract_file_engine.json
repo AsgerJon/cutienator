@@ -191,6 +191,12 @@
     ],
     "ritual_ZN19QAbstractFileEngine3mapExx6QFlagsIN11QFileDevice13MemoryMapFlagEE": [
       "address", "address", "long long", "long long", "int"
+    ],
+    "ritual_own_ZN19QAbstractFileEngine11setFileTimeERK9QDateTimeN11QFileDevice8FileTimeE": [
+      "bool", "address", "address", "int"
+    ],
+    "ritual_own_ZNK19QAbstractFileEngine8fileTimeEN11QFileDevice8FileTimeE": [
+      "address", "address", "int"
     ]
   }
 }

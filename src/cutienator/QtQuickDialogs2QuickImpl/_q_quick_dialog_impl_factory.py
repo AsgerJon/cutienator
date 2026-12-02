@@ -19,6 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtQuickDialogs2Utils import QQuickDialogType
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -44,8 +45,7 @@ class QQuickDialogImplFactory(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'std::unique_ptr<QPlatformDialogHelper>
     QQuickDialogImplFactory::createPlatformDialogHelper(QQuickDialogType
-    type, QObject *parent)': names the enum 'QQuickDialogType', whose class
-    cannot be named here.
+    type, QObject *parent)': gives a type Python has no way to take yet.
   - Qt's 'QQuickDialogImplFactory::~QQuickDialogImplFactory()': the
     destructor: Python removes its C++ QQuickDialogImplFactory by it, and has
     no other use for it.
@@ -187,12 +187,11 @@ class QQuickDialogImplFactory(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'std::unique_ptr<QPlatformDialogHelper>
     QQuickDialogImplFactory::createPlatformDialogHelper(QQuickDialogType
-    type, QObject *parent)': names the enum 'QQuickDialogType', whose class
-    cannot be named here.
+    type, QObject *parent)': gives a type Python has no way to take yet.
     """
     raise NotImplementedError(
         "'QQuickDialogImplFactory.createPlatformDialogHelper' has no cute "
         "function yet. Qt's 'std::unique_ptr<QPlatformDialogHelper> "
         "QQuickDialogImplFactory::createPlatformDialogHelper(QQuickDialogTyp"
-        "e type, QObject *parent)': names the enum 'QQuickDialogType', "
-        "whose class cannot be named here.")
+        "e type, QObject *parent)': gives a type Python has no way to take "
+        "yet.")

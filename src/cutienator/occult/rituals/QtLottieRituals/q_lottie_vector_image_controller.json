@@ -70,6 +70,7 @@
     "ritual_take_QLottieVectorImageController": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QLottieVectorImageController": ["address"],
     "ritual_own_ZN28QLottieVectorImageController10classBeginEv": [
       "nothing", "address"
     ],

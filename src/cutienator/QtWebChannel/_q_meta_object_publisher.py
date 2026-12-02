@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList, QMap, QObject
+from ..QtCore import QHash, QList, QMap, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -420,7 +420,9 @@ class QMetaObjectPublisher(QObject):
     -----------
 
     No function of Qt's QMetaObjectPublisher::PropertyUpdate yet. It can be
-    made from Python, in 2 ways; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QMetaObjectPublisher::PropertyUpdate that Python can read are attributes,
+    1 in all: 'plainProperties'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -475,6 +477,13 @@ class QMetaObjectPublisher(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QMetaObjectPublisher::PropertyUpdate, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    plainProperties = Field()
 
     #  Virtual Variables
 
@@ -482,9 +491,45 @@ class QMetaObjectPublisher(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @plainProperties.GET
+    def _getPlainProperties(self) -> QSet[int]:
+      """
+      Reads Qt's data member 'QSet<int>
+      QMetaObjectPublisher::PropertyUpdate::plainProperties' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QMetaObjectPublisher::PropertyUpdate. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QSet<int>
+      #      QMetaObjectPublisher::PropertyUpdate::plainProperties
+      address = self.uglySide.call(
+          'ritual_get_20QMetaObjectPublisher14PropertyUpdate15plainProperti'
+          'es',
+      )
+      return QSet[int]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @plainProperties.SET
+    def _setPlainProperties(self, value: QSet[int]) -> None:
+      """
+      Writes Qt's data member 'QSet<int>
+      QMetaObjectPublisher::PropertyUpdate::plainProperties'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QSet[int](value)
+      if not isinstance(value, QSet[int]):
+        raise TypeException('plainProperties', value, QSet[int])
+      #  writes the data member QSet<int>
+      #      QMetaObjectPublisher::PropertyUpdate::plainProperties
+      self.uglySide.call(
+          'ritual_set_20QMetaObjectPublisher14PropertyUpdate15plainProperti'
+          'es',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -874,8 +919,8 @@ class QMetaObjectPublisher(QObject):
   #  makes each a 'Signal'.
   __qt_signals__ = ('blockUpdatesChanged',)
 
-  #  A C++ QMetaObjectPublisher Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QMetaObjectPublisher Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QMetaObjectPublisher'
 

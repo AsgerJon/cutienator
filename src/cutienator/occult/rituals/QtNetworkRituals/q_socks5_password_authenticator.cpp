@@ -88,6 +88,54 @@ inline QString QSocks5PasswordAuthenticator::errorString()
 inline QSocks5Authenticator::~QSocks5Authenticator()
 {
 }
+
+//  from src/network/socket/qsocks5socketengine.cpp, line 461, as _ZN28QSocks5PasswordAuthenticator20continueAuthenticateEP10QTcpSocketPb
+inline bool QSocks5PasswordAuthenticator::continueAuthenticate(QTcpSocket *socket, bool *completed)
+{
+    *completed = false;
+
+    if (socket->bytesAvailable() < 2)
+        return true;
+
+    QByteArray buf = socket->read(2);
+    if (buf.at(0) == S5_PASSWORDAUTH_VERSION && buf.at(1) == 0x00) {
+        *completed = true;
+        return true;
+    }
+
+    // must disconnect
+    socket->close();
+    return false;
+}
+
+//  from src/network/socket/qsocks5socketengine.cpp, line 397, as _ZN20QSocks5Authenticator8methodIdEv
+inline char QSocks5Authenticator::methodId()
+{
+    return 0x00;
+}
+
+//  from src/network/socket/qsocks5socketengine.cpp, line 402, as _ZN20QSocks5Authenticator17beginAuthenticateEP10QTcpSocketPb
+inline bool QSocks5Authenticator::beginAuthenticate(QTcpSocket *socket, bool *completed)
+{
+    Q_UNUSED(socket);
+    *completed = true;
+    return true;
+}
+
+//  from src/network/socket/qsocks5socketengine.cpp, line 409, as _ZN20QSocks5Authenticator20continueAuthenticateEP10QTcpSocketPb
+inline bool QSocks5Authenticator::continueAuthenticate(QTcpSocket *socket, bool *completed)
+{
+    Q_UNUSED(socket);
+    *completed = true;
+    return true;
+}
+
+//  from src/network/socket/qsocks5socketengine.cpp, line 433, as _ZN28QSocks5PasswordAuthenticatorC1ERK7QStringS2_
+inline QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const QString &userName, const QString &password)
+{
+    this->userName = userName;
+    this->password = password;
+}
 //  -----------------------------------------------------------------------
 
 //  char QSocks5PasswordAuthenticator::methodId()

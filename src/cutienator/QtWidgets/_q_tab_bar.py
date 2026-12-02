@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QSet
 from . import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -210,8 +210,8 @@ class QTabBar(QWidget):
       'tabBarDoubleClicked',
   )
 
-  #  A C++ QTabBar Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QTabBar Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTabBar'
 
@@ -1905,3 +1905,15 @@ class QTabBar(QWidget):
     address = self.uglySide.call('ritual_ZN7QTabBar6d_funcEv')
     from . import QTabBarPrivate
     return QTabBarPrivate._cuteAt(address)
+
+
+#  Qt's 'QSet<QTabBar *>': the set of QTabBar, which 'QSet[QTabBar]' gives.
+#  It is made here, so that there is one as soon as there can be a QTabBar.
+QSet.createKind(
+    QTabBar, 'address',
+    make='ritual_qset_make_QTabBar_ptr',
+    add='ritual_qset_add_QTabBar_ptr',
+    size='ritual_qset_size_QTabBar_ptr',
+    at='ritual_qset_at_QTabBar_ptr',
+    drop='ritual_qset_drop_QTabBar_ptr',
+)

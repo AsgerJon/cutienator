@@ -21,6 +21,7 @@
     ],
     "ritual_own_ZNK12QLatin1Codec4nameEv": ["address", "address"],
     "ritual_own_ZNK12QLatin1Codec7mibEnumEv": ["int", "address"],
-    "ritual_ZN12QLatin1CodecC1Ev": ["address"]
+    "ritual_ZN12QLatin1CodecC1Ev": ["address"],
+    "ritual_own_ZNK12QLatin1Codec7aliasesEv": ["address", "address"]
   }
 }

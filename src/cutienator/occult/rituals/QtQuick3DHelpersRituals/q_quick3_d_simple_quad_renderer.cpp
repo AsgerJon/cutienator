@@ -121,6 +121,21 @@ inline void QQuick3DSimpleQuadRenderer::updateSceneManager(QQuick3DSceneManager 
     else
         QQuick3DObjectPrivate::derefSceneManager(m_source);
 }
+
+//  from ../qtquick3d/src/helpers/qquick3dsimplequadrenderpass.cpp, line 160, as _ZN26QQuick3DSimpleQuadRenderer17updateSpatialNodeEP21QSSGRenderGraphObject
+inline QSSGRenderGraphObject *QQuick3DSimpleQuadRenderer::updateSpatialNode(QSSGRenderGraphObject *node)
+{
+    if (!node)
+        node = new QSSGRenderSimpleQuadRenderer();
+
+    QSSGRenderSimpleQuadRenderer *blitPass = static_cast<QSSGRenderSimpleQuadRenderer *>(node);
+    if (m_source)
+        blitPass->image = m_source->getRenderImage();
+    else
+        blitPass->image = nullptr;
+
+    return node;
+}
 //  -----------------------------------------------------------------------
 
 //  const QMetaObject *QQuick3DSimpleQuadRenderer::metaObject() const

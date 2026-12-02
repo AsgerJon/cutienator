@@ -106,6 +106,7 @@
     "ritual_take_QHttpThreadDelegate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QHttpThreadDelegate": ["address"],
     "ritual_get_19QHttpThreadDelegate3ssl": ["bool", "address"],
     "ritual_set_19QHttpThreadDelegate3ssl": ["nothing", "address", "bool"],
     "ritual_get_19QHttpThreadDelegate11httpRequest": ["address", "address"],

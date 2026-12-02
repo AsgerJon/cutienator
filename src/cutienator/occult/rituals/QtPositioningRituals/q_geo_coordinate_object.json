@@ -48,6 +48,7 @@
     "ritual_take_QGeoCoordinateObject": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGeoCoordinateObject": ["address"],
     "ritual_drop_QGeoCoordinateObject__QBindable_QGeoCoordinate": [
       "nothing", "address"
     ]

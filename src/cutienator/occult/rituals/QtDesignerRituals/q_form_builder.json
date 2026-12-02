@@ -91,6 +91,9 @@
     ],
     "ritual_own_ZN12QFormBuilder19updateCustomWidgetsEv": [
       "nothing", "address"
+    ],
+    "ritual_own_ZN12QFormBuilder15applyPropertiesEP7QObjectRK5QListIP11DomPropertyE": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

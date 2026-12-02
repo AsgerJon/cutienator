@@ -23,6 +23,8 @@ from . import QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from . import QDateTime
+
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
 NoneType = type(None)
@@ -40,11 +42,11 @@ class QResourceFileEngine(QAbstractFileEngine):
   -----------
 
   Every function of Qt's QResourceFileEngine that has a ritual and that
-  Python can call so far, 16 names in all: 'd_func', 'setFileName', 'open',
+  Python can call so far, 17 names in all: 'd_func', 'setFileName', 'open',
   'close', 'flush', 'size', 'pos', 'atEnd', 'seek', 'read', 'caseSensitive',
-  'fileFlags', 'fileName', 'ownerId', 'extension', 'supportsExtension'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'fileFlags', 'fileName', 'ownerId', 'fileTime', 'extension',
+  'supportsExtension'. None can be made from Python: one comes out of a
+  function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +56,6 @@ class QResourceFileEngine(QAbstractFileEngine):
     *QResourceFileEngine::d_func()' takes.
   - Qt's 'QResourceFileEngine::~QResourceFileEngine()': the destructor:
     Python never removes a C++ QResourceFileEngine.
-  - Qt's 'QDateTime QResourceFileEngine::fileTime(QFile::FileTime time)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'IteratorUniquePtr QResourceFileEngine::beginEntryList(const QString
     &path, QDirListing::IteratorFlags filters, const QStringList
     &filterNames)': gives a type Python has no way to take yet.
@@ -93,8 +93,8 @@ class QResourceFileEngine(QAbstractFileEngine):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QResourceFileEngine'
 
-  #  A C++ QResourceFileEngine Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QResourceFileEngine Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QResourceFileEngine'
 
@@ -247,6 +247,37 @@ class QResourceFileEngine(QAbstractFileEngine):
           'ritual_own_ZNK19QResourceFileEngine7ownerIdEN19QAbstractFileEngi'
           'ne9FileOwnerE')
     return self.uglySide.call(ritual, a0.value)
+
+  @overload(QFileDevice.FileTime)
+  def fileTime(self, time: QFileDevice.FileTime) -> QDateTime:
+    """
+    Calls Qt's 'QDateTime QResourceFileEngine::fileTime(QFile::FileTime time)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qresourcefileengine.html#fileTime
+
+    Parameters
+    ----------
+
+    time : QFileDevice.FileTime
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QDateTime
+      A new cute QDateTime around the copy Qt gave back. Python owns it.
+    """
+    #  QDateTime QResourceFileEngine::fileTime(QFile::FileTime time) const
+    ritual = (
+        'ritual_ZNK19QResourceFileEngine8fileTimeEN11QFileDevice8FileTimeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QResourceFileEngine8fileTimeEN11QFileDevice8File'
+          'TimeE')
+    address = self.uglySide.call(ritual, time.value)
+    from . import QDateTime
+    return QDateTime._cuteOwning(address)
 
   @overload(QAbstractFileEngine.Extension)
   def supportsExtension(

@@ -102,6 +102,7 @@
     "ritual_ZN8QMenuBar6d_funcEv": ["address", "address"],
     "ritual_ZNK8QMenuBar6d_funcEv": ["address", "address"],
     "ritual_take_QMenuBar": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QMenuBar": ["address"],
     "ritual_own_ZNK8QMenuBar8sizeHintEv": ["address", "address"],
     "ritual_own_ZNK8QMenuBar15minimumSizeHintEv": ["address", "address"],
     "ritual_own_ZNK8QMenuBar14heightForWidthEi": ["int", "address", "int"],

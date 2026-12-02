@@ -18,12 +18,26 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import QSSGShaderGeneratorStage, QSSGShaderGeneratorStageFlags
 from . import QSSGRhiShaderPipeline
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+  from ..QtCore import QByteArray
+  from . import QSSGShaderResourceMergeContext, QSSGStageGeneratorBase
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
+  QSSGShaderResourceMergeContext = WAIT['QSSGShaderResourceMergeContext']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
@@ -35,35 +49,16 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGProgramGenerator that has a ritual and that
-  Python can call so far, 1 name in all: 'linkStages'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QSSGProgramGenerator that Python can read are attributes, 2 in all: 'm_vs',
-  'm_fs'; see the section 'NAMESPACE'.
+  Python can call so far, 7 names in all: 'defaultFlags', 'linkStages',
+  'beginProgram', 'getEnabledStages', 'internalGetStage', 'getStage',
+  'registerShaderMetaDataFromSource'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QSSGProgramGenerator that Python
+  can read are attributes, 3 in all: 'm_vs', 'm_fs', 'm_enabledStages'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGShaderGeneratorStageFlags
-    QSSGProgramGenerator::defaultFlags()': gives the enum
-    'QSSGShaderGeneratorStage', whose class cannot be named here.
-  - Qt's 'void
-    QSSGProgramGenerator::beginProgram(QSSGShaderGeneratorStageFlags
-    inEnabledStages)': names the enum 'QSSGShaderGeneratorStage', whose class
-    cannot be named here.
-  - Qt's 'QSSGShaderGeneratorStageFlags
-    QSSGProgramGenerator::getEnabledStages() const': gives the enum
-    'QSSGShaderGeneratorStage', whose class cannot be named here.
-  - Qt's 'QSSGStageGeneratorBase
-    &QSSGProgramGenerator::internalGetStage(QSSGShaderGeneratorStage
-    inStage)': names the enum 'QSSGShaderGeneratorStage', whose class cannot
-    be named here.
-  - Qt's 'QSSGStageGeneratorBase
-    *QSSGProgramGenerator::getStage(QSSGShaderGeneratorStage inStage)': names
-    the enum 'QSSGShaderGeneratorStage', whose class cannot be named here.
-  - Qt's 'void QSSGProgramGenerator::registerShaderMetaDataFromSource(
-    QSSGShaderResourceMergeContext *mergeContext, const QByteArray &contents,
-    QSSGShaderGeneratorStage stage)': names the enum
-    'QSSGShaderGeneratorStage', whose class cannot be named here.
   - Qt's 'QSSGRhiShaderPipelinePtr
     QSSGProgramGenerator::compileGeneratedRhiShader(const QByteArray
     &inMaterialInfoString, const QSSGShaderFeatures &inFeatureSet,
@@ -71,9 +66,6 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
     &theCache, QSSGRhiShaderPipeline::StageFlags stageFlags, const
     QSSGUserShaderAugmentation &shaderAugmentation, int viewCount, bool
     perTargetCompilation)': gives a type Python has no way to take yet.
-  - Qt's 'reads the data member QSSGShaderGeneratorStageFlags
-    QSSGProgramGenerator::m_enabledStages': gives the enum
-    'QSSGShaderGeneratorStage', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -92,15 +84,33 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QSSGProgramGenerator.
   - Each name of Qt's QSSGProgramGenerator that has no cute function yet,
-    'beginProgram', 'compileGeneratedRhiShader', 'defaultFlags',
-    'getEnabledStages', 'getStage', 'internalGetStage',
-    'registerShaderMetaDataFromSource', holds a function that raises
+    'compileGeneratedRhiShader', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def defaultFlags() -> QSSGShaderGeneratorStageFlags:
+    """
+    Calls Qt's 'QSSGShaderGeneratorStageFlags
+    QSSGProgramGenerator::defaultFlags()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgprogramgenerator.html#defaultFlags
+
+    Returns
+    -------
+
+    QSSGShaderGeneratorStageFlags
+      The value standing for the combination Qt gave back.
+    """
+    #  QSSGShaderGeneratorStageFlags QSSGProgramGenerator::defaultFlags()
+    return QSSGShaderGeneratorStageFlags(Rituals.call(
+        'ritual_ZN20QSSGProgramGenerator12defaultFlagsEv',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,6 +132,7 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
   #  changed has no function writing it, and writing it is refused.
   m_vs = Field()
   m_fs = Field()
+  m_enabledStages = Field()
 
   #  Virtual Variables
 
@@ -157,6 +168,38 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
     from . import QSSGFragmentShaderGenerator
     return QSSGFragmentShaderGenerator._cuteInside(address, self)
 
+  @m_enabledStages.GET
+  def _getM_enabledStages(self) -> QSSGShaderGeneratorStageFlags:
+    """
+    Reads Qt's data member 'QSSGShaderGeneratorStageFlags
+    QSSGProgramGenerator::m_enabledStages'.
+    """
+    #  reads the data member QSSGShaderGeneratorStageFlags
+    #      QSSGProgramGenerator::m_enabledStages
+    return QSSGShaderGeneratorStageFlags(self.uglySide.call(
+        'ritual_get_20QSSGProgramGenerator15m_enabledStages',
+    ))
+
+  def getEnabledStages(self) -> QSSGShaderGeneratorStageFlags:
+    """
+    Calls Qt's 'QSSGShaderGeneratorStageFlags
+    QSSGProgramGenerator::getEnabledStages() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgprogramgenerator.html#getEnabledStages
+
+    Returns
+    -------
+
+    QSSGShaderGeneratorStageFlags
+      The value standing for the combination Qt gave back.
+    """
+    #  QSSGShaderGeneratorStageFlags QSSGProgramGenerator::getEnabledStages()
+    #      const
+    return QSSGShaderGeneratorStageFlags(self.uglySide.call(
+        'ritual_ZNK20QSSGProgramGenerator16getEnabledStagesEv',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,6 +234,25 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
     #      QSSGProgramGenerator::m_fs
     self.uglySide.call(
         'ritual_set_20QSSGProgramGenerator4m_fs', self._valueOf(value),
+    )
+
+  @m_enabledStages.SET
+  def _setM_enabledStages(
+      self,
+      value: QSSGShaderGeneratorStageFlags,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGShaderGeneratorStageFlags
+    QSSGProgramGenerator::m_enabledStages'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGShaderGeneratorStageFlags):
+      raise TypeException(
+          'm_enabledStages', value, QSSGShaderGeneratorStageFlags)
+    #  writes the data member QSSGShaderGeneratorStageFlags
+    #      QSSGProgramGenerator::m_enabledStages
+    self.uglySide.call(
+        'ritual_set_20QSSGProgramGenerator15m_enabledStages', value.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,20 +312,145 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
     #  void QSSGProgramGenerator::linkStages()
     self.uglySide.call('ritual_ZN20QSSGProgramGenerator10linkStagesEv')
 
-  @staticmethod
-  def beginProgram(*__, **_) -> Never:
+  @overload(QSSGShaderGeneratorStageFlags)
+  def beginProgram(
+      self,
+      inEnabledStages: QSSGShaderGeneratorStageFlags,
+  ) -> None:
     """
-    Qt's 'void
+    Calls Qt's 'void
     QSSGProgramGenerator::beginProgram(QSSGShaderGeneratorStageFlags
-    inEnabledStages)': names the enum 'QSSGShaderGeneratorStage', whose class
-    cannot be named here.
+    inEnabledStages)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgprogramgenerator.html#beginProgram
+
+    Parameters
+    ----------
+
+    inEnabledStages : QSSGShaderGeneratorStageFlags
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QSSGProgramGenerator.beginProgram' has no cute function yet. Qt's "
-        "'void "
-        "QSSGProgramGenerator::beginProgram(QSSGShaderGeneratorStageFlags "
-        "inEnabledStages)': names the enum 'QSSGShaderGeneratorStage', "
-        "whose class cannot be named here.")
+    #  void QSSGProgramGenerator::beginProgram(QSSGShaderGeneratorStageFlags
+    #      inEnabledStages)
+    self.uglySide.call(
+        'ritual_ZN20QSSGProgramGenerator12beginProgramE6QFlagsI24QSSGShader'
+        'GeneratorStageE',
+        inEnabledStages.value,
+    )
+
+  @overload(QSSGShaderGeneratorStage)
+  def internalGetStage(
+      self,
+      inStage: QSSGShaderGeneratorStage,
+  ) -> Optional[QSSGStageGeneratorBase]:
+    """
+    Calls Qt's 'QSSGStageGeneratorBase
+    &QSSGProgramGenerator::internalGetStage(QSSGShaderGeneratorStage
+    inStage)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgprogramgenerator.html#internalGetStage
+
+    Parameters
+    ----------
+
+    inStage : QSSGShaderGeneratorStage
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QSSGStageGeneratorBase]
+      The cute object standing for Qt's own object, which Qt keeps owning.
+      None when Qt gave back no object.
+    """
+    #  QSSGStageGeneratorBase
+    #      &QSSGProgramGenerator::internalGetStage(QSSGShaderGeneratorStage
+    #      inStage)
+    address = self.uglySide.call(
+        'ritual_ZN20QSSGProgramGenerator16internalGetStageE24QSSGShaderGene'
+        'ratorStage',
+        inStage.value,
+    )
+    from . import QSSGStageGeneratorBase
+    return QSSGStageGeneratorBase._cuteAt(address)
+
+  @overload(QSSGShaderGeneratorStage)
+  def getStage(
+      self,
+      inStage: QSSGShaderGeneratorStage,
+  ) -> Optional[QSSGStageGeneratorBase]:
+    """
+    Calls Qt's 'QSSGStageGeneratorBase
+    *QSSGProgramGenerator::getStage(QSSGShaderGeneratorStage inStage)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgprogramgenerator.html#getStage
+
+    Parameters
+    ----------
+
+    inStage : QSSGShaderGeneratorStage
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Optional[QSSGStageGeneratorBase]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QSSGStageGeneratorBase
+    #      *QSSGProgramGenerator::getStage(QSSGShaderGeneratorStage inStage)
+    address = self.uglySide.call(
+        'ritual_ZN20QSSGProgramGenerator8getStageE24QSSGShaderGeneratorStag'
+        'e',
+        inStage.value,
+    )
+    from . import QSSGStageGeneratorBase
+    return QSSGStageGeneratorBase._cuteAt(address)
+
+  @overload(
+      QSSGShaderResourceMergeContext, QByteArray, QSSGShaderGeneratorStage,
+  )
+  @overload(NoneType, QByteArray, QSSGShaderGeneratorStage)
+  def registerShaderMetaDataFromSource(
+      self,
+      mergeContext: Optional[QSSGShaderResourceMergeContext],
+      contents: QByteArray,
+      stage: QSSGShaderGeneratorStage,
+  ) -> None:
+    """
+    Calls Qt's 'void QSSGProgramGenerator::registerShaderMetaDataFromSource(
+    QSSGShaderResourceMergeContext *mergeContext, const QByteArray &contents,
+    QSSGShaderGeneratorStage stage)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgprogramgenerator.html
+
+    Parameters
+    ----------
+
+    mergeContext : Optional[QSSGShaderResourceMergeContext]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    contents : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    stage : QSSGShaderGeneratorStage
+      Passed on as its number.
+    """
+    #  void QSSGProgramGenerator::registerShaderMetaDataFromSource(
+    #      QSSGShaderResourceMergeContext *mergeContext, const QByteArray
+    #      &contents, QSSGShaderGeneratorStage stage)
+    self.uglySide.call(
+        'ritual_ZN20QSSGProgramGenerator32registerShaderMetaDataFromSourceE'
+        'P30QSSGShaderResourceMergeContextRK10QByteArray24QSSGShaderGenerat'
+        'orStage',
+        self._addressOf(mergeContext), self._valueOf(contents), stage.value,
+    )
 
   @staticmethod
   def compileGeneratedRhiShader(*__, **_) -> Never:
@@ -286,74 +473,3 @@ class QSSGProgramGenerator(CuteMixin, metaclass=MetaCute):
         "QSSGUserShaderAugmentation &shaderAugmentation, int viewCount, "
         "bool perTargetCompilation)': gives a type Python has no way to "
         "take yet.")
-
-  @staticmethod
-  def defaultFlags(*__, **_) -> Never:
-    """
-    Qt's 'QSSGShaderGeneratorStageFlags
-    QSSGProgramGenerator::defaultFlags()': gives the enum
-    'QSSGShaderGeneratorStage', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGProgramGenerator.defaultFlags' has no cute function yet. Qt's "
-        "'QSSGShaderGeneratorStageFlags "
-        "QSSGProgramGenerator::defaultFlags()': gives the enum "
-        "'QSSGShaderGeneratorStage', whose class cannot be named here.")
-
-  @staticmethod
-  def getEnabledStages(*__, **_) -> Never:
-    """
-    Qt's 'QSSGShaderGeneratorStageFlags
-    QSSGProgramGenerator::getEnabledStages() const': gives the enum
-    'QSSGShaderGeneratorStage', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGProgramGenerator.getEnabledStages' has no cute function yet. "
-        "Qt's 'QSSGShaderGeneratorStageFlags "
-        "QSSGProgramGenerator::getEnabledStages() const': gives the enum "
-        "'QSSGShaderGeneratorStage', whose class cannot be named here.")
-
-  @staticmethod
-  def getStage(*__, **_) -> Never:
-    """
-    Qt's 'QSSGStageGeneratorBase
-    *QSSGProgramGenerator::getStage(QSSGShaderGeneratorStage inStage)': names
-    the enum 'QSSGShaderGeneratorStage', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGProgramGenerator.getStage' has no cute function yet. Qt's "
-        "'QSSGStageGeneratorBase "
-        "*QSSGProgramGenerator::getStage(QSSGShaderGeneratorStage "
-        "inStage)': names the enum 'QSSGShaderGeneratorStage', whose class "
-        "cannot be named here.")
-
-  @staticmethod
-  def internalGetStage(*__, **_) -> Never:
-    """
-    Qt's 'QSSGStageGeneratorBase
-    &QSSGProgramGenerator::internalGetStage(QSSGShaderGeneratorStage
-    inStage)': names the enum 'QSSGShaderGeneratorStage', whose class cannot
-    be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGProgramGenerator.internalGetStage' has no cute function yet. "
-        "Qt's 'QSSGStageGeneratorBase "
-        "&QSSGProgramGenerator::internalGetStage(QSSGShaderGeneratorStage "
-        "inStage)': names the enum 'QSSGShaderGeneratorStage', whose class "
-        "cannot be named here.")
-
-  @staticmethod
-  def registerShaderMetaDataFromSource(*__, **_) -> Never:
-    """
-    Qt's 'void QSSGProgramGenerator::registerShaderMetaDataFromSource(
-    QSSGShaderResourceMergeContext *mergeContext, const QByteArray &contents,
-    QSSGShaderGeneratorStage stage)': names the enum
-    'QSSGShaderGeneratorStage', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGProgramGenerator.registerShaderMetaDataFromSource' has no "
-        "cute function yet. Qt's 'void "
-        "QSSGProgramGenerator::registerShaderMetaDataFromSource(QSSGShaderRe"
-        "sourceMergeContext *mergeContext, const QByteArray &contents, "
-        "QSSGShaderGeneratorStage stage)': names the enum "
-        "'QSSGShaderGeneratorStage', whose class cannot be named here.")

@@ -98,6 +98,7 @@
     ],
     "ritual_take_Qt3DCore_Quick_QQuaternionAnimation": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DCore_Quick_QQuaternionAnimation": ["address"]
   }
 }

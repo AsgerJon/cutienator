@@ -151,6 +151,29 @@ inline int QQuickCalendarModel::indexOf(int year, int month) const
 {
     return indexOf(QDate(year, month + 1, 1));
 }
+
+//  from ../qtdeclarative/src/quicktemplates/qquickcalendarmodel.cpp, line 208, as _ZNK19QQuickCalendarModel9roleNamesEv
+inline QHash<int, QByteArray> QQuickCalendarModel::roleNames() const
+{
+    QHash<int, QByteArray> roles;
+    roles[MonthRole] = QByteArrayLiteral("month");
+    roles[YearRole] = QByteArrayLiteral("year");
+    return roles;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickcalendarmodel.cpp, line 102, as _ZNK19QQuickCalendarModel4fromEv
+inline QDate QQuickCalendarModel::from() const
+{
+    Q_D(const QQuickCalendarModel);
+    return d->from;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickcalendarmodel.cpp, line 124, as _ZNK19QQuickCalendarModel2toEv
+inline QDate QQuickCalendarModel::to() const
+{
+    Q_D(const QQuickCalendarModel);
+    return d->to;
+}
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QQuickCalendarModel may call these functions of it.

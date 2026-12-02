@@ -24,6 +24,7 @@
     "ritual_take_QSGRhiAtlasTexture_Manager": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGRhiAtlasTexture_Manager": ["address"],
     "ritual_get_18QSGRhiAtlasTexture7Manager4m_rc": ["address", "address"],
     "ritual_set_18QSGRhiAtlasTexture7Manager4m_rc": [
       "nothing", "address", "address"

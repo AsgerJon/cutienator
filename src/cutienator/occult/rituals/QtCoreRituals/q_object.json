@@ -146,6 +146,7 @@
       "bool", "address", "address", "address", "address", "address"
     ],
     "ritual_take_QObject": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QObject": ["address"],
     "ritual_own_ZN7QObject5eventEP6QEvent": ["bool", "address", "address"],
     "ritual_own_ZN7QObject11eventFilterEPS_P6QEvent": [
       "bool", "address", "address", "address"
@@ -207,6 +208,11 @@
     ],
     "ritual_ZNK7QObject12findChildrenIPS_EE5QListIT_ERK18QRegularExpression6QFlagsIN2Qt15FindChildOptionEE": [
       "address", "address", "address", "int"
-    ]
+    ],
+    "ritual_qset_make_QObject_ptr": ["address"],
+    "ritual_qset_add_QObject_ptr": ["nothing", "address", "address"],
+    "ritual_qset_size_QObject_ptr": ["long long", "address"],
+    "ritual_qset_at_QObject_ptr": ["address", "address", "long long"],
+    "ritual_qset_drop_QObject_ptr": ["nothing", "address"]
   }
 }

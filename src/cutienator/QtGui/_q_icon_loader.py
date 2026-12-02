@@ -25,7 +25,7 @@ from ..occult import Rituals
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never, Optional, Tuple
 
   from . import QIconEngine, QIconTheme, QThemeIconInfo
 
@@ -43,23 +43,20 @@ class QIconLoader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QIconLoader that has a ritual and that Python can
-  call so far, 18 names in all: 'loadIcon', 'themeKey', 'themeName',
+  call so far, 19 names in all: 'loadIcon', 'themeKey', 'themeName',
   'setThemeName', 'fallbackThemeName', 'setFallbackThemeName', 'theme',
   'setThemeSearchPath', 'themeSearchPaths', 'setFallbackSearchPaths',
   'fallbackSearchPaths', 'instance', 'updateSystemTheme', 'invalidateKey',
-  'ensureInitialized', 'hasUserTheme', 'iconEngine', 'lookupFallbackIcon'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QIconLoader that Python can read are attributes, 9 in all:
-  'm_themeKey', 'm_supportsSvg', 'm_initialized', 'm_userTheme',
-  'm_userFallbackTheme', 'm_systemTheme', 'm_iconDirs', 'm_fallbackDirs',
-  'm_iconName'; see the section 'NAMESPACE'.
+  'ensureInitialized', 'hasUserTheme', 'iconEngine', 'findIconHelper',
+  'lookupFallbackIcon'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QIconLoader that Python can read are
+  attributes, 9 in all: 'm_themeKey', 'm_supportsSvg', 'm_initialized',
+  'm_userTheme', 'm_userFallbackTheme', 'm_systemTheme', 'm_iconDirs',
+  'm_fallbackDirs', 'm_iconName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QThemeIconInfo QIconLoader::findIconHelper(const QString
-    &themeName, const QString &iconName, QStringList &visited, DashRule rule)
-    const': names 'QStringList', which has no cute class yet.
   - Qt's 'QIconLoader::~QIconLoader()': the destructor: Python removes its
     C++ QIconLoader by it, and has no other use for it.
 
@@ -82,8 +79,8 @@ class QIconLoader(CuteMixin, metaclass=MetaCute):
   - A function giving a QIconLoader back gives a copy the ritual made for
     Python, in a new cute QIconLoader.
   - Each name of Qt's QIconLoader that has no cute function yet, 'dirInfo',
-    'findIconHelper', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QIconLoader, each a class in here as in C++,
@@ -377,6 +374,56 @@ class QIconLoader(CuteMixin, metaclass=MetaCute):
     )
     from . import QIconEngine
     return QIconEngine._cuteAt(address)
+
+  @overload(str, str, QStringList, DashRule)
+  def findIconHelper(
+      self,
+      themeName: str,
+      iconName: str,
+      visited: QStringList,
+      rule: DashRule,
+  ) -> Tuple[QThemeIconInfo, QStringList]:
+    """
+    Calls Qt's 'QThemeIconInfo QIconLoader::findIconHelper(const QString
+    &themeName, const QString &iconName, QStringList &visited, DashRule rule)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qiconloader.html#findIconHelper
+
+    Parameters
+    ----------
+
+    themeName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    iconName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    visited : QStringList
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    rule : DashRule
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Tuple[QThemeIconInfo, QStringList]
+      A new cute QThemeIconInfo around the copy Qt gave back. Python owns it.
+      Then what Qt left in 'visited'.
+    """
+    #  QThemeIconInfo QIconLoader::findIconHelper(const QString &themeName,
+    #      const QString &iconName, QStringList &visited, DashRule rule)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK11QIconLoader14findIconHelperERK7QStringS2_R5QListIS0_EN'
+        'S_8DashRuleE',
+        themeName, iconName, self._valueOf(visited), rule.value,
+    )
+    from . import QThemeIconInfo
+    given = QThemeIconInfo._cuteOwning(address)
+    return given, visited
 
   @overload(str)
   def lookupFallbackIcon(self, iconName: str) -> QThemeIconInfo:
@@ -745,17 +792,3 @@ class QIconLoader(CuteMixin, metaclass=MetaCute):
         "signal, slot or invokable function giving back nothing, of a class "
         "built on QObject, and Qt's source has no code for it that could be "
         "told from the rest.")
-
-  @staticmethod
-  def findIconHelper(*__, **_) -> Never:
-    """
-    Qt's 'QThemeIconInfo QIconLoader::findIconHelper(const QString
-    &themeName, const QString &iconName, QStringList &visited, DashRule rule)
-    const': names 'QStringList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QIconLoader.findIconHelper' has no cute function yet. Qt's "
-        "'QThemeIconInfo QIconLoader::findIconHelper(const QString "
-        "&themeName, const QString &iconName, QStringList &visited, "
-        "DashRule rule) const': names 'QStringList', which has no cute "
-        "class yet.")

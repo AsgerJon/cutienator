@@ -126,6 +126,8 @@ __all__ = (
     'QPlatformMediaCaptureSession',
     'QPlatformVideoDevices',
     'QSurfaceCaptureGrabber',
+    'QAudioDeviceFormatError',
+    'QSampleLoadError',
     'QAudio',
     'QAudioHelperInternal',
     'QMultimediaPrivate',
@@ -249,6 +251,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_platform_media_capture_session import QPlatformMediaCaptureSession
   from ._q_platform_video_devices import QPlatformVideoDevices
   from ._q_surface_capture_grabber import QSurfaceCaptureGrabber
+  from ._top_enums import QAudioDeviceFormatError
+  from ._top_enums import QSampleLoadError
   from . import QAudio
   from . import QAudioHelperInternal
   from . import QMultimediaPrivate
@@ -371,6 +375,8 @@ else:
       'QPlatformMediaCaptureSession': '_q_platform_media_capture_session',
       'QPlatformVideoDevices': '_q_platform_video_devices',
       'QSurfaceCaptureGrabber': '_q_surface_capture_grabber',
+      'QAudioDeviceFormatError': '_top_enums',
+      'QSampleLoadError': '_top_enums',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QAudio', 'QAudioHelperInternal', 'QMultimediaPrivate', 'QVideoTextureHelper', 'QtMultimediaPrivate', 'QtPipeWire', 'QtPrivate', 'QtVideo',)
@@ -379,7 +385,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtMultimedia import QSurfaceCaptureGrabber'. Python calls
+    as by 'from cutienator.QtMultimedia import QSampleLoadError'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

@@ -67,6 +67,7 @@
     "ritual_take_QSqlRelationalTableModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSqlRelationalTableModel": ["address"],
     "ritual_own_ZNK24QSqlRelationalTableModel4dataERK11QModelIndexi": [
       "address", "address", "address", "int"
     ],

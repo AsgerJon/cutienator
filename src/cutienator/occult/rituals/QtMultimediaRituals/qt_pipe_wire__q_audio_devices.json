@@ -27,6 +27,7 @@
     "ritual_take_QtPipeWire_QAudioDevices": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtPipeWire_QAudioDevices": ["address"],
     "ritual_own_ZNK10QtPipeWire13QAudioDevices11backendNameEv": [
       "address", "address"
     ],
@@ -44,6 +45,12 @@
     ],
     "ritual_set_10QtPipeWire13QAudioDevices16m_sinkDeviceList": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK10QtPipeWire13QAudioDevices15findAudioInputsEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK10QtPipeWire13QAudioDevices16findAudioOutputsEv": [
+      "address", "address"
     ]
   }
 }

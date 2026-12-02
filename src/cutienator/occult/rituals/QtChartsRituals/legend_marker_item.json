@@ -95,6 +95,7 @@
       "address", "address"
     ],
     "ritual_take_LegendMarkerItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_LegendMarkerItem": ["address"],
     "ritual_own_ZN16LegendMarkerItem11setGeometryERK6QRectF": [
       "nothing", "address", "address"
     ],

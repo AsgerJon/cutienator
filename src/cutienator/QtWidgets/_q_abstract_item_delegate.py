@@ -175,20 +175,10 @@ class QAbstractItemDelegate(QObject):
   #  QAbstractItemDelegate is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QObjectPrivate',)
 
-  #  A C++ QAbstractItemDelegate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractItemDelegate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractItemDelegate'
-
-  #  The functions Qt calls itself that QAbstractItemDelegate is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'paintingRoles': (
-          'QList<int> QAbstractItemDelegate::paintingRoles() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QAbstractItemDelegate is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -283,6 +273,11 @@ class QAbstractItemDelegate(QObject):
                ('address', 'value', 'QtWidgets:QStyleOptionViewItem'),
                ('address', 'value', 'QtCore:QModelIndex'),
            )),
+      ),
+      'paintingRoles': (
+          ('_ZNK21QAbstractItemDelegate13paintingRolesEv',
+           ('address', 'list', 'QList|number:int'),
+           ()),
       ),
   }
 
@@ -422,9 +417,10 @@ class QAbstractItemDelegate(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<int> QAbstractItemDelegate::paintingRoles() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QAbstractItemDelegate13paintingRolesEv',
-    )
+    ritual = 'ritual_ZNK21QAbstractItemDelegate13paintingRolesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK21QAbstractItemDelegate13paintingRolesEv'
+    address = self.uglySide.call(ritual)
     return QList[int]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

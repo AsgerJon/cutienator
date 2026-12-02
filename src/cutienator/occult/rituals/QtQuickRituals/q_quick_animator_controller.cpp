@@ -185,6 +185,32 @@ inline void QQuickAnimatorController::start_helper(QAbstractAnimationJob *job)
             start_helper(a);
     }
 }
+
+//  from ../qtdeclarative/src/quick/util/qquickanimatorcontroller.cpp, line 38, as _ZN24QQuickAnimatorController20windowNodesDestroyedEv
+inline void QQuickAnimatorController::windowNodesDestroyed()
+{
+    for (const QSharedPointer<QAbstractAnimationJob> &toPause : std::as_const(m_rootsPendingPause))
+        toPause->pause();
+    m_rootsPendingPause.clear();
+    for (const QSharedPointer<QAbstractAnimationJob> &toStop : std::as_const(m_rootsPendingStop)) {
+        qquickanimator_invalidate_jobs(toStop.data());
+        toStop->stop();
+    }
+    m_rootsPendingStop.clear();
+
+    // Clear animation roots and iterate over a temporary to avoid that job->stop()
+    // modifies the m_animationRoots and messes with our iteration
+    const auto roots = m_animationRoots;
+    m_animationRoots.clear();
+    for (const QSharedPointer<QAbstractAnimationJob> &job : roots) {
+        qquickanimator_invalidate_jobs(job.data());
+
+        // Stop it and add it to the list of pending start so it might get
+        // started later on.
+        job->stop();
+        m_rootsPendingStart.insert(job);
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  A QQuickAnimatorController that Python can take functions over in. Every QQuickAnimatorController
@@ -452,6 +478,49 @@ public:
     QAnimationJobChangeListener::animationCurrentTimeChanged(a0, a1);
   }
 #endif  // QT_CONFIG(qml_animation)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QQuickAnimatorController::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QQuickAnimatorController::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QQuickAnimatorController::metaObject() const
@@ -618,6 +687,13 @@ bool ritual_take_QQuickAnimatorController(
     const char *key,
     void *call) {
   return static_cast<CuteQQuickAnimatorController *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QQuickAnimatorController, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQuickAnimatorController() {
+  return &QQuickAnimatorController::staticMetaObject;
 }
 
 //  void QQuickAnimatorController::animationFinished(QAbstractAnimationJob

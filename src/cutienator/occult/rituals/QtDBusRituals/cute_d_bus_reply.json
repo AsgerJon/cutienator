@@ -1,0 +1,33 @@
+{
+  "about": [
+    "Written by hand on 2026-12-02: the functions of",
+    "QDBusConnectionInterface giving a QDBusReply<T>. See",
+    "cute_d_bus_reply.cpp."
+  ],
+  "sigils": {
+    "ritual_cute_dbus_activatableServiceNames": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_dbus_isServiceRegistered": [
+      "address", "address", "text", "address"
+    ],
+    "ritual_cute_dbus_registerService": [
+      "address", "address", "text", "int", "int", "address"
+    ],
+    "ritual_cute_dbus_registeredServiceNames": [
+      "address", "address", "address"
+    ],
+    "ritual_cute_dbus_serviceCredentials": [
+      "address", "address", "text", "address"
+    ],
+    "ritual_cute_dbus_serviceOwner": [
+      "address", "address", "text", "address"
+    ],
+    "ritual_cute_dbus_servicePid": ["address", "address", "text", "address"],
+    "ritual_cute_dbus_serviceUid": ["address", "address", "text", "address"],
+    "ritual_cute_dbus_startService": ["address", "address", "text"],
+    "ritual_cute_dbus_unregisterService": [
+      "address", "address", "text", "address"
+    ]
+  }
+}

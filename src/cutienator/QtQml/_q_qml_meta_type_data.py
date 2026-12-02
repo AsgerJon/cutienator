@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList
+from ..QtCore import QHash, QList, QSet
 from . import QQmlPropertyCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -63,9 +63,10 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
   'findPropertyCacheInCompositeTypes', 'setTypeRegistrationFailures',
   'recordTypeRegFailure', 'clearCompositeTypes', 'clearCompositeMetaTypes'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QQmlMetaTypeData that Python can read are attributes, 3 in all:
-  'types', 'metaTypeToValueType', 'm_typeRegistrationFailures'; see the
-  section 'NAMESPACE'.
+  Qt's QQmlMetaTypeData that Python can read are attributes, 5 in all:
+  'types', 'undeletableTypes', 'speculativeInlineComponentTypes',
+  'metaTypeToValueType', 'm_typeRegistrationFailures'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -884,6 +885,8 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   types = Field()
+  undeletableTypes = Field()
+  speculativeInlineComponentTypes = Field()
   metaTypeToValueType = Field()
   m_typeRegistrationFailures = Field()
 
@@ -904,6 +907,38 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     #  reads the data member QList<Type> QQmlMetaTypeData::types
     address = self.uglySide.call('ritual_get_16QQmlMetaTypeData5types')
     return QList[QQmlMetaTypeData.Type]._cuteInside(address, self)
+
+  @undeletableTypes.GET
+  def _getUndeletableTypes(self) -> QSet[QQmlType]:
+    """
+    Reads Qt's data member 'QSet<QQmlType>
+    QQmlMetaTypeData::undeletableTypes' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlMetaTypeData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQmlType>
+    #      QQmlMetaTypeData::undeletableTypes
+    address = self.uglySide.call(
+        'ritual_get_16QQmlMetaTypeData16undeletableTypes',
+    )
+    from . import QQmlType
+    return QSet[QQmlType]._cuteInside(address, self)
+
+  @speculativeInlineComponentTypes.GET
+  def _getSpeculativeInlineComponentTypes(self) -> QSet[QUrl]:
+    """
+    Reads Qt's data member 'QSet<QUrl>
+    QQmlMetaTypeData::speculativeInlineComponentTypes' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlMetaTypeData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QUrl>
+    #      QQmlMetaTypeData::speculativeInlineComponentTypes
+    address = self.uglySide.call(
+        'ritual_get_16QQmlMetaTypeData31speculativeInlineComponentTypes',
+    )
+    from ..QtCore import QUrl
+    return QSet[QUrl]._cuteInside(address, self)
 
   @metaTypeToValueType.GET
   def _getMetaTypeToValueType(self) -> QHash[int, QQmlValueType]:
@@ -1028,6 +1063,45 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     #  writes the data member QList<Type> QQmlMetaTypeData::types
     self.uglySide.call(
         'ritual_set_16QQmlMetaTypeData5types', self._valueOf(value),
+    )
+
+  @undeletableTypes.SET
+  def _setUndeletableTypes(self, value: QSet[QQmlType]) -> None:
+    """
+    Writes Qt's data member 'QSet<QQmlType>
+    QQmlMetaTypeData::undeletableTypes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlType
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQmlType](value)
+    if not isinstance(value, QSet[QQmlType]):
+      raise TypeException('undeletableTypes', value, QSet[QQmlType])
+    #  writes the data member QSet<QQmlType>
+    #      QQmlMetaTypeData::undeletableTypes
+    self.uglySide.call(
+        'ritual_set_16QQmlMetaTypeData16undeletableTypes',
+        self._valueOf(value),
+    )
+
+  @speculativeInlineComponentTypes.SET
+  def _setSpeculativeInlineComponentTypes(self, value: QSet[QUrl]) -> None:
+    """
+    Writes Qt's data member 'QSet<QUrl>
+    QQmlMetaTypeData::speculativeInlineComponentTypes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if isinstance(value, (list, tuple)):
+      value = QSet[QUrl](value)
+    if not isinstance(value, QSet[QUrl]):
+      raise TypeException(
+          'speculativeInlineComponentTypes', value, QSet[QUrl])
+    #  writes the data member QSet<QUrl>
+    #      QQmlMetaTypeData::speculativeInlineComponentTypes
+    self.uglySide.call(
+        'ritual_set_16QQmlMetaTypeData31speculativeInlineComponentTypes',
+        self._valueOf(value),
     )
 
   @metaTypeToValueType.SET

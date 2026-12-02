@@ -16,6 +16,7 @@
       "text", "chars", "chars", "int"
     ],
     "ritual_ZN14QQuickCalendarC1EP7QObject": ["address", "address"],
-    "ritual_take_QQuickCalendar": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickCalendar": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickCalendar": ["address"]
   }
 }

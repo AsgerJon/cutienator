@@ -119,6 +119,7 @@
     "ritual_take_QQuickBoundaryRule": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickBoundaryRule": ["address"],
     "ritual_own_ZN18QQuickBoundaryRule9setTargetERK12QQmlProperty": [
       "nothing", "address", "address"
     ],

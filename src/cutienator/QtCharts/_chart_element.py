@@ -62,8 +62,8 @@ class ChartElement(QGraphicsObject):
   ------------------
 
   1 of the 8 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -386,14 +386,14 @@ class ChartElement(QGraphicsObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'ChartElement::ChartElement(QGraphicsItem *item)': the class is
-    abstract, so C++ cannot make one, and the C++ class of ours does not fill
-    in every function it leaves open.
+    abstract, so C++ cannot make one, and the Cute++ class does not fill in
+    every function it leaves open.
     """
     raise NotImplementedError(
         "'ChartElement.__init__' has no cute function yet. Qt's "
         "'ChartElement::ChartElement(QGraphicsItem *item)': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+        "abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

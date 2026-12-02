@@ -130,10 +130,14 @@ class QRayCastingService(Qt3DRender.RayCasting.QAbstractCollisionQueryService):
     #  QList<QCollisionQueryResult>
     #      Qt3DRender::RayCasting::QRayCastingService::fetchAllResults()
     #      const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK10Qt3DRender10RayCasting18QRayCastingService15fetchAllRe'
-        'sultsEv',
-    )
+        'sultsEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK10Qt3DRender10RayCasting18QRayCastingService15fetc'
+          'hAllResultsEv')
+    address = self.uglySide.call(ritual)
     return QList[Qt3DRender.RayCasting.QCollisionQueryResult]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

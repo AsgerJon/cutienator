@@ -18,6 +18,7 @@
     "ritual_ZN10QBarSeries6d_funcEv": ["address", "address"],
     "ritual_ZNK10QBarSeries6d_funcEv": ["address", "address"],
     "ritual_take_QBarSeries": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QBarSeries": ["address"],
     "ritual_own_ZNK10QBarSeries4typeEv": ["int", "address"]
   }
 }

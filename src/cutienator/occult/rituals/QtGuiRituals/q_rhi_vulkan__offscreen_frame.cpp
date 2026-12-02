@@ -38,6 +38,18 @@ inline QVkCommandBuffer::QVkCommandBuffer(QRhiImplementation *rhi)
 {
     resetState();
 }
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 9079, as _ZN16QVkCommandBufferD1Ev
+inline QVkCommandBuffer::~QVkCommandBuffer()
+{
+    destroy();
+}
+
+//  from src/gui/rhi/qrhivulkan.cpp, line 9084, as _ZN16QVkCommandBuffer7destroyEv
+inline void QVkCommandBuffer::destroy()
+{
+    // nothing to do here, cb is not owned by us
+}
 //  -----------------------------------------------------------------------
 
 //  QRhiVulkan::OffscreenFrame::~OffscreenFrame()

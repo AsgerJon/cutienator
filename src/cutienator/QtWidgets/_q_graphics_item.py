@@ -16,7 +16,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QMap
+from ..QtCore import Qt, QList, QMap, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
@@ -257,8 +257,8 @@ class QGraphicsItem(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsItem'
 
-  #  A C++ QGraphicsItem Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QGraphicsItem Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGraphicsItem'
 
@@ -5699,6 +5699,19 @@ QList.createKind(
     size='ritual_list_size_QGraphicsItem_ptr',
     at='ritual_list_at_QGraphicsItem_ptr',
     drop='ritual_list_drop_QGraphicsItem_ptr',
+)
+
+
+#  Qt's 'QSet<QGraphicsItem *>': the set of QGraphicsItem, which
+#  'QSet[QGraphicsItem]' gives. It is made here, so that there is one as soon
+#  as there can be a QGraphicsItem.
+QSet.createKind(
+    QGraphicsItem, 'address',
+    make='ritual_qset_make_QGraphicsItem_ptr',
+    add='ritual_qset_add_QGraphicsItem_ptr',
+    size='ritual_qset_size_QGraphicsItem_ptr',
+    at='ritual_qset_at_QGraphicsItem_ptr',
+    drop='ritual_qset_drop_QGraphicsItem_ptr',
 )
 
 

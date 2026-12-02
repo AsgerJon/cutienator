@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObjectPrivate
+from ..QtCore import QList, QObjectPrivate, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -52,11 +52,12 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QGeoTiledMapScenePrivate that has a ritual and that
-  Python can call so far, 4 names in all: 'q_func', 'buildGeometry',
-  'setupCamera', 'isTiltedOrRotated'. It can be made from Python, in 1 way;
-  see '__init__'. The data members of Qt's QGeoTiledMapScenePrivate that
-  Python can read are attributes, 19 in all: 'm_screenSize', 'm_tileSize',
-  'm_cameraData', 'm_visibleArea', 'm_cameraUp', 'm_cameraEye',
+  Python can call so far, 7 names in all: 'q_func', 'setVisibleTiles',
+  'removeTiles', 'buildGeometry', 'updateTileBounds', 'setupCamera',
+  'isTiltedOrRotated'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QGeoTiledMapScenePrivate that Python can read are
+  attributes, 20 in all: 'm_screenSize', 'm_tileSize', 'm_cameraData',
+  'm_visibleArea', 'm_visibleTiles', 'm_cameraUp', 'm_cameraEye',
   'm_cameraCenter', 'm_projectionMatrix', 'm_scaleFactor', 'm_intZoomLevel',
   'm_sideLength', 'm_updatedTextures', 'm_minTileX', 'm_minTileY',
   'm_maxTileX', 'm_maxTileY', 'm_tileXWrapsBelow', 'm_linearScaling',
@@ -73,14 +74,6 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
   - Qt's 'void QGeoTiledMapScenePrivate::addTile(const QGeoTileSpec &spec,
     QSharedPointer<QGeoTileTexture> texture)': takes a type Python has no way
     to hand over yet.
-  - Qt's 'void QGeoTiledMapScenePrivate::setVisibleTiles(const
-    QSet<QGeoTileSpec> &visibleTiles)': names 'QSet<QGeoTileSpec>', which has
-    no cute class yet.
-  - Qt's 'void QGeoTiledMapScenePrivate::removeTiles(const QSet<QGeoTileSpec>
-    &oldTiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
-  - Qt's 'void QGeoTiledMapScenePrivate::updateTileBounds(const
-    QSet<QGeoTileSpec> &tiles)': names 'QSet<QGeoTileSpec>', which has no
-    cute class yet.
 
   What to expect
   --------------
@@ -94,8 +87,8 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QGeoTiledMapScenePrivate.
   - Each name of Qt's QGeoTiledMapScenePrivate that has no cute function yet,
-    'addTile', 'removeTiles', 'setVisibleTiles', 'updateTileBounds', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'addTile', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,8 +103,8 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGeoTiledMapScenePrivate'
 
-  #  A C++ QGeoTiledMapScenePrivate Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QGeoTiledMapScenePrivate Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGeoTiledMapScenePrivate'
 
@@ -129,6 +122,7 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
   m_tileSize = Field()
   m_cameraData = Field()
   m_visibleArea = Field()
+  m_visibleTiles = Field()
   m_cameraUp = Field()
   m_cameraEye = Field()
   m_cameraCenter = Field()
@@ -206,6 +200,22 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
     )
     from ..QtCore import QRectF
     return QRectF._cuteInside(address, self)
+
+  @m_visibleTiles.GET
+  def _getM_visibleTiles(self) -> QSet[QGeoTileSpec]:
+    """
+    Reads Qt's data member 'QSet<QGeoTileSpec>
+    QGeoTiledMapScenePrivate::m_visibleTiles' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoTiledMapScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QGeoTileSpec>
+    #      QGeoTiledMapScenePrivate::m_visibleTiles
+    address = self.uglySide.call(
+        'ritual_get_24QGeoTiledMapScenePrivate14m_visibleTiles',
+    )
+    from . import QGeoTileSpec
+    return QSet[QGeoTileSpec]._cuteInside(address, self)
 
   @m_cameraUp.GET
   def _getM_cameraUp(self) -> QDoubleVector3D:
@@ -463,6 +473,25 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
         self._valueOf(value),
     )
 
+  @m_visibleTiles.SET
+  def _setM_visibleTiles(self, value: QSet[QGeoTileSpec]) -> None:
+    """
+    Writes Qt's data member 'QSet<QGeoTileSpec>
+    QGeoTiledMapScenePrivate::m_visibleTiles'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGeoTileSpec
+    if isinstance(value, (list, tuple)):
+      value = QSet[QGeoTileSpec](value)
+    if not isinstance(value, QSet[QGeoTileSpec]):
+      raise TypeException('m_visibleTiles', value, QSet[QGeoTileSpec])
+    #  writes the data member QSet<QGeoTileSpec>
+    #      QGeoTiledMapScenePrivate::m_visibleTiles
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapScenePrivate14m_visibleTiles',
+        self._valueOf(value),
+    )
+
   @m_cameraUp.SET
   def _setM_cameraUp(self, value: QDoubleVector3D) -> None:
     """
@@ -681,6 +710,31 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
         'ritual_set_24QGeoTiledMapScenePrivate14m_dropTextures', value,
     )
 
+  @overload(QSet[QGeoTileSpec])
+  def setVisibleTiles(self, visibleTiles: QSet[QGeoTileSpec]) -> None:
+    """
+    Calls Qt's 'void QGeoTiledMapScenePrivate::setVisibleTiles(const
+    QSet<QGeoTileSpec> &visibleTiles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotiledmapsceneprivate.html#setVisibleTiles
+
+    Parameters
+    ----------
+
+    visibleTiles : QSet[QGeoTileSpec]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QGeoTiledMapScenePrivate::setVisibleTiles(const
+    #      QSet<QGeoTileSpec> &visibleTiles)
+    self.uglySide.call(
+        'ritual_ZN24QGeoTiledMapScenePrivate15setVisibleTilesERK4QSetI12QGe'
+        'oTileSpecE',
+        self._valueOf(visibleTiles),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -749,6 +803,31 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
     from . import QGeoTiledMapScene
     return QGeoTiledMapScene._cuteAt(address)
 
+  @overload(QSet[QGeoTileSpec])
+  def removeTiles(self, oldTiles: QSet[QGeoTileSpec]) -> None:
+    """
+    Calls Qt's 'void QGeoTiledMapScenePrivate::removeTiles(const
+    QSet<QGeoTileSpec> &oldTiles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotiledmapsceneprivate.html#removeTiles
+
+    Parameters
+    ----------
+
+    oldTiles : QSet[QGeoTileSpec]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QGeoTiledMapScenePrivate::removeTiles(const QSet<QGeoTileSpec>
+    #      &oldTiles)
+    self.uglySide.call(
+        'ritual_ZN24QGeoTiledMapScenePrivate11removeTilesERK4QSetI12QGeoTil'
+        'eSpecE',
+        self._valueOf(oldTiles),
+    )
+
   @overload(QGeoTileSpec, QSGImageNode, bool)
   @overload(QGeoTileSpec, NoneType, bool)
   def buildGeometry(
@@ -796,6 +875,31 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
     )
     return given, overzooming.value
 
+  @overload(QSet[QGeoTileSpec])
+  def updateTileBounds(self, tiles: QSet[QGeoTileSpec]) -> None:
+    """
+    Calls Qt's 'void QGeoTiledMapScenePrivate::updateTileBounds(const
+    QSet<QGeoTileSpec> &tiles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotiledmapsceneprivate.html#updateTileBounds
+
+    Parameters
+    ----------
+
+    tiles : QSet[QGeoTileSpec]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QGeoTiledMapScenePrivate::updateTileBounds(const
+    #      QSet<QGeoTileSpec> &tiles)
+    self.uglySide.call(
+        'ritual_ZN24QGeoTiledMapScenePrivate16updateTileBoundsERK4QSetI12QG'
+        'eoTileSpecE',
+        self._valueOf(tiles),
+    )
+
   def setupCamera(self) -> None:
     """
     Calls Qt's 'void QGeoTiledMapScenePrivate::setupCamera()'.
@@ -818,41 +922,3 @@ class QGeoTiledMapScenePrivate(QObjectPrivate):
         "'void QGeoTiledMapScenePrivate::addTile(const QGeoTileSpec &spec, "
         "QSharedPointer<QGeoTileTexture> texture)': takes a type Python has "
         "no way to hand over yet.")
-
-  @staticmethod
-  def removeTiles(*__, **_) -> Never:
-    """
-    Qt's 'void QGeoTiledMapScenePrivate::removeTiles(const QSet<QGeoTileSpec>
-    &oldTiles)': names 'QSet<QGeoTileSpec>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGeoTiledMapScenePrivate.removeTiles' has no cute function yet. "
-        "Qt's 'void QGeoTiledMapScenePrivate::removeTiles(const "
-        "QSet<QGeoTileSpec> &oldTiles)': names 'QSet<QGeoTileSpec>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def setVisibleTiles(*__, **_) -> Never:
-    """
-    Qt's 'void QGeoTiledMapScenePrivate::setVisibleTiles(const
-    QSet<QGeoTileSpec> &visibleTiles)': names 'QSet<QGeoTileSpec>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGeoTiledMapScenePrivate.setVisibleTiles' has no cute function "
-        "yet. Qt's 'void QGeoTiledMapScenePrivate::setVisibleTiles(const "
-        "QSet<QGeoTileSpec> &visibleTiles)': names 'QSet<QGeoTileSpec>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def updateTileBounds(*__, **_) -> Never:
-    """
-    Qt's 'void QGeoTiledMapScenePrivate::updateTileBounds(const
-    QSet<QGeoTileSpec> &tiles)': names 'QSet<QGeoTileSpec>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGeoTiledMapScenePrivate.updateTileBounds' has no cute function "
-        "yet. Qt's 'void QGeoTiledMapScenePrivate::updateTileBounds(const "
-        "QSet<QGeoTileSpec> &tiles)': names 'QSet<QGeoTileSpec>', which has "
-        "no cute class yet.")

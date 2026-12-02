@@ -62,6 +62,7 @@
     "ritual_take_Qt3DInput_QAbstractPhysicalDevice": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DInput_QAbstractPhysicalDevice": ["address"],
     "ritual_own_ZNK9Qt3DInput23QAbstractPhysicalDevice9axisCountEv": [
       "int", "address"
     ],
@@ -76,6 +77,12 @@
     ],
     "ritual_drop_Qt3DInput_QAbstractPhysicalDevice__QList_Qt3DInput_QAxisSetting": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK9Qt3DInput23QAbstractPhysicalDevice9axisNamesEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK9Qt3DInput23QAbstractPhysicalDevice11buttonNamesEv": [
+      "address", "address"
     ]
   }
 }

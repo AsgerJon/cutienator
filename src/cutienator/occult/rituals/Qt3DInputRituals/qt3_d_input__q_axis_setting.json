@@ -50,6 +50,7 @@
     "ritual_take_Qt3DInput_QAxisSetting": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DInput_QAxisSetting": ["address"],
     "ritual_drop_Qt3DInput_QAxisSetting__QList_int": ["nothing", "address"],
     "ritual_list_make_Qt3DInput__QAxisSetting_ptr": ["address"],
     "ritual_list_add_Qt3DInput__QAxisSetting_ptr": [

@@ -126,6 +126,7 @@
     ],
     "ritual_take_QHeightMapSurfaceDataProxy": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QHeightMapSurfaceDataProxy": ["address"]
   }
 }

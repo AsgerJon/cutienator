@@ -13,6 +13,15 @@
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQml/private/qqmldirdata_p.h>
+#include <QtQml/private/qqmldatablob_p.h>
+#include <QtQml/private/qqmlglobal_p.h>
+#include <QtQml/private/qqmlprofiler_p.h>
+#include <QtQml/private/qqmlsourcecoordinate_p.h>
+#include <QtQml/private/qqmltypedata_p.h>
+#include <QtQml/private/qqmltypeloader_p.h>
+#include <QtQml/private/qqmltypeloaderthread_p.h>
+#include <QtQml/qqmlengine.h>
+#include <QtCore/qcryptographichash.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -56,6 +65,50 @@ inline QV4::CompiledData::Location QQmlQmldirData::importLocation(QQmlTypeLoader
     if (it == m_imports.constEnd())
         return QV4::CompiledData::Location();
     return it->import->location;
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmldatablob.cpp, line 607, as _ZNK12QQmlDataBlob14SourceCodeData7readAllEP7QString
+inline QString QQmlDataBlob::SourceCodeData::readAll(QString *error) const
+{
+    error->clear();
+    if (hasInlineSourceCode)
+        return inlineSourceCode;
+
+    QFile f(fileInfo.filePath());
+    if (!f.open(QIODevice::ReadOnly)) {
+        *error = f.errorString();
+        return QString();
+    }
+
+    const qint64 fileSize = f.size();
+
+    if (uchar *mappedData = f.map(0, fileSize)) {
+        QString source = QString::fromUtf8(reinterpret_cast<const char *>(mappedData), fileSize);
+        f.unmap(mappedData);
+        return source;
+    }
+
+    QByteArray data(fileSize, Qt::Uninitialized);
+    if (f.read(data.data(), data.size()) != data.size()) {
+        *error = f.errorString();
+        return QString();
+    }
+    return QString::fromUtf8(data);
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmldirdata.cpp, line 9, as _ZN14QQmlQmldirDataC1ERK4QUrlP14QQmlTypeLoader
+inline QQmlQmldirData::QQmlQmldirData(const QUrl &url, QQmlTypeLoader *loader)
+    : QQmlTypeLoader::Blob(url, QmldirFile, loader)
+{
+}
+
+//  from ../qtdeclarative/src/qml/qml/qqmldirdata.cpp, line 27, as _ZN14QQmlQmldirData11setPriorityEPN14QQmlTypeLoader4BlobERKSt10shared_ptrINS1_13PendingImportEEi
+inline void QQmlQmldirData::setPriority(
+        QQmlTypeLoader::Blob *blob, const QQmlTypeLoader::Blob::PendingImportPtr &import,
+        int priority)
+{
+    assertTypeLoaderThread();
+    m_imports.insert(blob, { import, priority });
 }
 //  -----------------------------------------------------------------------
 

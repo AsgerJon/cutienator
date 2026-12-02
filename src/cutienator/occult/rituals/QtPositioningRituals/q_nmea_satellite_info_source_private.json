@@ -63,6 +63,7 @@
     "ritual_take_QNmeaSatelliteInfoSourcePrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QNmeaSatelliteInfoSourcePrivate": ["address"],
     "ritual_own_ZN31QNmeaSatelliteInfoSourcePrivate10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],

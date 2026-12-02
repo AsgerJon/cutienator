@@ -6,6 +6,86 @@
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore5Compat/6.12.0/QtCore5Compat/private/qbinaryjson_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore5Compat/private/qbinaryjson_p.h>
+#include <QtCore/qjsonobject.h>
+#include <QtCore/qjsonarray.h>
+#include <QtCore/qscopeguard.h>
+#include <QtCore/qvarlengtharray.h>
+#include <QtCore5Compat/private/qbinaryjsonarray_p.h>
+#include <QtCore5Compat/private/qbinaryjsonobject_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+//  from ../qt5compat/src/core5/serialization/qbinaryjson.cpp, line 527, as local:qbinaryjson.cpp:isValidValueOffset
+namespace QBinaryJsonPrivate {
+inline bool isValidValueOffset(uint offset, uint tableOffset)
+{
+    return offset >= sizeof(Base)
+        && isAlignedOffset(offset)
+        && offset + sizeof(uint) <= tableOffset;
+}
+}  // namespace QBinaryJsonPrivate
+
+//  from ../qt5compat/src/core5/serialization/qbinaryjson.cpp, line 534, as _ZNK18QBinaryJsonPrivate5Value13isValidHelperEPKNS_4BaseER15QVarLengthArrayINS_12IsValidFrameELx16EE
+namespace QBinaryJsonPrivate {
+inline bool Value::isValidHelper(const Base *b, IsValidStack &stack) const
+{
+    switch (type()) {
+    case QJsonValue::Null:
+    case QJsonValue::Bool:
+        return true;
+    case QJsonValue::Double:
+        return isLatinOrIntValue() || isValidValueOffset(value(), b->tableOffset);
+    case QJsonValue::String:
+        if (!isValidValueOffset(value(), b->tableOffset))
+            return false;
+        if (isLatinOrIntValue())
+            return asLatin1String(b).isValid(b->tableOffset - value());
+        return asString(b).isValid(b->tableOffset - value());
+    case QJsonValue::Array:
+    case QJsonValue::Object:
+        // do not recurse, instead only check the offset and push the nested
+        // object check on the stack
+        if (isValidValueOffset(value(), b->tableOffset)) {
+            stack.push_back(IsValidFrame(base(b), b->tableOffset - value()));
+            return true;
+        } else {
+            return false;
+        }
+    default:
+        return false;
+    }
+}
+}  // namespace QBinaryJsonPrivate
+
+//  from ../qt5compat/src/core5/serialization/qbinaryjson.cpp, line 461, as _ZNK18QBinaryJsonPrivate5Array13isValidHelperEjR15QVarLengthArrayINS_12IsValidFrameELx16EE
+namespace QBinaryJsonPrivate {
+inline bool Array::isValidHelper(uint maxSize, IsValidStack &stack) const
+{
+    if (!isAlignedOffset(tableOffset))
+        return false;
+
+    if (size > maxSize || tableOffset + length() * sizeof(offset) > size)
+        return false;
+
+    const offset *values = table();
+    for (uint i = 0; i < length(); ++i) {
+        if (!reinterpret_cast<const Value *>(values + i)->isValidHelper(this, stack))
+            return false;
+    }
+    return true;
+}
+}  // namespace QBinaryJsonPrivate
+//  -----------------------------------------------------------------------
 
 //  const Value *QBinaryJsonPrivate::Array::at(uint i) const
 extern "C" Q_DECL_EXPORT

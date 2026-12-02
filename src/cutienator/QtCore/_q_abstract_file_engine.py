@@ -28,12 +28,13 @@ from . import QDirListing, QFileDevice, QIODeviceBase, QStringList
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
-  from . import QAbstractFileEnginePrivate, QByteArray
+  from . import QAbstractFileEnginePrivate, QByteArray, QDateTime
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QAbstractFileEnginePrivate = WAIT['QAbstractFileEnginePrivate']
+  QDateTime = WAIT['QDateTime']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,36 +50,28 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractFileEngine that has a ritual and that
-  Python can call so far, 36 names in all: 'open', 'close', 'flush',
+  Python can call so far, 40 names in all: 'open', 'close', 'flush',
   'syncToDisk', 'size', 'pos', 'seek', 'isSequential', 'remove', 'copy',
   'rename', 'renameOverwrite', 'link', 'mkdir', 'rmdir', 'setSize',
   'caseSensitive', 'isRelativePath', 'fileFlags', 'setPermissions', 'id',
-  'fileName', 'ownerId', 'owner', 'setFileName', 'handle', 'cloneTo',
-  'atEnd', 'unmap', 'read', 'readLine', 'write', 'errorString', 'extension',
-  'supportsExtension', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'fileName', 'ownerId', 'owner', 'setFileTime', 'fileTime', 'setFileName',
+  'handle', 'cloneTo', 'atEnd', 'unmap', 'read', 'readLine', 'write',
+  'error', 'errorString', 'extension', 'supportsExtension', 'setError',
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAbstractFileEngine::~QAbstractFileEngine()': the destructor:
     Python never removes a C++ QAbstractFileEngine.
-  - Qt's 'bool QAbstractFileEngine::setFileTime(const QDateTime &newDate,
-    QFile::FileTime time)': takes a type Python has no way to hand over yet.
-  - Qt's 'QDateTime QAbstractFileEngine::fileTime(QFile::FileTime time)
-    const': takes a type Python has no way to hand over yet.
   - Qt's 'IteratorUniquePtr QAbstractFileEngine::endEntryList()': gives a
     type Python has no way to take yet.
   - Qt's 'IteratorUniquePtr QAbstractFileEngine::beginEntryList(const QString
     &path, QDirListing::IteratorFlags filters, const QStringList
     &filterNames)': gives a type Python has no way to take yet.
-  - Qt's 'QFile::FileError QAbstractFileEngine::error() const': gives a type
-    Python has no way to take yet.
   - Qt's 'std::unique_ptr<QAbstractFileEngine>
     QAbstractFileEngine::create(const QString &fileName)': gives a type
     Python has no way to take yet.
-  - Qt's 'void QAbstractFileEngine::setError(QFile::FileError error, const
-    QString &str)': takes a type Python has no way to hand over yet.
   - Qt's 'const QAbstractFileEnginePrivate *QAbstractFileEngine::d_func()
     const': takes in Python what 'QAbstractFileEnginePrivate
     *QAbstractFileEngine::d_func()' takes.
@@ -101,9 +94,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QAbstractFileEngine.
   - Each name of Qt's QAbstractFileEngine that has no cute function yet,
-    'beginEntryList', 'create', 'endEntryList', 'error', 'fileTime', 'map',
-    'setError', 'setFileTime', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'beginEntryList', 'create', 'endEntryList', 'map', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractFileEngine, each a class in here as
@@ -861,8 +853,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
 
     - Qt's
       'QAbstractFileEngine::UnMapExtensionOption::UnMapExtensionOption(uchar
-      *p)': takes a number or text to change, which a constructor cannot give
-      back.
+      *p)': takes a number, text or list to change, which a constructor
+      cannot give back.
 
     What has no ritual
     ------------------
@@ -930,14 +922,14 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
       """
       Qt's
       'QAbstractFileEngine::UnMapExtensionOption::UnMapExtensionOption(uchar
-      *p)': takes a number or text to change, which a constructor cannot give
-      back.
+      *p)': takes a number, text or list to change, which a constructor
+      cannot give back.
       """
       raise NotImplementedError(
           "'QAbstractFileEngine.UnMapExtensionOption.__init__' has no cute "
           "function yet. Qt's "
           "'QAbstractFileEngine::UnMapExtensionOption::UnMapExtensionOption("
-          "uchar *p)': takes a number or text to change, which a "
+          "uchar *p)': takes a number, text or list to change, which a "
           "constructor cannot give back.")
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -978,8 +970,8 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
   #  QAbstractFileEngine is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QAbstractFileEnginePrivate',)
 
-  #  A C++ QAbstractFileEngine Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAbstractFileEngine Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractFileEngine'
 
@@ -995,13 +987,6 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
       'mkdir': (
           'bool QAbstractFileEngine::mkdir(const QString &, bool, '
           'std::optional<QFile::Permissions>) const',
-      ),
-      'setFileTime': (
-          'bool QAbstractFileEngine::setFileTime(const QDateTime &, '
-          'QFile::FileTime)',
-      ),
-      'fileTime': (
-          'QDateTime QAbstractFileEngine::fileTime(QFile::FileTime) const',
       ),
       'endEntryList': (
           'IteratorUniquePtr QAbstractFileEngine::endEntryList()',
@@ -1159,6 +1144,22 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
            ('address', 'text', ''),
            (
                ('int', 'enum', 'QtCore:QAbstractFileEngine.FileOwner'),
+           )),
+      ),
+      'setFileTime': (
+          ('_ZN19QAbstractFileEngine11setFileTimeERK9QDateTimeN11QFileDevic'
+           'e8FileTimeE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtCore:QDateTime'),
+               ('int', 'enum', 'QtCore:QFile.FileTime'),
+           )),
+      ),
+      'fileTime': (
+          ('_ZNK19QAbstractFileEngine8fileTimeEN11QFileDevice8FileTimeE',
+           ('address', 'value', 'QtCore:QDateTime'),
+           (
+               ('int', 'enum', 'QtCore:QFile.FileTime'),
            )),
       ),
       'setFileName': (
@@ -1462,6 +1463,37 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZNK19QAbstractFileEngine5ownerENS_9FileOwnerE'
     return self.uglySide.call(ritual, owner.value)
 
+  @overload(QFileDevice.FileTime)
+  def fileTime(self, time: QFileDevice.FileTime) -> QDateTime:
+    """
+    Calls Qt's 'QDateTime QAbstractFileEngine::fileTime(QFile::FileTime time)
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractfileengine.html#fileTime
+
+    Parameters
+    ----------
+
+    time : QFileDevice.FileTime
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QDateTime
+      A new cute QDateTime around the copy Qt gave back. Python owns it.
+    """
+    #  QDateTime QAbstractFileEngine::fileTime(QFile::FileTime time) const
+    ritual = (
+        'ritual_ZNK19QAbstractFileEngine8fileTimeEN11QFileDevice8FileTimeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QAbstractFileEngine8fileTimeEN11QFileDevice8File'
+          'TimeE')
+    address = self.uglySide.call(ritual, time.value)
+    from . import QDateTime
+    return QDateTime._cuteOwning(address)
+
   def handle(self) -> int:
     """
     Calls Qt's 'int QAbstractFileEngine::handle() const'.
@@ -1482,6 +1514,25 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     """
     #  bool QAbstractFileEngine::atEnd() const
     return self.uglySide.call('ritual_ZNK19QAbstractFileEngine5atEndEv')
+
+  def error(self) -> QFileDevice.FileError:
+    """
+    Calls Qt's 'QFile::FileError QAbstractFileEngine::error() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractfileengine.html#error
+
+    Returns
+    -------
+
+    QFileDevice.FileError
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QFileDevice.FileError(number)' gives.
+    """
+    #  QFile::FileError QAbstractFileEngine::error() const
+    return QFileDevice.FileError(self.uglySide.call(
+        'ritual_ZNK19QAbstractFileEngine5errorEv',
+    ))
 
   def errorString(self) -> str:
     """
@@ -1568,6 +1619,40 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN19QAbstractFileEngine14setPermissionsEj'
     return self.uglySide.call(ritual, perms)
 
+  @overload(QDateTime, QFileDevice.FileTime)
+  def setFileTime(
+      self,
+      newDate: QDateTime,
+      time: QFileDevice.FileTime,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QAbstractFileEngine::setFileTime(const QDateTime
+    &newDate, QFile::FileTime time)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractfileengine.html#setFileTime
+
+    Parameters
+    ----------
+
+    newDate : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+
+    time : QFileDevice.FileTime
+      Passed on as its number.
+    """
+    #  bool QAbstractFileEngine::setFileTime(const QDateTime &newDate,
+    #      QFile::FileTime time)
+    ritual = (
+        'ritual_ZN19QAbstractFileEngine11setFileTimeERK9QDateTimeN11QFileDe'
+        'vice8FileTimeE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QAbstractFileEngine11setFileTimeERK9QDateTimeN11Q'
+          'FileDevice8FileTimeE')
+    return self.uglySide.call(ritual, self._valueOf(newDate), time.value)
+
   @overload(str)
   def setFileName(self, file: str) -> None:
     """
@@ -1587,6 +1672,31 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QAbstractFileEngine11setFileNameERK7QString'
     self.uglySide.call(ritual, file)
+
+  @overload(QFileDevice.FileError, str)
+  def setError(self, error: QFileDevice.FileError, str: str) -> None:
+    """
+    Calls Qt's 'void QAbstractFileEngine::setError(QFile::FileError error,
+    const QString &str)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qabstractfileengine.html#setError
+
+    Parameters
+    ----------
+
+    error : QFileDevice.FileError
+      Passed on as its number.
+
+    str : str
+      Passed on as it is: a QString is made of it for the call.
+    """
+    #  void QAbstractFileEngine::setError(QFile::FileError error, const
+    #      QString &str)
+    self.uglySide.call(
+        'ritual_ZN19QAbstractFileEngine8setErrorEN11QFileDevice9FileErrorER'
+        'K7QString',
+        error.value, str,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2069,28 +2179,6 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
         "type Python has no way to take yet.")
 
   @staticmethod
-  def error(*__, **_) -> Never:
-    """
-    Qt's 'QFile::FileError QAbstractFileEngine::error() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractFileEngine.error' has no cute function yet. Qt's "
-        "'QFile::FileError QAbstractFileEngine::error() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def fileTime(*__, **_) -> Never:
-    """
-    Qt's 'QDateTime QAbstractFileEngine::fileTime(QFile::FileTime time)
-    const': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractFileEngine.fileTime' has no cute function yet. Qt's "
-        "'QDateTime QAbstractFileEngine::fileTime(QFile::FileTime time) "
-        "const': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
   def map(*__, **_) -> Never:
     """
     Qt's 'uchar *QAbstractFileEngine::map(qint64 offset, qint64 size,
@@ -2102,26 +2190,3 @@ class QAbstractFileEngine(CuteMixin, metaclass=MetaCute):
         "*QAbstractFileEngine::map(qint64 offset, qint64 size, "
         "QFile::MemoryMapFlags flags)': takes or gives a type that cannot "
         "be passed yet: uchar *.")
-
-  @staticmethod
-  def setError(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractFileEngine::setError(QFile::FileError error, const
-    QString &str)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractFileEngine.setError' has no cute function yet. Qt's "
-        "'void QAbstractFileEngine::setError(QFile::FileError error, const "
-        "QString &str)': takes a type Python has no way to hand over yet.")
-
-  @staticmethod
-  def setFileTime(*__, **_) -> Never:
-    """
-    Qt's 'bool QAbstractFileEngine::setFileTime(const QDateTime &newDate,
-    QFile::FileTime time)': takes a type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractFileEngine.setFileTime' has no cute function yet. Qt's "
-        "'bool QAbstractFileEngine::setFileTime(const QDateTime &newDate, "
-        "QFile::FileTime time)': takes a type Python has no way to hand "
-        "over yet.")

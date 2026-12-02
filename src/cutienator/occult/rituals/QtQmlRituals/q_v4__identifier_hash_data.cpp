@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQml/6.12.0/QtQml/private/qv4identifierhashdata_p.h, Qt 6.12.0. Changes
 //  made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
 #include <QtQml/QtQml>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -117,4 +119,46 @@ void ritual_set_3QV418IdentifierHashData7entries(
     QV4::IdentifierHashData *self,
     QV4::IdentifierHashEntry *value) {
   self->entries = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QV4::IdentifierHashData *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QV4::IdentifierHashData *> *ritual_qset_make_QV4__IdentifierHashData_ptr() {
+  return new QSet<QV4::IdentifierHashData *>();
+}
+
+//  void QSet<QV4::IdentifierHashData *>::insert(const
+//      QV4::IdentifierHashData * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QV4__IdentifierHashData_ptr(
+    QSet<QV4::IdentifierHashData *> *self,
+    QV4::IdentifierHashData *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QV4::IdentifierHashData *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QV4__IdentifierHashData_ptr(
+    const QSet<QV4::IdentifierHashData *> *self) {
+  return self->size();
+}
+
+//  const QV4::IdentifierHashData * &QSet<QV4::IdentifierHashData
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QV4::IdentifierHashData *ritual_qset_at_QV4__IdentifierHashData_ptr(
+    const QSet<QV4::IdentifierHashData *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QV4::IdentifierHashData *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QV4__IdentifierHashData_ptr(
+    QSet<QV4::IdentifierHashData *> *self) {
+  delete self;
 }

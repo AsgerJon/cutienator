@@ -47,6 +47,7 @@
       "nothing", "address"
     ],
     "ritual_take_QGeoTiledMap": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGeoTiledMap": ["address"],
     "ritual_own_ZN12QGeoTiledMap12prefetchDataEv": ["nothing", "address"],
     "ritual_own_ZN12QGeoTiledMap9clearDataEv": ["nothing", "address"],
     "ritual_own_ZNK12QGeoTiledMap12capabilitiesEv": ["int", "address"],

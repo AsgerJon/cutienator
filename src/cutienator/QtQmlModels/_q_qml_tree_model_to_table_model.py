@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QAbstractItemModel, QHash, QList, QObject
+from ..QtCore import Qt, QAbstractItemModel, QHash, QList, QObject, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -74,10 +74,10 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
   'disableSignalAggregation', 'isAggregatingSignals', 'emitQueuedSignals',
   'connectToModel'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QQmlTreeModelToTableModel that Python can read are
-  attributes, 8 in all: 'm_rootIndex', 'm_items', 'm_itemsToExpand',
-  'm_lastItemIndex', 'm_visibleRowsMoved', 'm_modelLayoutChanged',
-  'm_signalAggregatorStack', 'm_queuedDataChanged'; see the section
-  'NAMESPACE'.
+  attributes, 9 in all: 'm_rootIndex', 'm_items', 'm_expandedItems',
+  'm_itemsToExpand', 'm_lastItemIndex', 'm_visibleRowsMoved',
+  'm_modelLayoutChanged', 'm_signalAggregatorStack', 'm_queuedDataChanged';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -997,6 +997,7 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
   #  be changed has no function writing it, and writing it is refused.
   m_rootIndex = Field()
   m_items = Field()
+  m_expandedItems = Field()
   m_itemsToExpand = Field()
   m_lastItemIndex = Field()
   m_visibleRowsMoved = Field()
@@ -1040,6 +1041,22 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
         'ritual_get_25QQmlTreeModelToTableModel7m_items',
     )
     return QList[QQmlTreeModelToTableModel.TreeItem]._cuteInside(address, self)
+
+  @m_expandedItems.GET
+  def _getM_expandedItems(self) -> QSet[QPersistentModelIndex]:
+    """
+    Reads Qt's data member 'QSet<QPersistentModelIndex>
+    QQmlTreeModelToTableModel::m_expandedItems' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlTreeModelToTableModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QPersistentModelIndex>
+    #      QQmlTreeModelToTableModel::m_expandedItems
+    address = self.uglySide.call(
+        'ritual_get_25QQmlTreeModelToTableModel15m_expandedItems',
+    )
+    from ..QtCore import QPersistentModelIndex
+    return QSet[QPersistentModelIndex]._cuteInside(address, self)
 
   @m_itemsToExpand.GET
   def _getM_itemsToExpand(self) -> QList[TreeItem]:
@@ -1338,9 +1355,10 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
       A new cute map around the copy Qt gave back. Python owns it.
     """
     #  QHash<int, QByteArray> QQmlTreeModelToTableModel::roleNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK25QQmlTreeModelToTableModel9roleNamesEv',
-    )
+    ritual = 'ritual_ZNK25QQmlTreeModelToTableModel9roleNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK25QQmlTreeModelToTableModel9roleNamesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QByteArray
     return QHash[int, QByteArray]._cuteOwning(address)
 
@@ -1804,6 +1822,26 @@ class QQmlTreeModelToTableModel(QAbstractItemModel):
     #      QQmlTreeModelToTableModel::m_items
     self.uglySide.call(
         'ritual_set_25QQmlTreeModelToTableModel7m_items',
+        self._valueOf(value),
+    )
+
+  @m_expandedItems.SET
+  def _setM_expandedItems(self, value: QSet[QPersistentModelIndex]) -> None:
+    """
+    Writes Qt's data member 'QSet<QPersistentModelIndex>
+    QQmlTreeModelToTableModel::m_expandedItems'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPersistentModelIndex
+    if isinstance(value, (list, tuple)):
+      value = QSet[QPersistentModelIndex](value)
+    if not isinstance(value, QSet[QPersistentModelIndex]):
+      raise TypeException(
+          'm_expandedItems', value, QSet[QPersistentModelIndex])
+    #  writes the data member QSet<QPersistentModelIndex>
+    #      QQmlTreeModelToTableModel::m_expandedItems
+    self.uglySide.call(
+        'ritual_set_25QQmlTreeModelToTableModel15m_expandedItems',
         self._valueOf(value),
     )
 

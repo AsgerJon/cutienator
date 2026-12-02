@@ -320,6 +320,186 @@ inline QCuboidGeometryPrivate::QCuboidGeometryPrivate()
 {
 }
 }  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/geometries/qcuboidgeometry.cpp, line 277, as local:qcuboidgeometry.cpp:createCuboidVertexData
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+namespace {
+inline QByteArray createCuboidVertexData(float xExtent,
+                                  float yExtent,
+                                  float zExtent,
+                                  const QSize &yzResolution,
+                                  const QSize &xzResolution,
+                                  const QSize &xyResolution)
+{
+    Q_ASSERT(xExtent > 0.0f && yExtent > 0.0f && zExtent > 0.0);
+    Q_ASSERT(yzResolution.width() >= 2 && yzResolution.height() >=2);
+    Q_ASSERT(xzResolution.width() >= 2 && xzResolution.height() >=2);
+    Q_ASSERT(xyResolution.width() >= 2 && xyResolution.height() >=2);
+
+    const int yzVerts = yzResolution.width() * yzResolution.height();
+    const int xzVerts = xzResolution.width() * xzResolution.height();
+    const int xyVerts = xyResolution.width() * xyResolution.height();
+    const int nVerts = 2 * (yzVerts + xzVerts + xyVerts);
+
+    const quint32 elementSize = 3 + 3 + 2 + 4;
+    const quint32 stride = elementSize * sizeof(float);
+    QByteArray vertexBytes;
+    vertexBytes.resize(stride * nVerts);
+    float* vertices = reinterpret_cast<float*>(vertexBytes.data());
+
+    createPlaneVertexData(yExtent, zExtent, yzResolution, PositiveX, xExtent * 0.5f, vertices);
+    vertices += yzVerts * elementSize;
+    createPlaneVertexData(yExtent, zExtent, yzResolution, NegativeX, -xExtent * 0.5f, vertices);
+    vertices += yzVerts * elementSize;
+    createPlaneVertexData(xExtent, zExtent, xzResolution, PositiveY, yExtent * 0.5f, vertices);
+    vertices += xzVerts * elementSize;
+    createPlaneVertexData(xExtent, zExtent, xzResolution, NegativeY, -yExtent * 0.5f, vertices);
+    vertices += xzVerts * elementSize;
+    createPlaneVertexData(xExtent, yExtent, xyResolution, PositiveZ, zExtent * 0.5f, vertices);
+    vertices += xyVerts * elementSize;
+    createPlaneVertexData(xExtent, yExtent, xyResolution, NegativeZ, -zExtent * 0.5f, vertices);
+
+    return vertexBytes;
+}
+}  // namespace
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/geometries/qcuboidgeometry.cpp, line 315, as local:qcuboidgeometry.cpp:createCuboidIndexData
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+namespace {
+inline QByteArray createCuboidIndexData(const QSize &yzResolution,
+                                 const QSize &xzResolution,
+                                 const QSize &xyResolution)
+{
+    Q_ASSERT(yzResolution.width() >= 2 && yzResolution.height() >= 2);
+    Q_ASSERT(xzResolution.width() >= 2 && xzResolution.height() >= 2);
+    Q_ASSERT(xyResolution.width() >= 2 && xyResolution.height() >= 2);
+
+    const int yzIndices = 2 * 3 * (yzResolution.width() - 1) * (yzResolution.height() - 1);
+    const int xzIndices = 2 * 3 * (xzResolution.width() - 1) * (xzResolution.height() - 1);
+    const int xyIndices = 2 * 3 * (xyResolution.width() - 1) * (xyResolution.height() - 1);
+    const qsizetype indexCount = 2 * (yzIndices + xzIndices + xyIndices);
+
+    QByteArray indexData;
+    indexData.resize(indexCount * sizeof(quint16));
+    quint16 *indices = reinterpret_cast<quint16 *>(indexData.data());
+    quint16 baseIndex = 0;
+
+    createPlaneIndexData(yzResolution, indices, baseIndex);
+    indices += yzIndices;
+    createPlaneIndexData(yzResolution, indices, baseIndex);
+    indices += yzIndices;
+    createPlaneIndexData(xzResolution, indices, baseIndex);
+    indices += xzIndices;
+    createPlaneIndexData(xzResolution, indices, baseIndex);
+    indices += xzIndices;
+    createPlaneIndexData(xyResolution, indices, baseIndex);
+    indices += xyIndices;
+    createPlaneIndexData(xyResolution, indices, baseIndex);
+
+    return indexData;
+}
+}  // namespace
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/geometries/qcuboidgeometry.cpp, line 368, as _ZN10Qt3DExtras22QCuboidGeometryPrivate4initEv
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline void QCuboidGeometryPrivate::init()
+{
+    Q_Q(QCuboidGeometry);
+    m_positionAttribute = new Qt3DCore::QAttribute(q);
+    m_normalAttribute = new Qt3DCore::QAttribute(q);
+    m_texCoordAttribute = new Qt3DCore::QAttribute(q);
+    m_tangentAttribute = new Qt3DCore::QAttribute(q);
+    m_indexAttribute = new Qt3DCore::QAttribute(q);
+    m_vertexBuffer = new Qt3DCore::QBuffer(q);
+    m_indexBuffer = new Qt3DCore::QBuffer(q);
+
+    // vec3 pos vec2 tex vec3 normal vec4 tangent
+    const quint32 stride = (3 + 2 + 3 + 4) * sizeof(float);
+    const int yzIndices = 2 * 3 * (m_yzFaceResolution.width() - 1) * (m_yzFaceResolution.height() - 1);
+    const int xzIndices = 2 * 3 * (m_xzFaceResolution.width() - 1) * (m_xzFaceResolution.height() - 1);
+    const int xyIndices = 2 * 3 * (m_xyFaceResolution.width() - 1) * (m_xyFaceResolution.height() - 1);
+    const int yzVerts = m_yzFaceResolution.width() * m_yzFaceResolution.height();
+    const int xzVerts = m_xzFaceResolution.width() * m_xzFaceResolution.height();
+    const int xyVerts = m_xyFaceResolution.width() * m_xyFaceResolution.height();
+
+    const int nVerts = 2 * (yzVerts + xzVerts + xyVerts);
+    const int indexCount = 2 * (yzIndices + xzIndices + xyIndices);
+
+    m_positionAttribute->setName(QAttribute::defaultPositionAttributeName());
+    m_positionAttribute->setVertexBaseType(QAttribute::Float);
+    m_positionAttribute->setVertexSize(3);
+    m_positionAttribute->setAttributeType(QAttribute::VertexAttribute);
+    m_positionAttribute->setBuffer(m_vertexBuffer);
+    m_positionAttribute->setByteStride(stride);
+    m_positionAttribute->setCount(nVerts);
+
+    m_texCoordAttribute->setName(QAttribute::defaultTextureCoordinateAttributeName());
+    m_texCoordAttribute->setVertexBaseType(QAttribute::Float);
+    m_texCoordAttribute->setVertexSize(2);
+    m_texCoordAttribute->setAttributeType(QAttribute::VertexAttribute);
+    m_texCoordAttribute->setBuffer(m_vertexBuffer);
+    m_texCoordAttribute->setByteStride(stride);
+    m_texCoordAttribute->setByteOffset(3 * sizeof(float));
+    m_texCoordAttribute->setCount(nVerts);
+
+    m_normalAttribute->setName(QAttribute::defaultNormalAttributeName());
+    m_normalAttribute->setVertexBaseType(QAttribute::Float);
+    m_normalAttribute->setVertexSize(3);
+    m_normalAttribute->setAttributeType(QAttribute::VertexAttribute);
+    m_normalAttribute->setBuffer(m_vertexBuffer);
+    m_normalAttribute->setByteStride(stride);
+    m_normalAttribute->setByteOffset(5 * sizeof(float));
+    m_normalAttribute->setCount(nVerts);
+
+    m_tangentAttribute->setName(QAttribute::defaultTangentAttributeName());
+    m_tangentAttribute->setVertexBaseType(QAttribute::Float);
+    m_tangentAttribute->setVertexSize(4);
+    m_tangentAttribute->setAttributeType(QAttribute::VertexAttribute);
+    m_tangentAttribute->setBuffer(m_vertexBuffer);
+    m_tangentAttribute->setByteStride(stride);
+    m_tangentAttribute->setByteOffset(8 * sizeof(float));
+    m_tangentAttribute->setCount(nVerts);
+
+    m_indexAttribute->setAttributeType(QAttribute::IndexAttribute);
+    m_indexAttribute->setVertexBaseType(QAttribute::UnsignedShort);
+    m_indexAttribute->setBuffer(m_indexBuffer);
+
+    m_indexAttribute->setCount(indexCount);
+
+    m_vertexBuffer->setData(generateVertexData());
+    m_indexBuffer->setData(generateIndexData());
+
+    q->addAttribute(m_positionAttribute);
+    q->addAttribute(m_texCoordAttribute);
+    q->addAttribute(m_normalAttribute);
+    q->addAttribute(m_tangentAttribute);
+    q->addAttribute(m_indexAttribute);
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/geometries/qcuboidgeometry.cpp, line 442, as _ZNK10Qt3DExtras22QCuboidGeometryPrivate18generateVertexDataEv
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline QByteArray QCuboidGeometryPrivate::generateVertexData() const
+{
+    return createCuboidVertexData(m_xExtent, m_yExtent, m_zExtent,
+                                  m_yzFaceResolution, m_xzFaceResolution, m_xyFaceResolution);
+}
+}  // namespace Qt3DExtras
+
+//  from ../qt3d/src/extras/geometries/qcuboidgeometry.cpp, line 448, as _ZNK10Qt3DExtras22QCuboidGeometryPrivate17generateIndexDataEv
+namespace Qt3DExtras {
+using namespace Qt3DCore;
+inline QByteArray QCuboidGeometryPrivate::generateIndexData() const
+{
+    return createCuboidIndexData(m_yzFaceResolution, m_xzFaceResolution, m_xyFaceResolution);
+}
+}  // namespace Qt3DExtras
 //  -----------------------------------------------------------------------
 
 //  A Qt3DExtras::QCuboidGeometryPrivate that Python can take functions over in. Every Qt3DExtras::QCuboidGeometryPrivate

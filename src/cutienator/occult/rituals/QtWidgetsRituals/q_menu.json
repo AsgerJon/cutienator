@@ -146,6 +146,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QMenu": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QMenu": ["address"],
     "ritual_own_ZNK5QMenu8sizeHintEv": ["address", "address"],
     "ritual_own_ZN5QMenu11changeEventEP6QEvent": [
       "nothing", "address", "address"

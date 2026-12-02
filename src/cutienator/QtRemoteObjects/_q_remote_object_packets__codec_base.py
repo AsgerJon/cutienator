@@ -15,25 +15,24 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from ..QtCore import QList
+from ..occult import Rituals
+from ..QtCore import QList, QSet
 from . import QRemoteObjectPackets
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray, QDataStream, QVariant
-  from . import QRemoteObjectRootSource, QRemoteObjectSourceBase
   from . import QtROIoDeviceBase
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDataStream = WAIT['QDataStream']
-  QRemoteObjectRootSource = WAIT['QRemoteObjectRootSource']
-  QRemoteObjectSourceBase = WAIT['QRemoteObjectSourceBase']
   QVariant = WAIT['QVariant']
   QtROIoDeviceBase = WAIT['QtROIoDeviceBase']
 
@@ -51,20 +50,23 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRemoteObjectPackets::CodecBase that has a ritual
-  and that Python can call so far, 18 names in all:
-  'serializeObjectListPacket', 'serializeInitPacket',
-  'serializeInitDynamicPacket', 'serializePropertyChangePacket',
-  'deserializePropertyChangePacket', 'serializeProperty',
-  'serializePingPacket', 'serializePongPacket', 'serializeInvokePacket',
+  and that Python can call so far, 21 names in all:
+  'serializeObjectListPacket', 'deserializeObjectListPacket',
+  'serializeInitPacket', 'serializeInitDynamicPacket',
+  'serializePropertyChangePacket', 'deserializePropertyChangePacket',
+  'serializeProperty', 'serializePingPacket', 'serializePongPacket',
+  'serializeInvokePacket', 'deserializeInvokePacket',
   'serializeInvokeReplyPacket', 'serializeHandshakePacket',
   'serializeRemoveObjectPacket', 'serializeAddObjectPacket',
-  'deserializeAddObjectPacket', 'deserializeInvokeReplyPacket', 'send',
-  'getPayload', 'reset'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'deserializeAddObjectPacket', 'deserializeInitPacket',
+  'deserializeInvokeReplyPacket', 'send', 'getPayload', 'reset'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'QRemoteObjectPackets::CodecBase::CodecBase(CodecBase &&a0)': takes
+    a type Python has no way to hand over yet.
   - Qt's 'CodecBase &QRemoteObjectPackets::CodecBase::operator=(const
     CodecBase &a0)': assignment: Python binds a name and has no operator for
     it.
@@ -72,28 +74,12 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     &&a0)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QRemoteObjectPackets::CodecBase::~CodecBase()': the destructor:
     Python never removes a C++ QRemoteObjectPackets::CodecBase.
-  - Qt's 'void
-    QRemoteObjectPackets::CodecBase::deserializeObjectListPacket(QDataStream
-    &in, ObjectInfoList &a1)': names 'QRemoteObjectPackets::ObjectInfoList',
-    which has no cute class yet.
-  - Qt's 'void
-    QRemoteObjectPackets::CodecBase::deserializeInvokePacket(QDataStream &in,
-    int &call, int &index, QVariantList &args, int &serialId, int
-    &propertyIndex)': names 'QVariantList', which has no cute class yet.
-  - Qt's 'void
-    QRemoteObjectPackets::CodecBase::deserializeInitPacket(QDataStream &a0,
-    QVariantList &a1)': names 'QVariantList', which has no cute class yet.
-  - Qt's 'void QRemoteObjectPackets::CodecBase::send(const
-    QSet<QtROIoDeviceBase *> &connections)': names 'QSet<QtROIoDeviceBase
-    *>', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  4 of the 29 functions Qt declares: 3 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open; 1 cannot be called and cannot be called through the
-  meta-object and cannot be copied.
+  1 of the 29 functions Qt declares: 1 cannot be called and cannot be called
+  through the meta-object and cannot be copied.
 
   What to expect
   --------------
@@ -106,10 +92,6 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QRemoteObjectPackets::CodecBase.
-  - Each name of Qt's QRemoteObjectPackets::CodecBase that has no cute
-    function yet, '__init__', 'deserializeInitPacket',
-    'deserializeInvokePacket', 'deserializeObjectListPacket', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,9 +106,9 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QRemoteObjectPackets::CodecBase'
 
-  #  A C++ QRemoteObjectPackets::CodecBase Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QRemoteObjectPackets::CodecBase Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QRemoteObjectPackets_CodecBase'
 
   #  The functions Qt calls itself that QRemoteObjectPackets::CodecBase is
@@ -135,20 +117,28 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
   #  refused, since Qt would never call what it wrote; see
   #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'serializeObjectListPacket': (
-          'void '
-          'QRemoteObjectPackets::CodecBase::serializeObjectListPacket(const'
-          ' ObjectInfoList &)',
-      ),
       'deserializeObjectListPacket': (
           'void '
           'QRemoteObjectPackets::CodecBase::deserializeObjectListPacket(QDa'
           'taStream &, ObjectInfoList &)',
       ),
-      'serializeInvokePacket': (
+      'serializeInitPacket': (
+          'void QRemoteObjectPackets::CodecBase::serializeInitPacket(const '
+          'QRemoteObjectRootSource *)',
+      ),
+      'serializeInitDynamicPacket': (
           'void '
-          'QRemoteObjectPackets::CodecBase::serializeInvokePacket(const '
-          'QString &, int, int, const QVariantList &, int, int)',
+          'QRemoteObjectPackets::CodecBase::serializeInitDynamicPacket(cons'
+          't QRemoteObjectRootSource *)',
+      ),
+      'serializePropertyChangePacket': (
+          'void '
+          'QRemoteObjectPackets::CodecBase::serializePropertyChangePacket(Q'
+          'RemoteObjectSourceBase *, int)',
+      ),
+      'serializeProperty': (
+          'void QRemoteObjectPackets::CodecBase::serializeProperty(const '
+          'QRemoteObjectSourceBase *, int)',
       ),
       'deserializeInvokePacket': (
           'void '
@@ -167,32 +157,13 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
   #  anew, and Qt then calls that. For each name: the key C++ knows the
   #  function by, what it gives, and what it takes.
   __virtual_functions__ = {
-      'serializeInitPacket': (
-          ('_ZN20QRemoteObjectPackets9CodecBase19serializeInitPacketEPK23QR'
-           'emoteObjectRootSource',
+      'serializeObjectListPacket': (
+          ('_ZN20QRemoteObjectPackets9CodecBase25serializeObjectListPacketE'
+           'RK5QListINS_10ObjectInfoEE',
            ('nothing', 'nothing', ''),
            (
-               ('address', 'address',
-                'QtRemoteObjects:QRemoteObjectRootSource'),
-           )),
-      ),
-      'serializeInitDynamicPacket': (
-          ('_ZN20QRemoteObjectPackets9CodecBase26serializeInitDynamicPacket'
-           'EPK23QRemoteObjectRootSource',
-           ('nothing', 'nothing', ''),
-           (
-               ('address', 'address',
-                'QtRemoteObjects:QRemoteObjectRootSource'),
-           )),
-      ),
-      'serializePropertyChangePacket': (
-          ('_ZN20QRemoteObjectPackets9CodecBase29serializePropertyChangePac'
-           'ketEP23QRemoteObjectSourceBasei',
-           ('nothing', 'nothing', ''),
-           (
-               ('address', 'address',
-                'QtRemoteObjects:QRemoteObjectSourceBase'),
-               ('int', 'number', ''),
+               ('address', 'list',
+                'QList|QtRemoteObjects:QRemoteObjectPackets.ObjectInfo'),
            )),
       ),
       'deserializePropertyChangePacket': (
@@ -203,16 +174,6 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
                ('address', 'address', 'QtCore:QDataStream'),
                ('address', 'number reference', 'int'),
                ('address', 'address', 'QtCore:QVariant'),
-           )),
-      ),
-      'serializeProperty': (
-          ('_ZN20QRemoteObjectPackets9CodecBase17serializePropertyEPK23QRem'
-           'oteObjectSourceBasei',
-           ('nothing', 'nothing', ''),
-           (
-               ('address', 'address',
-                'QtRemoteObjects:QRemoteObjectSourceBase'),
-               ('int', 'number', ''),
            )),
       ),
       'serializePingPacket': (
@@ -229,6 +190,19 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
            ('nothing', 'nothing', ''),
            (
                ('address', 'text', ''),
+           )),
+      ),
+      'serializeInvokePacket': (
+          ('_ZN20QRemoteObjectPackets9CodecBase21serializeInvokePacketERK7Q'
+           'StringiiRK5QListI8QVariantEii',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'text', ''),
+               ('int', 'number', ''),
+               ('int', 'number', ''),
+               ('address', 'list', 'QList|QtCore:QVariant'),
+               ('int', 'number', ''),
+               ('int', 'number', ''),
            )),
       ),
       'serializeInvokeReplyPacket': (
@@ -322,30 +296,43 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    - Qt's 'QRemoteObjectPackets::CodecBase::CodecBase()': the class is
-      abstract, so C++ cannot make one, and the C++ class of ours does not
-      fill in every function it leaves open.
-    - Qt's 'QRemoteObjectPackets::CodecBase::CodecBase(const CodecBase &a0)':
-      the class is abstract, so C++ cannot make one, and the C++ class of
-      ours does not fill in every function it leaves open.
-    - Qt's 'QRemoteObjectPackets::CodecBase::CodecBase(CodecBase &&a0)': the
-      class is abstract, so C++ cannot make one, and the C++ class of ours
-      does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QRemoteObjectPackets::CodecBase::CodecBase()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html#CodecBase
     """
-    raise NotImplementedError(
-        "'QRemoteObjectPackets.CodecBase.__init__' has no cute function "
-        "yet. Qt's 'QRemoteObjectPackets::CodecBase::CodecBase()': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open. Qt's "
-        "'QRemoteObjectPackets::CodecBase::CodecBase(const CodecBase &a0)': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open. Qt's "
-        "'QRemoteObjectPackets::CodecBase::CodecBase(CodecBase &&a0)': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+    #  QRemoteObjectPackets::CodecBase::CodecBase()
+    self._noteCreation(CodecBase, lambda: Rituals.call(
+        'ritual_ZN20QRemoteObjectPackets9CodecBaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, a0: CodecBase) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRemoteObjectPackets::CodecBase::CodecBase(const CodecBase &a0)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html#CodecBase
+
+    Parameters
+    ----------
+
+    a0 : CodecBase
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+    """
+    #  QRemoteObjectPackets::CodecBase::CodecBase(const CodecBase &a0)
+    self._noteCreation(CodecBase, lambda: Rituals.call(
+        'ritual_ZN20QRemoteObjectPackets9CodecBaseC1ERKS0_',
+        self._addressOf(a0),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -368,14 +355,17 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QList[WAIT['QRemoteObjectPackets.ObjectInfo']])
+  @abstract
   def serializeObjectListPacket(
       self,
       objects: QList[QRemoteObjectPackets.ObjectInfo],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QRemoteObjectPackets::CodecBase::serializeObjectListPacket(const
-    ObjectInfoList &a0)'.
+    ObjectInfoList &a0)', an abstract method: a class built on CodecBase
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
@@ -388,21 +378,46 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QRemoteObjectPackets::CodecBase::serializeObjectListPacket(const
-    #      ObjectInfoList &a0)
-    self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase25serializeObjectListPack'
-        'etERK5QListINS_10ObjectInfoEE',
-        self._valueOf(objects),
-    )
 
-  @overload(QRemoteObjectRootSource)
+  @overload(QDataStream, QList[WAIT['QRemoteObjectPackets.ObjectInfo']])
+  @abstract
+  def deserializeObjectListPacket(
+      self,
+      in_: QDataStream,
+      objects: QList[QRemoteObjectPackets.ObjectInfo],
+  ) -> QList[QRemoteObjectPackets.ObjectInfo]:
+    """
+    Qt's 'void
+    QRemoteObjectPackets::CodecBase::deserializeObjectListPacket(QDataStream
+    &in, ObjectInfoList &a1)', an abstract method: a class built on CodecBase
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
+
+    Parameters
+    ----------
+
+    in_ : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    objects : QList[QRemoteObjectPackets.ObjectInfo]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[QRemoteObjectPackets.ObjectInfo]
+      What 'objects' are to hold, in that order.
+    """
+
+  @overload(int)
   @overload(NoneType)
   @abstract
-  def serializeInitPacket(
-      self,
-      source: Optional[QRemoteObjectRootSource],
-  ) -> None:
+  def serializeInitPacket(self, source: Optional[int]) -> None:
     """
     Qt's 'void QRemoteObjectPackets::CodecBase::serializeInitPacket(const
     QRemoteObjectRootSource *a0)', an abstract method: a class built on
@@ -415,18 +430,16 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    source : Optional[QRemoteObjectRootSource]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    source : Optional[int]
+      The address of a 'QRemoteObjectRootSource', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
     """
 
-  @overload(QRemoteObjectRootSource)
+  @overload(int)
   @overload(NoneType)
   @abstract
-  def serializeInitDynamicPacket(
-      self,
-      source: Optional[QRemoteObjectRootSource],
-  ) -> None:
+  def serializeInitDynamicPacket(self, source: Optional[int]) -> None:
     """
     Qt's 'void
     QRemoteObjectPackets::CodecBase::serializeInitDynamicPacket(const
@@ -440,17 +453,18 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    source : Optional[QRemoteObjectRootSource]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    source : Optional[int]
+      The address of a 'QRemoteObjectRootSource', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
     """
 
-  @overload(QRemoteObjectSourceBase, int)
+  @overload(int, int)
   @overload(NoneType, int)
   @abstract
   def serializePropertyChangePacket(
       self,
-      source: Optional[QRemoteObjectSourceBase],
+      source: Optional[int],
       signalIndex: int,
   ) -> None:
     """
@@ -466,9 +480,10 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    source : Optional[QRemoteObjectSourceBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    source : Optional[int]
+      The address of a 'QRemoteObjectSourceBase', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
 
     signalIndex : int
       Passed on as it is.
@@ -514,12 +529,12 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       What 'index' are to hold, in that order.
     """
 
-  @overload(QRemoteObjectSourceBase, int)
+  @overload(int, int)
   @overload(NoneType, int)
   @abstract
   def serializeProperty(
       self,
-      source: Optional[QRemoteObjectSourceBase],
+      source: Optional[int],
       internalIndex: int,
   ) -> None:
     """
@@ -535,9 +550,10 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    source : Optional[QRemoteObjectSourceBase]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    source : Optional[int]
+      The address of a 'QRemoteObjectSourceBase', which no cute class stands
+      for, as a number: an int, passed on as it is. None is passed on as no
+      address.
 
     internalIndex : int
       Passed on as it is.
@@ -581,23 +597,23 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
     """
 
-  @overload(str, int, int, QList[QVariant])
-  @overload(str, int, int, QList[QVariant], int)
   @overload(str, int, int, QList[QVariant], int, int)
+  @abstract
   def serializeInvokePacket(
       self,
       name: str,
       call: int,
       index: int,
       args: QList[QVariant],
-      serialId: int = -1,
-      propertyIndex: int = -1,
+      serialId: int,
+      propertyIndex: int,
   ) -> None:
     """
-    Calls Qt's 'void
-    QRemoteObjectPackets::CodecBase::serializeInvokePacket(const QString
-    &name, int call, int index, const QVariantList &args, int serialId, int
-    propertyIndex)'.
+    Qt's 'void QRemoteObjectPackets::CodecBase::serializeInvokePacket(const
+    QString &name, int call, int index, const QVariantList &args, int
+    serialId, int propertyIndex)', an abstract method: a class built on
+    CodecBase writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
@@ -620,19 +636,68 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       an element does not fit.
 
     serialId : int
-      Passed on as it is. May be left out, as in Qt: it is then -1.
+      Passed on as it is.
 
     propertyIndex : int
-      Passed on as it is. May be left out, as in Qt: it is then -1.
+      Passed on as it is.
     """
-    #  void QRemoteObjectPackets::CodecBase::serializeInvokePacket(const
-    #      QString &name, int call, int index, const QVariantList &args, int
-    #      serialId, int propertyIndex)
-    self.uglySide.call(
-        'ritual_ZN20QRemoteObjectPackets9CodecBase21serializeInvokePacketER'
-        'K7QStringiiRK5QListI8QVariantEii',
-        name, call, index, self._valueOf(args), serialId, propertyIndex,
-    )
+
+  @overload(QDataStream, int, int, QList[QVariant], int, int)
+  @abstract
+  def deserializeInvokePacket(
+      self,
+      in_: QDataStream,
+      call: int,
+      index: int,
+      args: QList[QVariant],
+      serialId: int,
+      propertyIndex: int,
+  ) -> Tuple[int, int, QList[QVariant], int, int]:
+    """
+    Qt's 'void
+    QRemoteObjectPackets::CodecBase::deserializeInvokePacket(QDataStream &in,
+    int &call, int &index, QVariantList &args, int &serialId, int
+    &propertyIndex)', an abstract method: a class built on CodecBase writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
+
+    Parameters
+    ----------
+
+    in_ : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    call : int
+      What Qt holds when it calls the method. The method gives back what it
+      is to hold, after its result.
+
+    index : int
+      What Qt holds when it calls the method. The method gives back what it
+      is to hold, after its result.
+
+    args : QList[QVariant]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    serialId : int
+      What Qt holds when it calls the method. The method gives back what it
+      is to hold, after its result.
+
+    propertyIndex : int
+      What Qt holds when it calls the method. The method gives back what it
+      is to hold, after its result.
+
+    Returns
+    -------
+
+    Tuple[int, int, QList[QVariant], int, int]
+      What 'call', 'index', 'args', 'serialId' and 'propertyIndex' are to
+      hold, in that order.
+    """
 
   @overload(str, int, QVariant)
   @abstract
@@ -756,6 +821,41 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
       What 'isDynamic' are to hold, in that order.
     """
 
+  @overload(QDataStream, QList[QVariant])
+  @abstract
+  def deserializeInitPacket(
+      self,
+      in_: QDataStream,
+      values: QList[QVariant],
+  ) -> QList[QVariant]:
+    """
+    Qt's 'void
+    QRemoteObjectPackets::CodecBase::deserializeInitPacket(QDataStream &a0,
+    QVariantList &a1)', an abstract method: a class built on CodecBase writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
+
+    Parameters
+    ----------
+
+    in_ : QDataStream
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    values : QList[QVariant]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[QVariant]
+      What 'values' are to hold, in that order.
+    """
+
   @overload(QDataStream, int, QVariant)
   @abstract
   def deserializeInvokeReplyPacket(
@@ -795,6 +895,31 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     int
       What 'ackedSerialId' are to hold, in that order.
     """
+
+  @overload(QSet[QtROIoDeviceBase])
+  def send(self, connections: QSet[QtROIoDeviceBase]) -> None:
+    """
+    Calls Qt's 'void QRemoteObjectPackets::CodecBase::send(const
+    QSet<QtROIoDeviceBase *> &connections)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html#send
+
+    Parameters
+    ----------
+
+    connections : QSet[QtROIoDeviceBase]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QRemoteObjectPackets::CodecBase::send(const QSet<QtROIoDeviceBase
+    #      *> &connections)
+    self.uglySide.call(
+        'ritual_ZN20QRemoteObjectPackets9CodecBase4sendERK4QSetIP16QtROIoDe'
+        'viceBaseE',
+        self._valueOf(connections),
+    )
 
   @overload(QtROIoDeviceBase)
   @overload(NoneType)
@@ -850,49 +975,3 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN20QRemoteObjectPackets9CodecBase5resetEv'
     self.uglySide.call(ritual)
-
-  @staticmethod
-  def deserializeInitPacket(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QRemoteObjectPackets::CodecBase::deserializeInitPacket(QDataStream &a0,
-    QVariantList &a1)': names 'QVariantList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRemoteObjectPackets.CodecBase.deserializeInitPacket' has no cute "
-        "function yet. Qt's 'void "
-        "QRemoteObjectPackets::CodecBase::deserializeInitPacket(QDataStream "
-        "&a0, QVariantList &a1)': names 'QVariantList', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def deserializeInvokePacket(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QRemoteObjectPackets::CodecBase::deserializeInvokePacket(QDataStream &in,
-    int &call, int &index, QVariantList &args, int &serialId, int
-    &propertyIndex)': names 'QVariantList', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRemoteObjectPackets.CodecBase.deserializeInvokePacket' has no "
-        "cute function yet. Qt's 'void "
-        "QRemoteObjectPackets::CodecBase::deserializeInvokePacket(QDataStrea"
-        "m &in, int &call, int &index, QVariantList &args, int &serialId, "
-        "int &propertyIndex)': names 'QVariantList', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def deserializeObjectListPacket(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QRemoteObjectPackets::CodecBase::deserializeObjectListPacket(QDataStream
-    &in, ObjectInfoList &a1)': names 'QRemoteObjectPackets::ObjectInfoList',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRemoteObjectPackets.CodecBase.deserializeObjectListPacket' has "
-        "no cute function yet. Qt's 'void "
-        "QRemoteObjectPackets::CodecBase::deserializeObjectListPacket(QDataS"
-        "tream &in, ObjectInfoList &a1)': names "
-        "'QRemoteObjectPackets::ObjectInfoList', which has no cute class "
-        "yet.")

@@ -282,3 +282,44 @@ void ritual_set_17QQuickDragHandler21m_pressedInsideTarget(
     bool value) {
   self->m_pressedInsideTarget = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQuickDragHandler *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickDragHandler *> *ritual_list_make_QQuickDragHandler_ptr() {
+  return new QList<QQuickDragHandler *>();
+}
+
+//  void QList<QQuickDragHandler *>::append(const QQuickDragHandler * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickDragHandler_ptr(
+    QList<QQuickDragHandler *> *self,
+    QQuickDragHandler *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickDragHandler *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickDragHandler_ptr(
+    const QList<QQuickDragHandler *> *self) {
+  return self->size();
+}
+
+//  const QQuickDragHandler * &QList<QQuickDragHandler *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQuickDragHandler *ritual_list_at_QQuickDragHandler_ptr(
+    const QList<QQuickDragHandler *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickDragHandler *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickDragHandler_ptr(
+    QList<QQuickDragHandler *> *self) {
+  delete self;
+}

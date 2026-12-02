@@ -33,6 +33,7 @@
     "ritual_take_QQuickImageProvider": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickImageProvider": ["address"],
     "ritual_own_ZNK19QQuickImageProvider9imageTypeEv": ["int", "address"],
     "ritual_own_ZNK19QQuickImageProvider5flagsEv": ["int", "address"],
     "ritual_own_ZN19QQuickImageProvider12requestImageERK7QStringP5QSizeRKS3_": [

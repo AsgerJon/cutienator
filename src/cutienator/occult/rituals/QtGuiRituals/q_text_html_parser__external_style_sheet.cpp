@@ -64,3 +64,51 @@ void ritual_set_15QTextHtmlParser18ExternalStyleSheet5sheet(
 
 #endif  // QT_CONFIG(cssparser)
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+#if QT_CONFIG(cssparser)
+
+//  QList<QTextHtmlParser::ExternalStyleSheet>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QTextHtmlParser::ExternalStyleSheet> *ritual_list_make_QTextHtmlParser__ExternalStyleSheet() {
+  return new QList<QTextHtmlParser::ExternalStyleSheet>();
+}
+
+//  void QList<QTextHtmlParser::ExternalStyleSheet>::append(const
+//      QTextHtmlParser::ExternalStyleSheet &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QTextHtmlParser__ExternalStyleSheet(
+    QList<QTextHtmlParser::ExternalStyleSheet> *self,
+    const QTextHtmlParser::ExternalStyleSheet *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QTextHtmlParser::ExternalStyleSheet>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QTextHtmlParser__ExternalStyleSheet(
+    const QList<QTextHtmlParser::ExternalStyleSheet> *self) {
+  return self->size();
+}
+
+//  const QTextHtmlParser::ExternalStyleSheet
+//      &QList<QTextHtmlParser::ExternalStyleSheet>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QTextHtmlParser::ExternalStyleSheet *ritual_list_at_QTextHtmlParser__ExternalStyleSheet(
+    const QList<QTextHtmlParser::ExternalStyleSheet> *self,
+    long long index) {
+  return new QTextHtmlParser::ExternalStyleSheet(self->at(index));
+}
+
+//  QList<QTextHtmlParser::ExternalStyleSheet>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QTextHtmlParser__ExternalStyleSheet(
+    QList<QTextHtmlParser::ExternalStyleSheet> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(cssparser)
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

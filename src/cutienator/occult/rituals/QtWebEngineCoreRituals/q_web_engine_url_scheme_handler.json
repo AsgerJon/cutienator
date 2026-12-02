@@ -26,6 +26,7 @@
     ],
     "ritual_take_QWebEngineUrlSchemeHandler": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QWebEngineUrlSchemeHandler": ["address"]
   }
 }

@@ -421,6 +421,7 @@
       "address", "address"
     ],
     "ritual_take_QQuickTextInput": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickTextInput": ["address"],
     "ritual_own_ZN15QQuickTextInput17componentCompleteEv": [
       "nothing", "address"
     ],

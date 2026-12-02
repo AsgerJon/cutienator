@@ -120,6 +120,7 @@
     "ritual_take_QQuick3DReflectionProbe": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DReflectionProbe": ["address"],
     "ritual_own_ZN23QQuick3DReflectionProbe17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],

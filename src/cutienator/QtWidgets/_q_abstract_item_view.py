@@ -329,24 +329,10 @@ class QAbstractItemView(QAbstractScrollArea):
   #  QAbstractItemView is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QAbstractItemViewPrivate',)
 
-  #  A C++ QAbstractItemView Python makes is of a C++ class of ours, in which
+  #  A C++ QAbstractItemView Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractItemView'
-
-  #  The functions Qt calls itself that QAbstractItemView is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'dataChanged': (
-          'void QAbstractItemView::dataChanged(const QModelIndex &, const '
-          'QModelIndex &, const QList<int> &)',
-      ),
-      'selectedIndexes': (
-          'QModelIndexList QAbstractItemView::selectedIndexes() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QAbstractItemView is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -439,6 +425,16 @@ class QAbstractItemView(QAbstractScrollArea):
           ('_ZN17QAbstractItemView9selectAllEv',
            ('nothing', 'nothing', ''),
            ()),
+      ),
+      'dataChanged': (
+          ('_ZN17QAbstractItemView11dataChangedERK11QModelIndexS2_RK5QListI'
+           'iE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'value', 'QtCore:QModelIndex'),
+               ('address', 'value', 'QtCore:QModelIndex'),
+               ('address', 'list', 'QList|number:int'),
+           )),
       ),
       'rowsInserted': (
           ('_ZN17QAbstractItemView12rowsInsertedERK11QModelIndexii',
@@ -583,6 +579,11 @@ class QAbstractItemView(QAbstractScrollArea):
            (
                ('address', 'value', 'QtCore:QItemSelection'),
            )),
+      ),
+      'selectedIndexes': (
+          ('_ZNK17QAbstractItemView15selectedIndexesEv',
+           ('address', 'list', 'QList|QtCore:QModelIndex'),
+           ()),
       ),
       'edit': (
           ('_ZN17QAbstractItemView4editERK11QModelIndexNS_11EditTriggerEP6Q'
@@ -1468,9 +1469,10 @@ class QAbstractItemView(QAbstractScrollArea):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QModelIndexList QAbstractItemView::selectedIndexes() const
-    address = self.uglySide.call(
-        'ritual_ZNK17QAbstractItemView15selectedIndexesEv',
-    )
+    ritual = 'ritual_ZNK17QAbstractItemView15selectedIndexesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QAbstractItemView15selectedIndexesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QModelIndex
     return QList[QModelIndex]._cuteOwning(address)
 
@@ -2657,9 +2659,15 @@ class QAbstractItemView(QAbstractScrollArea):
     #      QModelIndex &bottomRight, const QList<int> &roles)
     if roles is None:
       roles = QList[int]()
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN17QAbstractItemView11dataChangedERK11QModelIndexS2_RK5QLi'
-        'stIiE',
+        'stIiE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QAbstractItemView11dataChangedERK11QModelIndexS2_'
+          'RK5QListIiE')
+    self.uglySide.call(
+        ritual,
         self._valueOf(topLeft), self._valueOf(bottomRight),
         self._valueOf(roles),
     )

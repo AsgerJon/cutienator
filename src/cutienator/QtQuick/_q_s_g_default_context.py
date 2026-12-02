@@ -21,13 +21,13 @@ from worktoy.waitaminute import TypeException
 from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QObject
-from . import QSGContext, QSGRendererInterface, QSGTextNode
+from . import QSGContext, QSGGlyphNode, QSGRendererInterface, QSGTextNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtGui import QSurfaceFormat
-  from . import QQuickPaintedItem, QQuickWindow, QSGGlyphNode
+  from . import QQuickPaintedItem, QQuickWindow
   from . import QSGGuiThreadShaderEffectManager, QSGImageNode
   from . import QSGInternalImageNode, QSGInternalRectangleNode
   from . import QSGInternalTextNode, QSGLayer, QSGNinePatchNode
@@ -71,15 +71,20 @@ class QSGDefaultContext(QSGContext, QSGRendererInterface):
   'isDistanceFieldEnabled', 'processTextRenderType', 'graphicsApi',
   'getResource', 'shaderType', 'shaderCompilationType', 'shaderSourceType'.
   It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QSGDefaultContext that Python can read are attributes, 3 in all:
+  Qt's QSGDefaultContext that Python can read are attributes, 4 in all:
   'm_antialiasingMethod', 'm_distanceFieldDisabled',
-  'm_distanceFieldAntialiasingDecided'; see the section 'NAMESPACE'.
+  'm_distanceFieldAntialiasing', 'm_distanceFieldAntialiasingDecided'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGDefaultContext::~QSGDefaultContext()': the destructor: Python
     never removes a C++ QSGDefaultContext.
+  - Qt's 'writes the data member QSGDistanceFieldGlyphNode::AntialiasingMode
+    QSGDefaultContext::m_distanceFieldAntialiasing': names the enum
+    'QSGDistanceFieldGlyphNode::AntialiasingMode', whose class cannot be
+    named here.
 
   What to expect
   --------------
@@ -124,7 +129,7 @@ class QSGDefaultContext(QSGContext, QSGRendererInterface):
   #  QSGDefaultContext is taken makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QObject',)
 
-  #  A C++ QSGDefaultContext Python makes is of a C++ class of ours, in which
+  #  A C++ QSGDefaultContext Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSGDefaultContext'
@@ -141,6 +146,7 @@ class QSGDefaultContext(QSGContext, QSGRendererInterface):
   #  changed has no function writing it, and writing it is refused.
   m_antialiasingMethod = Field()
   m_distanceFieldDisabled = Field()
+  m_distanceFieldAntialiasing = Field()
   m_distanceFieldAntialiasingDecided = Field()
 
   #  Virtual Variables
@@ -170,6 +176,18 @@ class QSGDefaultContext(QSGContext, QSGRendererInterface):
     return self.uglySide.call(
         'ritual_get_17QSGDefaultContext23m_distanceFieldDisabled',
     )
+
+  @m_distanceFieldAntialiasing.GET
+  def _getM_distanceFieldAntialiasing(self) -> QSGGlyphNode.AntialiasingMode:
+    """
+    Reads Qt's data member 'QSGDistanceFieldGlyphNode::AntialiasingMode
+    QSGDefaultContext::m_distanceFieldAntialiasing'.
+    """
+    #  reads the data member QSGDistanceFieldGlyphNode::AntialiasingMode
+    #      QSGDefaultContext::m_distanceFieldAntialiasing
+    return QSGGlyphNode.AntialiasingMode(self.uglySide.call(
+        'ritual_get_17QSGDefaultContext27m_distanceFieldAntialiasing',
+    ))
 
   @m_distanceFieldAntialiasingDecided.GET
   def _getM_distanceFieldAntialiasingDecided(self) -> bool:
@@ -709,7 +727,6 @@ class QSGDefaultContext(QSGContext, QSGRendererInterface):
     address = self.uglySide.call(
         ritual, self._addressOf(rc), renderType.value,
     )
-    from . import QSGGlyphNode
     return QSGGlyphNode._cuteAt(address)
 
   @overload(QSGRenderContext)

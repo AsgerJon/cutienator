@@ -90,6 +90,52 @@ inline QKeyboardHandlerPrivate::~QKeyboardHandlerPrivate()
 {
 }
 }  // namespace Qt3DInput
+
+//  from ../qt3d/src/input/frontend/qkeyboardhandler.cpp, line 57, as local:qkeyboardhandler.cpp:keyToSignal
+namespace Qt3DInput {
+using namespace Qt3DCore;
+namespace {
+inline const QByteArray keyToSignal(int key)
+{
+    QByteArray keySignal;
+    if (key >= Qt::Key_0 && key <= Qt::Key_9) {
+        keySignal = "digit0Pressed";
+        keySignal[5] = '0' + (key - Qt::Key_0);
+    } else {
+        int i = 0;
+        while (sigMap[i].key && sigMap[i].key != key)
+            ++i;
+        keySignal = sigMap[i].sig;
+    }
+    return keySignal;
+}
+}  // namespace
+}  // namespace Qt3DInput
+
+//  from ../qt3d/src/input/frontend/qkeyboardhandler.cpp, line 86, as _ZN9Qt3DInput23QKeyboardHandlerPrivate8keyEventEPNS_9QKeyEventE
+namespace Qt3DInput {
+using namespace Qt3DCore;
+inline void QKeyboardHandlerPrivate::keyEvent(QKeyEvent *event)
+{
+    Q_Q(QKeyboardHandler);
+    if (event->type() == QEvent::KeyPress) {
+        emit q->pressed(event);
+
+        QByteArray keySignal = keyToSignal(event->key());
+        if (!keySignal.isEmpty()) {
+            keySignal += "(Qt3DInput::QKeyEvent*)";
+            // TO DO: Finding if the signal is connected to anything before doing the invocation
+            // could be an improvement
+            // That's what QQ2 does but since it accesses QML private classes to do so, that may not be
+            // applicable in our case
+            int idx = QKeyboardHandler::staticMetaObject.indexOfSignal(keySignal);
+            q->metaObject()->method(idx).invoke(q, Qt::DirectConnection, Q_ARG(QKeyEvent*, event));
+        }
+    } else if (event->type() == QEvent::KeyRelease) {
+        emit q->released(event);
+    }
+}
+}  // namespace Qt3DInput
 //  -----------------------------------------------------------------------
 
 //  A Qt3DInput::QKeyboardHandlerPrivate that Python can take functions over in. Every Qt3DInput::QKeyboardHandlerPrivate

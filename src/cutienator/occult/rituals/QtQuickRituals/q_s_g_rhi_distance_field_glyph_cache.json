@@ -111,6 +111,9 @@
     ],
     "ritual_own_ZN29QSGRhiDistanceFieldGlyphCache13releaseGlyphsERK4QSetIjE": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN29QSGRhiDistanceFieldGlyphCache11storeGlyphsERK5QListI14QDistanceFieldE": [
+      "nothing", "address", "address"
     ]
   }
 }

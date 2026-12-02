@@ -22,6 +22,7 @@
     ],
     "ritual_take_qdesigner_internal_StyleSheetEditor": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_qdesigner_internal_StyleSheetEditor": ["address"]
   }
 }

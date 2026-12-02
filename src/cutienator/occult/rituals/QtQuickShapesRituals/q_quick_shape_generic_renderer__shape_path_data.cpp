@@ -343,3 +343,46 @@ void ritual_set_26QQuickShapeGenericRenderer13ShapePathData13pendingStroke(
     QQuickShapeStrokeRunnable *value) {
   self->pendingStroke = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QQuickShapeGenericRenderer::ShapePathData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickShapeGenericRenderer::ShapePathData> *ritual_list_make_QQuickShapeGenericRenderer__ShapePathData() {
+  return new QList<QQuickShapeGenericRenderer::ShapePathData>();
+}
+
+//  void QList<QQuickShapeGenericRenderer::ShapePathData>::append(const
+//      QQuickShapeGenericRenderer::ShapePathData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickShapeGenericRenderer__ShapePathData(
+    QList<QQuickShapeGenericRenderer::ShapePathData> *self,
+    const QQuickShapeGenericRenderer::ShapePathData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickShapeGenericRenderer::ShapePathData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickShapeGenericRenderer__ShapePathData(
+    const QList<QQuickShapeGenericRenderer::ShapePathData> *self) {
+  return self->size();
+}
+
+//  const QQuickShapeGenericRenderer::ShapePathData
+//      &QList<QQuickShapeGenericRenderer::ShapePathData>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQuickShapeGenericRenderer::ShapePathData *ritual_list_at_QQuickShapeGenericRenderer__ShapePathData(
+    const QList<QQuickShapeGenericRenderer::ShapePathData> *self,
+    long long index) {
+  return new QQuickShapeGenericRenderer::ShapePathData(self->at(index));
+}
+
+//  QList<QQuickShapeGenericRenderer::ShapePathData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickShapeGenericRenderer__ShapePathData(
+    QList<QQuickShapeGenericRenderer::ShapePathData> *self) {
+  delete self;
+}

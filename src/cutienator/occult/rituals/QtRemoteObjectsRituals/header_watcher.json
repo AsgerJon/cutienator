@@ -17,6 +17,7 @@
       "address", "address", "address", "address", "address"
     ],
     "ritual_take_HeaderWatcher": ["bool", "address", "chars", "address"],
+    "ritual_method_list_HeaderWatcher": ["address"],
     "ritual_get_13HeaderWatcher12orientations": ["address", "address"],
     "ritual_set_13HeaderWatcher12orientations": [
       "nothing", "address", "address"

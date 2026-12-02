@@ -88,6 +88,7 @@
     "ritual_take_QQuickAnimatedImage": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickAnimatedImage": ["address"],
     "ritual_own_ZNK19QQuickAnimatedImage12currentFrameEv": [
       "int", "address"
     ],

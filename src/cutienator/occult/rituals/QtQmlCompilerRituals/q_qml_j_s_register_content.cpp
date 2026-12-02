@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQmlCompiler/6.12.0/QtQmlCompiler/private/qqmljsregistercontent_p.h, Qt
 //  6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtCore/6.12.0/QtCore/private/qglobal_p.h>
 #include <QtQmlCompiler/QtQmlCompiler>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -413,4 +415,107 @@ void ritual_set_21QQmlJSRegisterContent1d(
     QQmlJSRegisterContent *self,
     QQmlJSRegisterContentPrivate *value) {
   self->d = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QQmlJSRegisterContent>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QQmlJSRegisterContent> *ritual_qset_make_QQmlJSRegisterContent() {
+  return new QSet<QQmlJSRegisterContent>();
+}
+
+//  void QSet<QQmlJSRegisterContent>::insert(const QQmlJSRegisterContent
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QQmlJSRegisterContent(
+    QSet<QQmlJSRegisterContent> *self,
+    const QQmlJSRegisterContent *element) {
+  self->insert(*element);
+}
+
+//  qsizetype QSet<QQmlJSRegisterContent>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QQmlJSRegisterContent(
+    const QSet<QQmlJSRegisterContent> *self) {
+  return self->size();
+}
+
+//  const QQmlJSRegisterContent
+//      &QSet<QQmlJSRegisterContent>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QQmlJSRegisterContent *ritual_qset_at_QQmlJSRegisterContent(
+    const QSet<QQmlJSRegisterContent> *self,
+    long long index) {
+  return new QQmlJSRegisterContent(*std::next(self->cbegin(), index));
+}
+
+//  QSet<QQmlJSRegisterContent>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QQmlJSRegisterContent(
+    QSet<QQmlJSRegisterContent> *self) {
+  delete self;
+}
+
+//  QHash<int, QQmlJSRegisterContent>: QHash<int, QQmlJSRegisterContent>()
+extern "C" Q_DECL_EXPORT
+QHash<int, QQmlJSRegisterContent> *ritual_map_make_QHash_int_QQmlJSRegisterContent() {
+  return new QHash<int, QQmlJSRegisterContent>();
+}
+
+//  QHash<int, QQmlJSRegisterContent>: insert(const Key &key, const T &value)
+extern "C" Q_DECL_EXPORT
+void ritual_map_put_QHash_int_QQmlJSRegisterContent(
+    QHash<int, QQmlJSRegisterContent> *self,
+    int key,
+    const QQmlJSRegisterContent *value) {
+  self->insert(key, *value);
+}
+
+//  QHash<int, QQmlJSRegisterContent>: size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_map_size_QHash_int_QQmlJSRegisterContent(
+    const QHash<int, QQmlJSRegisterContent> *self) {
+  return self->size();
+}
+
+//  QHash<int, QQmlJSRegisterContent>: the key at a place
+extern "C" Q_DECL_EXPORT
+int ritual_map_key_QHash_int_QQmlJSRegisterContent(
+    const QHash<int, QQmlJSRegisterContent> *self,
+    long long index) {
+  return *std::next(self->keyBegin(), index);
+}
+
+//  QHash<int, QQmlJSRegisterContent>: the value at a place
+extern "C" Q_DECL_EXPORT
+QQmlJSRegisterContent *ritual_map_value_QHash_int_QQmlJSRegisterContent(
+    const QHash<int, QQmlJSRegisterContent> *self,
+    long long index) {
+  return new QQmlJSRegisterContent(*std::next(self->constBegin(), index));
+}
+
+//  QHash<int, QQmlJSRegisterContent>: contains(const Key &key) const
+extern "C" Q_DECL_EXPORT
+bool ritual_map_has_QHash_int_QQmlJSRegisterContent(
+    const QHash<int, QQmlJSRegisterContent> *self,
+    int key) {
+  return self->contains(key);
+}
+
+//  QHash<int, QQmlJSRegisterContent>: value(const Key &key) const
+extern "C" Q_DECL_EXPORT
+QQmlJSRegisterContent *ritual_map_get_QHash_int_QQmlJSRegisterContent(
+    const QHash<int, QQmlJSRegisterContent> *self,
+    int key) {
+  return new QQmlJSRegisterContent(self->value(key));
+}
+
+//  QHash<int, QQmlJSRegisterContent>: ~QHash()
+extern "C" Q_DECL_EXPORT
+void ritual_map_drop_QHash_int_QQmlJSRegisterContent(
+    QHash<int, QQmlJSRegisterContent> *self) {
+  delete self;
 }

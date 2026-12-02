@@ -28,6 +28,7 @@
       "nothing", "address", "double"
     ],
     "ritual_take_QCompassReading": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCompassReading": ["address"],
     "ritual_own_ZN15QCompassReading14copyValuesFromEP14QSensorReading": [
       "nothing", "address", "address"
     ]

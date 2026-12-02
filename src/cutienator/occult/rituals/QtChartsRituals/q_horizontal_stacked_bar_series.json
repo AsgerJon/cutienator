@@ -31,6 +31,7 @@
     "ritual_take_QHorizontalStackedBarSeries": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QHorizontalStackedBarSeries": ["address"],
     "ritual_own_ZNK27QHorizontalStackedBarSeries4typeEv": ["int", "address"]
   }
 }

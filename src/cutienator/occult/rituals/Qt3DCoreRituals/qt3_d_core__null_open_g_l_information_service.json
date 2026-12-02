@@ -14,6 +14,7 @@
     ],
     "ritual_take_Qt3DCore_NullOpenGLInformationService": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DCore_NullOpenGLInformationService": ["address"]
   }
 }

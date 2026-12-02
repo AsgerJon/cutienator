@@ -57,6 +57,7 @@
     "ritual_ZN4QQC29QMacStyle17handleThemeChangeEv": ["nothing", "address"],
     "ritual_ZN4QQC29QMacStyle2trEPKcS2_i": ["text", "chars", "chars", "int"],
     "ritual_take_QQC2_QMacStyle": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQC2_QMacStyle": ["address"],
     "ritual_own_ZNK4QQC29QMacStyle13drawPrimitiveENS_6QStyle16PrimitiveElementEPKNS_12QStyleOptionEP8QPainter": [
       "nothing", "address", "int", "address", "address"
     ],

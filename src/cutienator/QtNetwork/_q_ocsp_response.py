@@ -15,6 +15,7 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
+from . import QOcspCertificateStatus, QOcspRevocationReason
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -35,8 +36,9 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOcspResponse that has a ritual and that Python can
-  call so far, 5 names in all: 'subject', 'swap', 'isEqual', '__eq__',
-  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  call so far, 7 names in all: 'certificateStatus', 'revocationReason',
+  'subject', 'swap', 'isEqual', '__eq__', '__ne__'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,11 +51,6 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QOcspResponse &QOcspResponse::operator=(QOcspResponse &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QOcspCertificateStatus QOcspResponse::certificateStatus() const':
-    gives the enum 'QOcspCertificateStatus', whose class cannot be named
-    here.
-  - Qt's 'QOcspRevocationReason QOcspResponse::revocationReason() const':
-    gives the enum 'QOcspRevocationReason', whose class cannot be named here.
   - Qt's 'class QSslCertificate QOcspResponse::responder() const': gives a
     type Python has no way to take yet.
 
@@ -70,8 +67,8 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
   - A function giving a QOcspResponse back gives a copy the ritual made for
     Python, in a new cute QOcspResponse.
   - Each name of Qt's QOcspResponse that has no cute function yet,
-    'certificateStatus', 'responder', 'revocationReason', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'responder', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +99,48 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def certificateStatus(self) -> QOcspCertificateStatus:
+    """
+    Calls Qt's 'QOcspCertificateStatus QOcspResponse::certificateStatus()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qocspresponse.html#certificateStatus
+
+    Returns
+    -------
+
+    QOcspCertificateStatus
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QOcspCertificateStatus(number)' gives.
+    """
+    #  QOcspCertificateStatus QOcspResponse::certificateStatus() const
+    return QOcspCertificateStatus(self.uglySide.call(
+        'ritual_ZNK13QOcspResponse17certificateStatusEv',
+    ))
+
+  def revocationReason(self) -> QOcspRevocationReason:
+    """
+    Calls Qt's 'QOcspRevocationReason QOcspResponse::revocationReason()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qocspresponse.html#revocationReason
+
+    Returns
+    -------
+
+    QOcspRevocationReason
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'QOcspRevocationReason(number)' gives.
+    """
+    #  QOcspRevocationReason QOcspResponse::revocationReason() const
+    return QOcspRevocationReason(self.uglySide.call(
+        'ritual_ZNK13QOcspResponse16revocationReasonEv',
+    ))
 
   def subject(self) -> QSslCertificate:
     """
@@ -301,19 +340,6 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def certificateStatus(*__, **_) -> Never:
-    """
-    Qt's 'QOcspCertificateStatus QOcspResponse::certificateStatus() const':
-    gives the enum 'QOcspCertificateStatus', whose class cannot be named
-    here.
-    """
-    raise NotImplementedError(
-        "'QOcspResponse.certificateStatus' has no cute function yet. Qt's "
-        "'QOcspCertificateStatus QOcspResponse::certificateStatus() const': "
-        "gives the enum 'QOcspCertificateStatus', whose class cannot be "
-        "named here.")
-
-  @staticmethod
   def responder(*__, **_) -> Never:
     """
     Qt's 'class QSslCertificate QOcspResponse::responder() const': gives a
@@ -323,18 +349,6 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
         "'QOcspResponse.responder' has no cute function yet. Qt's 'class "
         "QSslCertificate QOcspResponse::responder() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def revocationReason(*__, **_) -> Never:
-    """
-    Qt's 'QOcspRevocationReason QOcspResponse::revocationReason() const':
-    gives the enum 'QOcspRevocationReason', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QOcspResponse.revocationReason' has no cute function yet. Qt's "
-        "'QOcspRevocationReason QOcspResponse::revocationReason() const': "
-        "gives the enum 'QOcspRevocationReason', whose class cannot be "
-        "named here.")
 
 
 #  Qt's 'QList<QOcspResponse>': the list of QOcspResponse, which

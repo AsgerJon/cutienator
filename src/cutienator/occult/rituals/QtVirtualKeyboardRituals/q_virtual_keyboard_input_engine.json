@@ -140,6 +140,7 @@
     "ritual_take_QVirtualKeyboardInputEngine": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QVirtualKeyboardInputEngine": ["address"],
     "ritual_own_ZN27QVirtualKeyboardInputEngine10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],

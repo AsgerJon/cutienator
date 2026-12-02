@@ -206,8 +206,8 @@ class QHeaderView(QAbstractItemView):
       'sortIndicatorChanged', 'sortIndicatorClearableChanged',
   )
 
-  #  A C++ QHeaderView Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QHeaderView Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QHeaderView'
 
@@ -2410,8 +2410,14 @@ class QHeaderView(QAbstractItemView):
     #      QModelIndex &bottomRight, const QList<int> &roles)
     if roles is None:
       roles = QList[int]()
+    ritual = (
+        'ritual_ZN11QHeaderView11dataChangedERK11QModelIndexS2_RK5QListIiE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN11QHeaderView11dataChangedERK11QModelIndexS2_RK5QLi'
+          'stIiE')
     self.uglySide.call(
-        'ritual_ZN11QHeaderView11dataChangedERK11QModelIndexS2_RK5QListIiE',
+        ritual,
         self._valueOf(topLeft), self._valueOf(bottomRight),
         self._valueOf(roles),
     )

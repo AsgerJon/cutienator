@@ -22,6 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from . import QSSGRenderComponentType
 
 
 class AssetVertexEntry(CuteMixin, metaclass=MetaCute):
@@ -39,9 +40,9 @@ class AssetVertexEntry(CuteMixin, metaclass=MetaCute):
 
   No function of Qt's QSSGMesh::AssetVertexEntry yet. It can be made from
   Python, in 2 ways; see '__init__'. The data members of Qt's
-  QSSGMesh::AssetVertexEntry that Python can read are attributes, 4 in all:
-  'name', 'data', 'componentCount', 'morphTargetId'; see the section
-  'NAMESPACE'.
+  QSSGMesh::AssetVertexEntry that Python can read are attributes, 5 in all:
+  'name', 'data', 'componentType', 'componentCount', 'morphTargetId'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,9 +50,6 @@ class AssetVertexEntry(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGMesh::AssetVertexEntry::~AssetVertexEntry()': the destructor:
     Python removes its C++ QSSGMesh::AssetVertexEntry by it, and has no other
     use for it.
-  - Qt's 'reads the data member Mesh::ComponentType
-    QSSGMesh::AssetVertexEntry::componentType': gives the enum
-    'QSSGRenderComponentType', whose class cannot be named here.
 
   What to expect
   --------------
@@ -96,6 +94,7 @@ class AssetVertexEntry(CuteMixin, metaclass=MetaCute):
   #  be changed has no function writing it, and writing it is refused.
   name = Field()
   data = Field()
+  componentType = Field()
   componentCount = Field()
   morphTargetId = Field()
 
@@ -134,6 +133,18 @@ class AssetVertexEntry(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteInside(address, self)
+
+  @componentType.GET
+  def _getComponentType(self) -> QSSGRenderComponentType:
+    """
+    Reads Qt's data member 'QSSGMesh::Mesh::ComponentType
+    QSSGMesh::AssetVertexEntry::componentType'.
+    """
+    #  reads the data member Mesh::ComponentType
+    #      QSSGMesh::AssetVertexEntry::componentType
+    return QSSGRenderComponentType(self.uglySide.call(
+        'ritual_get_8QSSGMesh16AssetVertexEntry13componentType',
+    ))
 
   @componentCount.GET
   def _getComponentCount(self) -> int:
@@ -188,6 +199,21 @@ class AssetVertexEntry(CuteMixin, metaclass=MetaCute):
     #  writes the data member QByteArray QSSGMesh::AssetVertexEntry::data
     self.uglySide.call(
         'ritual_set_8QSSGMesh16AssetVertexEntry4data', self._valueOf(value),
+    )
+
+  @componentType.SET
+  def _setComponentType(self, value: QSSGRenderComponentType) -> None:
+    """
+    Writes Qt's data member 'QSSGMesh::Mesh::ComponentType
+    QSSGMesh::AssetVertexEntry::componentType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderComponentType):
+      raise TypeException('componentType', value, QSSGRenderComponentType)
+    #  writes the data member Mesh::ComponentType
+    #      QSSGMesh::AssetVertexEntry::componentType
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh16AssetVertexEntry13componentType', value.value,
     )
 
   @componentCount.SET

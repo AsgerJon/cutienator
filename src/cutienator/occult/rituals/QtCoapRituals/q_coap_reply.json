@@ -46,6 +46,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QCoapReply": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCoapReply": ["address"],
     "ritual_own_ZN10QCoapReply8readDataEPcx": [
       "long long", "address", "address", "long long"
     ]

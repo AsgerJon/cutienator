@@ -145,8 +145,8 @@ class QIdentityProxyModel(QAbstractProxyModel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QIdentityProxyModel'
 
-  #  A C++ QIdentityProxyModel Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QIdentityProxyModel Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QIdentityProxyModel'
 
@@ -587,9 +587,15 @@ class QIdentityProxyModel(QAbstractProxyModel):
     #  QModelIndexList QIdentityProxyModel::match(const QModelIndex &start,
     #      int role, const QVariant &value, int hits, Qt::MatchFlags flags)
     #      const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK19QIdentityProxyModel5matchERK11QModelIndexiRK8QVarianti'
-        '6QFlagsIN2Qt9MatchFlagEE',
+        '6QFlagsIN2Qt9MatchFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QIdentityProxyModel5matchERK11QModelIndexiRK8QVa'
+          'rianti6QFlagsIN2Qt9MatchFlagEE')
+    address = self.uglySide.call(
+        ritual,
         self._valueOf(start), role, self._valueOf(value), hits, flags.value,
     )
     from . import QModelIndex

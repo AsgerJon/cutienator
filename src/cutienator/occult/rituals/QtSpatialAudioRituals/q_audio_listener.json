@@ -19,6 +19,7 @@
     "ritual_ZN14QAudioListener6d_funcEv": ["address", "address"],
     "ritual_ZNK14QAudioListener6d_funcEv": ["address", "address"],
     "ritual_take_QAudioListener": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAudioListener": ["address"],
     "ritual_get_14QAudioListener6unused": ["address", "address"],
     "ritual_set_14QAudioListener6unused": ["nothing", "address", "address"]
   }

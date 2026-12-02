@@ -216,6 +216,7 @@
     "ritual_ZNK22QItemModelBarDataProxy5dptrcEv": ["address", "address"],
     "ritual_take_QItemModelBarDataProxy": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QItemModelBarDataProxy": ["address"]
   }
 }

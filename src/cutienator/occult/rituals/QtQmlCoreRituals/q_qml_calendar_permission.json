@@ -32,6 +32,7 @@
     "ritual_take_QQmlCalendarPermission": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlCalendarPermission": ["address"],
     "ritual_get_22QQmlCalendarPermission12m_permission": [
       "address", "address"
     ],

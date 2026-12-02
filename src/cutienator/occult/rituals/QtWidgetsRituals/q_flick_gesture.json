@@ -19,6 +19,7 @@
       "address", "address", "int", "address"
     ],
     "ritual_ZN13QFlickGestureD1Ev": ["nothing", "address"],
-    "ritual_take_QFlickGesture": ["bool", "address", "chars", "address"]
+    "ritual_take_QFlickGesture": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QFlickGesture": ["address"]
   }
 }

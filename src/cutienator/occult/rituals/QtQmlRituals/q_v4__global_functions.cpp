@@ -359,6 +359,222 @@ inline ReturnedValue GlobalFunctions::method_unescape(const FunctionObject *b, c
     RETURN_RESULT(v4->newString(unescape(str)));
 }
 }  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4globalobject.cpp, line 113, as local:qv4globalobject.cpp:encode
+static QString encode(const QString &input, const char *unescapedSet, bool *ok)
+{
+    *ok = true;
+    QString output;
+    const int length = input.size();
+    int i = 0;
+    while (i < length) {
+        const QChar c = input.at(i);
+        bool escape = true;
+        if ((c.unicode() >= 'a' && c.unicode() <= 'z') ||
+            (c.unicode() >= 'A' && c.unicode() <= 'Z') ||
+            (c.unicode() >= '0' && c.unicode() <= '9')) {
+            escape = false;
+        } else {
+            const char *r = unescapedSet;
+            while (*r) {
+                if (*r == c.unicode()) {
+                    escape = false;
+                    break;
+                }
+                ++r;
+            }
+        }
+        if (escape) {
+            uint uc = c.unicode();
+            if ((uc >= 0xDC00) && (uc <= 0xDFFF)) {
+                *ok = false;
+                break;
+            }
+            if (!((uc < 0xD800) || (uc > 0xDBFF))) {
+                ++i;
+                if (i == length) {
+                    *ok = false;
+                    break;
+                }
+                const uint uc2 = input.at(i).unicode();
+                if ((uc2 < 0xDC00) || (uc2 > 0xDFFF)) {
+                    *ok = false;
+                    break;
+                }
+                uc = ((uc - 0xD800) * 0x400) + (uc2 - 0xDC00) + 0x10000;
+            }
+            if (uc < 0x80) {
+                addEscapeSequence(output, (uchar)uc);
+            } else {
+                if (uc < 0x0800) {
+                    addEscapeSequence(output, 0xc0 | ((uchar) (uc >> 6)));
+                } else {
+
+                    if (QChar::requiresSurrogates(uc)) {
+                        addEscapeSequence(output, 0xf0 | ((uchar) (uc >> 18)));
+                        addEscapeSequence(output, 0x80 | (((uchar) (uc >> 12)) & 0x3f));
+                    } else {
+                        addEscapeSequence(output, 0xe0 | (((uchar) (uc >> 12)) & 0x3f));
+                    }
+                    addEscapeSequence(output, 0x80 | (((uchar) (uc >> 6)) & 0x3f));
+                }
+                addEscapeSequence(output, 0x80 | ((uchar) (uc&0x3f)));
+            }
+        } else {
+            output.append(c);
+        }
+        ++i;
+    }
+    if (i != length)
+        *ok = false;
+    return output;
+}
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4globalobject.cpp, line 383, as _ZN3QV415GlobalFunctions15method_parseIntEPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue GlobalFunctions::method_parseInt(const FunctionObject *b, const Value *, const Value *argv, int argc)
+{
+    Scope scope(b);
+    ScopedValue inputString(scope, argc ? argv[0] : Value::undefinedValue());
+    ScopedValue radix(scope, argc > 1 ? argv[1] : Value::undefinedValue());
+    int R = radix->isUndefined() ? 0 : radix->toInt32();
+
+    // [15.1.2.2] step by step:
+    QString trimmed = inputString->toQString().trimmed(); // 1 + 2
+    CHECK_EXCEPTION();
+
+    const QChar *pos = trimmed.constData();
+    const QChar *end = pos + trimmed.size();
+
+    int sign = 1; // 3
+    if (pos != end) {
+        if (*pos == QLatin1Char('-'))
+            sign = -1; // 4
+        if (*pos == QLatin1Char('-') || *pos == QLatin1Char('+'))
+            ++pos; // 5
+    }
+    bool stripPrefix = true; // 7
+    if (R) { // 8
+        if (R < 2 || R > 36)
+            RETURN_RESULT(Encode(std::numeric_limits<double>::quiet_NaN())); // 8a
+        if (R != 16)
+            stripPrefix = false; // 8b
+    } else { // 9
+        R = 10; // 9a
+    }
+    if (stripPrefix) { // 10
+        if ((end - pos >= 2)
+                && (pos[0] == QLatin1Char('0'))
+                && (pos[1] == QLatin1Char('x') || pos[1] == QLatin1Char('X'))) { // 10a
+            pos += 2;
+            R = 16;
+        }
+    }
+    // 11: Z is progressively built below
+    // 13: this is handled by the toInt function
+    if (pos == end) // 12
+        RETURN_RESULT(Encode(std::numeric_limits<double>::quiet_NaN()));
+    bool overflow = false;
+    qint64 v_overflow = 0;
+    unsigned overflow_digit_count = 0;
+    int d = toInt(*pos++, R);
+    if (d == -1)
+        RETURN_RESULT(Encode(std::numeric_limits<double>::quiet_NaN()));
+    qint64 v = d;
+    while (pos != end) {
+        d = toInt(*pos++, R);
+        if (d == -1)
+            break;
+        if (overflow) {
+            if (overflow_digit_count == 0) {
+                v_overflow = v;
+                v = 0;
+            }
+            ++overflow_digit_count;
+            v = v * R + d;
+        } else {
+            qint64 vNew = v * R + d;
+            if (vNew < v) {
+                overflow = true;
+                --pos;
+            } else {
+                v = vNew;
+            }
+        }
+    }
+
+    if (overflow) {
+        double result = (double) v_overflow * pow(static_cast<double>(R), static_cast<double>(overflow_digit_count));
+        result += v;
+        RETURN_RESULT(Encode(sign * result));
+    } else {
+        RETURN_RESULT(Encode(sign * (double) v)); // 15
+    }
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4globalobject.cpp, line 538, as _ZN3QV415GlobalFunctions25method_decodeURIComponentEPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue GlobalFunctions::method_decodeURIComponent(const FunctionObject *b, const Value *, const Value *argv, int argc)
+{
+    if (argc == 0)
+        RETURN_UNDEFINED();
+
+    ExecutionEngine *v4 = b->engine();
+    QString uriString = argv[0].toQString();
+    bool ok;
+    QString out = decode(uriString, DecodeAll, &ok);
+    if (!ok) {
+        Scope scope(v4);
+        ScopedString s(scope, scope.engine->newString(QStringLiteral("malformed URI sequence")));
+        RETURN_RESULT(scope.engine->throwURIError(s));
+    }
+
+    RETURN_RESULT(v4->newString(out));
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4globalobject.cpp, line 557, as _ZN3QV415GlobalFunctions16method_encodeURIEPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue GlobalFunctions::method_encodeURI(const FunctionObject *b, const Value *, const Value *argv, int argc)
+{
+    if (argc == 0)
+        RETURN_UNDEFINED();
+
+    ExecutionEngine *v4 = b->engine();
+    QString uriString = argv[0].toQString();
+    bool ok;
+    QString out = encode(uriString, uriUnescapedReserved, &ok);
+    if (!ok) {
+        Scope scope(v4);
+        ScopedString s(scope, scope.engine->newString(QStringLiteral("malformed URI sequence")));
+        RETURN_RESULT(scope.engine->throwURIError(s));
+    }
+
+    RETURN_RESULT(v4->newString(out));
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4globalobject.cpp, line 576, as _ZN3QV415GlobalFunctions25method_encodeURIComponentEPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue GlobalFunctions::method_encodeURIComponent(const FunctionObject *b, const Value *, const Value *argv, int argc)
+{
+    if (argc == 0)
+        RETURN_UNDEFINED();
+
+    ExecutionEngine *v4 = b->engine();
+    QString uriString = argv[0].toQString();
+    bool ok;
+    QString out = encode(uriString, uriUnescaped, &ok);
+    if (!ok) {
+        Scope scope(v4);
+        ScopedString s(scope, scope.engine->newString(QStringLiteral("malformed URI sequence")));
+        RETURN_RESULT(scope.engine->throwURIError(s));
+    }
+
+    RETURN_RESULT(v4->newString(out));
+}
+}  // namespace QV4
 //  -----------------------------------------------------------------------
 
 //  ReturnedValue QV4::GlobalFunctions::method_parseFloat(const

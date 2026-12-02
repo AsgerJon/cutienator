@@ -122,6 +122,7 @@
     "ritual_take_QMediaCaptureSession": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QMediaCaptureSession": ["address"],
     "ritual_get_20QMediaCaptureSession6unused": ["address", "address"],
     "ritual_set_20QMediaCaptureSession6unused": [
       "nothing", "address", "address"

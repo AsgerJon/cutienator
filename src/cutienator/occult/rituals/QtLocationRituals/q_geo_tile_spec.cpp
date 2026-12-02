@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtLocation/6.12.0/QtLocation/private/qgeotilespec_p.h, Qt 6.12.0. Changes
 //  made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtLocation/6.12.0/QtLocation/private/qlocationglobal_p.h>
 #include <QtLocation/QtLocation>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -220,5 +222,43 @@ QGeoTileSpec *ritual_list_at_QGeoTileSpec(
 //  QList<QGeoTileSpec>::~QList()
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QGeoTileSpec(QList<QGeoTileSpec> *self) {
+  delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QGeoTileSpec>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QGeoTileSpec> *ritual_qset_make_QGeoTileSpec() {
+  return new QSet<QGeoTileSpec>();
+}
+
+//  void QSet<QGeoTileSpec>::insert(const QGeoTileSpec &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QGeoTileSpec(
+    QSet<QGeoTileSpec> *self,
+    const QGeoTileSpec *element) {
+  self->insert(*element);
+}
+
+//  qsizetype QSet<QGeoTileSpec>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QGeoTileSpec(const QSet<QGeoTileSpec> *self) {
+  return self->size();
+}
+
+//  const QGeoTileSpec &QSet<QGeoTileSpec>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QGeoTileSpec *ritual_qset_at_QGeoTileSpec(
+    const QSet<QGeoTileSpec> *self,
+    long long index) {
+  return new QGeoTileSpec(*std::next(self->cbegin(), index));
+}
+
+//  QSet<QGeoTileSpec>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QGeoTileSpec(QSet<QGeoTileSpec> *self) {
   delete self;
 }

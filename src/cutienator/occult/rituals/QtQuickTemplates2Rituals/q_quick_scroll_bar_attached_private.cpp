@@ -294,6 +294,22 @@ inline void QQuickScrollBarAttachedPrivate::layoutVertical(bool move)
     if (move)
         vertical->setX(vertical->isMirrored() ? 0 : flickable->width() - vertical->width());
 }
+
+//  from ../qtdeclarative/src/quicktemplates/qquickscrollbar.cpp, line 1109, as _ZN30QQuickScrollBarAttachedPrivate14scrollVerticalEv
+inline void QQuickScrollBarAttachedPrivate::scrollVertical()
+{
+    if (!flickable)
+        return;
+
+    QQuickFriendlyFlickable *f = reinterpret_cast<QQuickFriendlyFlickable *>(flickable);
+
+    const qreal viewheight = f->height();
+    const qreal maxyextent = -f->maxYExtent() + f->minYExtent();
+    const qreal cy = vertical->position() * (maxyextent + viewheight) - f->minYExtent();
+
+    if (!qIsNaN(cy) && !qFuzzyCompare(cy, flickable->contentY()))
+        flickable->setContentY(cy);
+}
 //  -----------------------------------------------------------------------
 
 //  A QQuickScrollBarAttachedPrivate that Python can take functions over in. Every QQuickScrollBarAttachedPrivate

@@ -17,6 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from . import QCborSimpleType
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -43,7 +44,7 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborStreamReader that has a ritual and that Python
-  can call so far, 55 names in all: 'setDevice', 'device', 'addData',
+  can call so far, 56 names in all: 'setDevice', 'device', 'addData',
   'reparse', 'clear', 'reset', 'lastError', 'currentOffset', 'isValid',
   'containerDepth', 'parentContainerType', 'hasNext', 'next', 'type',
   'isUnsignedInteger', 'isNegativeInteger', 'isInteger', 'isByteArray',
@@ -52,28 +53,24 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
   'isNull', 'isUndefined', 'isLengthKnown', 'length', 'isContainer',
   'enterContainer', 'leaveContainer', 'readAndAppendToString',
   'readAndAppendToUtf8String', 'readAndAppendToByteArray',
-  'currentStringChunkSize', 'toBool', 'toUnsignedInteger', 'toFloat16',
-  'toFloat', 'toDouble', 'toInteger', 'readAllString', 'readAllUtf8String',
-  'readAllByteArray', '_enterContainer_helper', '_currentStringChunkSize',
-  '_readAndAppendToString_helper', '_readAndAppendToUtf8String_helper',
-  '_readAndAppendToByteArray_helper'. It can be made from Python, in 5 ways;
-  see '__init__'. The data members of Qt's QCborStreamReader that Python can
-  read are attributes, 2 in all: 'value64', 'type_'; see the section
-  'NAMESPACE'.
+  'currentStringChunkSize', 'toBool', 'toUnsignedInteger', 'toSimpleType',
+  'toFloat16', 'toFloat', 'toDouble', 'toInteger', 'readAllString',
+  'readAllUtf8String', 'readAllByteArray', '_enterContainer_helper',
+  '_currentStringChunkSize', '_readAndAppendToString_helper',
+  '_readAndAppendToUtf8String_helper', '_readAndAppendToByteArray_helper'. It
+  can be made from Python, in 5 ways; see '__init__'. The data members of
+  Qt's QCborStreamReader that Python can read are attributes, 2 in all:
+  'value64', 'type_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCborStreamReader::~QCborStreamReader()': the destructor: Python
     never removes a C++ QCborStreamReader.
-  - Qt's 'bool QCborStreamReader::isSimpleType(QCborSimpleType st) const':
-    names the enum 'QCborSimpleType', whose class cannot be named here.
   - Qt's 'QCborTag QCborStreamReader::toTag() const': gives the enum
     'QCborTag', whose class cannot be named here.
   - Qt's 'QCborNegativeInteger QCborStreamReader::toNegativeInteger() const':
     gives the enum 'QCborNegativeInteger', whose class cannot be named here.
-  - Qt's 'QCborSimpleType QCborStreamReader::toSimpleType() const': gives the
-    enum 'QCborSimpleType', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -97,9 +94,8 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QCborStreamReader that has no cute function yet,
     '_readByteArray_helper', '_readString_helper', '_readUtf8String_helper',
     '_toFloatingPoint', 'preparse', 'readByteArray', 'readString',
-    'readStringChunk', 'readUtf8String', 'toNegativeInteger', 'toSimpleType',
-    'toTag', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'readStringChunk', 'readUtf8String', 'toNegativeInteger', 'toTag', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QCborStreamReader, each a class in here as in
@@ -377,6 +373,7 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     #  bool QCborStreamReader::isTag() const
     return self.uglySide.call('ritual_ZNK17QCborStreamReader5isTagEv')
 
+  @overload()
   def isSimpleType(self) -> bool:
     """
     Calls Qt's 'bool QCborStreamReader::isSimpleType() const'.
@@ -387,6 +384,27 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     #  bool QCborStreamReader::isSimpleType() const
     return self.uglySide.call(
         'ritual_ZNK17QCborStreamReader12isSimpleTypeEv',
+    )
+
+  @overload(QCborSimpleType)
+  def isSimpleType(self, st: QCborSimpleType) -> bool:
+    """
+    Calls Qt's 'bool QCborStreamReader::isSimpleType(QCborSimpleType st)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#isSimpleType
+
+    Parameters
+    ----------
+
+    st : QCborSimpleType
+      Passed on as its number.
+    """
+    #  bool QCborStreamReader::isSimpleType(QCborSimpleType st) const
+    return self.uglySide.call(
+        'ritual_ZNK17QCborStreamReader12isSimpleTypeE15QCborSimpleType',
+        st.value,
     )
 
   def isFloat16(self) -> bool:
@@ -532,6 +550,26 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK17QCborStreamReader17toUnsignedIntegerEv',
     )
+
+  def toSimpleType(self) -> QCborSimpleType:
+    """
+    Calls Qt's 'QCborSimpleType QCborStreamReader::toSimpleType() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#toSimpleType
+
+    Returns
+    -------
+
+    QCborSimpleType
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QCborSimpleType(number)'
+      gives.
+    """
+    #  QCborSimpleType QCborStreamReader::toSimpleType() const
+    return QCborSimpleType(self.uglySide.call(
+        'ritual_ZNK17QCborStreamReader12toSimpleTypeEv',
+    ))
 
   def toFloat16(self) -> qfloat16:
     """
@@ -1270,17 +1308,6 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
         "Qt's 'QCborNegativeInteger QCborStreamReader::toNegativeInteger() "
         "const': gives the enum 'QCborNegativeInteger', whose class cannot "
         "be named here.")
-
-  @staticmethod
-  def toSimpleType(*__, **_) -> Never:
-    """
-    Qt's 'QCborSimpleType QCborStreamReader::toSimpleType() const': gives the
-    enum 'QCborSimpleType', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QCborStreamReader.toSimpleType' has no cute function yet. Qt's "
-        "'QCborSimpleType QCborStreamReader::toSimpleType() const': gives "
-        "the enum 'QCborSimpleType', whose class cannot be named here.")
 
   @staticmethod
   def toTag(*__, **_) -> Never:

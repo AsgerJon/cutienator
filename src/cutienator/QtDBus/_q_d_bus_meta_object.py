@@ -53,8 +53,8 @@ class QDBusMetaObject(QMetaObject):
 
   - Qt's 'QDBusMetaObject *QDBusMetaObject::createMetaObject(const QString
     &interface, const QString &xml, QHash<QString, QDBusMetaObject *> &map,
-    QDBusError &error)': names 'QHash<QString, QDBusMetaObject *>', which has
-    no cute class yet.
+    QDBusError &error)': names a map to 'QDBusMetaObject', whose class has no
+    rituals of that map, so its cute class makes no kind of map of it.
   - Qt's 'QDBusMetaObject::~QDBusMetaObject()': the destructor: Python
     removes its C++ QDBusMetaObject by it, and has no other use for it.
 
@@ -290,12 +290,13 @@ class QDBusMetaObject(QMetaObject):
     """
     Qt's 'QDBusMetaObject *QDBusMetaObject::createMetaObject(const QString
     &interface, const QString &xml, QHash<QString, QDBusMetaObject *> &map,
-    QDBusError &error)': names 'QHash<QString, QDBusMetaObject *>', which has
-    no cute class yet.
+    QDBusError &error)': names a map to 'QDBusMetaObject', whose class has no
+    rituals of that map, so its cute class makes no kind of map of it.
     """
     raise NotImplementedError(
         "'QDBusMetaObject.createMetaObject' has no cute function yet. Qt's "
         "'QDBusMetaObject *QDBusMetaObject::createMetaObject(const QString "
         "&interface, const QString &xml, QHash<QString, QDBusMetaObject *> "
-        "&map, QDBusError &error)': names 'QHash<QString, QDBusMetaObject "
-        "*>', which has no cute class yet.")
+        "&map, QDBusError &error)': names a map to 'QDBusMetaObject', whose "
+        "class has no rituals of that map, so its cute class makes no kind "
+        "of map of it.")

@@ -30,6 +30,7 @@
     ],
     "ritual_take_QQuickDoubleValidator": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickDoubleValidator": ["address"]
   }
 }

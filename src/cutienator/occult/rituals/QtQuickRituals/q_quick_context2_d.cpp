@@ -97,6 +97,68 @@
 #include <QtQuick/qsgtexture.h>
 #include <QtGui/QPaintEngine>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuick/private/qsgadaptationlayer_p.h>
+#include <QtQuick/private/qquickcanvasitem_p.h>
+#include <QtQuick/private/qquickcanvascontext_p.h>
+#include <QtQuick/private/qquickcontext2d_p.h>
+#include <QtQuick/private/qquickcontext2dtexture_p.h>
+#include <QtQuick/private/qsgadaptationlayer_p.h>
+#include <QtQuick/qsgtextureprovider.h>
+#include <QtQuick/private/qquickpixmap_p.h>
+#include <QtGui/QGuiApplication>
+#include <QtQuick/qsgtextureprovider.h>
+#include <QtQml/qqmlinfo.h>
+#include <QtCore/QBuffer>
+#include <QtCore/QDir>
+#include <QtCore/qdatetime.h>
+#include <QtQml/private/qv4value_p.h>
+#include <QtQml/private/qv4functionobject_p.h>
+#include <QtQml/private/qv4scopedvalue_p.h>
+#include <QtQml/private/qv4jscall_p.h>
+#include <QtQml/private/qv4qobjectwrapper_p.h>
+#include <QtQml/private/qjsvalue_p.h>
+#include <QtQuick/private/qquickcontext2d_p.h>
+#include <QtQuick/private/qquickcontext2dcommandbuffer_p.h>
+#include <QtQuick/private/qquickcanvasitem_p.h>
+#include <QtQuick/private/qtquickglobal_p.h>
+#include <QtQuick/private/qquickcontext2dtexture_p.h>
+#if QT_CONFIG(quick_shadereffect)
+#include <QtQuick/private/qquickshadereffectsource_p.h>
+#endif
+#include <QtQuick/qsgrendererinterface.h>
+#include <QtQuick/private/qsgcontext_p.h>
+#include <QtGui/private/qguisvg_p.h>
+#if QT_CONFIG(quick_path)
+#include <QtQuick/private/qquickpath_p.h>
+#endif
+#include <QtQuick/private/qquickimage_p_p.h>
+#include <QtQml/qqmlinfo.h>
+#include <QtQml/qqmlengine.h>
+#include <QtQml/private/qv4domerrors_p.h>
+#include <QtQml/private/qv4engine_p.h>
+#include <QtQml/private/qv4object_p.h>
+#include <QtQml/private/qv4qobjectwrapper_p.h>
+#include <QtQuick/private/qquickwindow_p.h>
+#include <QtQml/private/qv4value_p.h>
+#include <QtQml/private/qv4functionobject_p.h>
+#include <QtQml/private/qv4objectproto_p.h>
+#include <QtQml/private/qv4scopedvalue_p.h>
+#include <QtCore/private/qlocale_tools_p.h>
+#include <QtCore/qmath.h>
+#include <QtCore/qvector.h>
+#include <QtCore/private/qnumeric_p.h>
+#include <QtCore/QRunnable>
+#include <QtGui/qguiapplication.h>
+#include <QtGui/private/qguiapplication_p.h>
+#include <QtGui/qpa/qplatformintegration.h>
+#include <QtQuick/private/qsgdefaultrendercontext_p.h>
+#include <QtCore/qpointer.h>
+#include <cmath>
+#if defined(Q_OS_QNX) || defined(Q_OS_ANDROID)
+#include <ctype.h>
+#endif
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
 //  Qt's source, because Qt's library carries it under no name.
@@ -1047,136 +1109,328 @@ inline void QQuickContext2D::setGrabbedImage(const QImage& grab)
     m_grabbedImage = grab;
     m_grabbed = true;
 }
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 126, as local:qquickcanvasitem.cpp:QQuickCanvasItemPrivate
+class QQuickCanvasItemPrivate : public QQuickItemPrivate
+{
+public:
+    QQuickCanvasItemPrivate();
+    ~QQuickCanvasItemPrivate();
+    QQuickCanvasContext *context;
+    QSizeF canvasSize;
+    QSize tileSize;
+    QRectF canvasWindow;
+    QRectF dirtyRect;
+    uint hasCanvasSize :1;
+    uint hasTileSize :1;
+    uint hasCanvasWindow :1;
+    uint available :1;
+    QQuickCanvasItem::RenderTarget renderTarget;
+    QQuickCanvasItem::RenderStrategy renderStrategy;
+    QString contextType;
+    QHash<QUrl, QQmlRefPointer<QQuickCanvasPixmap> > pixmaps;
+    QUrl baseUrl;
+    QMap<int, QV4::PersistentValue> animationCallbacks;
+    mutable QQuickCanvasTextureProvider *textureProvider;
+    QSGInternalImageNode *node;
+    QSGTexture *nodeTexture;
+};
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 151, as local:qquickcanvasitem.cpp:QQuickCanvasItemPrivate::QQuickCanvasItemPrivate
+inline QQuickCanvasItemPrivate::QQuickCanvasItemPrivate()
+    : QQuickItemPrivate()
+    , context(nullptr)
+    , canvasSize(1, 1)
+    , tileSize(1, 1)
+    , hasCanvasSize(false)
+    , hasTileSize(false)
+    , hasCanvasWindow(false)
+    , available(false)
+    , renderTarget(QQuickCanvasItem::Image)
+    , renderStrategy(QQuickCanvasItem::Immediate)
+    , textureProvider(nullptr)
+    , node(nullptr)
+    , nodeTexture(nullptr)
+{
+    implicitAntialiasing = true;
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 169, as local:qquickcanvasitem.cpp:QQuickCanvasItemPrivate::~QQuickCanvasItemPrivate
+inline QQuickCanvasItemPrivate::~QQuickCanvasItemPrivate()
+{
+    pixmaps.clear();
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 968, as _ZN16QQuickCanvasItem12loadedPixmapERK4QUrl6QSizeF
+inline QQmlRefPointer<QQuickCanvasPixmap> QQuickCanvasItem::loadedPixmap(const QUrl& url, QSizeF sourceSize)
+{
+    Q_D(QQuickCanvasItem);
+    QUrl fullPathUrl = d->baseUrl.resolved(url);
+    if (!d->pixmaps.contains(fullPathUrl)) {
+        loadImage(url, sourceSize);
+    }
+    return d->pixmaps.value(fullPathUrl);
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcontext2d.cpp, line 4272, as _ZNK15QQuickContext2D12contextNamesEv
+inline QStringList QQuickContext2D::contextNames() const
+{
+    return QStringList() << QStringLiteral("2d");
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 1003, as _ZN16QQuickCanvasItem9loadImageERK4QUrl6QSizeF
+inline void QQuickCanvasItem::loadImage(const QUrl& url, QSizeF sourceSize)
+{
+    Q_D(QQuickCanvasItem);
+    QUrl fullPathUrl = d->baseUrl.resolved(url);
+    if (!d->pixmaps.contains(fullPathUrl)) {
+        QQuickPixmap* pix = new QQuickPixmap();
+        QQmlRefPointer<QQuickCanvasPixmap> canvasPix;
+        canvasPix.adopt(new QQuickCanvasPixmap(pix));
+        d->pixmaps.insert(fullPathUrl, canvasPix);
+
+        pix->load(qmlEngine(this)
+                , fullPathUrl
+                , QRect()
+                , sourceSize.toSize()
+                , QQuickPixmap::Cache | QQuickPixmap::Asynchronous);
+        if (pix->isLoading())
+            pix->connectFinished(this, SIGNAL(imageLoaded()));
+    }
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcanvasitem.cpp, line 47, as _ZN18QQuickCanvasPixmapC1EP12QQuickPixmap
+inline QQuickCanvasPixmap::QQuickCanvasPixmap(QQuickPixmap *pixmap)
+    : m_pixmap(pixmap)
+{
+
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcontext2d.cpp, line 4201, as _ZNK15QQuickContext2D13isPointInPathEdd
+inline bool QQuickContext2D::isPointInPath(qreal x, qreal y) const
+{
+    if (!state.invertibleCTM)
+        return false;
+
+    if (!m_path.elementCount())
+        return false;
+
+    if (!qt_is_finite(x) || !qt_is_finite(y))
+        return false;
+
+    QPointF point(x, y);
+    QTransform ctm = state.matrix;
+    QPointF p = ctm.inverted().map(point);
+    if (!qt_is_finite(p.x()) || !qt_is_finite(p.y()))
+        return false;
+
+    const_cast<QQuickContext2D *>(this)->m_path.setFillRule(state.fillRule);
+
+    bool contains = m_path.contains(p);
+
+    if (!contains) {
+        // check whether the point is on the border
+        QPolygonF border = m_path.toFillPolygon();
+
+        QPointF p1 = border.at(0);
+        QPointF p2;
+
+        for (int i = 1; i < border.size(); ++i) {
+            p2 = border.at(i);
+            if (areCollinear(p, p1, p2)
+                    // Once we know that the points are collinear we
+                    // only need to check one of the coordinates
+                    && (qAbs(p2.x() - p1.x()) > qAbs(p2.y() - p1.y()) ?
+                        withinRange(p.x(), p1.x(), p2.x()) :
+                        withinRange(p.y(), p1.y(), p2.y()))) {
+                return true;
+            }
+            p1 = p2;
+        }
+    }
+    return contains;
+}
+
+//  from ../qtdeclarative/src/quick/items/context2d/qquickcontext2d.cpp, line 4172, as _ZN15QQuickContext2D12createPixmapERK4QUrl6QSizeF
+inline QQmlRefPointer<QQuickCanvasPixmap> QQuickContext2D::createPixmap(const QUrl& url, QSizeF sourceSize)
+{
+    return m_canvas->loadedPixmap(url, sourceSize);
+}
 //  -----------------------------------------------------------------------
 
 //  A QQuickContext2D that Python can take functions over in. Every QQuickContext2D
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 #if QT_CONFIG(quick_canvas)
-typedef void (*CuteQQuickContext2DCall0)(const void *, const QSize *, const QSize *, const QRect *, const QRect *, bool, bool, int *);
+typedef const QList<QString> * (*CuteQQuickContext2DCall0)(const void *, int *);
 #endif  // QT_CONFIG(quick_canvas)
 #if QT_CONFIG(quick_canvas)
-typedef void (*CuteQQuickContext2DCall1)(const void *, int *);
+typedef void (*CuteQQuickContext2DCall1)(const void *, QQuickCanvasItem *, const QMap<QString, QVariant> *, int *);
 #endif  // QT_CONFIG(quick_canvas)
 #if QT_CONFIG(quick_canvas)
-typedef const QImage * (*CuteQQuickContext2DCall2)(const void *, const QRectF *, int *);
+typedef void (*CuteQQuickContext2DCall2)(const void *, const QSize *, const QSize *, const QRect *, const QRect *, bool, bool, int *);
 #endif  // QT_CONFIG(quick_canvas)
 #if QT_CONFIG(quick_canvas)
-typedef QV4::ReturnedValue (*CuteQQuickContext2DCall3)(const void *, int *);
+typedef void (*CuteQQuickContext2DCall3)(const void *, int *);
 #endif  // QT_CONFIG(quick_canvas)
 #if QT_CONFIG(quick_canvas)
-typedef void * (*CuteQQuickContext2DCall4)(const void *, int *);
+typedef const QImage * (*CuteQQuickContext2DCall4)(const void *, const QRectF *, int *);
 #endif  // QT_CONFIG(quick_canvas)
 #if QT_CONFIG(quick_canvas)
-typedef void (*CuteQQuickContext2DCall5)(const void *, QV4::ExecutionEngine *, int *);
+typedef QV4::ReturnedValue (*CuteQQuickContext2DCall5)(const void *, int *);
+#endif  // QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+typedef void * (*CuteQQuickContext2DCall6)(const void *, int *);
+#endif  // QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+typedef void (*CuteQQuickContext2DCall7)(const void *, QV4::ExecutionEngine *, int *);
 #endif  // QT_CONFIG(quick_canvas)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickContext2DCall6)(const void *, QEvent *, int *);
+typedef bool (*CuteQQuickContext2DCall8)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickContext2DCall7)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQQuickContext2DCall9)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickContext2DCall8)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQQuickContext2DCall10)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickContext2DCall9)(const void *, QChildEvent *, int *);
+typedef void (*CuteQQuickContext2DCall11)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickContext2DCall10)(const void *, QEvent *, int *);
+typedef void (*CuteQQuickContext2DCall12)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickContext2DCall11)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQuickContext2DCall13)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickContext2DCall12)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQuickContext2DCall14)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQQuickContext2D : public QQuickContext2D {
 public:
   using QQuickContext2D::QQuickContext2D;
-  void *taken[13] = {};
+  void *taken[15] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(quick_canvas)
-    if (!std::strcmp(key, "_ZN19QQuickCanvasContext7prepareERK5QSizeS2_RK5QRectS5_bb")) {
+    if (!std::strcmp(key, "_ZNK19QQuickCanvasContext12contextNamesEv")) {
       taken[0] = call;
       return true;
     }
 #endif  // QT_CONFIG(quick_canvas)
 #if QT_CONFIG(quick_canvas)
-    if (!std::strcmp(key, "_ZN19QQuickCanvasContext5flushEv")) {
+    if (!std::strcmp(key, "_ZN19QQuickCanvasContext4initEP16QQuickCanvasItemRK4QMapI7QString8QVariantE")) {
       taken[1] = call;
       return true;
     }
 #endif  // QT_CONFIG(quick_canvas)
 #if QT_CONFIG(quick_canvas)
-    if (!std::strcmp(key, "_ZN19QQuickCanvasContext7toImageERK6QRectF")) {
+    if (!std::strcmp(key, "_ZN19QQuickCanvasContext7prepareERK5QSizeS2_RK5QRectS5_bb")) {
       taken[2] = call;
       return true;
     }
 #endif  // QT_CONFIG(quick_canvas)
 #if QT_CONFIG(quick_canvas)
-    if (!std::strcmp(key, "_ZNK19QQuickCanvasContext7v4valueEv")) {
+    if (!std::strcmp(key, "_ZN19QQuickCanvasContext5flushEv")) {
       taken[3] = call;
       return true;
     }
 #endif  // QT_CONFIG(quick_canvas)
 #if QT_CONFIG(quick_canvas)
-    if (!std::strcmp(key, "_ZNK19QQuickCanvasContext8v4EngineEv")) {
+    if (!std::strcmp(key, "_ZN19QQuickCanvasContext7toImageERK6QRectF")) {
       taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(quick_canvas)
 #if QT_CONFIG(quick_canvas)
-    if (!std::strcmp(key, "_ZN19QQuickCanvasContext11setV4EngineEPN3QV415ExecutionEngineE")) {
+    if (!std::strcmp(key, "_ZNK19QQuickCanvasContext7v4valueEv")) {
       taken[5] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+    if (!std::strcmp(key, "_ZNK19QQuickCanvasContext8v4EngineEv")) {
+      taken[6] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+    if (!std::strcmp(key, "_ZN19QQuickCanvasContext11setV4EngineEPN3QV415ExecutionEngineE")) {
+      taken[7] = call;
       return true;
     }
 #endif  // QT_CONFIG(quick_canvas)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[6] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[7] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[12] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[13] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
     return false;
   }
+
+#if QT_CONFIG(quick_canvas)
+  //  QStringList QQuickContext2D::contextNames() const
+  QStringList contextNames() const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQuickContext2DCall0 cuteCall = reinterpret_cast<CuteQQuickContext2DCall0>(taken[0]);
+      const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QQuickContext2D::contextNames();
+  }
+#endif  // QT_CONFIG(quick_canvas)
+
+#if QT_CONFIG(quick_canvas)
+  //  void QQuickContext2D::init(QQuickCanvasItem *canvasItem, const
+  //      QVariantMap &args)
+  void init(QQuickCanvasItem *canvasItem, const QVariantMap &args) override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQQuickContext2DCall1 cuteCall = reinterpret_cast<CuteQQuickContext2DCall1>(taken[1]);
+      cuteCall(this, canvasItem, &args, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QQuickContext2D::init(canvasItem, args);
+  }
+#endif  // QT_CONFIG(quick_canvas)
 
 #if QT_CONFIG(quick_canvas)
   //  void QQuickContext2D::prepare(const QSize &canvasSize, const QSize
@@ -1189,11 +1443,11 @@ public:
       const QRect &dirtyRect,
       bool smooth,
       bool antialiasing) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQQuickContext2DCall0 call = reinterpret_cast<CuteQQuickContext2DCall0>(taken[0]);
-      call(this, &canvasSize, &tileSize, &canvasWindow, &dirtyRect, smooth, antialiasing, &handled);
-      if (handled) return;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQQuickContext2DCall2 cuteCall = reinterpret_cast<CuteQQuickContext2DCall2>(taken[2]);
+      cuteCall(this, &canvasSize, &tileSize, &canvasWindow, &dirtyRect, smooth, antialiasing, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickContext2D::prepare(canvasSize, tileSize, canvasWindow, dirtyRect, smooth, antialiasing);
   }
@@ -1202,11 +1456,11 @@ public:
 #if QT_CONFIG(quick_canvas)
   //  void QQuickContext2D::flush()
   void flush() override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQQuickContext2DCall1 call = reinterpret_cast<CuteQQuickContext2DCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQQuickContext2DCall3 cuteCall = reinterpret_cast<CuteQQuickContext2DCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickContext2D::flush();
   }
@@ -1215,11 +1469,11 @@ public:
 #if QT_CONFIG(quick_canvas)
   //  QImage QQuickContext2D::toImage(const QRectF &bounds)
   QImage toImage(const QRectF &bounds) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQQuickContext2DCall2 call = reinterpret_cast<CuteQQuickContext2DCall2>(taken[2]);
-      const QImage * given = call(this, &bounds, &handled);
-      if (handled && given) return *given;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQQuickContext2DCall4 cuteCall = reinterpret_cast<CuteQQuickContext2DCall4>(taken[4]);
+      const QImage * cuteGiven = cuteCall(this, &bounds, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQuickContext2D::toImage(bounds);
   }
@@ -1228,11 +1482,11 @@ public:
 #if QT_CONFIG(quick_canvas)
   //  QV4::ReturnedValue QQuickContext2D::v4value() const
   QV4::ReturnedValue v4value() const override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQQuickContext2DCall3 call = reinterpret_cast<CuteQQuickContext2DCall3>(taken[3]);
-      QV4::ReturnedValue given = call(this, &handled);
-      if (handled) return given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQQuickContext2DCall5 cuteCall = reinterpret_cast<CuteQQuickContext2DCall5>(taken[5]);
+      QV4::ReturnedValue cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickContext2D::v4value();
   }
@@ -1241,11 +1495,11 @@ public:
 #if QT_CONFIG(quick_canvas)
   //  QV4::ExecutionEngine *QQuickContext2D::v4Engine() const
   QV4::ExecutionEngine *v4Engine() const override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQQuickContext2DCall4 call = reinterpret_cast<CuteQQuickContext2DCall4>(taken[4]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QV4::ExecutionEngine *>(given);
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQQuickContext2DCall6 cuteCall = reinterpret_cast<CuteQQuickContext2DCall6>(taken[6]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QV4::ExecutionEngine *>(cuteGiven);
     }
     return QQuickContext2D::v4Engine();
   }
@@ -1254,11 +1508,11 @@ public:
 #if QT_CONFIG(quick_canvas)
   //  void QQuickContext2D::setV4Engine(QV4::ExecutionEngine *eng)
   void setV4Engine(QV4::ExecutionEngine *eng) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQQuickContext2DCall5 call = reinterpret_cast<CuteQQuickContext2DCall5>(taken[5]);
-      call(this, eng, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQQuickContext2DCall7 cuteCall = reinterpret_cast<CuteQQuickContext2DCall7>(taken[7]);
+      cuteCall(this, eng, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickContext2D::setV4Engine(eng);
   }
@@ -1267,11 +1521,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQQuickContext2DCall6 call = reinterpret_cast<CuteQQuickContext2DCall6>(taken[6]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQQuickContext2DCall8 cuteCall = reinterpret_cast<CuteQQuickContext2DCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -1280,11 +1534,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQQuickContext2DCall7 call = reinterpret_cast<CuteQQuickContext2DCall7>(taken[7]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQQuickContext2DCall9 cuteCall = reinterpret_cast<CuteQQuickContext2DCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -1293,11 +1547,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQQuickContext2DCall8 call = reinterpret_cast<CuteQQuickContext2DCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQQuickContext2DCall10 cuteCall = reinterpret_cast<CuteQQuickContext2DCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -1306,11 +1560,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQQuickContext2DCall9 call = reinterpret_cast<CuteQQuickContext2DCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQQuickContext2DCall11 cuteCall = reinterpret_cast<CuteQQuickContext2DCall11>(taken[11]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -1319,11 +1573,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQQuickContext2DCall10 call = reinterpret_cast<CuteQQuickContext2DCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQQuickContext2DCall12 cuteCall = reinterpret_cast<CuteQQuickContext2DCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1332,11 +1586,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQQuickContext2DCall11 call = reinterpret_cast<CuteQQuickContext2DCall11>(taken[11]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQQuickContext2DCall13 cuteCall = reinterpret_cast<CuteQQuickContext2DCall13>(taken[13]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1345,15 +1599,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQQuickContext2DCall12 call = reinterpret_cast<CuteQQuickContext2DCall12>(taken[12]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQQuickContext2DCall14 cuteCall = reinterpret_cast<CuteQQuickContext2DCall14>(taken[14]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QQuickContext2D::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QQuickContext2D::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QQuickContext2D::metaObject() const
@@ -1815,6 +2112,13 @@ bool ritual_take_QQuickContext2D(
   return static_cast<CuteQQuickContext2D *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QQuickContext2D, for the extra method lists
+//      of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQuickContext2D() {
+  return &QQuickContext2D::staticMetaObject;
+}
+
 //  QImage QQuickContext2D::toImage(const QRectF &bounds)
 extern "C" Q_DECL_EXPORT
 QImage *ritual_own_ZN15QQuickContext2D7toImageERK6QRectF(
@@ -2121,6 +2425,23 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQuickContext2D__PaintCommand(
     QList<QQuickContext2D::PaintCommand> *self) {
   delete self;
+}
+
+#endif  // QT_CONFIG(quick_canvas)
+#endif  // QT_CONFIG(quick_canvas)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+
+//  QStringList QQuickContext2D::contextNames() const
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_own_ZNK15QQuickContext2D12contextNamesEv(
+    const QQuickContext2D *self) {
+  return new QList<QString>(self->QQuickContext2D::contextNames());
 }
 
 #endif  // QT_CONFIG(quick_canvas)

@@ -26,6 +26,7 @@
     ],
     "ritual_take_QQmlDebugTranslationService": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQmlDebugTranslationService": ["address"]
   }
 }

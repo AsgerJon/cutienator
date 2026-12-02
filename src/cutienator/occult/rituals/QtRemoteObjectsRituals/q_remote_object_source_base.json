@@ -26,6 +26,7 @@
     "ritual_take_QRemoteObjectSourceBase": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QRemoteObjectSourceBase": ["address"],
     "ritual_get_23QRemoteObjectSourceBase8m_object": ["address", "address"],
     "ritual_set_23QRemoteObjectSourceBase8m_object": [
       "nothing", "address", "address"

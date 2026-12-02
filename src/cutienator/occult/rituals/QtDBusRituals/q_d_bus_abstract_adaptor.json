@@ -27,6 +27,7 @@
     "ritual_ZNK20QDBusAbstractAdaptor6d_funcEv": ["address", "address"],
     "ritual_take_QDBusAbstractAdaptor": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QDBusAbstractAdaptor": ["address"]
   }
 }

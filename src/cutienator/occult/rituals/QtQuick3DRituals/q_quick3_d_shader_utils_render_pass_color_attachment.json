@@ -35,6 +35,7 @@
     "ritual_take_QQuick3DShaderUtilsRenderPassColorAttachment": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DShaderUtilsRenderPassColorAttachment": ["address"],
     "ritual_own_ZN44QQuick3DShaderUtilsRenderPassColorAttachment12cloneCommandEv": [
       "address", "address"
     ],

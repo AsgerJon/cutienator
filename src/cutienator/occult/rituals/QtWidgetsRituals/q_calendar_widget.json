@@ -145,6 +145,7 @@
     "ritual_ZN15QCalendarWidget6d_funcEv": ["address", "address"],
     "ritual_ZNK15QCalendarWidget6d_funcEv": ["address", "address"],
     "ritual_take_QCalendarWidget": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QCalendarWidget": ["address"],
     "ritual_own_ZNK15QCalendarWidget8sizeHintEv": ["address", "address"],
     "ritual_own_ZNK15QCalendarWidget15minimumSizeHintEv": [
       "address", "address"

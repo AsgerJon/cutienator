@@ -84,6 +84,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QBoxLayout": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QBoxLayout": ["address"],
     "ritual_own_ZN10QBoxLayout7addItemEP11QLayoutItem": [
       "nothing", "address", "address"
     ],

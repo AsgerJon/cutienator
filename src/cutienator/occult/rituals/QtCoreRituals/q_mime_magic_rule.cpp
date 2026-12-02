@@ -177,6 +177,12 @@ inline bool QMimeMagicRule::matchString(const QByteArray &data) const
     const int rangeLength = m_endPos - m_startPos + 1;
     return QMimeMagicRule::matchSubstring(data.constData(), data.size(), m_startPos, rangeLength, m_pattern.size(), m_pattern.constData(), m_mask.constData());
 }
+
+//  from src/corelib/mimetypes/qmimemagicrule.cpp, line 44, as _ZN14QMimeMagicRule8typeNameENS_4TypeE
+inline QByteArray QMimeMagicRule::typeName(QMimeMagicRule::Type theType)
+{
+    return magicRuleTypes.at(theType);
+}
 //  -----------------------------------------------------------------------
 
 //  void QMimeMagicRule::swap(QMimeMagicRule &other)

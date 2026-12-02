@@ -89,6 +89,7 @@
     "ritual_take_DeclarativeHorizontalBarSeries": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_DeclarativeHorizontalBarSeries": ["address"],
     "ritual_own_ZN30DeclarativeHorizontalBarSeries10classBeginEv": [
       "nothing", "address"
     ],

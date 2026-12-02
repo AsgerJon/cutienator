@@ -112,6 +112,7 @@
     "ritual_take_QSocks5SocketEngine": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSocks5SocketEngine": ["address"],
     "ritual_own_ZNK19QSocks5SocketEngine16socketDescriptorEv": [
       "long long", "address"
     ],

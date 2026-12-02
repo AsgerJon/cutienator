@@ -497,6 +497,290 @@ inline void QPainterPrivate::initFrom(const QPaintDevice *device)
     Q_Q(QPainter);
     device->initPainter(q);
 }
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 40, as local:qemulationpaintengine.cpp:combineXForm
+static inline void combineXForm(QBrush *brush, const QRectF &r)
+{
+    QTransform t(r.width(), 0, 0, r.height(), r.x(), r.y());
+    if (brush->gradient() && brush->gradient()->coordinateMode() != QGradient::ObjectMode)
+        brush->setTransform(t * brush->transform()); // compat mode
+    else
+        brush->setTransform(brush->transform() * t);
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 12, as _ZN21QEmulationPaintEngineC1EP14QPaintEngineEx
+inline QEmulationPaintEngine::QEmulationPaintEngine(QPaintEngineEx *engine)
+    : real_engine(engine)
+{
+    QPaintEngine::state = real_engine->state();
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 24, as _ZN21QEmulationPaintEngine5beginEP12QPaintDevice
+inline bool QEmulationPaintEngine::begin(QPaintDevice *)
+{
+    return true;
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 29, as _ZN21QEmulationPaintEngine3endEv
+inline bool QEmulationPaintEngine::end()
+{
+    return true;
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 19, as _ZNK21QEmulationPaintEngine4typeEv
+inline QPaintEngine::Type QEmulationPaintEngine::type() const
+{
+    return real_engine->type();
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 35, as _ZNK21QEmulationPaintEngine11createStateEP13QPainterState
+inline QPainterState *QEmulationPaintEngine::createState(QPainterState *orig) const
+{
+    return real_engine->createState(orig);
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 49, as _ZN21QEmulationPaintEngine4fillERK11QVectorPathRK6QBrush
+inline void QEmulationPaintEngine::fill(const QVectorPath &path, const QBrush &brush)
+{
+    QPainterState *s = state();
+
+    if (s->bgMode == Qt::OpaqueMode) {
+        Qt::BrushStyle style = brush.style();
+        if ((style >= Qt::Dense1Pattern && style <= Qt::DiagCrossPattern) || (style == Qt::TexturePattern ))
+            real_engine->fill(path, s->bgBrush);
+    }
+
+    Qt::BrushStyle style = qbrush_style(brush);
+    if (style >= Qt::LinearGradientPattern && style <= Qt::ConicalGradientPattern) {
+        QGradient::CoordinateMode coMode = brush.gradient()->coordinateMode();
+        if (coMode > QGradient::LogicalMode) {
+            QBrush copy = brush;
+            const QPaintDevice *d = real_engine->painter()->device();
+            QRectF r = (coMode == QGradient::StretchToDeviceMode) ? QRectF(0, 0, d->width(), d->height()) : path.controlPointRect();
+            combineXForm(&copy, r);
+            real_engine->fill(path, copy);
+            return;
+        }
+    } else if (style == Qt::TexturePattern) {
+        qreal dpr = qHasPixmapTexture(brush) ? brush.texture().devicePixelRatio() : brush.textureImage().devicePixelRatio();
+        if (!qFuzzyCompare(dpr, qreal(1.0))) {
+            QBrush copy = brush;
+            combineXForm(&copy, QRectF(0, 0, 1.0/dpr, 1.0/dpr));
+            real_engine->fill(path, copy);
+            return;
+        }
+    }
+
+    real_engine->fill(path, brush);
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 83, as _ZN21QEmulationPaintEngine6strokeERK11QVectorPathRK4QPen
+inline void QEmulationPaintEngine::stroke(const QVectorPath &path, const QPen &pen)
+{
+    QPainterState *s = state();
+
+    if (s->bgMode == Qt::OpaqueMode && pen.style() > Qt::SolidLine) {
+        QPen bgPen = pen;
+        bgPen.setBrush(s->bgBrush);
+        bgPen.setStyle(Qt::SolidLine);
+        real_engine->stroke(path, bgPen);
+    }
+
+    QBrush brush = pen.brush();
+    QPen copy = pen;
+    Qt::BrushStyle style = qbrush_style(brush);
+    if (style >= Qt::LinearGradientPattern && style <= Qt::ConicalGradientPattern ) {
+        QGradient::CoordinateMode coMode = brush.gradient()->coordinateMode();
+        if (coMode > QGradient::LogicalMode) {
+            const QPaintDevice *d = real_engine->painter()->device();
+            QRectF r = (coMode == QGradient::StretchToDeviceMode) ? QRectF(0, 0, d->width(), d->height()) : path.controlPointRect();
+            combineXForm(&brush, r);
+            copy.setBrush(brush);
+            real_engine->stroke(path, copy);
+            return;
+        }
+    }
+
+    real_engine->stroke(path, pen);
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 112, as _ZN21QEmulationPaintEngine4clipERK11QVectorPathN2Qt13ClipOperationE
+inline void QEmulationPaintEngine::clip(const QVectorPath &path, Qt::ClipOperation op)
+{
+    real_engine->clip(path, op);
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 117, as _ZN21QEmulationPaintEngine10drawPixmapERK6QRectFRK7QPixmapS2_
+inline void QEmulationPaintEngine::drawPixmap(const QRectF &r, const QPixmap &pm, const QRectF &sr)
+{
+    if (state()->bgMode == Qt::OpaqueMode && pm.isQBitmap())
+        fillBGRect(r);
+    real_engine->drawPixmap(r, pm, sr);
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 124, as _ZN21QEmulationPaintEngine12drawTextItemERK7QPointFRK9QTextItem
+inline void QEmulationPaintEngine::drawTextItem(const QPointF &p, const QTextItem &textItem)
+{
+    if (state()->bgMode == Qt::OpaqueMode) {
+        const QTextItemInt &ti = static_cast<const QTextItemInt &>(textItem);
+        QRectF rect(p.x(), p.y() - ti.ascent.toReal(), ti.width.toReal(), (ti.ascent + ti.descent).toReal());
+        fillBGRect(rect);
+    }
+
+    QPainterState *s = state();
+    Qt::BrushStyle style = qbrush_style(s->pen.brush());
+    if (style >= Qt::LinearGradientPattern && style <= Qt::ConicalGradientPattern)
+    {
+        QPen savedPen = s->pen;
+        QGradient g = *s->pen.brush().gradient();
+
+        if (g.coordinateMode() > QGradient::LogicalMode) {
+            QBrush copy = s->pen.brush();
+            const QPaintDevice *d = real_engine->painter()->device();
+            const QTextItemInt &ti = static_cast<const QTextItemInt &>(textItem);
+            QRectF r = (g.coordinateMode() == QGradient::StretchToDeviceMode) ?
+                        QRectF(0, 0, d->width(), d->height()) :
+                        QRectF(p.x(), p.y() - ti.ascent.toReal(), ti.width.toReal(), (ti.ascent + ti.descent + 1).toReal());
+            combineXForm(&copy, r);
+            g.setCoordinateMode(QGradient::LogicalMode);
+            QBrush brush(g);
+            brush.setTransform(copy.transform());
+            s->pen.setBrush(brush);
+            penChanged();
+            real_engine->drawTextItem(p, textItem);
+            s->pen = savedPen;
+            penChanged();
+            return;
+        }
+    }
+
+    real_engine->drawTextItem(p, textItem);
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 162, as _ZN21QEmulationPaintEngine18drawStaticTextItemEP15QStaticTextItem
+inline void QEmulationPaintEngine::drawStaticTextItem(QStaticTextItem *item)
+{
+    real_engine->drawStaticTextItem(item);
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 167, as _ZN21QEmulationPaintEngine15drawTiledPixmapERK6QRectFRK7QPixmapRK7QPointF
+inline void QEmulationPaintEngine::drawTiledPixmap(const QRectF &r, const QPixmap &pixmap, const QPointF &s)
+{
+    if (state()->bgMode == Qt::OpaqueMode && pixmap.isQBitmap())
+        fillBGRect(r);
+    real_engine->drawTiledPixmap(r, pixmap, s);
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 174, as _ZN21QEmulationPaintEngine9drawImageERK6QRectFRK6QImageS2_6QFlagsIN2Qt19ImageConversionFlagEE
+inline void QEmulationPaintEngine::drawImage(const QRectF &r, const QImage &pm, const QRectF &sr, Qt::ImageConversionFlags flags)
+{
+    real_engine->drawImage(r, pm, sr, flags);
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 179, as _ZN21QEmulationPaintEngine18clipEnabledChangedEv
+inline void QEmulationPaintEngine::clipEnabledChanged()
+{
+    real_engine->clipEnabledChanged();
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 184, as _ZN21QEmulationPaintEngine10penChangedEv
+inline void QEmulationPaintEngine::penChanged()
+{
+    real_engine->penChanged();
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 189, as _ZN21QEmulationPaintEngine12brushChangedEv
+inline void QEmulationPaintEngine::brushChanged()
+{
+    real_engine->brushChanged();
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 194, as _ZN21QEmulationPaintEngine18brushOriginChangedEv
+inline void QEmulationPaintEngine::brushOriginChanged()
+{
+    real_engine->brushOriginChanged();
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 199, as _ZN21QEmulationPaintEngine14opacityChangedEv
+inline void QEmulationPaintEngine::opacityChanged()
+{
+    real_engine->opacityChanged();
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 204, as _ZN21QEmulationPaintEngine22compositionModeChangedEv
+inline void QEmulationPaintEngine::compositionModeChanged()
+{
+    real_engine->compositionModeChanged();
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 209, as _ZN21QEmulationPaintEngine18renderHintsChangedEv
+inline void QEmulationPaintEngine::renderHintsChanged()
+{
+    real_engine->renderHintsChanged();
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 214, as _ZN21QEmulationPaintEngine16transformChangedEv
+inline void QEmulationPaintEngine::transformChanged()
+{
+    real_engine->transformChanged();
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 219, as _ZN21QEmulationPaintEngine8setStateEP13QPainterState
+inline void QEmulationPaintEngine::setState(QPainterState *s)
+{
+    QPaintEngine::state = s;
+    real_engine->setState(s);
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 225, as _ZN21QEmulationPaintEngine19beginNativePaintingEv
+inline void QEmulationPaintEngine::beginNativePainting()
+{
+    real_engine->beginNativePainting();
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 230, as _ZN21QEmulationPaintEngine17endNativePaintingEv
+inline void QEmulationPaintEngine::endNativePainting()
+{
+    real_engine->endNativePainting();
+}
+
+//  from src/gui/painting/qemulationpaintengine.cpp, line 235, as _ZN21QEmulationPaintEngine10fillBGRectERK6QRectF
+inline void QEmulationPaintEngine::fillBGRect(const QRectF &r)
+{
+    qreal pts[] = { r.x(), r.y(), r.x() + r.width(), r.y(),
+                    r.x() + r.width(), r.y() + r.height(), r.x(), r.y() + r.height() };
+    QVectorPath vp(pts, 4, nullptr, QVectorPath::RectangleHint);
+    real_engine->fill(vp, state()->bgBrush);
+}
+
+//  from src/gui/painting/qpainter.cpp, line 174, as _ZN15QPainterPrivate14checkEmulationEv
+inline void QPainterPrivate::checkEmulation()
+{
+    Q_ASSERT(extended);
+    bool doEmulation = false;
+    if (state->bgMode == Qt::OpaqueMode)
+        doEmulation = true;
+
+    if (needsEmulation(state->brush))
+        doEmulation = true;
+
+    if (needsEmulation(qpen_brush(state->pen)))
+        doEmulation = true;
+
+    if (doEmulation && extended->flags() & QPaintEngineEx::DoNotEmulate)
+        return;
+
+    if (doEmulation) {
+        if (extended != emulationEngine.get()) {
+            if (!emulationEngine)
+                emulationEngine = std::make_unique<QEmulationPaintEngine>(extended);
+            extended = emulationEngine.get();
+            extended->setState(state.get());
+        }
+    } else if (emulationEngine.get() == extended) {
+        extended = emulationEngine->real_engine;
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  QPainter *QPainterPrivate::q_func()

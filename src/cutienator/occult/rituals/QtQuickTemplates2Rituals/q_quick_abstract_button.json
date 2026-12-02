@@ -201,6 +201,7 @@
     "ritual_take_QQuickAbstractButton": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickAbstractButton": ["address"],
     "ritual_own_ZN20QQuickAbstractButton17componentCompleteEv": [
       "nothing", "address"
     ],

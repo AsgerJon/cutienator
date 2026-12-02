@@ -58,6 +58,7 @@
     "ritual_take_QGnomePortalInterface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGnomePortalInterface": ["address"],
     "ritual_get_21QGnomePortalInterface9m_version": [
       "unsigned int", "address"
     ],

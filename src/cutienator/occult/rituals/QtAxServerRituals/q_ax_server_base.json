@@ -260,6 +260,7 @@
     "ritual_ZN13QAxServerBase15internalConnectEv": ["nothing", "address"],
     "ritual_ZN13QAxServerBase16internalActivateEv": ["long", "address"],
     "ritual_take_QAxServerBase": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAxServerBase": ["address"],
     "ritual_own_ZN13QAxServerBase14QueryInterfaceERK5_GUIDPPv": [
       "long", "address", "address", "address"
     ],

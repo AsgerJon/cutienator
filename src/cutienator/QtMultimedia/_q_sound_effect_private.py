@@ -65,8 +65,8 @@ class QSoundEffectPrivate(QObjectPrivate):
   ------------------
 
   1 of the 18 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -494,14 +494,14 @@ class QSoundEffectPrivate(QObjectPrivate):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QSoundEffectPrivate::QSoundEffectPrivate()': the class is abstract,
-    so C++ cannot make one, and the C++ class of ours does not fill in every
+    so C++ cannot make one, and the Cute++ class does not fill in every
     function it leaves open.
     """
     raise NotImplementedError(
         "'QSoundEffectPrivate.__init__' has no cute function yet. Qt's "
         "'QSoundEffectPrivate::QSoundEffectPrivate()': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open.")
+        "abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

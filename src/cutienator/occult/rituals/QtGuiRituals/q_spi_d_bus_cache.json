@@ -19,6 +19,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN13QSpiDBusCache8GetItemsEv": ["address", "address"],
-    "ritual_take_QSpiDBusCache": ["bool", "address", "chars", "address"]
+    "ritual_take_QSpiDBusCache": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSpiDBusCache": ["address"]
   }
 }

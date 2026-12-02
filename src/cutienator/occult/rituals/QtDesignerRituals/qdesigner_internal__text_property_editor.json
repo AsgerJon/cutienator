@@ -98,6 +98,7 @@
     "ritual_take_qdesigner_internal_TextPropertyEditor": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_TextPropertyEditor": ["address"],
     "ritual_own_ZNK18qdesigner_internal18TextPropertyEditor8sizeHintEv": [
       "address", "address"
     ],

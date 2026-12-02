@@ -59,6 +59,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QToolBarLayout": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QToolBarLayout": ["address"],
     "ritual_own_ZN14QToolBarLayout7addItemEP11QLayoutItem": [
       "nothing", "address", "address"
     ],

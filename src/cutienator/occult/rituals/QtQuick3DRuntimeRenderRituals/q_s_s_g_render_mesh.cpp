@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuick3DRunti
 //  meRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendermesh_p.h, Qt
 //  6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -79,4 +81,44 @@ void ritual_set_14QSSGRenderMesh16lightmapSizeHint(
     QSSGRenderMesh *self,
     const QSize *value) {
   self->lightmapSizeHint = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QSSGRenderMesh *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QSSGRenderMesh *> *ritual_qset_make_QSSGRenderMesh_ptr() {
+  return new QSet<QSSGRenderMesh *>();
+}
+
+//  void QSet<QSSGRenderMesh *>::insert(const QSSGRenderMesh * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QSSGRenderMesh_ptr(
+    QSet<QSSGRenderMesh *> *self,
+    QSSGRenderMesh *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QSSGRenderMesh *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QSSGRenderMesh_ptr(
+    const QSet<QSSGRenderMesh *> *self) {
+  return self->size();
+}
+
+//  const QSSGRenderMesh * &QSet<QSSGRenderMesh
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QSSGRenderMesh *ritual_qset_at_QSSGRenderMesh_ptr(
+    const QSet<QSSGRenderMesh *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QSSGRenderMesh *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QSSGRenderMesh_ptr(QSet<QSSGRenderMesh *> *self) {
+  delete self;
 }

@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWidgets/6.12.0/QtWidgets/private/qgraphicsanchorlayout_p.h, Qt 6.12.0.
 //  Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtWidgets/qtwidgetsglobal.h>
 #include <QtWidgets/6.12.0/QtWidgets/private/qtwidgetsglobal_p.h>
 #if QT_CONFIG(graphicsview)
@@ -432,6 +434,55 @@ QtGraphicsAnchorLayout::AnchorData *ritual_list_at_QtGraphicsAnchorLayout__Ancho
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QtGraphicsAnchorLayout__AnchorData_ptr(
     QList<QtGraphicsAnchorLayout::AnchorData *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  QSet<QtGraphicsAnchorLayout::AnchorData *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QtGraphicsAnchorLayout::AnchorData *> *ritual_qset_make_QtGraphicsAnchorLayout__AnchorData_ptr() {
+  return new QSet<QtGraphicsAnchorLayout::AnchorData *>();
+}
+
+//  void QSet<QtGraphicsAnchorLayout::AnchorData *>::insert(const
+//      QtGraphicsAnchorLayout::AnchorData * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QtGraphicsAnchorLayout__AnchorData_ptr(
+    QSet<QtGraphicsAnchorLayout::AnchorData *> *self,
+    QtGraphicsAnchorLayout::AnchorData *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QtGraphicsAnchorLayout::AnchorData *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QtGraphicsAnchorLayout__AnchorData_ptr(
+    const QSet<QtGraphicsAnchorLayout::AnchorData *> *self) {
+  return self->size();
+}
+
+//  const QtGraphicsAnchorLayout::AnchorData *
+//      &QSet<QtGraphicsAnchorLayout::AnchorData
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QtGraphicsAnchorLayout::AnchorData *ritual_qset_at_QtGraphicsAnchorLayout__AnchorData_ptr(
+    const QSet<QtGraphicsAnchorLayout::AnchorData *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QtGraphicsAnchorLayout::AnchorData *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QtGraphicsAnchorLayout__AnchorData_ptr(
+    QSet<QtGraphicsAnchorLayout::AnchorData *> *self) {
   delete self;
 }
 

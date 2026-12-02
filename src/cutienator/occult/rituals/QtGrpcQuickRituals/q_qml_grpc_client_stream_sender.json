@@ -30,6 +30,7 @@
     ],
     "ritual_take_QQmlGrpcClientStreamSender": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQmlGrpcClientStreamSender": ["address"]
   }
 }

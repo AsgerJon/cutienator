@@ -30,6 +30,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QDBusServer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDBusServer": ["address"],
     "ritual_get_11QDBusServer1d": ["address", "address"],
     "ritual_set_11QDBusServer1d": ["nothing", "address", "address"]
   }

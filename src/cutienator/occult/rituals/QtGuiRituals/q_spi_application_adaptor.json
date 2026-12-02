@@ -36,6 +36,7 @@
     "ritual_take_QSpiApplicationAdaptor": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSpiApplicationAdaptor": ["address"],
     "ritual_get_22QSpiApplicationAdaptor14dbusConnection": [
       "address", "address"
     ],

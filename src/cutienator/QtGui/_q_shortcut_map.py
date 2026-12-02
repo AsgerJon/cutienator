@@ -47,11 +47,11 @@ class QShortcutMap(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QShortcutMap that has a ritual and that Python can
-  call so far, 14 names in all: 'd_func', 'addShortcut', 'removeShortcut',
+  call so far, 16 names in all: 'd_func', 'addShortcut', 'removeShortcut',
   'setShortcutEnabled', 'setShortcutAutoRepeat', 'state', 'tryShortcut',
   'hasShortcutForKeySequence', 'keySequences', 'resetState', 'nextState',
-  'dispatchEvent', 'find', 'translateModifiers'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'dispatchEvent', 'find', 'createNewSequences', 'clearSequence',
+  'translateModifiers'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,11 +62,6 @@ class QShortcutMap(CuteMixin, metaclass=MetaCute):
     removes a C++ QShortcutMap.
   - Qt's 'QList<const QShortcutEntry *> QShortcutMap::matches() const': gives
     a type Python has no way to take yet.
-  - Qt's 'void QShortcutMap::createNewSequences(QKeyEvent *e,
-    QList<QKeySequence> &ksl, int ignoredModifiers)': names
-    'QList<QKeySequence>', which has no cute class yet.
-  - Qt's 'void QShortcutMap::clearSequence(QList<QKeySequence> &ksl)': names
-    'QList<QKeySequence>', which has no cute class yet.
 
   What to expect
   --------------
@@ -79,9 +74,9 @@ class QShortcutMap(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QShortcutMap.
-  - Each name of Qt's QShortcutMap that has no cute function yet,
-    'clearSequence', 'createNewSequences', 'matches', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QShortcutMap that has no cute function yet, 'matches',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -540,6 +535,77 @@ class QShortcutMap(CuteMixin, metaclass=MetaCute):
         self._addressOf(e), ignoredModifiers,
     ))
 
+  @overload(QKeyEvent, QList[QKeySequence], int)
+  @overload(NoneType, QList[QKeySequence], int)
+  def createNewSequences(
+      self,
+      e: Optional[QKeyEvent],
+      ksl: QList[QKeySequence],
+      ignoredModifiers: int,
+  ) -> QList[QKeySequence]:
+    """
+    Calls Qt's 'void QShortcutMap::createNewSequences(QKeyEvent *e,
+    QList<QKeySequence> &ksl, int ignoredModifiers)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshortcutmap.html#createNewSequences
+
+    Parameters
+    ----------
+
+    e : Optional[QKeyEvent]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    ksl : QList[QKeySequence]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    ignoredModifiers : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QList[QKeySequence]
+      What Qt left in 'ksl', in that order.
+    """
+    #  void QShortcutMap::createNewSequences(QKeyEvent *e,
+    #      QList<QKeySequence> &ksl, int ignoredModifiers)
+    self.uglySide.call(
+        'ritual_ZN12QShortcutMap18createNewSequencesEP9QKeyEventR5QListI12Q'
+        'KeySequenceEi',
+        self._addressOf(e), self._valueOf(ksl), ignoredModifiers,
+    )
+    return ksl
+
+  @overload(QList[QKeySequence])
+  def clearSequence(self, ksl: QList[QKeySequence]) -> QList[QKeySequence]:
+    """
+    Calls Qt's 'void QShortcutMap::clearSequence(QList<QKeySequence> &ksl)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qshortcutmap.html#clearSequence
+
+    Parameters
+    ----------
+
+    ksl : QList[QKeySequence]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    QList[QKeySequence]
+      What Qt left in 'ksl', in that order.
+    """
+    #  void QShortcutMap::clearSequence(QList<QKeySequence> &ksl)
+    self.uglySide.call(
+        'ritual_ZN12QShortcutMap13clearSequenceER5QListI12QKeySequenceE',
+        self._valueOf(ksl),
+    )
+    return ksl
+
   @overload(Qt.KeyboardModifiers)
   def translateModifiers(self, modifiers: Qt.KeyboardModifiers) -> int:
     """
@@ -561,30 +627,6 @@ class QShortcutMap(CuteMixin, metaclass=MetaCute):
         'ModifierEE',
         modifiers.value,
     )
-
-  @staticmethod
-  def clearSequence(*__, **_) -> Never:
-    """
-    Qt's 'void QShortcutMap::clearSequence(QList<QKeySequence> &ksl)': names
-    'QList<QKeySequence>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QShortcutMap.clearSequence' has no cute function yet. Qt's 'void "
-        "QShortcutMap::clearSequence(QList<QKeySequence> &ksl)': names "
-        "'QList<QKeySequence>', which has no cute class yet.")
-
-  @staticmethod
-  def createNewSequences(*__, **_) -> Never:
-    """
-    Qt's 'void QShortcutMap::createNewSequences(QKeyEvent *e,
-    QList<QKeySequence> &ksl, int ignoredModifiers)': names
-    'QList<QKeySequence>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QShortcutMap.createNewSequences' has no cute function yet. Qt's "
-        "'void QShortcutMap::createNewSequences(QKeyEvent *e, "
-        "QList<QKeySequence> &ksl, int ignoredModifiers)': names "
-        "'QList<QKeySequence>', which has no cute class yet.")
 
   @staticmethod
   def matches(*__, **_) -> Never:

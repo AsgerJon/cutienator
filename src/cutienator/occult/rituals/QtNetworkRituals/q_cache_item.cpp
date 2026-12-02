@@ -95,6 +95,69 @@ inline bool QCacheItem::canCompress() const
 
     return true;
 }
+
+//  from src/network/access/qnetworkdiskcache.cpp, line 24, as local:qnetworkdiskcache.cpp:CACHE_POSTFIX
+#define CACHE_POSTFIX ".d"_L1
+
+//  from src/network/access/qnetworkdiskcache.cpp, line 588, as _ZN24QNetworkDiskCachePrivate14uniqueFileNameERK4QUrl
+inline QString QNetworkDiskCachePrivate::uniqueFileName(const QUrl &url)
+{
+    QUrl cleanUrl = url;
+    cleanUrl.setPassword(QString());
+    cleanUrl.setFragment(QString());
+
+    const QByteArray hash = QCryptographicHash::hash(cleanUrl.toEncoded(), QCryptographicHash::Sha1);
+    // convert sha1 to base36 form and return first 8 bytes for use as string
+    const QByteArray id = QByteArray::number(*(qlonglong*)hash.data(), 36).left(8);
+    // generates <one-char subdir>/<8-char filename.d>
+    uint code = (uint)id.at(id.size()-1) % 16;
+    QString pathFragment = QString::number(code, 16) + u'/' + QLatin1StringView(id) + CACHE_POSTFIX;
+
+    return pathFragment;
+}
+
+//  from src/network/access/qnetworkdiskcache.cpp, line 678, as _ZN10QCacheItem4readEP11QFileDeviceb
+inline bool QCacheItem::read(QFileDevice *device, bool readData)
+{
+    reset();
+
+    QDataStream in(device);
+
+    qint32 marker;
+    qint32 v;
+    in >> marker;
+    in >> v;
+    if (marker != CacheMagic)
+        return true;
+
+    // If the cache magic is correct, but the version is not we should remove it
+    if (v != CurrentCacheVersion)
+        return false;
+
+    qint32 streamVersion;
+    in >> streamVersion;
+    // Default stream version is also the highest we can handle
+    if (streamVersion > in.version())
+        return false;
+    in.setVersion(streamVersion);
+
+    bool compressed;
+    QByteArray dataBA;
+    in >> metaData;
+    in >> compressed;
+    if (readData && compressed) {
+        in >> dataBA;
+        data.setData(qUncompress(dataBA));
+        data.open(QBuffer::ReadOnly);
+    }
+
+    // quick and dirty check if metadata's URL field and the file's name are in synch
+    QString expectedFilename = QNetworkDiskCachePrivate::uniqueFileName(metaData.url());
+    if (!device->fileName().endsWith(expectedFilename))
+        return false;
+
+    return metaData.isValid() && !metaData.headers().isEmpty();
+}
 //  -----------------------------------------------------------------------
 
 //  QCacheItem::QCacheItem()

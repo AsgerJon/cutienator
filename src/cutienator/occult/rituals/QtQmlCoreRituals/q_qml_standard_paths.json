@@ -41,6 +41,7 @@
     "ritual_ZNK17QQmlStandardPaths16writableLocationEN14QStandardPaths16StandardLocationE": [
       "address", "address", "int"
     ],
-    "ritual_take_QQmlStandardPaths": ["bool", "address", "chars", "address"]
+    "ritual_take_QQmlStandardPaths": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlStandardPaths": ["address"]
   }
 }

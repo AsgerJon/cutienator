@@ -44,6 +44,7 @@
     "ritual_take_QNonContiguousByteDeviceIoDeviceImpl": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QNonContiguousByteDeviceIoDeviceImpl": ["address"],
     "ritual_own_ZN36QNonContiguousByteDeviceIoDeviceImpl18advanceReadPointerEx": [
       "bool", "address", "long long"
     ],

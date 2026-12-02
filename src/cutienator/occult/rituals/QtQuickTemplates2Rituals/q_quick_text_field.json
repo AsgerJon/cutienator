@@ -168,6 +168,7 @@
     "ritual_ZN15QQuickTextField6d_funcEv": ["address", "address"],
     "ritual_ZNK15QQuickTextField6d_funcEv": ["address", "address"],
     "ritual_take_QQuickTextField": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickTextField": ["address"],
     "ritual_own_ZN15QQuickTextField10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN15QQuickTextField17componentCompleteEv": [
       "nothing", "address"

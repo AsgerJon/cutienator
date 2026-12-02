@@ -78,6 +78,7 @@
     "ritual_take_QQuickParentChange": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickParentChange": ["address"],
     "ritual_own_ZN18QQuickParentChange13saveOriginalsEv": [
       "nothing", "address"
     ],
@@ -91,6 +92,7 @@
     "ritual_own_ZN18QQuickParentChange6rewindEv": ["nothing", "address"],
     "ritual_own_ZN18QQuickParentChange17saveCurrentValuesEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_own_ZN18QQuickParentChange7actionsEv": ["address", "address"]
   }
 }

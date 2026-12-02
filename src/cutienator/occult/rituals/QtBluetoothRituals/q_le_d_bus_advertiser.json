@@ -16,6 +16,7 @@
     "ritual_ZN17QLeDBusAdvertiser7ReleaseEv": ["nothing", "address"],
     "ritual_ZN17QLeDBusAdvertiser13errorOccurredEv": ["nothing", "address"],
     "ritual_take_QLeDBusAdvertiser": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QLeDBusAdvertiser": ["address"],
     "ritual_get_17QLeDBusAdvertiser11m_advParams": ["address", "address"],
     "ritual_get_17QLeDBusAdvertiser9m_advData": ["address", "address"],
     "ritual_set_17QLeDBusAdvertiser9m_advData": [

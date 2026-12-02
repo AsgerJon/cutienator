@@ -561,6 +561,13 @@ bool ritual_take_QRemoteObjectSourceBase(
   return static_cast<CuteQRemoteObjectSourceBase *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QRemoteObjectSourceBase, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QRemoteObjectSourceBase() {
+  return &QRemoteObjectSourceBase::staticMetaObject;
+}
+
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.

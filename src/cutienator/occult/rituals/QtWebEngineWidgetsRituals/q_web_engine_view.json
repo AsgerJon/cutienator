@@ -152,6 +152,7 @@
     "ritual_ZN14QWebEngineView6d_funcEv": ["address", "address"],
     "ritual_ZNK14QWebEngineView6d_funcEv": ["address", "address"],
     "ritual_take_QWebEngineView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWebEngineView": ["address"],
     "ritual_own_ZNK14QWebEngineView8sizeHintEv": ["address", "address"],
     "ritual_own_ZN14QWebEngineView12createWindowEN14QWebEnginePage13WebWindowTypeE": [
       "address", "address", "int"

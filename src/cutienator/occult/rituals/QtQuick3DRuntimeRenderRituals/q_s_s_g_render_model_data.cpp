@@ -170,6 +170,95 @@ inline void QSSGRenderModelData::prepareMaterials(const QSSGModelsView &models)
     for (auto *model : models)
         m_gnd->materials[model->h.index()] = model->materials;
 }
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgrenderdata.cpp, line 569, as _ZN19QSSGRenderModelData15updateModelDataER12QSSGDataViewIP15QSSGRenderModelEP12QSSGRendererRK15QVarLengthArrayI20QSSGRenderCameraDataLx2EE
+#if defined(Q_OS_LINUX)
+inline void QSSGRenderModelData::updateModelData(QSSGModelsView &models, QSSGRenderer *renderer, const QSSGRenderCameraDataList &renderCameraData)
+{
+    const bool versionChanged = m_version != m_gnd->version();
+    if (versionChanged)
+        m_version = m_gnd->version();
+
+    const QMatrix4x4 defaultModelViewProjection;
+
+    // Resize per-layer MVP store to the GND storage size so import-scene shared nodes
+    // never alias each other's slots (GND indices are stable and unique across all layers).
+    modelViewProjections.resize(m_gnd->storageSize(), { defaultModelViewProjection, defaultModelViewProjection });
+
+#if QT_CONFIG(thread)
+    QThreadPool *threadPool = (static_cast<size_t>(models.size()) >= m_threadPoolThreshold)
+                              ? m_gnd->threadPool() : nullptr;
+#endif
+
+#if QT_CONFIG(thread) && !defined(Q_OS_WASM)
+    bool matrixesDone = false;
+    bool mvpsDone = false;
+#endif
+
+    // - Normal matrices (stored in GND, shared across layers)
+    const auto doNormalMatrices = [&]() {
+        for (const QSSGRenderModel *model : std::as_const(models)) {
+            auto &normalMatrix = m_gnd->normalMatrices[model->h.index()];
+            const QMatrix4x4 &globalTransform = m_gnd->globalTransforms[model->h.index()];
+            QSSGRenderNode::calculateNormalMatrix(globalTransform, normalMatrix);
+        }
+#if QT_CONFIG(thread) && !defined(Q_OS_WASM)
+        if (threadPool) {
+            std::lock_guard<std::mutex> guard(m_mutex);
+            matrixesDone = true;
+            m_cv.notify_all();
+        }
+#endif
+    };
+
+    // - MVPs (per-layer, indexed by GND node index)
+    const auto doMVPs = [&]() {
+        for (const QSSGRenderModel *model : std::as_const(models)) {
+            int mvpCount = 0;
+            const QMatrix4x4 &globalTransform = m_gnd->globalTransforms[model->h.index()];
+            auto &mvp = modelViewProjections[model->h.index()];
+            for (const QSSGRenderCameraData &cameraData : renderCameraData)
+                QSSGRenderNode::calculateMVP(globalTransform, cameraData.viewProjection, mvp[mvpCount++]);
+        }
+#if QT_CONFIG(thread) && !defined(Q_OS_WASM)
+        if (threadPool) {
+            std::lock_guard<std::mutex> guard(m_mutex);
+            mvpsDone = true;
+            m_cv.notify_all();
+        }
+#endif
+    };
+
+#if QT_CONFIG(thread)
+#define qssgTryThreadedStart(func) \
+    if (!threadPool) { \
+        func(); \
+    } else if (!threadPool->tryStart(func)) { \
+        qWarning("Unable to start thread for %s!", #func); \
+        func(); \
+    }
+#else
+#define qssgTryThreadedStart(func) \
+    func();
+#endif // QT_CONFIG(thread)
+
+    qssgTryThreadedStart(doNormalMatrices);
+    qssgTryThreadedStart(doMVPs);
+
+    // While we are waiting for the threads to finish, we can also prepare and update
+    // the materials and meshes.
+    prepareMaterials(models);
+    prepareMeshData(models, renderer);
+
+    // Wait for the threads to finish
+#if QT_CONFIG(thread) && !defined(Q_OS_WASM)
+    if (threadPool) {
+        std::unique_lock<std::mutex> guard(m_mutex);
+        m_cv.wait(guard, [&]() { return matrixesDone && mvpsDone; });
+    }
+#endif
+}
+#endif  // defined(Q_OS_LINUX)
 //  -----------------------------------------------------------------------
 
 //  QSSGRenderModelData::QSSGRenderModelData(const

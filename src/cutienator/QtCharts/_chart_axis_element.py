@@ -38,6 +38,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   AxisAnimation = WAIT['AxisAnimation']
+  QAbstractAxis = WAIT['QtCharts:QAbstractAxis']
   QBrush = WAIT['QBrush']
   QByteArray = WAIT['QByteArray']
   QColor = WAIT['QColor']
@@ -94,12 +95,11 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
   'handleLabelsPositionChanged', 'handleTruncateLabelsChanged',
   'handleColorScaleSizeChanged', 'handleColorScaleGradientChanged',
   'valueLabelEdited', 'dateTimeLabelEdited', 'clicked', 'connectSlots',
-  'formatLabel'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
-  ChartAxisElement that Python can read are attributes, 8 in all: 'm_axis',
-  'm_animation', 'm_layout', 'm_dynamicMinorTickLayout', 'm_labelsList',
-  'm_axisRect', 'm_intervalAxis', 'm_labelsEditable'; see the section
-  'NAMESPACE'.
+  'formatLabel'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's ChartAxisElement that Python can read are attributes,
+  8 in all: 'm_axis', 'm_animation', 'm_layout', 'm_dynamicMinorTickLayout',
+  'm_labelsList', 'm_axisRect', 'm_intervalAxis', 'm_labelsEditable'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,9 +118,7 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
   What has no ritual
   ------------------
 
-  3 of the 90 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  2 of the 90 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -137,8 +135,8 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's ChartAxisElement that has no cute function yet,
-    '__init__', 'dynamicMinorTicklayout', 'layout', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'dynamicMinorTicklayout', 'layout', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,23 +206,10 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
           'ritual_cast_ChartAxisElement_QGraphicsLayoutItem',
   }
 
-  #  A C++ ChartAxisElement Python makes is of a C++ class of ours, in which
+  #  A C++ ChartAxisElement Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_ChartAxisElement'
-
-  #  The functions Qt calls itself that ChartAxisElement is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'calculateLayout': (
-          'QList<qreal> ChartAxisElement::calculateLayout() const',
-      ),
-      'updateLayout': (
-          'void ChartAxisElement::updateLayout(const QList<qreal> &)',
-      ),
-  }
 
   #  The functions Qt calls itself that ChartAxisElement is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -248,6 +233,18 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
           ('_ZNK16ChartAxisElement9emptyAxisEv',
            ('bool', 'number', ''),
            ()),
+      ),
+      'calculateLayout': (
+          ('_ZNK16ChartAxisElement15calculateLayoutEv',
+           ('address', 'list', 'QList|number:qreal'),
+           ()),
+      ),
+      'updateLayout': (
+          ('_ZN16ChartAxisElement12updateLayoutERK5QListIdE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|number:qreal'),
+           )),
       ),
       'handleShadesBrushChanged': (
           ('_ZN16ChartAxisElement24handleShadesBrushChangedERK6QBrush',
@@ -861,9 +858,13 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
         'ritual_ZNK16ChartAxisElement13labelsVisibleEv',
     )
 
+  @abstract
   def calculateLayout(self) -> QList[float]:
     """
-    Calls Qt's 'QList<qreal> ChartAxisElement::calculateLayout() const'.
+    Qt's 'QList<qreal> ChartAxisElement::calculateLayout() const', an
+    abstract method: a class built on ChartAxisElement writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/chartaxiselement.html#calculateLayout
@@ -874,11 +875,6 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     QList[float]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<qreal> ChartAxisElement::calculateLayout() const
-    address = self.uglySide.call(
-        'ritual_ZNK16ChartAxisElement15calculateLayoutEv',
-    )
-    return QList[float]._cuteOwning(address)
 
   def titleItem(self) -> Optional[QGraphicsTextItem]:
     """
@@ -1260,20 +1256,49 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QAbstractAxis, QGraphicsItem)
+  @overload(QAbstractAxis, NoneType)
+  @overload(NoneType, QGraphicsItem)
+  @overload(NoneType, NoneType)
+  @overload(QAbstractAxis, QGraphicsItem, bool)
+  @overload(QAbstractAxis, NoneType, bool)
+  @overload(NoneType, QGraphicsItem, bool)
+  @overload(NoneType, NoneType, bool)
+  def __init__(
+      self,
+      axis: Optional[QAbstractAxis],
+      item: Optional[QGraphicsItem],
+      intervalAxis: bool = False,
+  ) -> None:
     """
-    Qt's 'ChartAxisElement::ChartAxisElement(QAbstractAxis *axis,
-    QGraphicsItem *item, bool intervalAxis)': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's
+    'ChartAxisElement::ChartAxisElement(QAbstractAxis *axis, QGraphicsItem
+    *item, bool intervalAxis)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/chartaxiselement.html#ChartAxisElement
+
+    Parameters
+    ----------
+
+    axis : Optional[QAbstractAxis]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    item : Optional[QGraphicsItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    intervalAxis : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
     """
-    raise NotImplementedError(
-        "'ChartAxisElement.__init__' has no cute function yet. Qt's "
-        "'ChartAxisElement::ChartAxisElement(QAbstractAxis *axis, "
-        "QGraphicsItem *item, bool intervalAxis)': the class is abstract, "
-        "so C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+    #  ChartAxisElement::ChartAxisElement(QAbstractAxis *axis, QGraphicsItem
+    #      *item, bool intervalAxis)
+    self._noteCreation(ChartAxisElement, lambda: Rituals.call(
+        'ritual_ZN16ChartAxisElementC1EP13QAbstractAxisP13QGraphicsItemb',
+        self._addressOf(axis), self._addressOf(item, 'QGraphicsItem'),
+        intervalAxis,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1355,10 +1380,13 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
     )
 
   @overload(QList[float])
+  @abstract
   def updateLayout(self, layout: QList[float]) -> None:
     """
-    Calls Qt's 'void ChartAxisElement::updateLayout(const QList<qreal>
-    &layout)'.
+    Qt's 'void ChartAxisElement::updateLayout(const QList<qreal> &layout)',
+    an abstract method: a class built on ChartAxisElement writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/chartaxiselement.html#updateLayout
 
@@ -1370,11 +1398,6 @@ class ChartAxisElement(ChartElement, QGraphicsLayoutItem):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void ChartAxisElement::updateLayout(const QList<qreal> &layout)
-    self.uglySide.call(
-        'ritual_ZN16ChartAxisElement12updateLayoutERK5QListIdE',
-        self._valueOf(layout),
-    )
 
   def gridItems(self) -> QList[QGraphicsItem]:
     """

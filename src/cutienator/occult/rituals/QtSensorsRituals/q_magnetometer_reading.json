@@ -40,6 +40,7 @@
     "ritual_take_QMagnetometerReading": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QMagnetometerReading": ["address"],
     "ritual_own_ZN20QMagnetometerReading14copyValuesFromEP14QSensorReading": [
       "nothing", "address", "address"
     ]

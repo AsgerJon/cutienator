@@ -194,6 +194,7 @@
     "ritual_ZN11QFileDialog6d_funcEv": ["address", "address"],
     "ritual_ZNK11QFileDialog6d_funcEv": ["address", "address"],
     "ritual_take_QFileDialog": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QFileDialog": ["address"],
     "ritual_own_ZN11QFileDialog10setVisibleEb": [
       "nothing", "address", "bool"
     ],

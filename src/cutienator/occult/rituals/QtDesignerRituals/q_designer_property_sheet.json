@@ -162,6 +162,7 @@
     "ritual_take_QDesignerPropertySheet": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDesignerPropertySheet": ["address"],
     "ritual_own_ZNK22QDesignerPropertySheet7indexOfERK7QString": [
       "int", "address", "text"
     ],

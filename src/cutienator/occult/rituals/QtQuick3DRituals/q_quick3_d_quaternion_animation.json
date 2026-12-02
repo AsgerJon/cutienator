@@ -97,6 +97,7 @@
     ],
     "ritual_take_QQuick3DQuaternionAnimation": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuick3DQuaternionAnimation": ["address"]
   }
 }

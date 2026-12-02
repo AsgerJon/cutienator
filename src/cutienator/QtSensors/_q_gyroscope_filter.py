@@ -49,8 +49,8 @@ class QGyroscopeFilter(QSensorFilter):
   ------------------
 
   1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -126,14 +126,14 @@ class QGyroscopeFilter(QSensorFilter):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QGyroscopeFilter::QGyroscopeFilter()': the class is abstract, so
-    C++ cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    C++ cannot make one, and the Cute++ class does not fill in every function
+    it leaves open.
     """
     raise NotImplementedError(
         "'QGyroscopeFilter.__init__' has no cute function yet. Qt's "
         "'QGyroscopeFilter::QGyroscopeFilter()': the class is abstract, so "
-        "C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+        "C++ cannot make one, and the Cute++ class does not fill in every "
+        "function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

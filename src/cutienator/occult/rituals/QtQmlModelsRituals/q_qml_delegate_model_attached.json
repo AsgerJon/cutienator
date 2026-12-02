@@ -39,6 +39,7 @@
     "ritual_take_QQmlDelegateModelAttached": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlDelegateModelAttached": ["address"],
     "ritual_get_25QQmlDelegateModelAttached11m_cacheItem": [
       "address", "address"
     ],

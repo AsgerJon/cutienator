@@ -31,6 +31,7 @@
     "ritual_take_QScxmlScxmlService": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QScxmlScxmlService": ["address"],
     "ritual_own_ZN18QScxmlScxmlService5startEv": ["bool", "address"],
     "ritual_own_ZNK18QScxmlScxmlService2idEv": ["text", "address"],
     "ritual_own_ZNK18QScxmlScxmlService4nameEv": ["text", "address"],

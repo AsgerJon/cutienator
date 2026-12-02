@@ -13,6 +13,7 @@
     "ritual_take_QIOVectoredWriteOperation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QIOVectoredWriteOperation": ["address"],
     "ritual_drop_QIOVectoredWriteOperation__QSpan_const_QSpan_const_std_byte": [
       "nothing", "address"
     ]

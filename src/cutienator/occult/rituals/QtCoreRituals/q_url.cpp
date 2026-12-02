@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtCore/qurl.h,
 //  Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtCore/qurl.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qbytearray.h>
@@ -593,4 +595,38 @@ QUrlPrivate *ritual_get_4QUrl1d(QUrl *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_set_4QUrl1d(QUrl *self, QUrlPrivate *value) {
   self->d = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QUrl>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QUrl> *ritual_qset_make_QUrl() {
+  return new QSet<QUrl>();
+}
+
+//  void QSet<QUrl>::insert(const QUrl &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QUrl(QSet<QUrl> *self, const QUrl *element) {
+  self->insert(*element);
+}
+
+//  qsizetype QSet<QUrl>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QUrl(const QSet<QUrl> *self) {
+  return self->size();
+}
+
+//  const QUrl &QSet<QUrl>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_qset_at_QUrl(const QSet<QUrl> *self, long long index) {
+  return new QUrl(*std::next(self->cbegin(), index));
+}
+
+//  QSet<QUrl>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QUrl(QSet<QUrl> *self) {
+  delete self;
 }

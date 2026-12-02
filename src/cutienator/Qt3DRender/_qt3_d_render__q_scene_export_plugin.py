@@ -135,20 +135,24 @@ class QSceneExportPlugin(QObject):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::QSceneExportPlugin'
 
-  #  A C++ Qt3DRender::QSceneExportPlugin Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ Qt3DRender::QSceneExportPlugin Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_QSceneExportPlugin'
 
   #  The functions Qt calls itself that Qt3DRender::QSceneExportPlugin is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  first to declare. A class of a program built on it can write one anew,
+  #  and Qt then calls that. For each name: the key C++ knows the function
+  #  by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'create': (
-          'QSceneExporter *Qt3DRender::QSceneExportPlugin::create(const '
-          'QString &, const QStringList &)',
+          ('_ZN10Qt3DRender18QSceneExportPlugin6createERK7QStringRK5QListIS'
+           '1_E',
+           ('address', 'address', 'Qt3DRender:Qt3DRender.QSceneExporter'),
+           (
+               ('address', 'text', ''),
+               ('address', 'list', 'QList|text'),
+           )),
       ),
   }
 
@@ -280,9 +284,12 @@ class QSceneExportPlugin(QObject):
     """
     #  QSceneExporter *Qt3DRender::QSceneExportPlugin::create(const QString
     #      &key, const QStringList &paramList)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN10Qt3DRender18QSceneExportPlugin6createERK7QStringRK5QLis'
-        'tIS1_E',
-        key, self._valueOf(paramList),
-    )
+        'tIS1_E')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN10Qt3DRender18QSceneExportPlugin6createERK7QStringR'
+          'K5QListIS1_E')
+    address = self.uglySide.call(ritual, key, self._valueOf(paramList))
     return Qt3DRender.QSceneExporter._cuteAt(address)

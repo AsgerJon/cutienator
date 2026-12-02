@@ -58,6 +58,7 @@
       "bool", "address", "address", "address"
     ],
     "ritual_take_QFontDialog": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QFontDialog": ["address"],
     "ritual_own_ZN11QFontDialog10setVisibleEb": [
       "nothing", "address", "bool"
     ],

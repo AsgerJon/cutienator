@@ -144,9 +144,9 @@ class PolarChartCategoryAxisRadial(PolarChartAxisRadial):
   #  The class of Qt this class stands for.
   __qt_class__ = 'PolarChartCategoryAxisRadial'
 
-  #  A C++ PolarChartCategoryAxisRadial Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ PolarChartCategoryAxisRadial Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_PolarChartCategoryAxisRadial'
 
   #  Fallback Variables
@@ -198,9 +198,11 @@ class PolarChartCategoryAxisRadial(PolarChartAxisRadial):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<qreal> PolarChartCategoryAxisRadial::calculateLayout() const
-    address = self.uglySide.call(
-        'ritual_ZNK28PolarChartCategoryAxisRadial15calculateLayoutEv',
-    )
+    ritual = 'ritual_ZNK28PolarChartCategoryAxisRadial15calculateLayoutEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK28PolarChartCategoryAxisRadial15calculateLayoutEv')
+    address = self.uglySide.call(ritual)
     return QList[float]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,11 +296,14 @@ class PolarChartCategoryAxisRadial(PolarChartAxisRadial):
     """
     #  void PolarChartCategoryAxisRadial::createAxisLabels(const QList<qreal>
     #      &layout)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN28PolarChartCategoryAxisRadial16createAxisLabelsERK5QList'
-        'IdE',
-        self._valueOf(layout),
-    )
+        'IdE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN28PolarChartCategoryAxisRadial16createAxisLabelsERK'
+          '5QListIdE')
+    self.uglySide.call(ritual, self._valueOf(layout))
 
   def handleCategoriesChanged(self) -> None:
     """

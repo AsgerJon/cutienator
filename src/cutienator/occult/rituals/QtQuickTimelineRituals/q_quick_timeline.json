@@ -50,6 +50,7 @@
     ],
     "ritual_cast_QQuickTimeline_QQmlParserStatus": ["address", "address"],
     "ritual_take_QQuickTimeline": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickTimeline": ["address"],
     "ritual_own_ZN14QQuickTimeline10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN14QQuickTimeline17componentCompleteEv": [
       "nothing", "address"

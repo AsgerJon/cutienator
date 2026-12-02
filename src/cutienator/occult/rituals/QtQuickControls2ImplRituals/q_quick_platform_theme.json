@@ -31,6 +31,7 @@
     ],
     "ritual_take_QQuickPlatformTheme": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QQuickPlatformTheme": ["address"]
   }
 }

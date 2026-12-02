@@ -19,6 +19,7 @@
     "ritual_ZNK17QQuickRadioButton11defaultFontEv": ["address", "address"],
     "ritual_ZNK17QQuickRadioButton14accessibleRoleEv": ["int", "address"],
     "ritual_take_QQuickRadioButton": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickRadioButton": ["address"],
     "ritual_own_ZNK17QQuickRadioButton11defaultFontEv": [
       "address", "address"
     ],

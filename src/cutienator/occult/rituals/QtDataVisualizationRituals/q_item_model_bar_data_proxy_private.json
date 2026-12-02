@@ -30,6 +30,7 @@
     "ritual_take_QItemModelBarDataProxyPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QItemModelBarDataProxyPrivate": ["address"],
     "ritual_get_29QItemModelBarDataProxyPrivate18m_itemModelHandler": [
       "address", "address"
     ],

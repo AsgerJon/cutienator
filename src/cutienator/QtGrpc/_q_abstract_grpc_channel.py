@@ -68,7 +68,7 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
   ------------------
 
   11 of the 23 functions Qt declares: 6 forbidden; 5 the class is abstract,
-  so C++ cannot make one, and the C++ class of ours does not fill in every
+  so C++ cannot make one, and the Cute++ class does not fill in every
   function it leaves open.
 
   What to expect
@@ -229,45 +229,44 @@ class QAbstractGrpcChannel(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     - Qt's 'QAbstractGrpcChannel::QAbstractGrpcChannel()': the class is
-      abstract, so C++ cannot make one, and the C++ class of ours does not
-      fill in every function it leaves open.
+      abstract, so C++ cannot make one, and the Cute++ class does not fill in
+      every function it leaves open.
     - Qt's
       'QAbstractGrpcChannel::QAbstractGrpcChannel(QAbstractGrpcChannelPrivate
-      &dd)': the class is abstract, so C++ cannot make one, and the C++ class
-      of ours does not fill in every function it leaves open.
+      &dd)': the class is abstract, so C++ cannot make one, and the Cute++
+      class does not fill in every function it leaves open.
     - Qt's 'QAbstractGrpcChannel::QAbstractGrpcChannel(const
       QGrpcChannelOptions &options)': the class is abstract, so C++ cannot
-      make one, and the C++ class of ours does not fill in every function it
+      make one, and the Cute++ class does not fill in every function it
       leaves open.
     - Qt's 'QAbstractGrpcChannel::QAbstractGrpcChannel(QGrpcInterceptorChain
       interceptorChain)': the class is abstract, so C++ cannot make one, and
-      the C++ class of ours does not fill in every function it leaves open.
+      the Cute++ class does not fill in every function it leaves open.
     - Qt's 'QAbstractGrpcChannel::QAbstractGrpcChannel(const
       QGrpcChannelOptions &options, QGrpcInterceptorChain interceptorChain)':
-      the class is abstract, so C++ cannot make one, and the C++ class of
-      ours does not fill in every function it leaves open.
+      the class is abstract, so C++ cannot make one, and the Cute++ class
+      does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QAbstractGrpcChannel.__init__' has no cute function yet. Qt's "
         "'QAbstractGrpcChannel::QAbstractGrpcChannel()': the class is "
-        "abstract, so C++ cannot make one, and the C++ class of ours does "
-        "not fill in every function it leaves open. Qt's "
+        "abstract, so C++ cannot make one, and the Cute++ class does not "
+        "fill in every function it leaves open. Qt's "
         "'QAbstractGrpcChannel::QAbstractGrpcChannel(QAbstractGrpcChannelPri"
         "vate &dd)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open. "
-        "Qt's 'QAbstractGrpcChannel::QAbstractGrpcChannel(const "
+        "Cute++ class does not fill in every function it leaves open. Qt's "
+        "'QAbstractGrpcChannel::QAbstractGrpcChannel(const "
         "QGrpcChannelOptions &options)': the class is abstract, so C++ "
-        "cannot make one, and the C++ class of ours does not fill in every "
+        "cannot make one, and the Cute++ class does not fill in every "
         "function it leaves open. Qt's "
         "'QAbstractGrpcChannel::QAbstractGrpcChannel(QGrpcInterceptorChain "
         "interceptorChain)': the class is abstract, so C++ cannot make one, "
-        "and the C++ class of ours does not fill in every function it "
-        "leaves open. Qt's "
-        "'QAbstractGrpcChannel::QAbstractGrpcChannel(const "
+        "and the Cute++ class does not fill in every function it leaves "
+        "open. Qt's 'QAbstractGrpcChannel::QAbstractGrpcChannel(const "
         "QGrpcChannelOptions &options, QGrpcInterceptorChain "
         "interceptorChain)': the class is abstract, so C++ cannot make one, "
-        "and the C++ class of ours does not fill in every function it "
-        "leaves open.")
+        "and the Cute++ class does not fill in every function it leaves "
+        "open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

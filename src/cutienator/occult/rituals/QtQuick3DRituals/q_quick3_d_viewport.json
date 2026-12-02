@@ -243,6 +243,7 @@
       "nothing", "address"
     ],
     "ritual_take_QQuick3DViewport": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DViewport": ["address"],
     "ritual_own_ZNK16QQuick3DViewport17isTextureProviderEv": [
       "bool", "address"
     ],

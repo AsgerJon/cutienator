@@ -71,6 +71,7 @@
     "ritual_ZN14QDoubleSpinBox6d_funcEv": ["address", "address"],
     "ritual_ZNK14QDoubleSpinBox6d_funcEv": ["address", "address"],
     "ritual_take_QDoubleSpinBox": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDoubleSpinBox": ["address"],
     "ritual_own_ZNK14QDoubleSpinBox13valueFromTextERK7QString": [
       "double", "address", "text"
     ],

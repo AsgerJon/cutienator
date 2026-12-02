@@ -22,6 +22,9 @@
     ],
     "ritual_own_ZNK18qdesigner_internal18LowerWidgetCommand7reorderEP7QWidget": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK18qdesigner_internal18LowerWidgetCommand13reorderWidgetERK5QListIP7QWidgetES3_": [
+      "address", "address", "address", "address"
     ]
   }
 }

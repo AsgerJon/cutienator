@@ -145,6 +145,7 @@
       "long long", "address", "chars", "long long"
     ],
     "ritual_take_QSerialPort": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSerialPort": ["address"],
     "ritual_own_ZN11QSerialPort4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE": [
       "bool", "address", "int"
     ],

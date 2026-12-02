@@ -156,9 +156,9 @@ class InputMethod(QVirtualKeyboardAbstractInputMethod):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtVirtualKeyboard::InputMethod'
 
-  #  A C++ QtVirtualKeyboard::InputMethod Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QtVirtualKeyboard::InputMethod Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtVirtualKeyboard_InputMethod'
 
   #  Fallback Variables
@@ -213,10 +213,14 @@ class InputMethod(QVirtualKeyboardAbstractInputMethod):
     """
     #  QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>
     #      QtVirtualKeyboard::InputMethod::patternRecognitionModes() const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK17QtVirtualKeyboard11InputMethod23patternRecognitionMode'
-        'sEv',
-    )
+        'sEv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK17QtVirtualKeyboard11InputMethod23patternRecogniti'
+          'onModesEv')
+    address = self.uglySide.call(ritual)
     return QList[QVirtualKeyboardInputEngine.PatternRecognitionMode]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -389,10 +393,13 @@ class InputMethod(QVirtualKeyboardAbstractInputMethod):
     """
     #  QList<QVirtualKeyboardInputEngine::InputMode>
     #      QtVirtualKeyboard::InputMethod::inputModes(const QString &locale)
-    address = self.uglySide.call(
-        'ritual_ZN17QtVirtualKeyboard11InputMethod10inputModesERK7QString',
-        locale,
-    )
+    ritual = (
+        'ritual_ZN17QtVirtualKeyboard11InputMethod10inputModesERK7QString')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QtVirtualKeyboard11InputMethod10inputModesERK7QSt'
+          'ring')
+    address = self.uglySide.call(ritual, locale)
     return QList[QVirtualKeyboardInputEngine.InputMode]._cuteOwning(address)
 
   @overload(Qt.Key, str, Qt.KeyboardModifiers)
@@ -448,9 +455,11 @@ class InputMethod(QVirtualKeyboardAbstractInputMethod):
     """
     #  QList<QVirtualKeyboardSelectionListModel::Type>
     #      QtVirtualKeyboard::InputMethod::selectionLists()
-    address = self.uglySide.call(
-        'ritual_ZN17QtVirtualKeyboard11InputMethod14selectionListsEv',
-    )
+    ritual = 'ritual_ZN17QtVirtualKeyboard11InputMethod14selectionListsEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QtVirtualKeyboard11InputMethod14selectionListsEv')
+    address = self.uglySide.call(ritual)
     return QList[QVirtualKeyboardSelectionListModel.Type]._cuteOwning(address)
 
   @overload(QVirtualKeyboardSelectionListModel.Type)
@@ -617,10 +626,17 @@ class InputMethod(QVirtualKeyboardAbstractInputMethod):
     #      traceId, QVirtualKeyboardInputEngine::PatternRecognitionMode
     #      patternRecognitionMode, const QVariantMap &traceCaptureDeviceInfo,
     #      const QVariantMap &traceScreenInfo)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN17QtVirtualKeyboard11InputMethod10traceBeginEiN27QVirtual'
         'KeyboardInputEngine22PatternRecognitionModeERK4QMapI7QString8QVari'
-        'antES8_',
+        'antES8_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QtVirtualKeyboard11InputMethod10traceBeginEiN27QV'
+          'irtualKeyboardInputEngine22PatternRecognitionModeERK4QMapI7QStri'
+          'ng8QVariantES8_')
+    address = self.uglySide.call(
+        ritual,
         traceId, patternRecognitionMode.value,
         self._valueOf(traceCaptureDeviceInfo),
         self._valueOf(traceScreenInfo),

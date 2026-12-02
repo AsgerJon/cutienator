@@ -34,6 +34,7 @@
       "nothing", "address", "address", "address", "address", "address"
     ],
     "ritual_take_QPixmapBlurFilter": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPixmapBlurFilter": ["address"],
     "ritual_own_ZNK17QPixmapBlurFilter15boundingRectForERK6QRectF": [
       "address", "address", "address"
     ],

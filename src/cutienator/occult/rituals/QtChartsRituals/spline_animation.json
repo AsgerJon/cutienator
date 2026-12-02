@@ -22,6 +22,7 @@
       "nothing", "address", "int", "int"
     ],
     "ritual_take_SplineAnimation": ["bool", "address", "chars", "address"],
+    "ritual_method_list_SplineAnimation": ["address"],
     "ritual_own_ZNK15SplineAnimation12interpolatedERK8QVariantS2_d": [
       "address", "address", "address", "address", "double"
     ],

@@ -88,8 +88,8 @@ class QBlendEquationArgumentsPrivate(Qt3DRender.QRenderStatePrivate):
   __implicit_from__ = ('Qt3DRender.Render.StateMask',)
 
   #  A C++ Qt3DRender::QBlendEquationArgumentsPrivate Python makes is of a
-  #  C++ class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_QBlendEquationArgumentsPrivate'
 
   #  Fallback Variables

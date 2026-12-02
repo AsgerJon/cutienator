@@ -402,4 +402,145 @@ inline ReturnedValue MathObject::method_random(const FunctionObject *, const Val
     RETURN_RESULT(Encode(QRandomGenerator::global()->generateDouble()));
 }
 }  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4mathobject.cpp, line 314, as _ZN3QV410MathObject10method_maxEPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue MathObject::method_max(const FunctionObject *, const Value *, const Value *argv, int argc)
+{
+    double mx = -qt_inf();
+    for (int i = 0, ei = argc; i < ei; ++i) {
+        double x = argv[i].toNumber();
+        if ((x == 0 && mx == x && copySign(1.0, x) == 1.0)
+                || (x > mx) || std::isnan(x)) {
+            mx = x;
+        }
+    }
+    RETURN_RESULT(Encode::smallestNumber(mx));
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4mathobject.cpp, line 327, as _ZN3QV410MathObject10method_minEPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue MathObject::method_min(const FunctionObject *, const Value *, const Value *argv, int argc)
+{
+    double mx = qt_inf();
+    for (int i = 0, ei = argc; i < ei; ++i) {
+        double x = argv[i].toNumber();
+        if ((x == 0 && mx == x && copySign(1.0, x) == -1.0)
+                || (x < mx) || std::isnan(x)) {
+            mx = x;
+        }
+    }
+    RETURN_RESULT(Encode::smallestNumber(mx));
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4mathobject.cpp, line 179, as _ZN3QV410MathObject11method_ceilEPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue MathObject::method_ceil(const FunctionObject *, const Value *, const Value *argv, int argc)
+{
+    double v = argc ? argv[0].toNumber() : qt_qnan();
+    if (v < 0.0 && v > -1.0)
+        RETURN_RESULT(Encode(copySign(0, -1.0)));
+    else
+        RETURN_RESULT(Encode(std::ceil(v)));
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4mathobject.cpp, line 155, as _ZN3QV410MathObject12method_atan2EPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue MathObject::method_atan2(const FunctionObject *, const Value *, const Value *argv, int argc)
+{
+    double v1 = argc ? argv[0].toNumber() : qt_qnan();
+    double v2 = argc > 1 ? argv[1].toNumber() : qt_qnan();
+
+    if ((v1 < 0) && qt_is_finite(v1) && qt_is_inf(v2) && (copySign(1.0, v2) == 1.0))
+        RETURN_RESULT(Encode(copySign(0, -1.0)));
+
+    if ((v1 == 0.0) && (v2 == 0.0)) {
+        if ((copySign(1.0, v1) == 1.0) && (copySign(1.0, v2) == -1.0)) {
+            RETURN_RESULT(Encode(M_PI));
+        } else if ((copySign(1.0, v1) == -1.0) && (copySign(1.0, v2) == -1.0)) {
+            RETURN_RESULT(Encode(-M_PI));
+        }
+    }
+    RETURN_RESULT(Encode(std::atan2(v1, v2)));
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4mathobject.cpp, line 219, as _ZN3QV410MathObject12method_expm1EPKNS_14FunctionObjectEPKNS_5ValueES6_i
+namespace QV4 {
+inline ReturnedValue MathObject::method_expm1(const FunctionObject *, const Value *, const Value *argv, int argc)
+{
+    double v = argc ? argv[0].toNumber() : qt_qnan();
+    if (std::isnan(v) || qIsNull(v)) {
+        RETURN_RESULT(Encode(v));
+    } else if (qt_is_inf(v)) {
+        if (copySign(1.0, v) == -1.0)
+            RETURN_RESULT(Encode(-1.0));
+        else
+            RETURN_RESULT(Encode(qt_inf()));
+    } else {
+        RETURN_RESULT(Encode(std::expm1(v)));
+    }
+}
+}  // namespace QV4
+
+//  from ../qtdeclarative/src/qml/jsruntime/qv4mathobject.cpp, line 20, as _ZN3QV44Heap10MathObject4initEv
+namespace QV4 {
+inline void Heap::MathObject::init()
+{
+    Object::init();
+    Scope scope(internalClass->engine);
+    ScopedObject m(scope, this);
+
+    m->defineReadonlyProperty(QStringLiteral("E"), Value::fromDouble(M_E));
+    m->defineReadonlyProperty(QStringLiteral("LN2"), Value::fromDouble(M_LN2));
+    m->defineReadonlyProperty(QStringLiteral("LN10"), Value::fromDouble(M_LN10));
+    m->defineReadonlyProperty(QStringLiteral("LOG2E"), Value::fromDouble(M_LOG2E));
+    m->defineReadonlyProperty(QStringLiteral("LOG10E"), Value::fromDouble(M_LOG10E));
+    m->defineReadonlyProperty(QStringLiteral("PI"), Value::fromDouble(M_PI));
+    m->defineReadonlyProperty(QStringLiteral("SQRT1_2"), Value::fromDouble(M_SQRT1_2));
+    m->defineReadonlyProperty(QStringLiteral("SQRT2"), Value::fromDouble(M_SQRT2));
+
+    m->defineDefaultProperty(QStringLiteral("abs"), QV4::MathObject::method_abs, 1);
+    m->defineDefaultProperty(QStringLiteral("acos"), QV4::MathObject::method_acos, 1);
+    m->defineDefaultProperty(QStringLiteral("acosh"), QV4::MathObject::method_acosh, 1);
+    m->defineDefaultProperty(QStringLiteral("asin"), QV4::MathObject::method_asin, 1);
+    m->defineDefaultProperty(QStringLiteral("asinh"), QV4::MathObject::method_asinh, 1);
+    m->defineDefaultProperty(QStringLiteral("atan"), QV4::MathObject::method_atan, 1);
+    m->defineDefaultProperty(QStringLiteral("atanh"), QV4::MathObject::method_atanh, 1);
+    m->defineDefaultProperty(QStringLiteral("atan2"), QV4::MathObject::method_atan2, 2);
+    m->defineDefaultProperty(QStringLiteral("cbrt"), QV4::MathObject::method_cbrt, 1);
+    m->defineDefaultProperty(QStringLiteral("ceil"), QV4::MathObject::method_ceil, 1);
+    m->defineDefaultProperty(QStringLiteral("clz32"), QV4::MathObject::method_clz32, 1);
+    m->defineDefaultProperty(QStringLiteral("cos"), QV4::MathObject::method_cos, 1);
+    m->defineDefaultProperty(QStringLiteral("cosh"), QV4::MathObject::method_cosh, 1);
+    m->defineDefaultProperty(QStringLiteral("exp"), QV4::MathObject::method_exp, 1);
+    m->defineDefaultProperty(QStringLiteral("expm1"), QV4::MathObject::method_expm1, 1);
+    m->defineDefaultProperty(QStringLiteral("floor"), QV4::MathObject::method_floor, 1);
+    m->defineDefaultProperty(QStringLiteral("fround"), QV4::MathObject::method_fround, 1);
+    m->defineDefaultProperty(QStringLiteral("hypot"), QV4::MathObject::method_hypot, 2);
+    m->defineDefaultProperty(QStringLiteral("imul"), QV4::MathObject::method_imul, 2);
+    m->defineDefaultProperty(QStringLiteral("log"), QV4::MathObject::method_log, 1);
+    m->defineDefaultProperty(QStringLiteral("log10"), QV4::MathObject::method_log10, 1);
+    m->defineDefaultProperty(QStringLiteral("log1p"), QV4::MathObject::method_log1p, 1);
+    m->defineDefaultProperty(QStringLiteral("log2"), QV4::MathObject::method_log2, 1);
+    m->defineDefaultProperty(QStringLiteral("max"), QV4::MathObject::method_max, 2);
+    m->defineDefaultProperty(QStringLiteral("min"), QV4::MathObject::method_min, 2);
+    m->defineDefaultProperty(QStringLiteral("pow"), QV4::MathObject::method_pow, 2);
+    m->defineDefaultProperty(QStringLiteral("random"), QV4::MathObject::method_random, 0);
+    m->defineDefaultProperty(QStringLiteral("round"), QV4::MathObject::method_round, 1);
+    m->defineDefaultProperty(QStringLiteral("sign"), QV4::MathObject::method_sign, 1);
+    m->defineDefaultProperty(QStringLiteral("sin"), QV4::MathObject::method_sin, 1);
+    m->defineDefaultProperty(QStringLiteral("sinh"), QV4::MathObject::method_sinh, 1);
+    m->defineDefaultProperty(QStringLiteral("sqrt"), QV4::MathObject::method_sqrt, 1);
+    m->defineDefaultProperty(QStringLiteral("tan"), QV4::MathObject::method_tan, 1);
+    m->defineDefaultProperty(QStringLiteral("tanh"), QV4::MathObject::method_tanh, 1);
+    m->defineDefaultProperty(QStringLiteral("trunc"), QV4::MathObject::method_trunc, 1);
+
+    ScopedString name(scope, scope.engine->newString(QStringLiteral("Math")));
+    m->defineReadonlyConfigurableProperty(scope.engine->symbol_toStringTag(), name);
+}
+}  // namespace QV4
 //  -----------------------------------------------------------------------

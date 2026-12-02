@@ -71,6 +71,7 @@
     ],
     "ritual_take_Qt3DExtras_QConeMesh": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DExtras_QConeMesh": ["address"]
   }
 }

@@ -135,9 +135,9 @@ class QAspectEnginePrivate(QObjectPrivate, Qt3DCore.QAbstractFrontEndNodeManager
           'ritual_cast_Qt3DCore_QAspectEnginePrivate_Qt3DCore_QAbstractFrontEndNodeManager',
   }
 
-  #  A C++ Qt3DCore::QAspectEnginePrivate Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ Qt3DCore::QAspectEnginePrivate Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DCore_QAspectEnginePrivate'
 
   #  Fallback Variables
@@ -306,11 +306,14 @@ class QAspectEnginePrivate(QObjectPrivate, Qt3DCore.QAbstractFrontEndNodeManager
     """
     #  QList<QNode *> Qt3DCore::QAspectEnginePrivate::lookupNodes(const
     #      QList<QNodeId> &ids) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK8Qt3DCore20QAspectEnginePrivate11lookupNodesERK5QListINS'
-        '_7QNodeIdEE',
-        self._valueOf(ids),
-    )
+        '_7QNodeIdEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK8Qt3DCore20QAspectEnginePrivate11lookupNodesERK5QL'
+          'istINS_7QNodeIdEE')
+    address = self.uglySide.call(ritual, self._valueOf(ids))
     return QList[Qt3DCore.QNode]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

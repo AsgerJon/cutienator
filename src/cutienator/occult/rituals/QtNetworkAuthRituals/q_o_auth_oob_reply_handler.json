@@ -32,6 +32,7 @@
     "ritual_take_QOAuthOobReplyHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QOAuthOobReplyHandler": ["address"],
     "ritual_own_ZNK21QOAuthOobReplyHandler8callbackEv": ["text", "address"],
     "ritual_own_ZN21QOAuthOobReplyHandler20networkReplyFinishedEP13QNetworkReply": [
       "nothing", "address", "address"

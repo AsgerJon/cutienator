@@ -23,7 +23,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
 from ..QtQml import QQmlJS, QSOperator
-from . import QQmlJSImporter
+from . import QQmlJSScopesByIdOptions, QQmlJSImporter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,18 +51,18 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSTypeResolver that has a ritual and that Python
-  can call so far, 36 names in all: 'init', 'registerContentPool', 'logger',
+  can call so far, 37 names in all: 'init', 'registerContentPool', 'logger',
   'setParentMode', 'parentMode', 'setCloneMode', 'cloneMode',
   'jsGlobalObjectContent', 'isPrefix', 'seenModuleQualifiers', 'objectsById',
   'canCallJSFunctions', 'canAddressValueTypes', 'isPrimitive', 'isNumeric',
   'isIntegral', 'canHoldUndefined', 'isOptionalType', 'canConvertFromTo',
   'original', 'shadowed', 'extractNonVoidFromOptionalType',
   'typeForBinaryOperation', 'typeForArithmeticUnaryOperation', 'merge',
-  'clearMergeCache', 'memberType', 'elementType', 'iteratorPointer',
-  'convert', 'adjustTrackedType', 'generalizeType', 'memberEnumType',
-  'checkEnums', 'lengthProperty', 'registerContentForName'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQmlJSTypeResolver that Python can read are attributes, 7 in all:
+  'clearMergeCache', 'scopedType', 'memberType', 'elementType',
+  'iteratorPointer', 'convert', 'adjustTrackedType', 'generalizeType',
+  'memberEnumType', 'checkEnums', 'lengthProperty', 'registerContentForName'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQmlJSTypeResolver that Python can read are attributes, 7 in all:
   'm_jsGlobalObjectContent', 'm_objectsById', 'm_imports',
   'm_seenModuleQualifiers', 'm_parentMode', 'm_cloneMode', 'm_logger'; see
   the section 'NAMESPACE'.
@@ -249,10 +249,6 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::syntheticType(const
     QQmlJSScope::ConstPtr &type) const': names 'QQmlJSScope::ConstPtr', which
     has no cute class yet.
-  - Qt's 'QQmlJSRegisterContent
-    QQmlJSTypeResolver::scopedType(QQmlJSRegisterContent scope, const QString
-    &name, int lookupIndex, QQmlJSScopesByIdOptions options) const': names
-    the enum 'QQmlJSScopesByIdOption', whose class cannot be named here.
   - Qt's 'QQmlJSRegisterContent QQmlJSTypeResolver::returnType(const
     QQmlJSMetaMethod &method, const QQmlJSScope::ConstPtr &returnType,
     QQmlJSRegisterContent scope) const': names 'QQmlJSScope::ConstPtr', which
@@ -312,13 +308,13 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     'operationType', 'originalContainedType', 'parentScope',
     'qObjectListType', 'qObjectType', 'qQmlScriptStringType',
     'qmlPropertyMapType', 'realType', 'regexpType', 'resolveParentProperty',
-    'returnType', 'scopeForLocation', 'scopedType', 'selectConstructor',
-    'signalHandlers', 'sizeType', 'storedType', 'stringListType',
-    'stringType', 'syntheticType', 'timeType', 'typeForConst', 'typeForId',
-    'typeForName', 'typeFromAST', 'uint16Type', 'uint32Type', 'uint64Type',
-    'uint8Type', 'urlType', 'varType', 'variantListType', 'variantMapType',
-    'voidType', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'returnType', 'scopeForLocation', 'selectConstructor', 'signalHandlers',
+    'sizeType', 'storedType', 'stringListType', 'stringType',
+    'syntheticType', 'timeType', 'typeForConst', 'typeForId', 'typeForName',
+    'typeFromAST', 'uint16Type', 'uint32Type', 'uint64Type', 'uint8Type',
+    'urlType', 'varType', 'variantListType', 'variantMapType', 'voidType',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QQmlJSTypeResolver, each a class in here as
@@ -1058,6 +1054,58 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZNK18QQmlJSTypeResolver5mergeE21QQmlJSRegisterContentS0_',
         self._valueOf(a), self._valueOf(b),
+    )
+    from . import QQmlJSRegisterContent
+    return QQmlJSRegisterContent._cuteOwning(address)
+
+  @overload(QQmlJSRegisterContent, str, int)
+  @overload(QQmlJSRegisterContent, str, int, QQmlJSScopesByIdOptions)
+  def scopedType(
+      self,
+      scope: QQmlJSRegisterContent,
+      name: str,
+      lookupIndex: int,
+      options: QQmlJSScopesByIdOptions = QQmlJSScopesByIdOptions.Default,
+  ) -> QQmlJSRegisterContent:
+    """
+    Calls Qt's 'QQmlJSRegisterContent
+    QQmlJSTypeResolver::scopedType(QQmlJSRegisterContent scope, const QString
+    &name, int lookupIndex, QQmlJSScopesByIdOptions options) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljstyperesolver.html#scopedType
+
+    Parameters
+    ----------
+
+    scope : QQmlJSRegisterContent
+      Passed on as a value: Qt reads the C++ QQmlJSRegisterContent, which
+      stays Python's own.
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    lookupIndex : int
+      Passed on as it is.
+
+    options : QQmlJSScopesByIdOptions
+      Passed on as its number. May be left out, as in Qt: it is then
+      QQmlJSScopesByIdOptions.Default.
+
+    Returns
+    -------
+
+    QQmlJSRegisterContent
+      A new cute QQmlJSRegisterContent around the copy Qt gave back. Python
+      owns it.
+    """
+    #  QQmlJSRegisterContent
+    #      QQmlJSTypeResolver::scopedType(QQmlJSRegisterContent scope, const
+    #      QString &name, int lookupIndex, QQmlJSScopesByIdOptions options)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK18QQmlJSTypeResolver10scopedTypeE21QQmlJSRegisterContent'
+        'RK7QStringi6QFlagsI22QQmlJSScopesByIdOptionE',
+        self._valueOf(scope), name, lookupIndex, options.value,
     )
     from . import QQmlJSRegisterContent
     return QQmlJSRegisterContent._cuteOwning(address)
@@ -2442,31 +2490,6 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
         "QQmlJSTypeResolver::scopeForLocation(const "
         "QV4::CompiledData::Location &location) const': gives a type Python "
         "has no way to take yet.")
-
-  @staticmethod
-  def scopedType(*__, **_) -> Never:
-    """
-    - Qt's 'QQmlJSScope::ConstPtr QQmlJSTypeResolver::scopedType(const
-      QQmlJSScope::ConstPtr &scope, const QString &name,
-      QQmlJSScopesByIdOptions options) const': names 'QQmlJSScope::ConstPtr',
-      which has no cute class yet.
-    - Qt's 'QQmlJSRegisterContent
-      QQmlJSTypeResolver::scopedType(QQmlJSRegisterContent scope, const
-      QString &name, int lookupIndex, QQmlJSScopesByIdOptions options)
-      const': names the enum 'QQmlJSScopesByIdOption', whose class cannot be
-      named here.
-    """
-    raise NotImplementedError(
-        "'QQmlJSTypeResolver.scopedType' has no cute function yet. Qt's "
-        "'QQmlJSScope::ConstPtr QQmlJSTypeResolver::scopedType(const "
-        "QQmlJSScope::ConstPtr &scope, const QString &name, "
-        "QQmlJSScopesByIdOptions options) const': names "
-        "'QQmlJSScope::ConstPtr', which has no cute class yet. Qt's "
-        "'QQmlJSRegisterContent "
-        "QQmlJSTypeResolver::scopedType(QQmlJSRegisterContent scope, const "
-        "QString &name, int lookupIndex, QQmlJSScopesByIdOptions options) "
-        "const': names the enum 'QQmlJSScopesByIdOption', whose class "
-        "cannot be named here.")
 
   @staticmethod
   def selectConstructor(*__, **_) -> Never:

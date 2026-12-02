@@ -20,6 +20,7 @@
     "ritual_ZNK17QmlPressureSensor6sensorEv": ["address", "address"],
     "ritual_ZNK17QmlPressureSensor13createReadingEv": ["address", "address"],
     "ritual_take_QmlPressureSensor": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QmlPressureSensor": ["address"],
     "ritual_own_ZNK17QmlPressureSensor6sensorEv": ["address", "address"],
     "ritual_own_ZNK17QmlPressureSensor13createReadingEv": [
       "address", "address"

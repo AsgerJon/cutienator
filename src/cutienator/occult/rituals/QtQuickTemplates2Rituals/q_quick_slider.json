@@ -106,6 +106,7 @@
     "ritual_ZN12QQuickSlider6d_funcEv": ["address", "address"],
     "ritual_ZNK12QQuickSlider6d_funcEv": ["address", "address"],
     "ritual_take_QQuickSlider": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickSlider": ["address"],
     "ritual_own_ZN12QQuickSlider13keyPressEventEP9QKeyEvent": [
       "nothing", "address", "address"
     ],

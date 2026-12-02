@@ -128,9 +128,12 @@ class QAccessibleQuickApplicationWindow(QAccessibleQuickWindow, QAccessibleAttri
     """
     #  QList<QAccessible::Attribute>
     #      QAccessibleQuickApplicationWindow::attributeKeys() const
-    address = self.uglySide.call(
-        'ritual_ZNK33QAccessibleQuickApplicationWindow13attributeKeysEv',
-    )
+    ritual = 'ritual_ZNK33QAccessibleQuickApplicationWindow13attributeKeysEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK33QAccessibleQuickApplicationWindow13attributeKeys'
+          'Ev')
+    address = self.uglySide.call(ritual)
     return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)

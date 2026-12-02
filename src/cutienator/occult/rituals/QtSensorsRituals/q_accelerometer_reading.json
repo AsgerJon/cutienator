@@ -36,6 +36,7 @@
     "ritual_take_QAccelerometerReading": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAccelerometerReading": ["address"],
     "ritual_own_ZN21QAccelerometerReading14copyValuesFromEP14QSensorReading": [
       "nothing", "address", "address"
     ]

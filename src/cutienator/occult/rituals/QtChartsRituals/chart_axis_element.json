@@ -199,6 +199,7 @@
       "address", "address"
     ],
     "ritual_take_ChartAxisElement": ["bool", "address", "chars", "address"],
+    "ritual_method_list_ChartAxisElement": ["address"],
     "ritual_own_ZNK16ChartAxisElement9animationEv": ["address", "address"],
     "ritual_own_ZNK16ChartAxisElement12boundingRectEv": [
       "address", "address"
@@ -247,6 +248,9 @@
     "ritual_get_16ChartAxisElement16m_labelsEditable": ["bool", "address"],
     "ritual_set_16ChartAxisElement16m_labelsEditable": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN16ChartAxisElementC1EP13QAbstractAxisP13QGraphicsItemb": [
+      "address", "address", "address", "bool"
     ]
   }
 }

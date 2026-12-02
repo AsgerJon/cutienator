@@ -72,8 +72,8 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
   ------------------
 
   1 of the 14 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -469,14 +469,14 @@ class QAbstractObjectRegistryRefPrivate(QObjectPrivate):
     Qt's
     'QAbstractObjectRegistryRefPrivate::QAbstractObjectRegistryRefPrivate(
     QQmlEngine *engine)': the class is abstract, so C++ cannot make one, and
-    the C++ class of ours does not fill in every function it leaves open.
+    the Cute++ class does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QAbstractObjectRegistryRefPrivate.__init__' has no cute function "
         "yet. Qt's "
         "'QAbstractObjectRegistryRefPrivate::QAbstractObjectRegistryRefPriva"
         "te(QQmlEngine *engine)': the class is abstract, so C++ cannot make "
-        "one, and the C++ class of ours does not fill in every function it "
+        "one, and the Cute++ class does not fill in every function it "
         "leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

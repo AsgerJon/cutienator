@@ -605,6 +605,146 @@ inline void QSGSoftwareThreadedRenderLoop::startOrStopAnimationTimer()
         animationTimer = startTimer(qsgrl_animation_interval());
     }
 }
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarethreadedrenderloop.cpp, line 52, as local:qsgsoftwarethreadedrenderloop.cpp:QSGSoftwareSyncEvent
+class QSGSoftwareSyncEvent : public QSGSoftwareWindowEvent
+{
+public:
+    QSGSoftwareSyncEvent(QQuickWindow *c, bool inExpose, bool force)
+        : QSGSoftwareWindowEvent(c, QEvent::Type(WM_RequestSync))
+        , size(c->size())
+        , dpr(c->effectiveDevicePixelRatio())
+        , syncInExpose(inExpose)
+        , forceRenderPass(force) { }
+    QSize size;
+    float dpr;
+    bool syncInExpose;
+    bool forceRenderPass;
+};
+
+//  from ../qtdeclarative/src/quick/scenegraph/adaptations/software/qsgsoftwarethreadedrenderloop.cpp, line 191, as local:qsgsoftwarethreadedrenderloop.cpp:QSGSoftwareRenderThread::event
+inline bool QSGSoftwareRenderThread::event(QEvent *e)
+{
+    switch ((int)e->type()) {
+
+    case WM_Obscure:
+        Q_ASSERT(!exposedWindow || exposedWindow == static_cast<QSGSoftwareWindowEvent *>(e)->window);
+        qCDebug(QSG_RASTER_LOG_RENDERLOOP) << "RT - WM_Obscure" << exposedWindow;
+        mutex.lock();
+        if (exposedWindow) {
+            QQuickWindowPrivate::get(exposedWindow)->fireAboutToStop();
+            qCDebug(QSG_RASTER_LOG_RENDERLOOP, "RT - WM_Obscure - window removed");
+            exposedWindow = nullptr;
+            delete backingStore;
+            backingStore = nullptr;
+        }
+        waitCondition.wakeOne();
+        mutex.unlock();
+        return true;
+
+    case WM_RequestSync: {
+        QSGSoftwareSyncEvent *wme = static_cast<QSGSoftwareSyncEvent *>(e);
+        if (sleeping)
+            stopEventProcessing = true;
+        exposedWindow = wme->window;
+        if (backingStore == nullptr)
+            backingStore = new QBackingStore(exposedWindow);
+        if (backingStore->size() != exposedWindow->size())
+            backingStore->resize(exposedWindow->size());
+        qCDebug(QSG_RASTER_LOG_RENDERLOOP) << "RT - WM_RequestSync" << exposedWindow;
+        pendingUpdate |= SyncRequest;
+        if (wme->syncInExpose) {
+            qCDebug(QSG_RASTER_LOG_RENDERLOOP, "RT - WM_RequestSync - triggered from expose");
+            pendingUpdate |= ExposeRequest;
+        }
+        if (wme->forceRenderPass) {
+            qCDebug(QSG_RASTER_LOG_RENDERLOOP, "RT - WM_RequestSync - repaint regardless");
+            pendingUpdate |= RepaintRequest;
+        }
+        return true;
+    }
+
+    case WM_TryRelease: {
+        qCDebug(QSG_RASTER_LOG_RENDERLOOP, "RT - WM_TryRelease");
+        mutex.lock();
+        renderLoop->lockedForSync = true;
+        QSGSoftwareTryReleaseEvent *wme = static_cast<QSGSoftwareTryReleaseEvent *>(e);
+        // Only when no windows are exposed anymore or we are shutting down.
+        if (!exposedWindow || wme->destroying) {
+            qCDebug(QSG_RASTER_LOG_RENDERLOOP, "RT - WM_TryRelease - invalidating rc");
+            if (wme->window) {
+                QQuickWindowPrivate *wd = QQuickWindowPrivate::get(wme->window);
+                if (wme->destroying) {
+                    // Bye bye nodes...
+                    wd->cleanupNodesOnShutdown();
+                }
+                rc->invalidate();
+                QCoreApplication::processEvents();
+                QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+                if (wme->destroying)
+                    wd->animationController.reset();
+            }
+            if (wme->destroying)
+                active = false;
+            if (sleeping)
+                stopEventProcessing = true;
+        } else {
+            qCDebug(QSG_RASTER_LOG_RENDERLOOP, "RT - WM_TryRelease - not releasing because window is still active");
+        }
+        waitCondition.wakeOne();
+        renderLoop->lockedForSync = false;
+        mutex.unlock();
+        return true;
+    }
+
+    case WM_Grab: {
+        qCDebug(QSG_RASTER_LOG_RENDERLOOP, "RT - WM_Grab");
+        QSGSoftwareGrabEvent *wme = static_cast<QSGSoftwareGrabEvent *>(e);
+        Q_ASSERT(wme->window);
+        Q_ASSERT(wme->window == exposedWindow || !exposedWindow);
+        mutex.lock();
+        if (wme->window) {
+            // Grabbing is generally done by rendering a frame and reading the
+            // color buffer contents back, without presenting, and then
+            // creating a QImage from the returned data. It is terribly
+            // inefficient since it involves a full blocking wait for the GPU.
+            // However, our hands are tied by the existing, synchronous APIs of
+            // QQuickWindow and such.
+            QQuickWindowPrivate *wd = QQuickWindowPrivate::get(wme->window);
+            auto softwareRenderer = static_cast<QSGSoftwareRenderer*>(wd->renderer);
+            if (softwareRenderer)
+                softwareRenderer->setBackingStore(backingStore);
+            rc->initialize(nullptr);
+            wd->syncSceneGraph();
+            rc->endSync();
+            wd->renderSceneGraph();
+            *wme->image = backingStore->handle()->toImage();
+        }
+        qCDebug(QSG_RASTER_LOG_RENDERLOOP, "RT - WM_Grab - waking gui to handle result");
+        waitCondition.wakeOne();
+        mutex.unlock();
+        return true;
+    }
+
+    case WM_PostJob: {
+        qCDebug(QSG_RASTER_LOG_RENDERLOOP, "RT - WM_PostJob");
+        QSGSoftwareJobEvent *wme = static_cast<QSGSoftwareJobEvent *>(e);
+        Q_ASSERT(wme->window == exposedWindow);
+        if (exposedWindow) {
+            wme->job->run();
+            delete wme->job;
+            wme->job = nullptr;
+            qCDebug(QSG_RASTER_LOG_RENDERLOOP, "RT - WM_PostJob - job done");
+        }
+        return true;
+    }
+
+    default:
+        break;
+    }
+
+    return QThread::event(e);
+}
 //  -----------------------------------------------------------------------
 
 //  A QSGSoftwareThreadedRenderLoop that Python can take functions over in. Every QSGSoftwareThreadedRenderLoop
@@ -1053,6 +1193,49 @@ public:
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QSGSoftwareThreadedRenderLoop::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QSGSoftwareThreadedRenderLoop::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QSGSoftwareThreadedRenderLoop::metaObject() const
@@ -1301,6 +1484,13 @@ bool ritual_take_QSGSoftwareThreadedRenderLoop(
     const char *key,
     void *call) {
   return static_cast<CuteQSGSoftwareThreadedRenderLoop *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for QSGSoftwareThreadedRenderLoop, for the
+//      extra method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QSGSoftwareThreadedRenderLoop() {
+  return &QSGSoftwareThreadedRenderLoop::staticMetaObject;
 }
 
 //  void QSGSoftwareThreadedRenderLoop::show(QQuickWindow *window)

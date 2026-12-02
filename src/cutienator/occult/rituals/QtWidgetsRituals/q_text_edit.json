@@ -282,6 +282,7 @@
     ],
     "ritual_ZN9QTextEdit7zoomInFEf": ["nothing", "address", "float"],
     "ritual_take_QTextEdit": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTextEdit": ["address"],
     "ritual_own_ZN9QTextEdit12loadResourceEiRK4QUrl": [
       "address", "address", "int", "address"
     ],

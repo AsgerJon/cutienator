@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/6.12.0/QtQuick/private/qquickanimatorjob_p.h, Qt 6.12.0. Changes
 //  made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQml/6.12.0/QtQml/private/qtqmlglobal_p.h>
 #include <QtQuick/6.12.0/QtQuick/private/qtquickglobal_p.h>
 #include <QtQuick/QtQuick>
@@ -644,4 +646,45 @@ void ritual_set_17QQuickAnimatorJob11m_isUniform(
     QQuickAnimatorJob *self,
     uint value) {
   self->m_isUniform = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QQuickAnimatorJob *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QQuickAnimatorJob *> *ritual_qset_make_QQuickAnimatorJob_ptr() {
+  return new QSet<QQuickAnimatorJob *>();
+}
+
+//  void QSet<QQuickAnimatorJob *>::insert(const QQuickAnimatorJob * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QQuickAnimatorJob_ptr(
+    QSet<QQuickAnimatorJob *> *self,
+    QQuickAnimatorJob *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QQuickAnimatorJob *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QQuickAnimatorJob_ptr(
+    const QSet<QQuickAnimatorJob *> *self) {
+  return self->size();
+}
+
+//  const QQuickAnimatorJob * &QSet<QQuickAnimatorJob
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QQuickAnimatorJob *ritual_qset_at_QQuickAnimatorJob_ptr(
+    const QSet<QQuickAnimatorJob *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QQuickAnimatorJob *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QQuickAnimatorJob_ptr(
+    QSet<QQuickAnimatorJob *> *self) {
+  delete self;
 }

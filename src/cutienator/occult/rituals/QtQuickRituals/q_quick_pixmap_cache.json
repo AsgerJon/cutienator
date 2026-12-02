@@ -17,6 +17,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QQuickPixmapCache": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickPixmapCache": ["address"],
     "ritual_get_17QQuickPixmapCache21m_unreferencedPixmaps": [
       "address", "address"
     ],

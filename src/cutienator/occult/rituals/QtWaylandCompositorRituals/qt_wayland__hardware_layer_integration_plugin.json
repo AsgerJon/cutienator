@@ -25,6 +25,10 @@
     ],
     "ritual_take_QtWayland_HardwareLayerIntegrationPlugin": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_method_list_QtWayland_HardwareLayerIntegrationPlugin": ["address"],
+    "ritual_ZN9QtWayland30HardwareLayerIntegrationPluginC1EP7QObject": [
+      "address", "address"
     ]
   }
 }

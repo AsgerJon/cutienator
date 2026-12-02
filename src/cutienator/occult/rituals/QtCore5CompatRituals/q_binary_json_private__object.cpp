@@ -61,6 +61,67 @@ inline uint Object::indexOf(QStringView key, bool *exists) const
     return min;
 }
 }  // namespace QBinaryJsonPrivate
+
+//  from ../qt5compat/src/core5/serialization/qbinaryjson.cpp, line 534, as _ZNK18QBinaryJsonPrivate5Value13isValidHelperEPKNS_4BaseER15QVarLengthArrayINS_12IsValidFrameELx16EE
+namespace QBinaryJsonPrivate {
+inline bool Value::isValidHelper(const Base *b, IsValidStack &stack) const
+{
+    switch (type()) {
+    case QJsonValue::Null:
+    case QJsonValue::Bool:
+        return true;
+    case QJsonValue::Double:
+        return isLatinOrIntValue() || isValidValueOffset(value(), b->tableOffset);
+    case QJsonValue::String:
+        if (!isValidValueOffset(value(), b->tableOffset))
+            return false;
+        if (isLatinOrIntValue())
+            return asLatin1String(b).isValid(b->tableOffset - value());
+        return asString(b).isValid(b->tableOffset - value());
+    case QJsonValue::Array:
+    case QJsonValue::Object:
+        // do not recurse, instead only check the offset and push the nested
+        // object check on the stack
+        if (isValidValueOffset(value(), b->tableOffset)) {
+            stack.push_back(IsValidFrame(base(b), b->tableOffset - value()));
+            return true;
+        } else {
+            return false;
+        }
+    default:
+        return false;
+    }
+}
+}  // namespace QBinaryJsonPrivate
+
+//  from ../qt5compat/src/core5/serialization/qbinaryjson.cpp, line 435, as _ZNK18QBinaryJsonPrivate6Object13isValidHelperEjR15QVarLengthArrayINS_12IsValidFrameELx16EE
+namespace QBinaryJsonPrivate {
+inline bool Object::isValidHelper(uint maxSize, IsValidStack &stack) const
+{
+    if (!isAlignedOffset(tableOffset))
+        return false;
+
+    if (size > maxSize || tableOffset + length() * sizeof(offset) > size)
+        return false;
+
+    QString lastKey;
+    for (uint i = 0; i < length(); ++i) {
+        const uint entryOffset = table()[i];
+        if (!isAlignedOffset(entryOffset) || entryOffset + sizeof(Entry) >= tableOffset)
+            return false;
+        const Entry *e = entryAt(i);
+        if (!e->isValid(tableOffset - entryOffset))
+            return false;
+        const QString key = e->key();
+        if (key < lastKey)
+            return false;
+        if (!e->value.isValidHelper(this, stack))
+            return false;
+        lastKey = key;
+    }
+    return true;
+}
+}  // namespace QBinaryJsonPrivate
 //  -----------------------------------------------------------------------
 
 //  const Entry *QBinaryJsonPrivate::Object::entryAt(uint i) const

@@ -33,6 +33,7 @@
       "address", "address", "address", "address", "int", "address"
     ],
     "ritual_take_QQuickScriptAction": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickScriptAction": ["address"],
     "ritual_own_ZN18QQuickScriptAction10transitionER5QListI17QQuickStateActionERS0_I12QQmlPropertyEN23QQuickAbstractAnimation19TransitionDirectionEP7QObject": [
       "address", "address", "address", "address", "int", "address"
     ]

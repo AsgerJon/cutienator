@@ -1,0 +1,189 @@
+"""
+TestCuteQSet tests the cute QSet, the sets of Qt, on made-up rituals.
+"""
+#  Apache-2.0 license
+#  Copyright (c) 2026 Asger Jon Vistisen
+from __future__ import annotations
+
+import weakref
+from typing import TYPE_CHECKING
+from unittest import mock
+
+from worktoy.work_test import BaseTest
+
+from cutienator.cute import CuteMixin, MetaCute, WAIT
+from cutienator.occult import Rituals, Ugly
+from cutienator.QtCore import QSet
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Any, Dict, List
+
+#  Addresses no real object has, one for each object that needs one.
+_FAKE = 0x7eb00000
+
+
+class TestCuteQSet(BaseTest):
+  """
+  Tests 'QSet' on made-up rituals: 'Rituals.call' and 'callFrom' run
+  every ritual 'ritual_qset_ROLE_TAG' on a list of Python per made-up
+  address, in 'self.sets', keeping one of equal elements as Qt does.
+  'self.Item' is a made-up value class whose set kind 'self._items'
+  completes. The table of kinds is fresh for each test.
+  """
+
+  __count__ = 0
+
+  def setUp(self) -> None:
+    """A fresh table of kinds, a made-up value class, and the rituals
+    of the sets on 'self.sets'."""
+    super().setUp()
+    for name in ('__made_classes__', '__waiting_fields__'):
+      patcher = mock.patch.object(MetaCute, name, dict())
+      patcher.start()
+      self.addCleanup(patcher.stop)
+
+    class Item(CuteMixin, metaclass=MetaCute):
+      __qt_class__ = 'Item'
+      __delete_ritual__ = 'item_drop'
+
+    self.Item = Item
+    self.sets = dict()  # type: Dict[int, List[Any]]
+    for patcher in (
+        mock.patch.object(QSet, '__set_kinds__', None),
+        mock.patch.object(Rituals, 'call', self._call),
+        mock.patch.object(
+            Rituals, 'callFrom',
+            lambda partName, name, *args: self._call(name, *args)),
+        mock.patch.object(
+            Ugly, '__by_address__', weakref.WeakValueDictionary()),
+    ):
+      patcher.start()
+      self.addCleanup(patcher.stop)
+
+  @classmethod
+  def _address(cls) -> int:
+    """A made-up address, another for each call."""
+    cls.__count__ += 1
+    return _FAKE + 64 * cls.__count__
+
+  def _call(self, name: str, *args: Any) -> Any:
+    """Runs a made-up ritual of a set on 'self.sets'; any other ritual
+    gives None."""
+    if not name.startswith('ritual_qset_'):
+      return None
+    role = name.split('_')[2]
+    if role == 'make':
+      address = self._address()
+      self.sets[address] = []
+      return address
+    held = self.sets[args[0]]
+    if role == 'add':
+      if args[1] not in held:
+        held.append(args[1])
+    elif role == 'size':
+      return len(held)
+    elif role == 'at':
+      return held[args[1]]
+    return None
+
+  def _items(self) -> type:
+    """The kind of sets of 'Item', completed."""
+    return QSet.createKind(
+        self.Item, 'address',
+        **{role: 'ritual_qset_%s_Item' % role
+           for role in ('make', 'add', 'size', 'at', 'drop')})
+
+  def test_kinds_of_numbers_and_text(self) -> None:
+    """Numbers by Python's class or Qt's name, text by 'str'; each kind
+    made once."""
+    self.assertIs(QSet[int], QSet['int'])
+    self.assertIs(QSet[int], QSet['qint32'])
+    self.assertIs(QSet['glyph_t'], QSet['quint32'])
+    self.assertIs(QSet[float], QSet['qreal'])
+    self.assertEqual(QSet[str].__name__, 'QSet[str]')
+    self.assertEqual(
+        QSet[str].__set_rituals__['at'], 'ritual_qset_at_QString')
+    self.assertEqual(QSet['quint32'].__qt_class__, 'QSet<quint32>')
+
+  def test_refusals(self) -> None:
+    """What Qt has no set of, a kind subscripted, and 'QSet' alone."""
+    with self.assertRaises(TypeError):
+      QSet[dict]
+    with self.assertRaises(TypeError):
+      QSet['long']
+    with self.assertRaises(TypeError):
+      QSet[int][int]
+    with self.assertRaises(TypeError):
+      QSet()
+    with self.assertRaises(TypeError):
+      QSet[None]
+
+  def test_made_and_read(self) -> None:
+    """A set of numbers made of a set of Python, read by 'len', 'for'
+    and 'in'; one of equal elements kept; 'insert'."""
+    numbers = QSet[int]({1, 2, 3})
+    self.assertEqual(len(numbers), 3)
+    self.assertEqual(sorted(numbers), [1, 2, 3])
+    self.assertIn(2, numbers)
+    self.assertNotIn(4, numbers)
+    numbers.insert(4)
+    numbers.insert(4)
+    self.assertEqual(len(numbers), 4)
+    self.assertEqual(len(QSet[int]([1, 1, 2])), 2)
+    self.assertEqual(len(QSet[str](('a', 'b'))), 2)
+    self.assertEqual(len(QSet[str]()), 0)
+    self.assertTrue(str(QSet[int]([5])).startswith('QSet[int]({5'))
+
+  def test_element_refused(self) -> None:
+    """An element of another class is refused on the line making the
+    set, and by 'insert'; a float is no element of a set of int."""
+    with self.assertRaises(TypeError):
+      QSet[int](['a'])
+    with self.assertRaises(TypeError):
+      QSet[int]([1.5])
+    numbers = QSet[int]()
+    with self.assertRaises(TypeError):
+      numbers.insert('a')
+    self.assertEqual(len(QSet[float]([1, 2.5])), 2)
+
+  def test_cast(self) -> None:
+    """A set, frozenset, list or tuple of Python stands for a set of
+    the kind where every element fits."""
+    kind = QSet[int]
+    for given in ({1}, frozenset({1}), [1], (1,)):
+      self.assertIsInstance(kind.__cast_as__(given), kind)
+    self.assertIs(kind.__cast_as__({'a'}), NotImplemented)
+    self.assertIs(kind.__cast_as__(1), NotImplemented)
+    self.assertIs(QSet.__cast_as__({1}), NotImplemented)
+
+  def test_kind_of_a_class(self) -> None:
+    """A kind completed by 'createKind'; named first by a 'WAIT', then
+    completed; another class of the same name refused."""
+    late = QSet[WAIT['Item']]
+    self.assertEqual(late.__name__, 'QSet[Item]')
+    kind = self._items()
+    self.assertIs(kind, late)
+    self.assertIs(QSet[self.Item], kind)
+    self.assertEqual(kind.__set_rituals__['add'], 'ritual_qset_add_Item')
+
+    class Item(CuteMixin, metaclass=MetaCute):
+      __qt_class__ = 'Item'
+
+    with self.assertRaises(TypeError):
+      QSet[Item]
+
+  def test_named_kind(self) -> None:
+    """A kind Qt gives a name of its own is named so."""
+    kind = QSet.createKind(
+        self.Item, 'address', name='ItemSet',
+        **{role: 'ritual_qset_%s_Item' % role
+           for role in ('make', 'add', 'size', 'at', 'drop')})
+    self.assertEqual(kind.__name__, 'ItemSet')
+
+  def test_kind_never_completed(self) -> None:
+    """A kind named by a 'WAIT' whose class no part brings in is
+    refused when a set of it is made."""
+    with mock.patch.object(Rituals, 'getComponents', return_value=()):
+      late = QSet[WAIT['Nowhere']]
+      with self.assertRaises(TypeError):
+        late()

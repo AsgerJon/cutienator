@@ -165,8 +165,8 @@ class QTableView(QAbstractItemView):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTableView'
 
-  #  A C++ QTableView Python makes is of a C++ class of ours, in which Python
-  #  can take functions over. This ritual hands one over; see
+  #  A C++ QTableView Python makes is of a Cute++ class, in which Python can
+  #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTableView'
 
@@ -605,7 +605,10 @@ class QTableView(QAbstractItemView):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QModelIndexList QTableView::selectedIndexes() const
-    address = self.uglySide.call('ritual_ZNK10QTableView15selectedIndexesEv')
+    ritual = 'ritual_ZNK10QTableView15selectedIndexesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK10QTableView15selectedIndexesEv'
+    address = self.uglySide.call(ritual)
     from ..QtCore import QModelIndex
     return QList[QModelIndex]._cuteOwning(address)
 

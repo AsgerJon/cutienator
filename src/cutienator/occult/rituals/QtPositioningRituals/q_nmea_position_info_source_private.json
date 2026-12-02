@@ -57,6 +57,7 @@
     "ritual_take_QNmeaPositionInfoSourcePrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QNmeaPositionInfoSourcePrivate": ["address"],
     "ritual_own_ZN30QNmeaPositionInfoSourcePrivate10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],

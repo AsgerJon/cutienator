@@ -60,6 +60,7 @@
       "address", "address", "address"
     ],
     "ritual_take_PieChartItem": ["bool", "address", "chars", "address"],
+    "ritual_method_list_PieChartItem": ["address"],
     "ritual_own_ZNK12PieChartItem12boundingRectEv": ["address", "address"],
     "ritual_own_ZN12PieChartItem5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget": [
       "nothing", "address", "address", "address", "address"

@@ -183,6 +183,7 @@
     ],
     "ritual_take_QItemModelScatterDataProxy": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QItemModelScatterDataProxy": ["address"]
   }
 }

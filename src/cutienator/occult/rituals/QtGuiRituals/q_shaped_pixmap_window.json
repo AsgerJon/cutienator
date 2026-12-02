@@ -35,6 +35,7 @@
     "ritual_take_QShapedPixmapWindow": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QShapedPixmapWindow": ["address"],
     "ritual_own_ZN19QShapedPixmapWindow10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"
     ],

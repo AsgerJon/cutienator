@@ -173,6 +173,7 @@
     "ritual_ZN16QFileSystemModel6d_funcEv": ["address", "address"],
     "ritual_ZNK16QFileSystemModel6d_funcEv": ["address", "address"],
     "ritual_take_QFileSystemModel": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QFileSystemModel": ["address"],
     "ritual_own_ZNK16QFileSystemModel5indexEiiRK11QModelIndex": [
       "address", "address", "int", "int", "address"
     ],
@@ -224,6 +225,11 @@
     "ritual_own_ZN16QFileSystemModel5eventEP6QEvent": [
       "bool", "address", "address"
     ],
-    "ritual_drop_QFileSystemModel__QFile_Permissions": ["nothing", "address"]
+    "ritual_drop_QFileSystemModel__QFile_Permissions": ["nothing", "address"],
+    "ritual_own_ZNK16QFileSystemModel9mimeTypesEv": ["address", "address"],
+    "ritual_own_ZNK16QFileSystemModel8mimeDataERK5QListI11QModelIndexE": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZNK16QFileSystemModel9roleNamesEv": ["address", "address"]
   }
 }

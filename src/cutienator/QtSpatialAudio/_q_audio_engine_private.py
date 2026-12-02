@@ -89,8 +89,8 @@ class QAudioEnginePrivate(QObjectPrivate):
 
   7 of the 32 functions Qt declares: 6 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 the class
-  is abstract, so C++ cannot make one, and the C++ class of ours does not
-  fill in every function it leaves open.
+  is abstract, so C++ cannot make one, and the Cute++ class does not fill in
+  every function it leaves open.
 
   What to expect
   --------------
@@ -403,8 +403,8 @@ class QAudioEnginePrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAudioEnginePrivate'
 
-  #  A C++ QAudioEnginePrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QAudioEnginePrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAudioEnginePrivate'
 
@@ -871,14 +871,14 @@ class QAudioEnginePrivate(QObjectPrivate):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QAudioEnginePrivate::QAudioEnginePrivate(int sampleRate)': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    class is abstract, so C++ cannot make one, and the Cute++ class does not
+    fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QAudioEnginePrivate.__init__' has no cute function yet. Qt's "
         "'QAudioEnginePrivate::QAudioEnginePrivate(int sampleRate)': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+        "class is abstract, so C++ cannot make one, and the Cute++ class "
+        "does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

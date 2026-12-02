@@ -54,6 +54,7 @@
     "ritual_ZN16QHBarModelMapper18columnCountChangedEv": [
       "nothing", "address"
     ],
-    "ritual_take_QHBarModelMapper": ["bool", "address", "chars", "address"]
+    "ritual_take_QHBarModelMapper": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHBarModelMapper": ["address"]
   }
 }

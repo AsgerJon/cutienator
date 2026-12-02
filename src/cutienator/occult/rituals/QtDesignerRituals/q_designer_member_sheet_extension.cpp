@@ -21,10 +21,12 @@ typedef bool (*CuteQDesignerMemberSheetExtensionCall8)(const void *, int, int *)
 typedef bool (*CuteQDesignerMemberSheetExtensionCall9)(const void *, int, int *);
 typedef QString * (*CuteQDesignerMemberSheetExtensionCall10)(const void *, int, int *);
 typedef QString * (*CuteQDesignerMemberSheetExtensionCall11)(const void *, int, int *);
+typedef const QList<QByteArray> * (*CuteQDesignerMemberSheetExtensionCall12)(const void *, int, int *);
+typedef const QList<QByteArray> * (*CuteQDesignerMemberSheetExtensionCall13)(const void *, int, int *);
 class CuteQDesignerMemberSheetExtension : public QDesignerMemberSheetExtension {
 public:
   using QDesignerMemberSheetExtension::QDesignerMemberSheetExtension;
-  void *taken[12] = {};
+  void *taken[14] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK29QDesignerMemberSheetExtension5countEv")) {
@@ -75,156 +77,188 @@ public:
       taken[11] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZNK29QDesignerMemberSheetExtension14parameterTypesEi")) {
+      taken[12] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK29QDesignerMemberSheetExtension14parameterNamesEi")) {
+      taken[13] = call;
+      return true;
+    }
     return false;
   }
 
   //  int QDesignerMemberSheetExtension::count() const
   int count() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetExtensionCall0 call = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetExtensionCall0 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int QDesignerMemberSheetExtension::indexOf(const QString &name) const
   int indexOf(const QString &name) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetExtensionCall1 call = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall1>(taken[1]);
-      int given = call(this, &name, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetExtensionCall1 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  QString QDesignerMemberSheetExtension::memberName(int index) const
   QString memberName(int index) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetExtensionCall2 call = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall2>(taken[2]);
-      QString * given = call(this, index, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetExtensionCall2 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall2>(taken[2]);
+      QString * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QString QDesignerMemberSheetExtension::memberGroup(int index) const
   QString memberGroup(int index) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetExtensionCall3 call = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall3>(taken[3]);
-      QString * given = call(this, index, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetExtensionCall3 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall3>(taken[3]);
+      QString * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  void QDesignerMemberSheetExtension::setMemberGroup(int index, const
   //      QString &group)
   void setMemberGroup(int index, const QString &group) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetExtensionCall4 call = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall4>(taken[4]);
-      call(this, index, &group, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetExtensionCall4 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall4>(taken[4]);
+      cuteCall(this, index, &group, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QDesignerMemberSheetExtension::isVisible(int index) const
   bool isVisible(int index) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetExtensionCall5 call = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall5>(taken[5]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetExtensionCall5 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QDesignerMemberSheetExtension::setVisible(int index, bool b)
   void setVisible(int index, bool b) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetExtensionCall6 call = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall6>(taken[6]);
-      call(this, index, b, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetExtensionCall6 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall6>(taken[6]);
+      cuteCall(this, index, b, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QDesignerMemberSheetExtension::isSignal(int index) const
   bool isSignal(int index) const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetExtensionCall7 call = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall7>(taken[7]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetExtensionCall7 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QDesignerMemberSheetExtension::isSlot(int index) const
   bool isSlot(int index) const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetExtensionCall8 call = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall8>(taken[8]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetExtensionCall8 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QDesignerMemberSheetExtension::inheritedFromWidget(int index)
   //      const
   bool inheritedFromWidget(int index) const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetExtensionCall9 call = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall9>(taken[9]);
-      bool given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetExtensionCall9 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  QString QDesignerMemberSheetExtension::declaredInClass(int index)
   //      const
   QString declaredInClass(int index) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetExtensionCall10 call = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall10>(taken[10]);
-      QString * given = call(this, index, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetExtensionCall10 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall10>(taken[10]);
+      QString * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QString QDesignerMemberSheetExtension::signature(int index) const
   QString signature(int index) const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQDesignerMemberSheetExtensionCall11 call = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall11>(taken[11]);
-      QString * given = call(this, index, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetExtensionCall11 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall11>(taken[11]);
+      QString * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
+  }
+
+  //  QList<QByteArray> QDesignerMemberSheetExtension::parameterTypes(int
+  //      index) const
+  QList<QByteArray> parameterTypes(int index) const override {
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetExtensionCall12 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall12>(taken[12]);
+      const QList<QByteArray> * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QList<QByteArray>();
+  }
+
+  //  QList<QByteArray> QDesignerMemberSheetExtension::parameterNames(int
+  //      index) const
+  QList<QByteArray> parameterNames(int index) const override {
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQDesignerMemberSheetExtensionCall13 cuteCall = reinterpret_cast<CuteQDesignerMemberSheetExtensionCall13>(taken[13]);
+      const QList<QByteArray> * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QList<QByteArray>();
   }
 };
 
@@ -359,4 +393,14 @@ bool ritual_take_QDesignerMemberSheetExtension(
     const char *key,
     void *call) {
   return static_cast<CuteQDesignerMemberSheetExtension *>(self)->take(key, call);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QDesignerMemberSheetExtension::QDesignerMemberSheetExtension()
+extern "C" Q_DECL_EXPORT
+QDesignerMemberSheetExtension *ritual_ZN29QDesignerMemberSheetExtensionC1Ev() {
+  return new CuteQDesignerMemberSheetExtension();
 }

@@ -47,6 +47,7 @@
     "ritual_ZN13QModbusDevice4openEv": ["bool", "address"],
     "ritual_ZN13QModbusDevice5closeEv": ["nothing", "address"],
     "ritual_take_QModbusDevice": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QModbusDevice": ["address"],
     "ritual_list_make_QModbusDevice__IntermediateError": ["address"],
     "ritual_list_add_QModbusDevice__IntermediateError": [
       "nothing", "address", "int"

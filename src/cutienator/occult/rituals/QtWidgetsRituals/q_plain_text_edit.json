@@ -283,6 +283,7 @@
     "ritual_ZNK14QPlainTextEdit15getPaintContextEv": ["address", "address"],
     "ritual_ZN14QPlainTextEdit7zoomInFEf": ["nothing", "address", "float"],
     "ritual_take_QPlainTextEdit": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPlainTextEdit": ["address"],
     "ritual_own_ZN14QPlainTextEdit12loadResourceEiRK4QUrl": [
       "address", "address", "int", "address"
     ],

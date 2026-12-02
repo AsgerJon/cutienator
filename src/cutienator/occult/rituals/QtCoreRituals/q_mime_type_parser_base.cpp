@@ -68,6 +68,140 @@ inline bool QMimeTypeParserBase::parseNumber(QStringView n, int *target, QString
     }
     return true;
 }
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 27, as local:qmimetypeparser.cpp:subClassTagC
+static const char subClassTagC[] = "sub-class-of";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 28, as local:qmimetypeparser.cpp:commentTagC
+static const char commentTagC[] = "comment";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 29, as local:qmimetypeparser.cpp:genericIconTagC
+static const char genericIconTagC[] = "generic-icon";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 30, as local:qmimetypeparser.cpp:iconTagC
+static const char iconTagC[] = "icon";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 32, as local:qmimetypeparser.cpp:globTagC
+static const char globTagC[] = "glob";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 33, as local:qmimetypeparser.cpp:globDeleteAllTagC
+static const char globDeleteAllTagC[] = "glob-deleteall";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 34, as local:qmimetypeparser.cpp:aliasTagC
+static const char aliasTagC[] = "alias";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 35, as local:qmimetypeparser.cpp:patternAttributeC
+static const char patternAttributeC[] = "pattern";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 36, as local:qmimetypeparser.cpp:weightAttributeC
+static const char weightAttributeC[] = "weight";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 37, as local:qmimetypeparser.cpp:caseSensitiveAttributeC
+static const char caseSensitiveAttributeC[] = "case-sensitive";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 38, as local:qmimetypeparser.cpp:localeAttributeC
+static const char localeAttributeC[] = "xml:lang";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 40, as local:qmimetypeparser.cpp:magicTagC
+static const char magicTagC[] = "magic";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 41, as local:qmimetypeparser.cpp:priorityAttributeC
+static const char priorityAttributeC[] = "priority";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 43, as local:qmimetypeparser.cpp:matchTagC
+static const char matchTagC[] = "match";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 44, as local:qmimetypeparser.cpp:matchValueAttributeC
+static const char matchValueAttributeC[] = "value";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 45, as local:qmimetypeparser.cpp:matchTypeAttributeC
+static const char matchTypeAttributeC[] = "type";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 46, as local:qmimetypeparser.cpp:matchOffsetAttributeC
+static const char matchOffsetAttributeC[] = "offset";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 47, as local:qmimetypeparser.cpp:matchMaskAttributeC
+static const char matchMaskAttributeC[] = "mask";
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 150, as local:qmimetypeparser.cpp:CreateMagicMatchRuleResult
+#if QT_CONFIG(xmlstreamreader)
+struct CreateMagicMatchRuleResult
+{
+    QString errorMessage; // must be first
+    QMimeMagicRule rule;
+
+    CreateMagicMatchRuleResult(QStringView type, QStringView value, QStringView offsets, QStringView mask)
+        : errorMessage(), rule(type.toString(), value.toUtf8(), offsets.toString(), mask.toLatin1(), &errorMessage)
+    {
+
+    }
+};
+#endif  // QT_CONFIG(xmlstreamreader)
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 162, as local:qmimetypeparser.cpp:createMagicMatchRule
+#if QT_CONFIG(xmlstreamreader)
+static CreateMagicMatchRuleResult createMagicMatchRule(const QXmlStreamAttributes &atts)
+{
+    const auto type = atts.value(QLatin1StringView(matchTypeAttributeC));
+    const auto value = atts.value(QLatin1StringView(matchValueAttributeC));
+    const auto offsets = atts.value(QLatin1StringView(matchOffsetAttributeC));
+    const auto mask = atts.value(QLatin1StringView(matchMaskAttributeC));
+    return CreateMagicMatchRuleResult(type, value, offsets, mask);
+}
+#endif  // QT_CONFIG(xmlstreamreader)
+
+//  from src/corelib/mimetypes/qmimetypeparser.cpp, line 84, as _ZN19QMimeTypeParserBase9nextStateENS_10ParseStateE11QStringView
+inline QMimeTypeParserBase::ParseState QMimeTypeParserBase::nextState(ParseState currentState, QStringView startElement)
+{
+    switch (currentState) {
+    case ParseBeginning:
+        if (startElement == QLatin1StringView(mimeInfoTagC))
+            return ParseMimeInfo;
+        if (startElement == QLatin1StringView(mimeTypeTagC))
+            return ParseMimeType;
+        return ParseError;
+    case ParseMimeInfo:
+        return startElement == QLatin1StringView(mimeTypeTagC) ? ParseMimeType : ParseError;
+    case ParseMimeType:
+    case ParseComment:
+    case ParseGenericIcon:
+    case ParseIcon:
+    case ParseGlobPattern:
+    case ParseGlobDeleteAll:
+    case ParseSubClass:
+    case ParseAlias:
+    case ParseOtherMimeTypeSubTag:
+    case ParseMagicMatchRule:
+        if (startElement == QLatin1StringView(mimeTypeTagC)) // Sequence of <mime-type>
+            return ParseMimeType;
+        if (startElement == QLatin1StringView(commentTagC))
+            return ParseComment;
+        if (startElement == QLatin1StringView(genericIconTagC))
+            return ParseGenericIcon;
+        if (startElement == QLatin1StringView(iconTagC))
+            return ParseIcon;
+        if (startElement == QLatin1StringView(globTagC))
+            return ParseGlobPattern;
+        if (startElement == QLatin1StringView(globDeleteAllTagC))
+            return ParseGlobDeleteAll;
+        if (startElement == QLatin1StringView(subClassTagC))
+            return ParseSubClass;
+        if (startElement == QLatin1StringView(aliasTagC))
+            return ParseAlias;
+        if (startElement == QLatin1StringView(magicTagC))
+            return ParseMagic;
+        if (startElement == QLatin1StringView(matchTagC))
+            return ParseMagicMatchRule;
+        return ParseOtherMimeTypeSubTag;
+    case ParseMagic:
+        if (startElement == QLatin1StringView(matchTagC))
+            return ParseMagicMatchRule;
+        break;
+    case ParseError:
+        break;
+    }
+    return ParseError;
+}
 //  -----------------------------------------------------------------------
 
 //  A QMimeTypeParserBase that Python can take functions over in. Every QMimeTypeParserBase

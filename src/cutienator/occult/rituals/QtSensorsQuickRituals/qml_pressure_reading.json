@@ -47,6 +47,7 @@
     "ritual_take_QmlPressureReading": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QmlPressureReading": ["address"],
     "ritual_own_ZNK18QmlPressureReading7readingEv": ["address", "address"],
     "ritual_own_ZN18QmlPressureReading13readingUpdateEv": [
       "nothing", "address"

@@ -14,6 +14,7 @@
     "ritual_take_fulltextsearch_QHelpSearchIndexWriter": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_fulltextsearch_QHelpSearchIndexWriter": ["address"],
     "ritual_ZN14fulltextsearch22QHelpSearchIndexWriter14cancelIndexingEv": [
       "nothing", "address"
     ],

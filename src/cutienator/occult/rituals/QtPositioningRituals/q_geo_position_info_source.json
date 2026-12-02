@@ -93,6 +93,7 @@
     "ritual_take_QGeoPositionInfoSource": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QGeoPositionInfoSource": ["address"],
     "ritual_own_ZN22QGeoPositionInfoSource17setUpdateIntervalEi": [
       "nothing", "address", "int"
     ],

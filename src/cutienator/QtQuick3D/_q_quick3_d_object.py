@@ -17,7 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QObject, QSet
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -567,8 +567,8 @@ class QQuick3DObject(QObject, QQmlParserStatus):
       'QQmlParserStatus': 'ritual_cast_QQuick3DObject_QQmlParserStatus',
   }
 
-  #  A C++ QQuick3DObject Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuick3DObject Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuick3DObject'
 
@@ -1014,4 +1014,17 @@ QList.createKind(
     size='ritual_list_size_QQuick3DObject_ptr',
     at='ritual_list_at_QQuick3DObject_ptr',
     drop='ritual_list_drop_QQuick3DObject_ptr',
+)
+
+
+#  Qt's 'QSet<QQuick3DObject *>': the set of QQuick3DObject, which
+#  'QSet[QQuick3DObject]' gives. It is made here, so that there is one as
+#  soon as there can be a QQuick3DObject.
+QSet.createKind(
+    QQuick3DObject, 'address',
+    make='ritual_qset_make_QQuick3DObject_ptr',
+    add='ritual_qset_add_QQuick3DObject_ptr',
+    size='ritual_qset_size_QQuick3DObject_ptr',
+    at='ritual_qset_at_QQuick3DObject_ptr',
+    drop='ritual_qset_drop_QQuick3DObject_ptr',
 )

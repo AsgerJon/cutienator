@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQmlCompiler/qqmlsa.h>
 #include <QtCore/qstring.h>
 #include <QtQmlCompiler/qqmlsasourcelocation.h>
@@ -250,4 +252,46 @@ void ritual_own_ZN6QQmlSA12PropertyPass7onWriteERKNS_7ElementERK7QStringS3_S3_NS
       *value,
       *writeScope,
       *location);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QQmlSA::PropertyPass *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QQmlSA::PropertyPass *> *ritual_qset_make_QQmlSA__PropertyPass_ptr() {
+  return new QSet<QQmlSA::PropertyPass *>();
+}
+
+//  void QSet<QQmlSA::PropertyPass *>::insert(const QQmlSA::PropertyPass *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QQmlSA__PropertyPass_ptr(
+    QSet<QQmlSA::PropertyPass *> *self,
+    QQmlSA::PropertyPass *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QQmlSA::PropertyPass *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QQmlSA__PropertyPass_ptr(
+    const QSet<QQmlSA::PropertyPass *> *self) {
+  return self->size();
+}
+
+//  const QQmlSA::PropertyPass * &QSet<QQmlSA::PropertyPass
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QQmlSA::PropertyPass *ritual_qset_at_QQmlSA__PropertyPass_ptr(
+    const QSet<QQmlSA::PropertyPass *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QQmlSA::PropertyPass *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QQmlSA__PropertyPass_ptr(
+    QSet<QQmlSA::PropertyPass *> *self) {
+  delete self;
 }

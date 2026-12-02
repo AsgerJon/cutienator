@@ -12,6 +12,7 @@ QGraphicsScenePrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -21,7 +22,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QMap, QObjectPrivate
+from ..QtCore import Qt, QList, QMap, QObjectPrivate, QSet
 from . import QGraphicsScene
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -30,7 +31,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QEvent, QPoint, QPointF, QRectF
   from ..QtGui import QFont, QPainter, QPalette, QRegion, QTouchEvent
   from ..QtGui import QTransform
-  from . import QGraphicsItem, QGraphicsSceneDragDropEvent
+  from . import QGesture, QGraphicsItem, QGraphicsSceneDragDropEvent
   from . import QGraphicsSceneMouseEvent, QGraphicsView
   from . import QStyleOptionGraphicsItem, QWidget
 else:
@@ -39,6 +40,7 @@ else:
   #  see 'WAIT'.
   QEvent = WAIT['QEvent']
   QFont = WAIT['QFont']
+  QGesture = WAIT['QGesture']
   QGraphicsItem = WAIT['QGraphicsItem']
   QGraphicsSceneDragDropEvent = WAIT['QGraphicsSceneDragDropEvent']
   QGraphicsSceneMouseEvent = WAIT['QGraphicsSceneMouseEvent']
@@ -71,7 +73,7 @@ class QGraphicsScenePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QGraphicsScenePrivate that has a ritual and that
-  Python can call so far, 42 names in all: 'q_func', 'get', '_q_emitUpdated',
+  Python can call so far, 43 names in all: 'q_func', 'get', '_q_emitUpdated',
   'registerTopLevelItem', 'unregisterTopLevelItem', '_q_polishItems',
   '_q_processDirtyItems', 'setScenePosItemEnabled', 'registerScenePosItem',
   'unregisterScenePosItem', '_q_updateScenePosDescendants',
@@ -85,11 +87,12 @@ class QGraphicsScenePrivate(QObjectPrivate):
   'ensureSequentialTopLevelSiblingIndexes', 'setFont_helper', 'resolveFont',
   'updateFont', 'setPalette_helper', 'resolvePalette', 'updatePalette',
   'updateTouchPointsForItem', 'findClosestTouchPointId',
-  'enableTouchEventsOnViews', 'updateInputMethodSensitivityInViews'. It can
-  be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QGraphicsScenePrivate that Python can read are attributes, 62 in all:
-  'changedSignalIndex', 'processDirtyItemsIndex', 'polishItemsIndex',
-  'indexMethod', 'index', 'lastItemCount', 'sceneRect', 'hasSceneRect',
+  'enableTouchEventsOnViews', 'gestureTargetsAtHotSpots',
+  'updateInputMethodSensitivityInViews'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QGraphicsScenePrivate that
+  Python can read are attributes, 64 in all: 'changedSignalIndex',
+  'processDirtyItemsIndex', 'polishItemsIndex', 'indexMethod', 'index',
+  'lastItemCount', 'sceneRect', 'hasSceneRect',
   'dirtyGrowingItemsBoundingRect', 'updateAll', 'calledEmitUpdated',
   'processDirtyItemsEmitted', 'needSortTopLevelItems',
   'holesInTopLevelSiblingIndex', 'topLevelSequentialOrdering',
@@ -98,26 +101,22 @@ class QGraphicsScenePrivate(QObjectPrivate):
   'allItemsUseDefaultCursor', 'painterStateProtection', 'sortCacheEnabled',
   'allItemsIgnoreTouchEvents', 'focusOnTouch', 'padding',
   'minimumRenderSize', 'growingItemsBoundingRect', 'selectionArea',
-  'selectionChanging', 'unpolishedItems', 'topLevelItems', 'backgroundBrush',
-  'foregroundBrush', 'rectAdjust', 'focusItem', 'lastFocusItem',
-  'passiveFocusItem', 'tabFocusFirst', 'activePanel', 'lastActivePanel',
-  'activationRefCount', 'childExplicitActivation', 'popupWidgets',
-  'lastMouseGrabberItem', 'mouseGrabberItems', 'keyboardGrabberItems',
-  'dragDropItem', 'enterWidget', 'lastDropAction', 'cachedItemsUnderMouse',
-  'hoverItems', 'lastSceneMousePos', 'views', 'style', 'font', 'palette',
-  'styleOptionTmp', 'sceneCurrentTouchPoints', 'itemForTouchPointId',
-  'cachedTargetItems', 'modalPanels'; see the section 'NAMESPACE'.
+  'selectionChanging', 'selectedItems', 'unpolishedItems', 'topLevelItems',
+  'scenePosItems', 'backgroundBrush', 'foregroundBrush', 'rectAdjust',
+  'focusItem', 'lastFocusItem', 'passiveFocusItem', 'tabFocusFirst',
+  'activePanel', 'lastActivePanel', 'activationRefCount',
+  'childExplicitActivation', 'popupWidgets', 'lastMouseGrabberItem',
+  'mouseGrabberItems', 'keyboardGrabberItems', 'dragDropItem', 'enterWidget',
+  'lastDropAction', 'cachedItemsUnderMouse', 'hoverItems',
+  'lastSceneMousePos', 'views', 'style', 'font', 'palette', 'styleOptionTmp',
+  'sceneCurrentTouchPoints', 'itemForTouchPointId', 'cachedTargetItems',
+  'modalPanels'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QGraphicsScene *QGraphicsScenePrivate::q_func() const': takes
     in Python what 'QGraphicsScene *QGraphicsScenePrivate::q_func()' takes.
-  - Qt's 'void QGraphicsScenePrivate::gestureTargetsAtHotSpots(const
-    QSet<QGesture *> &gestures, Qt::GestureFlag flag, QHash<QGraphicsObject
-    *, QSet<QGesture *>> *targets, QSet<QGraphicsObject *> *itemsSet,
-    QSet<QGesture *> *normal, QSet<QGesture *> *conflicts)': names
-    'QSet<QGesture *>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -143,14 +142,13 @@ class QGraphicsScenePrivate(QObjectPrivate):
   - Each name of Qt's QGraphicsScenePrivate that has no cute function yet,
     '_q_updateLater', 'addPopup', 'cancelGesturesForChildren',
     'clearKeyboardGrabber', 'dispatchHoverEvent', 'enterModal',
-    'gestureEventHandler', 'gestureTargetsAtHotSpots', 'grabGesture',
-    'grabKeyboard', 'grabMouse', 'init', 'leaveModal', 'leaveScene',
-    'mousePressEventHandler', 'removeItemHelper', 'removePopup',
-    'sendDragDropEvent', 'sendEvent', 'sendHoverEvent', 'sendMouseEvent',
-    'sendTouchBeginEvent', 'setActivePanelHelper', 'setFocusItemHelper',
-    'touchEventHandler', 'ungrabGesture', 'ungrabKeyboard', 'ungrabMouse',
-    'windowForItem', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'gestureEventHandler', 'grabGesture', 'grabKeyboard', 'grabMouse',
+    'init', 'leaveModal', 'leaveScene', 'mousePressEventHandler',
+    'removeItemHelper', 'removePopup', 'sendDragDropEvent', 'sendEvent',
+    'sendHoverEvent', 'sendMouseEvent', 'sendTouchBeginEvent',
+    'setActivePanelHelper', 'setFocusItemHelper', 'touchEventHandler',
+    'ungrabGesture', 'ungrabKeyboard', 'ungrabMouse', 'windowForItem', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QGraphicsScenePrivate, each a class in here
@@ -433,8 +431,8 @@ class QGraphicsScenePrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QGraphicsScenePrivate'
 
-  #  A C++ QGraphicsScenePrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QGraphicsScenePrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGraphicsScenePrivate'
 
@@ -478,8 +476,10 @@ class QGraphicsScenePrivate(QObjectPrivate):
   growingItemsBoundingRect = Field()
   selectionArea = Field()
   selectionChanging = Field()
+  selectedItems = Field()
   unpolishedItems = Field()
   topLevelItems = Field()
+  scenePosItems = Field()
   backgroundBrush = Field()
   foregroundBrush = Field()
   rectAdjust = Field()
@@ -859,6 +859,22 @@ class QGraphicsScenePrivate(QObjectPrivate):
         'ritual_get_21QGraphicsScenePrivate17selectionChanging',
     )
 
+  @selectedItems.GET
+  def _getSelectedItems(self) -> QSet[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QSet<QGraphicsItem *>
+    QGraphicsScenePrivate::selectedItems' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QGraphicsItem *>
+    #      QGraphicsScenePrivate::selectedItems
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate13selectedItems',
+    )
+    from . import QGraphicsItem
+    return QSet[QGraphicsItem]._cuteInside(address, self)
+
   @unpolishedItems.GET
   def _getUnpolishedItems(self) -> QList[QGraphicsItem]:
     """
@@ -890,6 +906,22 @@ class QGraphicsScenePrivate(QObjectPrivate):
     )
     from . import QGraphicsItem
     return QList[QGraphicsItem]._cuteInside(address, self)
+
+  @scenePosItems.GET
+  def _getScenePosItems(self) -> QSet[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QSet<QGraphicsItem *>
+    QGraphicsScenePrivate::scenePosItems' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QGraphicsItem *>
+    #      QGraphicsScenePrivate::scenePosItems
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate13scenePosItems',
+    )
+    from . import QGraphicsItem
+    return QSet[QGraphicsItem]._cuteInside(address, self)
 
   @backgroundBrush.GET
   def _getBackgroundBrush(self) -> QBrush:
@@ -1836,6 +1868,25 @@ class QGraphicsScenePrivate(QObjectPrivate):
         'ritual_set_21QGraphicsScenePrivate17selectionChanging', value,
     )
 
+  @selectedItems.SET
+  def _setSelectedItems(self, value: QSet[QGraphicsItem]) -> None:
+    """
+    Writes Qt's data member 'QSet<QGraphicsItem *>
+    QGraphicsScenePrivate::selectedItems'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QSet[QGraphicsItem](value)
+    if not isinstance(value, QSet[QGraphicsItem]):
+      raise TypeException('selectedItems', value, QSet[QGraphicsItem])
+    #  writes the data member QSet<QGraphicsItem *>
+    #      QGraphicsScenePrivate::selectedItems
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate13selectedItems',
+        self._valueOf(value),
+    )
+
   @unpolishedItems.SET
   def _setUnpolishedItems(self, value: QList[QGraphicsItem]) -> None:
     """
@@ -1871,6 +1922,25 @@ class QGraphicsScenePrivate(QObjectPrivate):
     #      QGraphicsScenePrivate::topLevelItems
     self.uglySide.call(
         'ritual_set_21QGraphicsScenePrivate13topLevelItems',
+        self._valueOf(value),
+    )
+
+  @scenePosItems.SET
+  def _setScenePosItems(self, value: QSet[QGraphicsItem]) -> None:
+    """
+    Writes Qt's data member 'QSet<QGraphicsItem *>
+    QGraphicsScenePrivate::scenePosItems'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QSet[QGraphicsItem](value)
+    if not isinstance(value, QSet[QGraphicsItem]):
+      raise TypeException('scenePosItems', value, QSet[QGraphicsItem])
+    #  writes the data member QSet<QGraphicsItem *>
+    #      QGraphicsScenePrivate::scenePosItems
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate13scenePosItems',
         self._valueOf(value),
     )
 
@@ -4258,6 +4328,84 @@ class QGraphicsScenePrivate(QObjectPrivate):
         'ritual_ZN21QGraphicsScenePrivate24enableTouchEventsOnViewsEv',
     )
 
+  @overload(QSet[QGesture], Qt.GestureFlag, object)
+  @overload(QSet[QGesture], Qt.GestureFlag, object, object)
+  @overload(QSet[QGesture], Qt.GestureFlag, object, object, object)
+  @overload(QSet[QGesture], Qt.GestureFlag, object, object, object, object)
+  def gestureTargetsAtHotSpots(
+      self,
+      gestures: QSet[QGesture],
+      flag: Qt.GestureFlag,
+      targets: object,
+      itemsSet: object = None,
+      normal: object = None,
+      conflicts: object = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QGraphicsScenePrivate::gestureTargetsAtHotSpots(const
+    QSet<QGesture *> &gestures, Qt::GestureFlag flag, QHash<QGraphicsObject
+    *, QSet<QGesture *>> *targets, QSet<QGraphicsObject *> *itemsSet,
+    QSet<QGesture *> *normal, QSet<QGesture *> *conflicts)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicssceneprivate.html
+
+    Parameters
+    ----------
+
+    gestures : QSet[QGesture]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+
+    flag : Qt.GestureFlag
+      Passed on as its number.
+
+    targets : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address.
+
+    itemsSet : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+
+    normal : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+
+    conflicts : object
+      Memory Qt writes: a writable object with the buffer protocol, as a
+      bytearray, a writable memoryview or an array.array, as large as Qt
+      needs: Python cannot know how much Qt writes there. Qt is handed where
+      it begins. An int is taken as an address and passed on as it is, and
+      None as no address. May be left out, as in Qt: it is then None.
+    """
+    #  void QGraphicsScenePrivate::gestureTargetsAtHotSpots(const
+    #      QSet<QGesture *> &gestures, Qt::GestureFlag flag,
+    #      QHash<QGraphicsObject *, QSet<QGesture *>> *targets,
+    #      QSet<QGraphicsObject *> *itemsSet, QSet<QGesture *> *normal,
+    #      QSet<QGesture *> *conflicts)
+    targets = self._memoryOf(targets, ctypes.c_void_p, True)
+    itemsSet = self._memoryOf(itemsSet, ctypes.c_void_p, True)
+    normal = self._memoryOf(normal, ctypes.c_void_p, True)
+    conflicts = self._memoryOf(conflicts, ctypes.c_void_p, True)
+    self.uglySide.call(
+        'ritual_ZN21QGraphicsScenePrivate24gestureTargetsAtHotSpotsERK4QSet'
+        'IP8QGestureEN2Qt11GestureFlagEP5QHashIP15QGraphicsObjectS3_EPS0_IS'
+        'A_EPS3_SF_',
+        self._valueOf(gestures), flag.value, targets[0], itemsSet[0],
+        normal[0], conflicts[0],
+    )
+
   def updateInputMethodSensitivityInViews(self) -> None:
     """
     Calls Qt's 'void
@@ -4389,25 +4537,6 @@ class QGraphicsScenePrivate(QObjectPrivate):
         "leans on 'QGraphicsScenePrivate::sendEvent(QGraphicsItem*, "
         "QEvent*)', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")
-
-  @staticmethod
-  def gestureTargetsAtHotSpots(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsScenePrivate::gestureTargetsAtHotSpots(const
-    QSet<QGesture *> &gestures, Qt::GestureFlag flag, QHash<QGraphicsObject
-    *, QSet<QGesture *>> *targets, QSet<QGraphicsObject *> *itemsSet,
-    QSet<QGesture *> *normal, QSet<QGesture *> *conflicts)': names
-    'QSet<QGesture *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsScenePrivate.gestureTargetsAtHotSpots' has no cute "
-        "function yet. Qt's 'void "
-        "QGraphicsScenePrivate::gestureTargetsAtHotSpots(const "
-        "QSet<QGesture *> &gestures, Qt::GestureFlag flag, "
-        "QHash<QGraphicsObject *, QSet<QGesture *>> *targets, "
-        "QSet<QGraphicsObject *> *itemsSet, QSet<QGesture *> *normal, "
-        "QSet<QGesture *> *conflicts)': names 'QSet<QGesture *>', which has "
-        "no cute class yet.")
 
   @staticmethod
   def grabGesture(*__, **_) -> Never:

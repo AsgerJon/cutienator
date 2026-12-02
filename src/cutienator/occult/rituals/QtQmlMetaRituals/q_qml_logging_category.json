@@ -38,6 +38,7 @@
     "ritual_take_QQmlLoggingCategory": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQmlLoggingCategory": ["address"],
     "ritual_own_ZN19QQmlLoggingCategory10classBeginEv": [
       "nothing", "address"
     ],

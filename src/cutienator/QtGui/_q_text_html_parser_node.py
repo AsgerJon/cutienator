@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
-from . import QCss, QTextFrameFormat, QTextListFormat
+from . import QTextHTMLElements, QCss, QTextFrameFormat, QTextListFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -60,9 +60,9 @@ class QTextHtmlParserNode(CuteMixin, metaclass=MetaCute):
   'parseStyleAttribute', 'applyCssDeclarations', 'setListStyle',
   'applyForegroundImage', 'applyBackgroundImage', 'hasOnlyWhitespace'. It can
   be made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QTextHtmlParserNode that Python can read are attributes, 38 in all: 'tag',
-  'text', 'attributes', 'parent', 'children', 'charFormat', 'blockFormat',
-  'cssFloat', 'hasOwnListStyle', 'hasOwnLineHeightType',
+  QTextHtmlParserNode that Python can read are attributes, 39 in all: 'tag',
+  'text', 'attributes', 'parent', 'children', 'id', 'charFormat',
+  'blockFormat', 'cssFloat', 'hasOwnListStyle', 'hasOwnLineHeightType',
   'hasLineHeightMultiplier', 'hasCssListIndent', 'isEmptyParagraph',
   'isTextFrame', 'isRootFrame', 'displayMode', 'hasHref', 'listStyle',
   'listStart', 'textListNumberPrefix', 'textListNumberSuffix', 'imageName',
@@ -77,8 +77,6 @@ class QTextHtmlParserNode(CuteMixin, metaclass=MetaCute):
   - Qt's 'QTextHtmlParserNode::~QTextHtmlParserNode()': the destructor:
     Python removes its C++ QTextHtmlParserNode by it, and has no other use
     for it.
-  - Qt's 'reads the data member QTextHTMLElements QTextHtmlParserNode::id':
-    gives the enum 'QTextHTMLElements', whose class cannot be named here.
 
   What to expect
   --------------
@@ -142,6 +140,7 @@ class QTextHtmlParserNode(CuteMixin, metaclass=MetaCute):
   attributes = Field()
   parent = Field()
   children = Field()
+  id = Field()
   charFormat = Field()
   blockFormat = Field()
   cssFloat = Field()
@@ -231,6 +230,16 @@ class QTextHtmlParserNode(CuteMixin, metaclass=MetaCute):
     #  reads the data member QList<int> QTextHtmlParserNode::children
     address = self.uglySide.call('ritual_get_19QTextHtmlParserNode8children')
     return QList[int]._cuteInside(address, self)
+
+  @id.GET
+  def _getId(self) -> QTextHTMLElements:
+    """
+    Reads Qt's data member 'QTextHTMLElements QTextHtmlParserNode::id'.
+    """
+    #  reads the data member QTextHTMLElements QTextHtmlParserNode::id
+    return QTextHTMLElements(self.uglySide.call(
+        'ritual_get_19QTextHtmlParserNode2id',
+    ))
 
   @charFormat.GET
   def _getCharFormat(self) -> QTextCharFormat:
@@ -779,6 +788,17 @@ class QTextHtmlParserNode(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_19QTextHtmlParserNode8children', self._valueOf(value),
     )
+
+  @id.SET
+  def _setId(self, value: QTextHTMLElements) -> None:
+    """
+    Writes Qt's data member 'QTextHTMLElements QTextHtmlParserNode::id'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QTextHTMLElements):
+      raise TypeException('id', value, QTextHTMLElements)
+    #  writes the data member QTextHTMLElements QTextHtmlParserNode::id
+    self.uglySide.call('ritual_set_19QTextHtmlParserNode2id', value.value)
 
   @charFormat.SET
   def _setCharFormat(self, value: QTextCharFormat) -> None:

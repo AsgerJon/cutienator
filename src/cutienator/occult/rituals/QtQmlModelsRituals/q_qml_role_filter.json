@@ -37,6 +37,7 @@
     "ritual_ZN14QQmlRoleFilter6d_funcEv": ["address", "address"],
     "ritual_ZNK14QQmlRoleFilter6d_funcEv": ["address", "address"],
     "ritual_take_QQmlRoleFilter": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlRoleFilter": ["address"],
     "ritual_own_ZN14QQmlRoleFilter6updateEPK24QQmlSortFilterProxyModel": [
       "nothing", "address", "address"
     ]

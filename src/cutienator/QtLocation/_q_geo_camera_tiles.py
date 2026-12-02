@@ -18,12 +18,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QRectF, QSize
-  from . import QGeoCameraData, QGeoMapType
+  from . import QGeoCameraData, QGeoMapType, QGeoTileSpec
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -43,18 +42,17 @@ class QGeoCameraTiles(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoCameraTiles that has a ritual and that Python
-  can call so far, 11 names in all: 'setCameraData', 'cameraData',
+  can call so far, 12 names in all: 'setCameraData', 'cameraData',
   'setVisibleArea', 'setScreenSize', 'setTileSize', 'tileSize',
   'setViewExpansion', 'setPluginString', 'setMapType', 'activeMapType',
-  'setMapVersion'. It can be made from Python, in 1 way; see '__init__'.
+  'setMapVersion', 'createTiles'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QGeoCameraTiles::~QGeoCameraTiles()': the destructor: Python never
     removes a C++ QGeoCameraTiles.
-  - Qt's 'const QSet<QGeoTileSpec> &QGeoCameraTiles::createTiles()': gives
-    'QSet<QGeoTileSpec>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -72,9 +70,6 @@ class QGeoCameraTiles(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGeoCameraTiles.
-  - Each name of Qt's QGeoCameraTiles that has no cute function yet,
-    'createTiles', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,13 +349,19 @@ class QGeoCameraTiles(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def createTiles(*__, **_) -> Never:
+  def createTiles(self) -> QSet[QGeoTileSpec]:
     """
-    Qt's 'const QSet<QGeoTileSpec> &QGeoCameraTiles::createTiles()': gives
-    'QSet<QGeoTileSpec>', which has no cute class yet.
+    Calls Qt's 'const QSet<QGeoTileSpec> &QGeoCameraTiles::createTiles()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeocameratiles.html#createTiles
+
+    Returns
+    -------
+
+    QSet[QGeoTileSpec]
+      A new cute set around the copy Qt gave back. Python owns it.
     """
-    raise NotImplementedError(
-        "'QGeoCameraTiles.createTiles' has no cute function yet. Qt's "
-        "'const QSet<QGeoTileSpec> &QGeoCameraTiles::createTiles()': gives "
-        "'QSet<QGeoTileSpec>', which has no cute class yet.")
+    #  const QSet<QGeoTileSpec> &QGeoCameraTiles::createTiles()
+    address = self.uglySide.call('ritual_ZN15QGeoCameraTiles11createTilesEv')
+    from . import QGeoTileSpec
+    return QSet[QGeoTileSpec]._cuteOwning(address)

@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QSet, QSharedData
 from . import QTextCursor, QTextDocumentPrivate, QTextUndoCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -979,3 +979,16 @@ class QTextCursorPrivate(QSharedData):
     self.uglySide.call(
         'ritual_ZN18QTextCursorPrivate17aboutToRemoveCellEii', from_, to,
     )
+
+
+#  Qt's 'QSet<QTextCursorPrivate *>': the set of QTextCursorPrivate, which
+#  'QSet[QTextCursorPrivate]' gives. It is made here, so that there is one as
+#  soon as there can be a QTextCursorPrivate.
+QSet.createKind(
+    QTextCursorPrivate, 'address',
+    make='ritual_qset_make_QTextCursorPrivate_ptr',
+    add='ritual_qset_add_QTextCursorPrivate_ptr',
+    size='ritual_qset_size_QTextCursorPrivate_ptr',
+    at='ritual_qset_at_QTextCursorPrivate_ptr',
+    drop='ritual_qset_drop_QTextCursorPrivate_ptr',
+)

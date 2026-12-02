@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/qsgnode.h, Qt 6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQuick/QtQuick>
 #include <QtQuick/qsgnode.h>
 #include <cstring>
@@ -393,5 +395,41 @@ QSGNode *ritual_list_at_QSGNode_ptr(
 //  QList<QSGNode *>::~QList()
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QSGNode_ptr(QList<QSGNode *> *self) {
+  delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QSGNode *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QSGNode *> *ritual_qset_make_QSGNode_ptr() {
+  return new QSet<QSGNode *>();
+}
+
+//  void QSet<QSGNode *>::insert(const QSGNode * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QSGNode_ptr(QSet<QSGNode *> *self, QSGNode *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QSGNode *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QSGNode_ptr(const QSet<QSGNode *> *self) {
+  return self->size();
+}
+
+//  const QSGNode * &QSet<QSGNode *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_qset_at_QSGNode_ptr(
+    const QSet<QSGNode *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QSGNode *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QSGNode_ptr(QSet<QSGNode *> *self) {
   delete self;
 }

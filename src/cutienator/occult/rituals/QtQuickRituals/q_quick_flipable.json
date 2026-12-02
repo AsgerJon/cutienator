@@ -34,6 +34,7 @@
     "ritual_ZN14QQuickFlipable6d_funcEv": ["address", "address"],
     "ritual_ZNK14QQuickFlipable6d_funcEv": ["address", "address"],
     "ritual_take_QQuickFlipable": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickFlipable": ["address"],
     "ritual_own_ZN14QQuickFlipable12updatePolishEv": ["nothing", "address"]
   }
 }

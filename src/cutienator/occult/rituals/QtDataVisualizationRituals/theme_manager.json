@@ -96,6 +96,7 @@
       "nothing", "address", "int"
     ],
     "ritual_take_ThemeManager": ["bool", "address", "chars", "address"],
+    "ritual_method_list_ThemeManager": ["address"],
     "ritual_get_12ThemeManager13m_activeTheme": ["address", "address"],
     "ritual_set_12ThemeManager13m_activeTheme": [
       "nothing", "address", "address"

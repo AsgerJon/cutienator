@@ -848,6 +848,38 @@ inline QList<QCanMessageDescription> QCanDbcFileParserPrivate::getMessages() con
     return QList<QCanMessageDescription>(m_messageDescriptions.cbegin(),
                                          m_messageDescriptions.cend());
 }
+
+//  from ../qtserialbus/src/serialbus/qcandbcfileparser.cpp, line 406, as local:qcandbcfileparser.cpp:readUntilNewline
+static ReadData readUntilNewline(QStringView in, qsizetype from)
+{
+    const qsizetype idx = in.indexOf('\n'_L1, from);
+
+    return (idx == -1) ? ReadData{idx, in.sliced(from).trimmed()}
+                       : ReadData{idx, in.sliced(from, idx - from).trimmed()};
+}
+
+//  from ../qtserialbus/src/serialbus/qcandbcfileparser.cpp, line 419, as _ZN24QCanDbcFileParserPrivate9parseDataE11QStringView
+inline bool QCanDbcFileParserPrivate::parseData(QStringView data)
+{
+    if (data.isEmpty()) {
+        m_error = QCanDbcFileParser::Error::Parsing;
+        m_errorString = QObject::tr("Empty input data.");
+        return false;
+    }
+    m_seenExtraData = false;
+    qsizetype from = 0;
+    while (true) {
+        const auto [idx, sv] = readUntilNewline(data, from);
+        if (!processLine(sv))
+            return false;
+        if (idx == -1) // reached the end of the string
+            break;
+        from = idx + 1;
+    }
+    addCurrentMessage();
+    postProcessSignalMultiplexing();
+    return true;
+}
 //  -----------------------------------------------------------------------
 
 //  void QCanDbcFileParserPrivate::reset()

@@ -50,6 +50,7 @@
     ],
     "ritual_ZN16QVBarModelMapper15firstRowChangedEv": ["nothing", "address"],
     "ritual_ZN16QVBarModelMapper15rowCountChangedEv": ["nothing", "address"],
-    "ritual_take_QVBarModelMapper": ["bool", "address", "chars", "address"]
+    "ritual_take_QVBarModelMapper": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QVBarModelMapper": ["address"]
   }
 }

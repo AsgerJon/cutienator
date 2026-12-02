@@ -62,11 +62,11 @@ class QTextBoundaryFinder(CuteMixin, metaclass=MetaCute):
     for it.
   - Qt's 'QTextBoundaryFinder::QTextBoundaryFinder(BoundaryType type, const
     QChar *chars, qsizetype length, unsigned char *buffer, qsizetype
-    bufferSize)': takes a number or text to change, which a constructor
+    bufferSize)': takes a number, text or list to change, which a constructor
     cannot give back.
   - Qt's 'QTextBoundaryFinder::QTextBoundaryFinder(BoundaryType type,
     QStringView str, unsigned char *buffer, qsizetype bufferSize)': takes a
-    number or text to change, which a constructor cannot give back.
+    number, text or list to change, which a constructor cannot give back.
 
   What to expect
   --------------

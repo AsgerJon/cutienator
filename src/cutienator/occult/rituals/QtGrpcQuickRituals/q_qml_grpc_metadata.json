@@ -24,6 +24,7 @@
     ],
     "ritual_ZN16QQmlGrpcMetadata11dataChangedEv": ["nothing", "address"],
     "ritual_take_QQmlGrpcMetadata": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlGrpcMetadata": ["address"],
     "ritual_get_16QQmlGrpcMetadata13m_variantdata": ["address", "address"],
     "ritual_set_16QQmlGrpcMetadata13m_variantdata": [
       "nothing", "address", "address"

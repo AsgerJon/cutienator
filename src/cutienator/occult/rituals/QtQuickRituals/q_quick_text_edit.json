@@ -433,6 +433,7 @@
     "ritual_ZNK14QQuickTextEdit6d_funcEv": ["address", "address"],
     "ritual_cast_QQuickTextEdit_QQuickTextInterface": ["address", "address"],
     "ritual_take_QQuickTextEdit": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickTextEdit": ["address"],
     "ritual_own_ZN14QQuickTextEdit17componentCompleteEv": [
       "nothing", "address"
     ],

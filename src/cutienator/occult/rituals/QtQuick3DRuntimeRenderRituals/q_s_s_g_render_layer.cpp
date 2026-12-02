@@ -1,6 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of QtQuick3DRunti
 //  meRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderlayer_p.h, Qt
 //  6.12.0. Changes made here are lost.
+#include <QtCore/qset.h>
+#include <iterator>
 #include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qtquick3druntimerenderglobal_p.h>
 #include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -1007,5 +1009,45 @@ QSSGRenderLayer *ritual_list_at_QSSGRenderLayer_ptr(
 //  QList<QSSGRenderLayer *>::~QList()
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QSSGRenderLayer_ptr(QList<QSSGRenderLayer *> *self) {
+  delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSet<QSSGRenderLayer *>::QSet()
+extern "C" Q_DECL_EXPORT
+QSet<QSSGRenderLayer *> *ritual_qset_make_QSSGRenderLayer_ptr() {
+  return new QSet<QSSGRenderLayer *>();
+}
+
+//  void QSet<QSSGRenderLayer *>::insert(const QSSGRenderLayer * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_qset_add_QSSGRenderLayer_ptr(
+    QSet<QSSGRenderLayer *> *self,
+    QSSGRenderLayer *element) {
+  self->insert(element);
+}
+
+//  qsizetype QSet<QSSGRenderLayer *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_qset_size_QSSGRenderLayer_ptr(
+    const QSet<QSSGRenderLayer *> *self) {
+  return self->size();
+}
+
+//  const QSSGRenderLayer * &QSet<QSSGRenderLayer
+//      *>::const_iterator::operator*() const
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer *ritual_qset_at_QSSGRenderLayer_ptr(
+    const QSet<QSSGRenderLayer *> *self,
+    long long index) {
+  return *std::next(self->cbegin(), index);
+}
+
+//  QSet<QSSGRenderLayer *>::~QSet()
+extern "C" Q_DECL_EXPORT
+void ritual_qset_drop_QSSGRenderLayer_ptr(QSet<QSSGRenderLayer *> *self) {
   delete self;
 }

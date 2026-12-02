@@ -99,6 +99,7 @@
     ],
     "ritual_ZN17QMainWindowLayout11showTabBarsEv": ["nothing", "address"],
     "ritual_take_QMainWindowLayout": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QMainWindowLayout": ["address"],
     "ritual_own_ZN17QMainWindowLayout7addItemEP11QLayoutItem": [
       "nothing", "address", "address"
     ],

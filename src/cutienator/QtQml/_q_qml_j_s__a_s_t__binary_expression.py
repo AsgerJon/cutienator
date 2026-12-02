@@ -75,9 +75,9 @@ class BinaryExpression(QQmlJS.AST.ExpressionNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlJS::AST::BinaryExpression'
 
-  #  A C++ QQmlJS::AST::BinaryExpression Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QQmlJS::AST::BinaryExpression Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlJS_AST_BinaryExpression'
 
   #  Fallback Variables

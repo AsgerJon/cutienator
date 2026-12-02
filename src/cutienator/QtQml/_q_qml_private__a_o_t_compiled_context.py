@@ -17,10 +17,11 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QtMsgType
 from . import QQmlPrivate, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QDateTime, QLoggingCategory, QMetaObject, QMetaType
   from ..QtCore import QObject, QVariant
@@ -30,6 +31,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QJSPrimitiveValue = WAIT['QJSPrimitiveValue']
+  QLoggingCategory = WAIT['QLoggingCategory']
   QMetaObject = WAIT['QMetaObject']
   QMetaType = WAIT['QMetaType']
   QObject = WAIT['QObject']
@@ -54,13 +56,13 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlPrivate::AOTCompiledContext that has a ritual
-  and that Python can call so far, 54 names in all: 'thisObject',
+  and that Python can call so far, 55 names in all: 'thisObject',
   'qmlEngine', 'jsMetaType', 'setInstructionPointer', 'setLocals',
   'setReturnValueUndefined', 'mark', 'captureLookup',
   'captureQmlContextPropertyLookup', 'captureTranslation',
   'translationContext', 'lookupResultMetaType', 'storeNameSloppy',
-  'javaScriptGlobalProperty', 'resolveLoggingCategory', 'constructValueType',
-  'constructDateTime', 'callQmlContextPropertyLookup',
+  'javaScriptGlobalProperty', 'resolveLoggingCategory', 'writeToConsole',
+  'constructValueType', 'constructDateTime', 'callQmlContextPropertyLookup',
   'initCallQmlContextPropertyLookup', 'loadContextIdLookup',
   'initLoadContextIdLookup', 'callObjectPropertyLookup',
   'initCallObjectPropertyLookup', 'initCallObjectPropertyLookupAsVariant',
@@ -83,9 +85,6 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QQmlPrivate::AOTCompiledContext::writeToConsole(QtMsgType
-    type, const QString &message, const QLoggingCategory *loggingCategory)
-    const': names the enum 'QtMsgType', whose class cannot be named here.
   - Qt's 'QQmlPrivate::AOTCompiledContext::~AOTCompiledContext()': the
     destructor: Python removes its C++ QQmlPrivate::AOTCompiledContext by it,
     and has no other use for it.
@@ -107,9 +106,6 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlPrivate::AOTCompiledContext back gives a copy the
     ritual made for Python, in a new cute QQmlPrivate::AOTCompiledContext.
-  - Each name of Qt's QQmlPrivate::AOTCompiledContext that has no cute
-    function yet, 'writeToConsole', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1717,6 +1713,44 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
         nameIndex, value[0], self._valueOf(type),
     )
 
+  @overload(QtMsgType, str, QLoggingCategory)
+  @overload(QtMsgType, str, NoneType)
+  def writeToConsole(
+      self,
+      type: QtMsgType,
+      message: str,
+      loggingCategory: Optional[QLoggingCategory],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlPrivate::AOTCompiledContext::writeToConsole(QtMsgType type, const
+    QString &message, const QLoggingCategory *loggingCategory) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-aotcompiledcontext.html#writeToConsole
+
+    Parameters
+    ----------
+
+    type : QtMsgType
+      Passed on as its number.
+
+    message : str
+      Passed on as it is: a QString is made of it for the call.
+
+    loggingCategory : Optional[QLoggingCategory]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  void QQmlPrivate::AOTCompiledContext::writeToConsole(QtMsgType type,
+    #      const QString &message, const QLoggingCategory *loggingCategory)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK11QQmlPrivate18AOTCompiledContext14writeToConsoleE9QtMsg'
+        'TypeRK7QStringPK16QLoggingCategory',
+        type.value, message, self._addressOf(loggingCategory),
+    )
+
   @overload(int, int)
   def initCallQmlContextPropertyLookup(
       self,
@@ -2307,18 +2341,3 @@ class AOTCompiledContext(CuteMixin, metaclass=MetaCute):
         index, self._addressOf(metaObject, 'QMetaObject'),
         relativeMethodIndex,
     )
-
-  @staticmethod
-  def writeToConsole(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlPrivate::AOTCompiledContext::writeToConsole(QtMsgType
-    type, const QString &message, const QLoggingCategory *loggingCategory)
-    const': names the enum 'QtMsgType', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQmlPrivate.AOTCompiledContext.writeToConsole' has no cute "
-        "function yet. Qt's 'void "
-        "QQmlPrivate::AOTCompiledContext::writeToConsole(QtMsgType type, "
-        "const QString &message, const QLoggingCategory *loggingCategory) "
-        "const': names the enum 'QtMsgType', whose class cannot be named "
-        "here.")

@@ -52,6 +52,7 @@
       "nothing", "address", "double"
     ],
     "ritual_take_LogXLogYDomain": ["bool", "address", "chars", "address"],
+    "ritual_method_list_LogXLogYDomain": ["address"],
     "ritual_own_ZN14LogXLogYDomain4typeEv": ["int", "address"],
     "ritual_own_ZN14LogXLogYDomain8setRangeEdddd": [
       "nothing", "address", "double", "double", "double", "double"
@@ -100,6 +101,9 @@
     ],
     "ritual_own_ZNK14LogXLogYDomain22calculateGeometryPointERK7QPointFRb": [
       "address", "address", "address", "address"
+    ],
+    "ritual_own_ZNK14LogXLogYDomain23calculateGeometryPointsERK5QListI7QPointFE": [
+      "address", "address", "address"
     ]
   }
 }

@@ -54,6 +54,7 @@
     "ritual_take_QDeclarativeGeoMapItemGroup": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeGeoMapItemGroup": ["address"],
     "ritual_own_ZN27QDeclarativeGeoMapItemGroup10classBeginEv": [
       "nothing", "address"
     ],

@@ -66,6 +66,7 @@
     "ritual_take_Qt3DRender_QAbstractRayCaster": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_QAbstractRayCaster": ["address"],
     "ritual_drop_Qt3DRender_QAbstractRayCaster__Qt3DRender_QAbstractRayCaster_Hits": [
       "nothing", "address"
     ],

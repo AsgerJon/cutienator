@@ -43,6 +43,7 @@
     "ritual_take_QQuickCanvasContext": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickCanvasContext": ["address"],
     "ritual_own_ZN19QQuickCanvasContext7prepareERK5QSizeS2_RK5QRectS5_bb": [
       "nothing", "address", "address", "address", "address", "address",
       "bool", "bool"

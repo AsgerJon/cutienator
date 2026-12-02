@@ -32,6 +32,7 @@
     "ritual_take_QDesignerObjectInspectorInterface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDesignerObjectInspectorInterface": ["address"],
     "ritual_own_ZNK33QDesignerObjectInspectorInterface4coreEv": [
       "address", "address"
     ]

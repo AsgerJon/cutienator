@@ -21,6 +21,16 @@
     "ritual_take_QAccessibleMainWindow": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK21QAccessibleMainWindow10childCountEv": ["int", "address"]
+    "ritual_own_ZNK21QAccessibleMainWindow10childCountEv": ["int", "address"],
+    "ritual_ZN21QAccessibleMainWindowC1EP7QWidget": ["address", "address"],
+    "ritual_own_ZNK21QAccessibleMainWindow5childEi": [
+      "address", "address", "int"
+    ],
+    "ritual_own_ZNK21QAccessibleMainWindow12indexOfChildEPK20QAccessibleInterface": [
+      "int", "address", "address"
+    ],
+    "ritual_own_ZNK21QAccessibleMainWindow7childAtEii": [
+      "address", "address", "int", "int"
+    ]
   }
 }

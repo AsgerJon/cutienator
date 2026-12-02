@@ -15,10 +15,10 @@ from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QtMsgType, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QObject, QUrl
 else:
@@ -46,11 +46,12 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlError that has a ritual and that Python can call
-  so far, 14 names in all: 'swap', 'isValid', 'url', 'setUrl', 'description',
+  so far, 16 names in all: 'swap', 'isValid', 'url', 'setUrl', 'description',
   'setDescription', 'line', 'setLine', 'column', 'setColumn', 'object',
-  'setObject', 'toString', '__eq__'. It can be made from Python, in 2 ways;
-  see '__init__'. The data members of Qt's QQmlError that Python can read are
-  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  'setObject', 'messageType', 'setMessageType', 'toString', '__eq__'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlError that Python can read are attributes, 1 in all: 'd'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,10 +64,6 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QQmlError::~QQmlError()': the destructor: Python removes its C++
     QQmlError by it, and has no other use for it.
-  - Qt's 'QtMsgType QQmlError::messageType() const': gives the enum
-    'QtMsgType', whose class cannot be named here.
-  - Qt's 'void QQmlError::setMessageType(QtMsgType messageType)': names the
-    enum 'QtMsgType', whose class cannot be named here.
   - Qt's 'writes the data member QQmlErrorPrivate * QQmlError::d': a data
     member of a type Python has no way to hand over yet.
 
@@ -81,9 +78,6 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlError back gives a copy the ritual made for
     Python, in a new cute QQmlError.
-  - Each name of Qt's QQmlError that has no cute function yet, 'messageType',
-    'setMessageType', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +199,24 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QObject
     return QObject._cuteAt(address)
 
+  def messageType(self) -> QtMsgType:
+    """
+    Calls Qt's 'QtMsgType QQmlError::messageType() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlerror.html#messageType
+
+    Returns
+    -------
+
+    QtMsgType
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QtMsgType(number)' gives.
+    """
+    #  QtMsgType QQmlError::messageType() const
+    return QtMsgType(self.uglySide.call(
+        'ritual_ZNK9QQmlError11messageTypeEv',
+    ))
+
   def toString(self) -> str:
     """
     Calls Qt's 'QString QQmlError::toString() const'.
@@ -311,6 +323,24 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN9QQmlError9setObjectEP7QObject',
         self._addressOf(object, 'QObject'),
+    )
+
+  @overload(QtMsgType)
+  def setMessageType(self, messageType: QtMsgType) -> None:
+    """
+    Calls Qt's 'void QQmlError::setMessageType(QtMsgType messageType)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlerror.html#setMessageType
+
+    Parameters
+    ----------
+
+    messageType : QtMsgType
+      Passed on as its number.
+    """
+    #  void QQmlError::setMessageType(QtMsgType messageType)
+    self.uglySide.call(
+        'ritual_ZN9QQmlError14setMessageTypeE9QtMsgType', messageType.value,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -436,28 +466,6 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN9QQmlError4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def messageType(*__, **_) -> Never:
-    """
-    Qt's 'QtMsgType QQmlError::messageType() const': gives the enum
-    'QtMsgType', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQmlError.messageType' has no cute function yet. Qt's 'QtMsgType "
-        "QQmlError::messageType() const': gives the enum 'QtMsgType', whose "
-        "class cannot be named here.")
-
-  @staticmethod
-  def setMessageType(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlError::setMessageType(QtMsgType messageType)': names the
-    enum 'QtMsgType', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQmlError.setMessageType' has no cute function yet. Qt's 'void "
-        "QQmlError::setMessageType(QtMsgType messageType)': names the enum "
-        "'QtMsgType', whose class cannot be named here.")
 
 
 #  Qt's 'QList<QQmlError>': the list of QQmlError, which 'QList[QQmlError]'

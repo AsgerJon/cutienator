@@ -508,6 +508,232 @@ inline void QCPainterRhiRenderer::textureFormatInfo(QRhiTexture::Format format, 
     if (bytesPerPixel)
         *bytesPerPixel = bpc;
 }
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 34, as local:qcpainterrhirenderer.cpp:QCPAINTER_INITIAL_TOTAL_CALLS_SIZE
+#define QCPAINTER_INITIAL_TOTAL_CALLS_SIZE 128
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 37, as local:qcpainterrhirenderer.cpp:QCPAINTER_INITIAL_TOTAL_PATHS_SIZE
+#define QCPAINTER_INITIAL_TOTAL_PATHS_SIZE 256
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 40, as local:qcpainterrhirenderer.cpp:QCPAINTER_INITIAL_TOTAL_VERTICES_SIZE
+#define QCPAINTER_INITIAL_TOTAL_VERTICES_SIZE 16384
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 43, as local:qcpainterrhirenderer.cpp:QCPAINTER_INITIAL_TOTAL_INDICES_SIZE
+#define QCPAINTER_INITIAL_TOTAL_INDICES_SIZE 16384
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 47, as local:qcpainterrhirenderer.cpp:QCPAINTER_INITIAL_TOTAL_COMMON_UNIFORMS_SIZE
+#define QCPAINTER_INITIAL_TOTAL_COMMON_UNIFORMS_SIZE 16384
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 57, as local:qcpainterrhirenderer.cpp:VERT_UNIFORM_BUFFER_COMMON_REGION_SIZE
+constexpr int VERT_UNIFORM_BUFFER_COMMON_REGION_SIZE = 96;
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 59, as local:qcpainterrhirenderer.cpp:FILL_QUAD_VERTEX_COUNT
+constexpr int FILL_QUAD_VERTEX_COUNT = 4;
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 62, as local:qcpainterrhirenderer.cpp:QCRHIShaderType
+enum QCRHIShaderType {
+    ShaderColor = 0,
+    ShaderLinearGradient = 1,
+    ShaderTexturedLinearGradient = 2,
+    ShaderRadialGradient = 3,
+    ShaderTexturedRadialGradient = 4,
+    ShaderConicalGradient = 5,
+    ShaderTexturedConicalGradient = 6,
+    ShaderBoxGradient = 7,
+    ShaderTexturedBoxGradient = 8,
+    ShaderBoxShadow = 9,
+    ShaderImage = 10,
+    ShaderStencilFill = 11,
+    ShaderGridPattern = 12,
+    ShaderRadialGradientExtended = 13,
+    ShaderTexturedRadialGradientExtended = 14,
+    ShaderColorGlyph = 15,
+};
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 128, as local:qcpainterrhirenderer.cpp:QCRHIPath
+struct QCRHIPath {
+    int fillOffset;
+    int fillCount;
+    int strokeOffset;
+    int strokeCount;
+};
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 186, as local:qcpainterrhirenderer.cpp:transformToMat3x4
+static void transformToMat3x4(const QTransform &t, float* m3) noexcept
+{
+    m3[0] = t.m11();
+    m3[1] = t.m12();
+    m3[2] = 0.0f;
+    m3[3] = 0.0f;
+    m3[4] = t.m21();
+    m3[5] = t.m22();
+    m3[6] = 0.0f;
+    m3[7] = 0.0f;
+    m3[8] = t.m31();
+    m3[9] = t.m32();
+    m3[10] = 1.0f;
+    m3[11] = 0.0f;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 202, as local:qcpainterrhirenderer.cpp:QCRHIPipelineState
+struct QCRHIPipelineState
+{
+    QCPainterRhiRenderer::RenderFlags renderFlags = {};
+    QRhiGraphicsPipeline::Topology topology = QRhiGraphicsPipeline::Triangles;
+    QRhiGraphicsPipeline::CullMode cullMode = QRhiGraphicsPipeline::Back;
+
+    bool stencilTestEnable = false;
+    bool usesStencilRef = false;
+    QRhiGraphicsPipeline::StencilOpState stencilFront;
+    QRhiGraphicsPipeline::StencilOpState stencilBack;
+    quint32 stencilReadMask = 0xFFFFFFFF;
+    quint32 stencilWriteMask = 0xFFFFFFFF;
+
+    QRhiGraphicsPipeline::TargetBlend targetBlend;
+
+    int sampleCount = 1;
+    QShader customFragShader;
+    QShader customVertShader;
+};
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 271, as local:qcpainterrhirenderer.cpp:QCRHIPipelineStateKey
+struct QCRHIPipelineStateKey
+{
+    QCRHIPipelineState state;
+    // QVector is implicitly shared which is exactly what is wanted here (cheap copying)
+    QVector<quint32> renderTargetDescription;
+    QVector<quint32> srbLayoutDescription;
+    struct {
+        size_t renderTargetDescriptionHash;
+        size_t srbLayoutDescriptionHash;
+    } extra;
+    static QCRHIPipelineStateKey create(const QCRHIPipelineState &state,
+                                         const QRhiRenderPassDescriptor *rpDesc,
+                                         const QRhiShaderResourceBindings *srb)
+    {
+        const QVector<quint32> rtDesc = rpDesc->serializedFormat();
+        const QVector<quint32> srbDesc = srb->serializedLayoutDescription();
+        return { state, rtDesc, srbDesc, { qHash(rtDesc), qHash(srbDesc) } };
+    }
+    // Returns a copy of this key with a different pipeline state, assuming
+    // rpDesc and srb would be the same as before.
+    QCRHIPipelineStateKey withState(const QCRHIPipelineState &newState) const
+    {
+        return { newState, renderTargetDescription, srbLayoutDescription, extra };
+    }
+};
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 642, as local:qcpainterrhirenderer.cpp:ensureBufferCapacity
+static bool ensureBufferCapacity(QRhiBuffer **buf, quint32 size, float overAllocateMultiplier = 1.0f)
+{
+    if ((*buf)->size() < size) {
+        quint32 newSize = size * overAllocateMultiplier;
+        (*buf)->setSize(newSize);
+        if (!(*buf)->create()) {
+            qWarning("Failed to recreate buffer with size %u", newSize);
+            return false;
+        }
+    }
+    return true;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 982, as local:qcpainterrhirenderer.cpp:blendCompositeOperation
+static QCRHIBlend blendCompositeOperation(QCanvasPainter::CompositeOperation op, bool blendEnable)
+{
+    QRhiGraphicsPipeline::BlendFactor sourceFactor;
+    QRhiGraphicsPipeline::BlendFactor destinationFactor;
+
+    switch (op) {
+    case QCanvasPainter::CompositeOperation::SourceAtop:
+        sourceFactor = QRhiGraphicsPipeline::DstAlpha;
+        destinationFactor = QRhiGraphicsPipeline::OneMinusSrcAlpha;
+        break;
+    case QCanvasPainter::CompositeOperation::DestinationOut:
+        sourceFactor = QRhiGraphicsPipeline::Zero;
+        destinationFactor = QRhiGraphicsPipeline::OneMinusSrcAlpha;
+        break;
+
+    case QCanvasPainter::CompositeOperation::SourceOver:
+    default:
+        sourceFactor = QRhiGraphicsPipeline::One;
+        destinationFactor = QRhiGraphicsPipeline::OneMinusSrcAlpha;
+        break;
+    }
+    QCRHIBlend blend { blendEnable,
+                       sourceFactor, destinationFactor,
+                       sourceFactor, destinationFactor };
+    return blend;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 1011, as local:qcpainterrhirenderer.cpp:maxVertCount
+static int maxVertCount(const QCPaths &paths, int pathsCount, int *indexCount = nullptr)
+{
+    int count = 0;
+    if (indexCount)
+        *indexCount = 0;
+    for (int i = 0; i < pathsCount; i++) {
+        const QCPath &path = paths.at(i);
+        const int fillCount = path.fillCount;
+        if (fillCount > 2) {
+            count += fillCount;
+            if (indexCount)
+                *indexCount += (fillCount - 2) * 3;
+        }
+        count += path.strokeCount;
+    }
+    return count;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 1141, as local:qcpainterrhirenderer.cpp:setVert
+static constexpr void setVert(QCVertex *vtx, float x, float y, float u = 0.5f, float v = 1.0f) noexcept
+{
+    vtx->x = x;
+    vtx->y = y;
+    vtx->u = u;
+    vtx->v = v;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 1151, as local:qcpainterrhirenderer.cpp:setPaintTransform
+static void setPaintTransform(const QTransform &t, float *m3) noexcept
+{
+    if (t.isIdentity())
+        transformToMat3x4(t, m3);
+    else
+        transformToMat3x4(t.inverted(), m3);
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 1159, as local:qcpainterrhirenderer.cpp:premulColor
+static constexpr QCColor premulColor(QCColor c) noexcept
+{
+    c.r *= c.a;
+    c.g *= c.a;
+    c.b *= c.a;
+    return c;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterrhirenderer.cpp, line 1167, as local:qcpainterrhirenderer.cpp:shaderTypeFromBrush
+static constexpr QCRHIShaderType shaderTypeFromBrush(QCanvasBrushType brushType, bool textured) noexcept
+{
+    if (brushType == BrushColor)
+        return ShaderColor;
+    else if (brushType == BrushLinearGradient)
+        return textured ? ShaderTexturedLinearGradient : ShaderLinearGradient;
+    else if (brushType == BrushRadialGradient)
+        return textured ? ShaderTexturedRadialGradient : ShaderRadialGradient;
+    else if (brushType == BrushConicalGradient)
+        return textured ? ShaderTexturedConicalGradient : ShaderConicalGradient;
+    else if (brushType == BrushBoxGradient)
+        return textured ? ShaderTexturedBoxGradient : ShaderBoxGradient;
+    else if (brushType == BrushBoxShadow)
+        return ShaderBoxShadow;
+    else if (brushType == BrushGrid)
+        return ShaderGridPattern;
+    else if (brushType == BrushRadialGradientExtended)
+        return textured ? ShaderTexturedRadialGradientExtended : ShaderRadialGradientExtended;
+
+    // BrushImage
+    return ShaderImage;
+}
 //  -----------------------------------------------------------------------
 
 //  QCPainterRhiRenderer::QCPainterRhiRenderer()

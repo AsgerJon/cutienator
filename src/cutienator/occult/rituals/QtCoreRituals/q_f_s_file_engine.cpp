@@ -94,33 +94,39 @@ typedef uint (*CuteQFSFileEngineCall20)(const void *, int, int *);
 typedef QString * (*CuteQFSFileEngineCall21)(const void *, int, int *);
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-typedef void (*CuteQFSFileEngineCall22)(const void *, const QString *, int *);
+typedef bool (*CuteQFSFileEngineCall22)(const void *, const QDateTime *, int, int *);
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-typedef int (*CuteQFSFileEngineCall23)(const void *, int *);
+typedef const QDateTime * (*CuteQFSFileEngineCall23)(const void *, int, int *);
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-typedef qint64 (*CuteQFSFileEngineCall24)(const void *, char *, qint64, int *);
+typedef void (*CuteQFSFileEngineCall24)(const void *, const QString *, int *);
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-typedef qint64 (*CuteQFSFileEngineCall25)(const void *, char *, qint64, int *);
+typedef int (*CuteQFSFileEngineCall25)(const void *, int *);
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-typedef int (*CuteQFSFileEngineCall26)(const void *, QAbstractFileEngine *, int *);
+typedef qint64 (*CuteQFSFileEngineCall26)(const void *, char *, qint64, int *);
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-typedef bool (*CuteQFSFileEngineCall27)(const void *, int *);
+typedef qint64 (*CuteQFSFileEngineCall27)(const void *, char *, qint64, int *);
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-typedef bool (*CuteQFSFileEngineCall28)(const void *, int, const QAbstractFileEngine::ExtensionOption *, QAbstractFileEngine::ExtensionReturn *, int *);
+typedef int (*CuteQFSFileEngineCall28)(const void *, QAbstractFileEngine *, int *);
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-typedef bool (*CuteQFSFileEngineCall29)(const void *, int, int *);
+typedef bool (*CuteQFSFileEngineCall29)(const void *, int *);
+#endif  // !defined(QT_NO_FSFILEENGINE)
+#if !defined(QT_NO_FSFILEENGINE)
+typedef bool (*CuteQFSFileEngineCall30)(const void *, int, const QAbstractFileEngine::ExtensionOption *, QAbstractFileEngine::ExtensionReturn *, int *);
+#endif  // !defined(QT_NO_FSFILEENGINE)
+#if !defined(QT_NO_FSFILEENGINE)
+typedef bool (*CuteQFSFileEngineCall31)(const void *, int, int *);
 #endif  // !defined(QT_NO_FSFILEENGINE)
 class CuteQFSFileEngine : public QFSFileEngine {
 public:
   using QFSFileEngine::QFSFileEngine;
-  void *taken[30] = {};
+  void *taken[32] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_FSFILEENGINE)
@@ -256,50 +262,62 @@ public:
     }
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-    if (!std::strcmp(key, "_ZN19QAbstractFileEngine11setFileNameERK7QString")) {
+    if (!std::strcmp(key, "_ZN19QAbstractFileEngine11setFileTimeERK9QDateTimeN11QFileDevice8FileTimeE")) {
       taken[22] = call;
       return true;
     }
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-    if (!std::strcmp(key, "_ZNK19QAbstractFileEngine6handleEv")) {
+    if (!std::strcmp(key, "_ZNK19QAbstractFileEngine8fileTimeEN11QFileDevice8FileTimeE")) {
       taken[23] = call;
       return true;
     }
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-    if (!std::strcmp(key, "_ZN19QAbstractFileEngine4readEPcx")) {
+    if (!std::strcmp(key, "_ZN19QAbstractFileEngine11setFileNameERK7QString")) {
       taken[24] = call;
       return true;
     }
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-    if (!std::strcmp(key, "_ZN19QAbstractFileEngine8readLineEPcx")) {
+    if (!std::strcmp(key, "_ZNK19QAbstractFileEngine6handleEv")) {
       taken[25] = call;
       return true;
     }
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-    if (!std::strcmp(key, "_ZN19QAbstractFileEngine7cloneToEPS_")) {
+    if (!std::strcmp(key, "_ZN19QAbstractFileEngine4readEPcx")) {
       taken[26] = call;
       return true;
     }
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-    if (!std::strcmp(key, "_ZNK13QFSFileEngine13isUnnamedFileEv")) {
+    if (!std::strcmp(key, "_ZN19QAbstractFileEngine8readLineEPcx")) {
       taken[27] = call;
       return true;
     }
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-    if (!std::strcmp(key, "_ZN19QAbstractFileEngine9extensionENS_9ExtensionEPKNS_15ExtensionOptionEPNS_15ExtensionReturnE")) {
+    if (!std::strcmp(key, "_ZN19QAbstractFileEngine7cloneToEPS_")) {
       taken[28] = call;
       return true;
     }
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-    if (!std::strcmp(key, "_ZNK19QAbstractFileEngine17supportsExtensionENS_9ExtensionE")) {
+    if (!std::strcmp(key, "_ZNK13QFSFileEngine13isUnnamedFileEv")) {
       taken[29] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_FSFILEENGINE)
+#if !defined(QT_NO_FSFILEENGINE)
+    if (!std::strcmp(key, "_ZN19QAbstractFileEngine9extensionENS_9ExtensionEPKNS_15ExtensionOptionEPNS_15ExtensionReturnE")) {
+      taken[30] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_FSFILEENGINE)
+#if !defined(QT_NO_FSFILEENGINE)
+    if (!std::strcmp(key, "_ZNK19QAbstractFileEngine17supportsExtensionENS_9ExtensionE")) {
+      taken[31] = call;
       return true;
     }
 #endif  // !defined(QT_NO_FSFILEENGINE)
@@ -310,10 +328,10 @@ public:
   //  bool QFSFileEngine::close()
   bool close() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQFSFileEngineCall0 call = reinterpret_cast<CuteQFSFileEngineCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall0 cuteCall = reinterpret_cast<CuteQFSFileEngineCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::close();
   }
@@ -323,10 +341,10 @@ public:
   //  bool QFSFileEngine::flush()
   bool flush() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQFSFileEngineCall1 call = reinterpret_cast<CuteQFSFileEngineCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall1 cuteCall = reinterpret_cast<CuteQFSFileEngineCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::flush();
   }
@@ -336,10 +354,10 @@ public:
   //  bool QFSFileEngine::syncToDisk()
   bool syncToDisk() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQFSFileEngineCall2 call = reinterpret_cast<CuteQFSFileEngineCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall2 cuteCall = reinterpret_cast<CuteQFSFileEngineCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::syncToDisk();
   }
@@ -349,10 +367,10 @@ public:
   //  qint64 QFSFileEngine::size() const
   qint64 size() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQFSFileEngineCall3 call = reinterpret_cast<CuteQFSFileEngineCall3>(taken[3]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall3 cuteCall = reinterpret_cast<CuteQFSFileEngineCall3>(taken[3]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::size();
   }
@@ -362,10 +380,10 @@ public:
   //  qint64 QFSFileEngine::pos() const
   qint64 pos() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQFSFileEngineCall4 call = reinterpret_cast<CuteQFSFileEngineCall4>(taken[4]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall4 cuteCall = reinterpret_cast<CuteQFSFileEngineCall4>(taken[4]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::pos();
   }
@@ -375,10 +393,10 @@ public:
   //  bool QFSFileEngine::seek(qint64 a0)
   bool seek(qint64 a0) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQFSFileEngineCall5 call = reinterpret_cast<CuteQFSFileEngineCall5>(taken[5]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall5 cuteCall = reinterpret_cast<CuteQFSFileEngineCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::seek(a0);
   }
@@ -388,10 +406,10 @@ public:
   //  bool QFSFileEngine::isSequential() const
   bool isSequential() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQFSFileEngineCall6 call = reinterpret_cast<CuteQFSFileEngineCall6>(taken[6]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall6 cuteCall = reinterpret_cast<CuteQFSFileEngineCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::isSequential();
   }
@@ -401,10 +419,10 @@ public:
   //  bool QFSFileEngine::remove()
   bool remove() override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQFSFileEngineCall7 call = reinterpret_cast<CuteQFSFileEngineCall7>(taken[7]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall7 cuteCall = reinterpret_cast<CuteQFSFileEngineCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::remove();
   }
@@ -414,10 +432,10 @@ public:
   //  bool QFSFileEngine::copy(const QString &newName)
   bool copy(const QString &newName) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQFSFileEngineCall8 call = reinterpret_cast<CuteQFSFileEngineCall8>(taken[8]);
-      bool given = call(this, &newName, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall8 cuteCall = reinterpret_cast<CuteQFSFileEngineCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, &newName, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::copy(newName);
   }
@@ -427,10 +445,10 @@ public:
   //  bool QFSFileEngine::rename(const QString &newName)
   bool rename(const QString &newName) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQFSFileEngineCall9 call = reinterpret_cast<CuteQFSFileEngineCall9>(taken[9]);
-      bool given = call(this, &newName, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall9 cuteCall = reinterpret_cast<CuteQFSFileEngineCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, &newName, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::rename(newName);
   }
@@ -440,10 +458,10 @@ public:
   //  bool QFSFileEngine::renameOverwrite(const QString &newName)
   bool renameOverwrite(const QString &newName) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQFSFileEngineCall10 call = reinterpret_cast<CuteQFSFileEngineCall10>(taken[10]);
-      bool given = call(this, &newName, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall10 cuteCall = reinterpret_cast<CuteQFSFileEngineCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, &newName, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::renameOverwrite(newName);
   }
@@ -453,10 +471,10 @@ public:
   //  bool QFSFileEngine::link(const QString &newName)
   bool link(const QString &newName) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQFSFileEngineCall11 call = reinterpret_cast<CuteQFSFileEngineCall11>(taken[11]);
-      bool given = call(this, &newName, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall11 cuteCall = reinterpret_cast<CuteQFSFileEngineCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, &newName, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::link(newName);
   }
@@ -469,10 +487,10 @@ public:
       const QString &dirName,
       bool recurseParentDirectories) const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQFSFileEngineCall12 call = reinterpret_cast<CuteQFSFileEngineCall12>(taken[12]);
-      bool given = call(this, &dirName, recurseParentDirectories, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall12 cuteCall = reinterpret_cast<CuteQFSFileEngineCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, &dirName, recurseParentDirectories, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::rmdir(dirName, recurseParentDirectories);
   }
@@ -482,10 +500,10 @@ public:
   //  bool QFSFileEngine::setSize(qint64 size)
   bool setSize(qint64 size) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQFSFileEngineCall13 call = reinterpret_cast<CuteQFSFileEngineCall13>(taken[13]);
-      bool given = call(this, size, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall13 cuteCall = reinterpret_cast<CuteQFSFileEngineCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, size, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::setSize(size);
   }
@@ -495,10 +513,10 @@ public:
   //  bool QFSFileEngine::caseSensitive() const
   bool caseSensitive() const override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQFSFileEngineCall14 call = reinterpret_cast<CuteQFSFileEngineCall14>(taken[14]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall14 cuteCall = reinterpret_cast<CuteQFSFileEngineCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::caseSensitive();
   }
@@ -508,10 +526,10 @@ public:
   //  bool QFSFileEngine::isRelativePath() const
   bool isRelativePath() const override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQFSFileEngineCall15 call = reinterpret_cast<CuteQFSFileEngineCall15>(taken[15]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall15 cuteCall = reinterpret_cast<CuteQFSFileEngineCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::isRelativePath();
   }
@@ -522,10 +540,10 @@ public:
   QAbstractFileEngine::FileFlags fileFlags(
       QAbstractFileEngine::FileFlags type) const override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQFSFileEngineCall16 call = reinterpret_cast<CuteQFSFileEngineCall16>(taken[16]);
-      int given = call(this, static_cast<int>(type.toInt()), &handled);
-      if (handled) return QFlags<QAbstractFileEngine::FileFlag>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall16 cuteCall = reinterpret_cast<CuteQFSFileEngineCall16>(taken[16]);
+      int cuteGiven = cuteCall(this, static_cast<int>(type.toInt()), &cuteHandled);
+      if (cuteHandled) return QFlags<QAbstractFileEngine::FileFlag>::fromInt(cuteGiven);
     }
     return QFSFileEngine::fileFlags(type);
   }
@@ -535,10 +553,10 @@ public:
   //  bool QFSFileEngine::setPermissions(uint perms)
   bool setPermissions(uint perms) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQFSFileEngineCall17 call = reinterpret_cast<CuteQFSFileEngineCall17>(taken[17]);
-      bool given = call(this, perms, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall17 cuteCall = reinterpret_cast<CuteQFSFileEngineCall17>(taken[17]);
+      bool cuteGiven = cuteCall(this, perms, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::setPermissions(perms);
   }
@@ -548,10 +566,10 @@ public:
   //  QByteArray QFSFileEngine::id() const
   QByteArray id() const override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQFSFileEngineCall18 call = reinterpret_cast<CuteQFSFileEngineCall18>(taken[18]);
-      const QByteArray * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall18 cuteCall = reinterpret_cast<CuteQFSFileEngineCall18>(taken[18]);
+      const QByteArray * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QFSFileEngine::id();
   }
@@ -561,13 +579,13 @@ public:
   //  QString QFSFileEngine::fileName(FileName file) const
   QString fileName(QAbstractFileEngine::FileName file) const override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQFSFileEngineCall19 call = reinterpret_cast<CuteQFSFileEngineCall19>(taken[19]);
-      QString * given = call(this, static_cast<int>(file), &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall19 cuteCall = reinterpret_cast<CuteQFSFileEngineCall19>(taken[19]);
+      QString * cuteGiven = cuteCall(this, static_cast<int>(file), &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QFSFileEngine::fileName(file);
@@ -578,10 +596,10 @@ public:
   //  uint QFSFileEngine::ownerId(FileOwner a0) const
   uint ownerId(QAbstractFileEngine::FileOwner a0) const override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQFSFileEngineCall20 call = reinterpret_cast<CuteQFSFileEngineCall20>(taken[20]);
-      uint given = call(this, static_cast<int>(a0), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall20 cuteCall = reinterpret_cast<CuteQFSFileEngineCall20>(taken[20]);
+      uint cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::ownerId(a0);
   }
@@ -591,13 +609,13 @@ public:
   //  QString QFSFileEngine::owner(FileOwner a0) const
   QString owner(QAbstractFileEngine::FileOwner a0) const override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQFSFileEngineCall21 call = reinterpret_cast<CuteQFSFileEngineCall21>(taken[21]);
-      QString * given = call(this, static_cast<int>(a0), &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall21 cuteCall = reinterpret_cast<CuteQFSFileEngineCall21>(taken[21]);
+      QString * cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QFSFileEngine::owner(a0);
@@ -605,13 +623,40 @@ public:
 #endif  // !defined(QT_NO_FSFILEENGINE)
 
 #if !defined(QT_NO_FSFILEENGINE)
+  //  bool QFSFileEngine::setFileTime(const QDateTime &newDate,
+  //      QFile::FileTime time)
+  bool setFileTime(const QDateTime &newDate, QFile::FileTime time) override {
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall22 cuteCall = reinterpret_cast<CuteQFSFileEngineCall22>(taken[22]);
+      bool cuteGiven = cuteCall(this, &newDate, static_cast<int>(time), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QFSFileEngine::setFileTime(newDate, time);
+  }
+#endif  // !defined(QT_NO_FSFILEENGINE)
+
+#if !defined(QT_NO_FSFILEENGINE)
+  //  QDateTime QFSFileEngine::fileTime(QFile::FileTime time) const
+  QDateTime fileTime(QFile::FileTime time) const override {
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall23 cuteCall = reinterpret_cast<CuteQFSFileEngineCall23>(taken[23]);
+      const QDateTime * cuteGiven = cuteCall(this, static_cast<int>(time), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QFSFileEngine::fileTime(time);
+  }
+#endif  // !defined(QT_NO_FSFILEENGINE)
+
+#if !defined(QT_NO_FSFILEENGINE)
   //  void QFSFileEngine::setFileName(const QString &file)
   void setFileName(const QString &file) override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQFSFileEngineCall22 call = reinterpret_cast<CuteQFSFileEngineCall22>(taken[22]);
-      call(this, &file, &handled);
-      if (handled) return;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall24 cuteCall = reinterpret_cast<CuteQFSFileEngineCall24>(taken[24]);
+      cuteCall(this, &file, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFSFileEngine::setFileName(file);
   }
@@ -620,11 +665,11 @@ public:
 #if !defined(QT_NO_FSFILEENGINE)
   //  int QFSFileEngine::handle() const
   int handle() const override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQFSFileEngineCall23 call = reinterpret_cast<CuteQFSFileEngineCall23>(taken[23]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall25 cuteCall = reinterpret_cast<CuteQFSFileEngineCall25>(taken[25]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::handle();
   }
@@ -633,11 +678,11 @@ public:
 #if !defined(QT_NO_FSFILEENGINE)
   //  qint64 QFSFileEngine::read(char *data, qint64 maxlen)
   qint64 read(char *data, qint64 maxlen) override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQFSFileEngineCall24 call = reinterpret_cast<CuteQFSFileEngineCall24>(taken[24]);
-      qint64 given = call(this, data, maxlen, &handled);
-      if (handled) return given;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall26 cuteCall = reinterpret_cast<CuteQFSFileEngineCall26>(taken[26]);
+      qint64 cuteGiven = cuteCall(this, data, maxlen, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::read(data, maxlen);
   }
@@ -646,11 +691,11 @@ public:
 #if !defined(QT_NO_FSFILEENGINE)
   //  qint64 QFSFileEngine::readLine(char *data, qint64 maxlen)
   qint64 readLine(char *data, qint64 maxlen) override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQFSFileEngineCall25 call = reinterpret_cast<CuteQFSFileEngineCall25>(taken[25]);
-      qint64 given = call(this, data, maxlen, &handled);
-      if (handled) return given;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall27 cuteCall = reinterpret_cast<CuteQFSFileEngineCall27>(taken[27]);
+      qint64 cuteGiven = cuteCall(this, data, maxlen, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::readLine(data, maxlen);
   }
@@ -660,11 +705,11 @@ public:
   //  TriStateResult QFSFileEngine::cloneTo(QAbstractFileEngine *target)
   QAbstractFileEngine::TriStateResult cloneTo(
       QAbstractFileEngine *target) override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQFSFileEngineCall26 call = reinterpret_cast<CuteQFSFileEngineCall26>(taken[26]);
-      int given = call(this, target, &handled);
-      if (handled) return static_cast<QAbstractFileEngine::TriStateResult>(given);
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall28 cuteCall = reinterpret_cast<CuteQFSFileEngineCall28>(taken[28]);
+      int cuteGiven = cuteCall(this, target, &cuteHandled);
+      if (cuteHandled) return static_cast<QAbstractFileEngine::TriStateResult>(cuteGiven);
     }
     return QFSFileEngine::cloneTo(target);
   }
@@ -673,11 +718,11 @@ public:
 #if !defined(QT_NO_FSFILEENGINE)
   //  bool QFSFileEngine::isUnnamedFile() const
   bool isUnnamedFile() const override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQFSFileEngineCall27 call = reinterpret_cast<CuteQFSFileEngineCall27>(taken[27]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall29 cuteCall = reinterpret_cast<CuteQFSFileEngineCall29>(taken[29]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::isUnnamedFile();
   }
@@ -690,11 +735,11 @@ public:
       QAbstractFileEngine::Extension extension,
       const QAbstractFileEngine::ExtensionOption *option,
       QAbstractFileEngine::ExtensionReturn *output) override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQFSFileEngineCall28 call = reinterpret_cast<CuteQFSFileEngineCall28>(taken[28]);
-      bool given = call(this, static_cast<int>(extension), option, output, &handled);
-      if (handled) return given;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall30 cuteCall = reinterpret_cast<CuteQFSFileEngineCall30>(taken[30]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(extension), option, output, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::extension(extension, option, output);
   }
@@ -704,11 +749,11 @@ public:
   //  bool QFSFileEngine::supportsExtension(Extension extension) const
   bool supportsExtension(
       QAbstractFileEngine::Extension extension) const override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQFSFileEngineCall29 call = reinterpret_cast<CuteQFSFileEngineCall29>(taken[29]);
-      bool given = call(this, static_cast<int>(extension), &handled);
-      if (handled) return given;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall31 cuteCall = reinterpret_cast<CuteQFSFileEngineCall31>(taken[31]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(extension), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFSFileEngine::supportsExtension(extension);
   }
@@ -1354,6 +1399,32 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QFSFileEngine__QAbstractFileEngine_IteratorUniquePtr(
     QAbstractFileEngine::IteratorUniquePtr *self) {
   delete self;
+}
+
+#endif  // !defined(QT_NO_FSFILEENGINE)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_FSFILEENGINE)
+
+//  bool QFSFileEngine::setFileTime(const QDateTime &newDate, QFile::FileTime
+//      time)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN13QFSFileEngine11setFileTimeERK9QDateTimeN11QFileDevice8FileTimeE(
+    QFSFileEngine *self,
+    const QDateTime *newDate,
+    QFile::FileTime time) {
+  return self->QFSFileEngine::setFileTime(*newDate, time);
+}
+
+//  QDateTime QFSFileEngine::fileTime(QFile::FileTime time) const
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_own_ZNK13QFSFileEngine8fileTimeEN11QFileDevice8FileTimeE(
+    const QFSFileEngine *self,
+    QFile::FileTime time) {
+  return new QDateTime(self->QFSFileEngine::fileTime(time));
 }
 
 #endif  // !defined(QT_NO_FSFILEENGINE)

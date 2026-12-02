@@ -132,6 +132,7 @@
     "ritual_ZN10QQuickMenu6d_funcEv": ["address", "address"],
     "ritual_ZNK10QQuickMenu6d_funcEv": ["address", "address"],
     "ritual_take_QQuickMenu": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickMenu": ["address"],
     "ritual_own_ZNK10QQuickMenu9isVisibleEv": ["bool", "address"],
     "ritual_own_ZN10QQuickMenu10setVisibleEb": [
       "nothing", "address", "bool"

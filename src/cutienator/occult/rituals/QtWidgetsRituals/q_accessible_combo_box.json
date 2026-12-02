@@ -55,6 +55,12 @@
     ],
     "ritual_own_ZN19QAccessibleComboBox8doActionERK7QString": [
       "nothing", "address", "text"
+    ],
+    "ritual_own_ZNK19QAccessibleComboBox11actionNamesEv": [
+      "address", "address"
+    ],
+    "ritual_own_ZNK19QAccessibleComboBox20keyBindingsForActionERK7QString": [
+      "address", "address", "text"
     ]
   }
 }

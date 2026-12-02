@@ -44,6 +44,7 @@
     "ritual_take_QtBluetoothPrivate_OrgBluezLEAdvertisingManager1Interface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtBluetoothPrivate_OrgBluezLEAdvertisingManager1Interface": ["address"],
     "ritual_drop_QtBluetoothPrivate_OrgBluezLEAdvertisingManager1Interface__QDBusPendingReply": [
       "nothing", "address"
     ]

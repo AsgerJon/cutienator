@@ -19,11 +19,12 @@ from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QStringList
 from ..QtWidgets import QFileDialog, QMessageBox
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QString
   from ..QtWidgets import QWidget
@@ -50,9 +51,8 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QDesignerDialogGuiInterface that has a ritual and
   that Python can call so far, 7 names in all: 'message',
   'getExistingDirectory', 'getOpenFileName', 'getOpenImageFileName',
-  'getOpenFileNames', 'getOpenImageFileNames', 'getSaveFileName'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'getOpenFileNames', 'getOpenImageFileNames', 'getSaveFileName'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +63,7 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 15 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  4 of the 15 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -78,9 +76,6 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDesignerDialogGuiInterface.
-  - Each name of Qt's QDesignerDialogGuiInterface that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QDesignerDialogGuiInterface, each a class in
@@ -120,30 +115,10 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDesignerDialogGuiInterface'
 
-  #  A C++ QDesignerDialogGuiInterface Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QDesignerDialogGuiInterface Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDesignerDialogGuiInterface'
-
-  #  The functions Qt calls itself that QDesignerDialogGuiInterface is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'getOpenFileNames': (
-          'QStringList '
-          'QDesignerDialogGuiInterface::getOpenFileNames(QWidget *, const '
-          'QString &, const QString &, const QString &, QString *, '
-          'QFileDialog::Options)',
-      ),
-      'getOpenImageFileNames': (
-          'QStringList '
-          'QDesignerDialogGuiInterface::getOpenImageFileNames(QWidget *, '
-          'const QString &, const QString &, const QString &, QString *, '
-          'QFileDialog::Options)',
-      ),
-  }
 
   #  The functions Qt calls itself that QDesignerDialogGuiInterface is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -234,6 +209,32 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
                ('int', 'flags', 'QtWidgets:QFileDialog.Option'),
            )),
       ),
+      'getOpenFileNames': (
+          ('_ZN27QDesignerDialogGuiInterface16getOpenFileNamesEP7QWidgetRK7'
+           'QStringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE',
+           ('address', 'list', 'QList|text'),
+           (
+               ('address', 'address', 'QtWidgets:QWidget'),
+               ('address', 'text', ''),
+               ('address', 'text', ''),
+               ('address', 'text', ''),
+               ('address', 'address', 'QtCore:QString'),
+               ('int', 'flags', 'QtWidgets:QFileDialog.Option'),
+           )),
+      ),
+      'getOpenImageFileNames': (
+          ('_ZN27QDesignerDialogGuiInterface21getOpenImageFileNamesEP7QWidg'
+           'etRK7QStringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE',
+           ('address', 'list', 'QList|text'),
+           (
+               ('address', 'address', 'QtWidgets:QWidget'),
+               ('address', 'text', ''),
+               ('address', 'text', ''),
+               ('address', 'text', ''),
+               ('address', 'address', 'QtCore:QString'),
+               ('int', 'flags', 'QtWidgets:QFileDialog.Option'),
+           )),
+      ),
       'getSaveFileName': (
           ('_ZN27QDesignerDialogGuiInterface15getSaveFileNameEP7QWidgetRK7Q'
            'StringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE',
@@ -277,18 +278,20 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QDesignerDialogGuiInterface::QDesignerDialogGuiInterface()': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QDesignerDialogGuiInterface::QDesignerDialogGuiInterface()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignerdialogguiinterface.html
     """
-    raise NotImplementedError(
-        "'QDesignerDialogGuiInterface.__init__' has no cute function yet. "
-        "Qt's 'QDesignerDialogGuiInterface::QDesignerDialogGuiInterface()': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+    #  QDesignerDialogGuiInterface::QDesignerDialogGuiInterface()
+    self._noteCreation(QDesignerDialogGuiInterface, lambda: Rituals.call(
+        'ritual_ZN27QDesignerDialogGuiInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -704,37 +707,27 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
         self._addressOf(selectedFilter), options.value,
     )
 
-  @overload()
-  @overload(QWidget)
-  @overload(NoneType)
-  @overload(QWidget, str)
-  @overload(NoneType, str)
-  @overload(QWidget, str, str)
-  @overload(NoneType, str, str)
-  @overload(QWidget, str, str, str)
-  @overload(NoneType, str, str, str)
-  @overload(QWidget, str, str, str, QString)
-  @overload(QWidget, str, str, str, NoneType)
-  @overload(NoneType, str, str, str, QString)
-  @overload(NoneType, str, str, str, NoneType)
   @overload(QWidget, str, str, str, QString, QFileDialog.Options)
   @overload(QWidget, str, str, str, NoneType, QFileDialog.Options)
   @overload(NoneType, str, str, str, QString, QFileDialog.Options)
   @overload(NoneType, str, str, str, NoneType, QFileDialog.Options)
+  @abstract
   def getOpenFileNames(
       self,
-      parent: Optional[QWidget] = None,
-      caption: str = '',
-      dir: str = '',
-      filter: str = '',
-      selectedFilter: Optional[QString] = None,
-      options: QFileDialog.Options = QFileDialog.Options(),
+      parent: Optional[QWidget],
+      caption: str,
+      dir: str,
+      filter: str,
+      selectedFilter: Optional[QString],
+      options: QFileDialog.Options,
   ) -> QStringList:
     """
-    Calls Qt's 'QStringList
-    QDesignerDialogGuiInterface::getOpenFileNames(QWidget *parent, const
-    QString &caption, const QString &dir, const QString &filter, QString
-    *selectedFilter, QFileDialog::Options options)'.
+    Qt's 'QStringList QDesignerDialogGuiInterface::getOpenFileNames(QWidget
+    *parent, const QString &caption, const QString &dir, const QString
+    &filter, QString *selectedFilter, QFileDialog::Options options)', an
+    abstract method: a class built on QDesignerDialogGuiInterface writes it,
+    and Qt calls what it wrote. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerdialogguiinterface.html#getOpenFileNames
@@ -744,27 +737,23 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
 
     parent : Optional[QWidget]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     caption : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     dir : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     filter : str
-      Passed on as it is: a QString is made of it for the call. May be left
-      out, as in Qt: it is then ''.
+      Passed on as it is: a QString is made of it for the call.
 
     selectedFilter : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
-      object. May be left out, as in Qt: it is then None.
+      object.
 
     options : QFileDialog.Options
-      Passed on as its number. May be left out, as in Qt: it is then
-      QFileDialog.Options().
+      Passed on as its number.
 
     Returns
     -------
@@ -772,16 +761,6 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
     QStringList
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QStringList QDesignerDialogGuiInterface::getOpenFileNames(QWidget
-    #      *parent, const QString &caption, const QString &dir, const QString
-    #      &filter, QString *selectedFilter, QFileDialog::Options options)
-    address = self.uglySide.call(
-        'ritual_ZN27QDesignerDialogGuiInterface16getOpenFileNamesEP7QWidget'
-        'RK7QStringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE',
-        self._addressOf(parent), caption, dir, filter,
-        self._addressOf(selectedFilter), options.value,
-    )
-    return QStringList._cuteOwning(address)
 
   @overload()
   @overload(QWidget)
@@ -854,9 +833,15 @@ class QDesignerDialogGuiInterface(CuteMixin, metaclass=MetaCute):
     #  QStringList QDesignerDialogGuiInterface::getOpenImageFileNames(QWidget
     #      *parent, const QString &caption, const QString &dir, const QString
     #      &filter, QString *selectedFilter, QFileDialog::Options options)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN27QDesignerDialogGuiInterface21getOpenImageFileNamesEP7QW'
-        'idgetRK7QStringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE',
+        'idgetRK7QStringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN27QDesignerDialogGuiInterface21getOpenImageFileName'
+          'sEP7QWidgetRK7QStringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE')
+    address = self.uglySide.call(
+        ritual,
         self._addressOf(parent), caption, dir, filter,
         self._addressOf(selectedFilter), options.value,
     )

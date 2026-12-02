@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QtMsgType, QList
 
 
 class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
@@ -39,8 +39,8 @@ class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::DiagnosticMessage that has a ritual and that
   Python can call so far, 2 names in all: 'isError', 'isWarning'. It can be
   made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QQmlJS::DiagnosticMessage that Python can read are attributes, 2 in all:
-  'message', 'loc'; see the section 'NAMESPACE'.
+  QQmlJS::DiagnosticMessage that Python can read are attributes, 3 in all:
+  'message', 'type', 'loc'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,8 +48,6 @@ class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlJS::DiagnosticMessage::~DiagnosticMessage()': the destructor:
     Python removes its C++ QQmlJS::DiagnosticMessage by it, and has no other
     use for it.
-  - Qt's 'reads the data member QtMsgType QQmlJS::DiagnosticMessage::type':
-    gives the enum 'QtMsgType', whose class cannot be named here.
 
   What to expect
   --------------
@@ -93,6 +91,7 @@ class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
   #  change made through it changes this object, as in C++. One that cannot
   #  be changed has no function writing it, and writing it is refused.
   message = Field()
+  type = Field()
   loc = Field()
 
   #  Virtual Variables
@@ -110,6 +109,16 @@ class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_6QQmlJS17DiagnosticMessage7message',
     )
+
+  @type.GET
+  def _getType(self) -> QtMsgType:
+    """
+    Reads Qt's data member 'QtMsgType QQmlJS::DiagnosticMessage::type'.
+    """
+    #  reads the data member QtMsgType QQmlJS::DiagnosticMessage::type
+    return QtMsgType(self.uglySide.call(
+        'ritual_get_6QQmlJS17DiagnosticMessage4type',
+    ))
 
   @loc.GET
   def _getLoc(self) -> QQmlJS.SourceLocation:
@@ -162,6 +171,19 @@ class DiagnosticMessage(CuteMixin, metaclass=MetaCute):
     #  writes the data member QString QQmlJS::DiagnosticMessage::message
     self.uglySide.call(
         'ritual_set_6QQmlJS17DiagnosticMessage7message', value,
+    )
+
+  @type.SET
+  def _setType(self, value: QtMsgType) -> None:
+    """
+    Writes Qt's data member 'QtMsgType QQmlJS::DiagnosticMessage::type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtMsgType):
+      raise TypeException('type', value, QtMsgType)
+    #  writes the data member QtMsgType QQmlJS::DiagnosticMessage::type
+    self.uglySide.call(
+        'ritual_set_6QQmlJS17DiagnosticMessage4type', value.value,
     )
 
   @loc.SET

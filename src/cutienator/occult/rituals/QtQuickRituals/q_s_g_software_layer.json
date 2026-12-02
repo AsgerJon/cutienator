@@ -59,6 +59,7 @@
     ],
     "ritual_ZN16QSGSoftwareLayer11invalidatedEv": ["nothing", "address"],
     "ritual_take_QSGSoftwareLayer": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSGSoftwareLayer": ["address"],
     "ritual_own_ZNK16QSGSoftwareLayer13comparisonKeyEv": [
       "long long", "address"
     ],

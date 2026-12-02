@@ -423,6 +423,7 @@
       "address", "address"
     ],
     "ritual_take_QQuickPopup": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickPopup": ["address"],
     "ritual_own_ZNK11QQuickPopup9isVisibleEv": ["bool", "address"],
     "ritual_own_ZN11QQuickPopup10setVisibleEb": [
       "nothing", "address", "bool"

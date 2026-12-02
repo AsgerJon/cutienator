@@ -51,6 +51,7 @@
     "ritual_take_QPlatformAudioEndpointBase": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlatformAudioEndpointBase": ["address"],
     "ritual_own_ZNK26QPlatformAudioEndpointBase5stateEv": ["int", "address"],
     "ritual_own_ZN26QPlatformAudioEndpointBase8setErrorEN6QAudio5ErrorE": [
       "nothing", "address", "int"

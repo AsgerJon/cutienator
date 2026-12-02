@@ -46,6 +46,7 @@
     "ritual_take_QSSGAssetImportManager": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSSGAssetImportManager": ["address"],
     "ritual_drop_QSSGAssetImportManager__QHash_QString_QStringList": [
       "nothing", "address"
     ],

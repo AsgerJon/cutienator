@@ -106,6 +106,7 @@
     "ritual_take_QQuickWheelHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWheelHandler": ["address"],
     "ritual_own_ZN18QQuickWheelHandler17wantsPointerEventEP13QPointerEvent": [
       "bool", "address", "address"
     ],

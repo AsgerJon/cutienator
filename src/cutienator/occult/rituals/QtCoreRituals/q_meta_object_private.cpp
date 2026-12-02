@@ -273,6 +273,84 @@ inline void QMetaObjectPrivate::memberIndexes(const QObject *obj,
         *signalIndex = -1;
     }
 }
+
+//  from src/corelib/kernel/qmetaobject.cpp, line 1381, as local:qmetaobject.cpp:qNormalizeType
+static const char *qNormalizeType(QByteArrayView in, int &templdepth, QByteArray &result)
+{
+    const char *d = in.begin();
+    const char *t = d;
+    const char *end = in.end();
+
+    // e.g. "QMap<a, QList<int const>>, QList<b>)"
+    // `t` is at the beginning; `d` is advanced to the `,` after the closing >>
+    while (d != end && (templdepth
+                   || (*d != ',' && *d != ')'))) {
+        if (*d == '<')
+            ++templdepth;
+        if (*d == '>')
+            --templdepth;
+        ++d;
+    }
+    // "void" should only be removed if this is part of a signature that has
+    // an explicit void argument; e.g., "void foo(void)" --> "void foo()"
+    auto type = QByteArrayView{t, d - t};
+    type = trimSpacesFromRight(type);
+    if (type == "void") {
+        const char *next = trimSpacesFromLeft(QByteArrayView{d, end});
+        if (next != end && *next == ')')
+            return next;
+    }
+
+    normalizeTypeInternal(QByteArrayView{t, d}, result);
+
+    return d;
+}
+
+//  from src/corelib/kernel/qmetaobject.cpp, line 1445, as _ZN18QMetaObjectPrivate19normalizedSignatureE14QByteArrayView
+inline QByteArray QMetaObjectPrivate::normalizedSignature(QByteArrayView method)
+{
+    method = trimSpacesFromRight(method);
+    if (method.isEmpty())
+        return {};
+
+    const char *d = method.begin();
+    const char *end = method.end();
+    d = trimSpacesFromLeft({d, end});
+
+    QByteArray result;
+    result.reserve(method.size());
+
+    int argdepth = 0;
+    int templdepth = 0;
+    while (d != end) {
+        if (is_space(*d)) {
+            Q_ASSERT(!result.isEmpty());
+            ++d;
+            d = trimSpacesFromLeft({d, end});
+            // keep spaces only between two identifiers: int bar ( int )
+            //                                                  x x   x
+            if (d != end && is_ident_char(*d) && is_ident_char(result.back())) {
+                result += ' ';
+                result += *d++;
+                continue;
+            }
+            if (d == end)
+                break;
+        }
+        if (argdepth == 1) {
+            d = qNormalizeType(QByteArrayView{d, end}, templdepth, result);
+            if (d == end) //most likely an invalid signature.
+                break;
+        }
+        if (*d == '(')
+            ++argdepth;
+        if (*d == ')')
+            --argdepth;
+        result += *d++;
+    }
+
+    return result;
+}
 //  -----------------------------------------------------------------------
 
 //  const QMetaObjectPrivate *QMetaObjectPrivate::get(const QMetaObject

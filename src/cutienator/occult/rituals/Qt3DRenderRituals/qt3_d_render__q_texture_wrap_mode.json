@@ -21,6 +21,7 @@
     "ritual_take_Qt3DRender_QTextureWrapMode": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_QTextureWrapMode": ["address"],
     "ritual_ZN10Qt3DRender16QTextureWrapModeC1ENS0_8WrapModeEP7QObject": [
       "address", "int", "address"
     ],

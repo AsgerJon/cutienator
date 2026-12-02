@@ -67,6 +67,7 @@
     "ritual_take_CandlestickChartItem": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_CandlestickChartItem": ["address"],
     "ritual_own_ZNK20CandlestickChartItem12boundingRectEv": [
       "address", "address"
     ],

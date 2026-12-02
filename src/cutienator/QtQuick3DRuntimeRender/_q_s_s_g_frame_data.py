@@ -18,6 +18,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtQuick3DUtils import QSSGCameraId, QSSGResourceId
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -48,32 +49,21 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGFrameData that has a ritual and that Python can
-  call so far, 6 names in all: 'scheduleRenderResults', 'getRenderResult',
-  'getPipelineState', 'contextInterface', 'clear', 'getCurrent'. It can be
-  made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QSSGFrameData that Python can read are attributes, 1 in all: 'm_ctx'; see
-  the section 'NAMESPACE'.
+  call so far, 8 names in all: 'scheduleRenderResults', 'getRenderResult',
+  'getAttachmentCount', 'getPipelineState', 'activeCamera',
+  'contextInterface', 'clear', 'getCurrent'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QSSGFrameData that Python
+  can read are attributes, 1 in all: 'm_ctx'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'Result QSSGFrameData::getRenderResult(QSSGResourceId userPassId,
-    AttachmentSelector attachment) const': names the enum 'QSSGResourceId',
-    whose class cannot be named here.
-  - Qt's 'qsizetype QSSGFrameData::getAttachmentCount(QSSGResourceId
-    userPassId) const': names the enum 'QSSGResourceId', whose class cannot
-    be named here.
-  - Qt's 'QSSGCameraId QSSGFrameData::activeCamera() const': gives the enum
-    'QSSGCameraId', whose class cannot be named here.
   - Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(quint32 layerMask,
     TypeMask typeMask) const': gives a list of the enum 'QSSGNodeId', which
     no class declares, so no class has the rituals of its list.
   - Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(QSSGCameraId cameraId,
-    TypeMask typeMask) const': names the enum 'QSSGCameraId', whose class
-    cannot be named here.
-  - Qt's 'void QSSGFrameData::scheduleRenderResults(QSSGResourceId
-    userPassId) const': names the enum 'QSSGResourceId', whose class cannot
-    be named here.
+    TypeMask typeMask) const': gives a list of the enum 'QSSGNodeId', which
+    no class declares, so no class has the rituals of its list.
   - Qt's 'QSSGFrameData::~QSSGFrameData()': the destructor: Python removes
     its C++ QSSGFrameData by it, and has no other use for it.
 
@@ -90,8 +80,8 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGFrameData back gives a copy the ritual made for
     Python, in a new cute QSSGFrameData.
   - Each name of Qt's QSSGFrameData that has no cute function yet,
-    'activeCamera', 'getAttachmentCount', 'getLayerNodes', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'getLayerNodes', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside QSSGFrameData, each a class in here as in
@@ -414,6 +404,65 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     )
     return QSSGFrameData.Result._cuteOwning(address)
 
+  @overload(QSSGResourceId, AttachmentSelector)
+  def getRenderResult(
+      self,
+      userPassId: QSSGResourceId,
+      attachment: AttachmentSelector,
+  ) -> Result:
+    """
+    Calls Qt's 'Result QSSGFrameData::getRenderResult(QSSGResourceId
+    userPassId, AttachmentSelector attachment) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgframedata.html#getRenderResult
+
+    Parameters
+    ----------
+
+    userPassId : QSSGResourceId
+      Passed on as its number.
+
+    attachment : AttachmentSelector
+      Passed on as its number.
+
+    Returns
+    -------
+
+    Result
+      A new cute QSSGFrameData::Result around the copy Qt gave back. Python
+      owns it.
+    """
+    #  Result QSSGFrameData::getRenderResult(QSSGResourceId userPassId,
+    #      AttachmentSelector attachment) const
+    address = self.uglySide.call(
+        'ritual_ZNK13QSSGFrameData15getRenderResultE14QSSGResourceIdNS_18At'
+        'tachmentSelectorE',
+        userPassId.value, attachment.value,
+    )
+    return QSSGFrameData.Result._cuteOwning(address)
+
+  @overload(QSSGResourceId)
+  def getAttachmentCount(self, userPassId: QSSGResourceId) -> int:
+    """
+    Calls Qt's 'qsizetype QSSGFrameData::getAttachmentCount(QSSGResourceId
+    userPassId) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgframedata.html#getAttachmentCount
+
+    Parameters
+    ----------
+
+    userPassId : QSSGResourceId
+      Passed on as its number.
+    """
+    #  qsizetype QSSGFrameData::getAttachmentCount(QSSGResourceId userPassId)
+    #      const
+    return self.uglySide.call(
+        'ritual_ZNK13QSSGFrameData18getAttachmentCountE14QSSGResourceId',
+        userPassId.value,
+    )
+
   def getPipelineState(self) -> QSSGRhiGraphicsPipelineState:
     """
     Calls Qt's 'QSSGRhiGraphicsPipelineState
@@ -435,6 +484,25 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     )
     from . import QSSGRhiGraphicsPipelineState
     return QSSGRhiGraphicsPipelineState._cuteOwning(address)
+
+  def activeCamera(self) -> QSSGCameraId:
+    """
+    Calls Qt's 'QSSGCameraId QSSGFrameData::activeCamera() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgframedata.html#activeCamera
+
+    Returns
+    -------
+
+    QSSGCameraId
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QSSGCameraId(number)'
+      gives.
+    """
+    #  QSSGCameraId QSSGFrameData::activeCamera() const
+    return QSSGCameraId(self.uglySide.call(
+        'ritual_ZNK13QSSGFrameData12activeCameraEv',
+    ))
 
   def contextInterface(self) -> Optional[QSSGRenderContextInterface]:
     """
@@ -618,6 +686,28 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
         results.value,
     )
 
+  @overload(QSSGResourceId)
+  def scheduleRenderResults(self, userPassId: QSSGResourceId) -> None:
+    """
+    Calls Qt's 'void QSSGFrameData::scheduleRenderResults(QSSGResourceId
+    userPassId) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgframedata.html#scheduleRenderResults
+
+    Parameters
+    ----------
+
+    userPassId : QSSGResourceId
+      Passed on as its number.
+    """
+    #  void QSSGFrameData::scheduleRenderResults(QSSGResourceId userPassId)
+    #      const
+    self.uglySide.call(
+        'ritual_ZNK13QSSGFrameData21scheduleRenderResultsE14QSSGResourceId',
+        userPassId.value,
+    )
+
   def clear(self) -> None:
     """
     Calls Qt's 'void QSSGFrameData::clear()'.
@@ -628,38 +718,15 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN13QSSGFrameData5clearEv')
 
   @staticmethod
-  def activeCamera(*__, **_) -> Never:
-    """
-    Qt's 'QSSGCameraId QSSGFrameData::activeCamera() const': gives the enum
-    'QSSGCameraId', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGFrameData.activeCamera' has no cute function yet. Qt's "
-        "'QSSGCameraId QSSGFrameData::activeCamera() const': gives the enum "
-        "'QSSGCameraId', whose class cannot be named here.")
-
-  @staticmethod
-  def getAttachmentCount(*__, **_) -> Never:
-    """
-    Qt's 'qsizetype QSSGFrameData::getAttachmentCount(QSSGResourceId
-    userPassId) const': names the enum 'QSSGResourceId', whose class cannot
-    be named here.
-    """
-    raise NotImplementedError(
-        "'QSSGFrameData.getAttachmentCount' has no cute function yet. Qt's "
-        "'qsizetype QSSGFrameData::getAttachmentCount(QSSGResourceId "
-        "userPassId) const': names the enum 'QSSGResourceId', whose class "
-        "cannot be named here.")
-
-  @staticmethod
   def getLayerNodes(*__, **_) -> Never:
     """
     - Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(quint32 layerMask,
       TypeMask typeMask) const': gives a list of the enum 'QSSGNodeId', which
       no class declares, so no class has the rituals of its list.
     - Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(QSSGCameraId
-      cameraId, TypeMask typeMask) const': names the enum 'QSSGCameraId',
-      whose class cannot be named here.
+      cameraId, TypeMask typeMask) const': gives a list of the enum
+      'QSSGNodeId', which no class declares, so no class has the rituals of
+      its list.
     """
     raise NotImplementedError(
         "'QSSGFrameData.getLayerNodes' has no cute function yet. Qt's "
@@ -667,5 +734,6 @@ class QSSGFrameData(CuteMixin, metaclass=MetaCute):
         "TypeMask typeMask) const': gives a list of the enum 'QSSGNodeId', "
         "which no class declares, so no class has the rituals of its list. "
         "Qt's 'QSSGNodeIdList QSSGFrameData::getLayerNodes(QSSGCameraId "
-        "cameraId, TypeMask typeMask) const': names the enum "
-        "'QSSGCameraId', whose class cannot be named here.")
+        "cameraId, TypeMask typeMask) const': gives a list of the enum "
+        "'QSSGNodeId', which no class declares, so no class has the rituals "
+        "of its list.")

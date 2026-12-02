@@ -41,6 +41,7 @@
     "ritual_ZN17QColorAxisPrivate6q_funcEv": ["address", "address"],
     "ritual_ZNK17QColorAxisPrivate6q_funcEv": ["address", "address"],
     "ritual_take_QColorAxisPrivate": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QColorAxisPrivate": ["address"],
     "ritual_own_ZN17QColorAxisPrivate18initializeGraphicsEP13QGraphicsItem": [
       "nothing", "address", "address"
     ],

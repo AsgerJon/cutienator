@@ -13,29 +13,48 @@
 //  A QPlatformKeyMapper that Python can take functions over in. Every QPlatformKeyMapper
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef int (*CuteQPlatformKeyMapperCall0)(const void *, int *);
+typedef const QList<QKeyCombination> * (*CuteQPlatformKeyMapperCall0)(const void *, const QKeyEvent *, int *);
+typedef int (*CuteQPlatformKeyMapperCall1)(const void *, int *);
 class CuteQPlatformKeyMapper : public QPlatformKeyMapper {
 public:
   using QPlatformKeyMapper::QPlatformKeyMapper;
   CuteQPlatformKeyMapper(const QPlatformKeyMapper & other) : QPlatformKeyMapper(other) {}
-  void *taken[1] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZNK18QPlatformKeyMapper22queryKeyboardModifiersEv")) {
+    if (!std::strcmp(key, "_ZNK18QPlatformKeyMapper23possibleKeyCombinationsEPK9QKeyEvent")) {
       taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK18QPlatformKeyMapper22queryKeyboardModifiersEv")) {
+      taken[1] = call;
       return true;
     }
     return false;
   }
 
+  //  QList<QKeyCombination>
+  //      QPlatformKeyMapper::possibleKeyCombinations(const QKeyEvent
+  //      *event) const
+  QList<QKeyCombination> possibleKeyCombinations(
+      const QKeyEvent *event) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQPlatformKeyMapperCall0 cuteCall = reinterpret_cast<CuteQPlatformKeyMapperCall0>(taken[0]);
+      const QList<QKeyCombination> * cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPlatformKeyMapper::possibleKeyCombinations(event);
+  }
+
   //  Qt::KeyboardModifiers QPlatformKeyMapper::queryKeyboardModifiers()
   //      const
   Qt::KeyboardModifiers queryKeyboardModifiers() const override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQPlatformKeyMapperCall0 call = reinterpret_cast<CuteQPlatformKeyMapperCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<Qt::KeyboardModifier>::fromInt(given);
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQPlatformKeyMapperCall1 cuteCall = reinterpret_cast<CuteQPlatformKeyMapperCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<Qt::KeyboardModifier>::fromInt(cuteGiven);
     }
     return QPlatformKeyMapper::queryKeyboardModifiers();
   }
@@ -96,4 +115,19 @@ extern "C" Q_DECL_EXPORT
 QPlatformKeyMapper *ritual_ZN18QPlatformKeyMapperC1ERKS_(
     const QPlatformKeyMapper *other) {
   return new CuteQPlatformKeyMapper(*other);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<QKeyCombination> QPlatformKeyMapper::possibleKeyCombinations(const
+//      QKeyEvent *event) const
+extern "C" Q_DECL_EXPORT
+QList<QKeyCombination> *ritual_own_ZNK18QPlatformKeyMapper23possibleKeyCombinationsEPK9QKeyEvent(
+    const QPlatformKeyMapper *self,
+    const QKeyEvent *event) {
+  return new QList<QKeyCombination>(
+      self->QPlatformKeyMapper::possibleKeyCombinations(
+          event));
 }

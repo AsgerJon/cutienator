@@ -92,6 +92,7 @@
     "ritual_take_QQuickMultiPointHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickMultiPointHandler": ["address"],
     "ritual_own_ZN23QQuickMultiPointHandler17wantsPointerEventEP13QPointerEvent": [
       "bool", "address", "address"
     ],

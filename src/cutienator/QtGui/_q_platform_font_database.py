@@ -346,8 +346,8 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QPlatformFontDatabase'
 
-  #  A C++ QPlatformFontDatabase Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QPlatformFontDatabase Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlatformFontDatabase'
 
@@ -356,21 +356,8 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
   #  A class of a program that writes one of them anew is refused, since Qt
   #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'fallbacksForFamily': (
-          'QStringList QPlatformFontDatabase::fallbacksForFamily(const '
-          'QString &, QFont::Style, QFont::StyleHint, '
-          'QFontDatabasePrivate::ExtendedScript) const',
-      ),
-      'addApplicationFont': (
-          'QStringList QPlatformFontDatabase::addApplicationFont(const '
-          'QByteArray &, const QString &, '
-          'QFontDatabasePrivate::ApplicationFont *)',
-      ),
       'releaseHandle': (
           'void QPlatformFontDatabase::releaseHandle(void *)',
-      ),
-      'standardSizes': (
-          'QList<int> QPlatformFontDatabase::standardSizes() const',
       ),
   }
 
@@ -402,6 +389,29 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
           ('_ZN21QPlatformFontDatabase10invalidateEv',
            ('nothing', 'nothing', ''),
            ()),
+      ),
+      'fallbacksForFamily': (
+          ('_ZNK21QPlatformFontDatabase18fallbacksForFamilyERK7QStringN5QFo'
+           'nt5StyleENS3_9StyleHintEN20QFontDatabasePrivate14ExtendedScript'
+           'E',
+           ('address', 'list', 'QList|text'),
+           (
+               ('address', 'text', ''),
+               ('int', 'enum', 'QtGui:QFont.Style'),
+               ('int', 'enum', 'QtGui:QFont.StyleHint'),
+               ('int', 'enum', 'QtGui:QFontDatabasePrivate.ExtendedScript'),
+           )),
+      ),
+      'addApplicationFont': (
+          ('_ZN21QPlatformFontDatabase18addApplicationFontERK10QByteArrayRK'
+           '7QStringPN20QFontDatabasePrivate15ApplicationFontE',
+           ('address', 'list', 'QList|text'),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+               ('address', 'text', ''),
+               ('address', 'address',
+                'QtGui:QFontDatabasePrivate.ApplicationFont'),
+           )),
       ),
       'fontEngine': (
           ('_ZN21QPlatformFontDatabase10fontEngineERK10QByteArraydN5QFont17'
@@ -449,6 +459,11 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
       'fontsAlwaysScalable': (
           ('_ZNK21QPlatformFontDatabase19fontsAlwaysScalableEv',
            ('bool', 'number', ''),
+           ()),
+      ),
+      'standardSizes': (
+          ('_ZNK21QPlatformFontDatabase13standardSizesEv',
+           ('address', 'list', 'QList|number:int'),
            ()),
       ),
       'supportsVariableApplicationFonts': (
@@ -522,11 +537,17 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     #  QStringList QPlatformFontDatabase::fallbacksForFamily(const QString
     #      &family, QFont::Style style, QFont::StyleHint styleHint,
     #      QFontDatabasePrivate::ExtendedScript script) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK21QPlatformFontDatabase18fallbacksForFamilyERK7QStringN5'
         'QFont5StyleENS3_9StyleHintEN20QFontDatabasePrivate14ExtendedScript'
-        'E',
-        family, style.value, styleHint.value, script.value,
+        'E')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK21QPlatformFontDatabase18fallbacksForFamilyERK7QSt'
+          'ringN5QFont5StyleENS3_9StyleHintEN20QFontDatabasePrivate14Extend'
+          'edScriptE')
+    address = self.uglySide.call(
+        ritual, family, style.value, styleHint.value, script.value,
     )
     return QStringList._cuteOwning(address)
 
@@ -652,9 +673,10 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<int> QPlatformFontDatabase::standardSizes() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QPlatformFontDatabase13standardSizesEv',
-    )
+    ritual = 'ritual_ZNK21QPlatformFontDatabase13standardSizesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK21QPlatformFontDatabase13standardSizesEv'
+    address = self.uglySide.call(ritual)
     return QList[int]._cuteOwning(address)
 
   def supportsVariableApplicationFonts(self) -> bool:
@@ -887,10 +909,15 @@ class QPlatformFontDatabase(CuteMixin, metaclass=MetaCute):
     #  QStringList QPlatformFontDatabase::addApplicationFont(const QByteArray
     #      &fontData, const QString &fileName,
     #      QFontDatabasePrivate::ApplicationFont *font)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN21QPlatformFontDatabase18addApplicationFontERK10QByteArra'
-        'yRK7QStringPN20QFontDatabasePrivate15ApplicationFontE',
-        self._valueOf(fontData), fileName, self._addressOf(font),
+        'yRK7QStringPN20QFontDatabasePrivate15ApplicationFontE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QPlatformFontDatabase18addApplicationFontERK10QBy'
+          'teArrayRK7QStringPN20QFontDatabasePrivate15ApplicationFontE')
+    address = self.uglySide.call(
+        ritual, self._valueOf(fontData), fileName, self._addressOf(font),
     )
     return QStringList._cuteOwning(address)
 

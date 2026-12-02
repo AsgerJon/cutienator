@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteNum
 from ..occult import Rituals
+from ..QtQuick3DUtils import QSSGCullFaceMode, QSSGDepthDrawMode
 from . import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,7 +54,7 @@ class QSSGRenderDefaultMaterial(QSSGRenderGraphObject):
   'hasLighting', 'isClearcoatEnabled', 'isTransmissionEnabled', 'isDirty',
   'clearDirty'. It can be made from Python, in 1 way; see '__init__'. The
   data members of Qt's QSSGRenderDefaultMaterial that Python can read are
-  attributes, 82 in all: 'colorMap', 'iblProbe', 'emissiveMap',
+  attributes, 84 in all: 'colorMap', 'iblProbe', 'emissiveMap',
   'specularReflection', 'specularMap', 'roughnessMap', 'opacityMap',
   'bumpMap', 'normalMap', 'translucencyMap', 'metalnessMap', 'occlusionMap',
   'heightMap', 'clearcoatMap', 'clearcoatRoughnessMap', 'clearcoatNormalMap',
@@ -69,27 +70,21 @@ class QSSGRenderDefaultMaterial(QSSGRenderGraphObject):
   'clearcoatRoughnessAmount', 'clearcoatNormalStrength',
   'transmissionFactor', 'thicknessFactor', 'attenuationDistance',
   'attenuationColor', 'lighting', 'blendMode', 'specularModel',
-  'diffuseModel', 'alphaMode', 'vertexColorsEnabled',
-  'vertexColorsMaskEnabled', 'dirty', 'roughnessChannel', 'opacityChannel',
-  'translucencyChannel', 'metalnessChannel', 'occlusionChannel',
-  'heightChannel', 'clearcoatChannel', 'clearcoatRoughnessChannel',
-  'transmissionChannel', 'thicknessChannel', 'baseColorChannel',
-  'specularAmountChannel', 'emissiveChannel', 'pointSize', 'lineWidth',
-  'vertexColorRedMask', 'vertexColorGreenMask', 'vertexColorBlueMask',
-  'vertexColorAlphaMask', 'adapter', 'debugObjectName'; see the section
-  'NAMESPACE'.
+  'diffuseModel', 'alphaMode', 'cullMode', 'depthDrawMode',
+  'vertexColorsEnabled', 'vertexColorsMaskEnabled', 'dirty',
+  'roughnessChannel', 'opacityChannel', 'translucencyChannel',
+  'metalnessChannel', 'occlusionChannel', 'heightChannel',
+  'clearcoatChannel', 'clearcoatRoughnessChannel', 'transmissionChannel',
+  'thicknessChannel', 'baseColorChannel', 'specularAmountChannel',
+  'emissiveChannel', 'pointSize', 'lineWidth', 'vertexColorRedMask',
+  'vertexColorGreenMask', 'vertexColorBlueMask', 'vertexColorAlphaMask',
+  'adapter', 'debugObjectName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGRenderDefaultMaterial::~QSSGRenderDefaultMaterial()': the
     destructor: Python never removes a C++ QSSGRenderDefaultMaterial.
-  - Qt's 'reads the data member QSSGCullFaceMode
-    QSSGRenderDefaultMaterial::cullMode': gives the enum 'QSSGCullFaceMode',
-    whose class cannot be named here.
-  - Qt's 'reads the data member QSSGDepthDrawMode
-    QSSGRenderDefaultMaterial::depthDrawMode': gives the enum
-    'QSSGDepthDrawMode', whose class cannot be named here.
 
   What to expect
   --------------
@@ -280,6 +275,8 @@ class QSSGRenderDefaultMaterial(QSSGRenderGraphObject):
   specularModel = Field()
   diffuseModel = Field()
   alphaMode = Field()
+  cullMode = Field()
+  depthDrawMode = Field()
   vertexColorsEnabled = Field()
   vertexColorsMaskEnabled = Field()
   dirty = Field()
@@ -1033,6 +1030,30 @@ class QSSGRenderDefaultMaterial(QSSGRenderGraphObject):
     #      QSSGRenderDefaultMaterial::alphaMode
     return QSSGRenderDefaultMaterial.MaterialAlphaMode(self.uglySide.call(
         'ritual_get_25QSSGRenderDefaultMaterial9alphaMode',
+    ))
+
+  @cullMode.GET
+  def _getCullMode(self) -> QSSGCullFaceMode:
+    """
+    Reads Qt's data member 'QSSGCullFaceMode
+    QSSGRenderDefaultMaterial::cullMode'.
+    """
+    #  reads the data member QSSGCullFaceMode
+    #      QSSGRenderDefaultMaterial::cullMode
+    return QSSGCullFaceMode(self.uglySide.call(
+        'ritual_get_25QSSGRenderDefaultMaterial8cullMode',
+    ))
+
+  @depthDrawMode.GET
+  def _getDepthDrawMode(self) -> QSSGDepthDrawMode:
+    """
+    Reads Qt's data member 'QSSGDepthDrawMode
+    QSSGRenderDefaultMaterial::depthDrawMode'.
+    """
+    #  reads the data member QSSGDepthDrawMode
+    #      QSSGRenderDefaultMaterial::depthDrawMode
+    return QSSGDepthDrawMode(self.uglySide.call(
+        'ritual_get_25QSSGRenderDefaultMaterial13depthDrawMode',
     ))
 
   @vertexColorsEnabled.GET
@@ -2446,6 +2467,36 @@ class QSSGRenderDefaultMaterial(QSSGRenderGraphObject):
     #      QSSGRenderDefaultMaterial::alphaMode
     self.uglySide.call(
         'ritual_set_25QSSGRenderDefaultMaterial9alphaMode', value.value,
+    )
+
+  @cullMode.SET
+  def _setCullMode(self, value: QSSGCullFaceMode) -> None:
+    """
+    Writes Qt's data member 'QSSGCullFaceMode
+    QSSGRenderDefaultMaterial::cullMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGCullFaceMode):
+      raise TypeException('cullMode', value, QSSGCullFaceMode)
+    #  writes the data member QSSGCullFaceMode
+    #      QSSGRenderDefaultMaterial::cullMode
+    self.uglySide.call(
+        'ritual_set_25QSSGRenderDefaultMaterial8cullMode', value.value,
+    )
+
+  @depthDrawMode.SET
+  def _setDepthDrawMode(self, value: QSSGDepthDrawMode) -> None:
+    """
+    Writes Qt's data member 'QSSGDepthDrawMode
+    QSSGRenderDefaultMaterial::depthDrawMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGDepthDrawMode):
+      raise TypeException('depthDrawMode', value, QSSGDepthDrawMode)
+    #  writes the data member QSSGDepthDrawMode
+    #      QSSGRenderDefaultMaterial::depthDrawMode
+    self.uglySide.call(
+        'ritual_set_25QSSGRenderDefaultMaterial13depthDrawMode', value.value,
     )
 
   @vertexColorsEnabled.SET

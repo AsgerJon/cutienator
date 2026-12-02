@@ -39,6 +39,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QQuick3DSkin": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DSkin": ["address"],
     "ritual_own_ZN12QQuick3DSkin17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],

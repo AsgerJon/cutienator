@@ -62,6 +62,7 @@
     "ritual_take_Qt3DRender_Scene3DRenderer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_Scene3DRenderer": ["address"],
     "ritual_get_10Qt3DRender15Scene3DRenderer14m_aspectEngine": [
       "address", "address"
     ],

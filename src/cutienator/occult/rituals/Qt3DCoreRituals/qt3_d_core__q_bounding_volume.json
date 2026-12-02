@@ -73,6 +73,7 @@
     "ritual_ZNK8Qt3DCore15QBoundingVolume6d_funcEv": ["address", "address"],
     "ritual_take_Qt3DCore_QBoundingVolume": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_Qt3DCore_QBoundingVolume": ["address"]
   }
 }

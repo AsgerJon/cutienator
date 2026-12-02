@@ -41,6 +41,7 @@
     "ritual_take_QPlatformDialogHelper": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QPlatformDialogHelper": ["address"],
     "ritual_own_ZNK21QPlatformDialogHelper9styleHintENS_9StyleHintE": [
       "address", "address", "int"
     ]

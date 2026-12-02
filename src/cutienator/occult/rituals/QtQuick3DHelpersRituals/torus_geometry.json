@@ -53,6 +53,7 @@
       "nothing", "address", "int", "int", "float", "float"
     ],
     "ritual_take_TorusGeometry": ["bool", "address", "chars", "address"],
+    "ritual_method_list_TorusGeometry": ["address"],
     "ritual_drop_TorusGeometry__TorusGeometry_GeometryData": [
       "nothing", "address"
     ],

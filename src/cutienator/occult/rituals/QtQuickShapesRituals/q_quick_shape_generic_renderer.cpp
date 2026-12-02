@@ -647,6 +647,692 @@ inline void QQuickShapeGenericRenderer::maybeUpdateAsyncItem()
     if (m_asyncCallback)
         m_asyncCallback(m_asyncCallbackData);
 }
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 140, as _ZN26QQuickShapeGenericRenderer14setStrokeColorEiRK6QColor
+inline void QQuickShapeGenericRenderer::setStrokeColor(int index, const QColor &color)
+{
+    ShapePathData &d(m_sp[index]);
+    const bool wasTransparent = d.strokeColor.a == 0;
+    d.strokeColor = colorToColor4ub(color);
+    const bool isTransparent = d.strokeColor.a == 0;
+    d.syncDirty |= DirtyColor;
+    if (wasTransparent && !isTransparent)
+        d.syncDirty |= DirtyStrokeGeom;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 252, as _ZN26QQuickShapeGenericRenderer17setStrokeGradientEiP19QQuickShapeGradient
+inline void QQuickShapeGenericRenderer::setStrokeGradient(int index, QQuickShapeGradient *gradient)
+{
+    ShapePathData &d(m_sp[index]);
+    d.strokeGradientActive = copyGenericGradient(gradient, &d.strokeGradient);
+    d.syncDirty |= DirtyStrokeGradient;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 93, as _ZN32QQuickShapeGenericStrokeFillNode20handleTextureChangedEv
+inline void QQuickShapeGenericStrokeFillNode::handleTextureChanged()
+{
+    markDirty(QSGNode::DirtyMaterial);
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 98, as _ZN32QQuickShapeGenericStrokeFillNode30handleTextureProviderDestroyedEv
+inline void QQuickShapeGenericStrokeFillNode::handleTextureProviderDestroyed()
+{
+    m_fillTextureProvider = nullptr;
+    markDirty(QSGNode::DirtyMaterial);
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 891, as _ZN33QQuickShapeGenericMaterialFactory17createTextureFillEP12QQuickWindowP32QQuickShapeGenericStrokeFillNode
+inline QSGMaterial *QQuickShapeGenericMaterialFactory::createTextureFill(QQuickWindow *window,
+                                                                  QQuickShapeGenericStrokeFillNode *node)
+{
+    QSGRendererInterface::GraphicsApi api = window->rendererInterface()->graphicsApi();
+
+    if (api == QSGRendererInterface::OpenGL || QSGRendererInterface::isApiRhiBased(api))
+        return new QQuickShapeTextureFillMaterial(node);
+
+    qWarning("Texture fill material: Unsupported graphics API %d", api);
+    return nullptr;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 844, as _ZN33QQuickShapeGenericMaterialFactory17createVertexColorEP12QQuickWindow
+inline QSGMaterial *QQuickShapeGenericMaterialFactory::createVertexColor(QQuickWindow *window)
+{
+    QSGRendererInterface::GraphicsApi api = window->rendererInterface()->graphicsApi();
+
+    if (api == QSGRendererInterface::OpenGL || QSGRendererInterface::isApiRhiBased(api))
+        return new QSGVertexColorMaterial;
+
+    qWarning("Vertex-color material: Unsupported graphics API %d", api);
+    return nullptr;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 855, as _ZN33QQuickShapeGenericMaterialFactory20createLinearGradientEP12QQuickWindowP32QQuickShapeGenericStrokeFillNode
+inline QSGMaterial *QQuickShapeGenericMaterialFactory::createLinearGradient(QQuickWindow *window,
+                                                                     QQuickShapeGenericStrokeFillNode *node)
+{
+    QSGRendererInterface::GraphicsApi api = window->rendererInterface()->graphicsApi();
+
+    if (api == QSGRendererInterface::OpenGL || QSGRendererInterface::isApiRhiBased(api))
+        return new QQuickShapeLinearGradientMaterial(node);
+
+    qWarning("Linear gradient material: Unsupported graphics API %d", api);
+    return nullptr;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 867, as _ZN33QQuickShapeGenericMaterialFactory20createRadialGradientEP12QQuickWindowP32QQuickShapeGenericStrokeFillNode
+inline QSGMaterial *QQuickShapeGenericMaterialFactory::createRadialGradient(QQuickWindow *window,
+                                                                     QQuickShapeGenericStrokeFillNode *node)
+{
+    QSGRendererInterface::GraphicsApi api = window->rendererInterface()->graphicsApi();
+
+    if (api == QSGRendererInterface::OpenGL || QSGRendererInterface::isApiRhiBased(api))
+        return new QQuickShapeRadialGradientMaterial(node);
+
+    qWarning("Radial gradient material: Unsupported graphics API %d", api);
+    return nullptr;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 879, as _ZN33QQuickShapeGenericMaterialFactory21createConicalGradientEP12QQuickWindowP32QQuickShapeGenericStrokeFillNode
+inline QSGMaterial *QQuickShapeGenericMaterialFactory::createConicalGradient(QQuickWindow *window,
+                                                                      QQuickShapeGenericStrokeFillNode *node)
+{
+    QSGRendererInterface::GraphicsApi api = window->rendererInterface()->graphicsApi();
+
+    if (api == QSGRendererInterface::OpenGL || QSGRendererInterface::isApiRhiBased(api))
+        return new QQuickShapeConicalGradientMaterial(node);
+
+    qWarning("Conical gradient material: Unsupported graphics API %d", api);
+    return nullptr;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1393, as _ZN30QQuickShapeTextureFillMaterialD1Ev
+inline QQuickShapeTextureFillMaterial::~QQuickShapeTextureFillMaterial()
+{
+    delete m_dummyTexture;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1398, as _ZNK30QQuickShapeTextureFillMaterial4typeEv
+inline QSGMaterialType *QQuickShapeTextureFillMaterial::type() const
+{
+    static QSGMaterialType type;
+    return &type;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1404, as _ZNK30QQuickShapeTextureFillMaterial7compareEPK11QSGMaterial
+inline int QQuickShapeTextureFillMaterial::compare(const QSGMaterial *other) const
+{
+    Q_ASSERT(other && type() == other->type());
+    const QQuickShapeTextureFillMaterial *m = static_cast<const QQuickShapeTextureFillMaterial *>(other);
+
+    QQuickShapeGenericStrokeFillNode *a = node();
+    QQuickShapeGenericStrokeFillNode *b = m->node();
+    Q_ASSERT(a && b);
+    if (a == b)
+        return 0;
+
+    if (int d = a->m_fillTransform.compareTo(b->m_fillTransform))
+        return d;
+
+    const qintptr diff = qintptr(a->m_fillTextureProvider) - qintptr(b->m_fillTextureProvider);
+    return diff < 0 ? -1 : (diff > 0 ? 1 : 0);
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1422, as _ZNK30QQuickShapeTextureFillMaterial12createShaderEN20QSGRendererInterface10RenderModeE
+inline QSGMaterialShader *QQuickShapeTextureFillMaterial::createShader(QSGRendererInterface::RenderMode renderMode) const
+{
+    Q_UNUSED(renderMode);
+    return new QQuickShapeTextureFillRhiShader(viewCount());
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 972, as _ZNK33QQuickShapeLinearGradientMaterial4typeEv
+inline QSGMaterialType *QQuickShapeLinearGradientMaterial::type() const
+{
+    static QSGMaterialType type;
+    return &type;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 978, as _ZNK33QQuickShapeLinearGradientMaterial7compareEPK11QSGMaterial
+inline int QQuickShapeLinearGradientMaterial::compare(const QSGMaterial *other) const
+{
+    Q_ASSERT(other && type() == other->type());
+    const QQuickShapeLinearGradientMaterial *m = static_cast<const QQuickShapeLinearGradientMaterial *>(other);
+
+    QQuickShapeGenericStrokeFillNode *a = node();
+    QQuickShapeGenericStrokeFillNode *b = m->node();
+    Q_ASSERT(a && b);
+    if (a == b)
+        return 0;
+
+    const QSGGradientCache::GradientDesc *ga = &a->m_gradient;
+    const QSGGradientCache::GradientDesc *gb = &b->m_gradient;
+
+    if (int d = ga->spread - gb->spread)
+        return d;
+
+    if (int d = ga->a.x() - gb->a.x())
+        return d;
+    if (int d = ga->a.y() - gb->a.y())
+        return d;
+    if (int d = ga->b.x() - gb->b.x())
+        return d;
+    if (int d = ga->b.y() - gb->b.y())
+        return d;
+
+    if (int d = ga->stops.size() - gb->stops.size())
+        return d;
+
+    for (int i = 0; i < ga->stops.size(); ++i) {
+        if (int d = ga->stops[i].first - gb->stops[i].first)
+            return d;
+        if (int d = ga->stops[i].second.rgba() - gb->stops[i].second.rgba())
+            return d;
+    }
+
+    if (int d = a->m_fillTransform.compareTo(b->m_fillTransform))
+        return d;
+
+    return 0;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1020, as _ZNK33QQuickShapeLinearGradientMaterial12createShaderEN20QSGRendererInterface10RenderModeE
+inline QSGMaterialShader *QQuickShapeLinearGradientMaterial::createShader(QSGRendererInterface::RenderMode renderMode) const
+{
+    Q_UNUSED(renderMode);
+    return new QQuickShapeLinearGradientRhiShader(viewCount());
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1114, as _ZNK33QQuickShapeRadialGradientMaterial4typeEv
+inline QSGMaterialType *QQuickShapeRadialGradientMaterial::type() const
+{
+    static QSGMaterialType type;
+    return &type;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1120, as _ZNK33QQuickShapeRadialGradientMaterial7compareEPK11QSGMaterial
+inline int QQuickShapeRadialGradientMaterial::compare(const QSGMaterial *other) const
+{
+    Q_ASSERT(other && type() == other->type());
+    const QQuickShapeRadialGradientMaterial *m = static_cast<const QQuickShapeRadialGradientMaterial *>(other);
+
+    QQuickShapeGenericStrokeFillNode *a = node();
+    QQuickShapeGenericStrokeFillNode *b = m->node();
+    Q_ASSERT(a && b);
+    if (a == b)
+        return 0;
+
+    const QSGGradientCache::GradientDesc *ga = &a->m_gradient;
+    const QSGGradientCache::GradientDesc *gb = &b->m_gradient;
+
+    if (int d = ga->spread - gb->spread)
+        return d;
+
+    if (int d = ga->a.x() - gb->a.x())
+        return d;
+    if (int d = ga->a.y() - gb->a.y())
+        return d;
+    if (int d = ga->b.x() - gb->b.x())
+        return d;
+    if (int d = ga->b.y() - gb->b.y())
+        return d;
+
+    if (int d = ga->v0 - gb->v0)
+        return d;
+    if (int d = ga->v1 - gb->v1)
+        return d;
+
+    if (int d = ga->stops.size() - gb->stops.size())
+        return d;
+
+    for (int i = 0; i < ga->stops.size(); ++i) {
+        if (int d = ga->stops[i].first - gb->stops[i].first)
+            return d;
+        if (int d = ga->stops[i].second.rgba() - gb->stops[i].second.rgba())
+            return d;
+    }
+
+    if (int d = a->m_fillTransform.compareTo(b->m_fillTransform))
+        return d;
+
+    return 0;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1167, as _ZNK33QQuickShapeRadialGradientMaterial12createShaderEN20QSGRendererInterface10RenderModeE
+inline QSGMaterialShader *QQuickShapeRadialGradientMaterial::createShader(QSGRendererInterface::RenderMode renderMode) const
+{
+    Q_UNUSED(renderMode);
+    return new QQuickShapeRadialGradientRhiShader(viewCount());
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1245, as _ZNK34QQuickShapeConicalGradientMaterial4typeEv
+inline QSGMaterialType *QQuickShapeConicalGradientMaterial::type() const
+{
+    static QSGMaterialType type;
+    return &type;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1251, as _ZNK34QQuickShapeConicalGradientMaterial7compareEPK11QSGMaterial
+inline int QQuickShapeConicalGradientMaterial::compare(const QSGMaterial *other) const
+{
+    Q_ASSERT(other && type() == other->type());
+    const QQuickShapeConicalGradientMaterial *m = static_cast<const QQuickShapeConicalGradientMaterial *>(other);
+
+    QQuickShapeGenericStrokeFillNode *a = node();
+    QQuickShapeGenericStrokeFillNode *b = m->node();
+    Q_ASSERT(a && b);
+    if (a == b)
+        return 0;
+
+    const QSGGradientCache::GradientDesc *ga = &a->m_gradient;
+    const QSGGradientCache::GradientDesc *gb = &b->m_gradient;
+
+    if (int d = ga->a.x() - gb->a.x())
+        return d;
+    if (int d = ga->a.y() - gb->a.y())
+        return d;
+
+    if (int d = ga->v0 - gb->v0)
+        return d;
+
+    if (int d = ga->stops.size() - gb->stops.size())
+        return d;
+
+    for (int i = 0; i < ga->stops.size(); ++i) {
+        if (int d = ga->stops[i].first - gb->stops[i].first)
+            return d;
+        if (int d = ga->stops[i].second.rgba() - gb->stops[i].second.rgba())
+            return d;
+    }
+
+    if (int d = a->m_fillTransform.compareTo(b->m_fillTransform))
+        return d;
+
+    return 0;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1289, as _ZNK34QQuickShapeConicalGradientMaterial12createShaderEN20QSGRendererInterface10RenderModeE
+inline QSGMaterialShader *QQuickShapeConicalGradientMaterial::createShader(QSGRendererInterface::RenderMode renderMode) const
+{
+    Q_UNUSED(renderMode);
+    return new QQuickShapeConicalGradientRhiShader(viewCount());
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1295, as _ZN31QQuickShapeTextureFillRhiShaderC1Ei
+inline QQuickShapeTextureFillRhiShader::QQuickShapeTextureFillRhiShader(int viewCount)
+{
+    setShaderFileName(VertexStage, QStringLiteral(":/qt-project.org/shapes/shaders_ng/texturefill.vert.qsb"), viewCount);
+    setShaderFileName(FragmentStage, QStringLiteral(":/qt-project.org/shapes/shaders_ng/texturefill.frag.qsb"), viewCount);
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 903, as _ZN34QQuickShapeLinearGradientRhiShaderC1Ei
+inline QQuickShapeLinearGradientRhiShader::QQuickShapeLinearGradientRhiShader(int viewCount)
+{
+    setShaderFileName(VertexStage, QStringLiteral(":/qt-project.org/shapes/shaders_ng/lineargradient.vert.qsb"), viewCount);
+    setShaderFileName(FragmentStage, QStringLiteral(":/qt-project.org/shapes/shaders_ng/lineargradient.frag.qsb"), viewCount);
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1026, as _ZN34QQuickShapeRadialGradientRhiShaderC1Ei
+inline QQuickShapeRadialGradientRhiShader::QQuickShapeRadialGradientRhiShader(int viewCount)
+{
+    setShaderFileName(VertexStage, QStringLiteral(":/qt-project.org/shapes/shaders_ng/radialgradient.vert.qsb"), viewCount);
+    setShaderFileName(FragmentStage, QStringLiteral(":/qt-project.org/shapes/shaders_ng/radialgradient.frag.qsb"), viewCount);
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1173, as _ZN35QQuickShapeConicalGradientRhiShaderC1Ei
+inline QQuickShapeConicalGradientRhiShader::QQuickShapeConicalGradientRhiShader(int viewCount)
+{
+    setShaderFileName(VertexStage, QStringLiteral(":/qt-project.org/shapes/shaders_ng/conicalgradient.vert.qsb"), viewCount);
+    setShaderFileName(FragmentStage, QStringLiteral(":/qt-project.org/shapes/shaders_ng/conicalgradient.frag.qsb"), viewCount);
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1301, as _ZN31QQuickShapeTextureFillRhiShader17updateUniformDataERN17QSGMaterialShader11RenderStateEP11QSGMaterialS4_
+inline bool QQuickShapeTextureFillRhiShader::updateUniformData(RenderState &state,
+                                                        QSGMaterial *newMaterial, QSGMaterial *oldMaterial)
+{
+    Q_ASSERT(oldMaterial == nullptr || newMaterial->type() == oldMaterial->type());
+    QQuickShapeTextureFillMaterial *m = static_cast<QQuickShapeTextureFillMaterial *>(newMaterial);
+    bool changed = false;
+    QByteArray *buf = state.uniformData();
+    const int shaderMatrixCount = newMaterial->viewCount();
+    const int matrixCount = qMin(state.projectionMatrixCount(), shaderMatrixCount);
+    Q_ASSERT(buf->size() >= 64 * shaderMatrixCount + 64 + 8 + 4);
+
+    if (state.isMatrixDirty()) {
+        for (int viewIndex = 0; viewIndex < matrixCount; ++viewIndex) {
+            const QMatrix4x4 m = state.combinedMatrix();
+            memcpy(buf->data() + 64 * viewIndex, m.constData(), 64);
+            changed = true;
+        }
+    }
+
+    QQuickShapeGenericStrokeFillNode *node = m->node();
+
+    if (!oldMaterial || m_fillTransform != node->m_fillTransform) {
+        memcpy(buf->data() + 64 * shaderMatrixCount, node->m_fillTransform.invertedData(), 64);
+        m_fillTransform = node->m_fillTransform;
+        changed = true;
+    }
+
+    const QSizeF boundsSize = node->m_fillTextureProvider != nullptr && node->m_fillTextureProvider->texture() != nullptr
+        ? node->m_fillTextureProvider->texture()->textureSize()
+        : QSizeF(0, 0);
+
+
+    const QVector2D boundsVector(boundsSize.width() / state.devicePixelRatio(),
+                                 boundsSize.height() / state.devicePixelRatio());
+    if (!oldMaterial || m_boundsSize != boundsVector) {
+        m_boundsSize = boundsVector;
+        Q_ASSERT(sizeof(m_boundsSize) == 8);
+        memcpy(buf->data() + 64 * shaderMatrixCount + 64, &m_boundsSize, 8);
+        changed = true;
+    }
+
+    if (state.isOpacityDirty()) {
+        const float opacity = state.opacity();
+        memcpy(buf->data() + 64 * shaderMatrixCount + 64 + 8, &opacity, 4);
+        changed = true;
+    }
+
+    return changed;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1351, as _ZN31QQuickShapeTextureFillRhiShader18updateSampledImageERN17QSGMaterialShader11RenderStateEiPP10QSGTextureP11QSGMaterialS7_
+inline void QQuickShapeTextureFillRhiShader::updateSampledImage(RenderState &state, int binding, QSGTexture **texture,
+                                                         QSGMaterial *newMaterial, QSGMaterial *)
+{
+    if (binding != 1)
+        return;
+
+    QQuickShapeTextureFillMaterial *m = static_cast<QQuickShapeTextureFillMaterial *>(newMaterial);
+    QQuickShapeGenericStrokeFillNode *node = m->node();
+    if (node->m_fillTextureProvider != nullptr) {
+        QSGTexture *providedTexture = node->m_fillTextureProvider->texture();
+        if (providedTexture != nullptr) {
+            if (providedTexture->isAtlasTexture()) {
+                // Create a non-atlas copy to make texture coordinate wrapping work. This
+                // texture copy is owned by the QSGTexture so memory is managed with the original
+                // texture provider.
+                QSGTexture *newTexture = providedTexture->removedFromAtlas(state.resourceUpdateBatch());
+                if (newTexture != nullptr)
+                    providedTexture = newTexture;
+            }
+
+            providedTexture->commitTextureOperations(state.rhi(), state.resourceUpdateBatch());
+            *texture = providedTexture;
+            return;
+        }
+    }
+
+    if (m->dummyTexture() == nullptr) {
+        QSGPlainTexture *dummyTexture = new QSGPlainTexture;
+        dummyTexture->setFiltering(QSGTexture::Nearest);
+        dummyTexture->setHorizontalWrapMode(QSGTexture::Repeat);
+        dummyTexture->setVerticalWrapMode(QSGTexture::Repeat);
+        QImage img(128, 128, QImage::Format_ARGB32_Premultiplied);
+        img.fill(0);
+        dummyTexture->setImage(img);
+        dummyTexture->commitTextureOperations(state.rhi(), state.resourceUpdateBatch());
+
+        m->setDummyTexture(dummyTexture);
+    }
+
+    *texture = m->dummyTexture();
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 909, as _ZN34QQuickShapeLinearGradientRhiShader17updateUniformDataERN17QSGMaterialShader11RenderStateEP11QSGMaterialS4_
+inline bool QQuickShapeLinearGradientRhiShader::updateUniformData(RenderState &state,
+                                                           QSGMaterial *newMaterial, QSGMaterial *oldMaterial)
+{
+    Q_ASSERT(oldMaterial == nullptr || newMaterial->type() == oldMaterial->type());
+    QQuickShapeLinearGradientMaterial *m = static_cast<QQuickShapeLinearGradientMaterial *>(newMaterial);
+    bool changed = false;
+    QByteArray *buf = state.uniformData();
+    Q_ASSERT(buf->size() >= 84 + 64);
+    const int shaderMatrixCount = newMaterial->viewCount();
+    const int matrixCount = qMin(state.projectionMatrixCount(), shaderMatrixCount);
+
+    if (state.isMatrixDirty()) {
+        for (int viewIndex = 0; viewIndex < matrixCount; ++viewIndex) {
+            const QMatrix4x4 m = state.combinedMatrix();
+            memcpy(buf->data() + 64 * viewIndex, m.constData(), 64);
+            changed = true;
+        }
+    }
+
+    QQuickShapeGenericStrokeFillNode *node = m->node();
+
+    if (!oldMaterial || m_fillTransform != node->m_fillTransform) {
+        memcpy(buf->data() + 64 * shaderMatrixCount, node->m_fillTransform.invertedData(), 64);
+        m_fillTransform = node->m_fillTransform;
+        changed = true;
+    }
+
+    if (!oldMaterial || m_gradA.x() != node->m_gradient.a.x() || m_gradA.y() != node->m_gradient.a.y()) {
+        m_gradA = QVector2D(node->m_gradient.a.x(), node->m_gradient.a.y());
+        Q_ASSERT(sizeof(m_gradA) == 8);
+        memcpy(buf->data() + 64 * shaderMatrixCount + 64, &m_gradA, 8);
+        changed = true;
+    }
+
+    if (!oldMaterial || m_gradB.x() != node->m_gradient.b.x() || m_gradB.y() != node->m_gradient.b.y()) {
+        m_gradB = QVector2D(node->m_gradient.b.x(), node->m_gradient.b.y());
+        memcpy(buf->data() + 64 * shaderMatrixCount + 64 + 8, &m_gradB, 8);
+        changed = true;
+    }
+
+    if (state.isOpacityDirty()) {
+        const float opacity = state.opacity();
+        memcpy(buf->data() + 64 * shaderMatrixCount + 64 + 8 + 8, &opacity, 4);
+        changed = true;
+    }
+
+    return changed;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 958, as _ZN34QQuickShapeLinearGradientRhiShader18updateSampledImageERN17QSGMaterialShader11RenderStateEiPP10QSGTextureP11QSGMaterialS7_
+inline void QQuickShapeLinearGradientRhiShader::updateSampledImage(RenderState &state, int binding, QSGTexture **texture,
+                                                            QSGMaterial *newMaterial, QSGMaterial *)
+{
+    if (binding != 1)
+        return;
+
+    QQuickShapeLinearGradientMaterial *m = static_cast<QQuickShapeLinearGradientMaterial *>(newMaterial);
+    QQuickShapeGenericStrokeFillNode *node = m->node();
+    const QSGGradientCacheKey cacheKey(node->m_gradient.stops, QGradient::Spread(node->m_gradient.spread));
+    QSGTexture *t = QSGGradientCache::cacheForRhi(state.rhi())->get(cacheKey);
+    t->commitTextureOperations(state.rhi(), state.resourceUpdateBatch());
+    *texture = t;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1032, as _ZN34QQuickShapeRadialGradientRhiShader17updateUniformDataERN17QSGMaterialShader11RenderStateEP11QSGMaterialS4_
+inline bool QQuickShapeRadialGradientRhiShader::updateUniformData(RenderState &state,
+                                                           QSGMaterial *newMaterial, QSGMaterial *oldMaterial)
+{
+    Q_ASSERT(oldMaterial == nullptr || newMaterial->type() == oldMaterial->type());
+    QQuickShapeRadialGradientMaterial *m = static_cast<QQuickShapeRadialGradientMaterial *>(newMaterial);
+    bool changed = false;
+    QByteArray *buf = state.uniformData();
+    Q_ASSERT(buf->size() >= 92 + 64);
+    const int shaderMatrixCount = newMaterial->viewCount();
+    const int matrixCount = qMin(state.projectionMatrixCount(), shaderMatrixCount);
+
+    if (state.isMatrixDirty()) {
+        for (int viewIndex = 0; viewIndex < matrixCount; ++viewIndex) {
+            const QMatrix4x4 m = state.combinedMatrix();
+            memcpy(buf->data() + 64 * viewIndex, m.constData(), 64);
+            changed = true;
+        }
+    }
+
+    QQuickShapeGenericStrokeFillNode *node = m->node();
+
+    if (!oldMaterial || m_fillTransform != node->m_fillTransform) {
+        memcpy(buf->data() + 64 * shaderMatrixCount, node->m_fillTransform.invertedData(), 64);
+        m_fillTransform = node->m_fillTransform;
+        changed = true;
+    }
+
+    const QPointF centerPoint = node->m_gradient.a;
+    const QPointF focalPoint = node->m_gradient.b;
+    const QPointF focalToCenter = centerPoint - focalPoint;
+    const float centerRadius = node->m_gradient.v0;
+    const float focalRadius = node->m_gradient.v1;
+
+    if (!oldMaterial || m_focalPoint.x() != focalPoint.x() || m_focalPoint.y() != focalPoint.y()) {
+        m_focalPoint = QVector2D(focalPoint.x(), focalPoint.y());
+        Q_ASSERT(sizeof(m_focalPoint) == 8);
+        memcpy(buf->data() + 64 * shaderMatrixCount + 64, &m_focalPoint, 8);
+        changed = true;
+    }
+
+    if (!oldMaterial || m_focalToCenter.x() != focalToCenter.x() || m_focalToCenter.y() != focalToCenter.y()) {
+        m_focalToCenter = QVector2D(focalToCenter.x(), focalToCenter.y());
+        Q_ASSERT(sizeof(m_focalToCenter) == 8);
+        memcpy(buf->data() + 64 * shaderMatrixCount + 64 + 8, &m_focalToCenter, 8);
+        changed = true;
+    }
+
+    if (!oldMaterial || m_centerRadius != centerRadius) {
+        m_centerRadius = centerRadius;
+        memcpy(buf->data() + 64 * shaderMatrixCount + 64 + 8 + 8, &m_centerRadius, 4);
+        changed = true;
+    }
+
+    if (!oldMaterial || m_focalRadius != focalRadius) {
+        m_focalRadius = focalRadius;
+        memcpy(buf->data() + 64 * shaderMatrixCount + 64 + 8 + 8 + 4, &m_focalRadius, 4);
+        changed = true;
+    }
+
+    if (state.isOpacityDirty()) {
+        const float opacity = state.opacity();
+        memcpy(buf->data() + 64 * shaderMatrixCount + 64 + 8 + 8 + 4 + 4, &opacity, 4);
+        changed = true;
+    }
+
+    return changed;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1100, as _ZN34QQuickShapeRadialGradientRhiShader18updateSampledImageERN17QSGMaterialShader11RenderStateEiPP10QSGTextureP11QSGMaterialS7_
+inline void QQuickShapeRadialGradientRhiShader::updateSampledImage(RenderState &state, int binding, QSGTexture **texture,
+                                                            QSGMaterial *newMaterial, QSGMaterial *)
+{
+    if (binding != 1)
+        return;
+
+    QQuickShapeRadialGradientMaterial *m = static_cast<QQuickShapeRadialGradientMaterial *>(newMaterial);
+    QQuickShapeGenericStrokeFillNode *node = m->node();
+    const QSGGradientCacheKey cacheKey(node->m_gradient.stops, QGradient::Spread(node->m_gradient.spread));
+    QSGTexture *t = QSGGradientCache::cacheForRhi(state.rhi())->get(cacheKey);
+    t->commitTextureOperations(state.rhi(), state.resourceUpdateBatch());
+    *texture = t;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1179, as _ZN35QQuickShapeConicalGradientRhiShader17updateUniformDataERN17QSGMaterialShader11RenderStateEP11QSGMaterialS4_
+inline bool QQuickShapeConicalGradientRhiShader::updateUniformData(RenderState &state,
+                                                            QSGMaterial *newMaterial, QSGMaterial *oldMaterial)
+{
+    Q_ASSERT(oldMaterial == nullptr || newMaterial->type() == oldMaterial->type());
+    QQuickShapeConicalGradientMaterial *m = static_cast<QQuickShapeConicalGradientMaterial *>(newMaterial);
+    bool changed = false;
+    QByteArray *buf = state.uniformData();
+    Q_ASSERT(buf->size() >= 80 + 64);
+    const int shaderMatrixCount = newMaterial->viewCount();
+    const int matrixCount = qMin(state.projectionMatrixCount(), shaderMatrixCount);
+
+    if (state.isMatrixDirty()) {
+        for (int viewIndex = 0; viewIndex < matrixCount; ++viewIndex) {
+            const QMatrix4x4 m = state.combinedMatrix();
+            memcpy(buf->data() + 64 * viewIndex, m.constData(), 64);
+            changed = true;
+        }
+    }
+
+    QQuickShapeGenericStrokeFillNode *node = m->node();
+
+    if (!oldMaterial || m_fillTransform != node->m_fillTransform) {
+        memcpy(buf->data() + 64 * shaderMatrixCount, node->m_fillTransform.invertedData(), 64);
+        m_fillTransform = node->m_fillTransform;
+        changed = true;
+    }
+
+    const QPointF centerPoint = node->m_gradient.a;
+    const float angle = -qDegreesToRadians(node->m_gradient.v0);
+
+    if (!oldMaterial || m_centerPoint.x() != centerPoint.x() || m_centerPoint.y() != centerPoint.y()) {
+        m_centerPoint = QVector2D(centerPoint.x(), centerPoint.y());
+        Q_ASSERT(sizeof(m_centerPoint) == 8);
+        memcpy(buf->data() + 64 * shaderMatrixCount + 64, &m_centerPoint, 8);
+        changed = true;
+    }
+
+    if (!oldMaterial || m_angle != angle) {
+        m_angle = angle;
+        memcpy(buf->data() + 64 * shaderMatrixCount + 64 + 8, &m_angle, 4);
+        changed = true;
+    }
+
+    if (state.isOpacityDirty()) {
+        const float opacity = state.opacity();
+        memcpy(buf->data() + 64 * shaderMatrixCount + 64 + 8 + 4, &opacity, 4);
+        changed = true;
+    }
+
+    return changed;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 1231, as _ZN35QQuickShapeConicalGradientRhiShader18updateSampledImageERN17QSGMaterialShader11RenderStateEiPP10QSGTextureP11QSGMaterialS7_
+inline void QQuickShapeConicalGradientRhiShader::updateSampledImage(RenderState &state, int binding, QSGTexture **texture,
+                                                             QSGMaterial *newMaterial, QSGMaterial *)
+{
+    if (binding != 1)
+        return;
+
+    QQuickShapeConicalGradientMaterial *m = static_cast<QQuickShapeConicalGradientMaterial *>(newMaterial);
+    QQuickShapeGenericStrokeFillNode *node = m->node();
+    const QSGGradientCacheKey cacheKey(node->m_gradient.stops, QGradient::Spread(node->m_gradient.spread));
+    QSGTexture *t = QSGGradientCache::cacheForRhi(state.rhi())->get(cacheKey);
+    t->commitTextureOperations(state.rhi(), state.resourceUpdateBatch());
+    *texture = t;
+}
+
+//  from ../qtdeclarative/src/quickshapes/qquickshapegenericrenderer.cpp, line 509, as _ZN26QQuickShapeGenericRenderer17triangulateStrokeERK12QPainterPathRK4QPenRKNS_8Color4ubEP5QListIN11QSGGeometry14ColoredPoint2DEERK5QSized
+inline void QQuickShapeGenericRenderer::triangulateStroke(const QPainterPath &path,
+                                                   const QPen &pen,
+                                                   const Color4ub &strokeColor,
+                                                   VertexContainerType *strokeVertices,
+                                                   const QSize &clipSize,
+                                                   qreal triangulationScale)
+{
+    const QVectorPath &vp = qtVectorPathForPath(path);
+    const QRectF clip(QPointF(0, 0), clipSize);
+    const qreal inverseScale = 1.0 / triangulationScale;
+
+    QTriangulatingStroker stroker;
+    stroker.setInvScale(inverseScale);
+
+    if (pen.style() == Qt::SolidLine) {
+        stroker.process(vp, pen, clip, {});
+    } else {
+        QDashedStrokeProcessor dashStroker;
+        dashStroker.setInvScale(inverseScale);
+        dashStroker.process(vp, pen, clip, {});
+        QVectorPath dashStroke(dashStroker.points(), dashStroker.elementCount(),
+                               dashStroker.elementTypes(), 0);
+        stroker.process(dashStroke, pen, clip, {});
+    }
+
+    if (!stroker.vertexCount()) {
+        strokeVertices->clear();
+        return;
+    }
+
+    const int vertexCount = stroker.vertexCount() / 2; // just a float vector with x,y hence the / 2
+    strokeVertices->resize(vertexCount);
+    ColoredVertex *vdst = reinterpret_cast<ColoredVertex *>(strokeVertices->data());
+    const float *vsrc = stroker.vertices();
+    for (int i = 0; i < vertexCount; ++i)
+        vdst[i].set(vsrc[i * 2], vsrc[i * 2 + 1], strokeColor);
+}
 //  -----------------------------------------------------------------------
 
 //  A QQuickShapeGenericRenderer that Python can take functions over in. Every QQuickShapeGenericRenderer
@@ -660,21 +1346,22 @@ typedef void (*CuteQQuickShapeGenericRendererCall4)(const void *, int, const QCo
 typedef void (*CuteQQuickShapeGenericRendererCall5)(const void *, int, int, int *);
 typedef void (*CuteQQuickShapeGenericRendererCall6)(const void *, int, int, int, int *);
 typedef void (*CuteQQuickShapeGenericRendererCall7)(const void *, int, int, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall8)(const void *, int, QQuickShapeGradient *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall8)(const void *, int, int, qreal, const QList<qreal> *, int *);
 typedef void (*CuteQQuickShapeGenericRendererCall9)(const void *, int, QQuickShapeGradient *, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall10)(const void *, int, QQuickItem *, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall11)(const void *, int, const QSGTransform *, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall12)(const void *, int, qreal, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall13)(const void *, bool, int *);
-typedef int (*CuteQQuickShapeGenericRendererCall14)(const void *, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall15)(const void *, QQuickWindow *, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall16)(const void *, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall17)(const void *, int, const QQuickPath *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall10)(const void *, int, QQuickShapeGradient *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall11)(const void *, int, QQuickItem *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall12)(const void *, int, const QSGTransform *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall13)(const void *, int, qreal, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall14)(const void *, bool, int *);
+typedef int (*CuteQQuickShapeGenericRendererCall15)(const void *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall16)(const void *, QQuickWindow *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall17)(const void *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall18)(const void *, int, const QQuickPath *, int *);
 class CuteQQuickShapeGenericRenderer : public QQuickShapeGenericRenderer {
 public:
   using QQuickShapeGenericRenderer::QQuickShapeGenericRenderer;
   CuteQQuickShapeGenericRenderer(const QQuickShapeGenericRenderer & other) : QQuickShapeGenericRenderer(other) {}
-  void *taken[18] = {};
+  void *taken[19] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer7setPathEiRK12QPainterPath6QFlagsIN15QQuickShapePath8PathHintEE")) {
@@ -709,44 +1396,48 @@ public:
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer15setFillGradientEiP19QQuickShapeGradient")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer14setStrokeStyleEiN15QQuickShapePath11StrokeStyleEdRK5QListIdE")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer17setStrokeGradientEiP19QQuickShapeGradient")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer15setFillGradientEiP19QQuickShapeGradient")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer22setFillTextureProviderEiP10QQuickItem")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer17setStrokeGradientEiP19QQuickShapeGradient")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer16setFillTransformEiRK12QSGTransform")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer22setFillTextureProviderEiP10QQuickItem")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer21setTriangulationScaleEid")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer16setFillTransformEiRK12QSGTransform")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer7endSyncEb")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer21setTriangulationScaleEid")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK26QQuickAbstractPathRenderer5flagsEv")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer7endSyncEb")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer17handleSceneChangeEP12QQuickWindow")) {
+    if (!std::strcmp(key, "_ZNK26QQuickAbstractPathRenderer5flagsEv")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer10updateNodeEv")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer17handleSceneChangeEP12QQuickWindow")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer7setPathEiPK10QQuickPath")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer10updateNodeEv")) {
       taken[17] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer7setPathEiPK10QQuickPath")) {
+      taken[18] = call;
       return true;
     }
     return false;
@@ -759,10 +1450,10 @@ public:
       const QPainterPath &path,
       QQuickShapePath::PathHints pathHints) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall0 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall0>(taken[0]);
-      call(this, index, &path, static_cast<int>(pathHints.toInt()), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall0 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall0>(taken[0]);
+      cuteCall(this, index, &path, static_cast<int>(pathHints.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::setPath(index, path, pathHints);
   }
@@ -771,10 +1462,10 @@ public:
   //      QColor &color)
   void setStrokeColor(int index, const QColor &color) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall1 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall1>(taken[1]);
-      call(this, index, &color, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall1 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall1>(taken[1]);
+      cuteCall(this, index, &color, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::setStrokeColor(index, color);
   }
@@ -782,10 +1473,10 @@ public:
   //  void QQuickShapeGenericRenderer::setStrokeWidth(int index, qreal w)
   void setStrokeWidth(int index, qreal w) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall2 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall2>(taken[2]);
-      call(this, index, w, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall2 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall2>(taken[2]);
+      cuteCall(this, index, w, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::setStrokeWidth(index, w);
   }
@@ -793,10 +1484,10 @@ public:
   //  void QQuickShapeGenericRenderer::setCosmeticStroke(int index, bool c)
   void setCosmeticStroke(int index, bool c) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall3 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall3>(taken[3]);
-      call(this, index, c, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall3 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall3>(taken[3]);
+      cuteCall(this, index, c, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::setCosmeticStroke(index, c);
   }
@@ -805,10 +1496,10 @@ public:
   //      &color)
   void setFillColor(int index, const QColor &color) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall4 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall4>(taken[4]);
-      call(this, index, &color, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall4 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall4>(taken[4]);
+      cuteCall(this, index, &color, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::setFillColor(index, color);
   }
@@ -817,10 +1508,10 @@ public:
   //      QQuickShapePath::FillRule fillRule)
   void setFillRule(int index, QQuickShapePath::FillRule fillRule) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall5 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall5>(taken[5]);
-      call(this, index, static_cast<int>(fillRule), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall5 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall5>(taken[5]);
+      cuteCall(this, index, static_cast<int>(fillRule), &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::setFillRule(index, fillRule);
   }
@@ -832,10 +1523,10 @@ public:
       QQuickShapePath::JoinStyle joinStyle,
       int miterLimit) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall6 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall6>(taken[6]);
-      call(this, index, static_cast<int>(joinStyle), miterLimit, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall6 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall6>(taken[6]);
+      cuteCall(this, index, static_cast<int>(joinStyle), miterLimit, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::setJoinStyle(index, joinStyle, miterLimit);
   }
@@ -844,22 +1535,39 @@ public:
   //      QQuickShapePath::CapStyle capStyle)
   void setCapStyle(int index, QQuickShapePath::CapStyle capStyle) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall7 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall7>(taken[7]);
-      call(this, index, static_cast<int>(capStyle), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall7 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall7>(taken[7]);
+      cuteCall(this, index, static_cast<int>(capStyle), &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::setCapStyle(index, capStyle);
+  }
+
+  //  void QQuickShapeGenericRenderer::setStrokeStyle(int index,
+  //      QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
+  //      QList<qreal> &dashPattern)
+  void setStrokeStyle(
+      int index,
+      QQuickShapePath::StrokeStyle strokeStyle,
+      qreal dashOffset,
+      const QList<qreal> &dashPattern) override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall8 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall8>(taken[8]);
+      cuteCall(this, index, static_cast<int>(strokeStyle), dashOffset, &dashPattern, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QQuickShapeGenericRenderer::setStrokeStyle(index, strokeStyle, dashOffset, dashPattern);
   }
 
   //  void QQuickShapeGenericRenderer::setFillGradient(int index,
   //      QQuickShapeGradient *gradient)
   void setFillGradient(int index, QQuickShapeGradient *gradient) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall8 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall8>(taken[8]);
-      call(this, index, gradient, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall9 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall9>(taken[9]);
+      cuteCall(this, index, gradient, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::setFillGradient(index, gradient);
   }
@@ -867,11 +1575,11 @@ public:
   //  void QQuickShapeGenericRenderer::setStrokeGradient(int index,
   //      QQuickShapeGradient *gradient)
   void setStrokeGradient(int index, QQuickShapeGradient *gradient) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall9 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall9>(taken[9]);
-      call(this, index, gradient, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall10 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall10>(taken[10]);
+      cuteCall(this, index, gradient, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::setStrokeGradient(index, gradient);
   }
@@ -881,11 +1589,11 @@ public:
   void setFillTextureProvider(
       int index,
       QQuickItem *textureProviderItem) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall10 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall10>(taken[10]);
-      call(this, index, textureProviderItem, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall11 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall11>(taken[11]);
+      cuteCall(this, index, textureProviderItem, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::setFillTextureProvider(index, textureProviderItem);
   }
@@ -893,11 +1601,11 @@ public:
   //  void QQuickShapeGenericRenderer::setFillTransform(int index, const
   //      QSGTransform &transform)
   void setFillTransform(int index, const QSGTransform &transform) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall11 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall11>(taken[11]);
-      call(this, index, &transform, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall12 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall12>(taken[12]);
+      cuteCall(this, index, &transform, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::setFillTransform(index, transform);
   }
@@ -905,33 +1613,33 @@ public:
   //  void QQuickShapeGenericRenderer::setTriangulationScale(int index,
   //      qreal scale)
   void setTriangulationScale(int index, qreal scale) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall12 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall12>(taken[12]);
-      call(this, index, scale, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall13 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall13>(taken[13]);
+      cuteCall(this, index, scale, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::setTriangulationScale(index, scale);
   }
 
   //  void QQuickShapeGenericRenderer::endSync(bool async)
   void endSync(bool async) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall13 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall13>(taken[13]);
-      call(this, async, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall14 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall14>(taken[14]);
+      cuteCall(this, async, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::endSync(async);
   }
 
   //  Flags QQuickShapeGenericRenderer::flags() const
   QQuickAbstractPathRenderer::Flags flags() const override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall14 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall14>(taken[14]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QQuickAbstractPathRenderer::Flag>::fromInt(given);
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall15 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall15>(taken[15]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QQuickAbstractPathRenderer::Flag>::fromInt(cuteGiven);
     }
     return QQuickShapeGenericRenderer::flags();
   }
@@ -939,22 +1647,22 @@ public:
   //  void QQuickShapeGenericRenderer::handleSceneChange(QQuickWindow
   //      *window)
   void handleSceneChange(QQuickWindow *window) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall15 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall15>(taken[15]);
-      call(this, window, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall16 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall16>(taken[16]);
+      cuteCall(this, window, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::handleSceneChange(window);
   }
 
   //  void QQuickShapeGenericRenderer::updateNode()
   void updateNode() override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall16 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall16>(taken[16]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall17 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall17>(taken[17]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::updateNode();
   }
@@ -962,11 +1670,11 @@ public:
   //  void QQuickAbstractPathRenderer::setPath(int index, const QQuickPath
   //      *path)
   void setPath(int index, const QQuickPath *path) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQQuickShapeGenericRendererCall17 call = reinterpret_cast<CuteQQuickShapeGenericRendererCall17>(taken[17]);
-      call(this, index, path, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall18 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall18>(taken[18]);
+      cuteCall(this, index, path, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickAbstractPathRenderer::setPath(index, path);
   }
@@ -1491,4 +2199,45 @@ void ritual_set_26QQuickShapeGenericRenderer26m_supportsElementIndexUint(
     QQuickShapeGenericRenderer *self,
     bool value) {
   self->m_supportsElementIndexUint = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQuickShapeGenericRenderer::setStrokeColor(int index, const QColor
+//      &color)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN26QQuickShapeGenericRenderer14setStrokeColorEiRK6QColor(
+    QQuickShapeGenericRenderer *self,
+    int index,
+    const QColor *color) {
+  self->QQuickShapeGenericRenderer::setStrokeColor(index, *color);
+}
+
+//  void QQuickShapeGenericRenderer::setStrokeStyle(int index,
+//      QQuickShapePath::StrokeStyle strokeStyle, qreal dashOffset, const
+//      QList<qreal> &dashPattern)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN26QQuickShapeGenericRenderer14setStrokeStyleEiN15QQuickShapePath11StrokeStyleEdRK5QListIdE(
+    QQuickShapeGenericRenderer *self,
+    int index,
+    QQuickShapePath::StrokeStyle strokeStyle,
+    qreal dashOffset,
+    const QList<qreal> *dashPattern) {
+  self->QQuickShapeGenericRenderer::setStrokeStyle(
+      index,
+      strokeStyle,
+      dashOffset,
+      *dashPattern);
+}
+
+//  void QQuickShapeGenericRenderer::setStrokeGradient(int index,
+//      QQuickShapeGradient *gradient)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN26QQuickShapeGenericRenderer17setStrokeGradientEiP19QQuickShapeGradient(
+    QQuickShapeGenericRenderer *self,
+    int index,
+    QQuickShapeGradient *gradient) {
+  self->QQuickShapeGenericRenderer::setStrokeGradient(index, gradient);
 }

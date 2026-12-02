@@ -35,6 +35,7 @@
     "ritual_take_QCustom3DItemPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QCustom3DItemPrivate": ["address"],
     "ritual_get_20QCustom3DItemPrivate5q_ptr": ["address", "address"],
     "ritual_set_20QCustom3DItemPrivate5q_ptr": [
       "nothing", "address", "address"

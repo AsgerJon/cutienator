@@ -116,6 +116,7 @@
     "ritual_take_QQuick3DXrSpatialAnchor": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DXrSpatialAnchor": ["address"],
     "ritual_list_make_QQuick3DXrSpatialAnchor_ptr": ["address"],
     "ritual_list_add_QQuick3DXrSpatialAnchor_ptr": [
       "nothing", "address", "address"

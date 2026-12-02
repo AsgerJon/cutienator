@@ -103,6 +103,7 @@
     ],
     "ritual_take_QWebEngineDownloadRequest": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QWebEngineDownloadRequest": ["address"]
   }
 }

@@ -106,6 +106,7 @@
     "ritual_ZN9QmlSensor29_qt_property_m_reading_offsetEv": ["size_t"],
     "ritual_cast_QmlSensor_QQmlParserStatus": ["address", "address"],
     "ritual_take_QmlSensor": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QmlSensor": ["address"],
     "ritual_own_ZN9QmlSensor17componentCompleteEv": ["nothing", "address"],
     "ritual_own_ZN9QmlSensor10classBeginEv": ["nothing", "address"],
     "ritual_drop_QmlSensor__QQmlListProperty_QmlSensorRange": [

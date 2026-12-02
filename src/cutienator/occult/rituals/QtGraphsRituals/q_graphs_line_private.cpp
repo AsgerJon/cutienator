@@ -66,6 +66,47 @@ inline void QGraphsLinePrivate::resetCustomBits()
     m_bits.subColorCustom = false;
     m_bits.labelTextColorCustom = false;
 }
+
+//  from ../qtgraphs/src/common/theme/qgraphstheme.cpp, line 2254, as _Z13comparesEqualRK18QGraphsLinePrivateS1_
+inline bool comparesEqual(const QGraphsLinePrivate &lhs, const QGraphsLinePrivate &rhs) noexcept
+{
+    bool ret = true;
+    ret = ret && (lhs.m_bits.mainColorCustom == rhs.m_bits.mainColorCustom);
+    if (!ret)
+        return ret;
+    ret = ret && (lhs.m_bits.subColorCustom == rhs.m_bits.subColorCustom);
+    if (!ret)
+        return ret;
+    ret = ret && (lhs.m_bits.labelTextColorCustom == rhs.m_bits.labelTextColorCustom);
+    if (!ret)
+        return ret;
+    ret = ret && (lhs.m_mainColor == rhs.m_mainColor);
+    if (!ret)
+        return ret;
+    ret = ret && (lhs.m_subColor == rhs.m_subColor);
+    if (!ret)
+        return ret;
+    ret = ret && QtPrivate::fuzzyCompare(lhs.m_mainWidth, rhs.m_mainWidth);
+    if (!ret)
+        return ret;
+    ret = ret && QtPrivate::fuzzyCompare(lhs.m_subWidth, rhs.m_subWidth);
+    if (!ret)
+        return ret;
+    ret = ret && (lhs.m_labelTextColor == rhs.m_labelTextColor);
+    if (!ret)
+        return ret;
+    ret = ret && (lhs.m_mainThemeColor == rhs.m_mainThemeColor);
+    if (!ret)
+        return ret;
+    ret = ret && (lhs.m_subThemeColor == rhs.m_subThemeColor);
+    if (!ret)
+        return ret;
+    ret = ret && (lhs.m_labelTextThemeColor == rhs.m_labelTextThemeColor);
+    if (!ret)
+        return ret;
+
+    return ret;
+}
 //  -----------------------------------------------------------------------
 
 //  QGraphsLinePrivate::QGraphsLinePrivate()

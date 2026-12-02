@@ -33,6 +33,7 @@
     "ritual_take_QQuickPlatformMessageDialog": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickPlatformMessageDialog": ["address"],
     "ritual_own_ZN27QQuickPlatformMessageDialog4execEv": [
       "nothing", "address"
     ],

@@ -135,8 +135,8 @@ class QFormBuilder(QAbstractFormBuilder):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QFormBuilder'
 
-  #  A C++ QFormBuilder Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QFormBuilder Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QFormBuilder'
 
@@ -846,8 +846,13 @@ class QFormBuilder(QAbstractFormBuilder):
     """
     #  void QFormBuilder::applyProperties(QObject *o, const QList<DomProperty
     #      *> &properties)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN12QFormBuilder15applyPropertiesEP7QObjectRK5QListIP11DomP'
-        'ropertyE',
-        self._addressOf(o, 'QObject'), self._valueOf(properties),
+        'ropertyE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN12QFormBuilder15applyPropertiesEP7QObjectRK5QListIP'
+          '11DomPropertyE')
+    self.uglySide.call(
+        ritual, self._addressOf(o, 'QObject'), self._valueOf(properties),
     )

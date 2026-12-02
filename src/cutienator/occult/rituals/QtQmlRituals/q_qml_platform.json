@@ -20,6 +20,7 @@
     "ritual_ZN12QQmlPlatformD1Ev": ["nothing", "address"],
     "ritual_ZN12QQmlPlatform2osEv": ["text"],
     "ritual_ZNK12QQmlPlatform10pluginNameEv": ["text", "address"],
-    "ritual_take_QQmlPlatform": ["bool", "address", "chars", "address"]
+    "ritual_take_QQmlPlatform": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQmlPlatform": ["address"]
   }
 }

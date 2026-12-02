@@ -194,6 +194,7 @@
     "ritual_take_QQuickKeysAttached": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickKeysAttached": ["address"],
     "ritual_own_ZN18QQuickKeysAttached17componentCompleteEv": [
       "nothing", "address"
     ],

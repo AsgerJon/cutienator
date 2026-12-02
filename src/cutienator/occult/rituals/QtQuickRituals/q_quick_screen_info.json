@@ -78,6 +78,7 @@
     ],
     "ritual_ZN16QQuickScreenInfo15virtualXChangedEv": ["nothing", "address"],
     "ritual_ZN16QQuickScreenInfo15virtualYChangedEv": ["nothing", "address"],
-    "ritual_take_QQuickScreenInfo": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickScreenInfo": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickScreenInfo": ["address"]
   }
 }

@@ -23,7 +23,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 from ..QtQml import QQmlJS
-from . import QQmlSA, QQmlJSMetaMethod
+from . import QQmlSA, ScriptBindingValueType, QQmlJSMetaMethod
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -50,26 +50,22 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSMetaPropertyBinding that has a ritual and that
-  Python can call so far, 30 names in all: 'ensureSetBindingTypeOnce',
+  Python can call so far, 32 names in all: 'ensureSetBindingTypeOnce',
   'isLiteralBinding', 'setPropertyName', 'propertyName', 'sourceLocation',
-  'bindingType', 'isValid', 'setStringLiteral', 'setBoolLiteral',
-  'setNullLiteral', 'setNumberLiteral', 'setRegexpLiteral', 'setTranslation',
-  'setTranslationId', 'boolValue', 'numberValue', 'stringValue',
-  'regExpValue', 'translationDataValue', 'scriptIndex', 'scriptKind',
-  'objectTypeName', 'interceptorTypeName', 'valueSourceTypeName',
-  'hasLiteral', 'hasObject', 'hasInterceptor', 'hasValueSource', '__eq__',
-  '__ne__'. It can be made from Python, in 5 ways; see '__init__'. The data
-  members of Qt's QQmlJSMetaPropertyBinding that Python can read are
-  attributes, 2 in all: 'm_sourceLocation', 'm_propertyName'; see the section
-  'NAMESPACE'.
+  'bindingType', 'isValid', 'setStringLiteral', 'setScriptBinding',
+  'setBoolLiteral', 'setNullLiteral', 'setNumberLiteral', 'setRegexpLiteral',
+  'setTranslation', 'setTranslationId', 'boolValue', 'numberValue',
+  'stringValue', 'regExpValue', 'translationDataValue', 'scriptIndex',
+  'scriptKind', 'scriptValueType', 'objectTypeName', 'interceptorTypeName',
+  'valueSourceTypeName', 'hasLiteral', 'hasObject', 'hasInterceptor',
+  'hasValueSource', '__eq__', '__ne__'. It can be made from Python, in 5
+  ways; see '__init__'. The data members of Qt's QQmlJSMetaPropertyBinding
+  that Python can read are attributes, 2 in all: 'm_sourceLocation',
+  'm_propertyName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QQmlJSMetaPropertyBinding::setScriptBinding(QQmlJSMetaMethod::
-    RelativeFunctionIndex value, ScriptBindingKind kind,
-    ScriptBindingValueType valueType)': names the enum
-    'ScriptBindingValueType', whose class cannot be named here.
   - Qt's 'void QQmlJSMetaPropertyBinding::setGroupBinding(const
     QSharedPointer<const QQmlJSScope> &groupScope)': names
     'QSharedPointer<const QQmlJSScope>', which has no cute class yet.
@@ -88,9 +84,6 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSharedPointer<const QQmlJSScope>
     QQmlJSMetaPropertyBinding::literalType(const QQmlJSTypeResolver
     *resolver) const': gives a type Python has no way to take yet.
-  - Qt's 'ScriptBindingValueType QQmlJSMetaPropertyBinding::scriptValueType()
-    const': gives the enum 'ScriptBindingValueType', whose class cannot be
-    named here.
   - Qt's 'QSharedPointer<const QQmlJSScope>
     QQmlJSMetaPropertyBinding::objectType() const': gives a type Python has
     no way to take yet.
@@ -124,10 +117,9 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
     ritual made for Python, in a new cute QQmlJSMetaPropertyBinding.
   - Each name of Qt's QQmlJSMetaPropertyBinding that has no cute function
     yet, 'attachedType', 'groupType', 'interceptorType', 'literalType',
-    'objectType', 'scriptValueType', 'setAttachedBinding', 'setGroupBinding',
-    'setInterceptor', 'setObject', 'setScriptBinding', 'setValueSource',
-    'valueSourceType', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'objectType', 'setAttachedBinding', 'setGroupBinding', 'setInterceptor',
+    'setObject', 'setValueSource', 'valueSourceType', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQmlJSMetaPropertyBinding, each a class in
@@ -2307,8 +2299,8 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
       has a ritual and that Python can call so far, 2 names in all: '__eq__',
       '__ne__'. It can be made from Python, in 2 ways; see '__init__'. The
       data members of Qt's QQmlJSMetaPropertyBinding::Content::Script that
-      Python can read are attributes, 2 in all: 'index', 'kind'; see the
-      section 'NAMESPACE'.
+      Python can read are attributes, 3 in all: 'index', 'kind', 'valueType';
+      see the section 'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -2317,9 +2309,6 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         destructor: Python removes its C++
         QQmlJSMetaPropertyBinding::Content::Script by it, and has no other
         use for it.
-      - Qt's 'reads the data member ScriptBindingValueType
-        QQmlJSMetaPropertyBinding::Content::Script::valueType': gives the
-        enum 'ScriptBindingValueType', whose class cannot be named here.
 
       What to expect
       --------------
@@ -2368,6 +2357,7 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
       #  and writing it is refused.
       index = Field()
       kind = Field()
+      valueType = Field()
 
       #  Virtual Variables
 
@@ -2397,6 +2387,19 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #      QQmlJSMetaPropertyBinding::Content::Script::kind
         return QQmlSA.ScriptBindingKind(self.uglySide.call(
             'ritual_get_25QQmlJSMetaPropertyBinding7Content6Script4kind',
+        ))
+
+      @valueType.GET
+      def _getValueType(self) -> ScriptBindingValueType:
+        """
+        Reads Qt's data member 'ScriptBindingValueType
+        QQmlJSMetaPropertyBinding::Content::Script::valueType'.
+        """
+        #  reads the data member ScriptBindingValueType
+        #      QQmlJSMetaPropertyBinding::Content::Script::valueType
+        return ScriptBindingValueType(self.uglySide.call(
+            'ritual_get_25QQmlJSMetaPropertyBinding7Content6Script9valueTyp'
+            'e',
         ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2436,6 +2439,23 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         #      QQmlJSMetaPropertyBinding::Content::Script::kind
         self.uglySide.call(
             'ritual_set_25QQmlJSMetaPropertyBinding7Content6Script4kind',
+            value.value,
+        )
+
+      @valueType.SET
+      def _setValueType(self, value: ScriptBindingValueType) -> None:
+        """
+        Writes Qt's data member 'ScriptBindingValueType
+        QQmlJSMetaPropertyBinding::Content::Script::valueType'. Anything but
+        what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, ScriptBindingValueType):
+          raise TypeException('valueType', value, ScriptBindingValueType)
+        #  writes the data member ScriptBindingValueType
+        #      QQmlJSMetaPropertyBinding::Content::Script::valueType
+        self.uglySide.call(
+            'ritual_set_25QQmlJSMetaPropertyBinding7Content6Script9valueTyp'
+            'e',
             value.value,
         )
 
@@ -4298,6 +4318,28 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK25QQmlJSMetaPropertyBinding10scriptKindEv',
     ))
 
+  def scriptValueType(self) -> ScriptBindingValueType:
+    """
+    Calls Qt's 'ScriptBindingValueType
+    QQmlJSMetaPropertyBinding::scriptValueType() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsmetapropertybinding.html#scriptValueType
+
+    Returns
+    -------
+
+    ScriptBindingValueType
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that
+      'ScriptBindingValueType(number)' gives.
+    """
+    #  ScriptBindingValueType QQmlJSMetaPropertyBinding::scriptValueType()
+    #      const
+    return ScriptBindingValueType(self.uglySide.call(
+        'ritual_ZNK25QQmlJSMetaPropertyBinding15scriptValueTypeEv',
+    ))
+
   def objectTypeName(self) -> str:
     """
     Calls Qt's 'QString QQmlJSMetaPropertyBinding::objectTypeName() const'.
@@ -4479,6 +4521,50 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         'ritual_ZN25QQmlJSMetaPropertyBinding16setStringLiteralE14QAnyStrin'
         'gView',
         value,
+    )
+
+  @overload(QQmlJSMetaMethod.RelativeFunctionIndex, QQmlSA.ScriptBindingKind)
+  @overload(
+      QQmlJSMetaMethod.RelativeFunctionIndex, QQmlSA.ScriptBindingKind,
+      ScriptBindingValueType,
+  )
+  def setScriptBinding(
+      self,
+      value: QQmlJSMetaMethod.RelativeFunctionIndex,
+      kind: QQmlSA.ScriptBindingKind,
+      valueType: ScriptBindingValueType = (
+          ScriptBindingValueType.ScriptValue_Unknown),
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QQmlJSMetaPropertyBinding::setScriptBinding(QQmlJSMetaMethod::
+    RelativeFunctionIndex value, ScriptBindingKind kind,
+    ScriptBindingValueType valueType)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsmetapropertybinding.html#setScriptBinding
+
+    Parameters
+    ----------
+
+    value : QQmlJSMetaMethod.RelativeFunctionIndex
+      Passed on as its number.
+
+    kind : QQmlSA.ScriptBindingKind
+      Passed on as its number.
+
+    valueType : ScriptBindingValueType
+      Passed on as its number. May be left out, as in Qt: it is then
+      ScriptBindingValueType.ScriptValue_Unknown.
+    """
+    #  void QQmlJSMetaPropertyBinding::setScriptBinding(QQmlJSMetaMethod::
+    #      RelativeFunctionIndex value, ScriptBindingKind kind,
+    #      ScriptBindingValueType valueType)
+    self.uglySide.call(
+        'ritual_ZN25QQmlJSMetaPropertyBinding16setScriptBindingEN16QQmlJSMe'
+        'taMethod21RelativeFunctionIndexEN6QQmlSA17ScriptBindingKindE22Scri'
+        'ptBindingValueType',
+        value.value, kind.value, valueType.value,
     )
 
   @overload(bool)
@@ -4929,19 +5015,6 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         "Python has no way to take yet.")
 
   @staticmethod
-  def scriptValueType(*__, **_) -> Never:
-    """
-    Qt's 'ScriptBindingValueType QQmlJSMetaPropertyBinding::scriptValueType()
-    const': gives the enum 'ScriptBindingValueType', whose class cannot be
-    named here.
-    """
-    raise NotImplementedError(
-        "'QQmlJSMetaPropertyBinding.scriptValueType' has no cute function "
-        "yet. Qt's 'ScriptBindingValueType "
-        "QQmlJSMetaPropertyBinding::scriptValueType() const': gives the "
-        "enum 'ScriptBindingValueType', whose class cannot be named here.")
-
-  @staticmethod
   def setAttachedBinding(*__, **_) -> Never:
     """
     Qt's 'void QQmlJSMetaPropertyBinding::setAttachedBinding(const
@@ -4994,22 +5067,6 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         "Qt's 'void QQmlJSMetaPropertyBinding::setObject(const QString "
         "&typeName, const QSharedPointer<const QQmlJSScope> &type)': names "
         "'QSharedPointer<const QQmlJSScope>', which has no cute class yet.")
-
-  @staticmethod
-  def setScriptBinding(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlJSMetaPropertyBinding::setScriptBinding(QQmlJSMetaMethod::
-    RelativeFunctionIndex value, ScriptBindingKind kind,
-    ScriptBindingValueType valueType)': names the enum
-    'ScriptBindingValueType', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QQmlJSMetaPropertyBinding.setScriptBinding' has no cute function "
-        "yet. Qt's 'void "
-        "QQmlJSMetaPropertyBinding::setScriptBinding(QQmlJSMetaMethod::Relat"
-        "iveFunctionIndex value, ScriptBindingKind kind, "
-        "ScriptBindingValueType valueType)': names the enum "
-        "'ScriptBindingValueType', whose class cannot be named here.")
 
   @staticmethod
   def setValueSource(*__, **_) -> Never:

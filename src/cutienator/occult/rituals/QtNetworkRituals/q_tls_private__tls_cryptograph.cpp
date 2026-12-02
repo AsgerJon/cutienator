@@ -28,7 +28,7 @@
 typedef void (*CuteQTlsPrivate_TlsCryptographCall0)(const void *, QSslSocket *, QSslSocketPrivate *, int *);
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-typedef void (*CuteQTlsPrivate_TlsCryptographCall1)(const void *, int *);
+typedef const QList<QSslError> * (*CuteQTlsPrivate_TlsCryptographCall1)(const void *, int *);
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
 typedef void (*CuteQTlsPrivate_TlsCryptographCall2)(const void *, int *);
@@ -49,42 +49,48 @@ typedef void (*CuteQTlsPrivate_TlsCryptographCall6)(const void *, int *);
 typedef void (*CuteQTlsPrivate_TlsCryptographCall7)(const void *, int *);
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-typedef const QSslCipher * (*CuteQTlsPrivate_TlsCryptographCall8)(const void *, int *);
+typedef void (*CuteQTlsPrivate_TlsCryptographCall8)(const void *, int *);
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-typedef int (*CuteQTlsPrivate_TlsCryptographCall9)(const void *, int *);
+typedef const QSslCipher * (*CuteQTlsPrivate_TlsCryptographCall9)(const void *, int *);
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-typedef void (*CuteQTlsPrivate_TlsCryptographCall10)(const void *, int *);
+typedef int (*CuteQTlsPrivate_TlsCryptographCall10)(const void *, int *);
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-typedef bool (*CuteQTlsPrivate_TlsCryptographCall11)(const void *, int *);
+typedef void (*CuteQTlsPrivate_TlsCryptographCall11)(const void *, int *);
+#endif  // QT_CONFIG(ssl)
+#if QT_CONFIG(ssl)
+typedef bool (*CuteQTlsPrivate_TlsCryptographCall12)(const void *, int *);
+#endif  // QT_CONFIG(ssl)
+#if QT_CONFIG(ssl)
+typedef const QList<QOcspResponse> * (*CuteQTlsPrivate_TlsCryptographCall13)(const void *, int *);
 #endif  // QT_CONFIG(ssl)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQTlsPrivate_TlsCryptographCall12)(const void *, QEvent *, int *);
+typedef bool (*CuteQTlsPrivate_TlsCryptographCall14)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQTlsPrivate_TlsCryptographCall13)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQTlsPrivate_TlsCryptographCall15)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTlsPrivate_TlsCryptographCall14)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQTlsPrivate_TlsCryptographCall16)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTlsPrivate_TlsCryptographCall15)(const void *, QChildEvent *, int *);
+typedef void (*CuteQTlsPrivate_TlsCryptographCall17)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTlsPrivate_TlsCryptographCall16)(const void *, QEvent *, int *);
+typedef void (*CuteQTlsPrivate_TlsCryptographCall18)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTlsPrivate_TlsCryptographCall17)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQTlsPrivate_TlsCryptographCall19)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTlsPrivate_TlsCryptographCall18)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQTlsPrivate_TlsCryptographCall20)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQTlsPrivate_TlsCryptograph : public QTlsPrivate::TlsCryptograph {
 public:
   using QTlsPrivate::TlsCryptograph::TlsCryptograph;
-  void *taken[19] = {};
+  void *taken[21] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(ssl)
@@ -94,110 +100,122 @@ public:
     }
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph21startClientEncryptionEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate14TlsCryptograph9tlsErrorsEv")) {
       taken[1] = call;
       return true;
     }
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph21startServerEncryptionEv")) {
+    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph21startClientEncryptionEv")) {
       taken[2] = call;
       return true;
     }
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph17continueHandshakeEv")) {
+    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph21startServerEncryptionEv")) {
       taken[3] = call;
       return true;
     }
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph27enableHandshakeContinuationEv")) {
+    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph17continueHandshakeEv")) {
       taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph18disconnectFromHostEv")) {
+    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph27enableHandshakeContinuationEv")) {
       taken[5] = call;
       return true;
     }
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph12disconnectedEv")) {
+    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph18disconnectFromHostEv")) {
       taken[6] = call;
       return true;
     }
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph13cancelCAFetchEv")) {
+    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph12disconnectedEv")) {
       taken[7] = call;
       return true;
     }
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate14TlsCryptograph13sessionCipherEv")) {
+    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph13cancelCAFetchEv")) {
       taken[8] = call;
       return true;
     }
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate14TlsCryptograph15sessionProtocolEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate14TlsCryptograph13sessionCipherEv")) {
       taken[9] = call;
       return true;
     }
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph8transmitEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate14TlsCryptograph15sessionProtocolEv")) {
       taken[10] = call;
       return true;
     }
 #endif  // QT_CONFIG(ssl)
 #if QT_CONFIG(ssl)
-    if (!std::strcmp(key, "_ZNK11QTlsPrivate14TlsCryptograph18hasUndecryptedDataEv")) {
+    if (!std::strcmp(key, "_ZN11QTlsPrivate14TlsCryptograph8transmitEv")) {
       taken[11] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(ssl)
+#if QT_CONFIG(ssl)
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate14TlsCryptograph18hasUndecryptedDataEv")) {
+      taken[12] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(ssl)
+#if QT_CONFIG(ssl)
+    if (!std::strcmp(key, "_ZNK11QTlsPrivate14TlsCryptograph5ocspsEv")) {
+      taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(ssl)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[12] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[13] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[18] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[19] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[20] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -209,22 +227,35 @@ public:
   //      QSslSocketPrivate *d)
   void init(QSslSocket *q, QSslSocketPrivate *d) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall0 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall0>(taken[0]);
-      call(this, q, d, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall0 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall0>(taken[0]);
+      cuteCall(this, q, d, &cuteHandled);
+      if (cuteHandled) return;
     }
+  }
+#endif  // QT_CONFIG(ssl)
+
+#if QT_CONFIG(ssl)
+  //  QList<QSslError> QTlsPrivate::TlsCryptograph::tlsErrors() const
+  QList<QSslError> tlsErrors() const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall1 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall1>(taken[1]);
+      const QList<QSslError> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QList<QSslError>();
   }
 #endif  // QT_CONFIG(ssl)
 
 #if QT_CONFIG(ssl)
   //  void QTlsPrivate::TlsCryptograph::startClientEncryption()
   void startClientEncryption() override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall1 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall2 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(ssl)
@@ -232,11 +263,11 @@ public:
 #if QT_CONFIG(ssl)
   //  void QTlsPrivate::TlsCryptograph::startServerEncryption()
   void startServerEncryption() override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall2 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall3 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(ssl)
@@ -244,11 +275,11 @@ public:
 #if QT_CONFIG(ssl)
   //  void QTlsPrivate::TlsCryptograph::continueHandshake()
   void continueHandshake() override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall3 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall4 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(ssl)
@@ -256,11 +287,11 @@ public:
 #if QT_CONFIG(ssl)
   //  void QTlsPrivate::TlsCryptograph::enableHandshakeContinuation()
   void enableHandshakeContinuation() override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall4 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall4>(taken[4]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall5 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTlsPrivate::TlsCryptograph::enableHandshakeContinuation();
   }
@@ -269,11 +300,11 @@ public:
 #if QT_CONFIG(ssl)
   //  void QTlsPrivate::TlsCryptograph::disconnectFromHost()
   void disconnectFromHost() override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall5 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall6 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall6>(taken[6]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(ssl)
@@ -281,11 +312,11 @@ public:
 #if QT_CONFIG(ssl)
   //  void QTlsPrivate::TlsCryptograph::disconnected()
   void disconnected() override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall6 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall6>(taken[6]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall7 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall7>(taken[7]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(ssl)
@@ -293,11 +324,11 @@ public:
 #if QT_CONFIG(ssl)
   //  void QTlsPrivate::TlsCryptograph::cancelCAFetch()
   void cancelCAFetch() override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall7 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall8 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall8>(taken[8]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QTlsPrivate::TlsCryptograph::cancelCAFetch();
   }
@@ -306,13 +337,13 @@ public:
 #if QT_CONFIG(ssl)
   //  QSslCipher QTlsPrivate::TlsCryptograph::sessionCipher() const
   QSslCipher sessionCipher() const override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall8 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall8>(taken[8]);
-      const QSslCipher * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall9 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall9>(taken[9]);
+      const QSslCipher * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QSslCipher();
   }
 #endif  // QT_CONFIG(ssl)
 
@@ -320,24 +351,24 @@ public:
   //  QSsl::SslProtocol QTlsPrivate::TlsCryptograph::sessionProtocol()
   //      const
   QSsl::SslProtocol sessionProtocol() const override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall9 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall9>(taken[9]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QSsl::SslProtocol>(given);
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall10 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall10>(taken[10]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSsl::SslProtocol>(cuteGiven);
     }
-    return {};
+    return QSsl::SslProtocol();
   }
 #endif  // QT_CONFIG(ssl)
 
 #if QT_CONFIG(ssl)
   //  void QTlsPrivate::TlsCryptograph::transmit()
   void transmit() override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall10 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall10>(taken[10]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall11 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall11>(taken[11]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(ssl)
@@ -345,24 +376,37 @@ public:
 #if QT_CONFIG(ssl)
   //  bool QTlsPrivate::TlsCryptograph::hasUndecryptedData() const
   bool hasUndecryptedData() const override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall11 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall11>(taken[11]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall12 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTlsPrivate::TlsCryptograph::hasUndecryptedData();
+  }
+#endif  // QT_CONFIG(ssl)
+
+#if QT_CONFIG(ssl)
+  //  QList<QOcspResponse> QTlsPrivate::TlsCryptograph::ocsps() const
+  QList<QOcspResponse> ocsps() const override {
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall13 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall13>(taken[13]);
+      const QList<QOcspResponse> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QTlsPrivate::TlsCryptograph::ocsps();
   }
 #endif  // QT_CONFIG(ssl)
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall12 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall12>(taken[12]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall14 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -371,11 +415,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall13 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall13>(taken[13]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall15 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -384,11 +428,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall14 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall14>(taken[14]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall16 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall16>(taken[16]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -397,11 +441,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall15 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall15>(taken[15]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall17 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall17>(taken[17]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -410,11 +454,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall16 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall16>(taken[16]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall18 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall18>(taken[18]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -423,11 +467,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall17 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall17>(taken[17]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall19 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall19>(taken[19]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -436,15 +480,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQTlsPrivate_TlsCryptographCall18 call = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall18>(taken[18]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQTlsPrivate_TlsCryptographCall20 cuteCall = reinterpret_cast<CuteQTlsPrivate_TlsCryptographCall20>(taken[20]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QTlsPrivate::TlsCryptograph::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QTlsPrivate::TlsCryptograph::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  QTlsPrivate::TlsCryptograph::~TlsCryptograph()
@@ -603,6 +690,13 @@ bool ritual_take_QTlsPrivate_TlsCryptograph(
   return static_cast<CuteQTlsPrivate_TlsCryptograph *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QTlsPrivate::TlsCryptograph, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QTlsPrivate_TlsCryptograph() {
+  return &QTlsPrivate::TlsCryptograph::staticMetaObject;
+}
+
 //  void QTlsPrivate::TlsCryptograph::enableHandshakeContinuation()
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN11QTlsPrivate14TlsCryptograph27enableHandshakeContinuationEv(
@@ -630,6 +724,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QTlsPrivate_TlsCryptograph__std_shared_ptr_QSslContext(
     std::shared_ptr<QSslContext> *self) {
   delete self;
+}
+
+#endif  // QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(ssl)
+
+//  QTlsPrivate::TlsCryptograph::TlsCryptograph()
+extern "C" Q_DECL_EXPORT
+QTlsPrivate::TlsCryptograph *ritual_ZN11QTlsPrivate14TlsCryptographC1Ev() {
+  return new CuteQTlsPrivate_TlsCryptograph();
+}
+
+//  QList<QOcspResponse> QTlsPrivate::TlsCryptograph::ocsps() const
+extern "C" Q_DECL_EXPORT
+QList<QOcspResponse> *ritual_own_ZNK11QTlsPrivate14TlsCryptograph5ocspsEv(
+    const QTlsPrivate::TlsCryptograph *self) {
+  return new QList<QOcspResponse>(
+      self->QTlsPrivate::TlsCryptograph::ocsps());
 }
 
 #endif  // QT_CONFIG(ssl)

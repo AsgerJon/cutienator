@@ -109,6 +109,7 @@
     "ritual_ZN10QDnsLookup6d_funcEv": ["address", "address"],
     "ritual_ZNK10QDnsLookup6d_funcEv": ["address", "address"],
     "ritual_take_QDnsLookup": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDnsLookup": ["address"],
     "ritual_drop_QDnsLookup__QBindable_QString": ["nothing", "address"],
     "ritual_drop_QDnsLookup__QBindable_QDnsLookup_Type": [
       "nothing", "address"

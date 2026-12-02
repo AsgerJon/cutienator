@@ -22,6 +22,7 @@
     "ritual_take_QtTaskTree_QNetworkReplyWrapper": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtTaskTree_QNetworkReplyWrapper": ["address"],
     "ritual_own_ZN10QtTaskTree20QNetworkReplyWrapper5eventEP6QEvent": [
       "bool", "address", "address"
     ],

@@ -37,6 +37,7 @@
     "ritual_take_QQuickWebEngineFaviconProvider": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickWebEngineFaviconProvider": ["address"],
     "ritual_own_ZNK30QQuickWebEngineFaviconProvider9isIconUrlEv": [
       "bool", "address"
     ],

@@ -14,6 +14,17 @@
 #include <QtCanvasPainter/qcanvasimagepattern.h>
 #include <QtCanvasPainter/private/qcanvasimagepattern_p.h>
 #include <QtCanvasPainter/private/qcanvaspainter_p.h>
+#include <QtCanvasPainter/private/qcpainterengine_p.h>
+#include <QtCanvasPainter/private/qcpainterrhirenderer_p.h>
+#include <QtCanvasPainter/qcanvascustombrush.h>
+#include <QtCanvasPainter/private/qcanvascustombrush_p.h>
+#ifndef QCPAINTER_DISABLE_TEXT_SUPPORT
+#include <QtCanvasPainter/private/qctextlayout_p.h>
+#include <QtGui/private/qdistancefield_p.h>
+#endif
+#include <QtCore/qdebug.h>
+#include <float.h>
+#include <QtGui/private/qvectorpath_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -52,6 +63,55 @@ inline bool QCanvasImagePatternPrivate::equals(const QCanvasBrushPrivate &other)
         return false;
 
     return true;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/qcanvasimagepattern.cpp, line 416, as _ZNK26QCanvasImagePatternPrivate11createPaintEP14QCanvasPainter
+inline QCPaint QCanvasImagePatternPrivate::createPaint(QCanvasPainter *painter) const
+{
+    auto *d = this;
+    auto *painterPriv = QCanvasPainterPrivate::get(painter);
+    if (d->changed) {
+        auto *e = painterPriv->engine();
+        if (d->image.isNull()) {
+            qWarning() << "No image set for pattern, please use setImage()";
+        } else {
+            DECONST(d)->paint = e->createImagePattern(float(d->x), float(d->y),
+                                             float(d->width), float(d->height),
+                                             d->image.id(), float(d->angle), d->tintColor);
+        }
+        DECONST(d)->changed = false;
+    }
+    painterPriv->markTextureIdUsed(d->image.id());
+    return d->paint;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/engine/qcpainterengine.cpp, line 400, as _ZN15QCPainterEngine18createImagePatternEffffif6QColor
+inline QCPaint QCPainterEngine::createImagePattern(float x, float y, float width, float height,
+                                            int imageId, float angle, QColor tintColor)
+{
+    QCPaint p;
+    p.brushType = BrushImage;
+    p.transform = p.transform.translate(x, y);
+    if (!qFuzzyIsNull(angle))
+        p.transform = p.transform.rotateRadians(angle);
+
+    p.extent[0] = width;
+    p.extent[1] = height;
+
+    p.imageId = imageId;
+
+    p.innerColor = { tintColor.redF(), tintColor.greenF(), tintColor.blueF(), tintColor.alphaF() };
+    // Not used currently
+    //p.outerColor = WHITE_COLOR;
+
+    return p;
+}
+
+//  from ../qtcanvaspainter/src/canvaspainter/qcanvasimagepattern.cpp, line 69, as _ZN19QCanvasImagePattern6detachEv
+inline void QCanvasImagePattern::detach()
+{
+    if (d)
+        d.detach();
 }
 //  -----------------------------------------------------------------------
 

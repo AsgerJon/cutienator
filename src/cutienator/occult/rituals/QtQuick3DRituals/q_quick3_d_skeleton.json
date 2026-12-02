@@ -24,6 +24,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QQuick3DSkeleton": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuick3DSkeleton": ["address"],
     "ritual_own_ZN16QQuick3DSkeleton17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ]

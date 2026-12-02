@@ -199,8 +199,8 @@ class QQuickWidget(QWidget):
   #  a 'Signal'.
   __qt_signals__ = ('statusChanged', 'sceneGraphError')
 
-  #  A C++ QQuickWidget Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickWidget Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickWidget'
 

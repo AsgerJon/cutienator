@@ -17,7 +17,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QObject, QSet
 from ..QtGui import QWindow
 from . import QSGRendererInterface
 
@@ -644,8 +644,8 @@ class QQuickWindow(QWindow):
   #  makes one of it; see 'CuteSpace'.
   __implicit_from__ = ('QQuickWindowPrivate',)
 
-  #  A C++ QQuickWindow Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickWindow Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickWindow'
 
@@ -2248,3 +2248,16 @@ class QQuickWindow(QWindow):
     self.uglySide.call(
         'ritual_ZN12QQuickWindow25handleFontDatabaseChangedEv',
     )
+
+
+#  Qt's 'QSet<QQuickWindow *>': the set of QQuickWindow, which
+#  'QSet[QQuickWindow]' gives. It is made here, so that there is one as soon
+#  as there can be a QQuickWindow.
+QSet.createKind(
+    QQuickWindow, 'address',
+    make='ritual_qset_make_QQuickWindow_ptr',
+    add='ritual_qset_add_QQuickWindow_ptr',
+    size='ritual_qset_size_QQuickWindow_ptr',
+    at='ritual_qset_at_QQuickWindow_ptr',
+    drop='ritual_qset_drop_QQuickWindow_ptr',
+)

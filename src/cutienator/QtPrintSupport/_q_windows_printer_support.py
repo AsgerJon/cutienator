@@ -92,8 +92,8 @@ class QWindowsPrinterSupport(QPlatformPrinterSupport):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QWindowsPrinterSupport'
 
-  #  A C++ QWindowsPrinterSupport Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QWindowsPrinterSupport Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QWindowsPrinterSupport'
 
@@ -124,9 +124,12 @@ class QWindowsPrinterSupport(QPlatformPrinterSupport):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QWindowsPrinterSupport::availablePrintDeviceIds() const
-    address = self.uglySide.call(
-        'ritual_ZNK22QWindowsPrinterSupport23availablePrintDeviceIdsEv',
-    )
+    ritual = 'ritual_ZNK22QWindowsPrinterSupport23availablePrintDeviceIdsEv'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK22QWindowsPrinterSupport23availablePrintDeviceIdsE'
+          'v')
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   def defaultPrintDeviceId(self) -> str:

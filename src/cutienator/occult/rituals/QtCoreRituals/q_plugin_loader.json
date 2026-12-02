@@ -34,6 +34,7 @@
     ],
     "ritual_ZNK13QPluginLoader9loadHintsEv": ["int", "address"],
     "ritual_take_QPluginLoader": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPluginLoader": ["address"],
     "ritual_get_13QPluginLoader1d": ["address", "address"],
     "ritual_set_13QPluginLoader1d": ["nothing", "address", "address"],
     "ritual_get_13QPluginLoader8did_load": ["bool", "address"],

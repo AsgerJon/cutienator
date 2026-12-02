@@ -9,11 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import abstract, overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QAction
 
@@ -28,8 +31,7 @@ class QDesignerTaskMenuExtension(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDesignerTaskMenuExtension that has a ritual and
   that Python can call so far, 2 names in all: 'preferredEditAction',
-  'taskActions'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'taskActions'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -40,9 +42,7 @@ class QDesignerTaskMenuExtension(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 8 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the C++ class of ours does not fill in every
-  function it leaves open.
+  4 of the 8 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -55,9 +55,6 @@ class QDesignerTaskMenuExtension(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDesignerTaskMenuExtension.
-  - Each name of Qt's QDesignerTaskMenuExtension that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -72,21 +69,10 @@ class QDesignerTaskMenuExtension(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QDesignerTaskMenuExtension'
 
-  #  A C++ QDesignerTaskMenuExtension Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QDesignerTaskMenuExtension Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDesignerTaskMenuExtension'
-
-  #  The functions Qt calls itself that QDesignerTaskMenuExtension is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'taskActions': (
-          'QList<QAction *> QDesignerTaskMenuExtension::taskActions() const',
-      ),
-  }
 
   #  The functions Qt calls itself that QDesignerTaskMenuExtension is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -96,6 +82,11 @@ class QDesignerTaskMenuExtension(CuteMixin, metaclass=MetaCute):
       'preferredEditAction': (
           ('_ZNK26QDesignerTaskMenuExtension19preferredEditActionEv',
            ('address', 'address', 'QtGui:QAction'),
+           ()),
+      ),
+      'taskActions': (
+          ('_ZNK26QDesignerTaskMenuExtension11taskActionsEv',
+           ('address', 'list', 'QList|QtGui:QAction'),
            ()),
       ),
   }
@@ -137,10 +128,13 @@ class QDesignerTaskMenuExtension(CuteMixin, metaclass=MetaCute):
     from ..QtGui import QAction
     return QAction._cuteAt(address)
 
+  @abstract
   def taskActions(self) -> QList[QAction]:
     """
-    Calls Qt's 'QList<QAction *> QDesignerTaskMenuExtension::taskActions()
-    const'.
+    Qt's 'QList<QAction *> QDesignerTaskMenuExtension::taskActions() const',
+    an abstract method: a class built on QDesignerTaskMenuExtension writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignertaskmenuextension.html#taskActions
@@ -151,13 +145,6 @@ class QDesignerTaskMenuExtension(CuteMixin, metaclass=MetaCute):
     QList[QAction]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QList<QAction *> QDesignerTaskMenuExtension::taskActions() const
-    address = self._callAs(
-        'QDesignerTaskMenuExtension',
-        'ritual_ZNK26QDesignerTaskMenuExtension11taskActionsEv',
-    )
-    from ..QtGui import QAction
-    return QList[QAction]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,18 +162,20 @@ class QDesignerTaskMenuExtension(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QDesignerTaskMenuExtension::QDesignerTaskMenuExtension()': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QDesignerTaskMenuExtension::QDesignerTaskMenuExtension()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignertaskmenuextension.html
     """
-    raise NotImplementedError(
-        "'QDesignerTaskMenuExtension.__init__' has no cute function yet. "
-        "Qt's 'QDesignerTaskMenuExtension::QDesignerTaskMenuExtension()': "
-        "the class is abstract, so C++ cannot make one, and the C++ class "
-        "of ours does not fill in every function it leaves open.")
+    #  QDesignerTaskMenuExtension::QDesignerTaskMenuExtension()
+    self._noteCreation(QDesignerTaskMenuExtension, lambda: Rituals.call(
+        'ritual_ZN26QDesignerTaskMenuExtensionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

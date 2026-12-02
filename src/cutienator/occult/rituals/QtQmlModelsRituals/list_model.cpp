@@ -566,6 +566,89 @@ inline void ListModel::updateCacheIndices(int start, int end)
             mo->m_elementIndex = i;
     }
 }
+
+//  from ../qtdeclarative/src/qmlmodels/qqmllistmodel.cpp, line 255, as _ZNK10ListLayout15getExistingRoleEPN3QV46StringE
+inline const ListLayout::Role *ListLayout::getExistingRole(QV4::String *key) const
+{
+    Role *r = nullptr;
+    QStringHash<Role *>::Node *node = roleHash.findNode(key);
+    if (node)
+        r = node->value;
+    return r;
+}
+
+//  from ../qtdeclarative/src/qmlmodels/qqmllistmodel.cpp, line 70, as _ZN10ListLayout15getRoleOrCreateERK7QStringNS_4Role8DataTypeE
+inline const ListLayout::Role &ListLayout::getRoleOrCreate(const QString &key, Role::DataType type)
+{
+    QStringHash<Role *>::Node *node = roleHash.findNode(key);
+    if (node) {
+        const Role &r = *node->value;
+        if (type != r.type)
+            qmlWarning(nullptr) << QStringLiteral("Can't assign to existing role '%1' of different type [%2 -> %3]").arg(r.name).arg(roleTypeName(type)).arg(roleTypeName(r.type));
+        return r;
+    }
+
+    return createRole(key, type);
+}
+
+//  from ../qtdeclarative/src/qmlmodels/qqmllistmodel.cpp, line 98, as _ZN10ListLayout10createRoleERK7QStringNS_4Role8DataTypeE
+inline const ListLayout::Role &ListLayout::createRole(const QString &key, ListLayout::Role::DataType type)
+{
+    const int dataSizes[] = {
+        sizeof(StringOrTranslation),
+        sizeof(double),
+        sizeof(bool),
+        sizeof(ListModel *),
+        sizeof(QV4::PersistentValue),
+        sizeof(QVariantMap),
+        sizeof(QDateTime),
+        sizeof(QUrl),
+        sizeof(QJSValue)
+    };
+    const int dataAlignments[] = {
+        alignof(StringOrTranslation),
+        alignof(double),
+        alignof(bool),
+        alignof(ListModel *),
+        alignof(QV4::PersistentValue),
+        alignof(QVariantMap),
+        alignof(QDateTime),
+        alignof(QUrl),
+        alignof(QJSValue)
+    };
+
+    Role *r = new Role;
+    r->name = key;
+    r->type = type;
+
+    if (type == Role::List) {
+        r->subLayout = new ListLayout;
+    } else {
+        r->subLayout = nullptr;
+    }
+
+    int dataSize = dataSizes[type];
+    int dataAlignment = dataAlignments[type];
+
+    int dataOffset = (currentBlockOffset + dataAlignment-1) & ~(dataAlignment-1);
+    if (dataOffset + dataSize > ListElement::BLOCK_SIZE) {
+        r->blockIndex = ++currentBlock;
+        r->blockOffset = 0;
+        currentBlockOffset = dataSize;
+    } else {
+        r->blockIndex = currentBlock;
+        r->blockOffset = dataOffset;
+        currentBlockOffset = dataOffset + dataSize;
+    }
+
+    int roleIndex = roles.size();
+    r->index = roleIndex;
+
+    roles.append(r);
+    roleHash.insert(key, r);
+
+    return *r;
+}
 //  -----------------------------------------------------------------------
 
 //  ListModel::ListModel(ListLayout *layout, QQmlListModel *modelCache)

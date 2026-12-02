@@ -76,6 +76,7 @@
     "ritual_take_Qt3DRender_QRenderTargetOutput": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_QRenderTargetOutput": ["address"],
     "ritual_list_make_Qt3DRender__QRenderTargetOutput__AttachmentPoint": [
       "address"
     ],

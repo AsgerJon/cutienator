@@ -54,6 +54,9 @@
     ],
     "ritual_own_ZN22QQsbIODeviceCollection12extractEntryEN14QQsbCollection5EntryERNS0_9EntryDescE": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_own_ZNK22QQsbIODeviceCollection16availableEntriesEv": [
+      "address", "address"
     ]
   }
 }

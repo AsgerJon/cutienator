@@ -101,6 +101,7 @@
     "ritual_take_QtBluetoothPrivate_OrgBluezDevice1Interface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtBluetoothPrivate_OrgBluezDevice1Interface": ["address"],
     "ritual_drop_QtBluetoothPrivate_OrgBluezDevice1Interface__ManufacturerDataList": [
       "nothing", "address"
     ],

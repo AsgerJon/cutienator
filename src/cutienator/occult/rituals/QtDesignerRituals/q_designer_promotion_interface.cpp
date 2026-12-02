@@ -13,33 +13,71 @@
 //  A QDesignerPromotionInterface that Python can take functions over in. Every QDesignerPromotionInterface
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef bool (*CuteQDesignerPromotionInterfaceCall0)(const void *, const QString *, const QString *, const QString *, QString *, int *);
-typedef bool (*CuteQDesignerPromotionInterfaceCall1)(const void *, const QString *, QString *, int *);
-typedef bool (*CuteQDesignerPromotionInterfaceCall2)(const void *, const QString *, const QString *, QString *, int *);
-typedef bool (*CuteQDesignerPromotionInterfaceCall3)(const void *, const QString *, const QString *, QString *, int *);
+typedef const QList<QDesignerPromotionInterface::PromotedClass> * (*CuteQDesignerPromotionInterfaceCall0)(const void *, int *);
+typedef const QSet<QString> * (*CuteQDesignerPromotionInterfaceCall1)(const void *, int *);
+typedef bool (*CuteQDesignerPromotionInterfaceCall2)(const void *, const QString *, const QString *, const QString *, QString *, int *);
+typedef bool (*CuteQDesignerPromotionInterfaceCall3)(const void *, const QString *, QString *, int *);
+typedef bool (*CuteQDesignerPromotionInterfaceCall4)(const void *, const QString *, const QString *, QString *, int *);
+typedef bool (*CuteQDesignerPromotionInterfaceCall5)(const void *, const QString *, const QString *, QString *, int *);
+typedef const QList<QDesignerWidgetDataBaseItemInterface *> * (*CuteQDesignerPromotionInterfaceCall6)(const void *, int *);
 class CuteQDesignerPromotionInterface : public QDesignerPromotionInterface {
 public:
   using QDesignerPromotionInterface::QDesignerPromotionInterface;
-  void *taken[4] = {};
+  void *taken[7] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN27QDesignerPromotionInterface16addPromotedClassERK7QStringS2_S2_PS0_")) {
+    if (!std::strcmp(key, "_ZNK27QDesignerPromotionInterface15promotedClassesEv")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN27QDesignerPromotionInterface19removePromotedClassERK7QStringPS0_")) {
+    if (!std::strcmp(key, "_ZNK27QDesignerPromotionInterface28referencedPromotedClassNamesEv")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN27QDesignerPromotionInterface23changePromotedClassNameERK7QStringS2_PS0_")) {
+    if (!std::strcmp(key, "_ZN27QDesignerPromotionInterface16addPromotedClassERK7QStringS2_S2_PS0_")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN27QDesignerPromotionInterface27setPromotedClassIncludeFileERK7QStringS2_PS0_")) {
+    if (!std::strcmp(key, "_ZN27QDesignerPromotionInterface19removePromotedClassERK7QStringPS0_")) {
       taken[3] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZN27QDesignerPromotionInterface23changePromotedClassNameERK7QStringS2_PS0_")) {
+      taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN27QDesignerPromotionInterface27setPromotedClassIncludeFileERK7QStringS2_PS0_")) {
+      taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK27QDesignerPromotionInterface20promotionBaseClassesEv")) {
+      taken[6] = call;
+      return true;
+    }
     return false;
+  }
+
+  //  PromotedClasses QDesignerPromotionInterface::promotedClasses() const
+  QDesignerPromotionInterface::PromotedClasses promotedClasses() const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQDesignerPromotionInterfaceCall0 cuteCall = reinterpret_cast<CuteQDesignerPromotionInterfaceCall0>(taken[0]);
+      const QList<QDesignerPromotionInterface::PromotedClass> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QDesignerPromotionInterface::PromotedClasses();
+  }
+
+  //  QSet<QString>
+  //      QDesignerPromotionInterface::referencedPromotedClassNames() const
+  QSet<QString> referencedPromotedClassNames() const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQDesignerPromotionInterfaceCall1 cuteCall = reinterpret_cast<CuteQDesignerPromotionInterfaceCall1>(taken[1]);
+      const QSet<QString> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QSet<QString>();
   }
 
   //  bool QDesignerPromotionInterface::addPromotedClass(const QString
@@ -50,13 +88,13 @@ public:
       const QString &className,
       const QString &includeFile,
       QString *errorMessage) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQDesignerPromotionInterfaceCall0 call = reinterpret_cast<CuteQDesignerPromotionInterfaceCall0>(taken[0]);
-      bool given = call(this, &baseClass, &className, &includeFile, errorMessage, &handled);
-      if (handled) return given;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQDesignerPromotionInterfaceCall2 cuteCall = reinterpret_cast<CuteQDesignerPromotionInterfaceCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &baseClass, &className, &includeFile, errorMessage, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QDesignerPromotionInterface::removePromotedClass(const QString
@@ -64,13 +102,13 @@ public:
   bool removePromotedClass(
       const QString &className,
       QString *errorMessage) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQDesignerPromotionInterfaceCall1 call = reinterpret_cast<CuteQDesignerPromotionInterfaceCall1>(taken[1]);
-      bool given = call(this, &className, errorMessage, &handled);
-      if (handled) return given;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQDesignerPromotionInterfaceCall3 cuteCall = reinterpret_cast<CuteQDesignerPromotionInterfaceCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &className, errorMessage, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QDesignerPromotionInterface::changePromotedClassName(const
@@ -80,13 +118,13 @@ public:
       const QString &oldClassName,
       const QString &newClassName,
       QString *errorMessage) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQDesignerPromotionInterfaceCall2 call = reinterpret_cast<CuteQDesignerPromotionInterfaceCall2>(taken[2]);
-      bool given = call(this, &oldClassName, &newClassName, errorMessage, &handled);
-      if (handled) return given;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQDesignerPromotionInterfaceCall4 cuteCall = reinterpret_cast<CuteQDesignerPromotionInterfaceCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &oldClassName, &newClassName, errorMessage, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QDesignerPromotionInterface::setPromotedClassIncludeFile(const
@@ -96,11 +134,23 @@ public:
       const QString &className,
       const QString &includeFile,
       QString *errorMessage) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQDesignerPromotionInterfaceCall3 call = reinterpret_cast<CuteQDesignerPromotionInterfaceCall3>(taken[3]);
-      bool given = call(this, &className, &includeFile, errorMessage, &handled);
-      if (handled) return given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQDesignerPromotionInterfaceCall5 cuteCall = reinterpret_cast<CuteQDesignerPromotionInterfaceCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &className, &includeFile, errorMessage, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return bool();
+  }
+
+  //  QList<QDesignerWidgetDataBaseItemInterface *>
+  //      QDesignerPromotionInterface::promotionBaseClasses() const
+  QList<QDesignerWidgetDataBaseItemInterface *> promotionBaseClasses() const override {
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQDesignerPromotionInterfaceCall6 cuteCall = reinterpret_cast<CuteQDesignerPromotionInterfaceCall6>(taken[6]);
+      const QList<QDesignerWidgetDataBaseItemInterface *> * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return {};
   }
@@ -217,4 +267,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QDesignerPromotionInterface__QSet_QString(
     QSet<QString> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QDesignerPromotionInterface::QDesignerPromotionInterface()
+extern "C" Q_DECL_EXPORT
+QDesignerPromotionInterface *ritual_ZN27QDesignerPromotionInterfaceC1Ev() {
+  return new CuteQDesignerPromotionInterface();
 }

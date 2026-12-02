@@ -133,6 +133,7 @@
     "ritual_take_QDeclarativeGeoMapItemView": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeGeoMapItemView": ["address"],
     "ritual_own_ZN26QDeclarativeGeoMapItemView17componentCompleteEv": [
       "nothing", "address"
     ],

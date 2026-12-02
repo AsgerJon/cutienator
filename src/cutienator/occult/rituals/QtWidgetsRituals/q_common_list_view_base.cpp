@@ -200,6 +200,48 @@ inline void QAbstractSliderPrivate::setSteps(int single, int page)
     pageStep = qAbs(page);
     q->sliderChange(QAbstractSlider::SliderStepsChange);
 }
+
+//  from src/widgets/itemviews/qlistview.cpp, line 2052, as _ZNK19QCommonListViewBase21verticalScrollToValueEiN17QAbstractItemView10ScrollHintEbbRK5QRectS4_
+inline int QCommonListViewBase::verticalScrollToValue(int /*index*/, QListView::ScrollHint hint,
+                                          bool above, bool below, const QRect &area, const QRect &rect) const
+{
+    int verticalValue = verticalScrollBar()->value();
+    QRect adjusted = rect.adjusted(-spacing(), -spacing(), spacing(), spacing());
+    if (hint == QListView::PositionAtTop || above)
+        verticalValue += adjusted.top();
+    else if (hint == QListView::PositionAtBottom || below)
+        verticalValue += qMin(adjusted.top(), adjusted.bottom() - area.height() + 1);
+    else if (hint == QListView::PositionAtCenter)
+        verticalValue += adjusted.top() - ((area.height() - adjusted.height()) / 2);
+    return verticalValue;
+}
+
+//  from src/widgets/itemviews/qlistview.cpp, line 2071, as _ZNK19QCommonListViewBase23horizontalScrollToValueEiN17QAbstractItemView10ScrollHintEbbRK5QRectS4_
+inline int QCommonListViewBase::horizontalScrollToValue(const int /*index*/, QListView::ScrollHint hint,
+                                            bool leftOf, bool rightOf, const QRect &area, const QRect &rect) const
+{
+    int horizontalValue = horizontalScrollBar()->value();
+    if (isRightToLeft()) {
+        if (hint == QListView::PositionAtCenter) {
+            horizontalValue += ((area.width() - rect.width()) / 2) - rect.left();
+        } else {
+            if (leftOf)
+                horizontalValue -= rect.left();
+            else if (rightOf)
+                horizontalValue += qMin(rect.left(), area.width() - rect.right());
+        }
+    } else {
+        if (hint == QListView::PositionAtCenter) {
+            horizontalValue += rect.left() - ((area.width()- rect.width()) / 2);
+        } else {
+            if (leftOf)
+                horizontalValue += rect.left();
+            else if (rightOf)
+                horizontalValue += qMin(rect.left(), rect.right() - area.width());
+        }
+    }
+    return horizontalValue;
+}
 //  -----------------------------------------------------------------------
 
 //  A QCommonListViewBase that Python can take functions over in. Every QCommonListViewBase
@@ -221,64 +263,73 @@ typedef void (*CuteQCommonListViewBaseCall3)(const void *, int *);
 typedef void (*CuteQCommonListViewBaseCall4)(const void *, int, int *);
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-typedef void (*CuteQCommonListViewBaseCall5)(const void *, const QModelIndex *, const QModelIndex *, int *);
+typedef const QList<QModelIndex> * (*CuteQCommonListViewBaseCall5)(const void *, const QRect *, int *);
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-typedef void (*CuteQCommonListViewBaseCall6)(const void *, int, int, bool, int *);
+typedef void (*CuteQCommonListViewBaseCall6)(const void *, const QModelIndex *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-typedef const QRect * (*CuteQCommonListViewBaseCall7)(const void *, const QRect *, int *);
+typedef int (*CuteQCommonListViewBaseCall7)(const void *, int, int, bool, bool, const QRect *, const QRect *, int *);
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-typedef int (*CuteQCommonListViewBaseCall8)(const void *, int *);
+typedef int (*CuteQCommonListViewBaseCall8)(const void *, int, int, bool, bool, const QRect *, const QRect *, int *);
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-typedef int (*CuteQCommonListViewBaseCall9)(const void *, int *);
+typedef void (*CuteQCommonListViewBaseCall9)(const void *, int, int, bool, int *);
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-typedef void (*CuteQCommonListViewBaseCall10)(const void *, const QSize *, int *);
+typedef const QRect * (*CuteQCommonListViewBaseCall10)(const void *, const QRect *, int *);
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-typedef void (*CuteQCommonListViewBaseCall11)(const void *, const QSize *, int *);
+typedef int (*CuteQCommonListViewBaseCall11)(const void *, int *);
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-typedef void (*CuteQCommonListViewBaseCall12)(const void *, int, int *);
+typedef int (*CuteQCommonListViewBaseCall12)(const void *, int *);
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-typedef void (*CuteQCommonListViewBaseCall13)(const void *, int, int *);
+typedef void (*CuteQCommonListViewBaseCall13)(const void *, const QSize *, int *);
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-typedef void (*CuteQCommonListViewBaseCall14)(const void *, const QPoint *, const QModelIndex *, int *);
+typedef void (*CuteQCommonListViewBaseCall14)(const void *, const QSize *, int *);
+#endif  // QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+typedef void (*CuteQCommonListViewBaseCall15)(const void *, int, int *);
+#endif  // QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+typedef void (*CuteQCommonListViewBaseCall16)(const void *, int, int *);
+#endif  // QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+typedef void (*CuteQCommonListViewBaseCall17)(const void *, const QPoint *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQCommonListViewBaseCall15)(const void *, QPainter *, int *);
+typedef void (*CuteQCommonListViewBaseCall18)(const void *, QPainter *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
 #if QT_CONFIG(draganddrop)
-typedef bool (*CuteQCommonListViewBaseCall16)(const void *, QDragMoveEvent *, int *);
+typedef bool (*CuteQCommonListViewBaseCall19)(const void *, QDragMoveEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
 #if QT_CONFIG(draganddrop)
-typedef bool (*CuteQCommonListViewBaseCall17)(const void *, QDragLeaveEvent *, int *);
+typedef bool (*CuteQCommonListViewBaseCall20)(const void *, QDragLeaveEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
 #if QT_CONFIG(draganddrop)
-typedef bool (*CuteQCommonListViewBaseCall18)(const void *, QDropEvent *, int *);
+typedef bool (*CuteQCommonListViewBaseCall21)(const void *, QDropEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
 #if QT_CONFIG(draganddrop)
-typedef bool (*CuteQCommonListViewBaseCall19)(const void *, int, int *);
+typedef bool (*CuteQCommonListViewBaseCall22)(const void *, int, int *);
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(listview)
 class CuteQCommonListViewBase : public QCommonListViewBase {
 public:
   using QCommonListViewBase::QCommonListViewBase;
-  void *taken[20] = {};
+  void *taken[23] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(listview)
@@ -312,92 +363,86 @@ public:
     }
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZN19QCommonListViewBase11dataChangedERK11QModelIndexS2_")) {
+    if (!std::strcmp(key, "_ZNK19QCommonListViewBase15intersectingSetERK5QRect")) {
       taken[5] = call;
       return true;
     }
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZN19QCommonListViewBase16scrollContentsByEiib")) {
+    if (!std::strcmp(key, "_ZN19QCommonListViewBase11dataChangedERK11QModelIndexS2_")) {
       taken[6] = call;
       return true;
     }
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZNK19QCommonListViewBase13mapToViewportERK5QRect")) {
+    if (!std::strcmp(key, "_ZNK19QCommonListViewBase23horizontalScrollToValueEiN17QAbstractItemView10ScrollHintEbbRK5QRectS4_")) {
       taken[7] = call;
       return true;
     }
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZNK19QCommonListViewBase16horizontalOffsetEv")) {
+    if (!std::strcmp(key, "_ZNK19QCommonListViewBase21verticalScrollToValueEiN17QAbstractItemView10ScrollHintEbbRK5QRectS4_")) {
       taken[8] = call;
       return true;
     }
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZNK19QCommonListViewBase14verticalOffsetEv")) {
+    if (!std::strcmp(key, "_ZN19QCommonListViewBase16scrollContentsByEiib")) {
       taken[9] = call;
       return true;
     }
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZN19QCommonListViewBase25updateHorizontalScrollBarERK5QSize")) {
+    if (!std::strcmp(key, "_ZNK19QCommonListViewBase13mapToViewportERK5QRect")) {
       taken[10] = call;
       return true;
     }
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZN19QCommonListViewBase23updateVerticalScrollBarERK5QSize")) {
+    if (!std::strcmp(key, "_ZNK19QCommonListViewBase16horizontalOffsetEv")) {
       taken[11] = call;
       return true;
     }
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZN19QCommonListViewBase15appendHiddenRowEi")) {
+    if (!std::strcmp(key, "_ZNK19QCommonListViewBase14verticalOffsetEv")) {
       taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZN19QCommonListViewBase15removeHiddenRowEi")) {
+    if (!std::strcmp(key, "_ZN19QCommonListViewBase25updateHorizontalScrollBarERK5QSize")) {
       taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
-    if (!std::strcmp(key, "_ZN19QCommonListViewBase19setPositionForIndexERK6QPointRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN19QCommonListViewBase23updateVerticalScrollBarERK5QSize")) {
       taken[14] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+    if (!std::strcmp(key, "_ZN19QCommonListViewBase15appendHiddenRowEi")) {
+      taken[15] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+    if (!std::strcmp(key, "_ZN19QCommonListViewBase15removeHiddenRowEi")) {
+      taken[16] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+    if (!std::strcmp(key, "_ZN19QCommonListViewBase19setPositionForIndexERK6QPointRK11QModelIndex")) {
+      taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
 #if QT_CONFIG(draganddrop)
     if (!std::strcmp(key, "_ZN19QCommonListViewBase13paintDragDropEP8QPainter")) {
-      taken[15] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(draganddrop)
-#endif  // QT_CONFIG(listview)
-#if QT_CONFIG(listview)
-#if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN19QCommonListViewBase19filterDragMoveEventEP14QDragMoveEvent")) {
-      taken[16] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(draganddrop)
-#endif  // QT_CONFIG(listview)
-#if QT_CONFIG(listview)
-#if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN19QCommonListViewBase20filterDragLeaveEventEP15QDragLeaveEvent")) {
-      taken[17] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(draganddrop)
-#endif  // QT_CONFIG(listview)
-#if QT_CONFIG(listview)
-#if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN19QCommonListViewBase15filterDropEventEP10QDropEvent")) {
       taken[18] = call;
       return true;
     }
@@ -405,8 +450,32 @@ public:
 #endif  // QT_CONFIG(listview)
 #if QT_CONFIG(listview)
 #if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN19QCommonListViewBase15filterStartDragE6QFlagsIN2Qt10DropActionEE")) {
+    if (!std::strcmp(key, "_ZN19QCommonListViewBase19filterDragMoveEventEP14QDragMoveEvent")) {
       taken[19] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(draganddrop)
+#endif  // QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+#if QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZN19QCommonListViewBase20filterDragLeaveEventEP15QDragLeaveEvent")) {
+      taken[20] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(draganddrop)
+#endif  // QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+#if QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZN19QCommonListViewBase15filterDropEventEP10QDropEvent")) {
+      taken[21] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(draganddrop)
+#endif  // QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+#if QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZN19QCommonListViewBase15filterStartDragE6QFlagsIN2Qt10DropActionEE")) {
+      taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(draganddrop)
@@ -418,12 +487,12 @@ public:
   //  int QCommonListViewBase::itemIndex(const QListViewItem &item) const
   int itemIndex(const QListViewItem &item) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall0 call = reinterpret_cast<CuteQCommonListViewBaseCall0>(taken[0]);
-      int given = call(this, &item, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall0 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &item, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 #endif  // QT_CONFIG(listview)
 
@@ -433,12 +502,12 @@ public:
   QListViewItem indexToListViewItem(
       const QModelIndex &index) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall1 call = reinterpret_cast<CuteQCommonListViewBaseCall1>(taken[1]);
-      const QListViewItem * given = call(this, &index, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall1 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall1>(taken[1]);
+      const QListViewItem * cuteGiven = cuteCall(this, &index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QListViewItem();
   }
 #endif  // QT_CONFIG(listview)
 
@@ -449,12 +518,12 @@ public:
       const QListViewLayoutInfo &info,
       int max) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall2 call = reinterpret_cast<CuteQCommonListViewBaseCall2>(taken[2]);
-      bool given = call(this, &info, max, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall2 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &info, max, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // QT_CONFIG(listview)
 
@@ -462,10 +531,10 @@ public:
   //  void QCommonListViewBase::clear()
   void clear() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall3 call = reinterpret_cast<CuteQCommonListViewBaseCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall3 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(listview)
@@ -474,11 +543,25 @@ public:
   //  void QCommonListViewBase::setRowCount(int a0)
   void setRowCount(int a0) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall4 call = reinterpret_cast<CuteQCommonListViewBaseCall4>(taken[4]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall4 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall4>(taken[4]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
+  }
+#endif  // QT_CONFIG(listview)
+
+#if QT_CONFIG(listview)
+  //  QList<QModelIndex> QCommonListViewBase::intersectingSet(const QRect
+  //      &area) const
+  QList<QModelIndex> intersectingSet(const QRect &area) const override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall5 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall5>(taken[5]);
+      const QList<QModelIndex> * cuteGiven = cuteCall(this, &area, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QList<QModelIndex>();
   }
 #endif  // QT_CONFIG(listview)
 
@@ -486,12 +569,54 @@ public:
   //  void QCommonListViewBase::dataChanged(const QModelIndex &a0, const
   //      QModelIndex &a1)
   void dataChanged(const QModelIndex &a0, const QModelIndex &a1) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall5 call = reinterpret_cast<CuteQCommonListViewBaseCall5>(taken[5]);
-      call(this, &a0, &a1, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall6 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall6>(taken[6]);
+      cuteCall(this, &a0, &a1, &cuteHandled);
+      if (cuteHandled) return;
     }
+  }
+#endif  // QT_CONFIG(listview)
+
+#if QT_CONFIG(listview)
+  //  int QCommonListViewBase::horizontalScrollToValue(int index,
+  //      QListView::ScrollHint hint, bool leftOf, bool rightOf, const
+  //      QRect &area, const QRect &rect) const
+  int horizontalScrollToValue(
+      int index,
+      QListView::ScrollHint hint,
+      bool leftOf,
+      bool rightOf,
+      const QRect &area,
+      const QRect &rect) const override {
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall7 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall7>(taken[7]);
+      int cuteGiven = cuteCall(this, index, static_cast<int>(hint), leftOf, rightOf, &area, &rect, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QCommonListViewBase::horizontalScrollToValue(index, hint, leftOf, rightOf, area, rect);
+  }
+#endif  // QT_CONFIG(listview)
+
+#if QT_CONFIG(listview)
+  //  int QCommonListViewBase::verticalScrollToValue(int index,
+  //      QListView::ScrollHint hint, bool above, bool below, const QRect
+  //      &area, const QRect &rect) const
+  int verticalScrollToValue(
+      int index,
+      QListView::ScrollHint hint,
+      bool above,
+      bool below,
+      const QRect &area,
+      const QRect &rect) const override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall8 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall8>(taken[8]);
+      int cuteGiven = cuteCall(this, index, static_cast<int>(hint), above, below, &area, &rect, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QCommonListViewBase::verticalScrollToValue(index, hint, above, below, area, rect);
   }
 #endif  // QT_CONFIG(listview)
 
@@ -499,11 +624,11 @@ public:
   //  void QCommonListViewBase::scrollContentsBy(int dx, int dy, bool
   //      scrollElasticBand)
   void scrollContentsBy(int dx, int dy, bool scrollElasticBand) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall6 call = reinterpret_cast<CuteQCommonListViewBaseCall6>(taken[6]);
-      call(this, dx, dy, scrollElasticBand, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall9 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall9>(taken[9]);
+      cuteCall(this, dx, dy, scrollElasticBand, &cuteHandled);
+      if (cuteHandled) return;
     }
     QCommonListViewBase::scrollContentsBy(dx, dy, scrollElasticBand);
   }
@@ -512,11 +637,11 @@ public:
 #if QT_CONFIG(listview)
   //  QRect QCommonListViewBase::mapToViewport(const QRect &rect) const
   QRect mapToViewport(const QRect &rect) const override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall7 call = reinterpret_cast<CuteQCommonListViewBaseCall7>(taken[7]);
-      const QRect * given = call(this, &rect, &handled);
-      if (handled && given) return *given;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall10 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall10>(taken[10]);
+      const QRect * cuteGiven = cuteCall(this, &rect, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QCommonListViewBase::mapToViewport(rect);
   }
@@ -525,11 +650,11 @@ public:
 #if QT_CONFIG(listview)
   //  int QCommonListViewBase::horizontalOffset() const
   int horizontalOffset() const override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall8 call = reinterpret_cast<CuteQCommonListViewBaseCall8>(taken[8]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall11 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall11>(taken[11]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCommonListViewBase::horizontalOffset();
   }
@@ -538,11 +663,11 @@ public:
 #if QT_CONFIG(listview)
   //  int QCommonListViewBase::verticalOffset() const
   int verticalOffset() const override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall9 call = reinterpret_cast<CuteQCommonListViewBaseCall9>(taken[9]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall12 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall12>(taken[12]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCommonListViewBase::verticalOffset();
   }
@@ -552,11 +677,11 @@ public:
   //  void QCommonListViewBase::updateHorizontalScrollBar(const QSize
   //      &step)
   void updateHorizontalScrollBar(const QSize &step) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall10 call = reinterpret_cast<CuteQCommonListViewBaseCall10>(taken[10]);
-      call(this, &step, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall13 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall13>(taken[13]);
+      cuteCall(this, &step, &cuteHandled);
+      if (cuteHandled) return;
     }
     QCommonListViewBase::updateHorizontalScrollBar(step);
   }
@@ -565,11 +690,11 @@ public:
 #if QT_CONFIG(listview)
   //  void QCommonListViewBase::updateVerticalScrollBar(const QSize &step)
   void updateVerticalScrollBar(const QSize &step) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall11 call = reinterpret_cast<CuteQCommonListViewBaseCall11>(taken[11]);
-      call(this, &step, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall14 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall14>(taken[14]);
+      cuteCall(this, &step, &cuteHandled);
+      if (cuteHandled) return;
     }
     QCommonListViewBase::updateVerticalScrollBar(step);
   }
@@ -578,11 +703,11 @@ public:
 #if QT_CONFIG(listview)
   //  void QCommonListViewBase::appendHiddenRow(int row)
   void appendHiddenRow(int row) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall12 call = reinterpret_cast<CuteQCommonListViewBaseCall12>(taken[12]);
-      call(this, row, &handled);
-      if (handled) return;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall15 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall15>(taken[15]);
+      cuteCall(this, row, &cuteHandled);
+      if (cuteHandled) return;
     }
     QCommonListViewBase::appendHiddenRow(row);
   }
@@ -591,11 +716,11 @@ public:
 #if QT_CONFIG(listview)
   //  void QCommonListViewBase::removeHiddenRow(int row)
   void removeHiddenRow(int row) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall13 call = reinterpret_cast<CuteQCommonListViewBaseCall13>(taken[13]);
-      call(this, row, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall16 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall16>(taken[16]);
+      cuteCall(this, row, &cuteHandled);
+      if (cuteHandled) return;
     }
     QCommonListViewBase::removeHiddenRow(row);
   }
@@ -607,11 +732,11 @@ public:
   void setPositionForIndex(
       const QPoint &a0,
       const QModelIndex &a1) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall14 call = reinterpret_cast<CuteQCommonListViewBaseCall14>(taken[14]);
-      call(this, &a0, &a1, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall17 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall17>(taken[17]);
+      cuteCall(this, &a0, &a1, &cuteHandled);
+      if (cuteHandled) return;
     }
     QCommonListViewBase::setPositionForIndex(a0, a1);
   }
@@ -621,11 +746,11 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QCommonListViewBase::paintDragDrop(QPainter *painter)
   void paintDragDrop(QPainter *painter) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall15 call = reinterpret_cast<CuteQCommonListViewBaseCall15>(taken[15]);
-      call(this, painter, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall18 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall18>(taken[18]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QCommonListViewBase::paintDragDrop(painter);
   }
@@ -636,11 +761,11 @@ public:
 #if QT_CONFIG(draganddrop)
   //  bool QCommonListViewBase::filterDragMoveEvent(QDragMoveEvent *a0)
   bool filterDragMoveEvent(QDragMoveEvent *a0) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall16 call = reinterpret_cast<CuteQCommonListViewBaseCall16>(taken[16]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall19 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall19>(taken[19]);
+      bool cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCommonListViewBase::filterDragMoveEvent(a0);
   }
@@ -651,11 +776,11 @@ public:
 #if QT_CONFIG(draganddrop)
   //  bool QCommonListViewBase::filterDragLeaveEvent(QDragLeaveEvent *a0)
   bool filterDragLeaveEvent(QDragLeaveEvent *a0) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall17 call = reinterpret_cast<CuteQCommonListViewBaseCall17>(taken[17]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall20 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall20>(taken[20]);
+      bool cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCommonListViewBase::filterDragLeaveEvent(a0);
   }
@@ -666,11 +791,11 @@ public:
 #if QT_CONFIG(draganddrop)
   //  bool QCommonListViewBase::filterDropEvent(QDropEvent *a0)
   bool filterDropEvent(QDropEvent *a0) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall18 call = reinterpret_cast<CuteQCommonListViewBaseCall18>(taken[18]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall21 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall21>(taken[21]);
+      bool cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCommonListViewBase::filterDropEvent(a0);
   }
@@ -681,11 +806,11 @@ public:
 #if QT_CONFIG(draganddrop)
   //  bool QCommonListViewBase::filterStartDrag(Qt::DropActions a0)
   bool filterStartDrag(Qt::DropActions a0) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQCommonListViewBaseCall19 call = reinterpret_cast<CuteQCommonListViewBaseCall19>(taken[19]);
-      bool given = call(this, static_cast<int>(a0.toInt()), &handled);
-      if (handled) return given;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQCommonListViewBaseCall22 cuteCall = reinterpret_cast<CuteQCommonListViewBaseCall22>(taken[22]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(a0.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCommonListViewBase::filterStartDrag(a0);
   }
@@ -1336,6 +1461,69 @@ void ritual_set_19QCommonListViewBase18batchSavedDeltaSeg(
     QCommonListViewBase *self,
     int value) {
   self->batchSavedDeltaSeg = value;
+}
+
+#endif  // QT_CONFIG(listview)
+#endif  // QT_CONFIG(listview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+
+#if QT_CONFIG(draganddrop)
+//  QCommonListViewBase::QCommonListViewBase(QListView *q, QListViewPrivate
+//      *d)
+extern "C" Q_DECL_EXPORT
+QCommonListViewBase *ritual_ZN19QCommonListViewBaseC1EP9QListViewP16QListViewPrivate(
+    QListView *q,
+    QListViewPrivate *d) {
+  return new CuteQCommonListViewBase(q, d);
+}
+#endif  // QT_CONFIG(draganddrop)
+
+//  int QCommonListViewBase::horizontalScrollToValue(int index,
+//      QListView::ScrollHint hint, bool leftOf, bool rightOf, const QRect
+//      &area, const QRect &rect) const
+extern "C" Q_DECL_EXPORT
+int ritual_own_ZNK19QCommonListViewBase23horizontalScrollToValueEiN17QAbstractItemView10ScrollHintEbbRK5QRectS4_(
+    const QCommonListViewBase *self,
+    int index,
+    QListView::ScrollHint hint,
+    bool leftOf,
+    bool rightOf,
+    const QRect *area,
+    const QRect *rect) {
+  return self->QCommonListViewBase::horizontalScrollToValue(
+      index,
+      hint,
+      leftOf,
+      rightOf,
+      *area,
+      *rect);
+}
+
+//  int QCommonListViewBase::verticalScrollToValue(int index,
+//      QListView::ScrollHint hint, bool above, bool below, const QRect
+//      &area, const QRect &rect) const
+extern "C" Q_DECL_EXPORT
+int ritual_own_ZNK19QCommonListViewBase21verticalScrollToValueEiN17QAbstractItemView10ScrollHintEbbRK5QRectS4_(
+    const QCommonListViewBase *self,
+    int index,
+    QListView::ScrollHint hint,
+    bool above,
+    bool below,
+    const QRect *area,
+    const QRect *rect) {
+  return self->QCommonListViewBase::verticalScrollToValue(
+      index,
+      hint,
+      above,
+      below,
+      *area,
+      *rect);
 }
 
 #endif  // QT_CONFIG(listview)

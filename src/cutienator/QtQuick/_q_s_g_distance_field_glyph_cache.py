@@ -22,10 +22,10 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QSize
   from ..QtGui import QDistanceField, QRawFont, QRhiTexture
@@ -35,6 +35,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDistanceField = WAIT['QDistanceField']
+  QRawFont = WAIT['QRawFont']
   QRhiTexture = WAIT['QRhiTexture']
   QSGDistanceFieldGlyphConsumer = WAIT['QSGDistanceFieldGlyphConsumer']
   QSize = WAIT['QSize']
@@ -53,40 +54,26 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSGDistanceFieldGlyphCache that has a ritual and
-  that Python can call so far, 28 names in all: 'referenceFont', 'fontScale',
+  that Python can call so far, 31 names in all: 'referenceFont', 'fontScale',
   'distanceFieldRadius', 'glyphCount', 'doubleGlyphResolution',
   'renderTypeQuality', 'glyphMetrics', 'glyphTexCoord', 'glyphTexture',
   'populate', 'release', 'update', 'registerGlyphNode',
   'unregisterGlyphNode', 'processPendingGlyphs',
   'eightBitFormatIsAlphaSwizzled', 'screenSpaceDerivativesSupported',
-  'isActive', 'storeGlyphs', 'setGlyphsPosition', 'setGlyphsTexture',
+  'isActive', 'requestGlyphs', 'storeGlyphs', 'referenceGlyphs',
+  'releaseGlyphs', 'setGlyphsPosition', 'setGlyphsTexture',
   'markGlyphsToRender', 'removeGlyph', 'updateRhiTexture', 'containsGlyph',
-  'glyphData', 'emptyData', 'baseFontSize'. None can be made from Python: one
-  comes out of a function of another class that gives one back. The data
-  members of Qt's QSGDistanceFieldGlyphCache that Python can read are
-  attributes, 5 in all: 'm_doubleGlyphResolution', 'm_renderTypeQuality',
-  'm_referenceFont', 'm_glyphCount', 'm_textures'; see the section
-  'NAMESPACE'.
+  'glyphData', 'emptyData', 'baseFontSize'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QSGDistanceFieldGlyphCache
+  that Python can read are attributes, 6 in all: 'm_doubleGlyphResolution',
+  'm_renderTypeQuality', 'm_referenceFont', 'm_glyphCount', 'm_textures',
+  'm_populatingGlyphs'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGDistanceFieldGlyphCache::~QSGDistanceFieldGlyphCache()': the
     destructor: Python never removes a C++ QSGDistanceFieldGlyphCache.
-  - Qt's 'void QSGDistanceFieldGlyphCache::requestGlyphs(const QSet<glyph_t>
-    &glyphs)': names 'QSet<glyph_t>', which has no cute class yet.
-  - Qt's 'void QSGDistanceFieldGlyphCache::referenceGlyphs(const
-    QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute class
-    yet.
-  - Qt's 'void QSGDistanceFieldGlyphCache::releaseGlyphs(const QSet<glyph_t>
-    &glyphs)': names 'QSet<glyph_t>', which has no cute class yet.
-
-  What has no ritual
-  ------------------
-
-  1 of the 33 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
 
   What to expect
   --------------
@@ -99,10 +86,6 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSGDistanceFieldGlyphCache.
-  - Each name of Qt's QSGDistanceFieldGlyphCache that has no cute function
-    yet, '__init__', 'referenceGlyphs', 'releaseGlyphs', 'requestGlyphs',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The classes Qt writes inside QSGDistanceFieldGlyphCache, each a class in
@@ -1569,34 +1552,10 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSGDistanceFieldGlyphCache'
 
-  #  A C++ QSGDistanceFieldGlyphCache Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QSGDistanceFieldGlyphCache Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSGDistanceFieldGlyphCache'
-
-  #  The functions Qt calls itself that QSGDistanceFieldGlyphCache is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'requestGlyphs': (
-          'void QSGDistanceFieldGlyphCache::requestGlyphs(const '
-          'QSet<glyph_t> &)',
-      ),
-      'storeGlyphs': (
-          'void QSGDistanceFieldGlyphCache::storeGlyphs(const '
-          'QList<QDistanceField> &)',
-      ),
-      'referenceGlyphs': (
-          'void QSGDistanceFieldGlyphCache::referenceGlyphs(const '
-          'QSet<glyph_t> &)',
-      ),
-      'releaseGlyphs': (
-          'void QSGDistanceFieldGlyphCache::releaseGlyphs(const '
-          'QSet<glyph_t> &)',
-      ),
-  }
 
   #  The functions Qt calls itself that QSGDistanceFieldGlyphCache is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -1625,6 +1584,35 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
            ('bool', 'number', ''),
            ()),
       ),
+      'requestGlyphs': (
+          ('_ZN26QSGDistanceFieldGlyphCache13requestGlyphsERK4QSetIjE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QSet|number:quint32'),
+           )),
+      ),
+      'storeGlyphs': (
+          ('_ZN26QSGDistanceFieldGlyphCache11storeGlyphsERK5QListI14QDistan'
+           'ceFieldE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtGui:QDistanceField'),
+           )),
+      ),
+      'referenceGlyphs': (
+          ('_ZN26QSGDistanceFieldGlyphCache15referenceGlyphsERK4QSetIjE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QSet|number:quint32'),
+           )),
+      ),
+      'releaseGlyphs': (
+          ('_ZN26QSGDistanceFieldGlyphCache13releaseGlyphsERK4QSetIjE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QSet|number:quint32'),
+           )),
+      ),
   }
 
   #  Fallback Variables
@@ -1642,6 +1630,7 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   m_referenceFont = Field()
   m_glyphCount = Field()
   m_textures = Field()
+  m_populatingGlyphs = Field()
 
   #  Virtual Variables
 
@@ -1713,6 +1702,21 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         'ritual_get_26QSGDistanceFieldGlyphCache10m_textures',
     )
     return QList[QSGDistanceFieldGlyphCache.Texture]._cuteInside(address, self)
+
+  @m_populatingGlyphs.GET
+  def _getM_populatingGlyphs(self) -> QSet['quint32']:
+    """
+    Reads Qt's data member 'QSet<glyph_t>
+    QSGDistanceFieldGlyphCache::m_populatingGlyphs' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGDistanceFieldGlyphCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<glyph_t>
+    #      QSGDistanceFieldGlyphCache::m_populatingGlyphs
+    address = self.uglySide.call(
+        'ritual_get_26QSGDistanceFieldGlyphCache18m_populatingGlyphs',
+    )
+    return QSet['quint32']._cuteInside(address, self)
 
   def referenceFont(self) -> QRawFont:
     """
@@ -1939,6 +1943,24 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         self._valueOf(value),
     )
 
+  @m_populatingGlyphs.SET
+  def _setM_populatingGlyphs(self, value: QSet['quint32']) -> None:
+    """
+    Writes Qt's data member 'QSet<glyph_t>
+    QSGDistanceFieldGlyphCache::m_populatingGlyphs'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet['quint32'](value)
+    if not isinstance(value, QSet['quint32']):
+      raise TypeException('m_populatingGlyphs', value, QSet['quint32'])
+    #  writes the data member QSet<glyph_t>
+    #      QSGDistanceFieldGlyphCache::m_populatingGlyphs
+    self.uglySide.call(
+        'ritual_set_26QSGDistanceFieldGlyphCache18m_populatingGlyphs',
+        self._valueOf(value),
+    )
+
   @overload(QList[GlyphPosition])
   def setGlyphsPosition(self, glyphs: QList[GlyphPosition]) -> None:
     """
@@ -2005,20 +2027,32 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QRawFont, int)
+  def __init__(self, font: QRawFont, renderTypeQuality: int) -> None:
     """
-    Qt's 'QSGDistanceFieldGlyphCache::QSGDistanceFieldGlyphCache(const
-    QRawFont &font, int renderTypeQuality)': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's
+    'QSGDistanceFieldGlyphCache::QSGDistanceFieldGlyphCache(const QRawFont
+    &font, int renderTypeQuality)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdistancefieldglyphcache.html
+
+    Parameters
+    ----------
+
+    font : QRawFont
+      Passed on as a value: Qt reads the C++ QRawFont, which stays Python's
+      own.
+
+    renderTypeQuality : int
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QSGDistanceFieldGlyphCache.__init__' has no cute function yet. "
-        "Qt's 'QSGDistanceFieldGlyphCache::QSGDistanceFieldGlyphCache(const "
-        "QRawFont &font, int renderTypeQuality)': the class is abstract, so "
-        "C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+    #  QSGDistanceFieldGlyphCache::QSGDistanceFieldGlyphCache(const QRawFont
+    #      &font, int renderTypeQuality)
+    self._noteCreation(QSGDistanceFieldGlyphCache, lambda: Rituals.call(
+        'ritual_ZN26QSGDistanceFieldGlyphCacheC1ERK8QRawFonti',
+        self._valueOf(font), renderTypeQuality,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2257,11 +2291,37 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
           'v')
     self.uglySide.call(ritual)
 
+  @overload(QSet['quint32'])
+  @abstract
+  def requestGlyphs(self, glyphs: QSet['quint32']) -> None:
+    """
+    Qt's 'void QSGDistanceFieldGlyphCache::requestGlyphs(const QSet<glyph_t>
+    &glyphs)', an abstract method: a class built on
+    QSGDistanceFieldGlyphCache writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdistancefieldglyphcache.html#requestGlyphs
+
+    Parameters
+    ----------
+
+    glyphs : QSet['quint32']
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+
   @overload(QList[QDistanceField])
+  @abstract
   def storeGlyphs(self, glyphs: QList[QDistanceField]) -> None:
     """
-    Calls Qt's 'void QSGDistanceFieldGlyphCache::storeGlyphs(const
-    QList<QDistanceField> &glyphs)'.
+    Qt's 'void QSGDistanceFieldGlyphCache::storeGlyphs(const
+    QList<QDistanceField> &glyphs)', an abstract method: a class built on
+    QSGDistanceFieldGlyphCache writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qsgdistancefieldglyphcache.html#storeGlyphs
@@ -2274,13 +2334,50 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QSGDistanceFieldGlyphCache::storeGlyphs(const
-    #      QList<QDistanceField> &glyphs)
-    self.uglySide.call(
-        'ritual_ZN26QSGDistanceFieldGlyphCache11storeGlyphsERK5QListI14QDis'
-        'tanceFieldE',
-        self._valueOf(glyphs),
-    )
+
+  @overload(QSet['quint32'])
+  @abstract
+  def referenceGlyphs(self, glyphs: QSet['quint32']) -> None:
+    """
+    Qt's 'void QSGDistanceFieldGlyphCache::referenceGlyphs(const
+    QSet<glyph_t> &glyphs)', an abstract method: a class built on
+    QSGDistanceFieldGlyphCache writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdistancefieldglyphcache.html#referenceGlyphs
+
+    Parameters
+    ----------
+
+    glyphs : QSet['quint32']
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+
+  @overload(QSet['quint32'])
+  @abstract
+  def releaseGlyphs(self, glyphs: QSet['quint32']) -> None:
+    """
+    Qt's 'void QSGDistanceFieldGlyphCache::releaseGlyphs(const QSet<glyph_t>
+    &glyphs)', an abstract method: a class built on
+    QSGDistanceFieldGlyphCache writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdistancefieldglyphcache.html#releaseGlyphs
+
+    Parameters
+    ----------
+
+    glyphs : QSet['quint32']
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
 
   @overload(QList['quint32'])
   def markGlyphsToRender(self, glyphs: QList['quint32']) -> None:
@@ -2441,43 +2538,6 @@ class QSGDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
         'ritual_ZN26QSGDistanceFieldGlyphCache9emptyDataEj', glyph,
     )
     return QSGDistanceFieldGlyphCache.GlyphData._cuteAt(address)
-
-  @staticmethod
-  def referenceGlyphs(*__, **_) -> Never:
-    """
-    Qt's 'void QSGDistanceFieldGlyphCache::referenceGlyphs(const
-    QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSGDistanceFieldGlyphCache.referenceGlyphs' has no cute function "
-        "yet. Qt's 'void QSGDistanceFieldGlyphCache::referenceGlyphs(const "
-        "QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def releaseGlyphs(*__, **_) -> Never:
-    """
-    Qt's 'void QSGDistanceFieldGlyphCache::releaseGlyphs(const QSet<glyph_t>
-    &glyphs)': names 'QSet<glyph_t>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGDistanceFieldGlyphCache.releaseGlyphs' has no cute function "
-        "yet. Qt's 'void QSGDistanceFieldGlyphCache::releaseGlyphs(const "
-        "QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def requestGlyphs(*__, **_) -> Never:
-    """
-    Qt's 'void QSGDistanceFieldGlyphCache::requestGlyphs(const QSet<glyph_t>
-    &glyphs)': names 'QSet<glyph_t>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGDistanceFieldGlyphCache.requestGlyphs' has no cute function "
-        "yet. Qt's 'void QSGDistanceFieldGlyphCache::requestGlyphs(const "
-        "QSet<glyph_t> &glyphs)': names 'QSet<glyph_t>', which has no cute "
-        "class yet.")
 
 
 #  Qt's 'QList<QSGDistanceFieldGlyphCache *>': the list of

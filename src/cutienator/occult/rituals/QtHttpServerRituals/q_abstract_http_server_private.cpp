@@ -57,6 +57,62 @@ inline void QAbstractHttpServerPrivate::restartHeartbeatTimer()
                                     std::chrono::seconds(5));
     heartbeatTimer.start(timerInterval);
 }
+
+//  from ../qthttpserver/src/httpserver/qabstracthttpserver.cpp, line 40, as _ZNK15LessHostAddressclERK12QHostAddressS2_
+inline bool LessHostAddress::operator()(const QHostAddress &lhs, const QHostAddress &rhs) const
+{
+    bool lhsIsIPv4 = false;
+    bool rhsIsIPv4 = false;
+    quint32 lhsIpAddressV4 = lhs.toIPv4Address(&lhsIsIPv4);
+    quint32 rhsIpAddressV4 = rhs.toIPv4Address(&rhsIsIPv4);
+    if (lhsIsIPv4 != rhsIsIPv4)
+        return lhsIsIPv4;
+    if (lhsIsIPv4)
+        return lhsIpAddressV4 < rhsIpAddressV4;
+
+    Q_IPV6ADDR lhsIpAddressV6 = lhs.toIPv6Address();
+    Q_IPV6ADDR rhsIpAddressV6 = rhs.toIPv6Address();
+    for (int i = 0; i < 16; ++i) {
+        if (lhsIpAddressV6[i] != rhsIpAddressV6[i])
+            return lhsIpAddressV6[i] < rhsIpAddressV6[i];
+    }
+
+    return false;
+}
+
+//  from ../qthttpserver/src/httpserver/qabstracthttpserver.cpp, line 180, as _ZN26QAbstractHttpServerPrivate19updateSocketCounterEP9QIODevice
+inline void QAbstractHttpServerPrivate::updateSocketCounter(QIODevice *socket)
+{
+    // If there are no limits on connections per host or in total, there's no point in tracking
+    // the amount of connections, so we skip doing so.
+    if (configuration.maximumConnectionsPerHost() == 0 && configuration.maximumConnections() == 0)
+        return;
+
+    if (auto tcpSocket = qobject_cast<QTcpSocket *>(socket)) {
+        auto [it, _] = connectionsPerHost.try_emplace(tcpSocket->peerAddress(), 0);
+        ++(it->second);
+        ++totalConnections;
+        QObjectPrivate::connect(tcpSocket, &QAbstractSocket::disconnected, this,
+                                &QAbstractHttpServerPrivate::socketDisconnected);
+    }
+}
+
+//  from ../qthttpserver/src/httpserver/qabstracthttpserver.cpp, line 196, as _ZN26QAbstractHttpServerPrivate18socketDisconnectedEv
+inline void QAbstractHttpServerPrivate::socketDisconnected()
+{
+
+    Q_Q(QAbstractHttpServer);
+    if (auto tcpSocket = qobject_cast<QTcpSocket *>(q->sender())) {
+        --totalConnections;
+        auto foundNumberOfConnections = connectionsPerHost.find(tcpSocket->peerAddress());
+        if (foundNumberOfConnections != connectionsPerHost.end()) {
+            if (foundNumberOfConnections->second == 1)
+                connectionsPerHost.erase(foundNumberOfConnections);
+            else
+                --(foundNumberOfConnections->second);
+        }
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  QAbstractHttpServer *QAbstractHttpServerPrivate::q_func()

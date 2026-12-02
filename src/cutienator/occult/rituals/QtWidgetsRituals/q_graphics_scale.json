@@ -44,6 +44,7 @@
     "ritual_ZN14QGraphicsScale6d_funcEv": ["address", "address"],
     "ritual_ZNK14QGraphicsScale6d_funcEv": ["address", "address"],
     "ritual_take_QGraphicsScale": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QGraphicsScale": ["address"],
     "ritual_own_ZNK14QGraphicsScale7applyToEP10QMatrix4x4": [
       "nothing", "address", "address"
     ]

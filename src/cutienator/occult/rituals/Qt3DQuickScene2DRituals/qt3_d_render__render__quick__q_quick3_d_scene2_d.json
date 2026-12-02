@@ -34,6 +34,7 @@
     "ritual_take_Qt3DRender_Render_Quick_QQuick3DScene2D": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_Qt3DRender_Render_Quick_QQuick3DScene2D": ["address"],
     "ritual_drop_Qt3DRender_Render_Quick_QQuick3DScene2D__QQmlListProperty_Qt3DCore_QEntity": [
       "nothing", "address"
     ]

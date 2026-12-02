@@ -24,22 +24,24 @@ typedef int (*CuteSourceApiMapCall10)(const void *, int, int *);
 typedef int (*CuteSourceApiMapCall11)(const void *, int, int *);
 typedef int (*CuteSourceApiMapCall12)(const void *, int, int, int *);
 typedef const QByteArray * (*CuteSourceApiMapCall13)(const void *, int, int *);
-typedef int (*CuteSourceApiMapCall14)(const void *, int, int *);
-typedef int (*CuteSourceApiMapCall15)(const void *, int, int, int *);
-typedef const QByteArray * (*CuteSourceApiMapCall16)(const void *, int, int *);
-typedef int (*CuteSourceApiMapCall17)(const void *, int, int *);
-typedef const QByteArray * (*CuteSourceApiMapCall18)(const void *, int, int *);
-typedef int (*CuteSourceApiMapCall19)(const void *, int, int *);
-typedef int (*CuteSourceApiMapCall20)(const void *, int, int *);
-typedef const QByteArray * (*CuteSourceApiMapCall21)(const void *, int *);
-typedef bool (*CuteSourceApiMapCall22)(const void *, int *);
-typedef bool (*CuteSourceApiMapCall23)(const void *, int, int *);
-typedef bool (*CuteSourceApiMapCall24)(const void *, int, int *);
+typedef const QList<QByteArray> * (*CuteSourceApiMapCall14)(const void *, int, int *);
+typedef int (*CuteSourceApiMapCall15)(const void *, int, int *);
+typedef int (*CuteSourceApiMapCall16)(const void *, int, int, int *);
+typedef const QByteArray * (*CuteSourceApiMapCall17)(const void *, int, int *);
+typedef int (*CuteSourceApiMapCall18)(const void *, int, int *);
+typedef const QByteArray * (*CuteSourceApiMapCall19)(const void *, int, int *);
+typedef const QList<QByteArray> * (*CuteSourceApiMapCall20)(const void *, int, int *);
+typedef int (*CuteSourceApiMapCall21)(const void *, int, int *);
+typedef int (*CuteSourceApiMapCall22)(const void *, int, int *);
+typedef const QByteArray * (*CuteSourceApiMapCall23)(const void *, int *);
+typedef bool (*CuteSourceApiMapCall24)(const void *, int *);
 typedef bool (*CuteSourceApiMapCall25)(const void *, int, int *);
+typedef bool (*CuteSourceApiMapCall26)(const void *, int, int *);
+typedef bool (*CuteSourceApiMapCall27)(const void *, int, int *);
 class CuteSourceApiMap : public SourceApiMap {
 public:
   using SourceApiMap::SourceApiMap;
-  void *taken[26] = {};
+  void *taken[28] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK12SourceApiMap4nameEv")) {
@@ -98,52 +100,60 @@ public:
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12SourceApiMap20methodParameterCountEi")) {
+    if (!std::strcmp(key, "_ZNK12SourceApiMap20signalParameterNamesEi")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12SourceApiMap19methodParameterTypeEii")) {
+    if (!std::strcmp(key, "_ZNK12SourceApiMap20methodParameterCountEi")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12SourceApiMap15methodSignatureEi")) {
+    if (!std::strcmp(key, "_ZNK12SourceApiMap19methodParameterTypeEii")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12SourceApiMap10methodTypeEi")) {
+    if (!std::strcmp(key, "_ZNK12SourceApiMap15methodSignatureEi")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12SourceApiMap8typeNameEi")) {
+    if (!std::strcmp(key, "_ZNK12SourceApiMap10methodTypeEi")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12SourceApiMap23propertyIndexFromSignalEi")) {
+    if (!std::strcmp(key, "_ZNK12SourceApiMap8typeNameEi")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12SourceApiMap26propertyRawIndexFromSignalEi")) {
+    if (!std::strcmp(key, "_ZNK12SourceApiMap20methodParameterNamesEi")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12SourceApiMap15objectSignatureEv")) {
+    if (!std::strcmp(key, "_ZNK12SourceApiMap23propertyIndexFromSignalEi")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12SourceApiMap9isDynamicEv")) {
+    if (!std::strcmp(key, "_ZNK12SourceApiMap26propertyRawIndexFromSignalEi")) {
       taken[22] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12SourceApiMap15isAdapterSignalEi")) {
+    if (!std::strcmp(key, "_ZNK12SourceApiMap15objectSignatureEv")) {
       taken[23] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12SourceApiMap15isAdapterMethodEi")) {
+    if (!std::strcmp(key, "_ZNK12SourceApiMap9isDynamicEv")) {
       taken[24] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12SourceApiMap17isAdapterPropertyEi")) {
+    if (!std::strcmp(key, "_ZNK12SourceApiMap15isAdapterSignalEi")) {
       taken[25] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12SourceApiMap15isAdapterMethodEi")) {
+      taken[26] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12SourceApiMap17isAdapterPropertyEi")) {
+      taken[27] = call;
       return true;
     }
     return false;
@@ -152,40 +162,40 @@ public:
   //  QString SourceApiMap::name() const
   QString name() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteSourceApiMapCall0 call = reinterpret_cast<CuteSourceApiMapCall0>(taken[0]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteSourceApiMapCall0 cuteCall = reinterpret_cast<CuteSourceApiMapCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QString SourceApiMap::typeName() const
   QString typeName() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteSourceApiMapCall1 call = reinterpret_cast<CuteSourceApiMapCall1>(taken[1]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteSourceApiMapCall1 cuteCall = reinterpret_cast<CuteSourceApiMapCall1>(taken[1]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  QByteArray SourceApiMap::className() const
   QByteArray className() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteSourceApiMapCall2 call = reinterpret_cast<CuteSourceApiMapCall2>(taken[2]);
-      const QByteArray * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteSourceApiMapCall2 cuteCall = reinterpret_cast<CuteSourceApiMapCall2>(taken[2]);
+      const QByteArray * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return SourceApiMap::className();
   }
@@ -193,254 +203,276 @@ public:
   //  int SourceApiMap::enumCount() const
   int enumCount() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteSourceApiMapCall3 call = reinterpret_cast<CuteSourceApiMapCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteSourceApiMapCall3 cuteCall = reinterpret_cast<CuteSourceApiMapCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int SourceApiMap::propertyCount() const
   int propertyCount() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteSourceApiMapCall4 call = reinterpret_cast<CuteSourceApiMapCall4>(taken[4]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteSourceApiMapCall4 cuteCall = reinterpret_cast<CuteSourceApiMapCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int SourceApiMap::signalCount() const
   int signalCount() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteSourceApiMapCall5 call = reinterpret_cast<CuteSourceApiMapCall5>(taken[5]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteSourceApiMapCall5 cuteCall = reinterpret_cast<CuteSourceApiMapCall5>(taken[5]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int SourceApiMap::methodCount() const
   int methodCount() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteSourceApiMapCall6 call = reinterpret_cast<CuteSourceApiMapCall6>(taken[6]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteSourceApiMapCall6 cuteCall = reinterpret_cast<CuteSourceApiMapCall6>(taken[6]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int SourceApiMap::sourceEnumIndex(int index) const
   int sourceEnumIndex(int index) const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteSourceApiMapCall7 call = reinterpret_cast<CuteSourceApiMapCall7>(taken[7]);
-      int given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteSourceApiMapCall7 cuteCall = reinterpret_cast<CuteSourceApiMapCall7>(taken[7]);
+      int cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int SourceApiMap::sourcePropertyIndex(int index) const
   int sourcePropertyIndex(int index) const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteSourceApiMapCall8 call = reinterpret_cast<CuteSourceApiMapCall8>(taken[8]);
-      int given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteSourceApiMapCall8 cuteCall = reinterpret_cast<CuteSourceApiMapCall8>(taken[8]);
+      int cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int SourceApiMap::sourceSignalIndex(int index) const
   int sourceSignalIndex(int index) const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteSourceApiMapCall9 call = reinterpret_cast<CuteSourceApiMapCall9>(taken[9]);
-      int given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteSourceApiMapCall9 cuteCall = reinterpret_cast<CuteSourceApiMapCall9>(taken[9]);
+      int cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int SourceApiMap::sourceMethodIndex(int index) const
   int sourceMethodIndex(int index) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteSourceApiMapCall10 call = reinterpret_cast<CuteSourceApiMapCall10>(taken[10]);
-      int given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteSourceApiMapCall10 cuteCall = reinterpret_cast<CuteSourceApiMapCall10>(taken[10]);
+      int cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int SourceApiMap::signalParameterCount(int index) const
   int signalParameterCount(int index) const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteSourceApiMapCall11 call = reinterpret_cast<CuteSourceApiMapCall11>(taken[11]);
-      int given = call(this, index, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteSourceApiMapCall11 cuteCall = reinterpret_cast<CuteSourceApiMapCall11>(taken[11]);
+      int cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int SourceApiMap::signalParameterType(int sigIndex, int paramIndex)
   //      const
   int signalParameterType(int sigIndex, int paramIndex) const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteSourceApiMapCall12 call = reinterpret_cast<CuteSourceApiMapCall12>(taken[12]);
-      int given = call(this, sigIndex, paramIndex, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteSourceApiMapCall12 cuteCall = reinterpret_cast<CuteSourceApiMapCall12>(taken[12]);
+      int cuteGiven = cuteCall(this, sigIndex, paramIndex, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  const QByteArray SourceApiMap::signalSignature(int index) const
   const QByteArray signalSignature(int index) const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteSourceApiMapCall13 call = reinterpret_cast<CuteSourceApiMapCall13>(taken[13]);
-      const QByteArray * given = call(this, index, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteSourceApiMapCall13 cuteCall = reinterpret_cast<CuteSourceApiMapCall13>(taken[13]);
+      const QByteArray * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QByteArray();
+  }
+
+  //  QByteArrayList SourceApiMap::signalParameterNames(int index) const
+  QByteArrayList signalParameterNames(int index) const override {
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteSourceApiMapCall14 cuteCall = reinterpret_cast<CuteSourceApiMapCall14>(taken[14]);
+      const QList<QByteArray> * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QByteArrayList();
   }
 
   //  int SourceApiMap::methodParameterCount(int index) const
   int methodParameterCount(int index) const override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteSourceApiMapCall14 call = reinterpret_cast<CuteSourceApiMapCall14>(taken[14]);
-      int given = call(this, index, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteSourceApiMapCall15 cuteCall = reinterpret_cast<CuteSourceApiMapCall15>(taken[15]);
+      int cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int SourceApiMap::methodParameterType(int methodIndex, int
   //      paramIndex) const
   int methodParameterType(int methodIndex, int paramIndex) const override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteSourceApiMapCall15 call = reinterpret_cast<CuteSourceApiMapCall15>(taken[15]);
-      int given = call(this, methodIndex, paramIndex, &handled);
-      if (handled) return given;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteSourceApiMapCall16 cuteCall = reinterpret_cast<CuteSourceApiMapCall16>(taken[16]);
+      int cuteGiven = cuteCall(this, methodIndex, paramIndex, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  const QByteArray SourceApiMap::methodSignature(int index) const
   const QByteArray methodSignature(int index) const override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteSourceApiMapCall16 call = reinterpret_cast<CuteSourceApiMapCall16>(taken[16]);
-      const QByteArray * given = call(this, index, &handled);
-      if (handled && given) return *given;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteSourceApiMapCall17 cuteCall = reinterpret_cast<CuteSourceApiMapCall17>(taken[17]);
+      const QByteArray * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QByteArray();
   }
 
   //  QMetaMethod::MethodType SourceApiMap::methodType(int index) const
   QMetaMethod::MethodType methodType(int index) const override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteSourceApiMapCall17 call = reinterpret_cast<CuteSourceApiMapCall17>(taken[17]);
-      int given = call(this, index, &handled);
-      if (handled) return static_cast<QMetaMethod::MethodType>(given);
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteSourceApiMapCall18 cuteCall = reinterpret_cast<CuteSourceApiMapCall18>(taken[18]);
+      int cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return static_cast<QMetaMethod::MethodType>(cuteGiven);
     }
-    return {};
+    return QMetaMethod::MethodType();
   }
 
   //  const QByteArray SourceApiMap::typeName(int index) const
   const QByteArray typeName(int index) const override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteSourceApiMapCall18 call = reinterpret_cast<CuteSourceApiMapCall18>(taken[18]);
-      const QByteArray * given = call(this, index, &handled);
-      if (handled && given) return *given;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteSourceApiMapCall19 cuteCall = reinterpret_cast<CuteSourceApiMapCall19>(taken[19]);
+      const QByteArray * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QByteArray();
+  }
+
+  //  QByteArrayList SourceApiMap::methodParameterNames(int index) const
+  QByteArrayList methodParameterNames(int index) const override {
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteSourceApiMapCall20 cuteCall = reinterpret_cast<CuteSourceApiMapCall20>(taken[20]);
+      const QList<QByteArray> * cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QByteArrayList();
   }
 
   //  int SourceApiMap::propertyIndexFromSignal(int index) const
   int propertyIndexFromSignal(int index) const override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteSourceApiMapCall19 call = reinterpret_cast<CuteSourceApiMapCall19>(taken[19]);
-      int given = call(this, index, &handled);
-      if (handled) return given;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteSourceApiMapCall21 cuteCall = reinterpret_cast<CuteSourceApiMapCall21>(taken[21]);
+      int cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int SourceApiMap::propertyRawIndexFromSignal(int index) const
   int propertyRawIndexFromSignal(int index) const override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteSourceApiMapCall20 call = reinterpret_cast<CuteSourceApiMapCall20>(taken[20]);
-      int given = call(this, index, &handled);
-      if (handled) return given;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteSourceApiMapCall22 cuteCall = reinterpret_cast<CuteSourceApiMapCall22>(taken[22]);
+      int cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  QByteArray SourceApiMap::objectSignature() const
   QByteArray objectSignature() const override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteSourceApiMapCall21 call = reinterpret_cast<CuteSourceApiMapCall21>(taken[21]);
-      const QByteArray * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteSourceApiMapCall23 cuteCall = reinterpret_cast<CuteSourceApiMapCall23>(taken[23]);
+      const QByteArray * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QByteArray();
   }
 
   //  bool SourceApiMap::isDynamic() const
   bool isDynamic() const override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteSourceApiMapCall22 call = reinterpret_cast<CuteSourceApiMapCall22>(taken[22]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteSourceApiMapCall24 cuteCall = reinterpret_cast<CuteSourceApiMapCall24>(taken[24]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return SourceApiMap::isDynamic();
   }
 
   //  bool SourceApiMap::isAdapterSignal(int a0) const
   bool isAdapterSignal(int a0) const override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteSourceApiMapCall23 call = reinterpret_cast<CuteSourceApiMapCall23>(taken[23]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteSourceApiMapCall25 cuteCall = reinterpret_cast<CuteSourceApiMapCall25>(taken[25]);
+      bool cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return SourceApiMap::isAdapterSignal(a0);
   }
 
   //  bool SourceApiMap::isAdapterMethod(int a0) const
   bool isAdapterMethod(int a0) const override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteSourceApiMapCall24 call = reinterpret_cast<CuteSourceApiMapCall24>(taken[24]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteSourceApiMapCall26 cuteCall = reinterpret_cast<CuteSourceApiMapCall26>(taken[26]);
+      bool cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return SourceApiMap::isAdapterMethod(a0);
   }
 
   //  bool SourceApiMap::isAdapterProperty(int a0) const
   bool isAdapterProperty(int a0) const override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteSourceApiMapCall25 call = reinterpret_cast<CuteSourceApiMapCall25>(taken[25]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteSourceApiMapCall27 cuteCall = reinterpret_cast<CuteSourceApiMapCall27>(taken[27]);
+      bool cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return SourceApiMap::isAdapterProperty(a0);
   }
@@ -775,4 +807,14 @@ SourceApiMap *ritual_list_at_SourceApiMap_ptr(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_SourceApiMap_ptr(QList<SourceApiMap *> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  SourceApiMap::SourceApiMap()
+extern "C" Q_DECL_EXPORT
+SourceApiMap *ritual_ZN12SourceApiMapC1Ev() {
+  return new CuteSourceApiMap();
 }

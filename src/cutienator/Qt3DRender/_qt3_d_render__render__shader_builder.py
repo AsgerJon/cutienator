@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QSet, QStringList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -59,9 +59,9 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
   'setShaderGraph', 'shaderCode', 'isShaderCodeDirty', 'generateCode',
   'syncFromFrontEnd', 'hashKeyForShaderGraph', 'setEnabledLayers'. It can be
   made from Python, in 1 way; see '__init__'. The data members of Qt's
-  Qt3DRender::Render::ShaderBuilder that Python can read are attributes, 3 in
-  all: 'm_graphicsApi', 'm_shaderProgramId', 'm_enabledLayers'; see the
-  section 'NAMESPACE'.
+  Qt3DRender::Render::ShaderBuilder that Python can read are attributes, 4 in
+  all: 'm_graphicsApi', 'm_shaderProgramId', 'm_enabledLayers',
+  'm_dirtyTypes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -166,8 +166,8 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::Render::ShaderBuilder'
 
-  #  A C++ Qt3DRender::Render::ShaderBuilder Python makes is of a C++ class
-  #  of ours, in which Python can take functions over. This ritual hands one
+  #  A C++ Qt3DRender::Render::ShaderBuilder Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
   #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_Render_ShaderBuilder'
 
@@ -184,6 +184,7 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
   m_graphicsApi = Field()
   m_shaderProgramId = Field()
   m_enabledLayers = Field()
+  m_dirtyTypes = Field()
 
   #  Virtual Variables
 
@@ -238,6 +239,22 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
         'ritual_get_10Qt3DRender6Render13ShaderBuilder15m_enabledLayers',
     )
     return QStringList._cuteInside(address, self)
+
+  @m_dirtyTypes.GET
+  def _getM_dirtyTypes(self) -> QSet[Qt3DRender.QShaderProgram.ShaderType]:
+    """
+    Reads Qt's data member 'QSet<Qt3DRender::QShaderProgram::ShaderType>
+    Qt3DRender::Render::ShaderBuilder::m_dirtyTypes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::ShaderBuilder. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSet<QShaderProgram::ShaderType>
+    #      Qt3DRender::Render::ShaderBuilder::m_dirtyTypes
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13ShaderBuilder12m_dirtyTypes',
+    )
+    return QSet[Qt3DRender.QShaderProgram.ShaderType]._cuteInside(address, self)
 
   def shaderProgramId(self) -> Qt3DCore.QNodeId:
     """
@@ -488,6 +505,28 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
     #      Qt3DRender::Render::ShaderBuilder::m_enabledLayers
     self.uglySide.call(
         'ritual_set_10Qt3DRender6Render13ShaderBuilder15m_enabledLayers',
+        self._valueOf(value),
+    )
+
+  @m_dirtyTypes.SET
+  def _setM_dirtyTypes(
+      self,
+      value: QSet[Qt3DRender.QShaderProgram.ShaderType],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<Qt3DRender::QShaderProgram::ShaderType>
+    Qt3DRender::Render::ShaderBuilder::m_dirtyTypes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QSet[Qt3DRender.QShaderProgram.ShaderType](value)
+    if not isinstance(value, QSet[Qt3DRender.QShaderProgram.ShaderType]):
+      raise TypeException(
+          'm_dirtyTypes', value, QSet[Qt3DRender.QShaderProgram.ShaderType])
+    #  writes the data member QSet<QShaderProgram::ShaderType>
+    #      Qt3DRender::Render::ShaderBuilder::m_dirtyTypes
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13ShaderBuilder12m_dirtyTypes',
         self._valueOf(value),
     )
 

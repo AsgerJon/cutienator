@@ -61,6 +61,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QPhysicsJoint": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPhysicsJoint": ["address"],
     "ritual_get_13QPhysicsJoint7m_bodyA": ["address", "address"],
     "ritual_set_13QPhysicsJoint7m_bodyA": ["nothing", "address", "address"],
     "ritual_get_13QPhysicsJoint7m_bodyB": ["address", "address"],

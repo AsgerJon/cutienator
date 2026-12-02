@@ -70,6 +70,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QSurfaceDataProxy": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSurfaceDataProxy": ["address"],
     "ritual_ZN17QSurfaceDataProxy15rowCountChangedEx": [
       "nothing", "address", "long long"
     ],

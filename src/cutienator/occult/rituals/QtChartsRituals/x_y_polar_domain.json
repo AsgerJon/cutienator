@@ -38,6 +38,7 @@
       "double", "address", "double", "address"
     ],
     "ritual_take_XYPolarDomain": ["bool", "address", "chars", "address"],
+    "ritual_method_list_XYPolarDomain": ["address"],
     "ritual_own_ZN13XYPolarDomain4typeEv": ["int", "address"],
     "ritual_own_ZN13XYPolarDomain8setRangeEdddd": [
       "nothing", "address", "double", "double", "double", "double"

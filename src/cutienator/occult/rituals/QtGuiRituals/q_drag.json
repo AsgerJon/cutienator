@@ -49,6 +49,7 @@
     "ritual_ZN5QDrag13targetChangedEP7QObject": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QDrag": ["bool", "address", "chars", "address"]
+    "ritual_take_QDrag": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QDrag": ["address"]
   }
 }

@@ -35,6 +35,7 @@
     "ritual_take_QtBluetoothPrivate_OrgBluezGattManager1Interface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QtBluetoothPrivate_OrgBluezGattManager1Interface": ["address"],
     "ritual_drop_QtBluetoothPrivate_OrgBluezGattManager1Interface__QDBusPendingReply": [
       "nothing", "address"
     ]

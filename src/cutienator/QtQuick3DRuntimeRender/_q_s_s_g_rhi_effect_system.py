@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QSet
 from ..QtGui import QRhiTexture
 from ..QtQuick3DUtils import QSSGRenderTextureFormat
 
@@ -70,10 +71,10 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   'addTextureToShaderPipeline', 'findTexture', 'getTexture',
   'releaseTexture', 'releaseTextures'. It can be made from Python, in 1 way;
   see '__init__'. The data members of Qt's QSSGRhiEffectSystem that Python
-  can read are attributes, 8 in all: 'm_outSize', 'm_depthTexture',
+  can read are attributes, 9 in all: 'm_outSize', 'm_depthTexture',
   'm_normalTexture', 'm_motionVectorTexture', 'm_cameraClipRange',
-  'm_currentUbufIndex', 'm_currentShaderPipeline', 'm_currentUBufData'; see
-  the section 'NAMESPACE'.
+  'm_currentUbufIndex', 'm_currentShaderPipeline', 'm_currentUBufData',
+  'm_pendingClears'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -184,6 +185,7 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   m_currentUbufIndex = Field()
   m_currentShaderPipeline = Field()
   m_currentUBufData = Field()
+  m_pendingClears = Field()
 
   #  Virtual Variables
 
@@ -293,6 +295,22 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_get_19QSSGRhiEffectSystem17m_currentUBufData',
     )
+
+  @m_pendingClears.GET
+  def _getM_pendingClears(self) -> QSet[QRhiTextureRenderTarget]:
+    """
+    Reads Qt's data member 'QSet<QRhiTextureRenderTarget *>
+    QSSGRhiEffectSystem::m_pendingClears' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGRhiEffectSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QRhiTextureRenderTarget *>
+    #      QSSGRhiEffectSystem::m_pendingClears
+    address = self.uglySide.call(
+        'ritual_get_19QSSGRhiEffectSystem15m_pendingClears',
+    )
+    from ..QtGui import QRhiTextureRenderTarget
+    return QSet[QRhiTextureRenderTarget]._cuteInside(address, self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,6 +428,29 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_set_19QSSGRhiEffectSystem23m_currentShaderPipeline',
         self._addressOf(value),
+    )
+
+  @m_pendingClears.SET
+  def _setM_pendingClears(
+      self,
+      value: QSet[QRhiTextureRenderTarget],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSet<QRhiTextureRenderTarget *>
+    QSSGRhiEffectSystem::m_pendingClears'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTextureRenderTarget
+    if isinstance(value, (list, tuple)):
+      value = QSet[QRhiTextureRenderTarget](value)
+    if not isinstance(value, QSet[QRhiTextureRenderTarget]):
+      raise TypeException(
+          'm_pendingClears', value, QSet[QRhiTextureRenderTarget])
+    #  writes the data member QSet<QRhiTextureRenderTarget *>
+    #      QSSGRhiEffectSystem::m_pendingClears
+    self.uglySide.call(
+        'ritual_set_19QSSGRhiEffectSystem15m_pendingClears',
+        self._valueOf(value),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

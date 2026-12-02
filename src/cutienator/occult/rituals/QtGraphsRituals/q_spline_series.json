@@ -41,6 +41,7 @@
     "ritual_ZN13QSplineSeries6d_funcEv": ["address", "address"],
     "ritual_ZNK13QSplineSeries6d_funcEv": ["address", "address"],
     "ritual_take_QSplineSeries": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSplineSeries": ["address"],
     "ritual_own_ZNK13QSplineSeries4typeEv": ["int", "address"],
     "ritual_own_ZN13QSplineSeries17componentCompleteEv": [
       "nothing", "address"

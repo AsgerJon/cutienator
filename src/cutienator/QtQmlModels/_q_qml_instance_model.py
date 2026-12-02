@@ -75,8 +75,8 @@ class QQmlInstanceModel(QObject):
   ------------------
 
   5 of the 32 functions Qt declares: 2 not a gap; 2 forbidden; 1 the class is
-  abstract, so C++ cannot make one, and the C++ class of ours does not fill
-  in every function it leaves open.
+  abstract, so C++ cannot make one, and the Cute++ class does not fill in
+  every function it leaves open.
 
   What to expect
   --------------
@@ -193,17 +193,6 @@ class QQmlInstanceModel(QObject):
   )
 
   #  The functions Qt calls itself that QQmlInstanceModel is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'setWatchedRoles': (
-          'void QQmlInstanceModel::setWatchedRoles(const QList<QByteArray> '
-          '&)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QQmlInstanceModel is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -248,6 +237,13 @@ class QQmlInstanceModel(QObject):
            (
                ('int', 'number', ''),
                ('address', 'text', ''),
+           )),
+      ),
+      'setWatchedRoles': (
+          ('_ZN17QQmlInstanceModel15setWatchedRolesERK5QListI10QByteArrayE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtCore:QByteArray'),
            )),
       ),
       'incubationStatus': (
@@ -406,10 +402,13 @@ class QQmlInstanceModel(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QList[QByteArray])
+  @abstract
   def setWatchedRoles(self, roles: QList[QByteArray]) -> None:
     """
-    Calls Qt's 'void QQmlInstanceModel::setWatchedRoles(const
-    QList<QByteArray> &roles)'.
+    Qt's 'void QQmlInstanceModel::setWatchedRoles(const QList<QByteArray>
+    &roles)', an abstract method: a class built on QQmlInstanceModel writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlinstancemodel.html#setWatchedRoles
@@ -422,13 +421,6 @@ class QQmlInstanceModel(QObject):
       own. A list or tuple of Python is made into one first, and refused when
       an element does not fit.
     """
-    #  void QQmlInstanceModel::setWatchedRoles(const QList<QByteArray>
-    #      &roles)
-    self.uglySide.call(
-        'ritual_ZN17QQmlInstanceModel15setWatchedRolesERK5QListI10QByteArra'
-        'yE',
-        self._valueOf(roles),
-    )
 
   @overload(int, str, QVariant)
   def setRequiredProperty(
@@ -484,14 +476,14 @@ class QQmlInstanceModel(QObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QQmlInstanceModel::QQmlInstanceModel(QObjectPrivate &dd, QObject
-    *parent)': the class is abstract, so C++ cannot make one, and the C++
-    class of ours does not fill in every function it leaves open.
+    *parent)': the class is abstract, so C++ cannot make one, and the Cute++
+    class does not fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'QQmlInstanceModel.__init__' has no cute function yet. Qt's "
         "'QQmlInstanceModel::QQmlInstanceModel(QObjectPrivate &dd, QObject "
         "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "C++ class of ours does not fill in every function it leaves open.")
+        "Cute++ class does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

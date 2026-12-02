@@ -55,6 +55,7 @@
     "ritual_take_QQuickTurbulenceAffector": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickTurbulenceAffector": ["address"],
     "ritual_own_ZN24QQuickTurbulenceAffector12affectSystemEd": [
       "nothing", "address", "double"
     ],

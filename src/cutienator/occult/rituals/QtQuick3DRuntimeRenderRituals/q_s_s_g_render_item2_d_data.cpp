@@ -89,6 +89,72 @@ inline void QSSGRenderItem2DData::releaseAll()
     modelViewProjections.clear();
     m_version = 0;
 }
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgrenderdata.cpp, line 706, as _ZN20QSSGRenderItem2DData16updateItem2DDataER12QSSGDataViewIP16QSSGRenderItem2DEP12QSSGRendererRK15QVarLengthArrayI20QSSGRenderCameraDataLx2EE
+inline void QSSGRenderItem2DData::updateItem2DData(QSSGItem2DsView &items, QSSGRenderer *renderer, const QSSGRenderCameraDataList &renderCameraData)
+{
+    const auto itemCount = size_t(items.size());
+
+    if (itemCount == 0)
+        return;
+
+    const bool versionChanged = m_version != m_gnd->version();
+    if (versionChanged)
+        m_version = m_gnd->version();
+
+    const QMatrix4x4 defaultModelViewProjection;
+
+    const auto &rhiCtx = renderer->contextInterface()->rhiContext();
+
+    // Resize to GND storage size so import-scene shared nodes use their stable GND indices.
+    modelViewProjections.resize(m_gnd->storageSize(), { defaultModelViewProjection, defaultModelViewProjection });
+
+    const auto &clipSpaceCorrMatrix = rhiCtx->rhi()->clipSpaceCorrMatrix();
+
+    // - MVPs (indexed by GND node index)
+    const auto doMVPs = [&]() {
+        for (const QSSGRenderItem2D *item : std::as_const(items)) {
+            int mvpCount = 0;
+            const QMatrix4x4 &globalTransform = m_gnd->globalTransforms[item->h.index()];
+            auto &mvps = modelViewProjections[item->h.index()];
+            for (const QSSGRenderCameraData &cameraData : renderCameraData) {
+                const QMatrix4x4 &mvp = cameraData.viewProjection * globalTransform;
+                mvps[mvpCount++] = clipSpaceCorrMatrix * mvp * flipMatrix;
+            }
+        }
+    };
+
+    doMVPs();
+
+    // Check that we have a renderer and that it hasn't changed (would indicate a context change)
+    // and we need to update all the data.
+    QSGRenderContext *sgRc = QSSGRendererPrivate::getSgRenderContext(*renderer);
+    const bool contextChanged = (item2DRenderContext && item2DRenderContext != sgRc);
+    item2DRenderContext = sgRc;
+
+    for (const QSSGRenderItem2D *theItem2D : std::as_const(items)) {
+        auto item2DRenderer = getItem2DRenderer(*theItem2D);
+        if (contextChanged) {
+            delete item2DRenderer;
+            // NOTE: Should already be "cleared" as the QObject is deleted
+            // but we do it here for clarity.
+            item2DRenderer.clear();
+        }
+
+        if (!item2DRenderer) {
+            item2DRenderer = sgRc->createRenderer(QSGRendererInterface::RenderMode3D);
+            QObject::connect(item2DRenderer, SIGNAL(sceneGraphChanged()), theItem2D->m_frontEndObject, SLOT(update()));
+        }
+
+        if (item2DRenderer->rootNode() != theItem2D->m_rootNode) {
+            item2DRenderer->setRootNode(theItem2D->m_rootNode);
+            theItem2D->m_rootNode->markDirty(QSGNode::DirtyForceUpdate); // Force matrix, clip and opacity update.
+            item2DRenderer->nodeChanged(theItem2D->m_rootNode, QSGNode::DirtyForceUpdate); // Force render list update.
+        }
+
+        item2DRenderers[theItem2D] = item2DRenderer;
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  QSSGRenderItem2DData::QSSGRenderItem2DData(const

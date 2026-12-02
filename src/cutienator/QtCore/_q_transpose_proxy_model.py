@@ -141,8 +141,8 @@ class QTransposeProxyModel(QAbstractProxyModel):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QTransposeProxyModel'
 
-  #  A C++ QTransposeProxyModel Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QTransposeProxyModel Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTransposeProxyModel'
 
@@ -332,10 +332,11 @@ class QTransposeProxyModel(QAbstractProxyModel):
     """
     #  QMap<int, QVariant> QTransposeProxyModel::itemData(const QModelIndex
     #      &index) const
-    address = self.uglySide.call(
-        'ritual_ZNK20QTransposeProxyModel8itemDataERK11QModelIndex',
-        self._valueOf(index),
-    )
+    ritual = 'ritual_ZNK20QTransposeProxyModel8itemDataERK11QModelIndex'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK20QTransposeProxyModel8itemDataERK11QModelIndex')
+    address = self.uglySide.call(ritual, self._valueOf(index))
     from . import QVariant
     return QMap[int, QVariant]._cuteOwning(address)
 
@@ -589,10 +590,15 @@ class QTransposeProxyModel(QAbstractProxyModel):
     """
     #  bool QTransposeProxyModel::setItemData(const QModelIndex &index, const
     #      QMap<int, QVariant> &roles)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN20QTransposeProxyModel11setItemDataERK11QModelIndexRK4QMa'
-        'pIi8QVariantE',
-        self._valueOf(index), self._valueOf(roles),
+        'pIi8QVariantE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QTransposeProxyModel11setItemDataERK11QModelIndex'
+          'RK4QMapIi8QVariantE')
+    return self.uglySide.call(
+        ritual, self._valueOf(index), self._valueOf(roles),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

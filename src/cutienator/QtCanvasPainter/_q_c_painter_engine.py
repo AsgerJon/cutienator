@@ -23,7 +23,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QCanvasPainter
+from . import QCCommand, QCanvasPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -62,7 +62,7 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCPainterEngine that has a ritual and that Python
-  can call so far, 79 names in all: 'setCustomMatrix', 'endPaint', 'save',
+  can call so far, 80 names in all: 'setCustomMatrix', 'endPaint', 'save',
   'restore', 'setStrokeColor', 'setStrokePaint', 'setFillColor',
   'setFillPaint', 'setLineWidth', 'setLineCap', 'setLineJoin',
   'setGlobalAlpha', 'setGlobalBrightness', 'setGlobalContrast',
@@ -76,22 +76,20 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
   'setTextAntialias', 'setTextAlignment', 'setTextBaseline',
   'setTextDirection', 'textBoundingBox', 'resetDebugCounters',
   'debugCounters', 'setAntialias', 'setMiterLimit', 'cleanup',
-  'releaseUnusedResources', 'setDevicePixelRatio', 'appendCommands',
-  'appendCommandsData', 'handleSetPathWinding', 'handleClosePath',
-  'handleMoveTo', 'handleAddPoint', 'tesselateBezier', 'enforceWinding',
-  'calculateJoins', 'addBevelJoin', 'addRoundJoin', 'addButtCapStart',
-  'addRoundCapStart', 'addButtCapEnd', 'addRoundCapEnd', 'addVert',
-  'ensureVertices', 'effectiveTextAlign', 'getFillPaint', 'getStrokePaint',
-  'updateStateFontVars'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QCPainterEngine that Python can read
-  are attributes, 3 in all: 'ctx', 'state', 'm_renderer'; see the section
-  'NAMESPACE'.
+  'releaseUnusedResources', 'setDevicePixelRatio', 'appendCommand',
+  'appendCommands', 'appendCommandsData', 'handleSetPathWinding',
+  'handleClosePath', 'handleMoveTo', 'handleAddPoint', 'tesselateBezier',
+  'enforceWinding', 'calculateJoins', 'addBevelJoin', 'addRoundJoin',
+  'addButtCapStart', 'addRoundCapStart', 'addButtCapEnd', 'addRoundCapEnd',
+  'addVert', 'ensureVertices', 'effectiveTextAlign', 'getFillPaint',
+  'getStrokePaint', 'updateStateFontVars'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QCPainterEngine that Python
+  can read are attributes, 3 in all: 'ctx', 'state', 'm_renderer'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QCPainterEngine::appendCommand(QCCommand command)': names the
-    enum 'QCCommand', whose class cannot be named here.
   - Qt's 'QCPainterEngine::~QCPainterEngine()': the destructor: Python
     removes its C++ QCPainterEngine by it, and has no other use for it.
 
@@ -116,13 +114,13 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
   - A function giving a QCPainterEngine back gives a copy the ritual made for
     Python, in a new cute QCPainterEngine.
   - Each name of Qt's QCPainterEngine that has no cute function yet,
-    'appendCommand', 'appendPainterPath', 'beginPaint', 'commandsToPaths',
-    'createImage', 'deleteImage', 'drawImageId', 'drawImageIdAt',
-    'expandFill', 'expandStroke', 'fill', 'fillCachedPathUpdateRequired',
-    'fillForClear', 'fillPlainRect', 'fillShapedText', 'fillText',
-    'initialize', 'preparePainterPath', 'removePathGroup',
-    'renderFilledText', 'reset', 'resetClipRect', 'setAntialiasingEnabled',
-    'setClipRect', 'setHighQualityStrokingEnabled', 'setStencilClip',
+    'appendPainterPath', 'beginPaint', 'commandsToPaths', 'createImage',
+    'deleteImage', 'drawImageId', 'drawImageIdAt', 'expandFill',
+    'expandStroke', 'fill', 'fillCachedPathUpdateRequired', 'fillForClear',
+    'fillPlainRect', 'fillShapedText', 'fillText', 'initialize',
+    'preparePainterPath', 'removePathGroup', 'renderFilledText', 'reset',
+    'resetClipRect', 'setAntialiasingEnabled', 'setClipRect',
+    'setHighQualityStrokingEnabled', 'setStencilClip',
     'setWindingEnforceEnabled', 'stroke', 'strokeCachedPathUpdateRequired',
     'syncDebugCounters', holds a function that raises 'NotImplementedError',
     and its docstring says why.
@@ -1691,6 +1689,25 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QCPainterEngine22releaseUnusedResourcesEv',
     )
 
+  @overload(QCCommand)
+  def appendCommand(self, command: QCCommand) -> None:
+    """
+    Calls Qt's 'void QCPainterEngine::appendCommand(QCCommand command)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcpainterengine.html#appendCommand
+
+    Parameters
+    ----------
+
+    command : QCCommand
+      Passed on as its number.
+    """
+    #  void QCPainterEngine::appendCommand(QCCommand command)
+    self.uglySide.call(
+        'ritual_ZN15QCPainterEngine13appendCommandE9QCCommand',
+        command.value,
+    )
+
   @overload(int, int)
   @overload(NoneType, int)
   def appendCommands(self, commands: Optional[int], cCount: int) -> None:
@@ -2385,17 +2402,6 @@ class QCPainterEngine(CuteMixin, metaclass=MetaCute):
     """
     #  void QCPainterEngine::updateStateFontVars()
     self.uglySide.call('ritual_ZN15QCPainterEngine19updateStateFontVarsEv')
-
-  @staticmethod
-  def appendCommand(*__, **_) -> Never:
-    """
-    Qt's 'void QCPainterEngine::appendCommand(QCCommand command)': names the
-    enum 'QCCommand', whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QCPainterEngine.appendCommand' has no cute function yet. Qt's "
-        "'void QCPainterEngine::appendCommand(QCCommand command)': names "
-        "the enum 'QCCommand', whose class cannot be named here.")
 
   @staticmethod
   def appendPainterPath(*__, **_) -> Never:

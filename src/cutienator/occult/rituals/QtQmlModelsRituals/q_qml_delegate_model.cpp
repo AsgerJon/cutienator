@@ -68,59 +68,64 @@ typedef const QVariant * (*CuteQQmlDelegateModelCall7)(const void *, int, const 
 #endif  // QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_delegate_model)
-typedef int (*CuteQQmlDelegateModelCall8)(const void *, int, int *);
+typedef void (*CuteQQmlDelegateModelCall8)(const void *, const QList<QByteArray> *, int *);
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_delegate_model)
-typedef void (*CuteQQmlDelegateModelCall9)(const void *, int, int *);
+typedef int (*CuteQQmlDelegateModelCall9)(const void *, int, int *);
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_delegate_model)
-typedef int (*CuteQQmlDelegateModelCall10)(const void *, int *);
+typedef void (*CuteQQmlDelegateModelCall10)(const void *, int, int *);
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_delegate_model)
-typedef int (*CuteQQmlDelegateModelCall11)(const void *, QObject *, QObject *, int *);
+typedef int (*CuteQQmlDelegateModelCall11)(const void *, int *);
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_delegate_model)
-typedef void * (*CuteQQmlDelegateModelCall12)(const void *, int *);
+typedef int (*CuteQQmlDelegateModelCall12)(const void *, QObject *, QObject *, int *);
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_object_model)
+#if QT_CONFIG(qml_object_model)
+#if QT_CONFIG(qml_delegate_model)
+typedef void * (*CuteQQmlDelegateModelCall13)(const void *, int *);
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_object_model)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(qml_delegate_model)
-typedef bool (*CuteQQmlDelegateModelCall13)(const void *, QEvent *, int *);
+typedef bool (*CuteQQmlDelegateModelCall14)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(qml_object_model)
-typedef bool (*CuteQQmlDelegateModelCall14)(const void *, int, const QString *, const QVariant *, int *);
+typedef bool (*CuteQQmlDelegateModelCall15)(const void *, int, const QString *, const QVariant *, int *);
 #endif  // QT_CONFIG(qml_object_model)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQmlDelegateModelCall15)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQQmlDelegateModelCall16)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlDelegateModelCall16)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQQmlDelegateModelCall17)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlDelegateModelCall17)(const void *, QChildEvent *, int *);
+typedef void (*CuteQQmlDelegateModelCall18)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlDelegateModelCall18)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlDelegateModelCall19)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQmlDelegateModelCall19)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQmlDelegateModelCall20)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQmlDelegateModelCall21)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQQmlDelegateModel : public QQmlDelegateModel {
 public:
   using QQmlDelegateModel::QQmlDelegateModel;
-  void *taken[21] = {};
+  void *taken[22] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(qml_delegate_model)
@@ -185,7 +190,7 @@ public:
 #endif  // QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_delegate_model)
-    if (!std::strcmp(key, "_ZN17QQmlInstanceModel16incubationStatusEi")) {
+    if (!std::strcmp(key, "_ZN17QQmlInstanceModel15setWatchedRolesERK5QListI10QByteArrayE")) {
       taken[8] = call;
       return true;
     }
@@ -193,7 +198,7 @@ public:
 #endif  // QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_delegate_model)
-    if (!std::strcmp(key, "_ZN17QQmlInstanceModel22drainReusableItemsPoolEi")) {
+    if (!std::strcmp(key, "_ZN17QQmlInstanceModel16incubationStatusEi")) {
       taken[9] = call;
       return true;
     }
@@ -201,7 +206,7 @@ public:
 #endif  // QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_delegate_model)
-    if (!std::strcmp(key, "_ZN17QQmlInstanceModel8poolSizeEv")) {
+    if (!std::strcmp(key, "_ZN17QQmlInstanceModel22drainReusableItemsPoolEi")) {
       taken[10] = call;
       return true;
     }
@@ -209,7 +214,7 @@ public:
 #endif  // QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_delegate_model)
-    if (!std::strcmp(key, "_ZNK17QQmlInstanceModel7indexOfEP7QObjectS1_")) {
+    if (!std::strcmp(key, "_ZN17QQmlInstanceModel8poolSizeEv")) {
       taken[11] = call;
       return true;
     }
@@ -217,8 +222,16 @@ public:
 #endif  // QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_delegate_model)
-    if (!std::strcmp(key, "_ZNK17QQmlInstanceModel17abstractItemModelEv")) {
+    if (!std::strcmp(key, "_ZNK17QQmlInstanceModel7indexOfEP7QObjectS1_")) {
       taken[12] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_object_model)
+#if QT_CONFIG(qml_object_model)
+#if QT_CONFIG(qml_delegate_model)
+    if (!std::strcmp(key, "_ZNK17QQmlInstanceModel17abstractItemModelEv")) {
+      taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(qml_delegate_model)
@@ -226,50 +239,50 @@ public:
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(qml_delegate_model)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[13] = call;
+      taken[14] = call;
       return true;
     }
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(qml_object_model)
     if (!std::strcmp(key, "_ZN17QQmlInstanceModel19setRequiredPropertyEiRK7QStringRK8QVariant")) {
-      taken[14] = call;
+      taken[15] = call;
       return true;
     }
 #endif  // QT_CONFIG(qml_object_model)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[15] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[20] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[21] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -280,10 +293,10 @@ public:
   //  void QQmlDelegateModel::classBegin()
   void classBegin() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall0 call = reinterpret_cast<CuteQQmlDelegateModelCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall0 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlDelegateModel::classBegin();
   }
@@ -293,10 +306,10 @@ public:
   //  void QQmlDelegateModel::componentComplete()
   void componentComplete() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall1 call = reinterpret_cast<CuteQQmlDelegateModelCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall1 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlDelegateModel::componentComplete();
   }
@@ -307,10 +320,10 @@ public:
   //  int QQmlDelegateModel::count() const
   int count() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall2 call = reinterpret_cast<CuteQQmlDelegateModelCall2>(taken[2]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall2 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQmlDelegateModel::count();
   }
@@ -322,10 +335,10 @@ public:
   //  bool QQmlDelegateModel::isValid() const
   bool isValid() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall3 call = reinterpret_cast<CuteQQmlDelegateModelCall3>(taken[3]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall3 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQmlDelegateModel::isValid();
   }
@@ -340,10 +353,10 @@ public:
       int index,
       QQmlIncubator::IncubationMode incubationMode) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall4 call = reinterpret_cast<CuteQQmlDelegateModelCall4>(taken[4]);
-      void * given = call(this, index, static_cast<int>(incubationMode), &handled);
-      if (handled) return static_cast<QObject *>(given);
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall4 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, index, static_cast<int>(incubationMode), &cuteHandled);
+      if (cuteHandled) return static_cast<QObject *>(cuteGiven);
     }
     return QQmlDelegateModel::object(index, incubationMode);
   }
@@ -358,10 +371,10 @@ public:
       QObject *object,
       QQmlInstanceModel::ReusableFlag reusableFlag) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall5 call = reinterpret_cast<CuteQQmlDelegateModelCall5>(taken[5]);
-      int given = call(this, object, static_cast<int>(reusableFlag), &handled);
-      if (handled) return QFlags<QQmlInstanceModel::ReleaseFlag>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall5 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall5>(taken[5]);
+      int cuteGiven = cuteCall(this, object, static_cast<int>(reusableFlag), &cuteHandled);
+      if (cuteHandled) return QFlags<QQmlInstanceModel::ReleaseFlag>::fromInt(cuteGiven);
     }
     return QQmlDelegateModel::release(object, reusableFlag);
   }
@@ -373,10 +386,10 @@ public:
   //  void QQmlDelegateModel::cancel(int index)
   void cancel(int index) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall6 call = reinterpret_cast<CuteQQmlDelegateModelCall6>(taken[6]);
-      call(this, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall6 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall6>(taken[6]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlDelegateModel::cancel(index);
   }
@@ -389,10 +402,10 @@ public:
   //      &role)
   QVariant variantValue(int index, const QString &role) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall7 call = reinterpret_cast<CuteQQmlDelegateModelCall7>(taken[7]);
-      const QVariant * given = call(this, index, &role, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall7 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall7>(taken[7]);
+      const QVariant * cuteGiven = cuteCall(this, index, &role, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQmlDelegateModel::variantValue(index, role);
   }
@@ -401,13 +414,29 @@ public:
 
 #if QT_CONFIG(qml_object_model)
 #if QT_CONFIG(qml_delegate_model)
+  //  void QQmlDelegateModel::setWatchedRoles(const QList<QByteArray>
+  //      &roles)
+  void setWatchedRoles(const QList<QByteArray> &roles) override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall8 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall8>(taken[8]);
+      cuteCall(this, &roles, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QQmlDelegateModel::setWatchedRoles(roles);
+  }
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_object_model)
+
+#if QT_CONFIG(qml_object_model)
+#if QT_CONFIG(qml_delegate_model)
   //  QQmlIncubator::Status QQmlDelegateModel::incubationStatus(int index)
   QQmlIncubator::Status incubationStatus(int index) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall8 call = reinterpret_cast<CuteQQmlDelegateModelCall8>(taken[8]);
-      int given = call(this, index, &handled);
-      if (handled) return static_cast<QQmlIncubator::Status>(given);
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall9 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall9>(taken[9]);
+      int cuteGiven = cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return static_cast<QQmlIncubator::Status>(cuteGiven);
     }
     return QQmlDelegateModel::incubationStatus(index);
   }
@@ -418,11 +447,11 @@ public:
 #if QT_CONFIG(qml_delegate_model)
   //  void QQmlDelegateModel::drainReusableItemsPool(int maxPoolTime)
   void drainReusableItemsPool(int maxPoolTime) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall9 call = reinterpret_cast<CuteQQmlDelegateModelCall9>(taken[9]);
-      call(this, maxPoolTime, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall10 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall10>(taken[10]);
+      cuteCall(this, maxPoolTime, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlDelegateModel::drainReusableItemsPool(maxPoolTime);
   }
@@ -433,11 +462,11 @@ public:
 #if QT_CONFIG(qml_delegate_model)
   //  int QQmlDelegateModel::poolSize()
   int poolSize() override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall10 call = reinterpret_cast<CuteQQmlDelegateModelCall10>(taken[10]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall11 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall11>(taken[11]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQmlDelegateModel::poolSize();
   }
@@ -449,11 +478,11 @@ public:
   //  int QQmlDelegateModel::indexOf(QObject *object, QObject
   //      *objectContext) const
   int indexOf(QObject *object, QObject *objectContext) const override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall11 call = reinterpret_cast<CuteQQmlDelegateModelCall11>(taken[11]);
-      int given = call(this, object, objectContext, &handled);
-      if (handled) return given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall12 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall12>(taken[12]);
+      int cuteGiven = cuteCall(this, object, objectContext, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQmlDelegateModel::indexOf(object, objectContext);
   }
@@ -465,11 +494,11 @@ public:
   //  const QAbstractItemModel *QQmlDelegateModel::abstractItemModel()
   //      const
   const QAbstractItemModel *abstractItemModel() const override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall12 call = reinterpret_cast<CuteQQmlDelegateModelCall12>(taken[12]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<const QAbstractItemModel *>(given);
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall13 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall13>(taken[13]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<const QAbstractItemModel *>(cuteGiven);
     }
     return QQmlDelegateModel::abstractItemModel();
   }
@@ -480,11 +509,11 @@ public:
 #if QT_CONFIG(qml_delegate_model)
   //  bool QQmlDelegateModel::event(QEvent *a0)
   bool event(QEvent *a0) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall13 call = reinterpret_cast<CuteQQmlDelegateModelCall13>(taken[13]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall14 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQmlDelegateModel::event(a0);
   }
@@ -498,11 +527,11 @@ public:
       int index,
       const QString &name,
       const QVariant &value) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall14 call = reinterpret_cast<CuteQQmlDelegateModelCall14>(taken[14]);
-      bool given = call(this, index, &name, &value, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall15 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, index, &name, &value, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQmlInstanceModel::setRequiredProperty(index, name, value);
   }
@@ -511,11 +540,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall15 call = reinterpret_cast<CuteQQmlDelegateModelCall15>(taken[15]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall16 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall16>(taken[16]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -524,11 +553,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall16 call = reinterpret_cast<CuteQQmlDelegateModelCall16>(taken[16]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall17 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall17>(taken[17]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -537,11 +566,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall17 call = reinterpret_cast<CuteQQmlDelegateModelCall17>(taken[17]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall18 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall18>(taken[18]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -550,11 +579,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall18 call = reinterpret_cast<CuteQQmlDelegateModelCall18>(taken[18]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall19 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall19>(taken[19]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -563,11 +592,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall19 call = reinterpret_cast<CuteQQmlDelegateModelCall19>(taken[19]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall20 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall20>(taken[20]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -576,15 +605,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQQmlDelegateModelCall20 call = reinterpret_cast<CuteQQmlDelegateModelCall20>(taken[20]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQQmlDelegateModelCall21 cuteCall = reinterpret_cast<CuteQQmlDelegateModelCall21>(taken[21]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : QQmlDelegateModel::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return QQmlDelegateModel::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *QQmlDelegateModel::metaObject() const
@@ -1137,6 +1209,13 @@ bool ritual_take_QQmlDelegateModel(
   return static_cast<CuteQQmlDelegateModel *>(self)->take(key, call);
 }
 
+//  the method list moc wrote for QQmlDelegateModel, for the extra method
+//      lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQmlDelegateModel() {
+  return &QQmlDelegateModel::staticMetaObject;
+}
+
 //  void QQmlDelegateModel::classBegin()
 extern "C" Q_DECL_EXPORT
 void ritual_own_ZN17QQmlDelegateModel10classBeginEv(
@@ -1327,6 +1406,24 @@ void ritual_ZN17QQmlDelegateModel36applyDelegateModelAccessChangeOnViewI14QQuick
     QQuickItemView *q,
     QQuickItemViewPrivate *d) {
   QQmlDelegateModel::applyDelegateModelAccessChangeOnView<QQuickItemView, QQuickItemViewPrivate>(q, d);
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  void QQmlDelegateModel::setWatchedRoles(const QList<QByteArray> &roles)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN17QQmlDelegateModel15setWatchedRolesERK5QListI10QByteArrayE(
+    QQmlDelegateModel *self,
+    const QList<QByteArray> *roles) {
+  self->QQmlDelegateModel::setWatchedRoles(*roles);
 }
 
 #endif  // QT_CONFIG(qml_delegate_model)

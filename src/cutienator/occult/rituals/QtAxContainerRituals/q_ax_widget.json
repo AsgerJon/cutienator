@@ -53,6 +53,7 @@
     "ritual_ZNK9QAxWidget6d_funcEv": ["address", "address"],
     "ritual_cast_QAxWidget_QAxBase": ["address", "address"],
     "ritual_take_QAxWidget": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QAxWidget": ["address"],
     "ritual_own_ZNK9QAxWidget12classContextEv": ["unsigned long", "address"],
     "ritual_own_ZN9QAxWidget15setClassContextEm": [
       "nothing", "address", "unsigned long"

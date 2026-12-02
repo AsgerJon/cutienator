@@ -22,16 +22,18 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QSSGMesh, QSSGMeshBVHNode
+from . import QSSGRenderComponentType, QSSGMesh, QSSGMeshBVHNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
+  from ..QtCore import QByteArray
   from . import QSSGBounds3, QSSGMeshBVH
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QSSGBounds3 = WAIT['QSSGBounds3']
   QSSGMeshBVH = WAIT['QSSGMeshBVH']
 
@@ -51,20 +53,16 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSSGMeshBVHBuilder that has a ritual and that Python
   can call so far, 6 names in all: 'splitNode', 'getBounds',
   'getOptimalSplit', 'getLongestDimension', 'getAverageValue', 'partition'.
-  It can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QSSGMeshBVHBuilder that Python can read are attributes, 9 in all:
-  'm_mesh', 'm_indexBufferData', 'm_vertexBufferData', 'm_vertexStride',
-  'm_hasPositionData', 'm_vertexPosOffset', 'm_hasUVData',
-  'm_vertexUVOffset', 'm_hasIndexBuffer'; see the section 'NAMESPACE'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QSSGMeshBVHBuilder that Python can read are attributes, 10 in all:
+  'm_mesh', 'm_indexBufferComponentType', 'm_indexBufferData',
+  'm_vertexBufferData', 'm_vertexStride', 'm_hasPositionData',
+  'm_vertexPosOffset', 'm_hasUVData', 'm_vertexUVOffset', 'm_hasIndexBuffer';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QSSGMeshBVHBuilder::QSSGMeshBVHBuilder(const QByteArray
-    &vertexBuffer, int stride, int posOffset, bool hasUV, int uvOffset, bool
-    hasIndexBuffer, const QByteArray &indexBuffer, QSSGRenderComponentType
-    indexBufferType)': names the enum 'QSSGRenderComponentType', whose class
-    cannot be named here.
   - Qt's 'std::unique_ptr<QSSGMeshBVH> QSSGMeshBVHBuilder::buildTree()':
     gives a type Python has no way to take yet.
   - Qt's 'QSSGMeshBVHTriangles
@@ -72,9 +70,6 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
     indexCount) const': gives a type Python has no way to take yet.
   - Qt's 'QSSGMeshBVHBuilder::~QSSGMeshBVHBuilder()': the destructor: Python
     removes its C++ QSSGMeshBVHBuilder by it, and has no other use for it.
-  - Qt's 'reads the data member QSSGRenderComponentType
-    QSSGMeshBVHBuilder::m_indexBufferComponentType': gives the enum
-    'QSSGRenderComponentType', whose class cannot be named here.
 
   What to expect
   --------------
@@ -577,6 +572,7 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
   m_mesh = Field()
+  m_indexBufferComponentType = Field()
   m_indexBufferData = Field()
   m_vertexBufferData = Field()
   m_vertexStride = Field()
@@ -603,6 +599,18 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
     #  reads the data member QSSGMesh::Mesh QSSGMeshBVHBuilder::m_mesh
     address = self.uglySide.call('ritual_get_18QSSGMeshBVHBuilder6m_mesh')
     return QSSGMesh.Mesh._cuteInside(address, self)
+
+  @m_indexBufferComponentType.GET
+  def _getM_indexBufferComponentType(self) -> QSSGRenderComponentType:
+    """
+    Reads Qt's data member 'QSSGRenderComponentType
+    QSSGMeshBVHBuilder::m_indexBufferComponentType'.
+    """
+    #  reads the data member QSSGRenderComponentType
+    #      QSSGMeshBVHBuilder::m_indexBufferComponentType
+    return QSSGRenderComponentType(self.uglySide.call(
+        'ritual_get_18QSSGMeshBVHBuilder26m_indexBufferComponentType',
+    ))
 
   @m_indexBufferData.GET
   def _getM_indexBufferData(self) -> QByteArray:
@@ -708,6 +716,26 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
     #  writes the data member QSSGMesh::Mesh QSSGMeshBVHBuilder::m_mesh
     self.uglySide.call(
         'ritual_set_18QSSGMeshBVHBuilder6m_mesh', self._valueOf(value),
+    )
+
+  @m_indexBufferComponentType.SET
+  def _setM_indexBufferComponentType(
+      self,
+      value: QSSGRenderComponentType,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderComponentType
+    QSSGMeshBVHBuilder::m_indexBufferComponentType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderComponentType):
+      raise TypeException(
+          'm_indexBufferComponentType', value, QSSGRenderComponentType)
+    #  writes the data member QSSGRenderComponentType
+    #      QSSGMeshBVHBuilder::m_indexBufferComponentType
+    self.uglySide.call(
+        'ritual_set_18QSSGMeshBVHBuilder26m_indexBufferComponentType',
+        value.value,
     )
 
   @m_indexBufferData.SET
@@ -865,6 +893,81 @@ class QSSGMeshBVHBuilder(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGMeshBVHBuilder, lambda: Rituals.call(
         'ritual_ZN18QSSGMeshBVHBuilderC1ERKN8QSSGMesh4MeshE',
         self._valueOf(mesh),
+    ))
+
+  @overload(QByteArray, int, int)
+  @overload(QByteArray, int, int, bool)
+  @overload(QByteArray, int, int, bool, int)
+  @overload(QByteArray, int, int, bool, int, bool)
+  @overload(QByteArray, int, int, bool, int, bool, QByteArray)
+  @overload(
+      QByteArray, int, int, bool, int, bool, QByteArray,
+      QSSGRenderComponentType,
+  )
+  def __init__(
+      self,
+      vertexBuffer: QByteArray,
+      stride: int,
+      posOffset: int,
+      hasUV: bool = False,
+      uvOffset: int = -1,
+      hasIndexBuffer: bool = False,
+      indexBuffer: Optional[QByteArray] = None,
+      indexBufferType: QSSGRenderComponentType = (
+          QSSGRenderComponentType.Int32),
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGMeshBVHBuilder::QSSGMeshBVHBuilder(const QByteArray &vertexBuffer,
+    int stride, int posOffset, bool hasUV, int uvOffset, bool hasIndexBuffer,
+    const QByteArray &indexBuffer, QSSGRenderComponentType indexBufferType)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgmeshbvhbuilder.html#QSSGMeshBVHBuilder
+
+    Parameters
+    ----------
+
+    vertexBuffer : QByteArray
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own.
+
+    stride : int
+      Passed on as it is.
+
+    posOffset : int
+      Passed on as it is.
+
+    hasUV : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    uvOffset : int
+      Passed on as it is. May be left out, as in Qt: it is then -1.
+
+    hasIndexBuffer : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+
+    indexBuffer : Optional[QByteArray]
+      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
+      own. May be left out, as in Qt: a new 'QByteArray()' is then passed on.
+
+    indexBufferType : QSSGRenderComponentType
+      Passed on as its number. May be left out, as in Qt: it is then
+      QSSGRenderComponentType.Int32.
+    """
+    #  QSSGMeshBVHBuilder::QSSGMeshBVHBuilder(const QByteArray &vertexBuffer,
+    #      int stride, int posOffset, bool hasUV, int uvOffset, bool
+    #      hasIndexBuffer, const QByteArray &indexBuffer,
+    #      QSSGRenderComponentType indexBufferType)
+    if indexBuffer is None:
+      from ..QtCore import QByteArray
+      indexBuffer = QByteArray()
+    self._noteCreation(QSSGMeshBVHBuilder, lambda: Rituals.call(
+        'ritual_ZN18QSSGMeshBVHBuilderC1ERK10QByteArrayiibibS2_23QSSGRender'
+        'ComponentType',
+        self._valueOf(vertexBuffer), stride, posOffset, hasUV, uvOffset,
+        hasIndexBuffer, self._valueOf(indexBuffer), indexBufferType.value,
     ))
 
   @overload(THIS)

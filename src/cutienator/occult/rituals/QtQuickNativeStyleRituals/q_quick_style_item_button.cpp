@@ -141,6 +141,89 @@ inline void QQuickStyleItem::connectToControl() const
 }
 #endif  // !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 174, as local:qquickstyleitem.cpp:effectiveWindow
+static QWindow *effectiveWindow(QQuickWindow *window)
+{
+    QWindow *renderWindow = QQuickRenderControl::renderWindowFor(window);
+    return renderWindow ? renderWindow : window;
+}
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitembutton.cpp, line 46, as _ZNK21QQuickStyleItemButton15initStyleOptionERN4QQC218QStyleOptionButtonE
+inline void QQuickStyleItemButton::initStyleOption(QStyleOptionButton &styleOption) const
+{
+    initStyleOptionBase(styleOption);
+    auto button = control<QQuickButton>();
+
+    if (button->isDown())
+        styleOption.state |= QStyle::State_Sunken;
+    if (!button->isFlat() && !button->isDown())
+        styleOption.state |= QStyle::State_Raised;
+    if (button->isHighlighted() || button->isChecked())
+        styleOption.state |= QStyle::State_On;
+    if (button->isFlat())
+        styleOption.features |= QStyleOptionButton::Flat;
+}
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 164, as _ZN15QQuickStyleItem11controlSizeEP10QQuickItem
+inline QStyle::State QQuickStyleItem::controlSize(QQuickItem *item)
+{
+    // TODO: add proper API for small and mini
+    if (item->metaObject()->indexOfProperty("qqc2_style_small") != -1)
+        return QStyle::State_Small;
+    if (item->metaObject()->indexOfProperty("qqc2_style_mini") != -1)
+        return QStyle::State_Mini;
+    return QStyle::State_None;
+}
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 180, as _ZNK15QQuickStyleItem19initStyleOptionBaseERN4QQC212QStyleOptionE
+inline void QQuickStyleItem::initStyleOptionBase(QStyleOption &styleOption) const
+{
+    Q_ASSERT(m_control);
+
+    styleOption.control = const_cast<QQuickItem *>(control<QQuickItem>());
+    styleOption.window = effectiveWindow(window());
+    styleOption.palette = QQuickItemPrivate::get(m_control)->palette()->toQPalette();
+    styleOption.rect = QRect(QPoint(0, 0), imageSize());
+
+    styleOption.state = QStyle::State_None;
+    styleOption.state |= controlSize(styleOption.control);
+
+    // Note: not all controls inherit from QQuickControl (e.g QQuickTextField)
+    if (const auto quickControl = dynamic_cast<QQuickControl *>(m_control.data()))
+        styleOption.direction = quickControl->isMirrored() ? Qt::RightToLeft : Qt::LeftToRight;
+
+    if (styleOption.window) {
+        if (styleOption.window->isActive())
+            styleOption.state |= QStyle::State_Active;
+        if (m_control->isEnabled())
+            styleOption.state |= QStyle::State_Enabled;
+        if (m_control->hasActiveFocus())
+            styleOption.state |= QStyle::State_HasFocus;
+        if (m_control->isUnderMouse())
+            styleOption.state |= QStyle::State_MouseOver;
+        // Should this depend on the focusReason (e.g. only TabFocus) ?
+        styleOption.state |= QStyle::State_KeyboardFocusChange;
+    }
+
+    if (m_overrideState != None) {
+        // In Button.qml we fade between two versions of
+        // the handle, depending on if it's hovered or not
+        if (m_overrideState & AlwaysHovered)
+            styleOption.state |= QStyle::State_MouseOver;
+        else if (m_overrideState & NeverHovered)
+            styleOption.state &= ~QStyle::State_MouseOver;
+    }
+
+    qqc2Info() << styleOption;
+}
+
+//  from ../qtdeclarative/src/quickcontrols/quicknativestyle/items/qquickstyleitem.cpp, line 533, as _ZNK15QQuickStyleItem9imageSizeEv
+inline QSize QQuickStyleItem::imageSize() const
+{
+    // Returns the size of the QImage (unscaled) that
+    // is used to draw the control from QStyle.
+    return m_useNinePatchImage ? m_styleItemGeometry.minimumSize : size().toSize();
+}
 //  -----------------------------------------------------------------------
 
 //  Only a class built on QQuickStyleItemButton may call these functions of it.

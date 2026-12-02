@@ -15,24 +15,25 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QQmlProfilerDefinitions
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
-  from ..QtCore import QElapsedTimer, QMetaObject
+  from ..QtCore import QByteArray, QElapsedTimer, QMetaObject
   from . import QQmlProfilerService
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QByteArray = WAIT['QByteArray']
   QElapsedTimer = WAIT['QElapsedTimer']
   QQmlProfilerService = WAIT['QQmlProfilerService']
 
@@ -56,15 +57,15 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
   -----------
 
   Every function of Qt's QQmlAbstractProfilerAdapter that has a ritual and
-  that Python can call so far, 17 names in all: 'metaObject', 'tr',
-  'setService', 'startProfiling', 'stopProfiling', 'reportData',
-  'stopWaiting', 'startWaiting', 'isRunning', 'features', 'synchronize',
-  'profilingEnabled', 'profilingEnabledWhileWaiting', 'profilingDisabled',
-  'profilingDisabledWhileWaiting', 'dataRequested', 'referenceTimeKnown'. It
-  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QQmlAbstractProfilerAdapter that Python can read are attributes, 4 in all:
-  'service', 'featuresEnabled', 'waiting', 'running'; see the section
-  'NAMESPACE'.
+  that Python can call so far, 18 names in all: 'metaObject', 'tr',
+  'setService', 'sendMessages', 'startProfiling', 'stopProfiling',
+  'reportData', 'stopWaiting', 'startWaiting', 'isRunning', 'features',
+  'synchronize', 'profilingEnabled', 'profilingEnabledWhileWaiting',
+  'profilingDisabled', 'profilingDisabledWhileWaiting', 'dataRequested',
+  'referenceTimeKnown'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlAbstractProfilerAdapter that Python can read
+  are attributes, 4 in all: 'service', 'featuresEnabled', 'waiting',
+  'running'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,9 +76,6 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlAbstractProfilerAdapter::~QQmlAbstractProfilerAdapter()': the
     destructor: Python never removes a C++ QQmlAbstractProfilerAdapter.
-  - Qt's 'qint64 QQmlAbstractProfilerAdapter::sendMessages(qint64 until,
-    QList<QByteArray> &messages)': names 'QList<QByteArray>', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -98,9 +96,6 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
   - Qt tells when it has removed the C++ QQmlAbstractProfilerAdapter. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlAbstractProfilerAdapter that has no cute function
-    yet, 'sendMessages', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,9 +178,9 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
   #  'CuteSpace'.
   __implicit_from__ = ('QObject',)
 
-  #  A C++ QQmlAbstractProfilerAdapter Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QQmlAbstractProfilerAdapter Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQmlAbstractProfilerAdapter'
 
   #  The functions Qt calls itself that QQmlAbstractProfilerAdapter is the
@@ -459,6 +454,40 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(int, QList[QByteArray])
+  @abstract
+  def sendMessages(
+      self,
+      until: int,
+      messages: QList[QByteArray],
+  ) -> Tuple[int, QList[QByteArray]]:
+    """
+    Qt's 'qint64 QQmlAbstractProfilerAdapter::sendMessages(qint64 until,
+    QList<QByteArray> &messages)', an abstract method: a class built on
+    QQmlAbstractProfilerAdapter writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlabstractprofileradapter.html#sendMessages
+
+    Parameters
+    ----------
+
+    until : int
+      Passed on as it is.
+
+    messages : QList[QByteArray]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[int, QList[QByteArray]]
+      The result Qt takes, then what 'messages' are to hold.
+    """
+
   @overload(int)
   def startProfiling(self, features: int) -> None:
     """
@@ -656,16 +685,3 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
         'apsedTimer',
         self._valueOf(timer),
     )
-
-  @staticmethod
-  def sendMessages(*__, **_) -> Never:
-    """
-    Qt's 'qint64 QQmlAbstractProfilerAdapter::sendMessages(qint64 until,
-    QList<QByteArray> &messages)': names 'QList<QByteArray>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlAbstractProfilerAdapter.sendMessages' has no cute function "
-        "yet. Qt's 'qint64 QQmlAbstractProfilerAdapter::sendMessages(qint64 "
-        "until, QList<QByteArray> &messages)': names 'QList<QByteArray>', "
-        "which has no cute class yet.")

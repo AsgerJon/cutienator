@@ -26,6 +26,7 @@
     "ritual_ZN10QTcpSocket6d_funcEv": ["address", "address"],
     "ritual_ZNK10QTcpSocket6d_funcEv": ["address", "address"],
     "ritual_take_QTcpSocket": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTcpSocket": ["address"],
     "ritual_list_make_QTcpSocket_ptr": ["address"],
     "ritual_list_add_QTcpSocket_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QTcpSocket_ptr": ["long long", "address"],

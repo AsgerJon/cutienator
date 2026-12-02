@@ -24,6 +24,7 @@
     ],
     "ritual_ZN10QTapSensor6d_funcEv": ["address", "address"],
     "ritual_ZNK10QTapSensor6d_funcEv": ["address", "address"],
-    "ritual_take_QTapSensor": ["bool", "address", "chars", "address"]
+    "ritual_take_QTapSensor": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QTapSensor": ["address"]
   }
 }

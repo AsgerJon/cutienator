@@ -35,6 +35,7 @@
     ],
     "ritual_take_qdesigner_internal_LanguageResourceDialog": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_qdesigner_internal_LanguageResourceDialog": ["address"]
   }
 }

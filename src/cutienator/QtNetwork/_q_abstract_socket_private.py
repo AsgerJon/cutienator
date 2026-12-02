@@ -20,11 +20,11 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QIODevicePrivate, QList
+from ..QtCore import QtPrivate_6_12_0, QIODevicePrivate, QList
 from . import QAbstractSocket, QAbstractSocketEngineReceiver
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QAbstractSocketEngine, QAuthenticator, QHostAddress
   from . import QHostInfo, QNetworkInterface, QNetworkProxy
@@ -67,13 +67,12 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
   'initSocketLayer', 'configureCreatedSocket', 'startConnectingByName',
   'fetchConnectionParameters', 'readFromSocket', 'writeToSocket',
   'emitReadyRead', 'emitBytesWritten', 'setError', 'setErrorAndEmit',
-  'pauseSocketNotifiers', 'resumeSocketNotifiers', 'getSocketEngine'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QAbstractSocketPrivate that Python
-  can read are attributes, 33 in all: 'emittedReadyRead',
-  'emittedBytesWritten', 'abortCalled', 'pendingClose', 'pauseMode',
-  'hostName', 'port', 'host', 'addresses', 'localPort', 'peerPort',
-  'localAddress', 'peerAddress', 'peerName', 'socketEngine',
+  'pauseSocketNotifiers', 'resumeSocketNotifiers', 'getSocketEngine'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QAbstractSocketPrivate that Python can read are attributes, 33 in all:
+  'emittedReadyRead', 'emittedBytesWritten', 'abortCalled', 'pendingClose',
+  'pauseMode', 'hostName', 'port', 'host', 'addresses', 'localPort',
+  'peerPort', 'localAddress', 'peerAddress', 'peerName', 'socketEngine',
   'cachedSocketDescriptor', 'proxy', 'proxyInUse', 'protocolTag',
   'readBufferMaxSize', 'isBuffered', 'hasPendingData', 'hasPendingDatagram',
   'bytesWrittenEmissionCount', 'connectTimer', 'hostLookupId', 'socketType',
@@ -87,9 +86,6 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
   - Qt's 'const QAbstractSocket *QAbstractSocketPrivate::q_func() const':
     takes in Python what 'QAbstractSocket *QAbstractSocketPrivate::q_func()'
     takes.
-  - Qt's 'QAbstractSocketPrivate::QAbstractSocketPrivate(decltype(
-    QObjectPrivateVersion) version)': names the enum 'QtPrivate_6_12_0',
-    whose class cannot be named here.
   - Qt's 'QAbstractSocketPrivate::~QAbstractSocketPrivate()': the destructor:
     Python never removes a C++ QAbstractSocketPrivate.
 
@@ -104,9 +100,6 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAbstractSocketPrivate.
-  - Each name of Qt's QAbstractSocketPrivate that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,8 +211,14 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
           'ritual_cast_QAbstractSocketPrivate_QAbstractSocketEngineReceiver',
   }
 
-  #  A C++ QAbstractSocketPrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  What C++ makes a QAbstractSocketPrivate of, unasked, where a
+  #  QAbstractSocketPrivate is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QAbstractSocketPrivate is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QtPrivate_6_12_0',)
+
+  #  A C++ QAbstractSocketPrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QAbstractSocketPrivate'
 
@@ -1258,18 +1257,33 @@ class QAbstractSocketPrivate(QIODevicePrivate, QAbstractSocketEngineReceiver):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QtPrivate_6_12_0)
+  def __init__(
+      self,
+      version: QtPrivate_6_12_0 = QtPrivate_6_12_0.QObjectPrivateVersion,
+  ) -> None:
     """
-    Qt's 'QAbstractSocketPrivate::QAbstractSocketPrivate(decltype(
-    QObjectPrivateVersion) version)': names the enum 'QtPrivate_6_12_0',
-    whose class cannot be named here.
+    Notes what was given, for Qt's
+    'QAbstractSocketPrivate::QAbstractSocketPrivate(decltype(
+    QObjectPrivateVersion) version)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractsocketprivate.html#QAbstractSocketPrivate
+
+    Parameters
+    ----------
+
+    version : QtPrivate_6_12_0
+      Passed on as its number. May be left out, as in Qt: it is then
+      QtPrivate_6_12_0.QObjectPrivateVersion.
     """
-    raise NotImplementedError(
-        "'QAbstractSocketPrivate.__init__' has no cute function yet. Qt's "
-        "'QAbstractSocketPrivate::QAbstractSocketPrivate(decltype(QObjectPri"
-        "vateVersion) version)': names the enum 'QtPrivate_6_12_0', whose "
-        "class cannot be named here.")
+    #  QAbstractSocketPrivate::QAbstractSocketPrivate(decltype(
+    #      QObjectPrivateVersion) version)
+    self._noteCreation(QAbstractSocketPrivate, lambda: Rituals.call(
+        'ritual_ZN22QAbstractSocketPrivateC1E16QtPrivate_6_12_0',
+        version.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -80,6 +80,7 @@
     "ritual_ZN17QQuickInputMethod6updateE6QFlagsIN2Qt16InputMethodQueryEE": [
       "nothing", "address", "int"
     ],
-    "ritual_take_QQuickInputMethod": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickInputMethod": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickInputMethod": ["address"]
   }
 }

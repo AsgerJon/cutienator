@@ -30,6 +30,7 @@
       "address", "address"
     ],
     "ritual_take_QExtensionManager": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QExtensionManager": ["address"],
     "ritual_own_ZN17QExtensionManager18registerExtensionsEP25QAbstractExtensionFactoryRK7QString": [
       "nothing", "address", "address", "text"
     ],

@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..QtCore import QObject
+from ..QtCore import QObject, QSet
 from ..QtQml import QAbstractAnimationJob, QAnimationJobChangeListener
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,7 +53,8 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
   'windowNodesDestroyed', 'window', 'start_helper'. None can be made from
   Python: one comes out of a function of another class that gives one back.
   The data members of Qt's QQuickAnimatorController that Python can read are
-  attributes, 1 in all: 'm_window'; see the section 'NAMESPACE'.
+  attributes, 2 in all: 'm_runningAnimators', 'm_window'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,8 +124,8 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
           'ritual_cast_QQuickAnimatorController_QAnimationJobChangeListener',
   }
 
-  #  A C++ QQuickAnimatorController Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickAnimatorController Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickAnimatorController'
 
@@ -138,6 +139,7 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  m_runningAnimators = Field()
   m_window = Field()
 
   #  Virtual Variables
@@ -145,6 +147,22 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_runningAnimators.GET
+  def _getM_runningAnimators(self) -> QSet[QQuickAnimatorJob]:
+    """
+    Reads Qt's data member 'QSet<QQuickAnimatorJob *>
+    QQuickAnimatorController::m_runningAnimators' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickAnimatorController. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QQuickAnimatorJob *>
+    #      QQuickAnimatorController::m_runningAnimators
+    address = self.uglySide.call(
+        'ritual_get_24QQuickAnimatorController18m_runningAnimators',
+    )
+    from . import QQuickAnimatorJob
+    return QSet[QQuickAnimatorJob]._cuteInside(address, self)
 
   @m_window.GET
   def _getM_window(self) -> Optional[QQuickWindow]:
@@ -206,6 +224,26 @@ class QQuickAnimatorController(QObject, QAnimationJobChangeListener):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_runningAnimators.SET
+  def _setM_runningAnimators(self, value: QSet[QQuickAnimatorJob]) -> None:
+    """
+    Writes Qt's data member 'QSet<QQuickAnimatorJob *>
+    QQuickAnimatorController::m_runningAnimators'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuickAnimatorJob
+    if isinstance(value, (list, tuple)):
+      value = QSet[QQuickAnimatorJob](value)
+    if not isinstance(value, QSet[QQuickAnimatorJob]):
+      raise TypeException(
+          'm_runningAnimators', value, QSet[QQuickAnimatorJob])
+    #  writes the data member QSet<QQuickAnimatorJob *>
+    #      QQuickAnimatorController::m_runningAnimators
+    self.uglySide.call(
+        'ritual_set_24QQuickAnimatorController18m_runningAnimators',
+        self._valueOf(value),
+    )
 
   @m_window.SET
   def _setM_window(self, value: QQuickWindow) -> None:

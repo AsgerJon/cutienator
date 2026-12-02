@@ -420,9 +420,10 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
     """
     #  QList<QAccessibleInterface *>
     #      QAccessibleTableCell::columnHeaderCells() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QAccessibleTableCell17columnHeaderCellsEv',
-    )
+    ritual = 'ritual_ZNK20QAccessibleTableCell17columnHeaderCellsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK20QAccessibleTableCell17columnHeaderCellsEv'
+    address = self.uglySide.call(ritual)
     return QList[QAccessibleInterface]._cuteOwning(address)
 
   def columnIndex(self) -> int:
@@ -467,9 +468,10 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
     """
     #  QList<QAccessibleInterface *> QAccessibleTableCell::rowHeaderCells()
     #      const
-    address = self.uglySide.call(
-        'ritual_ZNK20QAccessibleTableCell14rowHeaderCellsEv',
-    )
+    ritual = 'ritual_ZNK20QAccessibleTableCell14rowHeaderCellsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK20QAccessibleTableCell14rowHeaderCellsEv'
+    address = self.uglySide.call(ritual)
     return QList[QAccessibleInterface]._cuteOwning(address)
 
   def rowIndex(self) -> int:
@@ -531,9 +533,10 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList QAccessibleTableCell::actionNames() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QAccessibleTableCell11actionNamesEv',
-    )
+    ritual = 'ritual_ZNK20QAccessibleTableCell11actionNamesEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK20QAccessibleTableCell11actionNamesEv'
+    address = self.uglySide.call(ritual)
     return QStringList._cuteOwning(address)
 
   @overload(str)
@@ -559,10 +562,13 @@ class QAccessibleTableCell(QAccessibleInterface, QAccessibleTableCellInterface, 
     """
     #  QStringList QAccessibleTableCell::keyBindingsForAction(const QString
     #      &actionName) const
-    address = self.uglySide.call(
-        'ritual_ZNK20QAccessibleTableCell20keyBindingsForActionERK7QString',
-        actionName,
-    )
+    ritual = (
+        'ritual_ZNK20QAccessibleTableCell20keyBindingsForActionERK7QString')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK20QAccessibleTableCell20keyBindingsForActionERK7QS'
+          'tring')
+    address = self.uglySide.call(ritual, actionName)
     return QStringList._cuteOwning(address)
 
   def verticalHeader(self) -> Optional[QHeaderView]:

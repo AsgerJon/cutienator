@@ -112,26 +112,10 @@ class AbstractItemModelHandler(QObject):
   #  makes each a 'Signal'.
   __qt_signals__ = ('itemModelChanged',)
 
-  #  A C++ AbstractItemModelHandler Python makes is of a C++ class of ours,
-  #  in which Python can take functions over. This ritual hands one over; see
+  #  A C++ AbstractItemModelHandler Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_AbstractItemModelHandler'
-
-  #  The functions Qt calls itself that AbstractItemModelHandler is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'handleDataChanged': (
-          'void AbstractItemModelHandler::handleDataChanged(const '
-          'QModelIndex &, const QModelIndex &, const QList<int> &)',
-      ),
-      'handleLayoutChanged': (
-          'void AbstractItemModelHandler::handleLayoutChanged(const '
-          'QList<QPersistentModelIndex> &, '
-          'QAbstractItemModel::LayoutChangeHint)',
-      ),
-  }
 
   #  The functions Qt calls itself that AbstractItemModelHandler is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
@@ -181,6 +165,25 @@ class AbstractItemModelHandler(QObject):
                ('address', 'value', 'QtCore:QModelIndex'),
                ('int', 'number', ''),
                ('int', 'number', ''),
+           )),
+      ),
+      'handleDataChanged': (
+          ('_ZN24AbstractItemModelHandler17handleDataChangedERK11QModelInde'
+           'xS2_RK5QListIiE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'value', 'QtCore:QModelIndex'),
+               ('address', 'value', 'QtCore:QModelIndex'),
+               ('address', 'list', 'QList|number:int'),
+           )),
+      ),
+      'handleLayoutChanged': (
+          ('_ZN24AbstractItemModelHandler19handleLayoutChangedERK5QListI21Q'
+           'PersistentModelIndexEN18QAbstractItemModel16LayoutChangeHintE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'list', 'QList|QtCore:QPersistentModelIndex'),
+               ('int', 'enum', 'QtCore:QAbstractItemModel.LayoutChangeHint'),
            )),
       ),
       'handleModelReset': (
@@ -601,9 +604,15 @@ class AbstractItemModelHandler(QObject):
     #      &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)
     if roles is None:
       roles = QList[int]()
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN24AbstractItemModelHandler17handleDataChangedERK11QModelI'
-        'ndexS2_RK5QListIiE',
+        'ndexS2_RK5QListIiE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24AbstractItemModelHandler17handleDataChangedERK11Q'
+          'ModelIndexS2_RK5QListIiE')
+    self.uglySide.call(
+        ritual,
         self._valueOf(topLeft), self._valueOf(bottomRight),
         self._valueOf(roles),
     )
@@ -646,11 +655,15 @@ class AbstractItemModelHandler(QObject):
     if parents is None:
       from ..QtCore import QPersistentModelIndex
       parents = QList[QPersistentModelIndex]()
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN24AbstractItemModelHandler19handleLayoutChangedERK5QListI'
-        '21QPersistentModelIndexEN18QAbstractItemModel16LayoutChangeHintE',
-        self._valueOf(parents), hint.value,
-    )
+        '21QPersistentModelIndexEN18QAbstractItemModel16LayoutChangeHintE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24AbstractItemModelHandler19handleLayoutChangedERK5'
+          'QListI21QPersistentModelIndexEN18QAbstractItemModel16LayoutChang'
+          'eHintE')
+    self.uglySide.call(ritual, self._valueOf(parents), hint.value)
 
   def handleModelReset(self) -> None:
     """

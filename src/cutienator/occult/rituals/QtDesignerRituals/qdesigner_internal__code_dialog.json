@@ -51,6 +51,7 @@
     ],
     "ritual_take_qdesigner_internal_CodeDialog": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_qdesigner_internal_CodeDialog": ["address"]
   }
 }

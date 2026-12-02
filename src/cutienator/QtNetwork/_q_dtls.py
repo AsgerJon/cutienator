@@ -15,10 +15,10 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
-from . import QSsl, QDtlsClientVerifier, QSslSocket
+from . import QDtlsError, QSsl, QDtlsClientVerifier, QSslSocket
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject
   from . import QDtlsPrivate, QHostAddress, QSslCipher, QSslConfiguration
@@ -51,17 +51,17 @@ class QDtls(QObject):
   -----------
 
   Every function of Qt's QDtls that has a ritual and that Python can call so
-  far, 33 names in all: 'metaObject', 'tr', 'setPeer',
+  far, 34 names in all: 'metaObject', 'tr', 'setPeer',
   'setPeerVerificationName', 'peerAddress', 'peerPort',
   'peerVerificationName', 'sslMode', 'setMtuHint', 'mtuHint',
   'setCookieGeneratorParameters', 'cookieGeneratorParameters',
   'setDtlsConfiguration', 'dtlsConfiguration', 'handshakeState',
   'doHandshake', 'handleTimeout', 'resumeHandshake', 'abortHandshake',
   'shutdown', 'isConnectionEncrypted', 'sessionCipher', 'sessionProtocol',
-  'writeDatagramEncrypted', 'decryptDatagram', 'dtlsErrorString',
-  'peerVerificationErrors', 'ignoreVerificationErrors', 'pskRequired',
-  'handshakeTimeout', 'startHandshake', 'continueHandshake', 'd_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'writeDatagramEncrypted', 'decryptDatagram', 'dtlsError',
+  'dtlsErrorString', 'peerVerificationErrors', 'ignoreVerificationErrors',
+  'pskRequired', 'handshakeTimeout', 'startHandshake', 'continueHandshake',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +71,6 @@ class QDtls(QObject):
   - Qt's 'int QDtls::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
   - Qt's 'QDtls::~QDtls()': the destructor: Python never removes a C++ QDtls.
-  - Qt's 'QDtlsError QDtls::dtlsError() const': gives the enum 'QDtlsError',
-    whose class cannot be named here.
   - Qt's 'const QDtlsPrivate *QDtls::d_func() const': takes in Python what
     'QDtlsPrivate *QDtls::d_func()' takes.
 
@@ -94,8 +92,6 @@ class QDtls(QObject):
   - Qt tells when it has removed the C++ QDtls. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QDtls that has no cute function yet, 'dtlsError', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QDtls, each a class in here as in C++, and
@@ -168,9 +164,8 @@ class QDtls(QObject):
   #  'Signal'.
   __qt_signals__ = ('pskRequired', 'handshakeTimeout')
 
-  #  A C++ QDtls Python makes is of a C++ class of ours, in which Python can
-  #  take functions over. This ritual hands one over; see
-  #  'CuteMixin._takeOver'.
+  #  A C++ QDtls Python makes is of a Cute++ class, in which Python can take
+  #  functions over. This ritual hands one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QDtls'
 
   #  Fallback Variables
@@ -376,6 +371,23 @@ class QDtls(QObject):
     return QSsl.SslProtocol(self.uglySide.call(
         'ritual_ZNK5QDtls15sessionProtocolEv',
     ))
+
+  def dtlsError(self) -> QDtlsError:
+    """
+    Calls Qt's 'QDtlsError QDtls::dtlsError() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdtls.html#dtlsError
+
+    Returns
+    -------
+
+    QDtlsError
+      The member standing for the number Qt gave back. For a number Qt gives
+      no name it is the member without a name that 'QDtlsError(number)'
+      gives.
+    """
+    #  QDtlsError QDtls::dtlsError() const
+    return QDtlsError(self.uglySide.call('ritual_ZNK5QDtls9dtlsErrorEv'))
 
   def dtlsErrorString(self) -> str:
     """
@@ -924,14 +936,3 @@ class QDtls(QObject):
     address = self.uglySide.call('ritual_ZN5QDtls6d_funcEv')
     from . import QDtlsPrivate
     return QDtlsPrivate._cuteAt(address)
-
-  @staticmethod
-  def dtlsError(*__, **_) -> Never:
-    """
-    Qt's 'QDtlsError QDtls::dtlsError() const': gives the enum 'QDtlsError',
-    whose class cannot be named here.
-    """
-    raise NotImplementedError(
-        "'QDtls.dtlsError' has no cute function yet. Qt's 'QDtlsError "
-        "QDtls::dtlsError() const': gives the enum 'QDtlsError', whose "
-        "class cannot be named here.")

@@ -47,6 +47,7 @@
     "ritual_take_QmlTapSensorReading": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QmlTapSensorReading": ["address"],
     "ritual_own_ZNK19QmlTapSensorReading7readingEv": ["address", "address"],
     "ritual_own_ZN19QmlTapSensorReading13readingUpdateEv": [
       "nothing", "address"

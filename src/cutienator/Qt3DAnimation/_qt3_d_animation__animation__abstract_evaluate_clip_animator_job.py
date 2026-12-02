@@ -55,7 +55,7 @@ class AbstractEvaluateClipAnimatorJob(Qt3DCore.QAspectJob):
 
   3 of the 4 functions Qt declares: 2 the compiler refuses its ritual as it
   would be written here; 1 the class is abstract, so C++ cannot make one, and
-  the C++ class of ours does not fill in every function it leaves open.
+  the Cute++ class does not fill in every function it leaves open.
 
   What to expect
   --------------
@@ -121,16 +121,16 @@ class AbstractEvaluateClipAnimatorJob(Qt3DCore.QAspectJob):
     """
     Qt's 'Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob::
     AbstractEvaluateClipAnimatorJob()': the class is abstract, so C++ cannot
-    make one, and the C++ class of ours does not fill in every function it
-    leaves open.
+    make one, and the Cute++ class does not fill in every function it leaves
+    open.
     """
     raise NotImplementedError(
         "'Qt3DAnimation.Animation.AbstractEvaluateClipAnimatorJob.__init__' "
         "has no cute function yet. Qt's "
         "'Qt3DAnimation::Animation::AbstractEvaluateClipAnimatorJob::Abstrac"
         "tEvaluateClipAnimatorJob()': the class is abstract, so C++ cannot "
-        "make one, and the C++ class of ours does not fill in every "
-        "function it leaves open.")
+        "make one, and the Cute++ class does not fill in every function it "
+        "leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -37,6 +37,7 @@
     "ritual_take_QAccessibilityHints": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QAccessibilityHints": ["address"],
     "ritual_own_ZN19QAccessibilityHints5eventEP6QEvent": [
       "bool", "address", "address"
     ]

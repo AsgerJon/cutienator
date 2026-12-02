@@ -35,6 +35,7 @@
     "ritual_take_QSplineControlAnimation": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSplineControlAnimation": ["address"],
     "ritual_own_ZN23QSplineControlAnimation13animationTypeEv": [
       "int", "address"
     ],

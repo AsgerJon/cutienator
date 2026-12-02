@@ -14,6 +14,10 @@
 #include <QtCore/qlocale.h>
 #include <QtCore/qmargins.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtQuickTemplates2/private/qquickmonthmodel_p.h>
+#include <QtCore/private/qabstractitemmodel_p.h>
+#include <QtCore/qloggingcategory.h>
+#include <QtCore/qtimezone.h>
 #include <QtQuickTemplates2/private/qquickmonthgrid_p.h>
 #include <QtQuickTemplates2/private/qquickmonthmodel_p.h>
 #include <QtGui/qstylehints.h>
@@ -224,6 +228,123 @@ inline void QQuickMonthGrid::timerEvent(QTimerEvent *event)
             emit pressAndHold(d->pressedDate);
         killTimer(d->pressTimer);
     }
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickmonthmodel.cpp, line 19, as local:qquickmonthmodel.cpp:QQuickMonthModelPrivate
+Q_STATIC_LOGGING_CATEGORY(lcMonthModel, "qt.quick.controls.monthmodel")
+
+class QQuickMonthModelPrivate : public QAbstractItemModelPrivate
+{
+    Q_DECLARE_PUBLIC(QQuickMonthModel)
+
+public:
+    QQuickMonthModelPrivate() : dates(daysOnACalendarMonth)
+    {
+        today = QDate::currentDate();
+        month = today.month();
+        year = today.year();
+    }
+
+    bool populate(int month, int year, const QLocale &locale, bool force = false);
+
+    int month;
+    int year;
+    QString title;
+    QLocale locale;
+    QList<QDateTime> dates;
+    QDate today;
+};
+
+//  from ../qtdeclarative/src/quicktemplates/qquickmonthmodel.cpp, line 43, as local:qquickmonthmodel.cpp:QQuickMonthModelPrivate::populate
+inline bool QQuickMonthModelPrivate::populate(int m, int y, const QLocale &l, bool force)
+{
+    Q_Q(QQuickMonthModel);
+    if (!force && m == month && y == year && l.firstDayOfWeek() == locale.firstDayOfWeek())
+        return false;
+
+    // The actual first (1st) day of the month.
+    const QDate firstDayOfMonthDate = QDate(y, m, 1);
+    // QDate is converted to local time when converted to a JavaScript Date,
+    // so if we stored our dates as QDates, it's possible that the date provided
+    // to delegates will be wrong in certain timezones:
+    // e.g. 00:00 UTC converted to UTC-8 is 16:00 the day before.
+    // To account for this, we store our dates as local QDateTimes.
+    const QDateTime firstDayOfMonthDateTime = firstDayOfMonthDate.startOfDay();
+    int difference = ((firstDayOfMonthDate.dayOfWeek() - l.firstDayOfWeek()) + 7) % 7;
+    // The first day to display should never be the 1st of the month, as we want some days from
+    // the previous month to be visible.
+    if (difference == 0)
+        difference += 7;
+    const QDateTime firstDateToDisplay = firstDayOfMonthDateTime.addDays(-difference);
+
+    today = QDate::currentDate();
+    for (int i = 0; i < daysOnACalendarMonth; ++i)
+        dates[i] = firstDateToDisplay.addDays(i);
+
+    q->setTitle(l.standaloneMonthName(m) + QStringLiteral(" ") + QString::number(y));
+
+    qCDebug(lcMonthModel) << "populated model for month" << m << "year" << y << "locale" << locale
+        << "firstDayOfMonthDateTime" << firstDayOfMonthDateTime;
+
+    return true;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickmonthmodel.cpp, line 83, as _ZNK16QQuickMonthModel5monthEv
+inline int QQuickMonthModel::month() const
+{
+    Q_D(const QQuickMonthModel);
+    return d->month;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickmonthmodel.cpp, line 100, as _ZNK16QQuickMonthModel4yearEv
+inline int QQuickMonthModel::year() const
+{
+    Q_D(const QQuickMonthModel);
+    return d->year;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickmonthmodel.cpp, line 134, as _ZNK16QQuickMonthModel5titleEv
+inline QString QQuickMonthModel::title() const
+{
+    Q_D(const QQuickMonthModel);
+    return d->title;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickmonthgrid.cpp, line 224, as _ZNK15QQuickMonthGrid5monthEv
+inline int QQuickMonthGrid::month() const
+{
+    Q_D(const QQuickMonthGrid);
+    return d->model->month() - 1;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickmonthgrid.cpp, line 248, as _ZNK15QQuickMonthGrid4yearEv
+inline int QQuickMonthGrid::year() const
+{
+    Q_D(const QQuickMonthGrid);
+    return d->model->year();
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickmonthgrid.cpp, line 271, as _ZNK15QQuickMonthGrid6sourceEv
+inline QVariant QQuickMonthGrid::source() const
+{
+    Q_D(const QQuickMonthGrid);
+    return d->source;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickmonthgrid.cpp, line 295, as _ZNK15QQuickMonthGrid5titleEv
+inline QString QQuickMonthGrid::title() const
+{
+    Q_D(const QQuickMonthGrid);
+    if (d->title.isNull())
+        return d->model->title();
+    return d->title;
+}
+
+//  from ../qtdeclarative/src/quicktemplates/qquickmonthgrid.cpp, line 336, as _ZNK15QQuickMonthGrid8delegateEv
+inline QQmlComponent *QQuickMonthGrid::delegate() const
+{
+    Q_D(const QQuickMonthGrid);
+    return d->delegate;
 }
 //  -----------------------------------------------------------------------
 

@@ -32,6 +32,7 @@
     "ritual_take_QScxmlInternal_EventLoopHook": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QScxmlInternal_EventLoopHook": ["address"],
     "ritual_own_ZN14QScxmlInternal13EventLoopHook10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],

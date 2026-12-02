@@ -20,7 +20,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QObjectPrivate, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -56,14 +56,14 @@ class QOpenGLContextPrivate(QObjectPrivate):
   'setCurrentContext', 'maxTextureSize', 'get', 'toggleMakeCurrentTracker',
   'cleanMakeCurrentTracker', '_q_screenDestroyed'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QOpenGLContextPrivate that Python can read are attributes, 19 in all:
+  QOpenGLContextPrivate that Python can read are attributes, 20 in all:
   'requestedFormat', 'platformGLContext', 'shareContext', 'shareGroup',
-  'screen', 'surface', 'functions', 'textureFunctions', 'versionFunctions',
-  'vaoHelper', 'vaoHelperDestroyCallback', 'max_texture_size',
-  'workaround_brokenFBOReadBack', 'workaround_brokenTexSubImage',
-  'workaround_missingPrecisionQualifiers', 'active_engine',
-  'qgl_current_fbo_invalid', 'qgl_current_fbo', 'defaultFboRedirect'; see the
-  section 'NAMESPACE'.
+  'screen', 'surface', 'functions', 'extensionNames', 'textureFunctions',
+  'versionFunctions', 'vaoHelper', 'vaoHelperDestroyCallback',
+  'max_texture_size', 'workaround_brokenFBOReadBack',
+  'workaround_brokenTexSubImage', 'workaround_missingPrecisionQualifiers',
+  'active_engine', 'qgl_current_fbo_invalid', 'qgl_current_fbo',
+  'defaultFboRedirect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -232,8 +232,8 @@ class QOpenGLContextPrivate(QObjectPrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QOpenGLContextPrivate'
 
-  #  A C++ QOpenGLContextPrivate Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QOpenGLContextPrivate Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QOpenGLContextPrivate'
 
@@ -254,6 +254,7 @@ class QOpenGLContextPrivate(QObjectPrivate):
   screen = Field()
   surface = Field()
   functions = Field()
+  extensionNames = Field()
   textureFunctions = Field()
   versionFunctions = Field()
   vaoHelper = Field()
@@ -366,6 +367,22 @@ class QOpenGLContextPrivate(QObjectPrivate):
     )
     from . import QOpenGLFunctions
     return QOpenGLFunctions._cuteAt(address)
+
+  @extensionNames.GET
+  def _getExtensionNames(self) -> QSet[QByteArray]:
+    """
+    Reads Qt's data member 'QSet<QByteArray>
+    QOpenGLContextPrivate::extensionNames' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QOpenGLContextPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSet<QByteArray>
+    #      QOpenGLContextPrivate::extensionNames
+    address = self.uglySide.call(
+        'ritual_get_21QOpenGLContextPrivate14extensionNames',
+    )
+    from ..QtCore import QByteArray
+    return QSet[QByteArray]._cuteInside(address, self)
 
   @textureFunctions.GET
   def _getTextureFunctions(self) -> Optional[QOpenGLTextureHelper]:
@@ -639,6 +656,25 @@ class QOpenGLContextPrivate(QObjectPrivate):
     self.uglySide.call(
         'ritual_set_21QOpenGLContextPrivate9functions',
         self._addressOf(value, 'QOpenGLFunctions'),
+    )
+
+  @extensionNames.SET
+  def _setExtensionNames(self, value: QSet[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QSet<QByteArray>
+    QOpenGLContextPrivate::extensionNames'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QSet[QByteArray](value)
+    if not isinstance(value, QSet[QByteArray]):
+      raise TypeException('extensionNames', value, QSet[QByteArray])
+    #  writes the data member QSet<QByteArray>
+    #      QOpenGLContextPrivate::extensionNames
+    self.uglySide.call(
+        'ritual_set_21QOpenGLContextPrivate14extensionNames',
+        self._valueOf(value),
     )
 
   @textureFunctions.SET

@@ -10,6 +10,7 @@
     ],
     "ritual_take_QDeclarativePlaceImageModel": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QDeclarativePlaceImageModel": ["address"]
   }
 }

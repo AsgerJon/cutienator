@@ -152,8 +152,8 @@ class QQuickPropertyChanges(QQuickStateOperation):
       'objectChanged', 'restoreEntryValuesChanged', 'isExplicitChanged',
   )
 
-  #  A C++ QQuickPropertyChanges Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QQuickPropertyChanges Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickPropertyChanges'
 
@@ -520,9 +520,10 @@ class QQuickPropertyChanges(QQuickStateOperation):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  ActionList QQuickPropertyChanges::actions()
-    address = self.uglySide.call(
-        'ritual_ZN21QQuickPropertyChanges7actionsEv',
-    )
+    ritual = 'ritual_ZN21QQuickPropertyChanges7actionsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN21QQuickPropertyChanges7actionsEv'
+    address = self.uglySide.call(ritual)
     from . import QQuickStateAction
     return QList[QQuickStateAction]._cuteOwning(address)
 

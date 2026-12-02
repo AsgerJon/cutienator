@@ -61,6 +61,43 @@ inline void OpaquePass::resetForFrame()
     ps = {};
     shaderFeatures = {};
 }
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgrenderpass.cpp, line 953, as _ZN10OpaquePass6renderERK26QSSGRenderContextInterfaceRK28QSSGRhiGraphicsPipelineStateRK5QListI26QSSGRenderableObjectHandleE
+inline void OpaquePass::render(const QSSGRenderContextInterface &ctx,
+                        const QSSGRhiGraphicsPipelineState &ps,
+                        const QSSGRenderableObjectList &sortedOpaqueObjects)
+{
+    const auto &rhiCtx = ctx.rhiContext();
+    QSSG_ASSERT(rhiCtx->rhi()->isRecordingFrame(), return);
+    bool needsSetViewport = true;
+    for (const auto &handle : std::as_const(sortedOpaqueObjects)) {
+        QSSGRenderableObject *theObject = handle.obj;
+        RenderHelpers::rhiRenderRenderable(rhiCtx.get(), ps, *theObject, &needsSetViewport);
+    }
+}
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgrenderpass.cpp, line 966, as _ZN10OpaquePass10renderPrepER12QSSGRendererR19QSSGLayerRenderData
+inline void OpaquePass::renderPrep(QSSGRenderer &renderer, QSSGLayerRenderData &data)
+{
+    auto *ctx = renderer.contextInterface();
+    const auto &rhiCtx = ctx->rhiContext();
+    QSSG_ASSERT(rhiCtx->rhi()->isRecordingFrame(), return);
+    QSSG_ASSERT(!data.renderedCameras.isEmpty() && data.renderedCameraData.has_value() , return);
+    QSSGRenderCamera *camera = data.renderedCameras[0];
+
+    ps = data.getPipelineState();
+    ps.samples = rhiCtx->mainPassSampleCount();
+    ps.viewCount = data.layer.viewCount;
+    ps.depthFunc = QRhiGraphicsPipeline::LessOrEqual;
+    ps.flags.setFlag(QSSGRhiGraphicsPipelineState::Flag::BlendEnabled, false);
+
+    // opaque objects (or, this list is empty when LayerEnableDepthTest is disabled)
+    sortedOpaqueObjects = data.getSortedOpaqueRenderableObjects(*camera);
+    shaderFeatures = data.getShaderFeatures();
+
+    QRhiRenderPassDescriptor *mainRpDesc = rhiCtx->mainRenderPassDescriptor();
+    prep(*ctx, data, this, ps, shaderFeatures, mainRpDesc, sortedOpaqueObjects);
+}
 //  -----------------------------------------------------------------------
 
 //  void OpaquePass::prep(const QSSGRenderContextInterface &ctx,

@@ -21,6 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QSharedData
+from . import QOcspCertificateStatus, QOcspRevocationReason
 
 
 class QOcspResponsePrivate(QSharedData):
@@ -40,8 +41,9 @@ class QOcspResponsePrivate(QSharedData):
 
   No function of Qt's QOcspResponsePrivate yet. It can be made from Python,
   in 2 ways; see '__init__'. The data members of Qt's QOcspResponsePrivate
-  that Python can read are attributes, 2 in all: 'signerCert', 'subjectCert';
-  see the section 'NAMESPACE'.
+  that Python can read are attributes, 4 in all: 'certificateStatus',
+  'revocationReason', 'signerCert', 'subjectCert'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,12 +51,6 @@ class QOcspResponsePrivate(QSharedData):
   - Qt's 'QOcspResponsePrivate::~QOcspResponsePrivate()': the destructor:
     Python removes its C++ QOcspResponsePrivate by it, and has no other use
     for it.
-  - Qt's 'reads the data member QOcspCertificateStatus
-    QOcspResponsePrivate::certificateStatus': gives the enum
-    'QOcspCertificateStatus', whose class cannot be named here.
-  - Qt's 'reads the data member QOcspRevocationReason
-    QOcspResponsePrivate::revocationReason': gives the enum
-    'QOcspRevocationReason', whose class cannot be named here.
 
   What to expect
   --------------
@@ -97,6 +93,8 @@ class QOcspResponsePrivate(QSharedData):
   #  place: what reading it gives stands for the member itself, so a change
   #  made through it changes this object, as in C++. One that cannot be
   #  changed has no function writing it, and writing it is refused.
+  certificateStatus = Field()
+  revocationReason = Field()
   signerCert = Field()
   subjectCert = Field()
 
@@ -105,6 +103,30 @@ class QOcspResponsePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @certificateStatus.GET
+  def _getCertificateStatus(self) -> QOcspCertificateStatus:
+    """
+    Reads Qt's data member 'QOcspCertificateStatus
+    QOcspResponsePrivate::certificateStatus'.
+    """
+    #  reads the data member QOcspCertificateStatus
+    #      QOcspResponsePrivate::certificateStatus
+    return QOcspCertificateStatus(self.uglySide.call(
+        'ritual_get_20QOcspResponsePrivate17certificateStatus',
+    ))
+
+  @revocationReason.GET
+  def _getRevocationReason(self) -> QOcspRevocationReason:
+    """
+    Reads Qt's data member 'QOcspRevocationReason
+    QOcspResponsePrivate::revocationReason'.
+    """
+    #  reads the data member QOcspRevocationReason
+    #      QOcspResponsePrivate::revocationReason
+    return QOcspRevocationReason(self.uglySide.call(
+        'ritual_get_20QOcspResponsePrivate16revocationReason',
+    ))
 
   @signerCert.GET
   def _getSignerCert(self) -> QSslCertificate:
@@ -140,6 +162,36 @@ class QOcspResponsePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @certificateStatus.SET
+  def _setCertificateStatus(self, value: QOcspCertificateStatus) -> None:
+    """
+    Writes Qt's data member 'QOcspCertificateStatus
+    QOcspResponsePrivate::certificateStatus'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QOcspCertificateStatus):
+      raise TypeException('certificateStatus', value, QOcspCertificateStatus)
+    #  writes the data member QOcspCertificateStatus
+    #      QOcspResponsePrivate::certificateStatus
+    self.uglySide.call(
+        'ritual_set_20QOcspResponsePrivate17certificateStatus', value.value,
+    )
+
+  @revocationReason.SET
+  def _setRevocationReason(self, value: QOcspRevocationReason) -> None:
+    """
+    Writes Qt's data member 'QOcspRevocationReason
+    QOcspResponsePrivate::revocationReason'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QOcspRevocationReason):
+      raise TypeException('revocationReason', value, QOcspRevocationReason)
+    #  writes the data member QOcspRevocationReason
+    #      QOcspResponsePrivate::revocationReason
+    self.uglySide.call(
+        'ritual_set_20QOcspResponsePrivate16revocationReason', value.value,
+    )
 
   @signerCert.SET
   def _setSignerCert(self, value: QSslCertificate) -> None:

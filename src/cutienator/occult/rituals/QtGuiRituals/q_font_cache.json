@@ -37,6 +37,7 @@
     ],
     "ritual_ZN10QFontCache13decreaseCacheEv": ["nothing", "address"],
     "ritual_take_QFontCache": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QFontCache": ["address"],
     "ritual_own_ZN10QFontCache10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],

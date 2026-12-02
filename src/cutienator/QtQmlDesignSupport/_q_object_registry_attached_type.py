@@ -177,9 +177,9 @@ class QObjectRegistryAttachedType(QObject, QQmlParserStatus):
   #  'CuteSpace'.
   __implicit_from__ = ('QObject',)
 
-  #  A C++ QObjectRegistryAttachedType Python makes is of a C++ class of
-  #  ours, in which Python can take functions over. This ritual hands one
-  #  over; see 'CuteMixin._takeOver'.
+  #  A C++ QObjectRegistryAttachedType Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QObjectRegistryAttachedType'
 
   #  Fallback Variables

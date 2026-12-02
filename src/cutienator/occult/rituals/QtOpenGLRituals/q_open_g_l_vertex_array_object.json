@@ -36,6 +36,7 @@
     ],
     "ritual_take_QOpenGLVertexArrayObject": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_method_list_QOpenGLVertexArrayObject": ["address"]
   }
 }

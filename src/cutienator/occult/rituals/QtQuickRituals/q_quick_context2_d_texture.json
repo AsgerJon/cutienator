@@ -95,6 +95,7 @@
     "ritual_take_QQuickContext2DTexture": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickContext2DTexture": ["address"],
     "ritual_own_ZNK22QQuickContext2DTexture11scaleFactorEv": [
       "address", "address"
     ],

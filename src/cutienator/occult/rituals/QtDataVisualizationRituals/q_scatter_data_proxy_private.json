@@ -59,6 +59,7 @@
     "ritual_take_QScatterDataProxyPrivate": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QScatterDataProxyPrivate": ["address"],
     "ritual_own_ZN24QScatterDataProxyPrivate9setSeriesEP17QAbstract3DSeries": [
       "nothing", "address", "address"
     ],

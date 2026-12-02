@@ -125,6 +125,7 @@
     ],
     "ritual_cast_QLayout_QLayoutItem": ["address", "address"],
     "ritual_take_QLayout": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QLayout": ["address"],
     "ritual_own_ZNK7QLayout7spacingEv": ["int", "address"],
     "ritual_own_ZN7QLayout10setSpacingEi": ["nothing", "address", "int"],
     "ritual_own_ZN7QLayout10invalidateEv": ["nothing", "address"],

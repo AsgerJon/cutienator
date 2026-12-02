@@ -18,6 +18,7 @@
     "ritual_ZN8Q3DLight19autoPositionChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_take_Q3DLight": ["bool", "address", "chars", "address"]
+    "ritual_take_Q3DLight": ["bool", "address", "chars", "address"],
+    "ritual_method_list_Q3DLight": ["address"]
   }
 }

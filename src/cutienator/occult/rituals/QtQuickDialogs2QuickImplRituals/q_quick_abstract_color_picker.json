@@ -98,6 +98,7 @@
     "ritual_take_QQuickAbstractColorPicker": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickAbstractColorPicker": ["address"],
     "ritual_own_ZN25QQuickAbstractColorPicker17componentCompleteEv": [
       "nothing", "address"
     ]

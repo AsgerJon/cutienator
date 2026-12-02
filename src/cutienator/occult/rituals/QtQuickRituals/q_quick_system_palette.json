@@ -53,6 +53,7 @@
     "ritual_take_QQuickSystemPalette": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickSystemPalette": ["address"],
     "ritual_own_ZN19QQuickSystemPalette11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
     ]

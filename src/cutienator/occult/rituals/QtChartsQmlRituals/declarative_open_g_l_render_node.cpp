@@ -473,6 +473,15 @@ inline void DeclarativeOpenGLRenderNode::takeMouseEventResponses(QList<MouseEven
     responses.append(m_mouseEventResponses);
     m_mouseEventResponses.clear();
 }
+
+//  from ../qtcharts/src/chartsqml2/declarativeopenglrendernode.cpp, line 258, as _ZN27DeclarativeOpenGLRenderNode14addMouseEventsERK5QListIP11QMouseEventE
+inline void DeclarativeOpenGLRenderNode::addMouseEvents(const QList<QMouseEvent *> &events)
+{
+    if (events.size()) {
+        m_mouseEvents.append(events);
+        markDirty(DirtyMaterial);
+    }
+}
 //  -----------------------------------------------------------------------
 
 //  A DeclarativeOpenGLRenderNode that Python can take functions over in. Every DeclarativeOpenGLRenderNode
@@ -483,34 +492,35 @@ typedef void (*CuteDeclarativeOpenGLRenderNodeCall1)(const void *, const QSize *
 typedef void (*CuteDeclarativeOpenGLRenderNodeCall2)(const void *, bool, const GLXYDataMap *, int *);
 typedef void (*CuteDeclarativeOpenGLRenderNodeCall3)(const void *, const QRectF *, int *);
 typedef void (*CuteDeclarativeOpenGLRenderNodeCall4)(const void *, bool, int *);
-typedef void (*CuteDeclarativeOpenGLRenderNodeCall5)(const void *, QList<MouseEventResponse> *, int *);
-typedef bool (*CuteDeclarativeOpenGLRenderNodeCall6)(const void *, int *);
-typedef void (*CuteDeclarativeOpenGLRenderNodeCall7)(const void *, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall5)(const void *, const QList<QMouseEvent *> *, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall6)(const void *, QList<MouseEventResponse> *, int *);
+typedef bool (*CuteDeclarativeOpenGLRenderNodeCall7)(const void *, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall8)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteDeclarativeOpenGLRenderNodeCall8)(const void *, QEvent *, int *);
+typedef bool (*CuteDeclarativeOpenGLRenderNodeCall9)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteDeclarativeOpenGLRenderNodeCall9)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteDeclarativeOpenGLRenderNodeCall10)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteDeclarativeOpenGLRenderNodeCall10)(const void *, QTimerEvent *, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall11)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteDeclarativeOpenGLRenderNodeCall11)(const void *, QChildEvent *, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall12)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteDeclarativeOpenGLRenderNodeCall12)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteDeclarativeOpenGLRenderNodeCall13)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall13)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteDeclarativeOpenGLRenderNodeCall14)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteDeclarativeOpenGLRenderNodeCall15)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteDeclarativeOpenGLRenderNode : public DeclarativeOpenGLRenderNode {
 public:
   using DeclarativeOpenGLRenderNode::DeclarativeOpenGLRenderNode;
-  void *taken[15] = {};
+  void *taken[16] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK29DeclarativeAbstractRenderNode11textureSizeEv")) {
@@ -533,57 +543,61 @@ public:
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode23takeMouseEventResponsesER5QListI18MouseEventResponseE")) {
+    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode14addMouseEventsERK5QListIP11QMouseEventE")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QSGNode16isSubtreeBlockedEv")) {
+    if (!std::strcmp(key, "_ZN29DeclarativeAbstractRenderNode23takeMouseEventResponsesER5QListI18MouseEventResponseE")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QSGNode10preprocessEv")) {
+    if (!std::strcmp(key, "_ZNK7QSGNode16isSubtreeBlockedEv")) {
       taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QSGNode10preprocessEv")) {
+      taken[8] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[8] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[14] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -593,10 +607,10 @@ public:
   //  QSize DeclarativeOpenGLRenderNode::textureSize() const
   QSize textureSize() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall0 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall0>(taken[0]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall0 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall0>(taken[0]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return DeclarativeOpenGLRenderNode::textureSize();
   }
@@ -604,10 +618,10 @@ public:
   //  void DeclarativeOpenGLRenderNode::setTextureSize(const QSize &size)
   void setTextureSize(const QSize &size) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall1 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall1>(taken[1]);
-      call(this, &size, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall1 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall1>(taken[1]);
+      cuteCall(this, &size, &cuteHandled);
+      if (cuteHandled) return;
     }
     DeclarativeOpenGLRenderNode::setTextureSize(size);
   }
@@ -616,10 +630,10 @@ public:
   //      GLXYDataMap &dataMap)
   void setSeriesData(bool mapDirty, const GLXYDataMap &dataMap) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall2 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall2>(taken[2]);
-      call(this, mapDirty, &dataMap, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall2 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall2>(taken[2]);
+      cuteCall(this, mapDirty, &dataMap, &cuteHandled);
+      if (cuteHandled) return;
     }
     DeclarativeOpenGLRenderNode::setSeriesData(mapDirty, dataMap);
   }
@@ -627,10 +641,10 @@ public:
   //  void DeclarativeOpenGLRenderNode::setRect(const QRectF &rect)
   void setRect(const QRectF &rect) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall3 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall3>(taken[3]);
-      call(this, &rect, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall3 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall3>(taken[3]);
+      cuteCall(this, &rect, &cuteHandled);
+      if (cuteHandled) return;
     }
     DeclarativeOpenGLRenderNode::setRect(rect);
   }
@@ -638,45 +652,57 @@ public:
   //  void DeclarativeOpenGLRenderNode::setAntialiasing(bool enable)
   void setAntialiasing(bool enable) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall4 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall4>(taken[4]);
-      call(this, enable, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall4 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall4>(taken[4]);
+      cuteCall(this, enable, &cuteHandled);
+      if (cuteHandled) return;
     }
     DeclarativeOpenGLRenderNode::setAntialiasing(enable);
+  }
+
+  //  void DeclarativeOpenGLRenderNode::addMouseEvents(const
+  //      QList<QMouseEvent *> &events)
+  void addMouseEvents(const QList<QMouseEvent *> &events) override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall5 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall5>(taken[5]);
+      cuteCall(this, &events, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    DeclarativeOpenGLRenderNode::addMouseEvents(events);
   }
 
   //  void DeclarativeOpenGLRenderNode::takeMouseEventResponses(QList<Mouse
   //      EventResponse> &responses)
   void takeMouseEventResponses(
       QList<MouseEventResponse> &responses) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall5 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall5>(taken[5]);
-      call(this, &responses, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall6 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall6>(taken[6]);
+      cuteCall(this, &responses, &cuteHandled);
+      if (cuteHandled) return;
     }
     DeclarativeOpenGLRenderNode::takeMouseEventResponses(responses);
   }
 
   //  bool QSGNode::isSubtreeBlocked() const
   bool isSubtreeBlocked() const override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall6 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall6>(taken[6]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall7 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGNode::isSubtreeBlocked();
   }
 
   //  void QSGNode::preprocess()
   void preprocess() override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall7 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall8 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall8>(taken[8]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGNode::preprocess();
   }
@@ -684,11 +710,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall8 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall8>(taken[8]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall9 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -697,11 +723,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall9 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall9>(taken[9]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall10 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -710,11 +736,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall10 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall11 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall11>(taken[11]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -723,11 +749,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall11 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall12 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -736,11 +762,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall12 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall12>(taken[12]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall13 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall13>(taken[13]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -749,11 +775,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall13 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall13>(taken[13]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall14 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall14>(taken[14]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -762,15 +788,58 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteDeclarativeOpenGLRenderNodeCall14 call = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall14>(taken[14]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteDeclarativeOpenGLRenderNodeCall15 cuteCall = reinterpret_cast<CuteDeclarativeOpenGLRenderNodeCall15>(taken[15]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
 #endif  // !defined(QT_NO_QOBJECT)
+
+  //  The extra method list of the class of Python this object is
+  //  of: one for each class, made by ritual_cute_class_meta and
+  //  handed over by ritual_cute_set_class_meta. Qt asks
+  //  'metaObject()' for it, as of every class moc wrote.
+  const QMetaObject *cuteClassMeta = nullptr;
+
+  const QMetaObject *metaObject() const override {
+    return cuteClassMeta ? cuteClassMeta : DeclarativeOpenGLRenderNode::metaObject();
+  }
+
+  //  Takes the extra method list (the index -0x43757465 is 'Cute'
+  //  in ASCII), and emits a signal of it called by its index, as
+  //  QtDBus calls one; every other call goes to Qt. The lists
+  //  of the classes of Python a class is built on come before
+  //  its own, as moc chains them, and each holds signals alone,
+  //  so the place of a method in its list is that of the signal.
+  //  A list Python made has no 'static_metacall', where every
+  //  one moc wrote has one: so no 'staticMetaObject' is named,
+  //  which Qt does not offer for every class.
+  int qt_metacall(QMetaObject::Call cuteKind, int cuteIndex,
+                  void **cuteArguments) override {
+    if (cuteKind == QMetaObject::CustomCall
+        && cuteIndex == -0x43757465) {
+      cuteClassMeta =
+          static_cast<const QMetaObject *>(cuteArguments[0]);
+      return 1;
+    }
+    if (cuteKind == QMetaObject::InvokeMetaMethod
+        && cuteClassMeta) {
+      const QMetaObject *cuteOwner = cuteClassMeta;
+      while (cuteOwner && cuteIndex < cuteOwner->methodOffset())
+        cuteOwner = cuteOwner->superClass();
+      if (cuteOwner && !cuteOwner->d.static_metacall) {
+        QMetaObject::activate(this, cuteOwner,
+                              cuteIndex
+                              - cuteOwner->methodOffset(),
+                              cuteArguments);
+        return -1;
+      }
+    }
+    return DeclarativeOpenGLRenderNode::qt_metacall(cuteKind, cuteIndex, cuteArguments);
+  }
 };
 
 //  const QMetaObject *DeclarativeOpenGLRenderNode::metaObject() const
@@ -974,6 +1043,13 @@ bool ritual_take_DeclarativeOpenGLRenderNode(
     const char *key,
     void *call) {
   return static_cast<CuteDeclarativeOpenGLRenderNode *>(self)->take(key, call);
+}
+
+//  the method list moc wrote for DeclarativeOpenGLRenderNode, for the extra
+//      method lists of the classes of Python built on it
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_DeclarativeOpenGLRenderNode() {
+  return &DeclarativeOpenGLRenderNode::staticMetaObject;
 }
 
 //  QSize DeclarativeOpenGLRenderNode::textureSize() const
@@ -1461,6 +1537,23 @@ void ritual_own_ZN27DeclarativeOpenGLRenderNode23takeMouseEventResponsesER5QList
     DeclarativeOpenGLRenderNode *self,
     QList<MouseEventResponse> *responses) {
   self->DeclarativeOpenGLRenderNode::takeMouseEventResponses(*responses);
+}
+
+#endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(opengl)
+
+//  void DeclarativeOpenGLRenderNode::addMouseEvents(const QList<QMouseEvent
+//      *> &events)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN27DeclarativeOpenGLRenderNode14addMouseEventsERK5QListIP11QMouseEventE(
+    DeclarativeOpenGLRenderNode *self,
+    const QList<QMouseEvent *> *events) {
+  self->DeclarativeOpenGLRenderNode::addMouseEvents(*events);
 }
 
 #endif  // QT_CONFIG(opengl)

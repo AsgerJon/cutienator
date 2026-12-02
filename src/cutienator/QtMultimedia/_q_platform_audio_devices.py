@@ -315,25 +315,10 @@ class QPlatformAudioDevices(QObject):
   #  makes each a 'Signal'.
   __qt_signals__ = ('audioInputsChanged', 'audioOutputsChanged')
 
-  #  A C++ QPlatformAudioDevices Python makes is of a C++ class of ours, in
-  #  which Python can take functions over. This ritual hands one over; see
+  #  A C++ QPlatformAudioDevices Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPlatformAudioDevices'
-
-  #  The functions Qt calls itself that QPlatformAudioDevices is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'findAudioInputs': (
-          'QList<QAudioDevice> QPlatformAudioDevices::findAudioInputs() '
-          'const',
-      ),
-      'findAudioOutputs': (
-          'QList<QAudioDevice> QPlatformAudioDevices::findAudioOutputs() '
-          'const',
-      ),
-  }
 
   #  The functions Qt calls itself that QPlatformAudioDevices is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -368,6 +353,16 @@ class QPlatformAudioDevices(QObject):
       'hasCallbackApi': (
           ('_ZNK21QPlatformAudioDevices14hasCallbackApiEv',
            ('bool', 'number', ''),
+           ()),
+      ),
+      'findAudioInputs': (
+          ('_ZNK21QPlatformAudioDevices15findAudioInputsEv',
+           ('address', 'list', 'QList|QtMultimedia:QAudioDevice'),
+           ()),
+      ),
+      'findAudioOutputs': (
+          ('_ZNK21QPlatformAudioDevices16findAudioOutputsEv',
+           ('address', 'list', 'QList|QtMultimedia:QAudioDevice'),
            ()),
       ),
   }
@@ -497,9 +492,10 @@ class QPlatformAudioDevices(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QAudioDevice> QPlatformAudioDevices::findAudioInputs() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QPlatformAudioDevices15findAudioInputsEv',
-    )
+    ritual = 'ritual_ZNK21QPlatformAudioDevices15findAudioInputsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK21QPlatformAudioDevices15findAudioInputsEv'
+    address = self.uglySide.call(ritual)
     from . import QAudioDevice
     return QList[QAudioDevice]._cuteOwning(address)
 
@@ -518,9 +514,10 @@ class QPlatformAudioDevices(QObject):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QList<QAudioDevice> QPlatformAudioDevices::findAudioOutputs() const
-    address = self.uglySide.call(
-        'ritual_ZNK21QPlatformAudioDevices16findAudioOutputsEv',
-    )
+    ritual = 'ritual_ZNK21QPlatformAudioDevices16findAudioOutputsEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK21QPlatformAudioDevices16findAudioOutputsEv'
+    address = self.uglySide.call(ritual)
     from . import QAudioDevice
     return QList[QAudioDevice]._cuteOwning(address)
 

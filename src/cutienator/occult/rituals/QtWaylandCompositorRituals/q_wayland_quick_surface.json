@@ -50,6 +50,7 @@
     "ritual_take_QWaylandQuickSurface": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QWaylandQuickSurface": ["address"],
     "ritual_drop_QWaylandQuickSurface__QQmlListProperty_QObject": [
       "nothing", "address"
     ],

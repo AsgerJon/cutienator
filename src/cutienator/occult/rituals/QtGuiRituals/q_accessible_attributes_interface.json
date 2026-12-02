@@ -16,6 +16,7 @@
     ],
     "ritual_drop_QAccessibleAttributesInterface__QList_QAccessible_Attribute": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN30QAccessibleAttributesInterfaceC1Ev": ["address"]
   }
 }

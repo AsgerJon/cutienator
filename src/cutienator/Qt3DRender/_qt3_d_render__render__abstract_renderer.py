@@ -95,8 +95,8 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   ------------------
 
   1 of the 54 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -167,9 +167,9 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DRender::Render::AbstractRenderer'
 
-  #  A C++ Qt3DRender::Render::AbstractRenderer Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ Qt3DRender::Render::AbstractRenderer Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_Render_AbstractRenderer'
 
   #  The functions Qt calls itself that Qt3DRender::Render::AbstractRenderer
@@ -185,11 +185,6 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       'renderBinJobs': (
           'std::vector<Qt3DCore::QAspectJobPtr> '
           'Qt3DRender::Render::AbstractRenderer::renderBinJobs()',
-      ),
-      'executeCommand': (
-          'QVariant '
-          'Qt3DRender::Render::AbstractRenderer::executeCommand(const '
-          'QStringList &)',
       ),
       'accessOpenGLTexture': (
           'bool '
@@ -426,6 +421,14 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
            ('address', 'address',
             'Qt3DRender:Qt3DRender.Render.RenderSettings'),
            ()),
+      ),
+      'executeCommand': (
+          ('_ZN10Qt3DRender6Render16AbstractRenderer14executeCommandERK5QLi'
+           'stI7QStringE',
+           ('address', 'value', 'QtCore:QVariant'),
+           (
+               ('address', 'list', 'QList|text'),
+           )),
       ),
       'setOpenGLContext': (
           ('_ZN10Qt3DRender6Render16AbstractRenderer16setOpenGLContextEP14Q'
@@ -1201,15 +1204,15 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'Qt3DRender::Render::AbstractRenderer::AbstractRenderer()': the
-    class is abstract, so C++ cannot make one, and the C++ class of ours does
-    not fill in every function it leaves open.
+    class is abstract, so C++ cannot make one, and the Cute++ class does not
+    fill in every function it leaves open.
     """
     raise NotImplementedError(
         "'Qt3DRender.Render.AbstractRenderer.__init__' has no cute function "
         "yet. Qt's "
         "'Qt3DRender::Render::AbstractRenderer::AbstractRenderer()': the "
-        "class is abstract, so C++ cannot make one, and the C++ class of "
-        "ours does not fill in every function it leaves open.")
+        "class is abstract, so C++ cannot make one, and the Cute++ class "
+        "does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1458,11 +1461,13 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(QStringList)
+  @abstract
   def executeCommand(self, args: QStringList) -> QVariant:
     """
-    Calls Qt's 'QVariant
-    Qt3DRender::Render::AbstractRenderer::executeCommand(const QStringList
-    &args)'.
+    Qt's 'QVariant Qt3DRender::Render::AbstractRenderer::executeCommand(const
+    QStringList &args)', an abstract method: a class built on
+    AbstractRenderer writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -1481,15 +1486,6 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     QVariant
       A new cute QVariant around the copy Qt gave back. Python owns it.
     """
-    #  QVariant Qt3DRender::Render::AbstractRenderer::executeCommand(const
-    #      QStringList &args)
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer14executeCommandERK5'
-        'QListI7QStringE',
-        self._valueOf(args),
-    )
-    from ..QtCore import QVariant
-    return QVariant._cuteOwning(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'], object, object, bool)
   def accessOpenGLTexture(

@@ -456,6 +456,7 @@
     "ritual_take_QOpenGLShaderProgram": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QOpenGLShaderProgram": ["address"],
     "ritual_own_ZN20QOpenGLShaderProgram4linkEv": ["bool", "address"],
     "ritual_drop_QOpenGLShaderProgram__QList_float": ["nothing", "address"],
     "ritual_ZN20QOpenGLShaderProgram15setUniformValueEiPA2_Kf": [

@@ -8,6 +8,117 @@
 #include <QtCore/qdebug.h>
 #include <QtCore/QDateTime>
 #include <chrono>
+#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
+#include <QtCore/qdatetime.h>
+#include <QtCore/qcalendar.h>
+#include <QtCore/qdatastream.h>
+#include <QtCore/qdebug.h>
+#include <QtCore/qlocale.h>
+#include <QtCore/qset.h>
+#include <QtCore/private/qcalendarmath_p.h>
+#include <QtCore/private/qdatetime_p.h>
+#ifdef Q_OS_DARWIN
+#include <QtCore/private/qcore_mac_p.h>
+#endif
+#include <QtCore/private/qgregoriancalendar_p.h>
+#include <QtCore/private/qlocale_tools_p.h>
+#include <QtCore/private/qlocaltime_p.h>
+#include <QtCore/private/qnumeric_p.h>
+#include <QtCore/private/qstringconverter_p.h>
+#include <QtCore/private/qstringiterator_p.h>
+#if QT_CONFIG(timezone)
+#endif
+#if QT_CONFIG(datestring)
+#  include <QtCore/private/qttemporalpattern_p.h>
+#endif
+#include <cmath>
+#ifdef Q_OS_WIN
+#  include <QtCore/qt_windows.h>
+#endif
+#include <QtCore/private/qtools_p.h>
+#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  Qt's own code, from here to the line of dashes: taken from
+//  Qt's source, because Qt's library carries it under no name.
+//  Copyright (C) The Qt Company Ltd. It stays under the license
+//  of each file it comes from, as its own SPDX line has it:
+//    LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR
+//      GPL-3.0-only
+//  Each function is as Qt wrote it, with the word
+//  'inline' put before it where Qt did not write it.
+
+using namespace Qt::StringLiterals;
+
+//  from src/corelib/time/qdatetime.cpp, line 2758, as local:qdatetime.cpp:ShortData
+typedef QDateTimePrivate::QDateTimeShortData ShortData;
+
+//  from src/corelib/time/qdatetime.cpp, line 2759, as local:qdatetime.cpp:QDateTimeData
+typedef QDateTimePrivate::QDateTimeData QDateTimeData;
+
+//  from src/corelib/time/qdatetime.cpp, line 3112, as local:qdatetime.cpp:specCanBeSmall
+static inline bool specCanBeSmall(Qt::TimeSpec spec)
+{
+    return spec == Qt::LocalTime || spec == Qt::UTC;
+}
+
+//  from src/corelib/time/qdatetime.cpp, line 3117, as local:qdatetime.cpp:msecsCanBeSmall
+static inline bool msecsCanBeSmall(qint64 msecs)
+{
+    if constexpr (!QDateTimeData::CanBeSmall)
+        return false;
+
+    ShortData sd;
+    sd.msecs = qintptr(msecs);
+    return sd.msecs == msecs;
+}
+
+//  from src/corelib/time/qdatetime.cpp, line 3135, as local:qdatetime.cpp:extractSpec
+static constexpr inline Qt::TimeSpec extractSpec(QDateTimePrivate::StatusFlags status)
+{
+    return Qt::TimeSpec((status & QDateTimePrivate::TimeSpecMask).toInt() >> QDateTimePrivate::TimeSpecShift);
+}
+
+//  from src/corelib/time/qdatetime.cpp, line 3502, as _ZN9QDateTime4DataaSERKS0_
+inline QDateTime::Data &QDateTime::Data::operator=(const Data &other) noexcept
+{
+    if (isShort() ? data == other.data : d == other.d)
+        return *this;
+
+    auto x = d;
+    d = other.d;
+    if (!other.isShort()) {
+        // check if we could shrink
+        if (specCanBeSmall(extractSpec(other.d->m_status)) && msecsCanBeSmall(other.d->m_msecs)) {
+            ShortData sd;
+            sd.msecs = qintptr(other.d->m_msecs);
+            sd.status = (other.d->m_status | QDateTimePrivate::ShortData).toInt();
+            data = sd;
+        } else {
+            // no, have to keep it big
+            other.d->ref.ref();
+        }
+    }
+
+    if (!(quintptr(x) & QDateTimePrivate::ShortData) && !x->ref.deref())
+        delete x;
+    return *this;
+}
+
+//  from src/corelib/time/qdatetime.cpp, line 3533, as _ZNK9QDateTime4Data7isShortEv
+inline bool QDateTime::Data::isShort() const
+{
+    bool b = quintptr(d) & QDateTimePrivate::ShortData;
+
+    // sanity check:
+    Q_ASSERT(b || !d->m_status.testFlag(QDateTimePrivate::ShortData));
+
+    // even if CanBeSmall = false, we have short data for a default-constructed
+    // QDateTime object. But it's unlikely.
+    if constexpr (CanBeSmall)
+        return Q_LIKELY(b);
+    return Q_UNLIKELY(b);
+}
+//  -----------------------------------------------------------------------
 
 //  QDateTime::QDateTime()
 extern "C" Q_DECL_EXPORT

@@ -47,6 +47,7 @@
     "ritual_take_QQuickAttachedPropertyPropagator": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickAttachedPropertyPropagator": ["address"],
     "ritual_own_ZN32QQuickAttachedPropertyPropagator20attachedParentChangeEPS_S0_": [
       "nothing", "address", "address", "address"
     ],

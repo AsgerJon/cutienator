@@ -59,6 +59,7 @@
     "ritual_take_qdesigner_internal_WidgetDataBase": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_qdesigner_internal_WidgetDataBase": ["address"],
     "ritual_own_ZNK18qdesigner_internal14WidgetDataBase4coreEv": [
       "address", "address"
     ],

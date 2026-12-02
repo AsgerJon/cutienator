@@ -63,6 +63,7 @@
     "ritual_ZN12QActionGroupC1ER19QActionGroupPrivateP7QObject": [
       "address", "address", "address"
     ],
-    "ritual_take_QActionGroup": ["bool", "address", "chars", "address"]
+    "ritual_take_QActionGroup": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QActionGroup": ["address"]
   }
 }

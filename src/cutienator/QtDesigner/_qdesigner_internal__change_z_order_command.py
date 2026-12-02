@@ -63,8 +63,8 @@ class ChangeZOrderCommand(qdesigner_internal.QDesignerFormWindowCommand):
   ------------------
 
   1 of the 6 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the C++ class of ours does not fill in every function it
-  leaves open.
+  make one, and the Cute++ class does not fill in every function it leaves
+  open.
 
   What to expect
   --------------
@@ -95,24 +95,20 @@ class ChangeZOrderCommand(qdesigner_internal.QDesignerFormWindowCommand):
   __qt_class__ = 'qdesigner_internal::ChangeZOrderCommand'
 
   #  The functions Qt calls itself that
-  #  qdesigner_internal::ChangeZOrderCommand is the first to declare and that
-  #  cannot be handed to Python yet, each as Qt declares it. A class of a
-  #  program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'reorderWidget': (
-          'QWidgetList '
-          'qdesigner_internal::ChangeZOrderCommand::reorderWidget(const '
-          'QWidgetList &, QWidget *) const',
-      ),
-  }
-
-  #  The functions Qt calls itself that
   #  qdesigner_internal::ChangeZOrderCommand is the first to declare. A class
   #  of a program built on it can write one anew, and Qt then calls that. For
   #  each name: the key C++ knows the function by, what it gives, and what it
   #  takes.
   __virtual_functions__ = {
+      'reorderWidget': (
+          ('_ZNK18qdesigner_internal19ChangeZOrderCommand13reorderWidgetERK'
+           '5QListIP7QWidgetES3_',
+           ('address', 'list', 'QList|QtWidgets:QWidget'),
+           (
+               ('address', 'list', 'QList|QtWidgets:QWidget'),
+               ('address', 'address', 'QtWidgets:QWidget'),
+           )),
+      ),
       'reorder': (
           ('_ZNK18qdesigner_internal19ChangeZOrderCommand7reorderEP7QWidget',
            ('nothing', 'nothing', ''),
@@ -161,15 +157,18 @@ class ChangeZOrderCommand(qdesigner_internal.QDesignerFormWindowCommand):
 
   @overload(QList[QWidget], QWidget)
   @overload(QList[QWidget], NoneType)
+  @abstract
   def reorderWidget(
       self,
       list: QList[QWidget],
       widget: Optional[QWidget],
   ) -> QList[QWidget]:
     """
-    Calls Qt's 'QWidgetList
+    Qt's 'QWidgetList
     qdesigner_internal::ChangeZOrderCommand::reorderWidget(const QWidgetList
-    &list, QWidget *widget) const'.
+    &list, QWidget *widget) const', an abstract method: a class built on
+    ChangeZOrderCommand writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesigner_internal-changezordercommand.html
@@ -192,16 +191,6 @@ class ChangeZOrderCommand(qdesigner_internal.QDesignerFormWindowCommand):
     QList[QWidget]
       A new cute list around the copy Qt gave back. Python owns it.
     """
-    #  QWidgetList
-    #      qdesigner_internal::ChangeZOrderCommand::reorderWidget(const
-    #      QWidgetList &list, QWidget *widget) const
-    address = self.uglySide.call(
-        'ritual_ZNK18qdesigner_internal19ChangeZOrderCommand13reorderWidget'
-        'ERK5QListIP7QWidgetES3_',
-        self._valueOf(list), self._addressOf(widget),
-    )
-    from ..QtWidgets import QWidget
-    return QList[QWidget]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,16 +233,16 @@ class ChangeZOrderCommand(qdesigner_internal.QDesignerFormWindowCommand):
     """
     Qt's 'qdesigner_internal::ChangeZOrderCommand::ChangeZOrderCommand(
     QDesignerFormWindowInterface *formWindow)': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    cannot make one, and the Cute++ class does not fill in every function it
+    leaves open.
     """
     raise NotImplementedError(
         "'qdesigner_internal.ChangeZOrderCommand.__init__' has no cute "
         "function yet. Qt's "
         "'qdesigner_internal::ChangeZOrderCommand::ChangeZOrderCommand(QDesi"
         "gnerFormWindowInterface *formWindow)': the class is abstract, so "
-        "C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+        "C++ cannot make one, and the Cute++ class does not fill in every "
+        "function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

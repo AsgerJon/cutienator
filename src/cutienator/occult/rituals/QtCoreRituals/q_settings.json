@@ -87,6 +87,7 @@
     ],
     "ritual_ZN9QSettings5eventEP6QEvent": ["bool", "address", "address"],
     "ritual_take_QSettings": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QSettings": ["address"],
     "ritual_own_ZN9QSettings5eventEP6QEvent": ["bool", "address", "address"]
   }
 }

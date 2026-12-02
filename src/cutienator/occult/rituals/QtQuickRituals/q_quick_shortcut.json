@@ -71,6 +71,7 @@
     ],
     "ritual_cast_QQuickShortcut_QQmlParserStatus": ["address", "address"],
     "ritual_take_QQuickShortcut": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QQuickShortcut": ["address"],
     "ritual_own_ZN14QQuickShortcut10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN14QQuickShortcut17componentCompleteEv": [
       "nothing", "address"

@@ -139,9 +139,9 @@ class FallbackInputMethod(QVirtualKeyboardAbstractInputMethod):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QtVirtualKeyboard::FallbackInputMethod'
 
-  #  A C++ QtVirtualKeyboard::FallbackInputMethod Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ QtVirtualKeyboard::FallbackInputMethod Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QtVirtualKeyboard_FallbackInputMethod'
 
   #  Fallback Variables
@@ -332,11 +332,14 @@ class FallbackInputMethod(QVirtualKeyboardAbstractInputMethod):
     #  QList<QVirtualKeyboardInputEngine::InputMode>
     #      QtVirtualKeyboard::FallbackInputMethod::inputModes(const QString
     #      &locale)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN17QtVirtualKeyboard19FallbackInputMethod10inputModesERK7Q'
-        'String',
-        locale,
-    )
+        'String')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QtVirtualKeyboard19FallbackInputMethod10inputMode'
+          'sERK7QString')
+    address = self.uglySide.call(ritual, locale)
     return QList[QVirtualKeyboardInputEngine.InputMode]._cuteOwning(address)
 
   @overload(Qt.Key, str, Qt.KeyboardModifiers)

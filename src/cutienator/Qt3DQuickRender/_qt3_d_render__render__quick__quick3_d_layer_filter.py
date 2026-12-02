@@ -147,8 +147,8 @@ class Quick3DLayerFilter(QObject):
   __qt_class__ = 'Qt3DRender::Render::Quick::Quick3DLayerFilter'
 
   #  A C++ Qt3DRender::Render::Quick::Quick3DLayerFilter Python makes is of a
-  #  C++ class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  Cute++ class, in which Python can take functions over. This ritual hands
+  #  one over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DRender_Render_Quick_Quick3DLayerFilter'
 
   #  Fallback Variables

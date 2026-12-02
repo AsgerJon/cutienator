@@ -22,16 +22,18 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QSet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
 
   from ..QtCore import QRectF
+  from . import QGraphicsItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QGraphicsItem = WAIT['QGraphicsItem']
   QRectF = WAIT['QRectF']
 
 
@@ -48,11 +50,12 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGraphicsSceneBspTree that has a ritual and that
-  Python can call so far, 7 names in all: 'initialize', 'clear', 'leafCount',
-  'firstChildIndex', 'parentIndex', 'debug', 'rectForIndex'. It can be made
-  from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QGraphicsSceneBspTree that Python can read are attributes, 3 in all:
-  'nodes', 'leafCnt', 'rect'; see the section 'NAMESPACE'.
+  Python can call so far, 8 names in all: 'initialize', 'clear',
+  'removeItems', 'leafCount', 'firstChildIndex', 'parentIndex', 'debug',
+  'rectForIndex'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QGraphicsSceneBspTree that Python can read are
+  attributes, 3 in all: 'nodes', 'leafCnt', 'rect'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +63,6 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
   - Qt's 'QGraphicsSceneBspTree::~QGraphicsSceneBspTree()': the destructor:
     Python removes its C++ QGraphicsSceneBspTree by it, and has no other use
     for it.
-  - Qt's 'void QGraphicsSceneBspTree::removeItems(const QSet<QGraphicsItem *>
-    &items)': names 'QSet<QGraphicsItem *>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -82,8 +83,8 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
   - A function giving a QGraphicsSceneBspTree back gives a copy the ritual
     made for Python, in a new cute QGraphicsSceneBspTree.
   - Each name of Qt's QGraphicsSceneBspTree that has no cute function yet,
-    'climbTree', 'insertItem', 'items', 'removeItem', 'removeItems', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'climbTree', 'insertItem', 'items', 'removeItem', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QGraphicsSceneBspTree, each a class in here
@@ -662,6 +663,31 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
     #  void QGraphicsSceneBspTree::clear()
     self.uglySide.call('ritual_ZN21QGraphicsSceneBspTree5clearEv')
 
+  @overload(QSet[QGraphicsItem])
+  def removeItems(self, items: QSet[QGraphicsItem]) -> None:
+    """
+    Calls Qt's 'void QGraphicsSceneBspTree::removeItems(const
+    QSet<QGraphicsItem *> &items)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsscenebsptree.html#removeItems
+
+    Parameters
+    ----------
+
+    items : QSet[QGraphicsItem]
+      Passed on as a set of Qt: Qt reads the C++ set, which stays Python's
+      own. A set, frozenset, list or tuple of Python is made into one first,
+      and refused when an element does not fit.
+    """
+    #  void QGraphicsSceneBspTree::removeItems(const QSet<QGraphicsItem *>
+    #      &items)
+    self.uglySide.call(
+        'ritual_ZN21QGraphicsSceneBspTree11removeItemsERK4QSetIP13QGraphics'
+        'ItemE',
+        self._valueOf(items),
+    )
+
   @staticmethod
   def climbTree(*__, **_) -> Never:
     """
@@ -746,15 +772,3 @@ class QGraphicsSceneBspTree(CuteMixin, metaclass=MetaCute):
         "const&)::{lambda(QList<QGraphicsItem*>*)#1}&&, QRectF const&, int) "
         "const', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")
-
-  @staticmethod
-  def removeItems(*__, **_) -> Never:
-    """
-    Qt's 'void QGraphicsSceneBspTree::removeItems(const QSet<QGraphicsItem *>
-    &items)': names 'QSet<QGraphicsItem *>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QGraphicsSceneBspTree.removeItems' has no cute function yet. Qt's "
-        "'void QGraphicsSceneBspTree::removeItems(const QSet<QGraphicsItem "
-        "*> &items)': names 'QSet<QGraphicsItem *>', which has no cute "
-        "class yet.")

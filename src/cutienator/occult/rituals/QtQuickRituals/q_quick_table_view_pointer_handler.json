@@ -27,6 +27,7 @@
     "ritual_take_QQuickTableViewPointerHandler": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuickTableViewPointerHandler": ["address"],
     "ritual_own_ZN29QQuickTableViewPointerHandler15wantsEventPointEPK13QPointerEventRK11QEventPoint": [
       "bool", "address", "address", "address"
     ],

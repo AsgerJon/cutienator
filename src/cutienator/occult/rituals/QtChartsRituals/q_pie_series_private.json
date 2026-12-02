@@ -79,6 +79,7 @@
     "ritual_ZN17QPieSeriesPrivate6q_funcEv": ["address", "address"],
     "ritual_ZNK17QPieSeriesPrivate6q_funcEv": ["address", "address"],
     "ritual_take_QPieSeriesPrivate": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QPieSeriesPrivate": ["address"],
     "ritual_own_ZN17QPieSeriesPrivate16initializeDomainEv": [
       "nothing", "address"
     ],
@@ -137,6 +138,9 @@
     ],
     "ritual_own_ZN17QPieSeriesPrivate20initializeAnimationsE6QFlagsIN6QChart15AnimationOptionEEiR12QEasingCurve": [
       "nothing", "address", "int", "int", "address"
+    ],
+    "ritual_own_ZN17QPieSeriesPrivate19createLegendMarkersEP7QLegend": [
+      "address", "address", "address"
     ]
   }
 }

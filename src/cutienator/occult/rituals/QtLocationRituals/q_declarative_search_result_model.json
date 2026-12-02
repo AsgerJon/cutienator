@@ -153,6 +153,7 @@
     "ritual_take_QDeclarativeSearchResultModel": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QDeclarativeSearchResultModel": ["address"],
     "ritual_own_ZNK29QDeclarativeSearchResultModel8rowCountERK11QModelIndex": [
       "int", "address", "address"
     ],
@@ -230,6 +231,9 @@
     ],
     "ritual_set_29QDeclarativeSearchResultModel13m_incremental": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZNK29QDeclarativeSearchResultModel9roleNamesEv": [
+      "address", "address"
     ]
   }
 }

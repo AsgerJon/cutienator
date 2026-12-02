@@ -28,7 +28,7 @@ from ..QtWidgets import QDialog, QWidget
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject
   from . import QDesignerDialogGuiInterface, QDesignerFormEditorInterface
@@ -59,9 +59,10 @@ class SignalSlotDialog(QDialog):
   -----------
 
   Every function of Qt's qdesigner_internal::SignalSlotDialog that has a
-  ritual and that Python can call so far, 7 names in all: 'metaObject', 'tr',
+  ritual and that Python can call so far, 9 names in all: 'metaObject', 'tr',
   'showDialog', 'editMetaDataBase', 'editPromotedClass',
-  'fakeMethodsToMetaDataBase', 'slotCheckSignature'. It can be made from
+  'fakeMethodsFromMetaDataBase', 'fakeMethodsToMetaDataBase',
+  'existingMethodsFromMemberSheet', 'slotCheckSignature'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
   qdesigner_internal::SignalSlotDialog that Python can read are attributes, 5
   in all: 'm_focusMode', 'm_ui', 'm_dialogGui', 'm_slotPanel',
@@ -78,16 +79,6 @@ class SignalSlotDialog(QDialog):
   - Qt's 'qdesigner_internal::SignalSlotDialog::~SignalSlotDialog()': the
     destructor: Python never removes a C++
     qdesigner_internal::SignalSlotDialog.
-  - Qt's 'void
-    qdesigner_internal::SignalSlotDialog::fakeMethodsFromMetaDataBase(
-    QDesignerFormEditorInterface *core, QObject *o, QStringList &slotList,
-    QStringList &signalList)': names 'QStringList', which has no cute class
-    yet.
-  - Qt's 'void
-    qdesigner_internal::SignalSlotDialog::existingMethodsFromMemberSheet(
-    QDesignerFormEditorInterface *core, QObject *o, QStringList &slotList,
-    QStringList &signalList)': names 'QStringList', which has no cute class
-    yet.
   - Qt's 'writes the data member ::Ui::SignalSlotDialogClass *
     qdesigner_internal::SignalSlotDialog::m_ui': a data member of a type
     Python has no way to hand over yet.
@@ -112,10 +103,6 @@ class SignalSlotDialog(QDialog):
     qdesigner_internal::SignalSlotDialog. Every call on the cute object, and
     every use of it as an argument, then raises 'RuntimeError', and nothing
     reaches C++.
-  - Each name of Qt's qdesigner_internal::SignalSlotDialog that has no cute
-    function yet, 'existingMethodsFromMemberSheet',
-    'fakeMethodsFromMetaDataBase', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside qdesigner_internal::SignalSlotDialog, each a
@@ -424,6 +411,64 @@ class SignalSlotDialog(QDialog):
   @overload(QDesignerFormEditorInterface, NoneType, QStringList, QStringList)
   @overload(NoneType, QObject, QStringList, QStringList)
   @overload(NoneType, NoneType, QStringList, QStringList)
+  def fakeMethodsFromMetaDataBase(
+      core: Optional[QDesignerFormEditorInterface],
+      o: Optional[QObject],
+      slotList: QStringList,
+      signalList: QStringList,
+  ) -> Tuple[QStringList, QStringList]:
+    """
+    Calls Qt's 'void
+    qdesigner_internal::SignalSlotDialog::fakeMethodsFromMetaDataBase(
+    QDesignerFormEditorInterface *core, QObject *o, QStringList &slotList,
+    QStringList &signalList)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-signalslotdialog.html
+
+    Parameters
+    ----------
+
+    core : Optional[QDesignerFormEditorInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slotList : QStringList
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    signalList : QStringList
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[QStringList, QStringList]
+      What Qt left in 'slotList' and 'signalList', in that order.
+    """
+    #  void
+    #      qdesigner_internal::SignalSlotDialog::fakeMethodsFromMetaDataBase(
+    #      QDesignerFormEditorInterface *core, QObject *o, QStringList
+    #      &slotList, QStringList &signalList)
+    Rituals.call(
+        'ritual_ZN18qdesigner_internal16SignalSlotDialog27fakeMethodsFromMe'
+        'taDataBaseEP28QDesignerFormEditorInterfaceP7QObjectR5QListI7QStrin'
+        'gES8_',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(o, 'QObject'),
+        CuteMixin._valueOf(slotList), CuteMixin._valueOf(signalList),
+    )
+    return slotList, signalList
+
+  @staticmethod
+  @overload(QDesignerFormEditorInterface, QObject, QStringList, QStringList)
+  @overload(QDesignerFormEditorInterface, NoneType, QStringList, QStringList)
+  @overload(NoneType, QObject, QStringList, QStringList)
+  @overload(NoneType, NoneType, QStringList, QStringList)
   def fakeMethodsToMetaDataBase(
       core: Optional[QDesignerFormEditorInterface],
       o: Optional[QObject],
@@ -471,6 +516,63 @@ class SignalSlotDialog(QDialog):
         CuteMixin._valueOf(slotList), CuteMixin._valueOf(signalList),
     )
 
+  @staticmethod
+  @overload(QDesignerFormEditorInterface, QObject, QStringList, QStringList)
+  @overload(QDesignerFormEditorInterface, NoneType, QStringList, QStringList)
+  @overload(NoneType, QObject, QStringList, QStringList)
+  @overload(NoneType, NoneType, QStringList, QStringList)
+  def existingMethodsFromMemberSheet(
+      core: Optional[QDesignerFormEditorInterface],
+      o: Optional[QObject],
+      slotList: QStringList,
+      signalList: QStringList,
+  ) -> Tuple[QStringList, QStringList]:
+    """
+    Calls Qt's 'void
+    qdesigner_internal::SignalSlotDialog::existingMethodsFromMemberSheet(
+    QDesignerFormEditorInterface *core, QObject *o, QStringList &slotList,
+    QStringList &signalList)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-signalslotdialog.html
+
+    Parameters
+    ----------
+
+    core : Optional[QDesignerFormEditorInterface]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    o : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    slotList : QStringList
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    signalList : QStringList
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    Returns
+    -------
+
+    Tuple[QStringList, QStringList]
+      What Qt left in 'slotList' and 'signalList', in that order.
+    """
+    #  void qdesigner_internal::SignalSlotDialog::
+    #      existingMethodsFromMemberSheet(QDesignerFormEditorInterface *core,
+    #      QObject *o, QStringList &slotList, QStringList &signalList)
+    Rituals.call(
+        'ritual_ZN18qdesigner_internal16SignalSlotDialog30existingMethodsFr'
+        'omMemberSheetEP28QDesignerFormEditorInterfaceP7QObjectR5QListI7QSt'
+        'ringES8_',
+        CuteMixin._addressOf(core), CuteMixin._addressOf(o, 'QObject'),
+        CuteMixin._valueOf(slotList), CuteMixin._valueOf(signalList),
+    )
+    return slotList, signalList
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -479,9 +581,9 @@ class SignalSlotDialog(QDialog):
   #  The class of Qt this class stands for.
   __qt_class__ = 'qdesigner_internal::SignalSlotDialog'
 
-  #  A C++ qdesigner_internal::SignalSlotDialog Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ qdesigner_internal::SignalSlotDialog Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_qdesigner_internal_SignalSlotDialog'
 
   #  Fallback Variables
@@ -811,37 +913,3 @@ class SignalSlotDialog(QDialog):
         signature, ctypes.addressof(ok),
     )
     return ok.value
-
-  @staticmethod
-  def existingMethodsFromMemberSheet(*__, **_) -> Never:
-    """
-    Qt's 'void
-    qdesigner_internal::SignalSlotDialog::existingMethodsFromMemberSheet(
-    QDesignerFormEditorInterface *core, QObject *o, QStringList &slotList,
-    QStringList &signalList)': names 'QStringList', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.SignalSlotDialog.existingMethodsFromMemberSheet"
-        "' has no cute function yet. Qt's 'void "
-        "qdesigner_internal::SignalSlotDialog::existingMethodsFromMemberShee"
-        "t(QDesignerFormEditorInterface *core, QObject *o, QStringList "
-        "&slotList, QStringList &signalList)': names 'QStringList', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def fakeMethodsFromMetaDataBase(*__, **_) -> Never:
-    """
-    Qt's 'void
-    qdesigner_internal::SignalSlotDialog::fakeMethodsFromMetaDataBase(
-    QDesignerFormEditorInterface *core, QObject *o, QStringList &slotList,
-    QStringList &signalList)': names 'QStringList', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'qdesigner_internal.SignalSlotDialog.fakeMethodsFromMetaDataBase' "
-        "has no cute function yet. Qt's 'void "
-        "qdesigner_internal::SignalSlotDialog::fakeMethodsFromMetaDataBase(Q"
-        "DesignerFormEditorInterface *core, QObject *o, QStringList "
-        "&slotList, QStringList &signalList)': names 'QStringList', which "
-        "has no cute class yet.")

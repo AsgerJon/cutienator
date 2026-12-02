@@ -95,3 +95,46 @@ void ritual_set_19Scatter3DController18InsertRemoveRecord8m_series(
     QAbstract3DSeries *value) {
   self->m_series = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QList<Scatter3DController::InsertRemoveRecord>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Scatter3DController::InsertRemoveRecord> *ritual_list_make_Scatter3DController__InsertRemoveRecord() {
+  return new QList<Scatter3DController::InsertRemoveRecord>();
+}
+
+//  void QList<Scatter3DController::InsertRemoveRecord>::append(const
+//      Scatter3DController::InsertRemoveRecord &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Scatter3DController__InsertRemoveRecord(
+    QList<Scatter3DController::InsertRemoveRecord> *self,
+    const Scatter3DController::InsertRemoveRecord *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<Scatter3DController::InsertRemoveRecord>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Scatter3DController__InsertRemoveRecord(
+    const QList<Scatter3DController::InsertRemoveRecord> *self) {
+  return self->size();
+}
+
+//  const Scatter3DController::InsertRemoveRecord
+//      &QList<Scatter3DController::InsertRemoveRecord>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+Scatter3DController::InsertRemoveRecord *ritual_list_at_Scatter3DController__InsertRemoveRecord(
+    const QList<Scatter3DController::InsertRemoveRecord> *self,
+    long long index) {
+  return new Scatter3DController::InsertRemoveRecord(self->at(index));
+}
+
+//  QList<Scatter3DController::InsertRemoveRecord>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Scatter3DController__InsertRemoveRecord(
+    QList<Scatter3DController::InsertRemoveRecord> *self) {
+  delete self;
+}

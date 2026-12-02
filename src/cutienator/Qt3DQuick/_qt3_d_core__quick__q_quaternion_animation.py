@@ -177,9 +177,9 @@ class QQuaternionAnimation(QQuickPropertyAnimation):
   #  of it; see 'CuteSpace'.
   __implicit_from__ = ('QObject',)
 
-  #  A C++ Qt3DCore::Quick::QQuaternionAnimation Python makes is of a C++
-  #  class of ours, in which Python can take functions over. This ritual
-  #  hands one over; see 'CuteMixin._takeOver'.
+  #  A C++ Qt3DCore::Quick::QQuaternionAnimation Python makes is of a Cute++
+  #  class, in which Python can take functions over. This ritual hands one
+  #  over; see 'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_Qt3DCore_Quick_QQuaternionAnimation'
 
   #  Fallback Variables

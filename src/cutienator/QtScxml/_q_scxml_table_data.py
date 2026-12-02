@@ -44,8 +44,8 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
   ------------------
 
   3 of the 12 functions Qt declares: 2 takes or gives a type that cannot be
-  passed yet; 1 the class is abstract, so C++ cannot make one, and the C++
-  class of ours does not fill in every function it leaves open.
+  passed yet; 1 the class is abstract, so C++ cannot make one, and the Cute++
+  class does not fill in every function it leaves open.
 
   What to expect
   --------------
@@ -75,8 +75,8 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QScxmlTableData'
 
-  #  A C++ QScxmlTableData Python makes is of a C++ class of ours, in which
-  #  Python can take functions over. This ritual hands one over; see
+  #  A C++ QScxmlTableData Python makes is of a Cute++ class, in which Python
+  #  can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QScxmlTableData'
 
@@ -372,14 +372,14 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QScxmlTableData::QScxmlTableData()': the class is abstract, so C++
-    cannot make one, and the C++ class of ours does not fill in every
-    function it leaves open.
+    cannot make one, and the Cute++ class does not fill in every function it
+    leaves open.
     """
     raise NotImplementedError(
         "'QScxmlTableData.__init__' has no cute function yet. Qt's "
         "'QScxmlTableData::QScxmlTableData()': the class is abstract, so "
-        "C++ cannot make one, and the C++ class of ours does not fill in "
-        "every function it leaves open.")
+        "C++ cannot make one, and the Cute++ class does not fill in every "
+        "function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

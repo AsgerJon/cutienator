@@ -136,6 +136,7 @@
       "address", "address", "address"
     ],
     "ritual_take_QHelpEngineCore": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QHelpEngineCore": ["address"],
     "ritual_drop_QHelpEngineCore__QList_QStringList": ["nothing", "address"],
     "ritual_drop_QHelpEngineCore__QFuture_std_shared_ptr_QHelpContentItem": [
       "nothing", "address"

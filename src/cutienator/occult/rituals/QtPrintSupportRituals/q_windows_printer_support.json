@@ -36,6 +36,9 @@
     ],
     "ritual_drop_QWindowsPrinterSupport__QPrintDevice": [
       "nothing", "address"
+    ],
+    "ritual_own_ZNK22QWindowsPrinterSupport23availablePrintDeviceIdsEv": [
+      "address", "address"
     ]
   }
 }

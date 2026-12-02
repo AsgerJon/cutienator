@@ -66,6 +66,7 @@
     "ritual_ZN13QWindowsStyle6d_funcEv": ["address", "address"],
     "ritual_ZNK13QWindowsStyle6d_funcEv": ["address", "address"],
     "ritual_take_QWindowsStyle": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWindowsStyle": ["address"],
     "ritual_own_ZN13QWindowsStyle6polishEP12QApplication": [
       "nothing", "address", "address"
     ],

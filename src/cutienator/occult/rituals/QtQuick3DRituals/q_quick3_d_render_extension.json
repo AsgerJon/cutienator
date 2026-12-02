@@ -33,6 +33,7 @@
     "ritual_take_QQuick3DRenderExtension": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QQuick3DRenderExtension": ["address"],
     "ritual_own_ZN23QQuick3DRenderExtension17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ]

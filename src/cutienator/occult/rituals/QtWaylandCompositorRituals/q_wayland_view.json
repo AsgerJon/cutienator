@@ -58,6 +58,7 @@
       "nothing", "address"
     ],
     "ritual_take_QWaylandView": ["bool", "address", "chars", "address"],
+    "ritual_method_list_QWaylandView": ["address"],
     "ritual_own_ZN12QWaylandView15bufferCommittedERK17QWaylandBufferRefRK7QRegion": [
       "nothing", "address", "address", "address"
     ],

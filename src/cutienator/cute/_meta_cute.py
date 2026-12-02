@@ -275,6 +275,9 @@ class MetaCute(ABCMeta):
     try:
       super().__init__(name, bases, space, **kwargs)
       mcls._placeSignals(cls)
+      #  The extra method list of a class of a program with signals of
+      #  its own, as moc writes the method list of a class of C++.
+      Signal.settleClass(cls)
       madeClasses[known] = cls
       mcls._settleReady()
     except BaseException:

@@ -184,6 +184,12 @@ inline bool QSSGRenderDataHelpers::updateGlobalNodeDataIndexed(QSSGRenderNode *n
 {
     return calcGlobalNodeDataIndexedImpl<Strategy::Update>(node, version, globalTransforms, globalOpacities);
 }
+
+//  from ../qtquick3d/src/runtimerender/rendererimpl/qssgrenderdata.cpp, line 667, as _ZN21QSSGRenderDataHelpers26calcGlobalVariablesIndexedEP14QSSGRenderNodetRSt6vectorI10QMatrix4x4SaIS3_EERS2_IfSaIfEE
+inline bool QSSGRenderDataHelpers::calcGlobalVariablesIndexed(QSSGRenderNode *node, const VersionType version, QSSGGlobalRenderNodeData::GlobalTransformStore &globalTransforms, QSSGGlobalRenderNodeData::GlobalOpacityStore &globalOpacities)
+{
+    return calcGlobalNodeDataIndexedImpl<Strategy::Initial>(node, version, globalTransforms, globalOpacities);
+}
 //  -----------------------------------------------------------------------
 
 //  bool QSSGRenderDataHelpers::calcInstanceTransforms(QSSGRenderNode *node,

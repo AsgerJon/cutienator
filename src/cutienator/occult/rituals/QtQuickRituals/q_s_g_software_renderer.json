@@ -24,6 +24,7 @@
     "ritual_take_QSGSoftwareRenderer": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_method_list_QSGSoftwareRenderer": ["address"],
     "ritual_get_19QSGSoftwareRenderer13m_paintDevice": ["address", "address"],
     "ritual_set_19QSGSoftwareRenderer13m_paintDevice": [
       "nothing", "address", "address"

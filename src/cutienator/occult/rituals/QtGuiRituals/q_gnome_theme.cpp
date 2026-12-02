@@ -73,12 +73,15 @@ typedef void * (*CuteQGnomeThemeCall19)(const void *, int, int *);
 typedef const QPixmap * (*CuteQGnomeThemeCall20)(const void *, int, const QSizeF *, int *);
 typedef void * (*CuteQGnomeThemeCall21)(const void *, const QString *, int *);
 #if QT_CONFIG(shortcut)
-typedef const QKeySequence * (*CuteQGnomeThemeCall22)(const void *, int, int *);
+typedef const QList<QKeySequence> * (*CuteQGnomeThemeCall22)(const void *, int, int *);
+#endif  // QT_CONFIG(shortcut)
+#if QT_CONFIG(shortcut)
+typedef const QKeySequence * (*CuteQGnomeThemeCall23)(const void *, int, int *);
 #endif  // QT_CONFIG(shortcut)
 class CuteQGnomeTheme : public QGnomeTheme {
 public:
   using QGnomeTheme::QGnomeTheme;
-  void *taken[23] = {};
+  void *taken[24] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK14QPlatformTheme9themeHintENS_9ThemeHintE")) {
@@ -188,8 +191,14 @@ public:
       return true;
     }
 #if QT_CONFIG(shortcut)
-    if (!std::strcmp(key, "_ZNK14QPlatformTheme22standardButtonShortcutEi")) {
+    if (!std::strcmp(key, "_ZNK14QPlatformTheme11keyBindingsEN12QKeySequence11StandardKeyE")) {
       taken[22] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(shortcut)
+#if QT_CONFIG(shortcut)
+    if (!std::strcmp(key, "_ZNK14QPlatformTheme22standardButtonShortcutEi")) {
+      taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(shortcut)
@@ -199,10 +208,10 @@ public:
   //  QVariant QGnomeTheme::themeHint(ThemeHint hint) const
   QVariant themeHint(QPlatformTheme::ThemeHint hint) const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGnomeThemeCall0 call = reinterpret_cast<CuteQGnomeThemeCall0>(taken[0]);
-      const QVariant * given = call(this, static_cast<int>(hint), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall0 cuteCall = reinterpret_cast<CuteQGnomeThemeCall0>(taken[0]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(hint), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGnomeTheme::themeHint(hint);
   }
@@ -213,10 +222,10 @@ public:
       const QFileInfo &fileInfo,
       QPlatformTheme::IconOptions a1) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGnomeThemeCall1 call = reinterpret_cast<CuteQGnomeThemeCall1>(taken[1]);
-      const QIcon * given = call(this, &fileInfo, static_cast<int>(a1.toInt()), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall1 cuteCall = reinterpret_cast<CuteQGnomeThemeCall1>(taken[1]);
+      const QIcon * cuteGiven = cuteCall(this, &fileInfo, static_cast<int>(a1.toInt()), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGnomeTheme::fileIcon(fileInfo, a1);
   }
@@ -224,10 +233,10 @@ public:
   //  const QFont *QGnomeTheme::font(Font type) const
   const QFont *font(QPlatformTheme::Font type) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGnomeThemeCall2 call = reinterpret_cast<CuteQGnomeThemeCall2>(taken[2]);
-      void * given = call(this, static_cast<int>(type), &handled);
-      if (handled) return static_cast<const QFont *>(given);
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall2 cuteCall = reinterpret_cast<CuteQGnomeThemeCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, static_cast<int>(type), &cuteHandled);
+      if (cuteHandled) return static_cast<const QFont *>(cuteGiven);
     }
     return QGnomeTheme::font(type);
   }
@@ -235,13 +244,13 @@ public:
   //  QString QGnomeTheme::standardButtonText(int button) const
   QString standardButtonText(int button) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGnomeThemeCall3 call = reinterpret_cast<CuteQGnomeThemeCall3>(taken[3]);
-      QString * given = call(this, button, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall3 cuteCall = reinterpret_cast<CuteQGnomeThemeCall3>(taken[3]);
+      QString * cuteGiven = cuteCall(this, button, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QGnomeTheme::standardButtonText(button);
@@ -250,13 +259,13 @@ public:
   //  QString QGnomeTheme::gtkFontName() const
   QString gtkFontName() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGnomeThemeCall4 call = reinterpret_cast<CuteQGnomeThemeCall4>(taken[4]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall4 cuteCall = reinterpret_cast<CuteQGnomeThemeCall4>(taken[4]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QGnomeTheme::gtkFontName();
@@ -265,10 +274,10 @@ public:
   //  void QGnomeTheme::requestColorScheme(Qt::ColorScheme a0)
   void requestColorScheme(Qt::ColorScheme a0) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGnomeThemeCall5 call = reinterpret_cast<CuteQGnomeThemeCall5>(taken[5]);
-      call(this, static_cast<int>(a0), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall5 cuteCall = reinterpret_cast<CuteQGnomeThemeCall5>(taken[5]);
+      cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return;
     }
     QGnomeTheme::requestColorScheme(a0);
   }
@@ -276,10 +285,10 @@ public:
   //  Qt::ColorScheme QGnomeTheme::colorScheme() const
   Qt::ColorScheme colorScheme() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGnomeThemeCall6 call = reinterpret_cast<CuteQGnomeThemeCall6>(taken[6]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<Qt::ColorScheme>(given);
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall6 cuteCall = reinterpret_cast<CuteQGnomeThemeCall6>(taken[6]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt::ColorScheme>(cuteGiven);
     }
     return QGnomeTheme::colorScheme();
   }
@@ -288,10 +297,10 @@ public:
   //  void QGnomeTheme::updateColorScheme(Qt::ColorScheme a0)
   void updateColorScheme(Qt::ColorScheme a0) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQGnomeThemeCall7 call = reinterpret_cast<CuteQGnomeThemeCall7>(taken[7]);
-      call(this, static_cast<int>(a0), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall7 cuteCall = reinterpret_cast<CuteQGnomeThemeCall7>(taken[7]);
+      cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return;
     }
     QGnomeTheme::updateColorScheme(a0);
   }
@@ -301,10 +310,10 @@ public:
   //  void QGnomeTheme::updateHighContrast(Qt::ContrastPreference a0)
   void updateHighContrast(Qt::ContrastPreference a0) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQGnomeThemeCall8 call = reinterpret_cast<CuteQGnomeThemeCall8>(taken[8]);
-      call(this, static_cast<int>(a0), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall8 cuteCall = reinterpret_cast<CuteQGnomeThemeCall8>(taken[8]);
+      cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return;
     }
     QGnomeTheme::updateHighContrast(a0);
   }
@@ -314,10 +323,10 @@ public:
   //  void QGnomeTheme::updateReducedMotion(Qt::MotionPreference a0)
   void updateReducedMotion(Qt::MotionPreference a0) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQGnomeThemeCall9 call = reinterpret_cast<CuteQGnomeThemeCall9>(taken[9]);
-      call(this, static_cast<int>(a0), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall9 cuteCall = reinterpret_cast<CuteQGnomeThemeCall9>(taken[9]);
+      cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return;
     }
     QGnomeTheme::updateReducedMotion(a0);
   }
@@ -327,10 +336,10 @@ public:
   //  QPlatformMenuBar *QGnomeTheme::createPlatformMenuBar() const
   QPlatformMenuBar *createPlatformMenuBar() const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQGnomeThemeCall10 call = reinterpret_cast<CuteQGnomeThemeCall10>(taken[10]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformMenuBar *>(given);
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall10 cuteCall = reinterpret_cast<CuteQGnomeThemeCall10>(taken[10]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformMenuBar *>(cuteGiven);
     }
     return QGnomeTheme::createPlatformMenuBar();
   }
@@ -340,10 +349,10 @@ public:
   //  Qt::ContrastPreference QGnomeTheme::contrastPreference() const
   Qt::ContrastPreference contrastPreference() const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQGnomeThemeCall11 call = reinterpret_cast<CuteQGnomeThemeCall11>(taken[11]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<Qt::ContrastPreference>(given);
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall11 cuteCall = reinterpret_cast<CuteQGnomeThemeCall11>(taken[11]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt::ContrastPreference>(cuteGiven);
     }
     return QGnomeTheme::contrastPreference();
   }
@@ -353,10 +362,10 @@ public:
   //  Qt::MotionPreference QGnomeTheme::motionPreference() const
   Qt::MotionPreference motionPreference() const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQGnomeThemeCall12 call = reinterpret_cast<CuteQGnomeThemeCall12>(taken[12]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<Qt::MotionPreference>(given);
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall12 cuteCall = reinterpret_cast<CuteQGnomeThemeCall12>(taken[12]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt::MotionPreference>(cuteGiven);
     }
     return QGnomeTheme::motionPreference();
   }
@@ -369,10 +378,10 @@ public:
   //      const
   QPlatformSystemTrayIcon *createPlatformSystemTrayIcon() const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQGnomeThemeCall13 call = reinterpret_cast<CuteQGnomeThemeCall13>(taken[13]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformSystemTrayIcon *>(given);
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall13 cuteCall = reinterpret_cast<CuteQGnomeThemeCall13>(taken[13]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformSystemTrayIcon *>(cuteGiven);
     }
     return QGnomeTheme::createPlatformSystemTrayIcon();
   }
@@ -383,10 +392,10 @@ public:
   //  QPlatformMenuItem *QPlatformTheme::createPlatformMenuItem() const
   QPlatformMenuItem *createPlatformMenuItem() const override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQGnomeThemeCall14 call = reinterpret_cast<CuteQGnomeThemeCall14>(taken[14]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformMenuItem *>(given);
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall14 cuteCall = reinterpret_cast<CuteQGnomeThemeCall14>(taken[14]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformMenuItem *>(cuteGiven);
     }
     return QPlatformTheme::createPlatformMenuItem();
   }
@@ -394,10 +403,10 @@ public:
   //  QPlatformMenu *QPlatformTheme::createPlatformMenu() const
   QPlatformMenu *createPlatformMenu() const override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQGnomeThemeCall15 call = reinterpret_cast<CuteQGnomeThemeCall15>(taken[15]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformMenu *>(given);
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall15 cuteCall = reinterpret_cast<CuteQGnomeThemeCall15>(taken[15]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformMenu *>(cuteGiven);
     }
     return QPlatformTheme::createPlatformMenu();
   }
@@ -405,10 +414,10 @@ public:
   //  void QPlatformTheme::showPlatformMenuBar()
   void showPlatformMenuBar() override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQGnomeThemeCall16 call = reinterpret_cast<CuteQGnomeThemeCall16>(taken[16]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall16 cuteCall = reinterpret_cast<CuteQGnomeThemeCall16>(taken[16]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformTheme::showPlatformMenuBar();
   }
@@ -417,10 +426,10 @@ public:
   bool usePlatformNativeDialog(
       QPlatformTheme::DialogType type) const override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQGnomeThemeCall17 call = reinterpret_cast<CuteQGnomeThemeCall17>(taken[17]);
-      bool given = call(this, static_cast<int>(type), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall17 cuteCall = reinterpret_cast<CuteQGnomeThemeCall17>(taken[17]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(type), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlatformTheme::usePlatformNativeDialog(type);
   }
@@ -431,10 +440,10 @@ public:
   QPlatformDialogHelper *createPlatformDialogHelper(
       QPlatformTheme::DialogType type) const override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQGnomeThemeCall18 call = reinterpret_cast<CuteQGnomeThemeCall18>(taken[18]);
-      void * given = call(this, static_cast<int>(type), &handled);
-      if (handled) return static_cast<QPlatformDialogHelper *>(given);
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall18 cuteCall = reinterpret_cast<CuteQGnomeThemeCall18>(taken[18]);
+      void * cuteGiven = cuteCall(this, static_cast<int>(type), &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformDialogHelper *>(cuteGiven);
     }
     return QPlatformTheme::createPlatformDialogHelper(type);
   }
@@ -442,10 +451,10 @@ public:
   //  const QPalette *QPlatformTheme::palette(Palette type) const
   const QPalette *palette(QPlatformTheme::Palette type) const override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQGnomeThemeCall19 call = reinterpret_cast<CuteQGnomeThemeCall19>(taken[19]);
-      void * given = call(this, static_cast<int>(type), &handled);
-      if (handled) return static_cast<const QPalette *>(given);
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall19 cuteCall = reinterpret_cast<CuteQGnomeThemeCall19>(taken[19]);
+      void * cuteGiven = cuteCall(this, static_cast<int>(type), &cuteHandled);
+      if (cuteHandled) return static_cast<const QPalette *>(cuteGiven);
     }
     return QPlatformTheme::palette(type);
   }
@@ -456,10 +465,10 @@ public:
       QPlatformTheme::StandardPixmap sp,
       const QSizeF &size) const override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQGnomeThemeCall20 call = reinterpret_cast<CuteQGnomeThemeCall20>(taken[20]);
-      const QPixmap * given = call(this, static_cast<int>(sp), &size, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall20 cuteCall = reinterpret_cast<CuteQGnomeThemeCall20>(taken[20]);
+      const QPixmap * cuteGiven = cuteCall(this, static_cast<int>(sp), &size, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlatformTheme::standardPixmap(sp, size);
   }
@@ -468,22 +477,37 @@ public:
   //      &iconName) const
   QIconEngine *createIconEngine(const QString &iconName) const override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQGnomeThemeCall21 call = reinterpret_cast<CuteQGnomeThemeCall21>(taken[21]);
-      void * given = call(this, &iconName, &handled);
-      if (handled) return static_cast<QIconEngine *>(given);
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall21 cuteCall = reinterpret_cast<CuteQGnomeThemeCall21>(taken[21]);
+      void * cuteGiven = cuteCall(this, &iconName, &cuteHandled);
+      if (cuteHandled) return static_cast<QIconEngine *>(cuteGiven);
     }
     return QPlatformTheme::createIconEngine(iconName);
   }
 
 #if QT_CONFIG(shortcut)
+  //  QList<QKeySequence>
+  //      QPlatformTheme::keyBindings(QKeySequence::StandardKey key) const
+  QList<QKeySequence> keyBindings(
+      QKeySequence::StandardKey key) const override {
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall22 cuteCall = reinterpret_cast<CuteQGnomeThemeCall22>(taken[22]);
+      const QList<QKeySequence> * cuteGiven = cuteCall(this, static_cast<int>(key), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QPlatformTheme::keyBindings(key);
+  }
+#endif  // QT_CONFIG(shortcut)
+
+#if QT_CONFIG(shortcut)
   //  QKeySequence QPlatformTheme::standardButtonShortcut(int button) const
   QKeySequence standardButtonShortcut(int button) const override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQGnomeThemeCall22 call = reinterpret_cast<CuteQGnomeThemeCall22>(taken[22]);
-      const QKeySequence * given = call(this, button, &handled);
-      if (handled && given) return *given;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQGnomeThemeCall23 cuteCall = reinterpret_cast<CuteQGnomeThemeCall23>(taken[23]);
+      const QKeySequence * cuteGiven = cuteCall(this, button, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlatformTheme::standardButtonShortcut(button);
   }

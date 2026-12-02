@@ -19,13 +19,13 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QList
-from . import QCommonListViewBase
+from . import QBspTree, QCommonListViewBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QModelIndex, QPoint, QRect, QSize
   from ..QtGui import QDragLeaveEvent, QDragMoveEvent, QDropEvent
@@ -68,14 +68,14 @@ class QIconModeViewBase(QCommonListViewBase):
   -----------
 
   Every function of Qt's QIconModeViewBase that has a ritual and that Python
-  can call so far, 24 names in all: 'itemIndex', 'indexToListViewItem',
+  can call so far, 25 names in all: 'itemIndex', 'indexToListViewItem',
   'doBatchedItemLayout', 'clear', 'setRowCount', 'intersectingSet',
   'scrollContentsBy', 'dataChanged', 'appendHiddenRow', 'removeHiddenRow',
   'setPositionForIndex', 'filterDragMoveEvent', 'filterDragLeaveEvent',
   'filterDropEvent', 'filterStartDrag', 'initBspTree', 'initDynamicLayout',
-  'doDynamicLayout', 'itemsRect', 'draggedItemsRect', 'snapToGrid',
-  'updateContentsSize', 'draggedItemsDelta', 'moveItem'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
+  'doDynamicLayout', 'addLeaf', 'itemsRect', 'draggedItemsRect',
+  'snapToGrid', 'updateContentsSize', 'draggedItemsDelta', 'moveItem'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
   QIconModeViewBase that Python can read are attributes, 6 in all: 'tree',
   'items', 'moved', 'draggedItems', 'draggedItemsPos', 'interSectingVector';
   see the section 'NAMESPACE'.
@@ -83,9 +83,6 @@ class QIconModeViewBase(QCommonListViewBase):
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QIconModeViewBase::addLeaf(QList<int> &leaf, const QRect
-    &area, uint visited, QBspTree::Data data)': names 'QList<int>', which has
-    no cute class yet.
   - Qt's 'QIconModeViewBase::~QIconModeViewBase()': the destructor: Python
     removes its C++ QIconModeViewBase by it, and has no other use for it.
   - Qt's 'writes the data member QList<QModelIndex> *
@@ -109,14 +106,58 @@ class QIconModeViewBase(QCommonListViewBase):
     is as in C++.
   - A function giving a QIconModeViewBase back gives a copy the ritual made
     for Python, in a new cute QIconModeViewBase.
-  - Each name of Qt's QIconModeViewBase that has no cute function yet,
-    'addLeaf', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  @overload(QList[int], QRect, int, QBspTree.Data)
+  def addLeaf(
+      leaf: QList[int],
+      area: QRect,
+      visited: int,
+      data: QBspTree.Data,
+  ) -> QList[int]:
+    """
+    Calls Qt's 'void QIconModeViewBase::addLeaf(QList<int> &leaf, const QRect
+    &area, uint visited, QBspTree::Data data)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qiconmodeviewbase.html#addLeaf
+
+    Parameters
+    ----------
+
+    leaf : QList[int]
+      Passed on as the address of its C++ list, which Qt reads and may
+      change: the list as Qt left it is given back after the result.
+
+    area : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+
+    visited : int
+      Passed on as it is.
+
+    data : QBspTree.Data
+      Passed on as a value: Qt reads the C++ QBspTree::Data, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QList[int]
+      What Qt left in 'leaf', in that order.
+    """
+    #  void QIconModeViewBase::addLeaf(QList<int> &leaf, const QRect &area,
+    #      uint visited, QBspTree::Data data)
+    Rituals.call(
+        'ritual_ZN17QIconModeViewBase7addLeafER5QListIiERK5QRectjN8QBspTree'
+        '4DataE',
+        CuteMixin._valueOf(leaf), CuteMixin._valueOf(area), visited,
+        CuteMixin._valueOf(data),
+    )
+    return leaf
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,7 +205,6 @@ class QIconModeViewBase(QCommonListViewBase):
     """
     #  reads the data member QBspTree QIconModeViewBase::tree
     address = self.uglySide.call('ritual_get_17QIconModeViewBase4tree')
-    from . import QBspTree
     return QBspTree._cuteInside(address, self)
 
   @items.GET
@@ -315,10 +355,10 @@ class QIconModeViewBase(QCommonListViewBase):
     """
     #  QList<QModelIndex> QIconModeViewBase::intersectingSet(const QRect
     #      &area) const
-    address = self.uglySide.call(
-        'ritual_ZNK17QIconModeViewBase15intersectingSetERK5QRect',
-        self._valueOf(area),
-    )
+    ritual = 'ritual_ZNK17QIconModeViewBase15intersectingSetERK5QRect'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK17QIconModeViewBase15intersectingSetERK5QRect'
+    address = self.uglySide.call(ritual, self._valueOf(area))
     from ..QtCore import QModelIndex
     return QList[QModelIndex]._cuteOwning(address)
 
@@ -432,7 +472,6 @@ class QIconModeViewBase(QCommonListViewBase):
     Writes Qt's data member 'QBspTree QIconModeViewBase::tree'. Anything but
     what the member holds is refused with 'TypeException'.
     """
-    from . import QBspTree
     if not isinstance(value, QBspTree):
       raise TypeException('tree', value, QBspTree)
     #  writes the data member QBspTree QIconModeViewBase::tree
@@ -1015,16 +1054,3 @@ class QIconModeViewBase(QCommonListViewBase):
         'ritual_ZN17QIconModeViewBase8moveItemEiRK6QPoint',
         index, self._valueOf(dest),
     )
-
-  @staticmethod
-  def addLeaf(*__, **_) -> Never:
-    """
-    Qt's 'void QIconModeViewBase::addLeaf(QList<int> &leaf, const QRect
-    &area, uint visited, QBspTree::Data data)': names 'QList<int>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QIconModeViewBase.addLeaf' has no cute function yet. Qt's 'void "
-        "QIconModeViewBase::addLeaf(QList<int> &leaf, const QRect &area, "
-        "uint visited, QBspTree::Data data)': names 'QList<int>', which has "
-        "no cute class yet.")
